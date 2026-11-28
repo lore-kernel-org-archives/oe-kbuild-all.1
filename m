@@ -1,81 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795906612;
-	b=EMsCpscaKX0GlSWSTj0Wb0bPV7983c5Wc/EFIB3YNeFeCfkfzoUcIcQLCNgRfaxdFQ30
-	 9y49Y2khRrzRG4qTqNUpvAZmvQ+wvrROF5NKwBIASvEfKJX5hDnl5MWqp0/nDMzzqoi/U
-	 15wmR1w/6C33Tg38mkPHGiQuLh8wQHT5o+uw+tKgUvYLShfsZUHHwY4hB6D4p7Xgpvl6/
-	 exJkzrLjZpZva9lLuJTR6/HFdiQ1I64xtc/A8/KgpGWZqfJi5vyOp/bsX5PWztN8Wih5P
-	 mgpUS3OCk/1xJtQW5vfrcsuR4TMo+4JgereS7hVd0e0xFmUQdAHcSNVp6UHwi50Wiow==
+	t=1795906613;
+	b=ohrLvKjTaAdwFcdqxV5FGmZsFU8ljpcwCJyO3uW6jahfHxNGxF7gEn8SKTnA5/XYYU3k
+	 BSjrQU7ZdG0ltEMwMThubdfcDfPXmczQLVxdidHJCubQOeZ8dtGwoZBArKDbyLJt3iAZr
+	 VHqS1Di5FFMC9Ozfv84suoMmD8mLA0niGy+LdL+r8Q/aVbbKJIMNJp7aRBLpU88X/6Bjr
+	 M3iRWgGa/XGJKZoCUtW2bsXe8M52pTIk8IPLpzpv4++bQdZYQFrY2thKnXFKhP1jKLsa7
+	 tPSkmWgMhWNsMfggk4hX9v2j6cvj1FHr+JRIsTpRtSY9U51tyrCyrgnvXr1BGJq0J/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795906612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795906613;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=PrfmFBlDz6EY18m2Bzis1bd2ZyRB7P7WtXV95eKPZTE=;
-	b=qDnGkwTzQwn4/nlQZZElzHVxKBgYQYcxQiQdABUeyT56Mgpm4/QoykfkV/e6jZlcMhuL
-	 Jd0NnJaNNDXRdVPt+GxGPMGxZVAfF7UuPLbk4ssyKtriKAnx2FiPz2piwPS1WW/iMx/u3
-	 iK/2ZUxbVGj5T5agfdkQ0Y+sed1gpHnakXXo8uDXD13/H4j43vjJjQCOjPF97s6kfUhjb
-	 7X9XLxoH+S98/DyQceHA83sLgheED5hh/kBA3Lnn1wCN6FyCvrHOirxeZh9f+4gYCFcou
-	 4xV6JEdwSWBZRzkLqdQJIvgNaMMsoJTXXCrH6DHiKO/xd4rVymrmT8xfVkvrucG7VxQ==
+	bh=v/odzd9wxUpweFIIm2I7QFrscpAFlbXM1Fa/P+6Nu0g=;
+	b=SmmWvmGQ6fOQtt3+iGcCHq90xwn9noZyij+71rUKs1bRfC+OZTMyksVU3CllxSLvka+I
+	 QmFzFvzVPX8EYPbvZQvaIbkfFsAYhPfw6ANhpmujn8131QG69O/8DG9psV4G1xuOrWP5b
+	 iTFxDjd1Ea126vvnqB9T7AQ48FmP632nuI5+d8qEaw+P7vpFkRS88GWz6VLoAchsQVc6g
+	 kAAGim55ayB4lUqzRwaOj7JL2ik/upcugQun6SKBRswGCYYPE1nZRHScg+3A9d3Ftvw7G
+	 IB/TOhnRy3ZEn0KxqvYvyn/9WH2ieDii5tdtp3ugYZD22IlrMGfdU/UK5CREK7rBL+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kAnjZzAd;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HOlJR4tL;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C79606A31C
-	for <oe-kbuild-all@lists.linux.dev>; Sat, 28 Nov 2026 22:56:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25C79606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60253606A31C
+	for <oe-kbuild-all@lists.linux.dev>; Sat, 28 Nov 2026 22:56:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60253606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kAnjZzAd
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HOlJR4tL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795906612; x=1827442612;
+  t=1795906613; x=1827442613;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=YmAM8DPVDPiSseJHqY2BQQ/6BoS2j/2YgCd8Du9wm/k=;
-  b=kAnjZzAdtPRZwvct8hU3jLi9mF0SP3KjSVI0RxU3oARzFTJ5t1km9X2R
-   gqdU/e5zLXhFSgX2rgAUCSgs+I2mjsmQbD5aNpbXt9jr1tB1W+0roCkmC
-   9os/tBEAcAtlZOwDBm9a4r6loO6r1CDYQgHspzQLgF9zXgpKkaSKXuihm
-   UHYv5AQo8mGcYT7LHnVb5rT3bJIIQ5WfyJvEiaVbGOqfSjJjhl0Nmlecs
-   wEVPu5BEN2kWT7x8XcQjqdudRS8g70szCqiHYolY0HVRb3G07IHtVxUEs
-   872UOyWQvnBASvf/fiYfI5lLO3KX1tSL9mYCEc7sH3ZDkULgKwXhKhnSK
-   A==;
-X-CSE-ConnectionGUID: qv71Bg6GTDaAC8ylb428hw==
-X-CSE-MsgGUID: FrDY0k03TPeuWFT1HjVVog==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4731585"
+  bh=C+n8XXGTIvWKvZBU0KvcDFj+rn6nVp2ZHpsVEJc1KSo=;
+  b=HOlJR4tLWn/e1k9mKQcqz4BTFCwdsN+VmfBO6OOV2Ej2kgP/MKSUlYas
+   r1CZgVkH+yMVSYOrs/4gWR3Rq6kh6gnUy8mjaiC8OTQZeIaiIOdy3dexq
+   VzImSyitAbi5L+Lp91BhnRYxlysJYC1DU8vg/xGAq7qkh/hl+vwR53Ru+
+   1f0R1yEd4T8+szf3UYTNLRvx/g0TdkA/Lk8HnrNEQsoKBkHGXY6NGu0s2
+   /MI7n5bGCEIVAOZEXHEIKICfsbcJQIXCDIevM5aQb/bsVHKYNYLPtjv18
+   mDrK0fZszjJaFgGQtyjV1vKvjN1JYDLbfAGFh09SGPuZtKEBkRQC89R6r
+   w==;
+X-CSE-ConnectionGUID: PJ478fC3RzS/PkwEi4hmuA==
+X-CSE-MsgGUID: vk9m9i8BQau+ozv8hu8M+w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4698423"
 X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="4731585"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 14:56:51 -0800
-X-CSE-ConnectionGUID: o/gyq5NVR/u6T2vRnOf4Jg==
-X-CSE-MsgGUID: MnNXQpomRRGHmVTG3KHX9A==
+   d="scan'208";a="4698423"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 14:56:53 -0800
+X-CSE-ConnectionGUID: aqu2RMd6Rca7pMaMqpGPdQ==
+X-CSE-MsgGUID: 8oEik9GbRKO7jhoCYaHcGw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="13228519"
+   d="scan'208";a="12505379"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa010.fm.intel.com with ESMTP; 28 Nov 2026 14:56:49 -0800
+  by orviesa005.jf.intel.com with ESMTP; 28 Nov 2026 14:56:49 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXRLa-00000001Y6d-16NP;
-	Sat, 28 Nov 2026 22:56:46 +0000
-Date: Sun, 29 Nov 2026 06:56:22 +0800
+	id 1xXRLZ-00000001Y6b-3icE;
+	Sat, 28 Nov 2026 22:56:45 +0000
+Date: Sun, 29 Nov 2026 06:56:21 +0800
 From: kernel test robot <lkp@intel.com>
-To: Shreesh Adiga <16567adigashreesh@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Demian Shulhan <demyansh@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-crypto@vger.kernel.org
-Subject: Re: [PATCH v3] lib/crc: arm64: Add NEON PMULL+EOR3 crc64_nvme
- implementation
-Message-ID: <20261129063529.AZFzOOq7-lkp@intel.com>
-References: <20261127165747.512950-1-16567adigashreesh@gmail.com>
+To: Maxime Ripard <mripard@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Jyri Sarha <jyri.sarha@linux.intel.com>,
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Cc: oe-kbuild-all@lists.linux.dev, Devarsh Thakkar <devarsht@ti.com>,
+	dri-devel@lists.freedesktop.org, Maxime Ripard <mripard@kernel.org>
+Subject: Re: [PATCH v10 24/36] drm/atomic_sro: Provide helpers to find the
+ refresh rate from a clock
+Message-ID: <20261129063203.AHV3FC7h-lkp@intel.com>
+References: <20261127-drm-state-readout-v10-24-0259582d45a8@kernel.org>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -87,46 +96,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127165747.512950-1-16567adigashreesh@gmail.com>
+In-Reply-To: <20261127-drm-state-readout-v10-24-0259582d45a8@kernel.org>
 
-Hi Shreesh,
+Hi Maxime,
 
 kernel test robot noticed the following build errors:
 
-[auto build test ERROR on next-20261126]
-[cannot apply to linux-review/Shreesh-Adiga/lib-crc-arm64-Add-NEON-PMULL-EOR3-crc64_nvme-implementation/20261114-172745 ebiggers/crc-next v7.4-rc4 v7.4-rc3 v7.4-rc2 linus/master v7.4-rc4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+[auto build test ERROR on 5ce32a0c94a827ff44ee60898c28060714dcff75]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Shreesh-Adiga/lib-crc-arm64-Add-NEON-PMULL-EOR3-crc64_nvme-implementation/20261127-222739
-base:   next-20261126
-patch link:    https://lore.kernel.org/r/20261127165747.512950-1-16567adigashreesh%40gmail.com
-patch subject: [PATCH v3] lib/crc: arm64: Add NEON PMULL+EOR3 crc64_nvme implementation
-config: arm64-randconfig-1001-20261128 (https://download.01.org/0day-ci/archive/20261129/20261129063529.AZFzOOq7-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129063529.AZFzOOq7-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Maxime-Ripard/drm-bridge-helper-Don-t-unlock-the-connection-mutex-after-a-backoff/20261127-105243
+base:   5ce32a0c94a827ff44ee60898c28060714dcff75
+patch link:    https://lore.kernel.org/r/20261127-drm-state-readout-v10-24-0259582d45a8%40kernel.org
+patch subject: [PATCH v10 24/36] drm/atomic_sro: Provide helpers to find the refresh rate from a clock
+config: x86_64-randconfig-1002-20261128 (https://download.01.org/0day-ci/archive/20261129/20261129063203.AHV3FC7h-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129063203.AHV3FC7h-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261129063529.AZFzOOq7-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261129063203.AHV3FC7h-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
-   /tmp/ccHTYrFm.s: Assembler messages:
->> /tmp/ccHTYrFm.s:251: Error: selected processor does not support `eor3 v4.16b,v18.16b,v19.16b,v4.16b'
->> /tmp/ccHTYrFm.s:268: Error: selected processor does not support `eor3 v5.16b,v17.16b,v18.16b,v5.16b'
->> /tmp/ccHTYrFm.s:278: Error: selected processor does not support `eor3 v2.16b,v0.16b,v17.16b,v2.16b'
->> /tmp/ccHTYrFm.s:288: Error: selected processor does not support `eor3 v1.16b,v16.16b,v17.16b,v0.16b'
->> /tmp/ccHTYrFm.s:315: Error: selected processor does not support `eor3 v2.16b,v2.16b,v0.16b,v4.16b'
->> /tmp/ccHTYrFm.s:328: Error: selected processor does not support `eor3 v0.16b,v1.16b,v4.16b,v0.16b'
->> /tmp/ccHTYrFm.s:346: Error: selected processor does not support `eor3 v2.16b,v4.16b,v5.16b,v2.16b'
-   /tmp/ccHTYrFm.s:359: Error: selected processor does not support `eor3 v0.16b,v1.16b,v4.16b,v0.16b'
->> /tmp/ccHTYrFm.s:375: Error: selected processor does not support `eor3 v0.16b,v0.16b,v1.16b,v2.16b'
->> /tmp/ccHTYrFm.s:392: Error: selected processor does not support `eor3 v0.16b,v1.16b,v2.16b,v0.16b'
->> /tmp/ccHTYrFm.s:423: Error: selected processor does not support `eor3 v0.16b,v1.16b,v0.16b,v2.16b'
->> /tmp/ccHTYrFm.s:450: Error: selected processor does not support `eor3 v0.16b,v0.16b,v2.16b,v1.16b'
+>> ERROR: modpost: drivers/gpu/drm/tests/drm_atomic_state_readout_refresh_test.ko: too long symbol 'drm_atomic_helper_sro_find_refresh_from_clk_with_tolerance'
 
 -- 
 0-DAY CI Kernel Test Service
