@@ -1,85 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968533;
-	b=KZzKtgZW+MlLJdAKHt8eX99i8/El+sv24r9nw5hXiSy9qM6zj5WzsOZPdsmdWAfgpkGQ
-	 ILIOUv65Hm1VFvsvblUZm75nwwnIDmZ/hZcXH5wjmkAxj1t5HdvYrw73N9RiEiqFgPOZO
-	 sCDH2f9jEU3/T2aZ9uzWSzULVcSWe4nNRN7/n0c462bm0IxlxTW6roMTZA5LAZsquBZMx
-	 72/qHzKPhhY+kdq9GUNfumI9wEriFRC9BZJkpVDYxKYk0C6PGROy/ZceV9qOBWA7zDj9i
-	 DrUlSNZk7ZeiMgWq5tUPLQ7wnsmYMDMmxSOVnH7pBTg/gHQkjOqI0OZhJ/BAoiWDSyA==
+	t=1795969190;
+	b=oFm2Sf8kS3YvfIVZTKiLMVieuMeqiPW0b8lQgLyXguQx7MZUQuxLpZ1Bz3jOdEa/R/ss
+	 Y3xecYtMS7dHbh59vYrHkjsSnZljU+bM5gabDwK6fJfKHDw8CZff9eicA028oxQVGBKjD
+	 nWiQFIXBMvtY/KY0+N4SZ7/lItl2Rnvth6XRWo0BgINlPUOzzsV39wnC2lpEeuW+oDm/H
+	 na+qj1gVMSsILxFl6f9pxynuPgD7L0HiMTYnr6yWKlaoOp4Z/8g2XzqOdIVfqMX9IUVBo
+	 +mIdjvCZPP90UDnkStlBbhyuFBAVXwLZazW3f7yOeDqAgBkj13x2jGht4DP+e7QU2SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969190;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Al1cSEnp0UNnV4Uf9ytEE9Yz9F7H5QC1Gg/4U2lcXWQ=;
-	b=claRrUQObFj4lF8CGqi8+H6FbHYHUycD8oIkmS6w+QpCHck+Nx7c5pRvaKHSqLfcnqm0
-	 07yN0ejQzQTYMXZ9/zzb1KNafwhRMxbmsiTfwEb4hLwbbvw8jt8pKqzJyyxy0/ya1WGvU
-	 XrHTwgLDgiT/DiCs2935uF1R+sLJHsNJis0yPpdhlBM5T6S/rDwPIyd4nep8l6Dl+PKSx
-	 eTkuO/3m+r/TXwa0V9aoLCAVpNA3idNszudHgAcCp/R+QBeoAIctMESrgziMeYYs/PmYE
-	 K4E8NpzukI3dwVlyQwEwT3vSvucKSCXWZwClh6AD9JyHA6sBLmi/SOB+0Hn5LrlJ9GA==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=cItUGzqCgXmXYymnYcqYZZnGY+d4txYJPYLhH7lpZQc=;
+	b=J8Un2Zev8i9LOP1C1dw/y4wpijRD5KQq13XB1I6jf2zq+QZ+uqGvC3sFXTg+vBrezQbh
+	 KDX4vRuS82DAlTdhEVXyXKtkInjopM17sjTAggjYfFpPkbfw3vMPmPRbtCeRDtMuGB9sN
+	 Uab9F1ygC34NmN45yScAIfY77w+w3mF+MLxr8BmHSOny4eDFIGTUX0oECdf+me5OnHNPD
+	 aWo+Q5Bl8j3vS+s6vwr3eGhpea5X1CK93bBgoOpCYpmFpHzR80+PlacB+/QZiexmT+hct
+	 FPAazxlUEDhaSkE9aNPJbomnaDFLimY2Aj8JqwHldHCy+Hs5WdQONY1Npb+g3wzJYGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iv7LmhQb;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P2GVxo9K;
 	arc=none smtp.remote-ip=198.175.65.12
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF61606A31C;
-	Sun, 29 Nov 2026 16:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FF61606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6085606A327
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 29 Nov 2026 16:19:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6085606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iv7LmhQb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P2GVxo9K
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795968532; x=1827504532;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mKL7Dim8hXlKD81egwg7peSIhRl2oQ/rMA3wIDCvCnU=;
-  b=Iv7LmhQbOkesxftGFeT8WKc13WbiucNIBetw+Ry7T9HIgQMgXXHUERC2
-   dv4/UoW7ApaUjrj5exEM1bt5+WOS3gWAG1npYWvkZJsR4lRvEylR5PFdq
-   Nul4gt4r/rBpEfDuFW5dzbqsLdaD2vSY7b9F6tV87iwfqSlJqCoj9hi/2
-   URi6hXaZzdmLHsBxTPpDbbo7Qul7CclvPyayYFRGMKVXJ4DKed95W0FaX
-   45Yga8pYB9b1vpP5k3THBXURp6qQCSac6tn9hg/AJPLZ2CU3F4JnwKc1x
-   3S0DAuKzm1l/hU9Qlj0Ghi3JerAfLuWb+7g/bSeQ84R/n1XpyGLTtqzy8
-   Q==;
-X-CSE-ConnectionGUID: Y7i28inBRFO+5x/A2wZRqw==
-X-CSE-MsgGUID: VmQqAK4yS+eXnT9KfdVL9g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4709617"
+  t=1795969190; x=1827505190;
+  h=date:from:to:cc:subject:message-id;
+  bh=RcMgSbhiMbTUUtObkNND4b6TDrTCesVQgMFhAwsnwkQ=;
+  b=P2GVxo9Kd46bMAYtaHawCg+iH/I2ChIqQI5f3e5za/QP3MaCaYm/qIvx
+   RkWkJMQ46vmHiU5vpTDTag28h9/Ou5r6O1QRNpiZcPmmkggEw2Xa4JHbn
+   yz9kCfgnnv9DPB4qCJpRcxT1mv9IktVQVnX3DzooReWMyStxTJiRjudK8
+   qFIgngqu+2wreSSD73OKfdWJFBI9sW2189Q50s6QIUg702a/6UVSFwCTr
+   NpeIUB8HK8UXb2bwZnx746OH3F72Mfc628QBXa0xmWxYatEdzi+fY3Zw3
+   0LlbQR1fffFsIxw726GWPhNbjtrVRGekk5Vwc2vvjLnv/xQZkpLCZ0s+T
+   g==;
+X-CSE-ConnectionGUID: fpZdzDZkRM+CyUDb4npHhw==
+X-CSE-MsgGUID: /VF5HdEaQ+y8EoDoUsqWaA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4710063"
 X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4709617"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 08:08:51 -0800
-X-CSE-ConnectionGUID: yEuoheQERE2kBnwawa6yRg==
-X-CSE-MsgGUID: bh1Rh2qBQ+uDP0aSCzkbwQ==
+   d="scan'208";a="4710063"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 08:19:49 -0800
+X-CSE-ConnectionGUID: ILamKGvUSJ+uR+NEM1mJOw==
+X-CSE-MsgGUID: HQpFWw2TRc6F9Dmx3HpfbQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12655678"
+   d="scan'208";a="12910163"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa003.jf.intel.com with ESMTP; 29 Nov 2026 08:08:48 -0800
+  by orviesa001.jf.intel.com with ESMTP; 29 Nov 2026 08:19:48 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXhSH-00000001ZAV-1IJy;
-	Sun, 29 Nov 2026 16:08:45 +0000
-Date: Mon, 30 Nov 2026 00:08:41 +0800
+	id 1xXhcv-00000001ZBJ-3rz8;
+	Sun, 29 Nov 2026 16:19:45 +0000
+Date: Mon, 30 Nov 2026 00:19:28 +0800
 From: kernel test robot <lkp@intel.com>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>, achender@kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, jgg@ziepe.ca,
-	leon@kernel.org, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
-	netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
-	rds-devel@oss.oracle.com, linux-kernel@vger.kernel.org,
-	hdanton@sina.com,
-	syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com,
-	Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
-Message-ID: <20261130000118.mvVQ8b5B-lkp@intel.com>
-References: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android12-5.10 1/1]
+ include/trace/trace_events.h:27:23: warning: 'str__module__trace_system_name'
+ defined but not used
+Message-ID: <20261130001340.LSyjAsua-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -88,57 +80,167 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
 
-Hi Aibing,
+Hi Kuan-Ying,
 
-kernel test robot noticed the following build errors:
+FYI, the error/warning still remains.
 
-[auto build test ERROR on net/main]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Aibing-Chen/net-rds-defer-CM-id-destruction-to-a-workqueue/20261129-174231
-base:   net/main
-patch link:    https://lore.kernel.org/r/20261129094231.1368-1-chenaibing%40cmss.chinamobile.com
-patch subject: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
-config: s390-defconfig (https://download.01.org/0day-ci/archive/20261130/20261130000118.mvVQ8b5B-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130000118.mvVQ8b5B-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android12-5.10
+head:   4c7c54d5282535632ad82a459d9a58e130a0452c
+commit: 4d63efb9ae67783d184a924bb73b38745c9a1119 [1/1] ANDROID: module: Add vendor hook
+config: arm-allyesconfig (https://download.01.org/0day-ci/archive/20261130/20261130001340.LSyjAsua-lkp@intel.com/config)
+compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130001340.LSyjAsua-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130000118.mvVQ8b5B-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130001340.LSyjAsua-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
->> net/rds/ib.c:408:14: error: use of undeclared identifier 'rds_ib_probe_pending'; did you mean 'rds_destroy_pending'?
-     408 |         atomic_dec(&rds_ib_probe_pending);
-         |                     ^~~~~~~~~~~~~~~~~~~~
-         |                     rds_destroy_pending
-   net/rds/rds.h:997:20: note: 'rds_destroy_pending' declared here
-     997 | static inline bool rds_destroy_pending(struct rds_connection *conn)
-         |                    ^
-   1 error generated.
+   In file included from include/trace/define_trace.h:102,
+                    from include/trace/hooks/memory.h:32,
+                    from drivers/android/vendor_hooks.c:47:
+   include/trace/trace_events.h:27:23: warning: 'str__memory__trace_system_name' defined but not used [-Wunused-const-variable=]
+      27 | #define __app__(x, y) str__##x##y
+         |                       ^~~~~
+   include/trace/trace_events.h:28:21: note: in expansion of macro '__app__'
+      28 | #define __app(x, y) __app__(x, y)
+         |                     ^~~~~~~
+   include/trace/trace_events.h:30:29: note: in expansion of macro '__app'
+      30 | #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
+         |                             ^~~~~
+   include/trace/trace_events.h:33:27: note: in expansion of macro 'TRACE_SYSTEM_STRING'
+      33 |         static const char TRACE_SYSTEM_STRING[] =       \
+         |                           ^~~~~~~~~~~~~~~~~~~
+   include/trace/trace_events.h:36:1: note: in expansion of macro 'TRACE_MAKE_SYSTEM_STR'
+      36 | TRACE_MAKE_SYSTEM_STR();
+         | ^~~~~~~~~~~~~~~~~~~~~
+   In file included from include/trace/define_trace.h:102,
+                    from include/trace/hooks/module.h:25,
+                    from drivers/android/vendor_hooks.c:46:
+>> include/trace/trace_events.h:27:23: warning: 'str__module__trace_system_name' defined but not used [-Wunused-const-variable=]
+      27 | #define __app__(x, y) str__##x##y
+         |                       ^~~~~
+   include/trace/trace_events.h:28:21: note: in expansion of macro '__app__'
+      28 | #define __app(x, y) __app__(x, y)
+         |                     ^~~~~~~
+   include/trace/trace_events.h:30:29: note: in expansion of macro '__app'
+      30 | #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
+         |                             ^~~~~
+   include/trace/trace_events.h:33:27: note: in expansion of macro 'TRACE_SYSTEM_STRING'
+      33 |         static const char TRACE_SYSTEM_STRING[] =       \
+         |                           ^~~~~~~~~~~~~~~~~~~
+   include/trace/trace_events.h:36:1: note: in expansion of macro 'TRACE_MAKE_SYSTEM_STR'
+      36 | TRACE_MAKE_SYSTEM_STR();
+         | ^~~~~~~~~~~~~~~~~~~~~
+   In file included from include/trace/define_trace.h:102,
+                    from include/trace/hooks/creds.h:34,
+                    from drivers/android/vendor_hooks.c:45:
+   include/trace/trace_events.h:27:23: warning: 'str__creds__trace_system_name' defined but not used [-Wunused-const-variable=]
+      27 | #define __app__(x, y) str__##x##y
+         |                       ^~~~~
+   include/trace/trace_events.h:28:21: note: in expansion of macro '__app__'
+      28 | #define __app(x, y) __app__(x, y)
+         |                     ^~~~~~~
+   include/trace/trace_events.h:30:29: note: in expansion of macro '__app'
+      30 | #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
+         |                             ^~~~~
+   include/trace/trace_events.h:33:27: note: in expansion of macro 'TRACE_SYSTEM_STRING'
+      33 |         static const char TRACE_SYSTEM_STRING[] =       \
+         |                           ^~~~~~~~~~~~~~~~~~~
+   include/trace/trace_events.h:36:1: note: in expansion of macro 'TRACE_MAKE_SYSTEM_STR'
+      36 | TRACE_MAKE_SYSTEM_STR();
+         | ^~~~~~~~~~~~~~~~~~~~~
+   In file included from include/trace/define_trace.h:102,
+                    from include/trace/hooks/avc.h:33,
+                    from drivers/android/vendor_hooks.c:44:
+   include/trace/trace_events.h:27:23: warning: 'str__avc__trace_system_name' defined but not used [-Wunused-const-variable=]
+      27 | #define __app__(x, y) str__##x##y
+         |                       ^~~~~
+   include/trace/trace_events.h:28:21: note: in expansion of macro '__app__'
+      28 | #define __app(x, y) __app__(x, y)
+         |                     ^~~~~~~
+   include/trace/trace_events.h:30:29: note: in expansion of macro '__app'
+      30 | #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
+         |                             ^~~~~
+   include/trace/trace_events.h:33:27: note: in expansion of macro 'TRACE_SYSTEM_STRING'
+      33 |         static const char TRACE_SYSTEM_STRING[] =       \
+         |                           ^~~~~~~~~~~~~~~~~~~
+   include/trace/trace_events.h:36:1: note: in expansion of macro 'TRACE_MAKE_SYSTEM_STR'
+      36 | TRACE_MAKE_SYSTEM_STR();
+         | ^~~~~~~~~~~~~~~~~~~~~
+   In file included from include/trace/define_trace.h:102,
+                    from include/trace/hooks/traps.h:32,
+                    from drivers/android/vendor_hooks.c:43:
+   include/trace/trace_events.h:27:23: warning: 'str__traps__trace_system_name' defined but not used [-Wunused-const-variable=]
+      27 | #define __app__(x, y) str__##x##y
+         |                       ^~~~~
+   include/trace/trace_events.h:28:21: note: in expansion of macro '__app__'
+      28 | #define __app(x, y) __app__(x, y)
+         |                     ^~~~~~~
+   include/trace/trace_events.h:30:29: note: in expansion of macro '__app'
+      30 | #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
+         |                             ^~~~~
+   include/trace/trace_events.h:33:27: note: in expansion of macro 'TRACE_SYSTEM_STRING'
+      33 |         static const char TRACE_SYSTEM_STRING[] =       \
+         |                           ^~~~~~~~~~~~~~~~~~~
+   include/trace/trace_events.h:36:1: note: in expansion of macro 'TRACE_MAKE_SYSTEM_STR'
+      36 | TRACE_MAKE_SYSTEM_STR();
+         | ^~~~~~~~~~~~~~~~~~~~~
+   In file included from include/trace/define_trace.h:102,
+                    from include/trace/hooks/sys.h:17,
+                    from drivers/android/vendor_hooks.c:42:
+   include/trace/trace_events.h:27:23: warning: 'str__sys__trace_system_name' defined but not used [-Wunused-const-variable=]
+      27 | #define __app__(x, y) str__##x##y
+         |                       ^~~~~
+   include/trace/trace_events.h:28:21: note: in expansion of macro '__app__'
+      28 | #define __app(x, y) __app__(x, y)
+         |                     ^~~~~~~
+   include/trace/trace_events.h:30:29: note: in expansion of macro '__app'
+      30 | #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
+         |                             ^~~~~
+   include/trace/trace_events.h:33:27: note: in expansion of macro 'TRACE_SYSTEM_STRING'
+      33 |         static const char TRACE_SYSTEM_STRING[] =       \
+         |                           ^~~~~~~~~~~~~~~~~~~
+   include/trace/trace_events.h:36:1: note: in expansion of macro 'TRACE_MAKE_SYSTEM_STR'
+      36 | TRACE_MAKE_SYSTEM_STR();
+         | ^~~~~~~~~~~~~~~~~~~~~
+   In file included from include/trace/define_trace.h:102,
+                    from include/trace/hooks/cgroup.h:17,
+                    from drivers/android/vendor_hooks.c:41:
+   include/trace/trace_events.h:27:23: warning: 'str__cgroup__trace_system_name' defined but not used [-Wunused-const-variable=]
+      27 | #define __app__(x, y) str__##x##y
+         |                       ^~~~~
+   include/trace/trace_events.h:28:21: note: in expansion of macro '__app__'
+      28 | #define __app(x, y) __app__(x, y)
+         |                     ^~~~~~~
+   include/trace/trace_events.h:30:29: note: in expansion of macro '__app'
+      30 | #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
+         |                             ^~~~~
+   include/trace/trace_events.h:33:27: note: in expansion of macro 'TRACE_SYSTEM_STRING'
+      33 |         static const char TRACE_SYSTEM_STRING[] =       \
 
 
-vim +408 net/rds/ib.c
+vim +/str__module__trace_system_name +27 include/trace/trace_events.h
 
-   398	
-   399	static void rds_ib_destroy_id_work(struct work_struct *work)
-   400	{
-   401		struct rds_ib_destroy_work *w =
-   402			container_of(work, struct rds_ib_destroy_work, work);
-   403	
-   404		rdma_destroy_id(w->cm_id);
-   405		kfree(w);
-   406	
-   407		/* Matched by the decrement in this function. */
- > 408		atomic_dec(&rds_ib_probe_pending);
-   409	}
-   410	
+acd388fd3af350a include/trace/ftrace.h Steven Rostedt (Red Hat  2015-03-31  26) 
+acd388fd3af350a include/trace/ftrace.h Steven Rostedt (Red Hat  2015-03-31 @27) #define __app__(x, y) str__##x##y
+acd388fd3af350a include/trace/ftrace.h Steven Rostedt (Red Hat  2015-03-31  28) #define __app(x, y) __app__(x, y)
+acd388fd3af350a include/trace/ftrace.h Steven Rostedt (Red Hat  2015-03-31  29) 
+acd388fd3af350a include/trace/ftrace.h Steven Rostedt (Red Hat  2015-03-31  30) #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
+acd388fd3af350a include/trace/ftrace.h Steven Rostedt (Red Hat  2015-03-31  31) 
+acd388fd3af350a include/trace/ftrace.h Steven Rostedt (Red Hat  2015-03-31  32) #define TRACE_MAKE_SYSTEM_STR()				\
+acd388fd3af350a include/trace/ftrace.h Steven Rostedt (Red Hat  2015-03-31 @33) 	static const char TRACE_SYSTEM_STRING[] =	\
+acd388fd3af350a include/trace/ftrace.h Steven Rostedt (Red Hat  2015-03-31  34) 		__stringify(TRACE_SYSTEM)
+acd388fd3af350a include/trace/ftrace.h Steven Rostedt (Red Hat  2015-03-31  35) 
+
+:::::: The code at line 27 was first introduced by commit
+:::::: acd388fd3af350ab24c6ab6f19b83fc4a4f3aa60 tracing: Give system name a pointer
+
+:::::: TO: Steven Rostedt (Red Hat) <rostedt@goodmis.org>
+:::::: CC: Steven Rostedt <rostedt@goodmis.org>
 
 -- 
 0-DAY CI Kernel Test Service
