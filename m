@@ -1,85 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795993438;
-	b=GuMU+TwMH8cxdpk8ACZOZ0RbzSojNA96+P0SIxwNN+Q5jp0JYBAtZT8LRf+gpvWFbmYz
-	 aYYzj/ntOeXuY1j8lbiUELoZza7DyzFS7Izz6hKgyeIb5e/c9lSzHzA9T8hSTx1CEIUZI
-	 xDJswxvHCL+/AM0AOeRk084JudZYF8eiIMgzuW+C2f/hZMJ/TcjEGyr5xxtDHf8OdjBFA
-	 8dJgG8JrNFL6UMHEHN81AQEgt2rRTwKQripegtzy7HG0XwKXqo108T6ElOqodwYyeEt0D
-	 eVtOcB146rK4B4RVWKnFKu+GyB6TYjJDuQV4vLGXJPRz0R1UgvJixERFwkd+Bt4gOcQ==
+	t=1795993655;
+	b=zTy6csqwzAXH1KAtveIPbQF78T3ZgkXnQpeu475fhnIKRDWpj+xzVoEKskWjhrKeu8rk
+	 SpnhOvpXFUjIkfe/R3ggx56qAmSyMjFqZ0smsyQzPw12b/IbKSHaGOZ9DEzbfjdEpbYTp
+	 OJpJeSPFSnLOFoAhPFPQIwZprQXZeC7x7LqDX6n3QK2+lP5xq/mnjEP/TDrxMK1f/iWy3
+	 B323CXbxxBnNHD4TPQA2RX5+IbpapQnfl4n2iAdWTA0PhAfiqX6cRKFoDFyueH7YBeFz8
+	 5JsfimQUg1vGZcL1uYeZZlLDEMjHwYVKhFzc/rMItNo4juh3uapX+/EHgPY77P8Y4Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795993438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795993655;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=w3HhlcQujnTPT+GE4g/G0oVUEF5CQlHz+LuayQ+nTWc=;
-	b=gMR/Z9fOibpqpf2FiyGrfSBmXsFRaj04mnm58r0IA4veciyiUYC9tEW6oHkYRW9W7B0E
-	 d5S8rU1gYOuDDx7rAXA23/UyziX+NfhBTxCxOaYctj2PFZX3TMU8JoIOpUc9LLpRUsMLE
-	 tnenrkgBb9bP93DmFe1araxyyKp7hKZz8bBLMlLQa2HCRS5+yMjMSTBVoc1Y5jILKhVvi
-	 jQ7lfhAmNnJn5LIrcZ0P1SC+Q8Jt+eBvone19O64hz2LBJaCoSwSoPvowwZgLNjHtR7qU
-	 N4T+ecXZjYSdAYyvkF+1l0PfZpLuBYWNEpd74QLZJKl2bxqj4vMZ6s+VrHSW7L2UGJQ==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=syjO0nsFH2T6crbi0bguPoavNUouHCGUEcxcaKgMYNw=;
+	b=xPPsfn0IySTWJ4OG/cZ1O1cBfcvTraZO/MpTdWyljmwRvG9uIb11F9NbRv4LitfQpDwj
+	 AucOGR+BinUC/NvYKPlZYSjldmYHR4vwaHkf5looM8Cr7fKv9iaTtZH9BT1JBxNlnIBPw
+	 M1VrQ7sHjZmlY6Exd3ELsaKsZJlnEnsedB9pJWLn6b1Zivb62EBl/6Io5wAOckzz+MlxJ
+	 T67d5qxQQCUH4/mFSXICfXahGxlEOdSQeeP1zSBmrkRPtUK7RuiafXa6rX5PL2KMk07F8
+	 5rX7vfje0awkvj6CTGSwKhkIm4KaRPlzBo7oNdXdd6p4FC07EKwMHkZUQHFubsx3fAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nEwyTbDW;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HouJaspG;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 926C0606A31C;
-	Sun, 29 Nov 2026 23:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 926C0606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B259606A31C
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 29 Nov 2026 23:07:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B259606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nEwyTbDW
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HouJaspG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795993436; x=1827529436;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Kmm9EwFUzMed7pVH1UpqPBPZCVJDbmAaWlGPVFEOr4I=;
-  b=nEwyTbDWBFKMoeSTy2Zr99qyxRQTnAf7RbIvVUfqVy74lPIIuBLMktrY
-   RzoTwdZhlBAMBCpyIJuM5zfFvIwEcPzSK2f1Z8VEnmPXkan1CAbk75VDa
-   PxrnkdwDyBuAJj+KrI/ewLHc/tTLFv9GmSz6CRA/lFZekmX5534S+6zG7
-   AvnJnO5JGjo1mCN2U1wzmE1NpGeYvXCnD7JfvQJbkp1YQu5esjGgq+2cf
-   jrbXKkEgU9AggyBB4XCI7pi1RE1rCJtHm8PSuKs1wg599KFjP5wEluPpx
-   aQZGhzQcrxGo3G7Mj9gMxsXoyJS9NrpQBVn8/2XEO3C32Dr8kTOr/czZM
+  t=1795993654; x=1827529654;
+  h=date:from:to:cc:subject:message-id;
+  bh=WBCAwc1fc7zaOauoihSkP0y81GiH4ojNithAHbcjoSo=;
+  b=HouJaspGiDFq6XI1rqfkTPurWdtQSRe9mPl6PFnqfNiDoFoPUXFwU2ng
+   uJLShJFtOjNvVCvzoBuPS/vRJu/uunfhhHuElxjg14drUHe0OMEx6czwB
+   f0f9X8ygaPo10TxCQS53DLjLIiYKE1getXXJAnGJel8IREDmVwz9THlnL
+   /H5NvTRrz0SQXM+PT9J0Du4uNL0vwu0Ddhw0v2pZ/hJoe7o7FvY8xMLje
+   5gOAP9oP4yryN5DVxOlcK6tIymZQWCT/djP7RxQRXQsb7+0Ka5oRt6fEd
+   DzOPV0sN53CjEILNujo4UDDF4r5Ycf2EzF3HY3VvhmOYy/OLq+3lcHHvX
    A==;
-X-CSE-ConnectionGUID: IcmM7KFdSBKqllVFQHFhfw==
-X-CSE-MsgGUID: y5FpcGApRjmne4f2FPgL9w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4717843"
+X-CSE-ConnectionGUID: PtTyl9rxTB64x4gnvq99aw==
+X-CSE-MsgGUID: PTd0//ODRK+ClvdQBvObYQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4705084"
 X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4717843"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 15:03:55 -0800
-X-CSE-ConnectionGUID: ujPK4b9uTtO8dsrNY1iSSA==
-X-CSE-MsgGUID: 4FEqCZK+SXa//WWW+HTqAQ==
+   d="scan'208";a="4705084"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 15:07:34 -0800
+X-CSE-ConnectionGUID: 7k5RebzLQNicN5PBpefT5w==
+X-CSE-MsgGUID: l6BPwqCAT4+iPVk8V7YFTQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12662104"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa004.jf.intel.com with ESMTP; 29 Nov 2026 15:03:52 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+   d="scan'208";a="13110867"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa007.fm.intel.com with ESMTP; 29 Nov 2026 15:07:33 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXnvw-00000001Zet-3fPe;
-	Sun, 29 Nov 2026 23:03:48 +0000
-Date: Mon, 30 Nov 2026 07:03:08 +0800
+	id 1xXnzW-000000001AQ-1Hyl;
+	Sun, 29 Nov 2026 23:07:30 +0000
+Date: Mon, 30 Nov 2026 00:07:16 +0100
 From: kernel test robot <lkp@intel.com>
-To: Qais Yousef <qyousef@layalina.io>, Ingo Molnar <mingo@kernel.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Christian Loehle <christian.loehle@arm.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Stultz <jstultz@google.com>, linux-kernel@vger.kernel.org,
-	Kayra Cizmeci <kayracizmeci@gmail.com>,
-	Qais Yousef <qyousef@layalina.io>, Wei Wang <wvw@google.com>
-Subject: Re: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to
- imbalanced uclamp_rq
-Message-ID: <20261130065142.jL2yjqPL-lkp@intel.com>
-References: <20261129184052.15594-4-qyousef@layalina.io>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [jarkko-tpmdd:keyring_gc 15/19]
+ drivers/nvme/common/keyring.c:54:18: error: assignment to 'char *' from 'int'
+ makes pointer from integer without a cast
+Message-ID: <20261129235956.75vdEXoV-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -88,60 +80,233 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129184052.15594-4-qyousef@layalina.io>
 
-Hi Qais,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on tip/sched/core]
-[also build test WARNING on tip/master peterz-queue/sched/core linus/master v7.4-rc4 next-20261127]
-[cannot apply to tip/auto-latest]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Qais-Yousef/sched-uclamp-Use-wrappers-instead-of-open-coding-UCLAMP_FLAG_IDLE/20261129-184050
-base:   tip/sched/core
-patch link:    https://lore.kernel.org/r/20261129184052.15594-4-qyousef%40layalina.io
-patch subject: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
-config: s390-allnoconfig (https://download.01.org/0day-ci/archive/20261130/20261130065142.jL2yjqPL-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 04597ff5c4eda9d66da39a536aa26a7bab2fb2dd)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130065142.jL2yjqPL-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git keyring_gc
+head:   977007b8a422c1f6cb8a43989b90192e98b4de60
+commit: 31d8f09417ed28a2d1aeab232c31174d7fc77396 [15/19] nvme-keyring: Move the PSK key type into a separate module
+config: openrisc-randconfig-2001-20261129 (https://download.01.org/0day-ci/archive/20261129/20261129235956.75vdEXoV-lkp@intel.com/config)
+compiler: or1k-linux-gcc (GCC) 14.4.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129235956.75vdEXoV-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130065142.jL2yjqPL-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261129235956.75vdEXoV-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
->> kernel/sched/fair.c:7948:6: warning: no previous prototype for function 'task_is_throttled' [-Wmissing-prototypes]
-    7948 | bool task_is_throttled(struct task_struct *p) { return false; }
-         |      ^
-   kernel/sched/fair.c:7948:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-    7948 | bool task_is_throttled(struct task_struct *p) { return false; }
-         | ^
-         | static 
-   1 warning generated.
+   drivers/nvme/common/keyring.c: In function 'nvme_tls_psk_lookup':
+   drivers/nvme/common/keyring.c:54:20: error: implicit declaration of function 'kzalloc'; did you mean 'key_alloc'? [-Wimplicit-function-declaration]
+      54 |         identity = kzalloc(identity_len, GFP_KERNEL);
+         |                    ^~~~~~~
+         |                    key_alloc
+>> drivers/nvme/common/keyring.c:54:18: error: assignment to 'char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+      54 |         identity = kzalloc(identity_len, GFP_KERNEL);
+         |                  ^
+   drivers/nvme/common/keyring.c:72:17: error: implicit declaration of function 'kfree' [-Wimplicit-function-declaration]
+      72 |                 kfree(identity);
+         |                 ^~~~~
+   drivers/nvme/common/keyring.c: In function 'nvme_keyring_init':
+   drivers/nvme/common/keyring.c:213:38: error: implicit declaration of function 'current_cred'; did you mean 'current_work'? [-Wimplicit-function-declaration]
+     213 |                                      current_cred(),
+         |                                      ^~~~~~~~~~~~
+         |                                      current_work
+>> drivers/nvme/common/keyring.c:213:38: error: passing argument 4 of 'keyring_alloc' makes pointer from integer without a cast [-Wint-conversion]
+     213 |                                      current_cred(),
+         |                                      ^~~~~~~~~~~~~~
+         |                                      |
+         |                                      int
+   In file included from include/linux/key-type.h:11,
+                    from drivers/nvme/common/keyring.c:7:
+   include/linux/key.h:431:53: note: expected 'const struct cred *' but argument is of type 'int'
+     431 |                                  const struct cred *cred,
+         |                                  ~~~~~~~~~~~~~~~~~~~^~~~
 
 
-vim +/task_is_throttled +7948 kernel/sched/fair.c
+vim +54 drivers/nvme/common/keyring.c
 
-  7942	
-  7943	static bool account_cfs_rq_runtime(struct cfs_rq *cfs_rq, u64 delta_exec) { return false; }
-  7944	static void check_enqueue_throttle(struct cfs_rq *cfs_rq) {}
-  7945	static inline void sync_throttle(struct task_group *tg, int cpu) {}
-  7946	static __always_inline void return_cfs_rq_runtime(struct cfs_rq *cfs_rq) {}
-  7947	static void task_throttle_setup_work(struct task_struct *p) {}
-> 7948	bool task_is_throttled(struct task_struct *p) { return false; }
-  7949	static void dequeue_throttled_task(struct task_struct *p, int flags) {}
-  7950	static bool enqueue_throttled_task(struct task_struct *p) { return false; }
-  7951	static void record_throttle_clock(struct cfs_rq *cfs_rq) {}
-  7952	
+5bc46b49c828a6 Hannes Reinecke   2024-07-22   44  
+3bac969b16b7bc Hannes Reinecke   2023-08-24   45  static struct key *nvme_tls_psk_lookup(struct key *keyring,
+3bac969b16b7bc Hannes Reinecke   2023-08-24   46  		const char *hostnqn, const char *subnqn,
+79559c75332458 Hannes Reinecke   2024-07-22   47  		u8 hmac, u8 psk_ver, bool generated)
+3bac969b16b7bc Hannes Reinecke   2023-08-24   48  {
+3bac969b16b7bc Hannes Reinecke   2023-08-24   49  	char *identity;
+3bac969b16b7bc Hannes Reinecke   2023-08-24   50  	size_t identity_len = (NVMF_NQN_SIZE) * 2 + 11;
+3bac969b16b7bc Hannes Reinecke   2023-08-24   51  	key_ref_t keyref;
+3bac969b16b7bc Hannes Reinecke   2023-08-24   52  	key_serial_t keyring_id;
+3bac969b16b7bc Hannes Reinecke   2023-08-24   53  
+3bac969b16b7bc Hannes Reinecke   2023-08-24  @54  	identity = kzalloc(identity_len, GFP_KERNEL);
+3bac969b16b7bc Hannes Reinecke   2023-08-24   55  	if (!identity)
+3bac969b16b7bc Hannes Reinecke   2023-08-24   56  		return ERR_PTR(-ENOMEM);
+3bac969b16b7bc Hannes Reinecke   2023-08-24   57  
+79559c75332458 Hannes Reinecke   2024-07-22   58  	snprintf(identity, identity_len, "NVMe%u%c%02u %s %s",
+79559c75332458 Hannes Reinecke   2024-07-22   59  		 psk_ver, generated ? 'G' : 'R', hmac, hostnqn, subnqn);
+3bac969b16b7bc Hannes Reinecke   2023-08-24   60  
+3bac969b16b7bc Hannes Reinecke   2023-08-24   61  	if (!keyring)
+3bac969b16b7bc Hannes Reinecke   2023-08-24   62  		keyring = nvme_keyring;
+3bac969b16b7bc Hannes Reinecke   2023-08-24   63  	keyring_id = key_serial(keyring);
+3bac969b16b7bc Hannes Reinecke   2023-08-24   64  	pr_debug("keyring %x lookup tls psk '%s'\n",
+3bac969b16b7bc Hannes Reinecke   2023-08-24   65  		 keyring_id, identity);
+3bac969b16b7bc Hannes Reinecke   2023-08-24   66  	keyref = keyring_search(make_key_ref(keyring, true),
+3bac969b16b7bc Hannes Reinecke   2023-08-24   67  				&nvme_tls_psk_key_type,
+3bac969b16b7bc Hannes Reinecke   2023-08-24   68  				identity, false);
+3bac969b16b7bc Hannes Reinecke   2023-08-24   69  	if (IS_ERR(keyref)) {
+3bac969b16b7bc Hannes Reinecke   2023-08-24   70  		pr_debug("lookup tls psk '%s' failed, error %ld\n",
+3bac969b16b7bc Hannes Reinecke   2023-08-24   71  			 identity, PTR_ERR(keyref));
+3bac969b16b7bc Hannes Reinecke   2023-08-24   72  		kfree(identity);
+3bac969b16b7bc Hannes Reinecke   2023-08-24   73  		return ERR_PTR(-ENOKEY);
+3bac969b16b7bc Hannes Reinecke   2023-08-24   74  	}
+3bac969b16b7bc Hannes Reinecke   2023-08-24   75  	kfree(identity);
+3bac969b16b7bc Hannes Reinecke   2023-08-24   76  
+3bac969b16b7bc Hannes Reinecke   2023-08-24   77  	return key_ref_to_ptr(keyref);
+3bac969b16b7bc Hannes Reinecke   2023-08-24   78  }
+3bac969b16b7bc Hannes Reinecke   2023-08-24   79  
+62eb89323cb08f Hannes Reinecke   2025-02-24   80  /**
+62eb89323cb08f Hannes Reinecke   2025-02-24   81   * nvme_tls_psk_refresh - Refresh TLS PSK
+62eb89323cb08f Hannes Reinecke   2025-02-24   82   * @keyring: Keyring holding the TLS PSK
+62eb89323cb08f Hannes Reinecke   2025-02-24   83   * @hostnqn: Host NQN to use
+62eb89323cb08f Hannes Reinecke   2025-02-24   84   * @subnqn: Subsystem NQN to use
+62eb89323cb08f Hannes Reinecke   2025-02-24   85   * @hmac_id: Hash function identifier
+62eb89323cb08f Hannes Reinecke   2025-02-24   86   * @data: TLS PSK key material
+62eb89323cb08f Hannes Reinecke   2025-02-24   87   * @data_len: Length of @data
+62eb89323cb08f Hannes Reinecke   2025-02-24   88   * @digest: TLS PSK digest
+62eb89323cb08f Hannes Reinecke   2025-02-24   89   *
+62eb89323cb08f Hannes Reinecke   2025-02-24   90   * Refresh a generated version 1 TLS PSK with the identity generated
+62eb89323cb08f Hannes Reinecke   2025-02-24   91   * from @hmac_id, @hostnqn, @subnqn, and @digest in the keyring given
+62eb89323cb08f Hannes Reinecke   2025-02-24   92   * by @keyring.
+62eb89323cb08f Hannes Reinecke   2025-02-24   93   *
+62eb89323cb08f Hannes Reinecke   2025-02-24   94   * Returns the updated key success or an error pointer otherwise.
+62eb89323cb08f Hannes Reinecke   2025-02-24   95   */
+62eb89323cb08f Hannes Reinecke   2025-02-24   96  struct key *nvme_tls_psk_refresh(struct key *keyring,
+62eb89323cb08f Hannes Reinecke   2025-02-24   97  		const char *hostnqn, const char *subnqn, u8 hmac_id,
+62eb89323cb08f Hannes Reinecke   2025-02-24   98  		u8 *data, size_t data_len, const char *digest)
+62eb89323cb08f Hannes Reinecke   2025-02-24   99  {
+62eb89323cb08f Hannes Reinecke   2025-02-24  100  	key_perm_t keyperm =
+62eb89323cb08f Hannes Reinecke   2025-02-24  101  		KEY_POS_SEARCH | KEY_POS_VIEW | KEY_POS_READ |
+62eb89323cb08f Hannes Reinecke   2025-02-24  102  		KEY_POS_WRITE | KEY_POS_LINK | KEY_POS_SETATTR |
+62eb89323cb08f Hannes Reinecke   2025-02-24  103  		KEY_USR_SEARCH | KEY_USR_VIEW | KEY_USR_READ;
+62eb89323cb08f Hannes Reinecke   2025-02-24  104  	char *identity;
+62eb89323cb08f Hannes Reinecke   2025-02-24  105  	key_ref_t keyref;
+62eb89323cb08f Hannes Reinecke   2025-02-24  106  	key_serial_t keyring_id;
+62eb89323cb08f Hannes Reinecke   2025-02-24  107  	struct key *key;
+62eb89323cb08f Hannes Reinecke   2025-02-24  108  
+62eb89323cb08f Hannes Reinecke   2025-02-24  109  	if (!hostnqn || !subnqn || !data || !data_len)
+62eb89323cb08f Hannes Reinecke   2025-02-24  110  		return ERR_PTR(-EINVAL);
+62eb89323cb08f Hannes Reinecke   2025-02-24  111  
+62eb89323cb08f Hannes Reinecke   2025-02-24  112  	identity = kasprintf(GFP_KERNEL, "NVMe1G%02d %s %s %s",
+62eb89323cb08f Hannes Reinecke   2025-02-24  113  		 hmac_id, hostnqn, subnqn, digest);
+62eb89323cb08f Hannes Reinecke   2025-02-24  114  	if (!identity)
+62eb89323cb08f Hannes Reinecke   2025-02-24  115  		return ERR_PTR(-ENOMEM);
+62eb89323cb08f Hannes Reinecke   2025-02-24  116  
+62eb89323cb08f Hannes Reinecke   2025-02-24  117  	if (!keyring)
+62eb89323cb08f Hannes Reinecke   2025-02-24  118  		keyring = nvme_keyring;
+62eb89323cb08f Hannes Reinecke   2025-02-24  119  	keyring_id = key_serial(keyring);
+62eb89323cb08f Hannes Reinecke   2025-02-24  120  	pr_debug("keyring %x refresh tls psk '%s'\n",
+62eb89323cb08f Hannes Reinecke   2025-02-24  121  		 keyring_id, identity);
+62eb89323cb08f Hannes Reinecke   2025-02-24  122  	keyref = key_create_or_update(make_key_ref(keyring, true),
+62eb89323cb08f Hannes Reinecke   2025-02-24  123  				"psk", identity, data, data_len,
+62eb89323cb08f Hannes Reinecke   2025-02-24  124  				keyperm, KEY_ALLOC_NOT_IN_QUOTA |
+62eb89323cb08f Hannes Reinecke   2025-02-24  125  				      KEY_ALLOC_BUILT_IN |
+62eb89323cb08f Hannes Reinecke   2025-02-24  126  				      KEY_ALLOC_BYPASS_RESTRICTION);
+62eb89323cb08f Hannes Reinecke   2025-02-24  127  	if (IS_ERR(keyref)) {
+62eb89323cb08f Hannes Reinecke   2025-02-24  128  		pr_debug("refresh tls psk '%s' failed, error %ld\n",
+62eb89323cb08f Hannes Reinecke   2025-02-24  129  			 identity, PTR_ERR(keyref));
+62eb89323cb08f Hannes Reinecke   2025-02-24  130  		kfree(identity);
+62eb89323cb08f Hannes Reinecke   2025-02-24  131  		return ERR_PTR(-ENOKEY);
+62eb89323cb08f Hannes Reinecke   2025-02-24  132  	}
+62eb89323cb08f Hannes Reinecke   2025-02-24  133  	kfree(identity);
+62eb89323cb08f Hannes Reinecke   2025-02-24  134  	/*
+62eb89323cb08f Hannes Reinecke   2025-02-24  135  	 * Set the default timeout to 1 hour
+62eb89323cb08f Hannes Reinecke   2025-02-24  136  	 * as suggested in TP8018.
+62eb89323cb08f Hannes Reinecke   2025-02-24  137  	 */
+62eb89323cb08f Hannes Reinecke   2025-02-24  138  	key = key_ref_to_ptr(keyref);
+62eb89323cb08f Hannes Reinecke   2025-02-24  139  	key_set_timeout(key, 3600);
+62eb89323cb08f Hannes Reinecke   2025-02-24  140  	return key;
+62eb89323cb08f Hannes Reinecke   2025-02-24  141  }
+62eb89323cb08f Hannes Reinecke   2025-02-24  142  EXPORT_SYMBOL_GPL(nvme_tls_psk_refresh);
+62eb89323cb08f Hannes Reinecke   2025-02-24  143  
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  144  /*
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  145   * NVMe PSK priority list
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  146   *
+79559c75332458 Hannes Reinecke   2024-07-22  147   * 'Retained' PSKs (ie 'generated == false') should be preferred to 'generated'
+79559c75332458 Hannes Reinecke   2024-07-22  148   * PSKs, PSKs with hash (psk_ver 1) should be preferred to PSKs without hash
+79559c75332458 Hannes Reinecke   2024-07-22  149   * (psk_ver 0), and SHA-384 should be preferred to SHA-256.
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  150   */
+2abd2c39ada820 Christoph Hellwig 2023-12-26  151  static struct nvme_tls_psk_priority_list {
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  152  	bool generated;
+79559c75332458 Hannes Reinecke   2024-07-22  153  	u8 psk_ver;
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  154  	enum nvme_tcp_tls_cipher cipher;
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  155  } nvme_tls_psk_prio[] = {
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  156  	{ .generated = false,
+79559c75332458 Hannes Reinecke   2024-07-22  157  	  .psk_ver = 1,
+79559c75332458 Hannes Reinecke   2024-07-22  158  	  .cipher = NVME_TCP_TLS_CIPHER_SHA384, },
+79559c75332458 Hannes Reinecke   2024-07-22  159  	{ .generated = false,
+79559c75332458 Hannes Reinecke   2024-07-22  160  	  .psk_ver = 1,
+79559c75332458 Hannes Reinecke   2024-07-22  161  	  .cipher = NVME_TCP_TLS_CIPHER_SHA256, },
+79559c75332458 Hannes Reinecke   2024-07-22  162  	{ .generated = false,
+79559c75332458 Hannes Reinecke   2024-07-22  163  	  .psk_ver = 0,
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  164  	  .cipher = NVME_TCP_TLS_CIPHER_SHA384, },
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  165  	{ .generated = false,
+79559c75332458 Hannes Reinecke   2024-07-22  166  	  .psk_ver = 0,
+79559c75332458 Hannes Reinecke   2024-07-22  167  	  .cipher = NVME_TCP_TLS_CIPHER_SHA256, },
+79559c75332458 Hannes Reinecke   2024-07-22  168  	{ .generated = true,
+79559c75332458 Hannes Reinecke   2024-07-22  169  	  .psk_ver = 1,
+79559c75332458 Hannes Reinecke   2024-07-22  170  	  .cipher = NVME_TCP_TLS_CIPHER_SHA384, },
+79559c75332458 Hannes Reinecke   2024-07-22  171  	{ .generated = true,
+79559c75332458 Hannes Reinecke   2024-07-22  172  	  .psk_ver = 1,
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  173  	  .cipher = NVME_TCP_TLS_CIPHER_SHA256, },
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  174  	{ .generated = true,
+79559c75332458 Hannes Reinecke   2024-07-22  175  	  .psk_ver = 0,
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  176  	  .cipher = NVME_TCP_TLS_CIPHER_SHA384, },
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  177  	{ .generated = true,
+79559c75332458 Hannes Reinecke   2024-07-22  178  	  .psk_ver = 0,
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  179  	  .cipher = NVME_TCP_TLS_CIPHER_SHA256, },
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  180  };
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  181  
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  182  /*
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  183   * nvme_tls_psk_default - Return the preferred PSK to use for TLS ClientHello
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  184   */
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  185  key_serial_t nvme_tls_psk_default(struct key *keyring,
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  186  		      const char *hostnqn, const char *subnqn)
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  187  {
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  188  	struct key *tls_key;
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  189  	key_serial_t tls_key_id;
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  190  	int prio;
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  191  
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  192  	for (prio = 0; prio < ARRAY_SIZE(nvme_tls_psk_prio); prio++) {
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  193  		bool generated = nvme_tls_psk_prio[prio].generated;
+79559c75332458 Hannes Reinecke   2024-07-22  194  		u8 ver = nvme_tls_psk_prio[prio].psk_ver;
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  195  		enum nvme_tcp_tls_cipher cipher = nvme_tls_psk_prio[prio].cipher;
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  196  
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  197  		tls_key = nvme_tls_psk_lookup(keyring, hostnqn, subnqn,
+79559c75332458 Hannes Reinecke   2024-07-22  198  					      cipher, ver, generated);
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  199  		if (!IS_ERR(tls_key)) {
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  200  			tls_key_id = tls_key->serial;
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  201  			key_put(tls_key);
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  202  			return tls_key_id;
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  203  		}
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  204  	}
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  205  	return 0;
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  206  }
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  207  EXPORT_SYMBOL_GPL(nvme_tls_psk_default);
+501cc6f4aca8dc Hannes Reinecke   2023-08-24  208  
+706add13676da7 Hannes Reinecke   2023-10-26  209  static int __init nvme_keyring_init(void)
+9d77eb52778499 Hannes Reinecke   2023-08-24  210  {
+9d77eb52778499 Hannes Reinecke   2023-08-24  211  	nvme_keyring = keyring_alloc(".nvme",
+9d77eb52778499 Hannes Reinecke   2023-08-24  212  				     GLOBAL_ROOT_UID, GLOBAL_ROOT_GID,
+9d77eb52778499 Hannes Reinecke   2023-08-24 @213  				     current_cred(),
+9d77eb52778499 Hannes Reinecke   2023-08-24  214  				     (KEY_POS_ALL & ~KEY_POS_SETATTR) |
+9d77eb52778499 Hannes Reinecke   2023-08-24  215  				     (KEY_USR_ALL & ~KEY_USR_SETATTR),
+9d77eb52778499 Hannes Reinecke   2023-08-24  216  				     KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
+31d8f09417ed28 Jarkko Sakkinen   2026-11-29  217  	return PTR_ERR_OR_ZERO(nvme_keyring);
+9d77eb52778499 Hannes Reinecke   2023-08-24  218  }
+9d77eb52778499 Hannes Reinecke   2023-08-24  219  
+
+:::::: The code at line 54 was first introduced by commit
+:::::: 3bac969b16b7bc304ba56d030847920fc7073a91 nvme-keyring: define a 'psk' keytype
+
+:::::: TO: Hannes Reinecke <hare@suse.de>
+:::::: CC: Keith Busch <kbusch@kernel.org>
 
 -- 
 0-DAY CI Kernel Test Service
