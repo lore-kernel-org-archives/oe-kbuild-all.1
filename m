@@ -1,90 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795906613;
-	b=ohrLvKjTaAdwFcdqxV5FGmZsFU8ljpcwCJyO3uW6jahfHxNGxF7gEn8SKTnA5/XYYU3k
-	 BSjrQU7ZdG0ltEMwMThubdfcDfPXmczQLVxdidHJCubQOeZ8dtGwoZBArKDbyLJt3iAZr
-	 VHqS1Di5FFMC9Ozfv84suoMmD8mLA0niGy+LdL+r8Q/aVbbKJIMNJp7aRBLpU88X/6Bjr
-	 M3iRWgGa/XGJKZoCUtW2bsXe8M52pTIk8IPLpzpv4++bQdZYQFrY2thKnXFKhP1jKLsa7
-	 tPSkmWgMhWNsMfggk4hX9v2j6cvj1FHr+JRIsTpRtSY9U51tyrCyrgnvXr1BGJq0J/g==
+	t=1795910538;
+	b=wTJqGwjS/UsOfw8qH9eucpNPDS9emVFBPwvNtiwqYjoF9IEyrfh8acfMrGBygQ6u9cKr
+	 JR3TcEABo8dVGu5iXSLuigloFEh5cdp+LG3aexm5mcf5+3IUUGUWPcUORP8GsigZqM/tB
+	 0I3U/RjuFQy0coHw5Qq3cyCXgJRC6BvufEyeWutUZJQa12DpRzuZ4Zu+YB2iAZv1eKlEH
+	 raBemh6IM/jRcAtWWbuRk4DoIUpJl/3H0j3gpY8xlSVI5KkvtrGiQZLHCyRQ/6V3Unv6+
+	 tXD/Z2sdLaxpYcsWxOG9NqBhPqgN9oSFzayoYhBOoJ64vvoYC2lYcFK+wFsE+alGm3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795906613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910538;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=v/odzd9wxUpweFIIm2I7QFrscpAFlbXM1Fa/P+6Nu0g=;
-	b=SmmWvmGQ6fOQtt3+iGcCHq90xwn9noZyij+71rUKs1bRfC+OZTMyksVU3CllxSLvka+I
-	 QmFzFvzVPX8EYPbvZQvaIbkfFsAYhPfw6ANhpmujn8131QG69O/8DG9psV4G1xuOrWP5b
-	 iTFxDjd1Ea126vvnqB9T7AQ48FmP632nuI5+d8qEaw+P7vpFkRS88GWz6VLoAchsQVc6g
-	 kAAGim55ayB4lUqzRwaOj7JL2ik/upcugQun6SKBRswGCYYPE1nZRHScg+3A9d3Ftvw7G
-	 IB/TOhnRy3ZEn0KxqvYvyn/9WH2ieDii5tdtp3ugYZD22IlrMGfdU/UK5CREK7rBL+Q==
+	bh=OFubHepaawuayIuUKgcxbXZajcnbmZkYNCBXiH3SIMU=;
+	b=PEfkBeNbORoZnkaWXVUskDG7UnB6/N0E983UOATKmMHXi5zxJK05ZrVJcNmW1W+n/7MY
+	 p546mXLGu5T8Ny6wCobZyV7dgXbXO9+kOQ59CTF1I6400BreeI5FBhYWuqIba9xTla7im
+	 WblNm3gHojbaDUFMjtvExiLRxdf/xb6zRU//Vc0yxBdgRfy/5/xpkg2T//vPASu+Wfgye
+	 vwiXNS1XoBOhvCeF/UosDwJgJZaS0Ol7fMsLsoBO8kJuhvtGnEEyihCUMK4IcCHwBbNON
+	 stNhXMR8QkyqVcJI82u0NPxXao2HtRdUWT7t2/8N6+63J+QKK/xVd6Dc1qoUqzE3Tfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HOlJR4tL;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mR0gxldF;
 	arc=none smtp.remote-ip=198.175.65.10
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60253606A31C
-	for <oe-kbuild-all@lists.linux.dev>; Sat, 28 Nov 2026 22:56:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60253606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC62606A31C
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 29 Nov 2026 00:02:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDC62606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HOlJR4tL
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mR0gxldF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795906613; x=1827442613;
+  t=1795910536; x=1827446536;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=C+n8XXGTIvWKvZBU0KvcDFj+rn6nVp2ZHpsVEJc1KSo=;
-  b=HOlJR4tLWn/e1k9mKQcqz4BTFCwdsN+VmfBO6OOV2Ej2kgP/MKSUlYas
-   r1CZgVkH+yMVSYOrs/4gWR3Rq6kh6gnUy8mjaiC8OTQZeIaiIOdy3dexq
-   VzImSyitAbi5L+Lp91BhnRYxlysJYC1DU8vg/xGAq7qkh/hl+vwR53Ru+
-   1f0R1yEd4T8+szf3UYTNLRvx/g0TdkA/Lk8HnrNEQsoKBkHGXY6NGu0s2
-   /MI7n5bGCEIVAOZEXHEIKICfsbcJQIXCDIevM5aQb/bsVHKYNYLPtjv18
-   mDrK0fZszjJaFgGQtyjV1vKvjN1JYDLbfAGFh09SGPuZtKEBkRQC89R6r
+  bh=0L6iVDZeKh5lns4E3nc/q6tftzw/UiQV37U9wm98JeY=;
+  b=mR0gxldFOJ3E8r+2TcOnU89FCBV/OFrBcdlUJ/wFCmQe1Ua8AxkkDLma
+   fPmN7oOqsNPhow9iRcb9yA4JUGTxLL5lg7wafxlfQNb64Jl8JVI5sbo/p
+   LeVjcXeyMaBv5lXwZzG/tBVdIYo4O1RufT51RvVRqrL+/uXuknPps9a1y
+   a5DqlKkn0PchhY8BmIKhJPKIGUDqliZi3qfHd15VisU1E37qjQZFX3oWx
+   boifJy3GtcbotvbtPL69ZoQoR32zFQjL8qa/E7MCSeasy7HtemK0KeBuC
+   /QTZhN4/qjsM+dWuE0K3SN6Tcr67YzvMJzEt0dUjIqAVfosAdYsthabi/
    w==;
-X-CSE-ConnectionGUID: PJ478fC3RzS/PkwEi4hmuA==
-X-CSE-MsgGUID: vk9m9i8BQau+ozv8hu8M+w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4698423"
+X-CSE-ConnectionGUID: 9Uitcd7lRFagI6fXvmXmzw==
+X-CSE-MsgGUID: aV33mF33R5+6z8Jh7QzN6w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4700193"
 X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="4698423"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 14:56:53 -0800
-X-CSE-ConnectionGUID: aqu2RMd6Rca7pMaMqpGPdQ==
-X-CSE-MsgGUID: 8oEik9GbRKO7jhoCYaHcGw==
+   d="scan'208";a="4700193"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 16:02:16 -0800
+X-CSE-ConnectionGUID: slIwfL/pTxO21u09PIidVg==
+X-CSE-MsgGUID: exdmiExvQouzIXl0EzsjXQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="12505379"
+   d="scan'208";a="12420715"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa005.jf.intel.com with ESMTP; 28 Nov 2026 14:56:49 -0800
+  by orviesa008.jf.intel.com with ESMTP; 28 Nov 2026 16:02:14 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXRLZ-00000001Y6b-3icE;
-	Sat, 28 Nov 2026 22:56:45 +0000
-Date: Sun, 29 Nov 2026 06:56:21 +0800
+	id 1xXSMt-00000001Y9S-1rTk;
+	Sun, 29 Nov 2026 00:02:11 +0000
+Date: Sun, 29 Nov 2026 08:01:37 +0800
 From: kernel test robot <lkp@intel.com>
-To: Maxime Ripard <mripard@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Jyri Sarha <jyri.sarha@linux.intel.com>,
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Cc: oe-kbuild-all@lists.linux.dev, Devarsh Thakkar <devarsht@ti.com>,
-	dri-devel@lists.freedesktop.org, Maxime Ripard <mripard@kernel.org>
-Subject: Re: [PATCH v10 24/36] drm/atomic_sro: Provide helpers to find the
- refresh rate from a clock
-Message-ID: <20261129063203.AHV3FC7h-lkp@intel.com>
-References: <20261127-drm-state-readout-v10-24-0259582d45a8@kernel.org>
+To: Patrick Delaunay <patrick.delaunay@foss.st.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-pm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH v2 2/7] pmdomain: st: add STM32MP power domain
+Message-ID: <20261129074739.N82dAQss-lkp@intel.com>
+References: <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -96,30 +88,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-drm-state-readout-v10-24-0259582d45a8@kernel.org>
+In-Reply-To: <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
 
-Hi Maxime,
+Hi Patrick,
 
 kernel test robot noticed the following build errors:
 
-[auto build test ERROR on 5ce32a0c94a827ff44ee60898c28060714dcff75]
+[auto build test ERROR on 9437ee8b6cf607e883b36e44bd755968daaebd48]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Maxime-Ripard/drm-bridge-helper-Don-t-unlock-the-connection-mutex-after-a-backoff/20261127-105243
-base:   5ce32a0c94a827ff44ee60898c28060714dcff75
-patch link:    https://lore.kernel.org/r/20261127-drm-state-readout-v10-24-0259582d45a8%40kernel.org
-patch subject: [PATCH v10 24/36] drm/atomic_sro: Provide helpers to find the refresh rate from a clock
-config: x86_64-randconfig-1002-20261128 (https://download.01.org/0day-ci/archive/20261129/20261129063203.AHV3FC7h-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129063203.AHV3FC7h-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Patrick-Delaunay/dt-bindings-power-st-add-STM32MP-PM-domain/20261127-191825
+base:   9437ee8b6cf607e883b36e44bd755968daaebd48
+patch link:    https://lore.kernel.org/r/20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310%40changeid
+patch subject: [PATCH v2 2/7] pmdomain: st: add STM32MP power domain
+config: arc-randconfig-1001-20261128 (https://download.01.org/0day-ci/archive/20261129/20261129074739.N82dAQss-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129074739.N82dAQss-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261129063203.AHV3FC7h-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261129074739.N82dAQss-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+All errors (new ones prefixed by >>):
 
->> ERROR: modpost: drivers/gpu/drm/tests/drm_atomic_state_readout_refresh_test.ko: too long symbol 'drm_atomic_helper_sro_find_refresh_from_clk_with_tolerance'
+   drivers/pmdomain/core.c: In function 'genpd_queue_power_off_work':
+>> drivers/pmdomain/core.c:986:13: error: 'pm_wq' undeclared (first use in this function)
+     queue_work(pm_wq, &genpd->power_off_work);
+                ^~~~~
+   drivers/pmdomain/core.c:986:13: note: each undeclared identifier is reported only once for each function it appears in
+   drivers/pmdomain/core.c: In function 'genpd_dev_pm_qos_notifier':
+>> drivers/pmdomain/core.c:1247:25: error: 'struct dev_pm_info' has no member named 'ignore_children'
+      if (!dev || dev->power.ignore_children)
+                            ^
+   drivers/pmdomain/core.c: In function 'rtpm_status_str':
+>> drivers/pmdomain/core.c:3915:16: error: 'struct dev_pm_info' has no member named 'runtime_error'
+     if (dev->power.runtime_error)
+                   ^
+>> drivers/pmdomain/core.c:3917:21: error: 'struct dev_pm_info' has no member named 'disable_depth'
+     else if (dev->power.disable_depth)
+                        ^
+>> drivers/pmdomain/core.c:3919:21: error: 'struct dev_pm_info' has no member named 'runtime_status'
+     else if (dev->power.runtime_status < ARRAY_SIZE(status_lookup))
+                        ^
+   drivers/pmdomain/core.c:3920:31: error: 'struct dev_pm_info' has no member named 'runtime_status'
+      p = status_lookup[dev->power.runtime_status];
+                                  ^
+--
+   drivers/pmdomain/governor.c: In function 'default_suspend_ok':
+>> drivers/pmdomain/governor.c:90:17: error: 'struct dev_pm_info' has no member named 'ignore_children'
+     if (!dev->power.ignore_children)
+                    ^
+
+Kconfig warnings: (for reference only)
+   WARNING: unmet direct dependencies detected for PM_GENERIC_DOMAINS
+   Depends on [n]: PM [=n]
+   Selected by [y]:
+   - STM32MP_PM_DOMAIN [=y] && (ARCH_STM32 || COMPILE_TEST [=y])
+
+
+vim +/pm_wq +986 drivers/pmdomain/core.c
+
+c8f0ea45169c57 drivers/base/power/domain.c Geert Uytterhoeven 2014-11-10  976  
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  977  /**
+86e12eac1f7f84 drivers/base/power/domain.c Ulf Hansson        2016-12-08  978   * genpd_queue_power_off_work - Queue up the execution of genpd_power_off().
+a3d09c73492e57 drivers/base/power/domain.c Moritz Fischer     2016-01-27  979   * @genpd: PM domain to power off.
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  980   *
+86e12eac1f7f84 drivers/base/power/domain.c Ulf Hansson        2016-12-08  981   * Queue up the execution of genpd_power_off() unless it's already been done
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  982   * before.
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  983   */
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  984  static void genpd_queue_power_off_work(struct generic_pm_domain *genpd)
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  985  {
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02 @986  	queue_work(pm_wq, &genpd->power_off_work);
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  987  }
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  988  
 
 -- 
 0-DAY CI Kernel Test Service
