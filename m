@@ -1,76 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795960640;
-	b=kVm7jhhA7AMk/t8msCvzQnYzqGzjzN6velN6otNXi9lTT6+DV0vZ4jvUK4wNlDiq9bSb
-	 leRepybbzJ7P2QsdTF1IVINwqEJhbBN3/fRs9vAVe/VjwTyDE4EZYwmcpwoYLYNGtLeQV
-	 abcqZrD+/HVfuXqNsjD+toofbopouk8ApVyO6RxgBD6tG3Uq0klWAWD6FF2Nf4TtHU7jt
-	 YcJBE1t5F9xcikZ6iMpaT+xvVS9TTITh/PqfPn1ffXMtA7cy8aZDlCHmZleALVXwKfAzf
-	 pKR+q18GCBmFmvF4n8zuc0uBhlIeUQJzYUAEFCRlXWkymztQBGnKSGaZf+noI+yys/A==
+	t=1795965429;
+	b=LuGQbT6TNcnBpCpY/9Xs2Ks8ft0vfkFSC4abeGiNrC0jfM4sDde0giYiiXs7VQaCtoFC
+	 O9gt+7yRFrahbipDyJlRi8TRmgjOQSna51uW3OFjgxSiBx+BKVHB5AwEb/RCzjbPNhq6o
+	 d979fwoKt36f7/CeY9TH4t9UB8zEmMv22sB3WPDXZdMOrqY4F+LaJpYJ6+ZVUbuJ/Sxc2
+	 TRZGiAtjVlTlHUii0cNRAlF07J3RL1a6iJzG8MmRQz5NenET4BlEi/nxYw+QyXL/6JPQL
+	 XWNjyLZYAB2cIGifcUNE37Ikz4n90r4zrfBRzQ0oU/Gs5n+NQmSLooCX3wTmeThafiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795965429;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=jv7KCOokDq2curZTBo+9jz0MTrP3GlHlr0bPhqWkEps=;
-	b=oaeyZ4EGIVNQ4hjnTDENli9ECz7SVRt8tNcYBR6ByNAIt+Teh1VzrenSKlHSMr4rcllR
-	 /uM+FZ3hTPz7n55nfizCRbnb21RHwuuBkTbpyTtA/BZP+RcPmvZF9uuAK8/+C4LlJVBe9
-	 s64Pe2tAOkr/Wawj3e/ueVZndC2zSc42PhvdZkxc2xHL5g6Lpd089k6kx2MUbYMkmpTX+
-	 t1fIZ3VC6ABhIrZj9jSxzihmEd8m4uI9xLvnaBDoOvIrQsArqGD87n0ZsvRYkLAHYP5TY
-	 8Gab9CiiL8M579LFucUHAsqISWLRlkceF36k9QDpftvFGQ7QSNmDbK5yRH/Wc8GRHNg==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=/NwIHh/0rZrCm6Yb3uNPngpPCWfVOV40uAilEo8b6mg=;
+	b=uhxKdVsJC/wUKQH005qVLHV45Gcv/qhJL8LBYOXKNdvBiVhSdaWd79GWNva6MiA0/x2G
+	 0ybW6tboQGcXnROxvTVXuwhMf1vs9Qop7mXO0ybGCdyUNj7cEbSXleX3tfgJ/JiJuVro4
+	 l01WJXI1bluOIySQlKJ8iLCR/FrbCnBvxuuHwFUypnJeVziljhyThsqUcpdG/GSxLeIWH
+	 zUECwep7dY1xSZzDRLUEN63c3DAc4+tHsldWLr29bemPgP+26EE07WWAwz5zOP+w7EqLZ
+	 ouG0Coaqvb5Ju/FXpg86/Uul0GB0Diwq8I2/IIfWGFxZpJ26jnjZtexbIvMtPzkPfgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jXKjNJBD;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEWeMjD2;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD90606A325
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 29 Nov 2026 13:57:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECD90606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59F0B606A33A
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 29 Nov 2026 15:17:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59F0B606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jXKjNJBD
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEWeMjD2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795960640; x=1827496640;
-  h=date:from:to:cc:subject:message-id;
-  bh=vjS3PSIha23lbSeY04ghjddnJ1SBfZa3edfktL8HpMM=;
-  b=jXKjNJBDfO/GTvCt6YpEzCDvNW04XXy/nEGMywQB0b1P+IaDbFIYDevV
-   dzOVtaDwy6UifeGp1UUz3a7KIshK4xc7K/NAe2uVtj/Gvb1sUhGEk8hUw
-   4WtYS57w9eaVkGFRn1u22IC0x8+Eau8udIaPWeqBXtbfkLHeCq88tExkA
-   ZIDGdRSgu2n0WFK7su3e7hWQuSld2XQIiFGdOPGStnkYItdCGtikS5p7M
-   ZStifkFpGtj7HtBsI8+vz3RloFpfo5rKQe9O9JfkHQcow/jMF1Jr/mYss
-   qlMWzrWuADkQTb7JcfCqNr+Hd1s1qmc5RaMdFTv10rGPhD/CiMj5TvAyC
-   Q==;
-X-CSE-ConnectionGUID: afdTW35iRam9ghhGkhbafA==
-X-CSE-MsgGUID: onx3gCv1T9CyObuld/X6SQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4801649"
-X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="4801649"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 05:57:19 -0800
-X-CSE-ConnectionGUID: 9Dn8qhaBTNecbgWoDMGlUw==
-X-CSE-MsgGUID: /UaGIDknTO+P5lvjMVXS9w==
+  t=1795965427; x=1827501427;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=mNz/8UzKSN5cgwp7OJ21Hu2dU0S03CDF7y7Fpx6dCJk=;
+  b=GEWeMjD2qW5fSi/nryzmqma6x/Ky4juldbOftTH7iEZmGh0L4AaipioW
+   yj7Z/HBIlcFoRuaEeCoGJyX6zsc5vLLIL/3noukruSBtaS/ZNQpaLk0uo
+   TvAYyPz/h6NZvKV9hsjhMssYr5WACwUDzJXxD71GL1pldWi55mwBW4/XU
+   G+AsGnLuBrJT3GibW2ZTbZ7tbqeAzFmMNBzBTDZYkGpt5/OEcs1qqtJkN
+   vZBhnBjLa0CVcFVHe+sl5+s15iMEJ46E9KY6rLFi+DhxB9C+0GcuGtkea
+   NORjdbKICcvnzG1mzkq5jt/8U1ysVpr6B5jj9uXAMR3INV7icydhTr7HP
+   A==;
+X-CSE-ConnectionGUID: 1aURZiChQti9a2EQMnInUg==
+X-CSE-MsgGUID: J8u0czInQVuRlNGLwUwInA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4709894"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4709894"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 07:15:49 -0800
+X-CSE-ConnectionGUID: nwz7+GVmRaaIIuCScthLiQ==
+X-CSE-MsgGUID: 5qQqdSYIS5G/s3LKmNyTQQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="12729803"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 29 Nov 2026 05:57:18 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="13113427"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa009.jf.intel.com with ESMTP; 29 Nov 2026 07:15:45 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXfP1-0000000014U-2e8y;
-	Sun, 29 Nov 2026 13:57:15 +0000
-Date: Sun, 29 Nov 2026 14:56:53 +0100
+	id 1xXgcw-00000001Z6f-0JTN;
+	Sun, 29 Nov 2026 15:15:42 +0000
+Date: Sun, 29 Nov 2026 23:15:09 +0800
 From: kernel test robot <lkp@intel.com>
-To: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [kkdwivedi:reclaim-ext 238/249]
- zswap.c:(.rodata.cst4+0x3c4): undefined reference to `memcg_list_lru_alloc'
-Message-ID: <20261129145019.WrRHv5du-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>,
+	Tobias Schaffner <tobias.schaffner@siemens.com>,
+	Viktor Malik <vmalik@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
+Message-ID: <20261129230741.qz8O6JBC-lkp@intel.com>
+References: <20261126130004.127155-6-gmonaco@redhat.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -79,23 +90,53 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126130004.127155-6-gmonaco@redhat.com>
 
-tree:   https://github.com/kkdwivedi/linux reclaim-ext
-head:   6b721024b59ae84266e5c2b29fd390ba4fa9c362
-commit: d364278c2636a6458ef09d065b1570f4c033e1fb [238/249] mm: Let zswap store a folio in pieces
-config: parisc-randconfig-2000-20261129 (https://download.01.org/0day-ci/archive/20261129/20261129145019.WrRHv5du-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 14.4.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129145019.WrRHv5du-lkp@intel.com/reproduce)
+Hi Gabriele,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Gabriele-Monaco/sched-Add-task-enqueue-dequeue-trace-points/20261126-135947
+base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+patch link:    https://lore.kernel.org/r/20261126130004.127155-6-gmonaco%40redhat.com
+patch subject: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and BPF kfuncs
+config: i386-randconfig-r123-20250410 (https://download.01.org/0day-ci/archive/20261129/20261129230741.qz8O6JBC-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129230741.qz8O6JBC-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261129145019.WrRHv5du-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261129230741.qz8O6JBC-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   hppa-linux-ld: mm/zswap.o: in function `.LC761':
->> zswap.c:(.rodata.cst4+0x3c4): undefined reference to `memcg_list_lru_alloc'
+   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_event_monitor':
+>> kernel/trace/rv/rv_trace.h:324:(.text+0x2d): undefined reference to `__tracepoint_event_monitor'
+>> ld: kernel/trace/rv/rv_trace.h:324:(.text+0x41): undefined reference to `__SCT__tp_func_event_monitor'
+   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_error_monitor':
+>> kernel/trace/rv/rv_trace.h:328:(.text+0x135): undefined reference to `__tracepoint_error_monitor'
+>> ld: kernel/trace/rv/rv_trace.h:328:(.text+0x149): undefined reference to `__SCT__tp_func_error_monitor'
+>> ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x8): undefined reference to `__tracepoint_event_monitor'
+>> ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x14): undefined reference to `__tracepoint_error_monitor'
+
+
+vim +324 kernel/trace/rv/rv_trace.h
+
+   323	
+ > 324	DEFINE_EVENT(event_template_monitor, event_monitor,
+   325		TP_PROTO(const char *mon, const int *id, const char *msg),
+   326		TP_ARGS(mon, id, msg));
+   327	
+ > 328	DEFINE_EVENT(event_template_monitor, error_monitor,
+   329		TP_PROTO(const char *mon, const int *id, const char *msg),
+   330		TP_ARGS(mon, id, msg));
+   331	
 
 -- 
 0-DAY CI Kernel Test Service
