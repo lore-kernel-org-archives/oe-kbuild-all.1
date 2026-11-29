@@ -1,79 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929913;
-	b=c+o9nFo6qAyBG68B/jfZNrLBHTErcW4unv8y8kVY3ElvrARGpySFVLujgfPwaYGpBE4Y
-	 7Gt8b8HX7+Ws1wtUnh5sb2SbbIHvGjzQoThP4oM3QshW69iPdD2tLY20uJrkY02M1r5E6
-	 ufM2Yq7TJXKtRx1AsHBVzZt9kq7y1wO+XP72GWYScp+PRomc64nSfd21W0dltLJ/azuFQ
-	 tZPx33VzPgwO778wif/KDrRaRE2ufwHtDVEQxp+Wn+7WQDl9MXC04PZfQOVMO/bwkThK3
-	 ep02NZ+FmKBJONOoUy21TTfW+ozbWnmLgHK3ZDbncTxygHyc46q8tWsKoJ3bNm/sqCg==
+	t=1795940191;
+	b=asivPs1wI193ymwBHZ+pAUX/+a7wGCuFyP2IQm5q5mbu9kv9uVpowhY1oEaTrVHEI3IU
+	 HbuKUYdTmaMuiMd3WCU4QeqQ7Hlc0vv1eo7LtHbyAfzGkAltG1WjLqVitOqqe7VLnWGMj
+	 S8IGJdug4X5K4ECFX7cUFn2UuXsq/tdNf9oWaaofpQjoI6YRoM4dlCnzvyNXprdA7lWBw
+	 wtvFKBEoMwMG8D6jaBNQu0kB9Yn8URTtf0c8ofSA39C4iK54RX5M+ujz5F3esVeV4izRW
+	 /D/aRu+LjAePWv9zDYxj0lPMb54DAnFS7icCZDY/oGDsRjMObWaYVbLanTem2LRlIvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795940191;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=80lARTAJyCVwuNpMU/MpH5FKwmvS+7HVMgnHcjfxGpQ=;
-	b=kNV1GpDsdczZdi6Ici7o/jfYVm0/sWQYatQzHp9afTtErm1QUKuvYBMgEjRQ8y78arVE
-	 rDwUZV+z2eLtegs1OvnKLJi7TdJJpcLMRdbYU/PHVwSmUGr7w3T9pMxiv/sROF5JesuCR
-	 YRxqDFmTvTrILpcFNdlT661XVjfEwXKxJRiDltH3rN2bOKOrYUz0PPANTghQdWkQtm8l4
-	 R28sKbm3JPGW+Oh9oaTj5DqMHvHuIIDbXizw8yqPGZGTcBczeEsr006yqitu4eAFAPGJq
-	 YqhbOnWu5ZhgN+96jJoFDhQi8N86xG4wVXoqOTOy4qA4bBrjU/ZTYQX7oPaMGS3r8XQ==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=NcHQ0uQSP4WcuxxgnAAG6KB6s3/c5VB/8CtTd5+Ujgg=;
+	b=an7NJ2T6JSWRMkv/oRmiszlbG2mPFWklyExTNnrlbqrciFUhAZ8hx/FN8NSWowb3MPX2
+	 2PT/XiOqcaavX/JMYA6gBLaerMqrNksyjwM0zCy0XBOOuQqmmXEmorNqm4LSEGDWvMP1h
+	 l4IFS5d0Ok6EA5HcSYmLPltqygJIWrUBZBrru50t1YQTb2mRfzSYr5bQZjXi4LuRe4aO7
+	 mGW5SiCZzFmezwspCp+ejwb6FrmKrpkqXgMXeYBtNQYpE4WGdX3USseN4tR6fYshqi86L
+	 +h0mi3cOmtBpyB8lAr+HhFVQ5U4mZFb8J+kn0a2V6c+GXybw0pe1sHR8gWVA7Lb5Vvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MeDz7m+7;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mj7LHmNm;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FBBD606A323
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 29 Nov 2026 05:25:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FBBD606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB37606A31C
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 29 Nov 2026 08:16:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EB37606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MeDz7m+7
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mj7LHmNm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795929911; x=1827465911;
-  h=date:from:to:cc:subject:message-id;
-  bh=OQ4OxSJU1L9781dYnYVX11Lm/n+shrCap0qfELtNyyk=;
-  b=MeDz7m+7bOI910Q04fjcFqykrINx9sRkiK6Vo0UyeOW3E1hC/4x//cLr
-   Cf15o2PyMfD60VLJkWErq2g1o/tKMEAmmnWGlV+dBG3j9wuKJCk3zM/Tv
-   Hr05liTEMTGTqTIJ710GREaqgdZKkyFrMYyCdfbugatJaz1uCjQn9WcVz
-   r7TsgeYtXHwbDssSYOoGADBnpipEtoV0HvtO5zsGx/mqQQdhZE2BJYVCd
-   E70W+Xasc9cBtJGW0WmGVe0wGkHEKNMbSnp2F6duNf3CC5CkHXYDMgxVX
-   lq/RJCQXo1CUHeOmBBYeda2IX0Zy1CrQYcsE3vsVGk0+ULti78VsMf9zk
+  t=1795940191; x=1827476191;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=I7/aWABCnH7qZjsXvUYr/Izp6cPbcZf744nj5u97nAg=;
+  b=Mj7LHmNmRFyjZHOYYf/1r07YIXn8Wxa/6XmYW8aGXqzVP/h0FWkn8Jec
+   ad4QmHPj1p/5syGxiNIlkZIIvxODNdC/ZUD+iV7AyUfyMZuj9d0R54g9d
+   FHAhSa6y8sPeRaoPo+ija5Qe5LiSDDGSo0NNNBJrup5qc6R/z801edf5h
+   8VTO4sP19xCGjt7UuTzRVHbM9IocEjI1W5IvvwDx+T8wFEWQcqGJTMipr
+   jV4FCxhfc2GiLya6mvG4zbxywD9HqJUSPt+ETnuQTAAJJ4FzZDZnaVJrH
+   7b28Qv48rn9dmXkc51TRF2kCckLNESP19dEMJEuIPaBz+21O2FC4MK8/R
    Q==;
-X-CSE-ConnectionGUID: HFZoNO8MRSua7JL/gg7Gzw==
-X-CSE-MsgGUID: zrDjTiBRT9aJRwURswrU2g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4683134"
+X-CSE-ConnectionGUID: qh0QbW1lRSiAQ/Sf9mLh4w==
+X-CSE-MsgGUID: C2291CT9QiqRVBacPoIKIA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4628817"
 X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="4683134"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 21:25:10 -0800
-X-CSE-ConnectionGUID: RJQDCKlIQsuNnoO91TEDIg==
-X-CSE-MsgGUID: Ec4Q2LaCREGlSoAAKmhLcQ==
+   d="scan'208";a="4628817"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 00:16:30 -0800
+X-CSE-ConnectionGUID: H6gM88ypSo+fgMDx5O+OuA==
+X-CSE-MsgGUID: ENnaaZlqRe2WzWm/4mT4AQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="12921665"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 28 Nov 2026 21:25:08 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+   d="scan'208";a="14443066"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa011.fm.intel.com with ESMTP; 29 Nov 2026 00:16:26 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXXPO-000000000wc-1u4R;
-	Sun, 29 Nov 2026 05:25:06 +0000
-Date: Sun, 29 Nov 2026 06:24:42 +0100
+	id 1xXa59-00000001Ye5-0ceo;
+	Sun, 29 Nov 2026 08:16:23 +0000
+Date: Sun, 29 Nov 2026 16:16:03 +0800
 From: kernel test robot <lkp@intel.com>
-To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
- "Bryan O'Donoghue" <bod@kernel.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>
-Subject: [linuxtv-media-pending:next 235/284] ERROR: modpost:
- drivers/media/platform/qcom/camss/qcom-camss.ko: symbol 'clk_set_rate_range'
- undefined!
-Message-ID: <20261129061752.3Cv0RBwL-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Vladimir Bely <vlwwwwww@gmail.com>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	Vladimir Bely <vlwwwwww@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v2] drm/msm/gem: defer shared GPU VM teardown until last
+ VMA user
+Message-ID: <20261129161110.lCqUxpjD-lkp@intel.com>
+References: <20261129011759.1025516-1-vlwwwwww@gmail.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -82,26 +89,105 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129011759.1025516-1-vlwwwwww@gmail.com>
 
-tree:   https://git.linuxtv.org/media-ci/media-pending.git next
-head:   fb8b2c10a588f1384b98280b1c32307da9db4747
-commit: b3c9799138d8b822b49fee12dce25a6a605ffb5c [235/284] media: qcom: camss: share VFE clock sources by the highest rate
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261129/20261129061752.3Cv0RBwL-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129061752.3Cv0RBwL-lkp@intel.com/reproduce)
+Hi Vladimir,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on drm-misc/drm-misc-next]
+[also build test ERROR on linus/master v7.4-rc4 next-20261127]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Vladimir-Bely/drm-msm-gem-defer-shared-GPU-VM-teardown-until-last-VMA-user/20261129-041758
+base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+patch link:    https://lore.kernel.org/r/20261129011759.1025516-1-vlwwwwww%40gmail.com
+patch subject: [PATCH v2] drm/msm/gem: defer shared GPU VM teardown until last VMA user
+config: arc-randconfig-1001-20261129 (https://download.01.org/0day-ci/archive/20261129/20261129161110.lCqUxpjD-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 13.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129161110.lCqUxpjD-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261129061752.3Cv0RBwL-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261129161110.lCqUxpjD-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+All errors (new ones prefixed by >>):
 
-ERROR: modpost: drivers/net/mdio/mdio-cavium.ko: symbol '__delay' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_of_clk_add_hw_provider' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_clk_hw_register' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'of_clk_hw_simple_get' undefined!
->> ERROR: modpost: drivers/media/platform/qcom/camss/qcom-camss.ko: symbol 'clk_set_rate_range' undefined!
+   In file included from include/linux/preempt.h:11,
+                    from include/linux/sched.h:15,
+                    from include/linux/ratelimit.h:6,
+                    from include/linux/dev_printk.h:16,
+                    from include/linux/device.h:15,
+                    from include/linux/dma-mapping.h:5,
+                    from include/linux/dma-map-ops.h:9,
+                    from drivers/gpu/drm/msm/msm_gem.c:7:
+   drivers/gpu/drm/msm/msm_gem.c: In function 'has_vma':
+>> include/linux/cleanup.h:298:9: error: unknown type name 'class_gem_lock_t'; did you mean 'class_read_lock_t'?
+     298 |         class_##_name##_t var __cleanup(class_##_name##_destructor) =   \
+         |         ^~~~~~
+   include/linux/cleanup.h:416:9: note: in expansion of macro 'CLASS'
+     416 |         CLASS(_name, __UNIQUE_ID(guard))
+         |         ^~~~~
+   drivers/gpu/drm/msm/msm_gem.c:59:9: note: in expansion of macro 'guard'
+      59 |         guard(gem_lock)(obj);
+         |         ^~~~~
+>> drivers/gpu/drm/msm/msm_gem.c:59:9: error: cleanup argument not a function
+>> include/linux/cleanup.h:299:17: error: implicit declaration of function 'class_gem_lock_constructor'; did you mean 'class_read_lock_constructor'? [-Werror=implicit-function-declaration]
+     299 |                 class_##_name##_constructor
+         |                 ^~~~~~
+   include/linux/cleanup.h:416:9: note: in expansion of macro 'CLASS'
+     416 |         CLASS(_name, __UNIQUE_ID(guard))
+         |         ^~~~~
+   drivers/gpu/drm/msm/msm_gem.c:59:9: note: in expansion of macro 'guard'
+      59 |         guard(gem_lock)(obj);
+         |         ^~~~~
+   include/linux/compiler.h:165:17: warning: unused variable '__UNIQUE_ID_guard_549' [-Wunused-variable]
+     165 |         __PASTE(__UNIQUE_ID_,                                   \
+         |                 ^~~~~~~~~~~~
+   include/linux/cleanup.h:298:27: note: in definition of macro 'CLASS'
+     298 |         class_##_name##_t var __cleanup(class_##_name##_destructor) =   \
+         |                           ^~~
+   include/linux/compiler_types.h:16:23: note: in expansion of macro '___PASTE'
+      16 | #define __PASTE(a, b) ___PASTE(a, b)
+         |                       ^~~~~~~~
+   include/linux/compiler.h:165:9: note: in expansion of macro '__PASTE'
+     165 |         __PASTE(__UNIQUE_ID_,                                   \
+         |         ^~~~~~~
+   include/linux/cleanup.h:416:22: note: in expansion of macro '__UNIQUE_ID'
+     416 |         CLASS(_name, __UNIQUE_ID(guard))
+         |                      ^~~~~~~~~~~
+   drivers/gpu/drm/msm/msm_gem.c:59:9: note: in expansion of macro 'guard'
+      59 |         guard(gem_lock)(obj);
+         |         ^~~~~
+   cc1: some warnings being treated as errors
+
+
+vim +59 drivers/gpu/drm/msm/msm_gem.c
+
+    51	
+    52	static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm *vm,
+    53				    bool close, const char *reason);
+    54	
+    55	static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
+    56	{
+    57		struct drm_gpuvm_bo *vm_bo;
+    58	
+  > 59		guard(gem_lock)(obj);
+    60	
+    61		drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
+    62			if (vm_bo->vm == vm)
+    63				return true;
+    64		}
+    65	
+    66		return false;
+    67	}
+    68	
 
 -- 
 0-DAY CI Kernel Test Service
