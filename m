@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796000746;
-	b=3ULXvnSEt6MyAegFqM+s1UgbEySOG7+n9+DW/aKDnZ8NvEwP/VI3DecVragiOcCh9gpn
-	 T6T+J1P33WfgAjNSysizLvsgFllEmXcFY5pmF7e1vWOKUcral9Qk4tRZt6uBz6Wo4K9/o
-	 t6SlwTlxsj2oYpSmIOeRzYxTrP07tJ5Nj0mDoUc0x50QIEDEftZ2LyssgtsEg4lziuFI+
-	 pgIlsRzn/KPw4YmlHhCclE0nTinOwpcxcjS/m1ScQcgox2Uv297YZmvHRgJkDrNSPfMIA
-	 Px/k3XeUH4C8grgkyzx2Igng3PcA/FGdLKehXrp/nxrxmAT3p7SN5phYP0joJCO+uHQ==
+	t=1796002788;
+	b=bhEIHSFjqowy6m6F1afHpNSVNDHCGmN7fqszXMEpgyis65EKCioPV9onMZbqGzm6NWl7
+	 /oN0mk22BUhu8TrfWRoIsI3QAohdpinxFYbAH0cxkBIG4jgyZ2nsv34s7BuvUyl3w7CQx
+	 Hr30UkllaN7iE9eQi8L38UMCFBn1qZ9s5b7VhgUjjiU6dIkpoeNF3gVbkA4/+8EwBNbz4
+	 0SANRXWymI/w/yQu4AVR5QYPd8FIAmIBhl9Rn30v+I3XlszmtUW1yVCR7UDsDVqtQLPdv
+	 fN22xptM+Vt66otxVtwbTwXg1wY1lJWulfsV+8dpJo48Sdm0AmOlFGXWWykdodBc0GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796000746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002788;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=LXppZzmpwISW+1jNx+fJ6zNUUg3qWrmRgaX8H+Jp0HM=;
-	b=EHZ9TUeK4dn4DdBHw634X5MxusDHm5DEDkhQmGS84eFaRMC7xH1Yx6x7iRI2kDeT+UL6
-	 GiBZVZtwXAXApJH2KwQWJoDq31Rzd9CAQKHFKfjb7ePmOH76W7i+NEeK26eLbfx+Ttozp
-	 DwVO5JlKC6KC6K3nk0mSolvWwk/q5hglHyGTMUjC4F/uzC3E/M8oSOu5kZSQLK15Eb1o2
-	 9pH8Ej7LE+r6LpcaYaKIkJv7ePOk097++8MW6/V+/ZffZvNDO2n1MVUlYnYPVJYVjFJf1
-	 TtERi9w1ZF9gB+bROCxfy5/+NhVIAV3zuwoDNWhYdSYUjgDGFWVF+C7QSdC/sfFpLOw==
+	bh=lhppVCfZv4U7kSsGiXB5Ycf1pL+nnnuuOC36LaxA2JY=;
+	b=BP2MXSy4ZQq/VKU27l/YuN6SbIi/L4IvJ4FOgEUtvL64Y1i9EbsW5jL7N4XNo156SJaG
+	 BFGz2Q9P85Qy7R5HuihM5wxO8jimRvT0aXOkrTp4p27kB/9SkW0At0Afb67YnNf0Ocefe
+	 bfYTIcyVQ3y5ojCbG8j/8QZkQlHqNMhM7XyjVJeM8vV8X7autb1fmu+xbmbQs+qeQIYPD
+	 3iErVj53aZh0x6NvVrI9YyCKHbChlpKsDfR1g2YLp7DEdGAIfjYDTcdhuey8AtUdJtJ4u
+	 ZGLzvutG0iDCcsHkV3VExK0m6tb9Qkd/F6nb33SRFLLw0Wub851iH1/tUn7i+TRL5KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dCXR71hn;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DAsVGFQK;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A746606A31C;
-	Mon, 30 Nov 2026 01:05:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A746606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB41606A325
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 01:39:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DB41606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dCXR71hn
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DAsVGFQK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796000745; x=1827536745;
+  t=1796002787; x=1827538787;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=riUZFWjxImRt9DWRtjHHAazZM8MdYtQO+cBp8ufV1OI=;
-  b=dCXR71hnbeZJj3WRilelFKUIVQK4FdBx4BsJDqqGqj/7J1QNh0wP+kz3
-   bSQRx2/wKEbAePdQmRX3oLHCu2R4i5PhSUBdagwXnrCwwiY8hiEXiOrFY
-   2Uk/68EAwZd3QVrTeilZUVX9XNG3CH2oy7JObk9IcejMHa9xkANZpIYeR
-   yV+SpWtT1+RjUqDJ4euc4GJwk5E1AB5rbvtH3/QEJwv5KorKHeNv/iALN
-   N+u/FbHX1dT0bC9MLzO6XYK3YB2e6YJvP9rDDGiewszL3djpRBbdTxRLF
-   SZOBM5HklM49HOEnJX7FP3na4LmPeqjDJalGz4Ziw5gsBKhUz8fqQwmZc
-   g==;
-X-CSE-ConnectionGUID: 0pSv2YYxRESJYJiAy12Oag==
-X-CSE-MsgGUID: ciAtl5vxTcW6Q/vOBB82Dg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4816848"
+  bh=PCbIw8pmKmn9nml2AxwK1elXKvMVCqafjeYNDxkHo98=;
+  b=DAsVGFQKi3Lpx8NYV9kqFsi/wl3p+VvYyYMm/fLQ75L7zJUWjGKRWNHw
+   fPIbzDGSIlmWGaMb+9nmvdie5BtNVQJVY7mMppP59dEs1jjwUVhOzPOW1
+   KmG4fmCeE9Bq+mmWSAUNNL044gk8+0fh03yV8EmGeErVXpK/5ylh6LJMU
+   woNYs9RJN5rQbsF5heTlzE8jvND27OaG+SjFd/uIoU8E3XVoPKcWpvuYk
+   3w20RKa3k7nOECQ8iZKsnbxzXU5N0g5i9uN5ywofSxCSykahhUhcnupem
+   9m5dkF8d5MXpSc/YsHCmZBC+gfb4uCd0yDlxqC0T+Km0JkWQvOgmgC9bD
+   w==;
+X-CSE-ConnectionGUID: bIX/FmaGRkS1ZOZ/mQHVYw==
+X-CSE-MsgGUID: ETfkxUrVSfyznooZ/1xt8Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4730380"
 X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4816848"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 17:05:45 -0800
-X-CSE-ConnectionGUID: FY693HxNRESx2Ck3LubYqA==
-X-CSE-MsgGUID: 9mwDNUCkTgaAP8g+k6A3KQ==
+   d="scan'208";a="4730380"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 17:39:46 -0800
+X-CSE-ConnectionGUID: wFfhI1MpTdeVeCA/9QaZPg==
+X-CSE-MsgGUID: 6UuWrgSQTgaiCDG8xDAHZg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12974101"
+   d="scan'208";a="14562484"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa001.jf.intel.com with ESMTP; 29 Nov 2026 17:05:40 -0800
+  by fmviesa011.fm.intel.com with ESMTP; 29 Nov 2026 17:39:41 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXppp-00000001ZlJ-03Lq;
-	Mon, 30 Nov 2026 01:05:37 +0000
-Date: Mon, 30 Nov 2026 09:05:01 +0800
+	id 1xXqMk-00000001Znt-2n67;
+	Mon, 30 Nov 2026 01:39:38 +0000
+Date: Mon, 30 Nov 2026 09:38:42 +0800
 From: kernel test robot <lkp@intel.com>
 To: Marek Vasut <marek.vasut+renesas@mailbox.org>,
 	linux-phy@lists.infradead.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Thanh Quan <thanh.quan.xn@renesas.com>,
+Cc: oe-kbuild-all@lists.linux.dev, Thanh Quan <thanh.quan.xn@renesas.com>,
 	Phong Hoang <phong.hoang.wz@renesas.com>,
 	Hai Pham <hai.pham.ud@renesas.com>,
 	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
@@ -91,7 +90,7 @@ Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
 	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org
 Subject: Re: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY
  driver for R-Car X5H
-Message-ID: <20261130085824.jctLCHNP-lkp@intel.com>
+Message-ID: <20261130092534.wxcEPXfE-lkp@intel.com>
 References: <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -120,69 +119,119 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Marek-Vasut/phy-renesas-A
 base:   https://git.kernel.org/pub/scm/linux/kernel/git/phy/linux-phy.git next
 patch link:    https://lore.kernel.org/r/20261129173739.282027-2-marek.vasut%2Brenesas%40mailbox.org
 patch subject: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY driver for R-Car X5H
-config: s390-allmodconfig (https://download.01.org/0day-ci/archive/20261130/20261130085824.jctLCHNP-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 04597ff5c4eda9d66da39a536aa26a7bab2fb2dd)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130085824.jctLCHNP-lkp@intel.com/reproduce)
+config: sparc-randconfig-1001-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130092534.wxcEPXfE-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130092534.wxcEPXfE-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130085824.jctLCHNP-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130092534.wxcEPXfE-lkp@intel.com/
 
 All warnings (new ones prefixed by >>):
 
->> drivers/phy/renesas/phy-rcar-gen5-mpphy.c:455:13: warning: variable 'tx_ack' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
-     455 |         } else if (priv->num_lanes[phy->id] == 8) {
-         |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/phy/renesas/phy-rcar-gen5-mpphy.c:466:11: note: uninitialized use occurs here
-     466 |         return !(tx_ack & BIT(9)) && !(rx_ack & BIT(1));
-         |                  ^~~~~~
-   drivers/phy/renesas/phy-rcar-gen5-mpphy.c:455:9: note: remove the 'if' if its condition is always true
-     455 |         } else if (priv->num_lanes[phy->id] == 8) {
-         |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/phy/renesas/phy-rcar-gen5-mpphy.c:445:20: note: initialize the variable 'tx_ack' to silence this warning
-     445 |         u32 rx_ack, tx_ack;
-         |                           ^
-         |                            = 0
-   drivers/phy/renesas/phy-rcar-gen5-mpphy.c:584:12: warning: unused function 'mp_phy_suspend' [-Wunused-function]
-     584 | static int mp_phy_suspend(struct device *dev)
-         |            ^~~~~~~~~~~~~~
-   drivers/phy/renesas/phy-rcar-gen5-mpphy.c:635:12: warning: unused function 'mp_phy_resume' [-Wunused-function]
+>> drivers/phy/renesas/phy-rcar-gen5-mpphy.c:635:12: warning: 'mp_phy_resume' defined but not used [-Wunused-function]
      635 | static int mp_phy_resume(struct device *dev)
          |            ^~~~~~~~~~~~~
-   3 warnings generated.
+>> drivers/phy/renesas/phy-rcar-gen5-mpphy.c:584:12: warning: 'mp_phy_suspend' defined but not used [-Wunused-function]
+     584 | static int mp_phy_suspend(struct device *dev)
+         |            ^~~~~~~~~~~~~~
 
 
-vim +455 drivers/phy/renesas/phy-rcar-gen5-mpphy.c
+vim +/mp_phy_resume +635 drivers/phy/renesas/phy-rcar-gen5-mpphy.c
 
-   441	
-   442	static int mp_phy_read_poll_pcie4(struct phy *phy)
-   443	{
-   444		struct mp_phy_priv *priv = phy_get_drvdata(phy);
-   445		u32 rx_ack, tx_ack;
-   446	
-   447		if (priv->num_lanes[phy->id] == 2) {
-   448			tx_ack = readl(priv->base + MPPHY_PXTXREQ(2 * phy->id));
-   449			rx_ack = readl(priv->base + MPPHY_PXRXREQ1(2 * phy->id));
-   450		} else if (priv->num_lanes[phy->id] == 4) {
-   451			tx_ack = readl(priv->base + MPPHY_PXTXREQ(2 * phy->id)) &
-   452				 readl(priv->base + MPPHY_PXTXREQ((2 * phy->id) + 1));
-   453			rx_ack = readl(priv->base + MPPHY_PXRXREQ1(2 * phy->id)) &
-   454				 readl(priv->base + MPPHY_PXRXREQ1((2 * phy->id) + 1));
- > 455		} else if (priv->num_lanes[phy->id] == 8) {
-   456			tx_ack = readl(priv->base + MPPHY_PXTXREQ(0)) &
-   457				 readl(priv->base + MPPHY_PXTXREQ(1)) &
-   458				 readl(priv->base + MPPHY_PXTXREQ(2)) &
-   459				 readl(priv->base + MPPHY_PXTXREQ(3));
-   460			rx_ack = readl(priv->base + MPPHY_PXRXREQ1(0)) &
-   461				 readl(priv->base + MPPHY_PXRXREQ1(1)) &
-   462				 readl(priv->base + MPPHY_PXRXREQ1(2)) &
-   463				 readl(priv->base + MPPHY_PXRXREQ1(3));
-   464		}
-   465	
-   466		return !(tx_ack & BIT(9)) && !(rx_ack & BIT(1));
-   467	}
-   468	
+   583	
+ > 584	static int mp_phy_suspend(struct device *dev)
+   585	{
+   586		struct mp_phy_priv *priv = dev_get_drvdata(dev);
+   587		int i, ret;
+   588	
+   589		for (i = 0; i < MPPHY_NUM_CHANNELS; i++)
+   590			priv->chan[i].initialized = false;
+   591	
+   592		ret = reset_control_bulk_assert(ARRAY_SIZE(priv->reset_phy), priv->reset_phy);
+   593		if (ret)
+   594			return dev_err_probe(dev, ret, "Failed to assert PHY resets\n");
+   595	
+   596		clk_bulk_disable_unprepare(priv->num_clks, priv->clk_phy);
+   597	
+   598		return 0;
+   599	}
+   600	
+   601	static int mp_phy_suspend_late(struct device *dev)
+   602	{
+   603		struct mp_phy_priv *priv = dev_get_drvdata(dev);
+   604		int ret;
+   605	
+   606		ret = pm_runtime_force_suspend(dev);
+   607		if (ret)
+   608			return dev_err_probe(dev, ret, "Failed to force suspend\n");
+   609	
+   610		ret = reset_control_assert(priv->reset_core);
+   611		if (ret)
+   612			return dev_err_probe(dev, ret, "Failed to assert PHY core reset\n");
+   613	
+   614		clk_disable_unprepare(priv->clk_core);
+   615	
+   616		return 0;
+   617	}
+   618	
+   619	static int mp_phy_resume_early(struct device *dev)
+   620	{
+   621		struct mp_phy_priv *priv = dev_get_drvdata(dev);
+   622		int ret;
+   623	
+   624		ret = clk_prepare_enable(priv->clk_core);
+   625		if (ret)
+   626			return dev_err_probe(dev, ret, "Failed to enable PHY core clock\n");
+   627	
+   628		ret = reset_control_reset(priv->reset_core);
+   629		if (ret)
+   630			return dev_err_probe(dev, ret, "Failed to deassert PHY core reset\n");
+   631	
+   632		return pm_runtime_force_resume(dev);
+   633	}
+   634	
+ > 635	static int mp_phy_resume(struct device *dev)
+   636	{
+   637		struct mp_phy_priv *priv = dev_get_drvdata(dev);
+   638		int i, ret;
+   639	
+   640		ret = clk_bulk_prepare_enable(priv->num_clks, priv->clk_phy);
+   641		if (ret)
+   642			return dev_err_probe(dev, ret, "Failed to enable PHY clocks\n");
+   643	
+   644		ret = reset_control_bulk_reset(ARRAY_SIZE(priv->reset_phy), priv->reset_phy);
+   645		if (ret)
+   646			return dev_err_probe(dev, ret, "Failed to deassert PHY resets\n");
+   647	
+   648		/* Reload configuration */
+   649		regmap_set_bits(priv->map, MPPHY_CMNCNT1, priv->cmncnt[0]);
+   650		regmap_write(priv->map, MPPHY_CMNCNT2, priv->cmncnt[1]);
+   651	
+   652		for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
+   653			regmap_set_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
+   654			regmap_write(priv->map, MPPHY_PXSRAMCNT(i), priv->sramcnt[i]);
+   655	
+   656			if (priv->write_cntxt1 & BIT(i)) {
+   657				regmap_write(priv->map, MPPHY_CHAN_BASE(i) + 0x10c, 0xff0ff);
+   658				regmap_write(priv->map, MPPHY_PXCNTXT1(i), 0x180023);
+   659			}
+   660	
+   661			regmap_clear_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
+   662		}
+   663	
+   664		regmap_clear_bits(priv->map, MPPHY_PCS0REG1, MPPHY_PCS0REG1_VAL);
+   665		/*
+   666		 * Release only the PCIe PHYs here. Ethernet PCS released while its
+   667		 * PHY is still not initialized blocks the PCIe40 rate change (link
+   668		 * stuck at Gen1).
+   669		 */
+   670		regmap_clear_bits(priv->map, MPPHY_PCS0REG5, priv->pcs0reg5_mask);
+   671	
+   672		return 0;
+   673	}
+   674	
 
 -- 
 0-DAY CI Kernel Test Service
