@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056376;
-	b=t4KEbOZRBfZTDKYPvzzBapvWbaNhoWOFfJ31qwL/o8DERl7r9NH0+j5Eotua7lbK13tC
-	 w3MyTTdh9jzK68ZYEZ8oqeY4DWcVeLBNz2Ruh2eyHPOgkWIsqyT9fbYNpyZL57A4KjaRX
-	 JxkoVqX4c479etnDRFpwS7BYzZxrCDR1YlYJ8acIXVBdWM2knHw5whmV6VP4aUmYsJURd
-	 uxyMQ2iui15YS1r04kGMBxhQOlAFBAhnyT3wASCfcEEpYoVOw0GpPVHk2ocbxtmIRjP2a
-	 8kqmkKViTDGsl/BmkMTK/+kTSeg4K/71LJtmfdzyKrcNiljaMIwqpwkP1wfcKpstyFA==
+	t=1796057096;
+	b=QPEZz6/Ck/5waEkFzxpDTgyxaFNHtVejp8yCsJCJnXvXK//ZOX/m94fmyCn6OXQOnn+o
+	 y0p6Wyl5v6UO9E86v+zoKEm/DugkbPotY+UKhXiBGzjHmDTr8sUyCkoOZM6g4ixVLLzDd
+	 e4emCTbowB7HM2ew6oLuN9gziGl+lHmwC26eEFpeCuZSjeLe5eUx5LPOQZ+kPeoCKVYgr
+	 bzFqt14SNSQSCKGuHPAwAslLeSwhOrwEiMKDwuDXLNGX6MMFa35JzUhu6JJjFcnUaw0xT
+	 XFRR4CE37dCG6G/ZuFqZuCs+G1x6E5qC7lzv6L9UUhmUQ5pEp+tr5Kn2WPI5O3qhYWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057096;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=PBmYLbV+XT1rBUQpcyRq3uxJUPWDGLEtH2Oub3+kmRs=;
-	b=y95EAXhNi8NaVfOg3nEu+IQEc8LVg5HMBH+OeZPJG4xOJ+6Vbw8YD04spd+ltIKWBejH
-	 2XkDDQNiKwkGYKPkhrnA/GM/El5LiJApSY/b5yfl/xCmmODktREdsESva3SRl4sUv+kwN
-	 eUa+dZu608bi1sJopJeIgOPeoGrMWnsHHWaNoe2UZi0wH2KqIUB5KEXCe0MRfwAeJXE/0
-	 nEGlUE4JzEJrjhkiWnBsH52uOC7JkLzDVpqKydvWLv0suNegvKfqMi1DyWr3xLN0hSr8f
-	 fsYfrNCpMj0pKFWakXYxg9j6X+zAoel3i/PloAXzSzytisULKCUKMjPUqUgqryWbDMQ==
+	bh=vtNT9bP9sB8rOqk15C7t1PHi+XbNGK2leRSnfBzZ5l8=;
+	b=dewlyJxSKULpUQgfv7AUU3oY8YAIolFpjpwU32ngSXh7pE/Ic4JKQViag289BYuVJmwE
+	 gn/mLxjqW4Vg5K4QoCSIWm3jjKH5mqvGs/c6XPU1XOMJimoxda7vrE+wxzOPmTimV8lsp
+	 rU63p+rRdmC3Sfwpben6gIHc+mYzI3tVSz0I3h1QUaevxSDvPG1m4KLrN5FwtmLh3Y4I3
+	 UC9K7S43UKWeLQkLNGI7YbFBNl38moLZF/SzEI/1cWRGKb/1Mx8Y5zegKHH7qxGPBa1u+
+	 gp7/B9SWLuUP20YKot3jeV6iK51ST5B/evQ2L+xwLyuD1V0qEYF/1mWzl12vkXIf4wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Fm/XQX1S";
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wmvcg+QA;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF706606A31C
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 16:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF706606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406E0606A31C;
+	Mon, 30 Nov 2026 16:44:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 406E0606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fm/XQX1S
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wmvcg+QA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796056376; x=1827592376;
+  t=1796057096; x=1827593096;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=PBmYLbV+XT1rBUQpcyRq3uxJUPWDGLEtH2Oub3+kmRs=;
-  b=Fm/XQX1SR3tbNqp5wPnBbez8scQ4fuOOQPzjqALw2dOqUBP7KhYn1hZ2
-   /mCXG/nYvV1TIOom/0I69KK4ZKUq77aJw0cGoS9zGciDBG8UIWVvc2Rsu
-   jzuK1HuixaRmeVVePqqFg7OyiMB6R6dwvkrfNQz+McoLZ5DVp30ciJR/V
-   qPYtwHyo6eu5kRO6BEL7DNbpIC7lQlTsqyHHDX/kPyk5Wncyt9GL6K2cP
-   orU9+RCFyQEFnBnpSHBuRZO/229dn9z4L2ALgCa4GzWol5H203ryD1vPk
-   hjc3TytAWmuvv4SzVoP3fPME8OE6fUXOefS8dEqweI47wpTLXxN2DtLpe
-   g==;
-X-CSE-ConnectionGUID: TItKOOLgS5uqekCAKxn53Q==
-X-CSE-MsgGUID: IrQq52t2SzGXsqSuinUzwQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4777135"
+  bh=vtNT9bP9sB8rOqk15C7t1PHi+XbNGK2leRSnfBzZ5l8=;
+  b=Wmvcg+QAbvGRwPjcAiskcXwdeYcTu+zjbzKVys8xUcgp0BRavY+FfW1Z
+   lcopqAlA4wD7WyCah8MP8b0F8788pFWpNGHxJSing8QvLlhxUXObn5hKj
+   4imVOblURJuNmkeNGnXNAkTUulNfTTUN9hnP7D7NM4kMHx8P9Tj9oqedt
+   CdLWNScxr49kSAntwbhV7VIHXCLDZh41qpMltlHNHrZIM2zuaDdZO0yeT
+   fF33Lu6NnmNjlS8SIKd8zpXzKXrrGGG5lvCVHxuQ/fjqUvoVVfeOK1h+Q
+   9BbIv8OEcJx6AiC6s6ZdByyKCj2QYxhEyQ3T47robGftc52mnPdGr2nXb
+   w==;
+X-CSE-ConnectionGUID: pdl3tvy1SRq4ZVGKh/iLEw==
+X-CSE-MsgGUID: g2B5gnQTTWSpa36JTYrbEg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4957280"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4777135"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:32:55 -0800
-X-CSE-ConnectionGUID: 4lxTcy2VSlCaeSSN8XSWNQ==
-X-CSE-MsgGUID: uweVMIGlQa2LhmJh67tJFA==
+   d="scan'208";a="4957280"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:44:56 -0800
+X-CSE-ConnectionGUID: gQLSs4O+SoyIzn+P7vxmFg==
+X-CSE-MsgGUID: htaJzGQPTHiBCxASZzcegw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="12964140"
+   d="scan'208";a="13358644"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa004.fm.intel.com with ESMTP; 30 Nov 2026 08:32:52 -0800
+  by orviesa009.jf.intel.com with ESMTP; 30 Nov 2026 08:44:53 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xY4J7-00000001b9F-16zl;
-	Mon, 30 Nov 2026 16:32:49 +0000
-Date: Tue, 1 Dec 2026 00:32:41 +0800
+	id 1xY4Uk-00000001bAP-0xn5;
+	Mon, 30 Nov 2026 16:44:50 +0000
+Date: Tue, 1 Dec 2026 00:44:21 +0800
 From: kernel test robot <lkp@intel.com>
 To: Edward Adam Davis <eadavis@sina.com>,
 	syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
-Cc: oe-kbuild-all@lists.linux.dev, djwong@kernel.org, jack@suse.cz,
-	krisman@kernel.org, linux-ext4@vger.kernel.org,
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, djwong@kernel.org,
+	jack@suse.cz, krisman@kernel.org, linux-ext4@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
 	syzkaller-bugs@googlegroups.com, tytso@mit.edu
 Subject: Re: [PATCH] ext4: Add validity checks for the casefold feature
-Message-ID: <20261201001916.FMgZboPW-lkp@intel.com>
+Message-ID: <20261201003713.BSu5NSdv-lkp@intel.com>
 References: <20261130110526.116017-1-eadavis@sina.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -103,21 +103,21 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Edward-Adam-Davis/ext4-Ad
 base:   https://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4.git dev
 patch link:    https://lore.kernel.org/r/20261130110526.116017-1-eadavis%40sina.com
 patch subject: [PATCH] ext4: Add validity checks for the casefold feature
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261201/20261201001916.FMgZboPW-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201001916.FMgZboPW-lkp@intel.com/reproduce)
+config: um-x86_64_defconfig (https://download.01.org/0day-ci/archive/20261201/20261201003713.BSu5NSdv-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ed93dc8f7a98c7dfdbf6f203bf72e6e9a82cde3e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201003713.BSu5NSdv-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261201001916.FMgZboPW-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261201003713.BSu5NSdv-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   fs/ext4/ioctl.c: In function 'ext4_validate_tune_sb_params':
->> fs/ext4/ioctl.c:1470:25: error: 'struct super_block' has no member named 's_encoding'
+>> fs/ext4/ioctl.c:1470:13: error: no member named 's_encoding' in 'struct super_block'
     1470 |                      !sb->s_encoding))
-         |                         ^~
+         |                       ~~  ^
+   1 error generated.
 
 
 vim +1470 fs/ext4/ioctl.c
