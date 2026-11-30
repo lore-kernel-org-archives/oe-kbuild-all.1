@@ -1,77 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796018809;
-	b=Ibr9tVZTmG1WumuVcDdSPoN67I5i1uWnkNn89sVAEAacFHNto+Mn3xzWXol3qluR0Em6
-	 YNDWD2xNTMMEdB04Ms3FB/sNpmAh52PPVn5xWWRs9KFwokcDSpU0tCClXsqrIi1TZehXG
-	 3mtiNapl2UsDYqOnlLVXBx36okHrOFEVz3SybC+DQuunXIjcHZ4N5oVafum3aezvT57lk
-	 rWIi8gv58fY1m7d37dSjY635BE+9AfgA3ryjRqQmckG3ABfEf9pxmg0jpuiXc+txJhXAp
-	 Lu/5fYR3soNbP9kH0Xpm6bjJ7VHohxBfVIlldmw8M8q81s55qhBA2fBV+xAS/s++eyg==
+	t=1796022226;
+	b=LTV9vml9FnujrkM0MN+e1imP7yWQkY1J5Y2O7Pq6qz03D+GcuMW4L7r06zkJl4gKGO68
+	 m5EEo7+qz8Qof6QjmAw2/zubw75Ow7RqZShZBLQiQkwIP8Zn0wEgLmgNmwBjP0jUeF4D2
+	 e5PLweeUz/zgfMiOwId2GJtR0rTSLLHdCB4ck6N1n3CbOC8RCho44c2HtyV7exrDrp8+H
+	 IU11psjxjUuNnOAN+2gDCCBGUgqXuRKMpA8pQuhfr3bUQg89z4a9CB6+1wMfOf1/IqFkY
+	 smarDD4jZhZtnwUwtG/0/J+7gWp1TEMOWiOwbKaYC/3Y3+D194d/EnRHRHd/o8jW5TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796018809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022226;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=DWPnKIGNVR53lw4KmAwkcH1AIOIPXk6+0QTrWMRT9K8=;
-	b=5m/Z+9H6+MbotZ6GIL/fG+TdFWYFmAvGy8h1h7FhheAZmER37RUDfs6C+C8zsm2EifZz
-	 0LIXIEYxGJ0O/4zOZbUYL7Y6RDZIStvj68ObfIpPBtUW7bdKFo0H+3UYEmduzhNJPpjr4
-	 EorInG0HeyvYj5wEOiaPYJyAY1HIb7Q4WoqkED7KSotJAqZecRrQZnJG2rQsf6TzQnQ6U
-	 6f/aFTg5FA6H6viYmor6eTnpSnixPoPqrGaGv1/qavaQ+1XIM7C86Tph+SLpH/+jgkiTC
-	 Fb45nsniiILKqutojLHfpvAgxI9Q8hlNE3ywsdxEVwuuCHwJtn0jVoys3vN+H7Pudmw==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=5EFrsday66WdfAupEkAl1GJxLxmWNltRCgFoK6P/mfo=;
+	b=NPYfptuoA4xSSbCwuqWkPCyHWd1snhV3k5FsYOXEU3qP54OCfUS3r+DcMhobEVcdb/f7
+	 bw2V1mL6ExrsCzMwWxHuUlvfntTIDwm/oRJZyOP8cWjujrvD/7hX7hKadoDO+8jkRWdzg
+	 PZnkIFjIB68SFlcfk4Q3hTZTUqulNqDNqyBjoROeM6zaXhQS2tDJsES508pldk25Y32g5
+	 UskWQpQuy6nF+da6VGgrj2g2TNLwWCR+9CULGnDv5YSMr8Nn/HNeBcw5oCoouxWZ+IZRk
+	 ro3TD2JTl8lFgfaSOP+Y5Pvaxsfdnk8RHOsjTi/0yqP30EY3Jvs4aRg56kP+tFODxIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iBNO5oAB;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MzA5hiVZ;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C30A606A330
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 06:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C30A606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D444606A336
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 07:03:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D444606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iBNO5oAB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MzA5hiVZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796018809; x=1827554809;
-  h=date:from:to:cc:subject:message-id;
-  bh=DWPnKIGNVR53lw4KmAwkcH1AIOIPXk6+0QTrWMRT9K8=;
-  b=iBNO5oABrDEi2gc5PHlxRuNXTtQYwaQSlmCcFPayNO3gGQ46XP9kqNkw
-   39a3MsiYUmzpujy9uUT1LSZiurtMkuwPIRHwqjouN5j1GXMaJV0T3XTGP
-   Ye//kbYl6do7YP9AG7l1YE/j4TZ5tKyagJtCUUQf+GLTeYVNmxNrPuEJr
-   pH8ro6wuhDH7ti1C2I6HvLAmFvHsVzqb6R2TJeLc98fTjXU+FtZRrgMPz
-   vqUd5A0mnprKWGlcQXPpHKSFmX/Ykx5pvf0hfwL8uW0FtmDHb9pjzsjx3
-   uzpH1UIWPHzklmNbesyl5NNlZV3U9PeCZUVIkQ7vDkseGlcs1l76wWcNe
-   Q==;
-X-CSE-ConnectionGUID: HEA88d91Qk2VQBX0iX2s9w==
-X-CSE-MsgGUID: jZnhe/mSQlunM6QzZod4JA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4832630"
+  t=1796022224; x=1827558224;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=5EFrsday66WdfAupEkAl1GJxLxmWNltRCgFoK6P/mfo=;
+  b=MzA5hiVZlsXu5fR/syvCzXQ7xl6SgHQtxOBbLGs2zQfd4NgSwBBkINxu
+   qR1uRtYUOAXytNe+6lx52elk+4mgeJS9s7axalytGkXdANMhGbAbaURB8
+   tQ2bS1XrCH4A6OFJ7GoD6r1njBN2gXcKFW4VY7IbFoerFbYjD5x7qIefj
+   2IS1cwu3TfT4v7+eo0WiNzs2PPL1oEt/6Qa9t8vQ5PoVD9eBXQb2+GROq
+   bzz/aZz0ij13qJrSr8kpMf6JwDF0ZJ7S+yNSawT+ks/cUVgd8txGP52A1
+   w1aHzS03k6TmMLZEY3Po0k7yGlaiwnqZvnJYzD+I9VEtDnm3Fjw8FmDam
+   A==;
+X-CSE-ConnectionGUID: sPiFCaCORXy2J7I4ICysOw==
+X-CSE-MsgGUID: svsRZ9ZITvO0wYlGh43Row==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4889411"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4832630"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 22:06:48 -0800
-X-CSE-ConnectionGUID: swCv0yQiR9KvNhyi8CSlew==
-X-CSE-MsgGUID: NUYN0jcWS12BZWAtgi0iVw==
+   d="scan'208";a="4889411"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:03:44 -0800
+X-CSE-ConnectionGUID: E/VuOe47QiWj1tP7VtZu8w==
+X-CSE-MsgGUID: TfGlecjeRPOvDTbk6TDeDg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13085929"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 29 Nov 2026 22:06:46 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+   d="scan'208";a="12645220"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 29 Nov 2026 23:03:41 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXuXE-000000001I6-22lR;
-	Mon, 30 Nov 2026 06:06:44 +0000
-Date: Mon, 30 Nov 2026 07:06:08 +0100
+	id 1xXvQH-00000001aBB-39N1;
+	Mon, 30 Nov 2026 07:03:37 +0000
+Date: Mon, 30 Nov 2026 15:03:15 +0800
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:mirror-chromeos-5.10-arcvm 0/6]
- drivers/md/dm-user.c:539:5: sparse: sparse: symbol 'target_poll' was not
- declared. Should it be static?
-Message-ID: <20261130065649.nWP3zjQQ-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>,
+	Tobias Schaffner <tobias.schaffner@siemens.com>,
+	Viktor Malik <vmalik@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
+Message-ID: <20261130145356.NslWEbDE-lkp@intel.com>
+References: <20261126130004.127155-6-gmonaco@redhat.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,83 +90,42 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126130004.127155-6-gmonaco@redhat.com>
 
-tree:   https://android.googlesource.com/kernel/common mirror-chromeos-5.10-arcvm
-head:   9c511df3c4e8efdafd8096fd3e82040c7fa4edbe
-commit: 83bf345abc0bc06b98e906bfbb120a52446e1c43 [0/6] ANDROID: dm: dm-user: New target that proxies BIOs to userspace
-config: i386-randconfig-2301-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130065649.nWP3zjQQ-lkp@intel.com/config)
+Hi Gabriele,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Gabriele-Monaco/sched-Add-task-enqueue-dequeue-trace-points/20261126-135947
+base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+patch link:    https://lore.kernel.org/r/20261126130004.127155-6-gmonaco%40redhat.com
+patch subject: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and BPF kfuncs
+config: x86_64-randconfig-008-20250618 (https://download.01.org/0day-ci/archive/20261130/20261130145356.NslWEbDE-lkp@intel.com/config)
 compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-sparse: v0.6.5-rc1-21-g84ec0658
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130065649.nWP3zjQQ-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130145356.NslWEbDE-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130065649.nWP3zjQQ-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130145356.NslWEbDE-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
-   drivers/md/dm-user.c:525:6: sparse: sparse: symbol 'message_kill' was not declared. Should it be static?
->> drivers/md/dm-user.c:539:5: sparse: sparse: symbol 'target_poll' was not declared. Should it be static?
->> drivers/md/dm-user.c:544:6: sparse: sparse: symbol 'target_release' was not declared. Should it be static?
->> drivers/md/dm-user.c:565:6: sparse: sparse: symbol 'target_put' was not declared. Should it be static?
-   drivers/md/dm-user.c:578:16: sparse: sparse: symbol 'channel_alloc' was not declared. Should it be static?
+All errors (new ones prefixed by >>):
 
-vim +/target_poll +539 drivers/md/dm-user.c
-
-   524	
- > 525	void message_kill(struct message *m, mempool_t *pool)
-   526	{
-   527		m->bio->bi_status = BLK_STS_IOERR;
-   528		bio_endio(m->bio);
-   529		bio_put(m->bio);
-   530		mempool_free(m, pool);
-   531	}
-   532	
-   533	/*
-   534	 * Returns 0 when there is no work left to do.  This must be callable without
-   535	 * holding the target lock, as it is part of the waitqueue's check expression.
-   536	 * When called without the lock it may spuriously indicate there is remaining
-   537	 * work, but when called with the lock it must be accurate.
-   538	 */
- > 539	int target_poll(struct target *t)
-   540	{
-   541		return !list_empty(&t->to_user) || t->dm_destroyed;
-   542	}
-   543	
- > 544	void target_release(struct kref *ref)
-   545	{
-   546		struct target *t = container_of(ref, struct target, references);
-   547		struct list_head *cur;
-   548	
-   549		/*
-   550		 * There may be outstanding BIOs that have not yet been given to
-   551		 * userspace.  At this point there's nothing we can do about them, as
-   552		 * there are and will never be any channels.
-   553		 */
-   554		list_for_each (cur, &t->to_user) {
-   555			message_kill(list_entry(cur, struct message, to_user),
-   556				     &t->message_pool);
-   557		}
-   558	
-   559		mempool_exit(&t->message_pool);
-   560		mutex_unlock(&t->lock);
-   561		mutex_destroy(&t->lock);
-   562		kfree(t);
-   563	}
-   564	
- > 565	void target_put(struct target *t)
-   566	{
-   567		/*
-   568		 * This both releases a reference to the target and the lock.  We leave
-   569		 * it up to the caller to hold the lock, as they probably needed it for
-   570		 * something else.
-   571		 */
-   572		lockdep_assert_held(&t->lock);
-   573	
-   574		if (!kref_put(&t->references, target_release))
-   575			mutex_unlock(&t->lock);
-   576	}
-   577	
+   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_event_monitor':
+   kernel/trace/rv/rv_trace.h:324:(.text+0xc6): undefined reference to `__tracepoint_event_monitor'
+   ld: kernel/trace/rv/rv_trace.h:324:(.text+0xde): undefined reference to `__SCT__tp_func_event_monitor'
+   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_error_monitor':
+   kernel/trace/rv/rv_trace.h:328:(.text+0x266): undefined reference to `__tracepoint_error_monitor'
+   ld: kernel/trace/rv/rv_trace.h:328:(.text+0x27e): undefined reference to `__SCT__tp_func_error_monitor'
+   ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x8): undefined reference to `__tracepoint_event_monitor'
+   ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x18): undefined reference to `__tracepoint_error_monitor'
+>> ld: kernel/trace/rv/rv_bpf.o:(.static_call_sites+0x4): undefined reference to `__SCK__tp_func_event_monitor'
+>> ld: kernel/trace/rv/rv_bpf.o:(.static_call_sites+0x14): undefined reference to `__SCK__tp_func_error_monitor'
 
 -- 
 0-DAY CI Kernel Test Service
