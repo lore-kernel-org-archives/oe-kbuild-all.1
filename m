@@ -1,76 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042830;
-	b=uBupzNtTcontBaJUUz9ZvE7EZAhxZ15jLin18den7A8ZkYRE/kaELzPT87ARk8eDHfwO
-	 1td6uZWOqcDbhWMmNaCeusgA0kapUqfjO1HTmiCeceJE9s0+0bGAnf48t/bJlYBQGXSf4
-	 v7kpD6J4T3jQCuN4lNDfWv5orCK0yt66EGV1NwQ/6Eb2MtgjJLqyDkjp9TeVCAPAwORuf
-	 FUH2gtHJn9kp0YZ+4yGpJtZJIqFneqpWkfTgKK9BaMApsvNokS7ENMmnE8TWs0Ir4R8X3
-	 darpLxlyv0PUQNlA3u4Rk6qXTmSXD+swzOdn1XzNnlspXXTaA9SXbEj7flLeKVXG2CA==
+	t=1796048357;
+	b=VHpjWa/MEJLF3xTsWzL09lt8kvwIieHWAiNQFPTSwPcVv1eMKtju8Sm8STpolXTzEh72
+	 1mqNWnrE4cb9aQxAe1qv4vG5MnnSa9pvbhD14IEeg0oK+zXgwJB4InKF9Vb3PDJveB+7n
+	 qGtJ9zUfeuk0QvfSdVs8bbcHDN4wBbR2IF41uUulJMW/L8jwtfe7DHCPPulYpqKSjIL/L
+	 hjA3io9AewGXHY08ySsL4gOo/8Z3Vd75Lflhtr03jVce+KDxYrcCTAmLtG2V5XTHBWNS/
+	 aiN8MuQ7vLu5OATjYUONaq+IJ/wwjVjHCrSMmj7x7zV47TDHucKlZY9R0YmgyFIfAww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048357;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=uoaa6qfJ1LX3Xw7m9gQ29YREFuWtp4wgir8y8Vi5jIQ=;
-	b=QyakIM2SoueqB01YLyqzWLeaW8VSnxhOjqV8Xhigfp4rq6v6CM6nrGYsFrVcTjn52g2X
-	 TAPlA57WEKbcVQYBjOlag+fKyIj4tP3CMjFaCJaLmood3rrCR+2brRhKCm0J2NcaVH/4Y
-	 oPHNDFFKcsdxJAYV562HUTJN0WZWSNwjEIC27FIR99PhECJhr7yiW7DDpD7C4HHfWTdbj
-	 LX32TTYhuWEeaIK1qATRX5kv+GE0pu0BgaR9NSlXrfBVYorq8atVXQILLc1SxyJ3Nigtc
-	 qqGdUfG+bkcDke2atAw0mJtem1OQqYUbdDLGuIsG1zjz8QkR0NM2Fo8+Y+HHSeqElOg==
+	bh=jgyKNXG1x6ypEse6D/oCeSfTaUA6QJu5ZRj6FTqNkss=;
+	b=kRllsStyW0jvQjbtCw0nkTjNhh4fiPR5QUBPna2e/h+syR0EwWB5sywDdxTvc2XFt3IR
+	 kTqpYbOu778k8RYjaxLWV9ZD88imuESv0IEXX8pbFadYhwWkGboONq+7Z0Hp6oDJXDikD
+	 SrdJDLrsyy8v8wJbJtFgIvfsU+GfZLHCeNPtrQFnBphsR8AxDB9imzwIVCKDrTn+QJz3Y
+	 c3J35ifmB3z/gTbbSUVqljjVAYcPldcTyhBBtJ/J0srYqlB8U0Azu8bbMgMyYDWvfYumC
+	 XYnXFyUEfIhJIR4A49XiygBCLzvgK/IvPCj1pt0RZ8/7QyyXqBzPq7G2OIsEE0fWdUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="YmH+kHY/";
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cWz+W7p4;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A08606A31C
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 12:47:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6A08606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F8BE606A31C
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 14:19:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F8BE606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YmH+kHY/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cWz+W7p4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796042830; x=1827578830;
+  t=1796048357; x=1827584357;
   h=date:from:to:cc:subject:message-id;
-  bh=uoaa6qfJ1LX3Xw7m9gQ29YREFuWtp4wgir8y8Vi5jIQ=;
-  b=YmH+kHY/iozwnnsp/e6lJC2KOROhwu8P4KquIXuqq/1A0xi+QJoSXaKK
-   718WkTHs38MWRfCPK/rn480SZb+aWpNaQT8dAcGM4ls1uHBknYOODvcpJ
-   adjxWWI9Wf5O2riNyherktgbbD/Qm+S3fP7a/5JV7Nr+ohTyk0w0UYCa7
-   j1NP66/yr0DdiWbfKDz18WJlPXucIb08+Nk65O1+ssVEo2YYRcqSYZiTX
-   3dFIEA2zPL+wiwslV83Xqw2tXkwJOm7qh+CPSxPsBZBMEunUx6WXABv+S
-   k2LoOFBnqi8F526kqMqcNdvd2/5J6HpeueKYXZ7evTLiGqGsnuIzoDG9O
-   w==;
-X-CSE-ConnectionGUID: 7R7psJ6kTl6iy42aiMTW4Q==
-X-CSE-MsgGUID: 8pu6FyM7QMCBsZgsaJl3Ow==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4775830"
+  bh=jgyKNXG1x6ypEse6D/oCeSfTaUA6QJu5ZRj6FTqNkss=;
+  b=cWz+W7p48tBaISsW5qiY2rPJthrqmAYNKEHy/CwcNlB0SErKRmR9fJye
+   8s01ZEWjUuI+0JE9TuHD0Qa0LxlpimM/wfXz/SwkbSu1FNC5NA0YrNGzt
+   LWxtT6mnnoKzdAuYcfMGag6W143fArFTgbAc5YlzIsLGRSX5Sho9cZF6M
+   W96/iyAAwpuvncHDARHshbOmW1FRHJFF3B+e5i60S9Rc6JT88ef0xtfsv
+   Fo1hUHNJWVX4rbVTsutdVGxtrPqr1+RrXlyyUvww2llr3/e1QWM2ykNt5
+   +g9WzJjL2fA1VM4AEi1V4YmLnDDKn/rOj9d7veyyWYxyoh5ECpAnIYSzz
+   A==;
+X-CSE-ConnectionGUID: mvSb5uvvTF2A7PaDP5K53Q==
+X-CSE-MsgGUID: Cryo6v7nQSWfAue/4P+Z6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4885406"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4775830"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:47:09 -0800
-X-CSE-ConnectionGUID: z0X13RSqTQmE2NT+JdVYTg==
-X-CSE-MsgGUID: mbjt5Vp9Rlm8uNwR8EyigQ==
+   d="scan'208";a="4885406"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:19:17 -0800
+X-CSE-ConnectionGUID: d+tK9TrhQ1ivLxmm2cufsA==
+X-CSE-MsgGUID: OjY0wZgvT9uACJq1pL2oDA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13103196"
+   d="scan'208";a="13251671"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 30 Nov 2026 04:47:08 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 30 Nov 2026 06:19:15 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xY0mf-000000001N0-3O6E;
-	Mon, 30 Nov 2026 12:47:05 +0000
-Date: Mon, 30 Nov 2026 13:46:16 +0100
+	id 1xY2Do-000000001O2-14tO;
+	Mon, 30 Nov 2026 14:19:12 +0000
+Date: Mon, 30 Nov 2026 15:18:23 +0100
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:mirror-chromeos-5.10-arcvm 6/6]
- kernel/events/ring_buffer.c:22:9: sparse: sparse: incorrect type in
- assignment (different base types)
-Message-ID: <20261130134106.ocoIvTwc-lkp@intel.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Christian Brauner <brauner@kernel.org>,
+ David Disseldorp <ddiss@suse.de>, SeongJae Park <sj@kernel.org>
+Subject: WARNING: modpost: vmlinux: section mismatch in reference:
+ ssleep+0x14 (section: .text.unlikely) -> initcall_level_names (section:
+ .init.data)
+Message-ID: <20261130151700.81w2WJFn-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,44 +83,23 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://android.googlesource.com/kernel/common mirror-chromeos-5.10-arcvm
-head:   9c511df3c4e8efdafd8096fd3e82040c7fa4edbe
-commit: ef0398cf5cf150364839ffea0b0dd7c71edf2e62 [6/6] perf/ring_buffer: Allow the EPOLLRDNORM flag for poll
-config: arm-randconfig-r2307-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130134106.ocoIvTwc-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 15.3.0
-sparse: v0.6.5-rc1-21-g84ec0658
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130134106.ocoIvTwc-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
+commit: 3fb2d124b64716f16355b9b722b2f062c0702f24 init: do_mounts: use kmalloc() for allocations of temporary buffers
+date:   6 months ago
+config: xtensa-randconfig-r2105-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130151700.81w2WJFn-lkp@intel.com/config)
+compiler: xtensa-linux-gcc (GCC) 13.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130151700.81w2WJFn-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 3fb2d124b647 ("init: do_mounts: use kmalloc() for allocations of temporary buffers")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130134106.ocoIvTwc-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130151700.81w2WJFn-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
->> kernel/events/ring_buffer.c:22:9: sparse: sparse: incorrect type in assignment (different base types) @@     expected int volatile @@     got restricted __poll_t @@
-   kernel/events/ring_buffer.c:22:9: sparse:     expected int volatile
-   kernel/events/ring_buffer.c:22:9: sparse:     got restricted __poll_t
-   kernel/events/ring_buffer.c:170:14: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/events/ring_buffer.c:170:14: sparse:    struct perf_buffer [noderef] __rcu *
-   kernel/events/ring_buffer.c:170:14: sparse:    struct perf_buffer *
-   kernel/events/ring_buffer.c:170:14: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/events/ring_buffer.c:170:14: sparse:    struct perf_buffer [noderef] __rcu *
-   kernel/events/ring_buffer.c:170:14: sparse:    struct perf_buffer *
-   kernel/events/ring_buffer.c:170:14: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/events/ring_buffer.c:170:14: sparse:    struct perf_buffer [noderef] __rcu *
-   kernel/events/ring_buffer.c:170:14: sparse:    struct perf_buffer *
+All warnings (new ones prefixed by >>, old ones prefixed by <<):
 
-vim +22 kernel/events/ring_buffer.c
-
-    19	
-    20	static void perf_output_wakeup(struct perf_output_handle *handle)
-    21	{
-  > 22		atomic_set(&handle->rb->poll, EPOLLIN | EPOLLRDNORM);
-    23	
-    24		handle->event->pending_wakeup = 1;
-    25		irq_work_queue(&handle->event->pending);
-    26	}
-    27	
+>> WARNING: modpost: vmlinux: section mismatch in reference: ssleep+0x14 (section: .text.unlikely) -> initcall_level_names (section: .init.data)
 
 -- 
 0-DAY CI Kernel Test Service
