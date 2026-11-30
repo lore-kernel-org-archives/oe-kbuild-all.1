@@ -1,99 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795995748;
-	b=eAfhFpTcIg4T1qnGyeFaUwS0CM3hxBAIFavZ38zD73BSgamnAGbcKcDXTmE3CI4ZXVWS
-	 Ewx1R+iQy5x+GwFM5R37jaoRPr+Ou9/YHob68jex0R6GBdPgokjxWnuZUBQ6paMueKGP0
-	 KVhabA/tgRPg7qO0blvSszxJskD4geSp/0uk8ygRdEHniJaFXLqP0/DQLP+JCOdRYuNrx
-	 cxdjhhIPIbKM6ykctYoVtZg3tvxXG12BEF5ZMJg8102r2omXTwHJ+ZHLUAIgSEIqtoC0P
-	 0Yyn8Z+Bb/cWzOejfY+LiC/88Woau33NzWExQdm9ksDGlrvJpfHVfYBjXUhGw7TQHNA==
+	t=1795997380;
+	b=ysApYZwMP5rY6Y9ERVvL8r5a3GVgj/E3l0xEAHK7ntm1fp1yGGlxwdVF9nYOUejLsuMg
+	 8BmrZUES8wbx82I5mND2GOBOnF8JfwAcDN1fyShA/T303fiSzxY5Hll8ytl48VTjN83lM
+	 weipS968QG1PicG1+L+cWanwSaWTIjG4LnVJp8ceb8ichQWcfCKLXE6N0y5iAEOybMvcV
+	 zQjd2dqvrXZDzlN6+sNedW5wojuHwCzL4V95KtwZyhOcb9cq75VQ+ihDynDCB2kglZuqp
+	 c28whkyEIP5m5YjdHFqety472FS+R8N683rML/hSu0QzonfRsMvVSpqnzyzlgk2IFPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795995748;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=2Til04peOjmWa4GA0bMLoxw9E0qwLsgF5lTI1fwNOdc=;
-	b=Mp5EkAMj+tezVWBVVUf8Ew+yF4O6Ncorkv6griEP2nUD0K/qEOZVSYa1oijQr+QNVXO7
-	 WlSvePpjYoHT+ZNl2q3iCaHWRezQf/VrV8zY1toT7f1XsdFE13SyLq128ycoPdvpuDxqQ
-	 xN4fJNCKE/xE0T4qOknBrOjqf8sdOkgmbSFHUjlDAlP4sLe/aDVxxYQrghX912eqfKDq/
-	 V6B/bpomQpJizs33WbgVhSEMyVT6Tb26cIh8HS4EBGhrfFR/1xjeahtms63pjbdq0V39O
-	 aNn7zELiBDTl/TnHWkJIT7Gb57+DL9B/0xlyt32wxksfkuDifj/BMQ6u7bQ28qYQYkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997380;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=zgahPsEbZV6LmbJ5OkqYXb+IlNugS5Lkz1DG8D7X8fY=;
+	b=1qUzdz+kPzxYRI9eH592zD0VyfuIMD6+CS/n+OexfWkAnns61+joGG6GLcm3B/iK/jaj
+	 d/bs8B07ZAvnoMRPT9sJN6tk69zg2i+dt3qnrVagm3gKqweInsLyu+rAbknlS0ZsyEf9r
+	 X2u7Z8fkeXpXq0/67QPCyeozQHjPwFUStZFzo27QDCJZH3jAHd44eDXds9MnBBn5atmuN
+	 9yLMvEb2lWp4gbecWyvxIw7fns+xgjJNU8DYHTT88OTPhazFnucuBgkTIIYb+Pql4oqsC
+	 A8ZPWbzwT1lIWfo3knGYjEd/vBrHcpw8wN5pv9ATE8zIQ/exQplANs1FhCe/LIyiWbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=layalina.io;
-	spf=pass smtp.mailfrom=layalina.io;
-	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=O2CEKVzq;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UuoeLian;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F022606A325
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 29 Nov 2026 23:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F022606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=layalina.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=layalina.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4FC606A31C
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 00:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E4FC606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=O2CEKVzq
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so88855225e9.2
-        for <oe-kbuild-all@lists.linux.dev>; Sun, 29 Nov 2026 15:42:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1795995745; x=1796600545; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2Til04peOjmWa4GA0bMLoxw9E0qwLsgF5lTI1fwNOdc=;
-        b=O2CEKVzqu9cd9paKq0CaZHZIt5h9s2at5MOp0rhY1ddlamds4jsZp8aCr6o/v9exyP
-         M5m3k5+FnlwvK+Dy3T0hkqi4d4AI3XQRfLU9wIJf3iv4n0ejFr+O8ETdlG8zCBu1UVG0
-         rNps7OEkIw1WfJm3kz/dg8pJzhzXyTfK6TgQ0lYfm/wlMTI167dTLpULn5ZXa78QYPo5
-         H4Zsxpr01JOWbKawt3LpUjM393phg/M4wLaO60C3WTB8LMffwYWwmF8b0fc7G6OWGQD9
-         Df3B4c2oVnPNCoUiEiXDeaYlyjn85aCjnlV3FwVLgZIM+XhhD/xgbK8MtsHCq7dbHCbi
-         dUEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795995745; x=1796600545;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2Til04peOjmWa4GA0bMLoxw9E0qwLsgF5lTI1fwNOdc=;
-        b=Az0Y0dRUbpI84pgKEUK+Hsgfta9ANTIf2gaZ6NiawqE4El25TiTBETEa8yrNz+3/Ji
-         xQ65laD9+FYKL1X1qwgDkMeMJR5sI9YuLJCLpHf1+cIfk/RfcE/yTsa2Nt679dzo7Sng
-         weO8YRgyiO+tYQjwlnW72lzUNg4SQdR93LiMYgVYQFu9lQ74eAzszPvViPMkQxR8RbXx
-         XcY8v6y8qwz1jfOK994MfnUfuj78gn9iZfBuxIpNQE6OF7KQhj/HRyFsYF0pp/fItvwD
-         nIzQ3EaxlacgYUJJCVSFSsUpR2JCCxkxuHPp9Q2V+KtY2VqWqXRFgUASr7aXXXc3Cs5R
-         O9Eg==
-X-Forwarded-Encrypted: i=1; AL+hErH0a+ldo0BuKrXx50Lt7J2Ipw6VaRwcj/oU71a5kcpv+FIuxcMcMc5/Rb60cVw6jftEeXBeaPKR3IfHT5vJ@lists.linux.dev
-X-Gm-Message-State: APuU4Z/EDcwB1/S1UYEiNJNPbzUOlxpuXb7/zWAO9oXMtxYv5ZCoPj65
-	XRUeI4YXzlS/HxwXRmCTrhrO6fI4uqrVbFoPDxle90yizvawxziMGN32cvDgQ6OI3gEos9aJcMI
-	12zBq
-X-Gm-Gg: AZFdTZdtoaQAIC8FjCsfpkg080eIcQ+gtNnpExhFzHKH1xQd8Sr2rc7SOgWjxIswpOj
-	U3qa7L5ybMAB9d4GrdgDQf6pbj9LkQr7f3RF74oPx7Lvd62ochyqnxCFS2ISO0AKidKG81UKKvk
-	XKfkUgbjzkYwSD8DAXU1YlgXK4qX7neOp53DMgPhCGKe6KfekL+hF+gJw6JJo8rYACMnZGsGJmE
-	dHt5riyOi6UjvqQYG8Nl7XaAroBd+ffwwfg21kfpyvhmOl/vAfrtW+JpgX6PWW3C02C6DyBNn8j
-	NZ0/1oMPRFoyZ+QS75FRypViqaU0DHnfL+u4NQvq047bGaxtHWSRyRGJrjrISN1gwGmtk+c2whY
-	4rgxboQMShjlSQdS72SPcLVvOFrn80R4/gwJbjEqzq6Icgm3vlKa/s6tOD6iJYmIWAZUes9LokV
-	nZzhcEjHsySfHZMRYYJhQaqQUgt91xpQHe9KRl6cwxCFdnhG+Yqth1da16Aj1JQmfxhXfk3bdVt
-	A9+8e8msN+HoyLHHdCp/+Nu86b92b3Tzs/D6P78exNuntvrfpgr7f6He7WZ7DUYkEncF+TxnPj9
-	X7mEvlTujMk3X7e4gZ0XTTThf5FO2uIdpAtGOWdwxNxuffSVFj24m+Xctm7GyMNPsyi9QlZ+QUC
-	enhcHxs/TFlbwzd1THrIMahU2h6sAyw==
-X-Received: by 2002:a05:600c:37c9:b0:4a6:eca1:7d5c with SMTP id 5b1f17b1804b1-4bb888251b4mr560645965e9.32.1795995745030;
-        Sun, 29 Nov 2026 15:42:25 -0800 (PST)
-Received: from aerith (host109-153-232-219.range109-153.btcentralplus.com. [109.153.232.219])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm61150208f8f.42.2026.11.29.15.42.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 15:42:23 -0800 (PST)
-Date: Sun, 29 Nov 2026 23:42:18 +0000
-From: Qais Yousef <qyousef@layalina.io>
-To: kernel test robot <lkp@intel.com>
-Cc: Ingo Molnar <mingo@kernel.org>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, 
-	Christian Loehle <christian.loehle@arm.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, John Stultz <jstultz@google.com>, linux-kernel@vger.kernel.org, 
-	Kayra Cizmeci <kayracizmeci@gmail.com>, Wei Wang <wvw@google.com>
-Subject: Re: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to
- imbalanced uclamp_rq
-Message-ID: <awy2AZTSruULXO-e@aerith>
-References: <20261129184052.15594-4-qyousef@layalina.io>
- <20261130065142.jL2yjqPL-lkp@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UuoeLian
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795997379; x=1827533379;
+  h=date:from:to:cc:subject:message-id;
+  bh=nBqOU4pSu6rZf9tcgZX4IJ68Yw+sQunCSjvuPFYOczA=;
+  b=UuoeLianKak86+cV1kAWGxblg8bEN9isKx0ZgarHiYUSZ2QOQ3Yn/iZK
+   rIDnT4B+7QNZrtr7MLagdhuc21caYujSC/pzgOi1r0CFWEFL9Ysv34BDh
+   5xRtyDahKzk93ppbDi5LDVo5XFobIuLmlaSRkai6Xb4g+igmyj3XLN8fu
+   JVPg6eOq3NSFnWXQ0CAowCG3VlaYUw+KdIy/8GgJrD1hVADNF9ctyjU3X
+   tPHxFH9Luw5HdgAUCsY9ljWuryXTwDTKE3IrrtHfXDU6xVcsIvy40bQb3
+   mX1l2WQTQehocc3LDFoGvzjkGU/4me7r3L2PmFW5YoxQrdtEcrK8Y2SQF
+   A==;
+X-CSE-ConnectionGUID: djuzaOyESzegQ6PmLp35Kg==
+X-CSE-MsgGUID: gJi1rT0XQR6M0PnObjNyvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4881939"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4881939"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 16:09:38 -0800
+X-CSE-ConnectionGUID: UYy9MywXR7GVkDMKPNV5YA==
+X-CSE-MsgGUID: TQdj7tK6TryX03aY8OOINg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="13405498"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa010.fm.intel.com with ESMTP; 29 Nov 2026 16:09:37 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXoxa-000000001Bm-2qCR;
+	Mon, 30 Nov 2026 00:09:34 +0000
+Date: Mon, 30 Nov 2026 01:08:38 +0100
+From: kernel test robot <lkp@intel.com>
+To: Sofus Forstreuter <sofus.c@icloud.com>
+Cc: oe-kbuild-all@lists.linux.dev, Janne Grunau <j@jannau.net>
+Subject: [asahilinux:bits/240-isp 103/104]
+ include/linux/kern_levels.h:5:25: warning: format '%llx' expects argument of
+ type 'long long unsigned int', but argument 5 has type 'dma_addr_t' {aka
+ 'unsigned int'}
+Message-ID: <20261130010321.rcdJpfOG-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -102,84 +81,169 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261130065142.jL2yjqPL-lkp@intel.com>
 
-On 11/30/26 07:03, kernel test robot wrote:
-> Hi Qais,
-> 
-> kernel test robot noticed the following build warnings:
-> 
-> [auto build test WARNING on tip/sched/core]
-> [also build test WARNING on tip/master peterz-queue/sched/core linus/master v7.4-rc4 next-20261127]
-> [cannot apply to tip/auto-latest]
-> [If your patch is applied to the wrong git tree, kindly drop us a note.
-> And when submitting patch, we suggest to use '--base' as documented in
-> https://git-scm.com/docs/git-format-patch#_base_tree_information]
-> 
-> url:    https://github.com/intel-lab-lkp/linux/commits/Qais-Yousef/sched-uclamp-Use-wrappers-instead-of-open-coding-UCLAMP_FLAG_IDLE/20261129-184050
-> base:   tip/sched/core
-> patch link:    https://lore.kernel.org/r/20261129184052.15594-4-qyousef%40layalina.io
-> patch subject: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
-> config: s390-allnoconfig (https://download.01.org/0day-ci/archive/20261130/20261130065142.jL2yjqPL-lkp@intel.com/config)
-> compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 04597ff5c4eda9d66da39a536aa26a7bab2fb2dd)
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130065142.jL2yjqPL-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261130065142.jL2yjqPL-lkp@intel.com/
-> 
-> All warnings (new ones prefixed by >>):
-> 
-> >> kernel/sched/fair.c:7948:6: warning: no previous prototype for function 'task_is_throttled' [-Wmissing-prototypes]
->     7948 | bool task_is_throttled(struct task_struct *p) { return false; }
->          |      ^
->    kernel/sched/fair.c:7948:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
->     7948 | bool task_is_throttled(struct task_struct *p) { return false; }
->          | ^
->          | static 
->    1 warning generated.
-> 
+tree:   https://github.com/AsahiLinux/linux bits/240-isp
+head:   a8d695c590dce32e51a585ee96711819849e01be
+commit: b54dfc3afc672adcc4c3b6a17e3641a1ca8e931c [103/104] media: apple: msr: drop logging registers
+config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261130/20261130010321.rcdJpfOG-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130010321.rcdJpfOG-lkp@intel.com/reproduce)
 
-This was also caught by Sashiko. Below should fix it.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130010321.rcdJpfOG-lkp@intel.com/
 
---->8---
+All warnings (new ones prefixed by >>):
 
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 479707e252317..ca1c3e2fce9ae 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -7945,7 +7945,6 @@ static void check_enqueue_throttle(struct cfs_rq *cfs_rq) {}
- static inline void sync_throttle(struct task_group *tg, int cpu) {}
- static __always_inline void return_cfs_rq_runtime(struct cfs_rq *cfs_rq) {}
- static void task_throttle_setup_work(struct task_struct *p) {}
--bool task_is_throttled(struct task_struct *p) { return false; }
- static void dequeue_throttled_task(struct task_struct *p, int flags) {}
- static bool enqueue_throttled_task(struct task_struct *p) { return false; }
- static void record_throttle_clock(struct cfs_rq *cfs_rq) {}
-@@ -7987,6 +7986,11 @@ bool cfs_task_bw_constrained(struct task_struct *p)
- {
- 	return false;
- }
-+
-+bool task_is_throttled(struct task_struct *p)
-+{
-+	return false;
-+}
- #endif
- #endif /* !CONFIG_CFS_BANDWIDTH */
- 
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 40a39f0a2731b..ca2fefb0450e3 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -623,6 +623,7 @@ static inline int sched_group_set_idle(struct task_group *tg, long idle) { retur
- struct cfs_bandwidth { };
- 
- static inline bool cfs_task_bw_constrained(struct task_struct *p) { return false; }
-+static inline bool task_is_throttled(struct task_struct *p) { return false; }
- 
- #endif /* !CONFIG_CGROUP_SCHED */
+   In file included from include/asm-generic/bug.h:31,
+                    from arch/sh/include/asm/bug.h:112,
+                    from include/linux/bug.h:5,
+                    from include/linux/instrumented.h:10,
+                    from include/linux/atomic/atomic-instrumented.h:17,
+                    from include/linux/atomic.h:82,
+                    from include/asm-generic/bitops/atomic.h:5,
+                    from arch/sh/include/asm/bitops.h:23,
+                    from include/linux/bitops.h:67,
+                    from include/linux/log2.h:12,
+                    from include/asm-generic/div64.h:55,
+                    from ./arch/sh/include/generated/asm/div64.h:1,
+                    from include/linux/math.h:6,
+                    from include/linux/math64.h:6,
+                    from include/linux/time.h:6,
+                    from include/linux/videodev2.h:59,
+                    from drivers/media/platform/apple/msr/msr-hw.c:11:
+   drivers/media/platform/apple/msr/msr-hw.c: In function 'configure_fmt':
+>> include/linux/kern_levels.h:5:25: warning: format '%llx' expects argument of type 'long long unsigned int', but argument 5 has type 'dma_addr_t' {aka 'unsigned int'} [-Wformat=]
+       5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
+         |                         ^~~~~~
+   include/linux/printk.h:483:25: note: in definition of macro 'printk_index_wrap'
+     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+         |                         ^~~~
+   include/media/v4l2-common.h:58:9: note: in expansion of macro 'printk'
+      58 |         printk(level "%s: " fmt, (dev)->name , ## arg)
+         |         ^~~~~~
+   include/media/v4l2-common.h:74:25: note: in expansion of macro 'v4l2_printk'
+      74 |                         v4l2_printk(KERN_DEBUG, dev, fmt , ## arg);     \
+         |                         ^~~~~~~~~~~
+   include/linux/kern_levels.h:15:25: note: in expansion of macro 'KERN_SOH'
+      15 | #define KERN_DEBUG      KERN_SOH "7"    /* debug-level messages */
+         |                         ^~~~~~~~
+   include/media/v4l2-common.h:74:37: note: in expansion of macro 'KERN_DEBUG'
+      74 |                         v4l2_printk(KERN_DEBUG, dev, fmt , ## arg);     \
+         |                                     ^~~~~~~~~~
+   drivers/media/platform/apple/msr/msr.h:120:9: note: in expansion of macro 'v4l2_dbg'
+     120 |         v4l2_dbg(level, debug, &(msr)->v4l2_dev, fmt, ##args)
+         |         ^~~~~~~~
+   drivers/media/platform/apple/msr/msr-hw.c:145:17: note: in expansion of macro 'msr_dbg'
+     145 |                 msr_dbg(2, ctx->msr, "%s[%d] dma:  %12llx\n",
+         |                 ^~~~~~~
+>> include/linux/kern_levels.h:5:25: warning: format '%llx' expects argument of type 'long long unsigned int', but argument 5 has type 'dma_addr_t' {aka 'unsigned int'} [-Wformat=]
+       5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
+         |                         ^~~~~~
+   include/linux/printk.h:483:25: note: in definition of macro 'printk_index_wrap'
+     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+         |                         ^~~~
+   include/media/v4l2-common.h:58:9: note: in expansion of macro 'printk'
+      58 |         printk(level "%s: " fmt, (dev)->name , ## arg)
+         |         ^~~~~~
+   include/media/v4l2-common.h:74:25: note: in expansion of macro 'v4l2_printk'
+      74 |                         v4l2_printk(KERN_DEBUG, dev, fmt , ## arg);     \
+         |                         ^~~~~~~~~~~
+   include/linux/kern_levels.h:15:25: note: in expansion of macro 'KERN_SOH'
+      15 | #define KERN_DEBUG      KERN_SOH "7"    /* debug-level messages */
+         |                         ^~~~~~~~
+   include/media/v4l2-common.h:74:37: note: in expansion of macro 'KERN_DEBUG'
+      74 |                         v4l2_printk(KERN_DEBUG, dev, fmt , ## arg);     \
+         |                                     ^~~~~~~~~~
+   drivers/media/platform/apple/msr/msr.h:120:9: note: in expansion of macro 'v4l2_dbg'
+     120 |         v4l2_dbg(level, debug, &(msr)->v4l2_dev, fmt, ##args)
+         |         ^~~~~~~~
+   drivers/media/platform/apple/msr/msr-hw.c:152:17: note: in expansion of macro 'msr_dbg'
+     152 |                 msr_dbg(2, ctx->msr, "%s[%d] meta: %12llx\n",
+         |                 ^~~~~~~
+--
+   In file included from include/asm-generic/bug.h:31,
+                    from arch/sh/include/asm/bug.h:112,
+                    from include/linux/bug.h:5,
+                    from include/linux/instrumented.h:10,
+                    from include/linux/atomic/atomic-instrumented.h:17,
+                    from include/linux/atomic.h:82,
+                    from include/asm-generic/bitops/atomic.h:5,
+                    from arch/sh/include/asm/bitops.h:23,
+                    from include/linux/bitops.h:67,
+                    from include/linux/log2.h:12,
+                    from include/asm-generic/div64.h:55,
+                    from arch/sh/include/generated/asm/div64.h:1,
+                    from include/linux/math.h:6,
+                    from include/linux/math64.h:6,
+                    from include/linux/time.h:6,
+                    from include/linux/videodev2.h:59,
+                    from msr-hw.c:11:
+   msr-hw.c: In function 'configure_fmt':
+>> include/linux/kern_levels.h:5:25: warning: format '%llx' expects argument of type 'long long unsigned int', but argument 5 has type 'dma_addr_t' {aka 'unsigned int'} [-Wformat=]
+       5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
+         |                         ^~~~~~
+   include/linux/printk.h:483:25: note: in definition of macro 'printk_index_wrap'
+     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+         |                         ^~~~
+   include/media/v4l2-common.h:58:9: note: in expansion of macro 'printk'
+      58 |         printk(level "%s: " fmt, (dev)->name , ## arg)
+         |         ^~~~~~
+   include/media/v4l2-common.h:74:25: note: in expansion of macro 'v4l2_printk'
+      74 |                         v4l2_printk(KERN_DEBUG, dev, fmt , ## arg);     \
+         |                         ^~~~~~~~~~~
+   include/linux/kern_levels.h:15:25: note: in expansion of macro 'KERN_SOH'
+      15 | #define KERN_DEBUG      KERN_SOH "7"    /* debug-level messages */
+         |                         ^~~~~~~~
+   include/media/v4l2-common.h:74:37: note: in expansion of macro 'KERN_DEBUG'
+      74 |                         v4l2_printk(KERN_DEBUG, dev, fmt , ## arg);     \
+         |                                     ^~~~~~~~~~
+   msr.h:120:9: note: in expansion of macro 'v4l2_dbg'
+     120 |         v4l2_dbg(level, debug, &(msr)->v4l2_dev, fmt, ##args)
+         |         ^~~~~~~~
+   msr-hw.c:145:17: note: in expansion of macro 'msr_dbg'
+     145 |                 msr_dbg(2, ctx->msr, "%s[%d] dma:  %12llx\n",
+         |                 ^~~~~~~
+>> include/linux/kern_levels.h:5:25: warning: format '%llx' expects argument of type 'long long unsigned int', but argument 5 has type 'dma_addr_t' {aka 'unsigned int'} [-Wformat=]
+       5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
+         |                         ^~~~~~
+   include/linux/printk.h:483:25: note: in definition of macro 'printk_index_wrap'
+     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+         |                         ^~~~
+   include/media/v4l2-common.h:58:9: note: in expansion of macro 'printk'
+      58 |         printk(level "%s: " fmt, (dev)->name , ## arg)
+         |         ^~~~~~
+   include/media/v4l2-common.h:74:25: note: in expansion of macro 'v4l2_printk'
+      74 |                         v4l2_printk(KERN_DEBUG, dev, fmt , ## arg);     \
+         |                         ^~~~~~~~~~~
+   include/linux/kern_levels.h:15:25: note: in expansion of macro 'KERN_SOH'
+      15 | #define KERN_DEBUG      KERN_SOH "7"    /* debug-level messages */
+         |                         ^~~~~~~~
+   include/media/v4l2-common.h:74:37: note: in expansion of macro 'KERN_DEBUG'
+      74 |                         v4l2_printk(KERN_DEBUG, dev, fmt , ## arg);     \
+         |                                     ^~~~~~~~~~
+   msr.h:120:9: note: in expansion of macro 'v4l2_dbg'
+     120 |         v4l2_dbg(level, debug, &(msr)->v4l2_dev, fmt, ##args)
+         |         ^~~~~~~~
+   msr-hw.c:152:17: note: in expansion of macro 'msr_dbg'
+     152 |                 msr_dbg(2, ctx->msr, "%s[%d] meta: %12llx\n",
+         |                 ^~~~~~~
+
+
+vim +5 include/linux/kern_levels.h
+
+314ba3520e513a7 Joe Perches 2012-07-30  4  
+04d2c8c83d0e3ac Joe Perches 2012-07-30 @5  #define KERN_SOH	"\001"		/* ASCII Start Of Header */
+04d2c8c83d0e3ac Joe Perches 2012-07-30  6  #define KERN_SOH_ASCII	'\001'
+04d2c8c83d0e3ac Joe Perches 2012-07-30  7  
+
+:::::: The code at line 5 was first introduced by commit
+:::::: 04d2c8c83d0e3ac5f78aeede51babb3236200112 printk: convert the format for KERN_<LEVEL> to a 2 byte pattern
+
+:::::: TO: Joe Perches <joe@perches.com>
+:::::: CC: Linus Torvalds <torvalds@linux-foundation.org>
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
