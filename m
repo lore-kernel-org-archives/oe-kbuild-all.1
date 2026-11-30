@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057097;
-	b=3yfCwXb3f5UTK4ufA5DvLvclUj3XtCvgpF/G95UO5etIi8cVYD7R7efCmSasvYMe7zAB
-	 t//ib3A+GC1nHTPWScZR+39+7ST7mydNTzlyiPzBeMKUabSB5gcs5mzCLgNRnKOLLj46O
-	 4ABSOHc5zAhJMbpGFwrd438qzns+DVSOIEaLy1PeK0ojQzvp9XHgVg4krFvaMcSRFg5dj
-	 COeybWVqQ4eEt200BItEEyq6tpWvKJgUN+mT4lUN0eYxbs24ng5NjohkvSzKNxFbjkEw9
-	 nQBaawotO6zEeKxfFEjrYj6ZzyraNN3i0JeAvBZZRvPb8Is8+doRhS3zbFJm47zHwHw==
+	t=1796058970;
+	b=z3MT0MFwxz8GSCiN/SV+jXeY7rbTHhhFhFjFm4kKdmf5BniXa9BNimAryPWoLhw8kn+7
+	 w1xzvrhWqlDRz8eVdlEafp4PVq3eGKRgIjJ59/1EcJJkvDWwEGBy1LVhyjURL7GaZ1hnw
+	 w3sajVNy8VK5wU4efyWnzNnUk58qmCst5ZV1Kg3tmMWaBT/pxTCBezjHXZTKXwPBaR5EH
+	 KSTPxymBvH2JMjNvH/xZWdp8Apz2kz0K9RMRGn8+rF1HRdICQTPfpiyRxcYEZNQD46JxK
+	 59Lh3jVwxXGU4fcA++YVcmWmbnsneF+5scfapCEougdWI4QALgI84iPaOp1rdOOlCsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058970;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=ZjqGnLn3kvNIq1ZfD2RTAGbYfaVLcrN+XyuSIt2Ae3o=;
-	b=zdSMfX2iuH55eZO2+ZIPuLJGEujsiPSUAyDI9wt2QWWrerAsAuxGP0oriYJie4usbwko
-	 g2VIUQ6spvcKq09MzaLn5jN+Srwgif/djGGg87bsNK6UIEegGa28P9dNlvHQv0tfQ6Ggv
-	 7kGvTH5NbdT+iWDEOpQ4rXaguwuk4jsyBKY0KKT3NTurQWpdOliS3jqsouFviG/fwDKzP
-	 fxYMx2zgsuFQN5BXttOqVLQ8JbJll8kMJ2vAxaUyn5eZx/oAruzr5QmRJze2LGkRal/3x
-	 Qvfdy5dLkeCc3Ab1ucqVlz7zGvwbLlk34tN7g4CQhFPegvDvFJehisHnkX6Qz9+0BDg==
+	bh=BEzbaD7l/tdsirclobc5BohmT/Kdw7rnnmO4mXGTEhY=;
+	b=iVp9D4nzyn0K2+xI1JRvLAeiP870qKv3tWMGQof2EHimX+HVUP9Jh2VA/AC7njqrDWpR
+	 U5HQcLkLgCj9C+F2gfhHKLfLszR37vzPKFu19SFMbKMj7LLttbhNLmlodnIjZQgOZpvJ0
+	 X9yyLUJrEz2KqWVdOQtxOUhGTfFrty3ki2sNJB/RPfCkfWv6+WP8n+abI3/t59/tdPCqp
+	 TCSY/qyKFqIL+P0QHgQ7W+TtU8spUFNOq7JqvCr0GUH/4eUhQEwJq2OB1bzs3sOs7PQQH
+	 niWnbQigDuMPr5YBCUKCQvU5vor6yyP2wJHWTCYU9KSDydrE08iWR0q8kv2FVUM75Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eqy+qoQL;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IHJMsQlZ;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3318606A320;
-	Mon, 30 Nov 2026 16:44:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3318606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD43606A31C;
+	Mon, 30 Nov 2026 17:16:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAD43606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eqy+qoQL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IHJMsQlZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796057097; x=1827593097;
+  t=1796058970; x=1827594970;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=ZjqGnLn3kvNIq1ZfD2RTAGbYfaVLcrN+XyuSIt2Ae3o=;
-  b=eqy+qoQLb1xq5K+MtlN9cDjP+kp5vqoCmKrkBDuprsHk1b7PfXsFBEgg
-   UlL5vybgVF6yg3edVnZkNnhikF2iTWaxPzuiYzC9jKBukxvosRNwS26kG
-   SQeVrq1QZcqPN6EmIEvoroqFhIfX5P3mQzkvMuBskovMNxh7T6nIUW7Li
-   LHWt3Sg+sXKn03fTLKwsIQSHAM51UJQioXRcmEwU1SJxGlJ6IM3yqWji4
-   UvXF+TpsSp8ClRtjk0HutbJwAXBzm97Ngv2uKJimLf4kSHriPKNuyuFew
-   KXHu6SfIjvUTKzTB1vLKCZ8r9Ajdm2LwidpvSTH3eBqQFHwX67MBVvC7x
-   A==;
-X-CSE-ConnectionGUID: nKsGC1ykTninjAtzCBoxaA==
-X-CSE-MsgGUID: MSnqifMSRbqpyVfM8lrOuQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4862237"
+  bh=BEzbaD7l/tdsirclobc5BohmT/Kdw7rnnmO4mXGTEhY=;
+  b=IHJMsQlZ6a9FLAa1AS4Qe3Ia3X6k7GiBorUG46ecRa6dejiAIyrrRgW8
+   gnS4qAFupCMEIsRHcsMHtdO/PTBNYnNYj49aEUNyv+3QAxugml7FgZgCv
+   MHG55p+d5rkgjTTDMsX/T6z410LoLVmK4CEI1L+7OhIRrT5or2FnhH05R
+   mAjgiA5lu/UJpSD0yS4nINCJbLEhr72P98/g8rp5jBdYLRbRZ2DRCCNfd
+   VwF5b7daoTkYtKJNxd+3uQx1ioYsLi19cJXXHNu8y9zCTJw6/OKi23hs8
+   6p/GCRO9otOfQUsJ07P3yEMsSrql1f9oyBuaf+c0Lx1IEy7YJopFTu2jP
+   Q==;
+X-CSE-ConnectionGUID: 5+lNcG/HRhGctlI0Ln+5aw==
+X-CSE-MsgGUID: DXof43+yTx66agbhH5HmgA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4806935"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4862237"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:44:56 -0800
-X-CSE-ConnectionGUID: PlX77PWdQziu+9lwjAqdXQ==
-X-CSE-MsgGUID: rZKmiKTJSiKkCZkGxLfFRw==
+   d="scan'208";a="4806935"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:16:10 -0800
+X-CSE-ConnectionGUID: OprP2UMCQ/2w9yIvkiEf1g==
+X-CSE-MsgGUID: gf4ie8kTQBCBQusmckdW+w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4478265"
+   d="scan'208";a="13289975"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa010.jf.intel.com with ESMTP; 30 Nov 2026 08:44:53 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 30 Nov 2026 09:16:07 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xY4Uk-00000001bAR-1350;
-	Mon, 30 Nov 2026 16:44:50 +0000
-Date: Tue, 1 Dec 2026 00:44:19 +0800
+	id 1xY4yx-00000001bEj-2GiF;
+	Mon, 30 Nov 2026 17:16:03 +0000
+Date: Tue, 1 Dec 2026 01:15:30 +0800
 From: kernel test robot <lkp@intel.com>
 To: Paul Cercueil <paul.cercueil@bootlin.com>,
 	"Rafael J . Wysocki" <rafael@kernel.org>,
 	Len Brown <lenb@kernel.org>, Russell King <linux@armlinux.org.uk>,
 	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
 	Pawel Chmielewski <pawel.chmielewski@intel.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-acpi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	acpica-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+Cc: oe-kbuild-all@lists.linux.dev, linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, acpica-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
 	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 	Paul Cercueil <paul.cercueil@bootlin.com>
 Subject: Re: [PATCH v6 2/2] clk: Search clocks of ACPI device with its
  companion device
-Message-ID: <20261201003418.VGtmNGd5-lkp@intel.com>
+Message-ID: <20261201011220.DsUj74jS-lkp@intel.com>
 References: <20261130122827.157946-3-paul.cercueil@bootlin.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -109,24 +109,21 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Paul-Cercueil/ACPI-Add-ba
 base:   https://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git linux-next
 patch link:    https://lore.kernel.org/r/20261130122827.157946-3-paul.cercueil%40bootlin.com
 patch subject: [PATCH v6 2/2] clk: Search clocks of ACPI device with its companion device
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261201/20261201003418.VGtmNGd5-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201003418.VGtmNGd5-lkp@intel.com/reproduce)
+config: nios2-defconfig (https://download.01.org/0day-ci/archive/20261201/20261201011220.DsUj74jS-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201011220.DsUj74jS-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261201003418.VGtmNGd5-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261201011220.DsUj74jS-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
->> drivers/clk/clkdev.c:116:22: error: incomplete definition of type 'struct acpi_device'
+   drivers/clk/clkdev.c: In function 'clk_get':
+>> drivers/clk/clkdev.c:116:36: error: invalid use of undefined type 'struct acpi_device'
      116 |                 clk = clk_get(&adev->dev, con_id);
-         |                                ~~~~^
-   include/linux/device/bus.h:222:8: note: forward declaration of 'struct acpi_device'
-     222 | struct acpi_device;
-         |        ^
-   1 error generated.
+         |                                    ^~
 
 
 vim +116 drivers/clk/clkdev.c
