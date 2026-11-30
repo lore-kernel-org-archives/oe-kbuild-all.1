@@ -1,75 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796012897;
-	b=h7Q9/zqAEiMMwMzF+/FFegD4wGYyH4cJn94m5gWtyObVKpTo4pPT8p35kqBn0PgHeuDN
-	 NGSmPbtHqAOTwjxQvNLSJIm6EHVF71osvd6AyGttpgWRlUlW9pSwfF4eogCCo3nGkSPfM
-	 vKeb5uKrohGWXHrP1wAviLBtapOf/GyanJcXkKEI9jZ1BgF0B4qMbyxXZlLSioSYUacmk
-	 /S43UAeqUR99P3LsCxDmMXUJfhgOZDYy9xdmXq2XA3ase4VN4dDQVNqRGsE8tu8Ef4FDU
-	 M3kXxURTMBJpUZ6iZUB6Uqx29TkaYFNqOhVn5UidFf4rQCqxq6gMRsqk/M0CAfPQzQg==
+	t=1796013288;
+	b=3JpKYoSj6fSRfBP+obU/wHDfNKFN7jx3n6I877KbejV0BVqsGYO/+vnNS6ulHTF70p7k
+	 TcAaTHtuPT495szX7DSrTSboc30E5eKgdD/W8p8m2pKp08OLuZ+VZ7G4CmN1VE9/8ov5Z
+	 LuC1eom5gAZIwRsJZRw7ohq5ByUxOzVDMQHUnYagx7qJ6XYg0wW76WDZW8AL0JI2/2KD1
+	 YDl/NOGA3h/JIvr6O5Neltm378KKtuAohRa/E2blC1cRAt8LONiV1jT5d3nUj8cDn4TtB
+	 +l46RZEPLioOBfN0hNbDg07xKJ0Jl+NWwQuFJHAjmF8RWCY5ajM+sayJm+QdFXEKvog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796012897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796013288;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=OAQ+iSnazAyTyi4XLeqpfqaLuYjoF9V+e7QdoVQ9dYc=;
-	b=KtwY75qS3gT+Y1U/Zg4NeirH5mrm+O2wAFLrOcRdWAzZKgexTIAIStXZLbJkjJM395vz
-	 6y9o8mQTs10AqKiWmEV6RpSCC89wvOyCkMPDMvUFh9Mmc03fH0NkDpuKw2nZBkrOYiHIF
-	 iUluWYW2CwX3LUJjaIeMbbsim3Smko2oTQtIkldzuQ9sxTksTWRwIq/xTkfBiEAl7IKYy
-	 2HZPzlBNMd/CSr8CYixBqU4nFbFm4ztQ0jea7Sgm+C0ES4S+rF6KBctmte4+5/Y5Wic44
-	 Nl0CFwaZbFoWri9UTFVJOQoaLRC3ke+d7rI+xgFgkMtxvvzN2ikfTHLxkWjiwL++jKA==
+	bh=oShdA9YXaEKSwHEToT0PHJpIAI3fTHk8K0IUKFqh26Y=;
+	b=nK9hAqZi/Vxs6S5ow+J7nM3JKBsOZC2WmEKIA51yWePgxH6YFfxQ11dfLvuW1oPEubhR
+	 AqdRjOpawiuegoheoPPWu+b6voCyB4ntvZaePBnj5NFMDhcgW6I/6rj2EKDPLfQ/k+e7M
+	 E+1Yv2Xgj9DqmP2DS8eZUJLH1yW+NmDBNTQ5Jhx6zOgXyexiBRRGw35hGeOFHe0cLEih/
+	 IFF5WCnLU+MSSP5GQswv/qBGEKRLEDdJGfMXsfB7RBWAJLGHDnDCPONeuAhb07cxyFEay
+	 YyFF5FSxX+LS0zzj1oQ0mnQYYMIuOijPgS4/7Wcny9SoVEmOV4jmw8w5Zj/jHlKDZ8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aO+HE4cC;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TX2jiFNZ;
 	arc=none smtp.remote-ip=198.175.65.13
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4E9D606A31C
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 04:28:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4E9D606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C4EC606A33B
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 04:34:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C4EC606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aO+HE4cC
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TX2jiFNZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796012897; x=1827548897;
+  t=1796013287; x=1827549287;
   h=date:from:to:cc:subject:message-id;
-  bh=djayyd+6p+KNhiOvnH5z5zwQbqZ+yPydKMPLHTO1T3c=;
-  b=aO+HE4cC8X5DUisrp/fGYoR5MQOnOB6dnhfoCbC0hZNhHr8DwazuumHl
-   ZN32oukj14jkFCACAnStdjKHPeGuJXtuG6rQhW8ua8DMsi+tKAywMLTlv
-   Gz7lbgYfg8tuZg7y92HYawRQlyoodwvMa1wKEnaJ1RGsVeNEjKhTVLI92
-   woQnaL8iHpC23UVzO9bN9iGRKO0NjnNmfKajAg4bMbtdPy9aqonDkud+4
-   YGhu22WUTRuFIRZ3s+1qhE0db4EiAI1PTK9EqhTxxdJcEZuRSNNlbbqc4
-   Oq72I3Bu40hrmzyUZAnFuB2EwE+Af7znR6jh525iemzSw5AJL75/H9uG9
-   w==;
-X-CSE-ConnectionGUID: 41tTdx3eRaWfMffd6Jpbrw==
-X-CSE-MsgGUID: hKOnwEsbTpCtzoFnBWAOpA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4734112"
+  bh=lxvq67vDIm8aJHGoWRvdP6U1QATZcmEczGcoOrP+WM8=;
+  b=TX2jiFNZhpTdzIAD9YdT6AaOGoabyLqG4R8ggCTClIOVigDZWeqdFiFJ
+   dwMcC64RSpMjgaZzB7k2b9guSvsuvvZ6VWi4puyXWcbXvQwlCmv4Oi7GJ
+   5gqvjIeCWyDyQHnOQxIk//AkGN8jXC+E79oYKRpKhA2i4HplLbTLIp9LY
+   ldvIvcg7OAIBBOH78OCpzsJMD+tTvUfsCH+NiQqz2L3QyYPFuX3R/bwP1
+   sj37+ppHeGMrXrkFHR3nzJtNJKUYs7Nirpi7D1q90Pwc4scMubtyuU9H7
+   5eKMk0rdXDg4lRYUtypLjFdGM31KQxFef3qGoH5l6qt62dbQTaNs+m9nV
+   A==;
+X-CSE-ConnectionGUID: yKSYgB5FRT2FsZcpApxliA==
+X-CSE-MsgGUID: fvq/iQVAT0u/6cfe7ilZ5Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4734694"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4734112"
+   d="scan'208";a="4734694"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 20:28:17 -0800
-X-CSE-ConnectionGUID: ZmWeurxCSfCuUhyGSzSivw==
-X-CSE-MsgGUID: lit9zVFXRuGqe1JtqBWaWw==
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 20:34:47 -0800
+X-CSE-ConnectionGUID: bYTxGfHyT6qqsd/m8yyanw==
+X-CSE-MsgGUID: MAdNLbg6SDuH3e6xMoqiPw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13145999"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 29 Nov 2026 20:28:15 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+   d="scan'208";a="13147044"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa008.fm.intel.com with ESMTP; 29 Nov 2026 20:34:45 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXszs-00000001Zxh-3NV6;
-	Mon, 30 Nov 2026 04:28:12 +0000
-Date: Mon, 30 Nov 2026 12:27:45 +0800
+	id 1xXt6B-000000001Gy-1GMl;
+	Mon, 30 Nov 2026 04:34:43 +0000
+Date: Mon, 30 Nov 2026 05:34:26 +0100
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
+To: Sasha Levin <sashal@kernel.org>
 Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android12-5.10 1/1] mm/swapfile.c:775:5:
- warning: no previous prototype for 'scan_swap_map_slots'
-Message-ID: <20261130122019.9T9sXxkG-lkp@intel.com>
+Subject: [sashal-linus-next:linus-next 26/46]
+ drivers/gpu/drm/msm/msm_iommu.c:228:19: error: initialization of 'void
+ (*)(void *)' from incompatible pointer type 'int (*)(void *, phys_addr_t, 
+ u64,  size_t,  size_t,  int,  size_t *)' {aka 'int (*)(void *, unsigned int, 
+ long long unsigned int,  unsign...
+Message-ID: <20261130053306.FsqVyCVa-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -80,260 +83,69 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-Hi Bing,
-
-FYI, the error/warning still remains.
-
-tree:   https://android.googlesource.com/kernel/common android12-5.10
-head:   4c7c54d5282535632ad82a459d9a58e130a0452c
-commit: 06c2766cbc9923d67d45fc191c467b5e2685175d [1/1] ANDROID: mm: export symbols used in vendor hook android_vh_get_swap_page()
-config: arm-allyesconfig (https://download.01.org/0day-ci/archive/20261130/20261130122019.9T9sXxkG-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130122019.9T9sXxkG-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/sashal/linus-next.git linus-next
+head:   49b209f67bef90a1ddb7687439603974630e1737
+commit: e8d2357d7226671b45f6d4867157639fcd221cfd [26/46] Merge branch 'mm-next' into all-next
+config: arm-randconfig-2200-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130053306.FsqVyCVa-lkp@intel.com/config)
+compiler: arm-linux-gnueabi-gcc (GCC) 8.5.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130053306.FsqVyCVa-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130122019.9T9sXxkG-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130053306.FsqVyCVa-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
-   mm/swapfile.c:102:26: warning: no previous prototype for 'swap_type_to_swap_info' [-Wmissing-prototypes]
-     102 | struct swap_info_struct *swap_type_to_swap_info(int type)
-         |                          ^~~~~~~~~~~~~~~~~~~~~~
->> mm/swapfile.c:775:5: warning: no previous prototype for 'scan_swap_map_slots' [-Wmissing-prototypes]
-     775 | int scan_swap_map_slots(struct swap_info_struct *si,
-         |     ^~~~~~~~~~~~~~~~~~~
->> mm/swapfile.c:993:5: warning: no previous prototype for 'swap_alloc_cluster' [-Wmissing-prototypes]
-     993 | int swap_alloc_cluster(struct swap_info_struct *si, swp_entry_t *slot)
-         |     ^~~~~~~~~~~~~~~~~~
---
->> mm/swap_slots.c:93:6: warning: no previous prototype for 'check_cache_active' [-Wmissing-prototypes]
-      93 | bool check_cache_active(void)
-         |      ^~~~~~~~~~~~~~~~~~
+   drivers/gpu/drm/msm/msm_iommu.c:228:2: error: positional initialization of field in 'struct' declared with 'designated_init' attribute [-Werror=designated-init]
+     __unmap_pgtable, __map_pgtable, __flush_pgtable
+     ^~~~~~~~~~~~~~~
+   drivers/gpu/drm/msm/msm_iommu.c:228:2: note: (near initialization for 'pgtable_ops')
+   drivers/gpu/drm/msm/msm_iommu.c:228:19: error: positional initialization of field in 'struct' declared with 'designated_init' attribute [-Werror=designated-init]
+     __unmap_pgtable, __map_pgtable, __flush_pgtable
+                      ^~~~~~~~~~~~~
+   drivers/gpu/drm/msm/msm_iommu.c:228:19: note: (near initialization for 'pgtable_ops')
+>> drivers/gpu/drm/msm/msm_iommu.c:228:19: error: initialization of 'void (*)(void *)' from incompatible pointer type 'int (*)(void *, phys_addr_t,  u64,  size_t,  size_t,  int,  size_t *)' {aka 'int (*)(void *, unsigned int,  long long unsigned int,  unsigned int,  unsigned int,  int,  unsigned int *)'} [-Werror=incompatible-pointer-types]
+   drivers/gpu/drm/msm/msm_iommu.c:228:19: note: (near initialization for 'pgtable_ops.flush')
+   drivers/gpu/drm/msm/msm_iommu.c:228:34: error: positional initialization of field in 'struct' declared with 'designated_init' attribute [-Werror=designated-init]
+     __unmap_pgtable, __map_pgtable, __flush_pgtable
+                                     ^~~~~~~~~~~~~~~
+   drivers/gpu/drm/msm/msm_iommu.c:228:34: note: (near initialization for 'pgtable_ops')
+   drivers/gpu/drm/msm/msm_iommu.c:228:34: error: initialization of 'int (*)(void *, phys_addr_t,  u64,  size_t,  size_t,  int,  size_t *)' {aka 'int (*)(void *, unsigned int,  long long unsigned int,  unsigned int,  unsigned int,  int,  unsigned int *)'} from incompatible pointer type 'void (*)(void *)' [-Werror=incompatible-pointer-types]
+   drivers/gpu/drm/msm/msm_iommu.c:228:34: note: (near initialization for 'pgtable_ops.map')
+   drivers/gpu/drm/msm/msm_iommu.c:762:2: error: positional initialization of field in 'struct' declared with 'designated_init' attribute [-Werror=designated-init]
+     __unmap_iommu, __map_iommu, __flush_iommu
+     ^~~~~~~~~~~~~
+   drivers/gpu/drm/msm/msm_iommu.c:762:2: note: (near initialization for 'iommu_ops')
+   drivers/gpu/drm/msm/msm_iommu.c:762:17: error: positional initialization of field in 'struct' declared with 'designated_init' attribute [-Werror=designated-init]
+     __unmap_iommu, __map_iommu, __flush_iommu
+                    ^~~~~~~~~~~
+   drivers/gpu/drm/msm/msm_iommu.c:762:17: note: (near initialization for 'iommu_ops')
+   drivers/gpu/drm/msm/msm_iommu.c:762:17: error: initialization of 'void (*)(void *)' from incompatible pointer type 'int (*)(void *, phys_addr_t,  u64,  size_t,  size_t,  int,  size_t *)' {aka 'int (*)(void *, unsigned int,  long long unsigned int,  unsigned int,  unsigned int,  int,  unsigned int *)'} [-Werror=incompatible-pointer-types]
+   drivers/gpu/drm/msm/msm_iommu.c:762:17: note: (near initialization for 'iommu_ops.flush')
+   drivers/gpu/drm/msm/msm_iommu.c:762:30: error: positional initialization of field in 'struct' declared with 'designated_init' attribute [-Werror=designated-init]
+     __unmap_iommu, __map_iommu, __flush_iommu
+                                 ^~~~~~~~~~~~~
+   drivers/gpu/drm/msm/msm_iommu.c:762:30: note: (near initialization for 'iommu_ops')
+   drivers/gpu/drm/msm/msm_iommu.c:762:30: error: initialization of 'int (*)(void *, phys_addr_t,  u64,  size_t,  size_t,  int,  size_t *)' {aka 'int (*)(void *, unsigned int,  long long unsigned int,  unsigned int,  unsigned int,  int,  unsigned int *)'} from incompatible pointer type 'void (*)(void *)' [-Werror=incompatible-pointer-types]
+   drivers/gpu/drm/msm/msm_iommu.c:762:30: note: (near initialization for 'iommu_ops.map')
+   cc1: some warnings being treated as errors
 
 
-vim +/scan_swap_map_slots +775 mm/swapfile.c
+vim +228 drivers/gpu/drm/msm/msm_iommu.c
 
-   774	
- > 775	int scan_swap_map_slots(struct swap_info_struct *si,
-   776				       unsigned char usage, int nr,
-   777				       swp_entry_t slots[])
-   778	{
-   779		struct swap_cluster_info *ci;
-   780		unsigned long offset;
-   781		unsigned long scan_base;
-   782		unsigned long last_in_cluster = 0;
-   783		int latency_ration = LATENCY_LIMIT;
-   784		int n_ret = 0;
-   785		bool scanned_many = false;
-   786	
-   787		/*
-   788		 * We try to cluster swap pages by allocating them sequentially
-   789		 * in swap.  Once we've allocated SWAPFILE_CLUSTER pages this
-   790		 * way, however, we resort to first-free allocation, starting
-   791		 * a new cluster.  This prevents us from scattering swap pages
-   792		 * all over the entire swap partition, so that we reduce
-   793		 * overall disk seek times between swap pages.  -- sct
-   794		 * But we do now try to find an empty cluster.  -Andrea
-   795		 * And we let swap pages go all over an SSD partition.  Hugh
-   796		 */
-   797	
-   798		si->flags += SWP_SCANNING;
-   799		/*
-   800		 * Use percpu scan base for SSD to reduce lock contention on
-   801		 * cluster and swap cache.  For HDD, sequential access is more
-   802		 * important.
-   803		 */
-   804		if (si->flags & SWP_SOLIDSTATE)
-   805			scan_base = this_cpu_read(*si->cluster_next_cpu);
-   806		else
-   807			scan_base = si->cluster_next;
-   808		offset = scan_base;
-   809	
-   810		/* SSD algorithm */
-   811		if (si->cluster_info) {
-   812			if (!scan_swap_map_try_ssd_cluster(si, &offset, &scan_base))
-   813				goto scan;
-   814		} else if (unlikely(!si->cluster_nr--)) {
-   815			if (si->pages - si->inuse_pages < SWAPFILE_CLUSTER) {
-   816				si->cluster_nr = SWAPFILE_CLUSTER - 1;
-   817				goto checks;
-   818			}
-   819	
-   820			spin_unlock(&si->lock);
-   821	
-   822			/*
-   823			 * If seek is expensive, start searching for new cluster from
-   824			 * start of partition, to minimize the span of allocated swap.
-   825			 * If seek is cheap, that is the SWP_SOLIDSTATE si->cluster_info
-   826			 * case, just handled by scan_swap_map_try_ssd_cluster() above.
-   827			 */
-   828			scan_base = offset = si->lowest_bit;
-   829			last_in_cluster = offset + SWAPFILE_CLUSTER - 1;
-   830	
-   831			/* Locate the first empty (unaligned) cluster */
-   832			for (; last_in_cluster <= si->highest_bit; offset++) {
-   833				if (si->swap_map[offset])
-   834					last_in_cluster = offset + SWAPFILE_CLUSTER;
-   835				else if (offset == last_in_cluster) {
-   836					spin_lock(&si->lock);
-   837					offset -= SWAPFILE_CLUSTER - 1;
-   838					si->cluster_next = offset;
-   839					si->cluster_nr = SWAPFILE_CLUSTER - 1;
-   840					goto checks;
-   841				}
-   842				if (unlikely(--latency_ration < 0)) {
-   843					cond_resched();
-   844					latency_ration = LATENCY_LIMIT;
-   845				}
-   846			}
-   847	
-   848			offset = scan_base;
-   849			spin_lock(&si->lock);
-   850			si->cluster_nr = SWAPFILE_CLUSTER - 1;
-   851		}
-   852	
-   853	checks:
-   854		if (si->cluster_info) {
-   855			while (scan_swap_map_ssd_cluster_conflict(si, offset)) {
-   856			/* take a break if we already got some slots */
-   857				if (n_ret)
-   858					goto done;
-   859				if (!scan_swap_map_try_ssd_cluster(si, &offset,
-   860								&scan_base))
-   861					goto scan;
-   862			}
-   863		}
-   864		if (!(si->flags & SWP_WRITEOK))
-   865			goto no_page;
-   866		if (!si->highest_bit)
-   867			goto no_page;
-   868		if (offset > si->highest_bit)
-   869			scan_base = offset = si->lowest_bit;
-   870	
-   871		ci = lock_cluster(si, offset);
-   872		/* reuse swap entry of cache-only swap if not busy. */
-   873		if (vm_swap_full() && si->swap_map[offset] == SWAP_HAS_CACHE) {
-   874			int swap_was_freed;
-   875			unlock_cluster(ci);
-   876			spin_unlock(&si->lock);
-   877			swap_was_freed = __try_to_reclaim_swap(si, offset, TTRS_ANYWAY);
-   878			spin_lock(&si->lock);
-   879			/* entry was freed successfully, try to use this again */
-   880			if (swap_was_freed)
-   881				goto checks;
-   882			goto scan; /* check next one */
-   883		}
-   884	
-   885		if (si->swap_map[offset]) {
-   886			unlock_cluster(ci);
-   887			if (!n_ret)
-   888				goto scan;
-   889			else
-   890				goto done;
-   891		}
-   892		WRITE_ONCE(si->swap_map[offset], usage);
-   893		inc_cluster_info_page(si, si->cluster_info, offset);
-   894		unlock_cluster(ci);
-   895	
-   896		swap_range_alloc(si, offset, 1);
-   897		slots[n_ret++] = swp_entry(si->type, offset);
-   898	
-   899		/* got enough slots or reach max slots? */
-   900		if ((n_ret == nr) || (offset >= si->highest_bit))
-   901			goto done;
-   902	
-   903		/* search for next available slot */
-   904	
-   905		/* time to take a break? */
-   906		if (unlikely(--latency_ration < 0)) {
-   907			if (n_ret)
-   908				goto done;
-   909			spin_unlock(&si->lock);
-   910			cond_resched();
-   911			spin_lock(&si->lock);
-   912			latency_ration = LATENCY_LIMIT;
-   913		}
-   914	
-   915		/* try to get more slots in cluster */
-   916		if (si->cluster_info) {
-   917			if (scan_swap_map_try_ssd_cluster(si, &offset, &scan_base))
-   918				goto checks;
-   919		} else if (si->cluster_nr && !si->swap_map[++offset]) {
-   920			/* non-ssd case, still more slots in cluster? */
-   921			--si->cluster_nr;
-   922			goto checks;
-   923		}
-   924	
-   925		/*
-   926		 * Even if there's no free clusters available (fragmented),
-   927		 * try to scan a little more quickly with lock held unless we
-   928		 * have scanned too many slots already.
-   929		 */
-   930		if (!scanned_many) {
-   931			unsigned long scan_limit;
-   932	
-   933			if (offset < scan_base)
-   934				scan_limit = scan_base;
-   935			else
-   936				scan_limit = si->highest_bit;
-   937			for (; offset <= scan_limit && --latency_ration > 0;
-   938			     offset++) {
-   939				if (!si->swap_map[offset])
-   940					goto checks;
-   941			}
-   942		}
-   943	
-   944	done:
-   945		set_cluster_next(si, offset + 1);
-   946		si->flags -= SWP_SCANNING;
-   947		return n_ret;
-   948	
-   949	scan:
-   950		spin_unlock(&si->lock);
-   951		while (++offset <= READ_ONCE(si->highest_bit)) {
-   952			if (data_race(!si->swap_map[offset])) {
-   953				spin_lock(&si->lock);
-   954				goto checks;
-   955			}
-   956			if (vm_swap_full() &&
-   957			    READ_ONCE(si->swap_map[offset]) == SWAP_HAS_CACHE) {
-   958				spin_lock(&si->lock);
-   959				goto checks;
-   960			}
-   961			if (unlikely(--latency_ration < 0)) {
-   962				cond_resched();
-   963				latency_ration = LATENCY_LIMIT;
-   964				scanned_many = true;
-   965			}
-   966		}
-   967		offset = si->lowest_bit;
-   968		while (offset < scan_base) {
-   969			if (data_race(!si->swap_map[offset])) {
-   970				spin_lock(&si->lock);
-   971				goto checks;
-   972			}
-   973			if (vm_swap_full() &&
-   974			    READ_ONCE(si->swap_map[offset]) == SWAP_HAS_CACHE) {
-   975				spin_lock(&si->lock);
-   976				goto checks;
-   977			}
-   978			if (unlikely(--latency_ration < 0)) {
-   979				cond_resched();
-   980				latency_ration = LATENCY_LIMIT;
-   981				scanned_many = true;
-   982			}
-   983			offset++;
-   984		}
-   985		spin_lock(&si->lock);
-   986	
-   987	no_page:
-   988		si->flags -= SWP_SCANNING;
-   989		return n_ret;
-   990	}
-   991	EXPORT_SYMBOL_GPL(scan_swap_map_slots);
-   992	
+b145c6e65eb05e Jordan Crouse 2020-08-17  226  
+aa20cf2a2960b1 Rob Clark     2026-10-30  227  static const struct map_ops pgtable_ops = {
+aa20cf2a2960b1 Rob Clark     2026-10-30 @228  	__unmap_pgtable, __map_pgtable, __flush_pgtable
+aa20cf2a2960b1 Rob Clark     2026-10-30  229  };
+2c7ad9925523f6 Rob Clark     2025-06-29  230  
+
+:::::: The code at line 228 was first introduced by commit
+:::::: aa20cf2a2960b170c25152ee00cece5f021efc63 drm/msm: Extract out map/unmap helpers
+
+:::::: TO: Rob Clark <robin.clark@oss.qualcomm.com>
+:::::: CC: Rob Clark <robin.clark@oss.qualcomm.com>
 
 -- 
 0-DAY CI Kernel Test Service
