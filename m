@@ -1,97 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796002788;
-	b=bhEIHSFjqowy6m6F1afHpNSVNDHCGmN7fqszXMEpgyis65EKCioPV9onMZbqGzm6NWl7
-	 /oN0mk22BUhu8TrfWRoIsI3QAohdpinxFYbAH0cxkBIG4jgyZ2nsv34s7BuvUyl3w7CQx
-	 Hr30UkllaN7iE9eQi8L38UMCFBn1qZ9s5b7VhgUjjiU6dIkpoeNF3gVbkA4/+8EwBNbz4
-	 0SANRXWymI/w/yQu4AVR5QYPd8FIAmIBhl9Rn30v+I3XlszmtUW1yVCR7UDsDVqtQLPdv
-	 fN22xptM+Vt66otxVtwbTwXg1wY1lJWulfsV+8dpJo48Sdm0AmOlFGXWWykdodBc0GA==
+	t=1796005243;
+	b=dI7sZds7cDzDYzrh37zUHhNX8LfDrDTQvUNDdT5U3eMiDMkroz0hTH8P9hxu24lmSG7J
+	 699F3k9Ib0eEv79MjOMkA00RsKcZ4IcbC125zZGrho6I/cfCMWpPq/jEIpjISZ+jNven0
+	 LV3vqIfM69CqhjbynlwukgqcY5vvzRqQHWuYFmXSfUhi/wQfEHKTitdEiMAzQCrgmQ75W
+	 gCI80chn3AAOcFc+4chFX7Ii5EbCczYefeAERC+Qq72b5v8dmo+SnTTYFOxOCi5lQwB0l
+	 MlAzDRsAyz40Y920s+Jire4btyLXnJW2SG3IM8PRd/6OynMhrLEdBup8iKi35XJHzlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796002788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005243;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lhppVCfZv4U7kSsGiXB5Ycf1pL+nnnuuOC36LaxA2JY=;
-	b=BP2MXSy4ZQq/VKU27l/YuN6SbIi/L4IvJ4FOgEUtvL64Y1i9EbsW5jL7N4XNo156SJaG
-	 BFGz2Q9P85Qy7R5HuihM5wxO8jimRvT0aXOkrTp4p27kB/9SkW0At0Afb67YnNf0Ocefe
-	 bfYTIcyVQ3y5ojCbG8j/8QZkQlHqNMhM7XyjVJeM8vV8X7autb1fmu+xbmbQs+qeQIYPD
-	 3iErVj53aZh0x6NvVrI9YyCKHbChlpKsDfR1g2YLp7DEdGAIfjYDTcdhuey8AtUdJtJ4u
-	 ZGLzvutG0iDCcsHkV3VExK0m6tb9Qkd/F6nb33SRFLLw0Wub851iH1/tUn7i+TRL5KA==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=9MnY/hBxsT8p1xeX4lTFQrHwE4jg9/xURi2VSuGkpw4=;
+	b=MEM+H6PIlbCrQyjXnNdAb+rwY4HZkNmhhTDahl131KFw4WvsI2YU7+VEwVqUMhvMKOC7
+	 oPlchdiu2oSHH1boQssNQwYQ6ezh8ZC103ISdkPbfMctO9faDy8bDO0nDn/jAgrHz/ljO
+	 MZgxzLlCl40SlZooYaVipEU2qrUVjUgdtVGtbJdW14OHusJl1Nto1dC6mK/pzl40ElqN8
+	 eYi1XeIbS5AlAC2IA/cPFPgO3i5S6WbCeZKrQ/cs8WqESVArzQ6OF1JjIhLh7v6+6MlcM
+	 DVkVrbVsxWell2zXweIp9imxehRWKWSZw6whE3CO/4526wpybLi1z4HFisjn6PE+2qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DAsVGFQK;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G7jNZ7fM;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB41606A325
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 01:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DB41606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1945606A31C
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 02:20:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1945606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DAsVGFQK
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G7jNZ7fM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796002787; x=1827538787;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=PCbIw8pmKmn9nml2AxwK1elXKvMVCqafjeYNDxkHo98=;
-  b=DAsVGFQKi3Lpx8NYV9kqFsi/wl3p+VvYyYMm/fLQ75L7zJUWjGKRWNHw
-   fPIbzDGSIlmWGaMb+9nmvdie5BtNVQJVY7mMppP59dEs1jjwUVhOzPOW1
-   KmG4fmCeE9Bq+mmWSAUNNL044gk8+0fh03yV8EmGeErVXpK/5ylh6LJMU
-   woNYs9RJN5rQbsF5heTlzE8jvND27OaG+SjFd/uIoU8E3XVoPKcWpvuYk
-   3w20RKa3k7nOECQ8iZKsnbxzXU5N0g5i9uN5ywofSxCSykahhUhcnupem
-   9m5dkF8d5MXpSc/YsHCmZBC+gfb4uCd0yDlxqC0T+Km0JkWQvOgmgC9bD
-   w==;
-X-CSE-ConnectionGUID: bIX/FmaGRkS1ZOZ/mQHVYw==
-X-CSE-MsgGUID: ETfkxUrVSfyznooZ/1xt8Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4730380"
+  t=1796005243; x=1827541243;
+  h=date:from:to:cc:subject:message-id;
+  bh=svJl/QaW6JvjUS2qTBUgKDR8EZNLnY0YXiWvQ3rShOM=;
+  b=G7jNZ7fMc6CVFEHa0QI72tHNBN7EOWmMU2o/GkbFr6y2ujpTOQw4bim6
+   VLz1mJekYSvfZsLSgowV+WndkCP/oEEtmvUmJsR80fYi19gDvrgnM/m35
+   /l/235mmsiOOmRtL3A/5m/dTY3YHpUWxyC4e3Mj8hbaJukwxCotiu5w/a
+   KrdRAm7HBxmKmKbohkyZeGcpw/q6Tdcd1FaZ3feWNvRsRXewazH3+Isld
+   +6uITXQuE8n4z5TmEQpy3a+T100S93XMzufJyLwN5SgzYR8gJqwUQNiOp
+   TPSL9gy8CFKFOb8HofqcsQqyLzVrfA7mhRdCInTUHgKfo28qsVPG1ZTfC
+   A==;
+X-CSE-ConnectionGUID: db2tZqVZQfqjoS+TGLqwxw==
+X-CSE-MsgGUID: EyoG1kOsTe277QpUA2eHZg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4675540"
 X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4730380"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 17:39:46 -0800
-X-CSE-ConnectionGUID: wFfhI1MpTdeVeCA/9QaZPg==
-X-CSE-MsgGUID: 6UuWrgSQTgaiCDG8xDAHZg==
+   d="scan'208";a="4675540"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:20:42 -0800
+X-CSE-ConnectionGUID: ldQPHqakStCZLiVL7DkLdQ==
+X-CSE-MsgGUID: gAaGZ4mLT52NjLaaKoimsg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="14562484"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 29 Nov 2026 17:39:41 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+   d="scan'208";a="13064558"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa002.fm.intel.com with ESMTP; 29 Nov 2026 18:20:40 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXqMk-00000001Znt-2n67;
-	Mon, 30 Nov 2026 01:39:38 +0000
-Date: Mon, 30 Nov 2026 09:38:42 +0800
+	id 1xXr0Q-000000001EM-1v1M;
+	Mon, 30 Nov 2026 02:20:38 +0000
+Date: Mon, 30 Nov 2026 03:20:27 +0100
 From: kernel test robot <lkp@intel.com>
-To: Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	linux-phy@lists.infradead.org
-Cc: oe-kbuild-all@lists.linux.dev, Thanh Quan <thanh.quan.xn@renesas.com>,
-	Phong Hoang <phong.hoang.wz@renesas.com>,
-	Hai Pham <hai.pham.ud@renesas.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Rob Herring <robh@kernel.org>,
-	Tam Nguyen <tam.nguyen.xa@renesas.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Vinh Nguyen <vinh.nguyen.xz@renesas.com>,
-	Vinod Koul <vkoul@kernel.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY
- driver for R-Car X5H
-Message-ID: <20261130092534.wxcEPXfE-lkp@intel.com>
-References: <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
+To: Sofus Forstreuter <sofus.c@icloud.com>
+Cc: oe-kbuild-all@lists.linux.dev, Janne Grunau <j@jannau.net>
+Subject: [asahilinux:bits/240-isp 104/104]
+ drivers/media/platform/apple/msr/piodma.c:85:5: sparse: sparse: symbol
+ 'piodebug' was not declared. Should it be static?
+Message-ID: <20261130031313.aq8agouj-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -100,138 +80,199 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
 
-Hi Marek,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on phy/next]
-[also build test WARNING on geert-renesas-devel/next soc/for-next linus/master v7.4-rc4 next-20261127]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Marek-Vasut/phy-renesas-Add-Renesas-Multi-Protocol-PHY-driver-for-R-Car-X5H/20261129-183704
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/phy/linux-phy.git next
-patch link:    https://lore.kernel.org/r/20261129173739.282027-2-marek.vasut%2Brenesas%40mailbox.org
-patch subject: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY driver for R-Car X5H
-config: sparc-randconfig-1001-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130092534.wxcEPXfE-lkp@intel.com/config)
-compiler: sparc64-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130092534.wxcEPXfE-lkp@intel.com/reproduce)
+tree:   https://github.com/AsahiLinux/linux bits/240-isp
+head:   a8d695c590dce32e51a585ee96711819849e01be
+commit: a8d695c590dce32e51a585ee96711819849e01be [104/104] media: apple: msr: add piodma
+config: arm64-randconfig-r2309-20261129 (https://download.01.org/0day-ci/archive/20261130/20261130031313.aq8agouj-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 765cd7a687f1325e8f7c2b1dc46de9c1facf578e)
+sparse: v0.6.5-rc1-21-g84ec0658
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130031313.aq8agouj-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130092534.wxcEPXfE-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130031313.aq8agouj-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+>> drivers/media/platform/apple/msr/piodma.c:85:5: sparse: sparse: symbol 'piodebug' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/piodma.c:219:27: sparse: sparse: incorrect type in return expression (different address spaces) @@     expected struct piodma_ctx * @@     got void [noderef] __iomem *reg @@
+   drivers/media/platform/apple/msr/piodma.c:219:27: sparse:     expected struct piodma_ctx *
+   drivers/media/platform/apple/msr/piodma.c:219:27: sparse:     got void [noderef] __iomem *reg
+--
+>> drivers/media/platform/apple/msr/msr.c:39:6: sparse: sparse: symbol 'nopiodma' was not declared. Should it be static?
 
->> drivers/phy/renesas/phy-rcar-gen5-mpphy.c:635:12: warning: 'mp_phy_resume' defined but not used [-Wunused-function]
-     635 | static int mp_phy_resume(struct device *dev)
-         |            ^~~~~~~~~~~~~
->> drivers/phy/renesas/phy-rcar-gen5-mpphy.c:584:12: warning: 'mp_phy_suspend' defined but not used [-Wunused-function]
-     584 | static int mp_phy_suspend(struct device *dev)
-         |            ^~~~~~~~~~~~~~
+vim +/piodebug +85 drivers/media/platform/apple/msr/piodma.c
 
-
-vim +/mp_phy_resume +635 drivers/phy/renesas/phy-rcar-gen5-mpphy.c
-
-   583	
- > 584	static int mp_phy_suspend(struct device *dev)
-   585	{
-   586		struct mp_phy_priv *priv = dev_get_drvdata(dev);
-   587		int i, ret;
-   588	
-   589		for (i = 0; i < MPPHY_NUM_CHANNELS; i++)
-   590			priv->chan[i].initialized = false;
-   591	
-   592		ret = reset_control_bulk_assert(ARRAY_SIZE(priv->reset_phy), priv->reset_phy);
-   593		if (ret)
-   594			return dev_err_probe(dev, ret, "Failed to assert PHY resets\n");
-   595	
-   596		clk_bulk_disable_unprepare(priv->num_clks, priv->clk_phy);
-   597	
-   598		return 0;
-   599	}
-   600	
-   601	static int mp_phy_suspend_late(struct device *dev)
-   602	{
-   603		struct mp_phy_priv *priv = dev_get_drvdata(dev);
-   604		int ret;
-   605	
-   606		ret = pm_runtime_force_suspend(dev);
-   607		if (ret)
-   608			return dev_err_probe(dev, ret, "Failed to force suspend\n");
-   609	
-   610		ret = reset_control_assert(priv->reset_core);
-   611		if (ret)
-   612			return dev_err_probe(dev, ret, "Failed to assert PHY core reset\n");
-   613	
-   614		clk_disable_unprepare(priv->clk_core);
-   615	
-   616		return 0;
-   617	}
-   618	
-   619	static int mp_phy_resume_early(struct device *dev)
-   620	{
-   621		struct mp_phy_priv *priv = dev_get_drvdata(dev);
-   622		int ret;
-   623	
-   624		ret = clk_prepare_enable(priv->clk_core);
-   625		if (ret)
-   626			return dev_err_probe(dev, ret, "Failed to enable PHY core clock\n");
-   627	
-   628		ret = reset_control_reset(priv->reset_core);
-   629		if (ret)
-   630			return dev_err_probe(dev, ret, "Failed to deassert PHY core reset\n");
-   631	
-   632		return pm_runtime_force_resume(dev);
-   633	}
-   634	
- > 635	static int mp_phy_resume(struct device *dev)
-   636	{
-   637		struct mp_phy_priv *priv = dev_get_drvdata(dev);
-   638		int i, ret;
-   639	
-   640		ret = clk_bulk_prepare_enable(priv->num_clks, priv->clk_phy);
-   641		if (ret)
-   642			return dev_err_probe(dev, ret, "Failed to enable PHY clocks\n");
-   643	
-   644		ret = reset_control_bulk_reset(ARRAY_SIZE(priv->reset_phy), priv->reset_phy);
-   645		if (ret)
-   646			return dev_err_probe(dev, ret, "Failed to deassert PHY resets\n");
-   647	
-   648		/* Reload configuration */
-   649		regmap_set_bits(priv->map, MPPHY_CMNCNT1, priv->cmncnt[0]);
-   650		regmap_write(priv->map, MPPHY_CMNCNT2, priv->cmncnt[1]);
-   651	
-   652		for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
-   653			regmap_set_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
-   654			regmap_write(priv->map, MPPHY_PXSRAMCNT(i), priv->sramcnt[i]);
-   655	
-   656			if (priv->write_cntxt1 & BIT(i)) {
-   657				regmap_write(priv->map, MPPHY_CHAN_BASE(i) + 0x10c, 0xff0ff);
-   658				regmap_write(priv->map, MPPHY_PXCNTXT1(i), 0x180023);
-   659			}
-   660	
-   661			regmap_clear_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
-   662		}
-   663	
-   664		regmap_clear_bits(priv->map, MPPHY_PCS0REG1, MPPHY_PCS0REG1_VAL);
-   665		/*
-   666		 * Release only the PCIe PHYs here. Ethernet PCS released while its
-   667		 * PHY is still not initialized blocks the PCIe40 rate change (link
-   668		 * stuck at Gen1).
-   669		 */
-   670		regmap_clear_bits(priv->map, MPPHY_PCS0REG5, priv->pcs0reg5_mask);
-   671	
-   672		return 0;
-   673	}
-   674	
+    84	
+  > 85	int piodebug;
+    86	module_param(piodebug, int, 0644);
+    87	
+    88	#define pio_dbg(level, fmt, args...) do { \
+    89		if (piodebug >= (level)) \
+    90			pr_info("piodma: " fmt, ##args); \
+    91	} while (false)
+    92	
+    93	#define pio_err(fmt, args...) \
+    94		pr_err("piodma %s: " fmt, __func__, ##args)
+    95	
+    96	struct piodma_ctx {
+    97		void __iomem *reg;
+    98		const struct resource *res;
+    99		struct {
+   100			u32 *cpu;
+   101			dma_addr_t addr;
+   102			size_t size;
+   103		} buf;
+   104		struct device *dev;
+   105		size_t cnt;
+   106		size_t cmd_cnt;
+   107		size_t base[DMA_CFG_PIO_BASE_CNT];
+   108		struct delayed_work err_work;
+   109		void *cb_prv;
+   110		void (*cb)(void *prv, enum piodma_completion_status status);
+   111	};
+   112	
+   113	static void dbg_registers(struct piodma_ctx *ctx)
+   114	{
+   115		int status = readl_relaxed(ctx->reg + STATUS);
+   116		int irqstatus = readl_relaxed(ctx->reg + IRQ_STS);
+   117		int err = readl_relaxed(ctx->reg + ERR);
+   118	
+   119		pio_dbg(1, "irq: %#x %s%s%s%s%s", irqstatus,
+   120			irqstatus & IRQ_DONE ? "OK " : "",
+   121			irqstatus & IRQ_CMD_PARSE_ERR ? "CMD_PARSE_ERR " : "",
+   122			irqstatus & IRQ_SEQ_FIFO_OVERFLOW ? "FIFO_OVERFLOW " : "",
+   123			irqstatus & IRQ_AXI_BUS_ERR ? "AXI_BUS_ERR " : "",
+   124			irqstatus & IRQ_BOUNDS_ERR ? "BOUNDS_ERR " : "");
+   125	
+   126		if (err)
+   127			pio_err("err %#x parse cnt %ld\n",
+   128			       err, FIELD_GET(ERR_PARSE_CNT, err));
+   129	
+   130		pio_dbg(2, "status: %#x free %ld completed %ld busy %s\n",
+   131			status,
+   132			FIELD_GET(STATUS_CMD_FREE, status),
+   133			FIELD_GET(STATUS_CMD_COMPLETED, status),
+   134			FIELD_GET(STATUS_BUSY, status) ? "YES" : "NO");
+   135	
+   136		pio_dbg(2, "cfg %#x ctx %#x tag %#x",
+   137			readl_relaxed(ctx->reg + CFG),
+   138			readl_relaxed(ctx->reg + CMD_CTX),
+   139			readl_relaxed(ctx->reg + DONE_CMD_TAG));
+   140	
+   141		pio_dbg(2, "MEM_RD_ADDR: %#llx\n",
+   142			readq_relaxed(ctx->reg + MEM_RD_ADDR));
+   143		pio_dbg(2, "MEM_WR_ADDR: %#llx\n",
+   144			readq_relaxed(ctx->reg + MEM_WR_ADDR));
+   145	
+   146		pio_dbg(2, "PIO_RD_ADDR: %#llx\n",
+   147			readq_relaxed(ctx->reg + PIO_RD_ADDR));
+   148		pio_dbg(2, "PIO_WR_ADDR: %#llx\n",
+   149			readq_relaxed(ctx->reg + PIO_WR_ADDR));
+   150	}
+   151	
+   152	static irqreturn_t piodma_irq_handler(int irq, void *prv)
+   153	{
+   154		struct piodma_ctx *ctx = prv;
+   155		int status = readl_relaxed(ctx->reg + IRQ_STS);
+   156	
+   157		writel(0, ctx->reg + IRQ_EN);
+   158	
+   159		if (piodebug)
+   160			dbg_registers(ctx);
+   161	
+   162		WARN_ON_ONCE(!ctx->cb);
+   163		if (cancel_delayed_work(&ctx->err_work) && ctx->cb)
+   164			ctx->cb(ctx->cb_prv,
+   165				FIELD_GET(IRQ_DONE, status) ? PIODMA_OK : PIODMA_ERR);
+   166	
+   167		return IRQ_HANDLED;
+   168	}
+   169	
+   170	static void watchdog_func(struct work_struct *work)
+   171	{
+   172		struct piodma_ctx *ctx;
+   173	
+   174		ctx = container_of(to_delayed_work(work), struct piodma_ctx,
+   175				   err_work);
+   176		if (!ctx)
+   177			return;
+   178	
+   179		writel(0, ctx->reg + IRQ_EN);
+   180	
+   181		pio_err("timed out\n");
+   182		dbg_registers(ctx);
+   183	
+   184		WARN_ON_ONCE(!ctx->cb);
+   185		if (ctx->cb)
+   186			ctx->cb(ctx->cb_prv, PIODMA_ERR);
+   187	}
+   188	
+   189	static void configure_bases(struct piodma_ctx *ctx)
+   190	{
+   191		for (int i = 0; i < DMA_CFG_PIO_BASE_CNT; i++) {
+   192			writel_relaxed((ctx->res->start + ctx->base[i]) >> 4,
+   193				       ctx->reg + DMA_CFG_PIO_BASE_ADDR_LO(i));
+   194			writel_relaxed((u64)(ctx->res->start + ctx->base[i]) >> 36,
+   195				       ctx->reg + DMA_CFG_PIO_BASE_ADDR_HI(i));
+   196		}
+   197	}
+   198	
+   199	struct piodma_ctx *piodma_init(struct platform_device * pdev,
+   200				       const struct resource *res,
+   201				       void (*cb)(void *prv,
+   202						  enum piodma_completion_status status),
+   203				       void *prv)
+   204	{
+   205		int irq, ret, i;
+   206		struct piodma_ctx *ctx = devm_kzalloc(&pdev->dev,
+   207						      sizeof(struct piodma_ctx),
+   208						      GFP_KERNEL);
+   209		if (!ctx)
+   210			return ERR_PTR(-EINVAL);
+   211	
+   212		ctx->dev = &pdev->dev;
+   213		ctx->cb_prv = prv;
+   214		ctx->cb = cb;
+   215		ctx->res = res;
+   216	
+   217		ctx->reg = devm_platform_ioremap_resource_byname(pdev, "piodma");
+   218		if (IS_ERR(ctx->reg))
+ > 219			return ctx->reg;
+   220	
+   221		irq = platform_get_irq_byname(pdev, "piodma");
+   222		if (irq < 0)
+   223			return ERR_PTR(irq);
+   224	
+   225		ret = devm_request_irq(ctx->dev, irq, piodma_irq_handler, IRQF_SHARED,
+   226				       "piodma-irq", ctx);
+   227		if (ret < 0) {
+   228			dev_err(ctx->dev, "failed to request piodma irq\n");
+   229			return ERR_PTR(ret);
+   230		}
+   231	
+   232		INIT_DELAYED_WORK(&ctx->err_work, watchdog_func);
+   233	
+   234		ctx->buf.size = res->end - res->start;
+   235		ctx->buf.cpu =
+   236			dma_alloc_coherent(ctx->dev, ctx->buf.size, &ctx->buf.addr,
+   237					   GFP_KERNEL);
+   238		if (!ctx->buf.cpu)
+   239			return ERR_PTR(-ENOMEM);
+   240	
+   241		for (i = 0; i < DMA_CFG_PIO_BASE_CNT; i++) {
+   242			if (i * PK_MAX_OFF >= ctx->buf.size)
+   243				break;
+   244			ctx->base[i] = i * PK_MAX_OFF;
+   245		}
+   246	
+   247		pio_dbg(1, "iova %#12llx size %#6lx", ctx->buf.addr, ctx->buf.size);
+   248		pio_dbg(0, "HW Version %#x", readl(ctx->reg + HW_VERSION));
+   249	
+   250		return ctx;
+   251	}
+   252	
 
 -- 
 0-DAY CI Kernel Test Service
