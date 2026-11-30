@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997982;
-	b=NgExpTDzAKrTJnDr/+UA39gxkjzbLsUS/v7t4rkrEsO2A6WF3S3h4Kk2D+9zX50LfXNO
-	 yFVhjWvJBZFRB2JYlkklGM7U/LYTiS+3YdZQgxDKvk/NWjpiyMPWQULzEnVYfZBikxMEt
-	 fQ6Ox28/Cjnq8qqHJT+V8K6poR/rbkQ1yBD9bmhbphUCPzknN7IhFeeEjwwsgXvQh6Yox
-	 ODLsKk0oTIfZ5LtVDaC2MmCTZDVtkS0WL5w6ygPTVbeeErMyzuUtkSvvRHti/XOujk6Wj
-	 Uj1dUwfcDJ1hSBwAGk5X5cdhGc8bTXWQiYYSeJnripx10D03h1sIT8TI/nni+tEAXWw==
+	t=1795999902;
+	b=tee/MDTxUb3wNRgKy3WZGfNjb4VoB+pXjpnYnA/sYP1C5KjjWVNDtsDiCkuD61CB/hvA
+	 i4atoaRih5fcIIyS8D6bq1bsoweM6D2esfFEuqLXF9frQi8Q3amtA4Uxn1oM7cEHZWSyg
+	 0ODwXL9XLyQD5vydT/EuCPYzNwQabgNqB+QnQ4bZ0D1zUNI29w0KFoJWfRRz/Vf8ATNIG
+	 8N8UTCOHA4ge7pmhC0rYDUbeoKlzzxD6m04XmW8L8THbRobSwiax34Gwc84lpJzvo2jsR
+	 +qcaPePEFWk5tRXYu/+bC2FXbqwD6L5Xxwod/4MrVGE2XFxb8IvwbpKNgypRAMZsCYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795999902;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=9EoSoObvohPFSgGKIKg0/QgrFeT/nWL+/NGRqZW/Jgs=;
-	b=HpT/jWfE2D4j5/smXzsw3Y0x0SP5ClL4Y99Adk/T/ELmuA5FHedQd1rt/JxmKsrf7IWq
-	 J0DOTwPKx60DGrYP/6lcBw3aQg5FwlKBPz4QvVFQ2imvpNOyM6AERLtOWn0Z7aiyUQVNV
-	 NH5t5wtk3UhW9kgGFWIgTewDcM9B6hTuQyfvbUl5zKySKE16abmrGXyomYrjyrxcqNPCQ
-	 Sa6EZq3QQVQNdVNe/n0rrSzpzNHYyYlVYsIZDOXPPSyEf/yssZHqsBZBmu1Zoy1JU+2s9
-	 cV2mGSMK2b9FSBysOltgv55A9o/WmqbWRslP4ZmwkdmkrfbTixG1E7RDRkRVj6O6V2A==
+	bh=PapKnBapT/aFgOUov5BdA8MjteALYtO7aE0VnN6TYsI=;
+	b=298guh2I1dac5rmRiQOLin3iv8N+giyWGOiDtictAt/tjrvH0+iTdgkSL93d8v0QuqyT
+	 Gh+7eyNjdbClXVZWYNpvWN68Yz6NqWkgkcdusKO/zGAzZN1eYWx2plZ+quZl6APQYluyG
+	 wNmBPz9wIsd2GuO6QYdunKAmyxIrvfQS+1AWwH+f91iN5xW6lyy2V+Nmacivx4G7ls0vh
+	 aCDO1Af+pTAoNXv7OgwZ638sTxB4IyLJStiLOueUBFOto+yVIxTkv2NbUVKl4QHLXPtrZ
+	 byKgAsCs/2Lo9Qjd3suiXr9XT59OvHUXAzkXz30Gse1aIuzQu5IC9MAn5A6wz9OhF7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RQDTO638;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Djwg/fpG";
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1D89606A332
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 00:19:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1D89606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A95BF606A31C
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 00:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A95BF606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RQDTO638
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Djwg/fpG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795997982; x=1827533982;
+  t=1795999901; x=1827535901;
   h=date:from:to:cc:subject:message-id;
-  bh=iId1MQyJiH3tkcoYxZLBnDSg/eP1NfuJI9oUniweXL8=;
-  b=RQDTO63872VxGHSsqphq+/444yACvnRe8CBZyAUIwS6tZBXD1xDCf6yC
-   WhEmDNjTbmKZ0AlNb5iZHAHejfu/zo63nb7Jz/wooxfctxb5HEuTxCIW/
-   jc1m6W4STAoH8SoArv58eTiHj3rkKFMvRBw39Z3Kq4f4JrngCFDGHgHR0
-   x/Jicg+drGY3Q2/8vtJrpicyTjxvzi628SkR7BYNYPBs4Fio76Vo1yrMN
-   35/uQxzJrPNpk/tFOdTom0hM0CQciWZTafhnka7N0kHJx4W9rjwYFDcYO
-   bXYo35gJ0erJ4F9ORaYoGE5ifm2BbqX24L7W7NhS6y6aszkT34IPFNlZ5
-   A==;
-X-CSE-ConnectionGUID: nEky+U2hRoeve+6gNLeawQ==
-X-CSE-MsgGUID: ZUfX/lxKRpux7oobuC7lcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4709509"
+  bh=9AEuuGiGl0LbQzoxEORaW4qXaSJczmbD8vDA6htW0xU=;
+  b=Djwg/fpG0YLePK+o6sjok5DSJwHUvL7M7fSoYjnJ3gcytC4PcHwJSKwy
+   wPSshgb8dFRROJS32KCIpRDg46EdOam+yh6m2b3Nsh9psbsGN3JH3EDbZ
+   m1HT9ws/Wr8HrCJnFv9YqC2Vij1M5vM0uw33TrgW4ryYOh+TnkDA7y46f
+   CZikvj6J+DGk7BXmk3Jz2607qGMXugp6GETR3r5ryz10OHAgWSgJa+qJ9
+   KVCbQUJU762kcjebATs0MMxuNE0PXqbM029KojmTYo/5fh42+dWBwf8XJ
+   1iRoEu2YwGPCM3qpUAojSTAhT1c1n+dSb5+ekco/rOqwI07N1akAXU2X0
+   w==;
+X-CSE-ConnectionGUID: UPW0Q0bsQ1CoDTHcaPBqPA==
+X-CSE-MsgGUID: TPPGfgykRXqSyyXxEhFgnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4839770"
 X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4709509"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 16:19:39 -0800
-X-CSE-ConnectionGUID: ZlmiEnf7R4aDmQn+bE0WrA==
-X-CSE-MsgGUID: X6ub03deS46bC5EuxJCMdQ==
+   d="scan'208";a="4839770"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 16:51:40 -0800
+X-CSE-ConnectionGUID: +vwIj5zESVqsd5v2ybzVPQ==
+X-CSE-MsgGUID: 1aTbWo7NTRWFoxhuqQwdXw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12706787"
+   d="scan'208";a="13345622"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 29 Nov 2026 16:19:36 -0800
+  by fmviesa001.fm.intel.com with ESMTP; 29 Nov 2026 16:51:39 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xXp7G-000000001By-3IoP;
-	Mon, 30 Nov 2026 00:19:34 +0000
-Date: Mon, 30 Nov 2026 01:19:23 +0100
+	id 1xXpcG-000000001Cg-1wIP;
+	Mon, 30 Nov 2026 00:51:36 +0000
+Date: Mon, 30 Nov 2026 01:50:39 +0100
 From: kernel test robot <lkp@intel.com>
 To: Sofus Forstreuter <sofus.c@icloud.com>
 Cc: oe-kbuild-all@lists.linux.dev, Janne Grunau <j@jannau.net>
-Subject: [asahilinux:bits/240-isp 104/104]
- drivers/media/platform/apple/msr/piodma.c:142:17: error: implicit declaration
- of function 'readq_relaxed'; did you mean 'readw_relaxed'?
-Message-ID: <20261130011607.AJ04e3rk-lkp@intel.com>
+Subject: [asahilinux:bits/240-isp 95/104]
+ drivers/media/platform/apple/msr/msr-hw-tlb.c:510:11: sparse: sparse: symbol
+ 'degamma_SMPTE2084' was not declared. Should it be static?
+Message-ID: <20261130014614.NJ5VDe5P-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -83,279 +83,316 @@ Precedence: list
 
 tree:   https://github.com/AsahiLinux/linux bits/240-isp
 head:   a8d695c590dce32e51a585ee96711819849e01be
-commit: a8d695c590dce32e51a585ee96711819849e01be [104/104] media: apple: msr: add piodma
-config: m68k-allmodconfig (https://download.01.org/0day-ci/archive/20261130/20261130011607.AJ04e3rk-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130011607.AJ04e3rk-lkp@intel.com/reproduce)
+commit: c967c4f5b870c69ed8f3b064e2d53f9171ec93d4 [95/104] media: apple: add msr driver
+config: arm64-randconfig-r2309-20261129 (https://download.01.org/0day-ci/archive/20261130/20261130014614.NJ5VDe5P-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 765cd7a687f1325e8f7c2b1dc46de9c1facf578e)
+sparse: v0.6.5-rc1-21-g84ec0658
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130014614.NJ5VDe5P-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130011607.AJ04e3rk-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130014614.NJ5VDe5P-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:510:11: sparse: sparse: symbol 'degamma_SMPTE2084' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:696:11: sparse: sparse: symbol 'engamma_SMPTE2084' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:778:11: sparse: sparse: symbol 'degamma_REC709' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:964:11: sparse: sparse: symbol 'engamma_REC709' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1046:11: sparse: sparse: symbol 'degamma_DCI_P3' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1232:11: sparse: sparse: symbol 'engamma_DCI_P3' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1314:11: sparse: sparse: symbol 'degamma_SRGB' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1500:11: sparse: sparse: symbol 'engamma_SRGB' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1596:25: sparse: sparse: symbol 'ycbcr_dec_lim_601' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1610:25: sparse: sparse: symbol 'ycbcr_dec_full_601' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1624:25: sparse: sparse: symbol 'ycbcr_enc_lim_601' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1638:25: sparse: sparse: symbol 'ycbcr_enc_full_601' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1652:25: sparse: sparse: symbol 'ycbcr_dec_lim_709' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1666:25: sparse: sparse: symbol 'ycbcr_dec_full_709' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1680:25: sparse: sparse: symbol 'ycbcr_enc_lim_709' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1694:25: sparse: sparse: symbol 'ycbcr_enc_full_709' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1708:25: sparse: sparse: symbol 'ycbcr_dec_lim_BT2020' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1722:25: sparse: sparse: symbol 'ycbcr_dec_full_BT2020' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1736:25: sparse: sparse: symbol 'ycbcr_enc_lim_BT2020' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1750:25: sparse: sparse: symbol 'ycbcr_enc_full_BT2020' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1776:25: sparse: sparse: symbol 'cs_SRGB_to_BT2020' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1785:25: sparse: sparse: symbol 'cs_SRGB_to_DCI_P3' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1794:25: sparse: sparse: symbol 'cs_BT2020_to_SRGB' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1803:25: sparse: sparse: symbol 'cs_BT2020_to_DCI_P3' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1812:25: sparse: sparse: symbol 'cs_DCI_P3_to_SRGB' was not declared. Should it be static?
+>> drivers/media/platform/apple/msr/msr-hw-tlb.c:1821:25: sparse: sparse: symbol 'cs_DCI_P3_to_BT2020' was not declared. Should it be static?
 
-   In file included from include/asm-generic/bug.h:31,
-                    from arch/m68k/include/asm/bug.h:32,
-                    from include/linux/bug.h:5,
-                    from include/linux/thread_info.h:13,
-                    from include/asm-generic/preempt.h:5,
-                    from ./arch/m68k/include/generated/asm/preempt.h:1,
-                    from include/linux/preempt.h:107,
-                    from arch/m68k/include/asm/processor.h:11,
-                    from include/linux/sched.h:13,
-                    from include/linux/ratelimit.h:6,
-                    from drivers/media/platform/apple/msr/piodma.c:8:
-   drivers/media/platform/apple/msr/piodma.c: In function 'dbg_registers':
->> drivers/media/platform/apple/msr/piodma.c:142:17: error: implicit declaration of function 'readq_relaxed'; did you mean 'readw_relaxed'? [-Wimplicit-function-declaration]
-     142 |                 readq_relaxed(ctx->reg + MEM_RD_ADDR));
-         |                 ^~~~~~~~~~~~~
-   include/linux/printk.h:483:33: note: in definition of macro 'printk_index_wrap'
-     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
-         |                                 ^~~~~~~~~~~
-   include/linux/printk.h:584:9: note: in expansion of macro 'printk'
-     584 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
-         |         ^~~~~~
-   drivers/media/platform/apple/msr/piodma.c:90:17: note: in expansion of macro 'pr_info'
-      90 |                 pr_info("piodma: " fmt, ##args); \
-         |                 ^~~~~~~
-   drivers/media/platform/apple/msr/piodma.c:141:9: note: in expansion of macro 'pio_dbg'
-     141 |         pio_dbg(2, "MEM_RD_ADDR: %#llx\n",
-         |         ^~~~~~~
-   include/linux/kern_levels.h:5:25: warning: format '%llx' expects argument of type 'long long unsigned int', but argument 2 has type 'int' [-Wformat=]
-       5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
-         |                         ^~~~~~
-   include/linux/printk.h:483:25: note: in definition of macro 'printk_index_wrap'
-     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
-         |                         ^~~~
-   include/linux/printk.h:584:9: note: in expansion of macro 'printk'
-     584 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
-         |         ^~~~~~
-   include/linux/kern_levels.h:14:25: note: in expansion of macro 'KERN_SOH'
-      14 | #define KERN_INFO       KERN_SOH "6"    /* informational */
-         |                         ^~~~~~~~
-   include/linux/printk.h:584:16: note: in expansion of macro 'KERN_INFO'
-     584 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
-         |                ^~~~~~~~~
-   drivers/media/platform/apple/msr/piodma.c:90:17: note: in expansion of macro 'pr_info'
-      90 |                 pr_info("piodma: " fmt, ##args); \
-         |                 ^~~~~~~
-   drivers/media/platform/apple/msr/piodma.c:141:9: note: in expansion of macro 'pio_dbg'
-     141 |         pio_dbg(2, "MEM_RD_ADDR: %#llx\n",
-         |         ^~~~~~~
-   include/linux/kern_levels.h:5:25: warning: format '%llx' expects argument of type 'long long unsigned int', but argument 2 has type 'int' [-Wformat=]
-       5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
-         |                         ^~~~~~
-   include/linux/printk.h:483:25: note: in definition of macro 'printk_index_wrap'
-     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
-         |                         ^~~~
-   include/linux/printk.h:584:9: note: in expansion of macro 'printk'
-     584 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
-         |         ^~~~~~
-   include/linux/kern_levels.h:14:25: note: in expansion of macro 'KERN_SOH'
-      14 | #define KERN_INFO       KERN_SOH "6"    /* informational */
-         |                         ^~~~~~~~
-   include/linux/printk.h:584:16: note: in expansion of macro 'KERN_INFO'
-     584 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
-         |                ^~~~~~~~~
-   drivers/media/platform/apple/msr/piodma.c:90:17: note: in expansion of macro 'pr_info'
-      90 |                 pr_info("piodma: " fmt, ##args); \
-         |                 ^~~~~~~
-   drivers/media/platform/apple/msr/piodma.c:143:9: note: in expansion of macro 'pio_dbg'
-     143 |         pio_dbg(2, "MEM_WR_ADDR: %#llx\n",
-         |         ^~~~~~~
-   include/linux/kern_levels.h:5:25: warning: format '%llx' expects argument of type 'long long unsigned int', but argument 2 has type 'int' [-Wformat=]
-       5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
-         |                         ^~~~~~
-   include/linux/printk.h:483:25: note: in definition of macro 'printk_index_wrap'
-     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
-         |                         ^~~~
-   include/linux/printk.h:584:9: note: in expansion of macro 'printk'
-     584 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
-         |         ^~~~~~
-   include/linux/kern_levels.h:14:25: note: in expansion of macro 'KERN_SOH'
-      14 | #define KERN_INFO       KERN_SOH "6"    /* informational */
-         |                         ^~~~~~~~
-   include/linux/printk.h:584:16: note: in expansion of macro 'KERN_INFO'
-     584 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
-         |                ^~~~~~~~~
-   drivers/media/platform/apple/msr/piodma.c:90:17: note: in expansion of macro 'pr_info'
-      90 |                 pr_info("piodma: " fmt, ##args); \
-         |                 ^~~~~~~
-   drivers/media/platform/apple/msr/piodma.c:146:9: note: in expansion of macro 'pio_dbg'
-     146 |         pio_dbg(2, "PIO_RD_ADDR: %#llx\n",
-         |         ^~~~~~~
-   include/linux/kern_levels.h:5:25: warning: format '%llx' expects argument of type 'long long unsigned int', but argument 2 has type 'int' [-Wformat=]
-       5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
-         |                         ^~~~~~
-   include/linux/printk.h:483:25: note: in definition of macro 'printk_index_wrap'
-     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
-         |                         ^~~~
-   include/linux/printk.h:584:9: note: in expansion of macro 'printk'
-     584 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
-         |         ^~~~~~
-   include/linux/kern_levels.h:14:25: note: in expansion of macro 'KERN_SOH'
-      14 | #define KERN_INFO       KERN_SOH "6"    /* informational */
-         |                         ^~~~~~~~
-   include/linux/printk.h:584:16: note: in expansion of macro 'KERN_INFO'
-     584 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
-         |                ^~~~~~~~~
-   drivers/media/platform/apple/msr/piodma.c:90:17: note: in expansion of macro 'pr_info'
-      90 |                 pr_info("piodma: " fmt, ##args); \
-         |                 ^~~~~~~
-   drivers/media/platform/apple/msr/piodma.c:148:9: note: in expansion of macro 'pio_dbg'
-     148 |         pio_dbg(2, "PIO_WR_ADDR: %#llx\n",
-         |         ^~~~~~~
-   drivers/media/platform/apple/msr/piodma.c: In function 'piodma_init':
-   include/linux/kern_levels.h:5:25: warning: format '%llx' expects argument of type 'long long unsigned int', but argument 2 has type 'dma_addr_t' {aka 'unsigned int'} [-Wformat=]
+vim +/degamma_SMPTE2084 +510 drivers/media/platform/apple/msr/msr-hw-tlb.c
 
-
-vim +142 drivers/media/platform/apple/msr/piodma.c
-
-   > 8	#include <linux/ratelimit.h>
-     9	#include <linux/interrupt.h>
-    10	#include <linux/dma-mapping.h>
-    11	
-    12	#include "piodma.h"
-    13	
-    14	#define CFG	0x00
-    15	
-    16	#define IRQ_STS			0x04
-    17	#define IRQ_EN			0x08
-    18	#define IRQ_DONE		BIT(0)
-    19	#define IRQ_CMD_PARSE_ERR	BIT(1)
-    20	#define IRQ_SEQ_FIFO_OVERFLOW	BIT(2)
-    21	#define IRQ_AXI_BUS_ERR		BIT(3)
-    22	#define IRQ_BOUNDS_ERR		BIT(4)
-    23	
-    24	#define STATUS			0x0c
-    25	#define STATUS_CMD_FREE		GENMASK(4, 0)
-    26	#define STATUS_CMD_COMPLETED	GENMASK(20, 16)
-    27	#define STATUS_BUSY		BIT(31)
-    28	
-    29	#define DMA_CFG_MEM_SRC		0x10
-    30	#define DMA_CFG_MEM_DAT		0x14
-    31	#define DMA_CFG_MEM_DST		0x18
-    32	#define DMA_CFG_PIO_RD		0x1c
-    33	#define DMA_CFG_PIO_WR		0x20
-    34	
-    35	#define DMA_CFG_PIO_BASE_CNT	4
-    36	#define DMA_CFG_PIO_BASE_ADDR_LO(i)	(0x24 + (i) * 4)
-    37	#define DMA_CFG_PIO_BASE_ADDR_HI(i)	(0xf0 + (i) * 4)
-    38	
-    39	#define MEM_DST_ADDR_LO	0x44
-    40	#define MEM_DST_ADDR_HI	0x48
-    41	
-    42	#define MEM_SRC_ADDR_LO	0x4c
-    43	#define MEM_SRC_ADDR_HI	0x50
-    44	
-    45	#define CMD_CTRL	0x54
-    46	#define CMD_CTRL_RUN	BIT(0)
-    47	#define CMD_CTRL_TYPE	GENMASK(2, 1)
-    48	/*
-    49	 * Uses high bits of CMD_CTX to fill CMD_TAG, might be related to the
-    50	 * seemingly 4 missing DMA_CFG_PIO_BASE_ADDR
-    51	 */
-    52	#define CMD_CTRL_CTX1	BIT(3)
-    53	#define CMD_CTRL_IRQ	BIT(4)
-    54	#define CMD_CTRL_CNT	GENMASK(28, 8)
-    55	
-    56	#define HW_VERSION	0xb4
-    57	#define ERR		0xc4
-    58	#define ERR_PARSE_CNT	GENMASK(15, 0)
-    59	
-    60	#define CMD_CTX		0xd8
-    61	#define CMD_CTX_TAG	GENMASK(7, 0)
-    62	#define DONE_CMD_TAG	0xdc
-    63	
-    64	#define MEM_RD_ADDR	0x90
-    65	#define MEM_WR_ADDR	0x98
-    66	#define PIO_RD_ADDR	0xa0
-    67	#define PIO_WR_ADDR	0xa8
-    68	
-    69	enum packet_type {
-    70		PK_TYPE_RW = 1,
-    71		PK_TYPE_LINK = 3,
-    72	};
-    73	
-    74	#define PK_TYPE		GENMASK(1, 0)
-    75	#define PK_RW_START	GENMASK(17, 2)
-    76	#define PK_RW_CNT	GENMASK(29, 18)
-    77	#define PK_RW_BASE_SEL	GENMASK(31, 30)
-    78	
-    79	#define PK_LINK_SIZE	GENMASK(23, 4)
-    80	#define PK_LINK_FLAG	BIT(26) /* ?? */
-    81	
-    82	#define PK_SIZE		PAGE_SIZE
-    83	#define PK_MAX_OFF	0x10000
-    84	
-    85	int piodebug;
-    86	module_param(piodebug, int, 0644);
-    87	
-    88	#define pio_dbg(level, fmt, args...) do { \
-    89		if (piodebug >= (level)) \
-    90			pr_info("piodma: " fmt, ##args); \
-    91	} while (false)
-    92	
-    93	#define pio_err(fmt, args...) \
-    94		pr_err("piodma %s: " fmt, __func__, ##args)
-    95	
-    96	struct piodma_ctx {
-    97		void __iomem *reg;
-    98		const struct resource *res;
-    99		struct {
-   100			u32 *cpu;
-   101			dma_addr_t addr;
-   102			size_t size;
-   103		} buf;
-   104		struct device *dev;
-   105		size_t cnt;
-   106		size_t cmd_cnt;
-   107		size_t base[DMA_CFG_PIO_BASE_CNT];
-   108		struct delayed_work err_work;
-   109		void *cb_prv;
-   110		void (*cb)(void *prv, enum piodma_completion_status status);
-   111	};
-   112	
-   113	static void dbg_registers(struct piodma_ctx *ctx)
-   114	{
-   115		int status = readl_relaxed(ctx->reg + STATUS);
-   116		int irqstatus = readl_relaxed(ctx->reg + IRQ_STS);
-   117		int err = readl_relaxed(ctx->reg + ERR);
-   118	
-   119		pio_dbg(1, "irq: %#x %s%s%s%s%s", irqstatus,
-   120			irqstatus & IRQ_DONE ? "OK " : "",
-   121			irqstatus & IRQ_CMD_PARSE_ERR ? "CMD_PARSE_ERR " : "",
-   122			irqstatus & IRQ_SEQ_FIFO_OVERFLOW ? "FIFO_OVERFLOW " : "",
-   123			irqstatus & IRQ_AXI_BUS_ERR ? "AXI_BUS_ERR " : "",
-   124			irqstatus & IRQ_BOUNDS_ERR ? "BOUNDS_ERR " : "");
-   125	
-   126		if (err)
-   127			pio_err("err %#x parse cnt %ld\n",
-   128			       err, FIELD_GET(ERR_PARSE_CNT, err));
-   129	
-   130		pio_dbg(2, "status: %#x free %ld completed %ld busy %s\n",
-   131			status,
-   132			FIELD_GET(STATUS_CMD_FREE, status),
-   133			FIELD_GET(STATUS_CMD_COMPLETED, status),
-   134			FIELD_GET(STATUS_BUSY, status) ? "YES" : "NO");
-   135	
-   136		pio_dbg(2, "cfg %#x ctx %#x tag %#x",
-   137			readl_relaxed(ctx->reg + CFG),
-   138			readl_relaxed(ctx->reg + CMD_CTX),
-   139			readl_relaxed(ctx->reg + DONE_CMD_TAG));
-   140	
-   141		pio_dbg(2, "MEM_RD_ADDR: %#llx\n",
- > 142			readq_relaxed(ctx->reg + MEM_RD_ADDR));
-   143		pio_dbg(2, "MEM_WR_ADDR: %#llx\n",
-   144			readq_relaxed(ctx->reg + MEM_WR_ADDR));
-   145	
-   146		pio_dbg(2, "PIO_RD_ADDR: %#llx\n",
-   147			readq_relaxed(ctx->reg + PIO_RD_ADDR));
-   148		pio_dbg(2, "PIO_WR_ADDR: %#llx\n",
-   149			readq_relaxed(ctx->reg + PIO_WR_ADDR));
-   150	}
-   151	
+   509	
+ > 510	const u32 degamma_SMPTE2084[MSR_DEGAMMA_TLB_LEN] = {
+   511		0x000000, 0x000000, 0x000000, 0x000000, 0x000000, 0x000001, 0x000001,
+   512		0x000001, 0x000002, 0x000002, 0x000002, 0x000003, 0x000003, 0x000004,
+   513		0x000005, 0x000005, 0x000006, 0x000007, 0x000007, 0x000008, 0x000009,
+   514		0x00000a, 0x00000b, 0x00000c, 0x00000d, 0x00000e, 0x00000f, 0x000010,
+   515		0x000011, 0x000013, 0x000014, 0x000015, 0x000017, 0x000018, 0x00001a,
+   516		0x00001b, 0x00001d, 0x00001f, 0x000020, 0x000022, 0x000024, 0x000026,
+   517		0x000028, 0x00002a, 0x00002c, 0x00002e, 0x000031, 0x000033, 0x000035,
+   518		0x000038, 0x00003a, 0x00003d, 0x00003f, 0x000042, 0x000045, 0x000048,
+   519		0x00004a, 0x00004d, 0x000051, 0x000054, 0x000057, 0x00005a, 0x00005e,
+   520		0x000061, 0x000064, 0x000068, 0x00006c, 0x000070, 0x000073, 0x000077,
+   521		0x00007b, 0x00007f, 0x000084, 0x000088, 0x00008c, 0x000091, 0x000095,
+   522		0x00009a, 0x00009f, 0x0000a4, 0x0000a9, 0x0000ae, 0x0000b3, 0x0000b8,
+   523		0x0000bd, 0x0000c3, 0x0000c8, 0x0000ce, 0x0000d4, 0x0000d9, 0x0000df,
+   524		0x0000e6, 0x0000ec, 0x0000f2, 0x0000f8, 0x0000ff, 0x000106, 0x00010c,
+   525		0x000113, 0x00011a, 0x000121, 0x000129, 0x000130, 0x000137, 0x00013f,
+   526		0x000147, 0x00014f, 0x000157, 0x00015f, 0x000167, 0x00016f, 0x000178,
+   527		0x000181, 0x000189, 0x000192, 0x00019c, 0x0001a5, 0x0001ae, 0x0001b8,
+   528		0x0001c1, 0x0001cb, 0x0001d5, 0x0001df, 0x0001ea, 0x0001f4, 0x0001ff,
+   529		0x000209, 0x000214, 0x00021f, 0x00022b, 0x000236, 0x000242, 0x00024d,
+   530		0x000259, 0x000265, 0x000272, 0x00027e, 0x00028b, 0x000298, 0x0002a5,
+   531		0x0002b2, 0x0002bf, 0x0002cd, 0x0002da, 0x0002e8, 0x0002f6, 0x000305,
+   532		0x000313, 0x000322, 0x000331, 0x000340, 0x00034f, 0x00035f, 0x00036e,
+   533		0x00037e, 0x00038e, 0x00039f, 0x0003af, 0x0003c0, 0x0003d1, 0x0003e2,
+   534		0x0003f4, 0x000405, 0x000417, 0x000429, 0x00043c, 0x00044e, 0x000461,
+   535		0x000474, 0x000488, 0x00049b, 0x0004af, 0x0004c3, 0x0004d7, 0x0004ec,
+   536		0x000501, 0x000516, 0x00052b, 0x000541, 0x000556, 0x00056d, 0x000583,
+   537		0x00059a, 0x0005b0, 0x0005c8, 0x0005df, 0x0005f7, 0x00060f, 0x000627,
+   538		0x000640, 0x000659, 0x000672, 0x00068c, 0x0006a5, 0x0006c0, 0x0006da,
+   539		0x0006f5, 0x000710, 0x00072b, 0x000747, 0x000763, 0x00077f, 0x00079c,
+   540		0x0007b9, 0x0007d6, 0x0007f4, 0x000812, 0x000830, 0x00084f, 0x00086e,
+   541		0x00088d, 0x0008ad, 0x0008cd, 0x0008ed, 0x00090e, 0x00092f, 0x000951,
+   542		0x000972, 0x000995, 0x0009b7, 0x0009da, 0x0009fe, 0x000a21, 0x000a46,
+   543		0x000a6a, 0x000a8f, 0x000ab5, 0x000ada, 0x000b00, 0x000b27, 0x000b4e,
+   544		0x000b75, 0x000b9d, 0x000bc6, 0x000bee, 0x000c17, 0x000c41, 0x000c6b,
+   545		0x000c95, 0x000cc0, 0x000cec, 0x000d17, 0x000d44, 0x000d70, 0x000d9d,
+   546		0x000dcb, 0x000df9, 0x000e28, 0x000e57, 0x000e86, 0x000eb7, 0x000ee7,
+   547		0x000f18, 0x000f4a, 0x000f7c, 0x000fae, 0x000fe1, 0x001015, 0x001049,
+   548		0x00107e, 0x0010b3, 0x0010e9, 0x00111f, 0x001156, 0x00118d, 0x0011c5,
+   549		0x0011fd, 0x001236, 0x001270, 0x0012aa, 0x0012e5, 0x001320, 0x00135c,
+   550		0x001399, 0x0013d6, 0x001413, 0x001452, 0x001491, 0x0014d0, 0x001510,
+   551		0x001551, 0x001593, 0x0015d5, 0x001617, 0x00165b, 0x00169f, 0x0016e3,
+   552		0x001729, 0x00176f, 0x0017b5, 0x0017fc, 0x001844, 0x00188d, 0x0018d7,
+   553		0x001921, 0x00196b, 0x0019b7, 0x001a03, 0x001a50, 0x001a9e, 0x001aec,
+   554		0x001b3b, 0x001b8b, 0x001bdc, 0x001c2d, 0x001c7f, 0x001cd2, 0x001d26,
+   555		0x001d7a, 0x001dd0, 0x001e26, 0x001e7d, 0x001ed4, 0x001f2d, 0x001f86,
+   556		0x001fe0, 0x00203b, 0x002097, 0x0020f4, 0x002151, 0x0021b0, 0x00220f,
+   557		0x00226f, 0x0022d0, 0x002332, 0x002394, 0x0023f8, 0x00245d, 0x0024c2,
+   558		0x002528, 0x002590, 0x0025f8, 0x002661, 0x0026cb, 0x002736, 0x0027a3,
+   559		0x002810, 0x00287e, 0x0028ed, 0x00295d, 0x0029ce, 0x002a40, 0x002ab3,
+   560		0x002b27, 0x002b9c, 0x002c12, 0x002c89, 0x002d01, 0x002d7b, 0x002df5,
+   561		0x002e70, 0x002eed, 0x002f6b, 0x002fe9, 0x003069, 0x0030ea, 0x00316c,
+   562		0x0031ef, 0x003274, 0x0032f9, 0x003380, 0x003408, 0x003491, 0x00351b,
+   563		0x0035a7, 0x003634, 0x0036c1, 0x003751, 0x0037e1, 0x003873, 0x003905,
+   564		0x00399a, 0x003a2f, 0x003ac6, 0x003b5e, 0x003bf7, 0x003c92, 0x003d2e,
+   565		0x003dcb, 0x003e6a, 0x003f0a, 0x003fab, 0x00404e, 0x0040f2, 0x004197,
+   566		0x00423e, 0x0042e7, 0x004390, 0x00443c, 0x0044e8, 0x004597, 0x004646,
+   567		0x0046f7, 0x0047aa, 0x00485e, 0x004913, 0x0049cb, 0x004a83, 0x004b3d,
+   568		0x004bf9, 0x004cb7, 0x004d76, 0x004e36, 0x004ef8, 0x004fbc, 0x005081,
+   569		0x005148, 0x005211, 0x0052dc, 0x0053a8, 0x005475, 0x005545, 0x005616,
+   570		0x0056e9, 0x0057be, 0x005894, 0x00596c, 0x005a46, 0x005b22, 0x005bff,
+   571		0x005cdf, 0x005dc0, 0x005ea3, 0x005f88, 0x00606f, 0x006158, 0x006242,
+   572		0x00632f, 0x00641d, 0x00650e, 0x006600, 0x0066f5, 0x0067eb, 0x0068e3,
+   573		0x0069de, 0x006ada, 0x006bd9, 0x006cd9, 0x006ddc, 0x006ee0, 0x006fe7,
+   574		0x0070f0, 0x0071fb, 0x007309, 0x007418, 0x00752a, 0x00763d, 0x007753,
+   575		0x00786c, 0x007986, 0x007aa3, 0x007bc2, 0x007ce4, 0x007e07, 0x007f2d,
+   576		0x008056, 0x008180, 0x0082ae, 0x0083dd, 0x00850f, 0x008644, 0x00877b,
+   577		0x0088b4, 0x0089f0, 0x008b2e, 0x008c6f, 0x008db2, 0x008ef8, 0x009041,
+   578		0x00918c, 0x0092da, 0x00942a, 0x00957e, 0x0096d3, 0x00982c, 0x009987,
+   579		0x009ae5, 0x009c46, 0x009da9, 0x009f10, 0x00a079, 0x00a1e5, 0x00a353,
+   580		0x00a4c5, 0x00a63a, 0x00a7b1, 0x00a92c, 0x00aaa9, 0x00ac2a, 0x00adad,
+   581		0x00af33, 0x00b0bd, 0x00b249, 0x00b3d9, 0x00b56c, 0x00b702, 0x00b89b,
+   582		0x00ba37, 0x00bbd6, 0x00bd79, 0x00bf1f, 0x00c0c8, 0x00c275, 0x00c425,
+   583		0x00c5d8, 0x00c78e, 0x00c948, 0x00cb06, 0x00ccc6, 0x00ce8b, 0x00d052,
+   584		0x00d21e, 0x00d3ec, 0x00d5bf, 0x00d795, 0x00d96e, 0x00db4c, 0x00dd2d,
+   585		0x00df11, 0x00e0f9, 0x00e2e6, 0x00e4d5, 0x00e6c9, 0x00e8c0, 0x00eabc,
+   586		0x00ecbb, 0x00eebe, 0x00f0c5, 0x00f2d0, 0x00f4df, 0x00f6f2, 0x00f90a,
+   587		0x00fb25, 0x00fd44, 0x00ff67, 0x01018f, 0x0103bb, 0x0105eb, 0x01081f,
+   588		0x010a58, 0x010c95, 0x010ed6, 0x01111c, 0x011366, 0x0115b4, 0x011807,
+   589		0x011a5f, 0x011cbb, 0x011f1b, 0x012181, 0x0123ea, 0x012659, 0x0128cc,
+   590		0x012b44, 0x012dc1, 0x013042, 0x0132c9, 0x013554, 0x0137e4, 0x013a79,
+   591		0x013d13, 0x013fb2, 0x014256, 0x0144ff, 0x0147ae, 0x014a61, 0x014d1a,
+   592		0x014fd8, 0x01529b, 0x015563, 0x015831, 0x015b04, 0x015ddc, 0x0160ba,
+   593		0x01639e, 0x016687, 0x016976, 0x016c6a, 0x016f64, 0x017263, 0x017568,
+   594		0x017873, 0x017b84, 0x017e9b, 0x0181b7, 0x0184da, 0x018802, 0x018b31,
+   595		0x018e65, 0x0191a0, 0x0194e1, 0x019828, 0x019b75, 0x019ec8, 0x01a222,
+   596		0x01a582, 0x01a8e9, 0x01ac56, 0x01afc9, 0x01b343, 0x01b6c4, 0x01ba4b,
+   597		0x01bdd9, 0x01c16d, 0x01c509, 0x01c8ab, 0x01cc54, 0x01d004, 0x01d3bb,
+   598		0x01d779, 0x01db3e, 0x01df0a, 0x01e2de, 0x01e6b8, 0x01ea9a, 0x01ee83,
+   599		0x01f274, 0x01f66c, 0x01fa6b, 0x01fe72, 0x020281, 0x020697, 0x020ab5,
+   600		0x020eda, 0x021307, 0x02173d, 0x021b7a, 0x021fbf, 0x02240c, 0x022861,
+   601		0x022cbe, 0x023124, 0x023591, 0x023a07, 0x023e86, 0x02430c, 0x02479c,
+   602		0x024c33, 0x0250d4, 0x02557d, 0x025a2e, 0x025ee9, 0x0263ac, 0x026878,
+   603		0x026d4e, 0x02722c, 0x027713, 0x027c04, 0x0280fd, 0x028600, 0x028b0c,
+   604		0x029022, 0x029541, 0x029a6a, 0x029f9c, 0x02a4d8, 0x02aa1e, 0x02af6d,
+   605		0x02b4c7, 0x02ba2a, 0x02bf97, 0x02c50f, 0x02ca90, 0x02d01c, 0x02d5b2,
+   606		0x02db53, 0x02e0fe, 0x02e6b3, 0x02ec73, 0x02f23e, 0x02f813, 0x02fdf4,
+   607		0x0303df, 0x0309d5, 0x030fd6, 0x0315e2, 0x031bfa, 0x03221d, 0x03284b,
+   608		0x032e84, 0x0334c9, 0x033b1a, 0x034177, 0x0347df, 0x034e53, 0x0354d2,
+   609		0x035b5e, 0x0361f6, 0x03689a, 0x036f4b, 0x037608, 0x037cd1, 0x0383a6,
+   610		0x038a89, 0x039178, 0x039874, 0x039f7c, 0x03a692, 0x03adb5, 0x03b4e4,
+   611		0x03bc21, 0x03c36c, 0x03cac4, 0x03d229, 0x03d99c, 0x03e11d, 0x03e8ab,
+   612		0x03f047, 0x03f7f2, 0x03ffaa, 0x040771, 0x040f46, 0x041729, 0x041f1b,
+   613		0x04271b, 0x042f2a, 0x043748, 0x043f75, 0x0447b1, 0x044ffc, 0x045856,
+   614		0x0460c0, 0x046938, 0x0471c1, 0x047a59, 0x048301, 0x048bb9, 0x049480,
+   615		0x049d58, 0x04a640, 0x04af38, 0x04b841, 0x04c15a, 0x04ca84, 0x04d3bf,
+   616		0x04dd0b, 0x04e667, 0x04efd5, 0x04f954, 0x0502e5, 0x050c86, 0x05163a,
+   617		0x051fff, 0x0529d6, 0x0533c0, 0x053dbb, 0x0547c8, 0x0551e8, 0x055c1a,
+   618		0x05665f, 0x0570b7, 0x057b22, 0x05859f, 0x059030, 0x059ad4, 0x05a58c,
+   619		0x05b057, 0x05bb36, 0x05c628, 0x05d12f, 0x05dc4a, 0x05e779, 0x05f2bc,
+   620		0x05fe14, 0x060981, 0x061502, 0x062099, 0x062c44, 0x063805, 0x0643db,
+   621		0x064fc7, 0x065bc9, 0x0667e0, 0x06740e, 0x068052, 0x068cac, 0x06991c,
+   622		0x06a5a3, 0x06b241, 0x06bef6, 0x06cbc2, 0x06d8a6, 0x06e5a1, 0x06f2b3,
+   623		0x06ffdd, 0x070d20, 0x071a7a, 0x0727ed, 0x073578, 0x07431c, 0x0750d8,
+   624		0x075eae, 0x076c9d, 0x077aa5, 0x0788c7, 0x079702, 0x07a557, 0x07b3c6,
+   625		0x07c250, 0x07d0f4, 0x07dfb3, 0x07ee8c, 0x07fd80, 0x080c90, 0x081bbb,
+   626		0x082b02, 0x083a64, 0x0849e2, 0x08597c, 0x086933, 0x087907, 0x0888f7,
+   627		0x089904, 0x08a92e, 0x08b975, 0x08c9db, 0x08da5e, 0x08eafe, 0x08fbbe,
+   628		0x090c9b, 0x091d97, 0x092eb2, 0x093fec, 0x095146, 0x0962bf, 0x097457,
+   629		0x098610, 0x0997e9, 0x09a9e2, 0x09bbfb, 0x09ce36, 0x09e092, 0x09f30f,
+   630		0x0a05ae, 0x0a186e, 0x0a2b51, 0x0a3e55, 0x0a517d, 0x0a64c7, 0x0a7834,
+   631		0x0a8bc4, 0x0a9f78, 0x0ab350, 0x0ac74b, 0x0adb6b, 0x0aefb0, 0x0b0419,
+   632		0x0b18a7, 0x0b2d5b, 0x0b4234, 0x0b5733, 0x0b6c58, 0x0b81a4, 0x0b9716,
+   633		0x0bacaf, 0x0bc26f, 0x0bd857, 0x0bee67, 0x0c049e, 0x0c1afe, 0x0c3187,
+   634		0x0c4838, 0x0c5f13, 0x0c7617, 0x0c8d45, 0x0ca49d, 0x0cbc1f, 0x0cd3cc,
+   635		0x0ceba4, 0x0d03a8, 0x0d1bd7, 0x0d3431, 0x0d4cb8, 0x0d656c, 0x0d7e4c,
+   636		0x0d975a, 0x0db095, 0x0dc9fe, 0x0de395, 0x0dfd5a, 0x0e174f, 0x0e3172,
+   637		0x0e4bc5, 0x0e6648, 0x0e80fa, 0x0e9bde, 0x0eb6f2, 0x0ed237, 0x0eedae,
+   638		0x0f0957, 0x0f2532, 0x0f413f, 0x0f5d80, 0x0f79f4, 0x0f969c, 0x0fb377,
+   639		0x0fd087, 0x0fedcc, 0x100b46, 0x1028f6, 0x1046dc, 0x1064f8, 0x10834a,
+   640		0x10a1d4, 0x10c095, 0x10df8f, 0x10fec0, 0x111e2a, 0x113dce, 0x115dab,
+   641		0x117dc1, 0x119e13, 0x11be9f, 0x11df66, 0x120068, 0x1221a7, 0x124323,
+   642		0x1264db, 0x1286d0, 0x12a904, 0x12cb75, 0x12ee26, 0x131115, 0x133444,
+   643		0x1357b3, 0x137b63, 0x139f53, 0x13c385, 0x13e7f9, 0x140caf, 0x1431a8,
+   644		0x1456e5, 0x147c65, 0x14a22a, 0x14c833, 0x14ee82, 0x151516, 0x153bf1,
+   645		0x156312, 0x158a7b, 0x15b22c, 0x15da25, 0x160267, 0x162af3, 0x1653c8,
+   646		0x167ce8, 0x16a652, 0x16d009, 0x16fa0b, 0x17245a, 0x174ef6, 0x1779e0,
+   647		0x17a519, 0x17d0a0, 0x17fc77, 0x18289d, 0x185515, 0x1881dd, 0x18aef7,
+   648		0x18dc64, 0x190a24, 0x193837, 0x19669e, 0x19955b, 0x19c46c, 0x19f3d4,
+   649		0x1a2392, 0x1a53a8, 0x1a8415, 0x1ab4db, 0x1ae5fa, 0x1b1773, 0x1b4947,
+   650		0x1b7b76, 0x1bae00, 0x1be0e7, 0x1c142b, 0x1c47cd, 0x1c7bce, 0x1cb02e,
+   651		0x1ce4ed, 0x1d1a0e, 0x1d4f8f, 0x1d8573, 0x1dbbb9, 0x1df263, 0x1e2971,
+   652		0x1e60e4, 0x1e98bd, 0x1ed0fc, 0x1f09a2, 0x1f42b0, 0x1f7c26, 0x1fb606,
+   653		0x1ff051, 0x202b06, 0x206627, 0x20a1b4, 0x20ddaf, 0x211a18, 0x2156f0,
+   654		0x219438, 0x21d1f0, 0x22101a, 0x224eb6, 0x228dc5, 0x22cd48, 0x230d40,
+   655		0x234dad, 0x238e91, 0x23cfec, 0x2411c0, 0x24540c, 0x2496d3, 0x24da14,
+   656		0x251dd2, 0x25620c, 0x25a6c3, 0x25ebfa, 0x2631b0, 0x2677e6, 0x26be9d,
+   657		0x2705d7, 0x274d95, 0x2795d6, 0x27de9d, 0x2827ea, 0x2871bf, 0x28bc1b,
+   658		0x290701, 0x295271, 0x299e6d, 0x29eaf4, 0x2a3809, 0x2a85ad, 0x2ad3e0,
+   659		0x2b22a3, 0x2b71f8, 0x2bc1e0, 0x2c125b, 0x2c636b, 0x2cb511, 0x2d074f,
+   660		0x2d5a24, 0x2dad93, 0x2e019c, 0x2e5641, 0x2eab82, 0x2f0162, 0x2f57e1,
+   661		0x2faeff, 0x3006c0, 0x305f23, 0x30b82a, 0x3111d6, 0x316c28, 0x31c722,
+   662		0x3222c5, 0x327f12, 0x32dc0b, 0x3339b0, 0x339803, 0x33f705, 0x3456b7,
+   663		0x34b71c, 0x351834, 0x357a00, 0x35dc82, 0x363fbc, 0x36a3ae, 0x37085a,
+   664		0x376dc1, 0x37d3e6, 0x383ac8, 0x38a26a, 0x390ace, 0x3973f3, 0x39dddd,
+   665		0x3a488d, 0x3ab403, 0x3b2041, 0x3b8d4a, 0x3bfb1e, 0x3c69bf, 0x3cd92f,
+   666		0x3d496f, 0x3dba80, 0x3e2c65, 0x3e9f1f, 0x3f12af, 0x3f8717, 0x3ffc59,
+   667		0x407276, 0x40e970, 0x416149, 0x41da02, 0x42539e, 0x42ce1d, 0x434981,
+   668		0x43c5cd, 0x444302, 0x44c122, 0x45402e, 0x45c028, 0x464113, 0x46c2ef,
+   669		0x4745bf, 0x47c985, 0x484e43, 0x48d3f9, 0x495aab, 0x49e25b, 0x4a6b09,
+   670		0x4af4b8, 0x4b7f6b, 0x4c0b22, 0x4c97e1, 0x4d25a8, 0x4db47a, 0x4e445a,
+   671		0x4ed548, 0x4f6748, 0x4ffa5b, 0x508e83, 0x5123c3, 0x51ba1c, 0x525191,
+   672		0x52ea24, 0x5383d7, 0x541ead, 0x54baa6, 0x5557c7, 0x55f611, 0x569586,
+   673		0x573629, 0x57d7fc, 0x587b01, 0x591f3a, 0x59c4ab, 0x5a6b55, 0x5b133b,
+   674		0x5bbc5f, 0x5c66c3, 0x5d126b, 0x5dbf58, 0x5e6d8e, 0x5f1d0e, 0x5fcddc,
+   675		0x607ff9, 0x613369, 0x61e82d, 0x629e4a, 0x6355c0, 0x640e94, 0x64c8c7,
+   676		0x65845d, 0x664157, 0x66ffba, 0x67bf87, 0x6880c2, 0x69436d, 0x6a078b,
+   677		0x6acd20, 0x6b942d, 0x6c5cb6, 0x6d26be, 0x6df248, 0x6ebf57, 0x6f8ded,
+   678		0x705e0f, 0x712fbe, 0x7202ff, 0x72d7d4, 0x73ae40, 0x748646, 0x755feb,
+   679		0x763b30, 0x771819, 0x77f6aa, 0x78d6e6, 0x79b8d0, 0x7a9c6b, 0x7b81bc,
+   680		0x7c68c4, 0x7d5189, 0x7e3c0d, 0x7f2853, 0x801660, 0x810636, 0x81f7db,
+   681		0x82eb50, 0x83e09a, 0x84d7bc, 0x85d0ba, 0x86cb99, 0x87c85b, 0x88c704,
+   682		0x89c799, 0x8aca1d, 0x8bce94, 0x8cd502, 0x8ddd6b, 0x8ee7d3, 0x8ff43e,
+   683		0x9102b0, 0x92132d, 0x9325ba, 0x943a5a, 0x955112, 0x9669e6, 0x9784da,
+   684		0x98a1f2, 0x99c134, 0x9ae2a3, 0x9c0643, 0x9d2c1a, 0x9e542c, 0x9f7e7c,
+   685		0xa0ab11, 0xa1d9ee, 0xa30b18, 0xa43e93, 0xa57466, 0xa6ac93, 0xa7e721,
+   686		0xa92413, 0xaa636f, 0xaba53a, 0xace979, 0xae3031, 0xaf7966, 0xb0c51e,
+   687		0xb2135e, 0xb3642c, 0xb4b78c, 0xb60d84, 0xb76619, 0xb8c150, 0xba1f2f,
+   688		0xbb7fbc, 0xbce2fb, 0xbe48f3, 0xbfb1a9, 0xc11d22, 0xc28b65, 0xc3fc77,
+   689		0xc5705e, 0xc6e71f, 0xc860c1, 0xc9dd4a, 0xcb5cbf, 0xccdf27, 0xce6488,
+   690		0xcfece8, 0xd1784c, 0xd306bc, 0xd4983e, 0xd62cd8, 0xd7c490, 0xd95f6d,
+   691		0xdafd75, 0xdc9eb0, 0xde4323, 0xdfead6, 0xe195cf, 0xe34415, 0xe4f5ae,
+   692		0xe6aaa3, 0xe862f9, 0xea1eb8, 0xebdde8, 0xeda08e, 0xef66b3, 0xf1305d,
+   693		0xf2fd94, 0xf4ce60, 0xf6a2c9, 0xf87ad4, 0xfa568b, 0xfc35f5, 0xfe1919,
+   694	};
+   695	
+ > 696	const u32 engamma_SMPTE2084[MSR_ENGAMMA_TLB_LEN] = {
+   697		0x014d, 0x0151, 0x0155, 0x0159, 0x015d, 0x0161, 0x0166, 0x016a, 0x016e,
+   698		0x0172, 0x0177, 0x017b, 0x017f, 0x0184, 0x0188, 0x018d, 0x0191, 0x0196,
+   699		0x019b, 0x01a0, 0x01a4, 0x01a9, 0x01ae, 0x01b3, 0x01b8, 0x01bd, 0x01c2,
+   700		0x01c7, 0x01cd, 0x01d2, 0x01d7, 0x01dd, 0x01e2, 0x01e7, 0x01ed, 0x01f3,
+   701		0x01f8, 0x01fe, 0x0204, 0x020a, 0x020f, 0x0215, 0x021b, 0x0221, 0x0228,
+   702		0x022e, 0x0234, 0x023a, 0x0241, 0x0247, 0x024e, 0x0254, 0x025b, 0x0261,
+   703		0x0268, 0x026f, 0x0276, 0x027d, 0x0284, 0x028b, 0x0292, 0x0299, 0x02a1,
+   704		0x02a8, 0x02b0, 0x02b7, 0x02bf, 0x02c6, 0x02ce, 0x02d6, 0x02de, 0x02e6,
+   705		0x02ee, 0x02f6, 0x02fe, 0x0306, 0x030f, 0x0317, 0x031f, 0x0328, 0x0331,
+   706		0x0339, 0x0342, 0x034b, 0x0354, 0x035d, 0x0366, 0x0370, 0x0379, 0x0382,
+   707		0x038c, 0x0395, 0x039f, 0x03a9, 0x03b2, 0x03bc, 0x03c6, 0x03d0, 0x03db,
+   708		0x03e5, 0x03ef, 0x03fa, 0x0404, 0x040f, 0x041a, 0x0425, 0x042f, 0x043a,
+   709		0x0446, 0x0451, 0x045c, 0x0468, 0x0473, 0x047f, 0x048a, 0x0496, 0x04a2,
+   710		0x04ae, 0x04ba, 0x04c6, 0x04d3, 0x04df, 0x04ec, 0x04f8, 0x0505, 0x0512,
+   711		0x051f, 0x052c, 0x0539, 0x0546, 0x0554, 0x0561, 0x056f, 0x057d, 0x058a,
+   712		0x0598, 0x05a6, 0x05b5, 0x05c3, 0x05d1, 0x05e0, 0x05ee, 0x05fd, 0x060c,
+   713		0x061b, 0x062a, 0x0639, 0x0649, 0x0658, 0x0668, 0x0678, 0x0687, 0x0697,
+   714		0x06a7, 0x06b8, 0x06c8, 0x06d8, 0x06e9, 0x06fa, 0x070b, 0x071c, 0x072d,
+   715		0x073e, 0x074f, 0x0761, 0x0772, 0x0784, 0x0796, 0x07a8, 0x07ba, 0x07cc,
+   716		0x07df, 0x07f1, 0x0804, 0x0817, 0x082a, 0x083d, 0x0850, 0x0864, 0x0877,
+   717		0x088b, 0x089f, 0x08b3, 0x08c7, 0x08db, 0x08ef, 0x0904, 0x0919, 0x092d,
+   718		0x0942, 0x0958, 0x096d, 0x0982, 0x0998, 0x09ae, 0x09c3, 0x09d9, 0x09f0,
+   719		0x0a06, 0x0a1c, 0x0a33, 0x0a4a, 0x0a61, 0x0a78, 0x0a8f, 0x0aa6, 0x0abe,
+   720		0x0ad6, 0x0aed, 0x0b05, 0x0b1e, 0x0b36, 0x0b4e, 0x0b67, 0x0b80, 0x0b99,
+   721		0x0bb2, 0x0bcb, 0x0be5, 0x0bfe, 0x0c18, 0x0c32, 0x0c4c, 0x0c66, 0x0c81,
+   722		0x0c9b, 0x0cb6, 0x0cd1, 0x0cec, 0x0d07, 0x0d23, 0x0d3e, 0x0d5a, 0x0d76,
+   723		0x0d92, 0x0dae, 0x0dcb, 0x0de8, 0x0e04, 0x0e21, 0x0e3e, 0x0e5c, 0x0e79,
+   724		0x0e97, 0x0eb5, 0x0ed3, 0x0ef1, 0x0f0f, 0x0f2e, 0x0f4c, 0x0f6b, 0x0f8a,
+   725		0x0faa, 0x0fc9, 0x0fe9, 0x1008, 0x1028, 0x1048, 0x1069, 0x1089, 0x10aa,
+   726		0x10cb, 0x10ec, 0x110d, 0x112e, 0x1150, 0x1172, 0x1194, 0x11b6, 0x11d8,
+   727		0x11fa, 0x121d, 0x1240, 0x1263, 0x1286, 0x12a9, 0x12cd, 0x12f1, 0x1315,
+   728		0x1339, 0x135d, 0x1382, 0x13a6, 0x13cb, 0x13f0, 0x1416, 0x143b, 0x1461,
+   729		0x1486, 0x14ac, 0x14d3, 0x14f9, 0x1520, 0x1546, 0x156d, 0x1594, 0x15bc,
+   730		0x15e3, 0x160b, 0x1633, 0x165b, 0x1683, 0x16ab, 0x16d4, 0x16fd, 0x1726,
+   731		0x174f, 0x1778, 0x17a2, 0x17cc, 0x17f6, 0x1820, 0x184a, 0x1875, 0x189f,
+   732		0x18ca, 0x18f5, 0x1921, 0x194c, 0x1978, 0x19a4, 0x19d0, 0x19fc, 0x1a28,
+   733		0x1a55, 0x1a82, 0x1aaf, 0x1adc, 0x1b09, 0x1b37, 0x1b65, 0x1b93, 0x1bc1,
+   734		0x1bef, 0x1c1d, 0x1c4c, 0x1c7b, 0x1caa, 0x1cd9, 0x1d09, 0x1d38, 0x1d68,
+   735		0x1d98, 0x1dc8, 0x1df9, 0x1e29, 0x1e5a, 0x1e8b, 0x1ebc, 0x1eee, 0x1f1f,
+   736		0x1f51, 0x1f83, 0x1fb5, 0x1fe7, 0x2019, 0x204c, 0x207f, 0x20b2, 0x20e5,
+   737		0x2118, 0x214c, 0x2180, 0x21b4, 0x21e8, 0x221c, 0x2250, 0x2285, 0x22ba,
+   738		0x22ef, 0x2324, 0x2359, 0x238f, 0x23c5, 0x23fb, 0x2431, 0x2467, 0x249d,
+   739		0x24d4, 0x250b, 0x2542, 0x2579, 0x25b0, 0x25e8, 0x261f, 0x2657, 0x268f,
+   740		0x26c7, 0x2700, 0x2738, 0x2771, 0x27aa, 0x27e3, 0x281c, 0x2856, 0x288f,
+   741		0x28c9, 0x2903, 0x293d, 0x2977, 0x29b2, 0x29ed, 0x2a27, 0x2a62, 0x2a9d,
+   742		0x2ad9, 0x2b14, 0x2b50, 0x2b8b, 0x2bc7, 0x2c04, 0x2c40, 0x2c7c, 0x2cb9,
+   743		0x2cf6, 0x2d32, 0x2d70, 0x2dad, 0x2dea, 0x2e28, 0x2e65, 0x2ea3, 0x2ee1,
+   744		0x2f1f, 0x2f5e, 0x2f9c, 0x2fdb, 0x301a, 0x3059, 0x3098, 0x30d7, 0x3116,
+   745		0x3156, 0x3196, 0x31d6, 0x3216, 0x3256, 0x3296, 0x32d6, 0x3317, 0x3358,
+   746		0x3399, 0x33da, 0x341b, 0x345c, 0x349e, 0x34df, 0x3521, 0x3563, 0x35a5,
+   747		0x35e7, 0x3629, 0x366c, 0x36ae, 0x36f1, 0x3734, 0x3777, 0x37ba, 0x37fd,
+   748		0x3840, 0x3884, 0x38c8, 0x390b, 0x394f, 0x3993, 0x39d7, 0x3a1c, 0x3a60,
+   749		0x3aa4, 0x3ae9, 0x3b2e, 0x3b73, 0x3bb8, 0x3bfd, 0x3c42, 0x3c87, 0x3ccd,
+   750		0x3d12, 0x3d58, 0x3d9e, 0x3de4, 0x3e2a, 0x3e70, 0x3eb6, 0x3efd, 0x3f43,
+   751		0x3f8a, 0x3fd1, 0x4017, 0x405e, 0x40a5, 0x40ec, 0x4134, 0x417b, 0x41c3,
+   752		0x420a, 0x4252, 0x4299, 0x42e1, 0x4329, 0x4371, 0x43ba, 0x4402, 0x444a,
+   753		0x4493, 0x44db, 0x4524, 0x456c, 0x45b5, 0x45fe, 0x4647, 0x4690, 0x46d9,
+   754		0x4723, 0x476c, 0x47b5, 0x47ff, 0x4848, 0x4892, 0x48dc, 0x4926, 0x4970,
+   755		0x49ba, 0x4a04, 0x4a4e, 0x4a98, 0x4ae2, 0x4b2d, 0x4b77, 0x4bc2, 0x4c0c,
+   756		0x4c57, 0x4ca2, 0x4cec, 0x4d37, 0x4d82, 0x4dcd, 0x4e18, 0x4e63, 0x4eaf,
+   757		0x4efa, 0x4f45, 0x4f90, 0x4fdc, 0x5027, 0x5073, 0x50bf, 0x510a, 0x5156,
+   758		0x51a2, 0x51ee, 0x5239, 0x5285, 0x52d1, 0x531d, 0x536a, 0x53b6, 0x5402,
+   759		0x544e, 0x549a, 0x54e7, 0x5533, 0x557f, 0x55cc, 0x5618, 0x5665, 0x56b1,
+   760		0x56fe, 0x574b, 0x5797, 0x57e4, 0x5831, 0x587e, 0x58ca, 0x5917, 0x5964,
+   761		0x59b1, 0x59fe, 0x5a4b, 0x5a98, 0x5ae5, 0x5b32, 0x5b7f, 0x5bcc, 0x5c19,
+   762		0x5c67, 0x5cb4, 0x5d01, 0x5d4e, 0x5d9b, 0x5de9, 0x5e36, 0x5e83, 0x5ed0,
+   763		0x5f1e, 0x5f6b, 0x5fb8, 0x6006, 0x6053, 0x60a1, 0x60ee, 0x613b, 0x6189,
+   764		0x61d6, 0x6224, 0x6271, 0x62bf, 0x630c, 0x6359, 0x63a7, 0x63f4, 0x6442,
+   765		0x648f, 0x64dd, 0x652a, 0x6578, 0x65c5, 0x6612, 0x6660, 0x66ad, 0x66fb,
+   766		0x6748, 0x6795, 0x67e3, 0x6830, 0x687e, 0x68cb, 0x6918, 0x6966, 0x69b3,
+   767		0x6a00, 0x6a4e, 0x6a9b, 0x6ae8, 0x6b35, 0x6b83, 0x6bd0, 0x6c1d, 0x6c6a,
+   768		0x6cb7, 0x6d05, 0x6d52, 0x6d9f, 0x6dec, 0x6e39, 0x6e86, 0x6ed3, 0x6f20,
+   769		0x6f6d, 0x6fba, 0x7007, 0x7053, 0x70a0, 0x70ed, 0x713a, 0x7186, 0x71d3,
+   770		0x7220, 0x726c, 0x72b9, 0x7306, 0x7352, 0x739f, 0x73eb, 0x7437, 0x7484,
+   771		0x74d0, 0x751c, 0x7569, 0x75b5, 0x7601, 0x764d, 0x7699, 0x76e5, 0x7731,
+   772		0x777d, 0x77c9, 0x7815, 0x7860, 0x78ac, 0x78f8, 0x7944, 0x798f, 0x79db,
+   773		0x7a26, 0x7a72, 0x7abd, 0x7b08, 0x7b54, 0x7b9f, 0x7bea, 0x7c35, 0x7c80,
+   774		0x7ccb, 0x7d16, 0x7d61, 0x7dac, 0x7df6, 0x7e41, 0x7e8c, 0x7ed6, 0x7f21,
+   775		0x7f6b, 0x7fb6, 0x8000, 0x804a,
+   776	};
+   777	
 
 -- 
 0-DAY CI Kernel Test Service
