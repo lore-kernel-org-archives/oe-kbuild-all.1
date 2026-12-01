@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796121302;
-	b=ovRUYqWV7NRKo8/RdMXRR5Lsym8wUvGt+/avxC5Q5VkDJ//xw5N6VxPG2QCA7pkAANKR
-	 lqMfMM+7okQ8kykqEhhU/d4a9XvrJ7Njr5fStr4YawHVT9sHdSxHeSTWryRDtQUOvoQnl
-	 Lk0oOSlznUJ4Bk9+i7oNaJl7LBT6GORv0ZoJSs7taWGFX0nkI1MkvOVIYjpLVumJvkYEk
-	 NW9UfhLMer1eKNIsWR3igotrIINXoHlOBZ9mYWE7TVrYbUDIcRYb0xFeKuOHZ5VUOTmX2
-	 p0ayZKnTgjJ0kdBk0ZpLGE9zz/51pjwkmTvKJaBeuIxzR746hb/5NWd2tbTrfgN0NnA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121302;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=lhlbP4cIpIFU0za4WxkMdGWs4+EqySDkecOOoXQ66Pg=;
-	b=OeoIyiKvtdRLmVGN6fECHGxKz/qNB1BP+T08cuIYPc/ii9ps7eYuECSijnkzQTAdNePc
-	 lpKtbB9ThTeLaYZ5d7Y4oQvLz4yQBWMlUhQXWUmXLgCwV2TXRHuY71Or77I3VlAM0G9w6
-	 g3EGAjIEP/baqtsA6AUTljIi2e8Nou7xjyiTh/hBORzdy6UK+N0/Z0u9gEkYwaIFg77VE
-	 l3UW/KD19gjd2I+D1ZOhHlpTHkY5t9KXb0RB5G6QDUQ6Q/DYzuGQ5Z08+g6Iju0SeA0k9
-	 3hgsPjbTR2dRmP82iSK5ZQkLKps2jXHql6ZSpKn8SFyw3JjEsuEgCEbEeBOcmkvi23g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=scylladb.com;
-	spf=pass smtp.mailfrom=scylladb.com;
-	dkim=pass header.d=scylladb.com header.i=@scylladb.com header.a=rsa-sha256 header.s=google header.b=rXu5+tYH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.41
-Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796128381;
+	b=FSBN7WHWRCBJxaPkIGfwb+kUE19cAsc/h+KjY15uJ2SrNhtdWTX6DLBNKNWI1eBEWMD3
+	 s4xJ4TlFFrx1INyZyifqhKmoUpu7NQeW7ExErXZRFBJ64uNRPzeYB2ZOVFY37gWIwFNQC
+	 +lvMsh/BK+uFXFi68IHJsnXzl60dwyW8ToeBRUdV2fID5NGpyNO2Eh/Gdg4u+Ol9Gccga
+	 jnkVIhxBMxwsgfqopmMwRmzqwCqIiU+KauQJPofskerwSSKXkNgB3mipHD9/YXF1Wp5Dc
+	 IJgiPA0CPT2oVBC1/oLlC5CRvw4bDCIVtBdZRbcCQjTX9kMQI5IDl3lcTr7bKHYoSVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128381;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=vnjKQda+BirT3adriCvKP8a1J42toDHVlbx7wVZbo3A=;
+	b=R1M6CWYlYTLRwVLPE/aX+n9zcT211c84ge5W09z+cx5L1+G9px4w+m/YknmsfJyjcMQa
+	 NcgQYGe9h77cXRKK3RmZCCoVF8kSRNXV9hPJ8A0WXMwpauwm4jt1tXJcPCuZL4CYV/vKv
+	 PndTjHiQXn2nmspJjf1abTWnHAPLPV77qXRA2/aHdxjGLvDaIMxvtE448AxsEA1fs7gix
+	 W6YpOZmCUjl4OuLQxyQs/10wr1P/ytiZ0jF/2m3PGsL7HP7HCSyeg5wvn0GgrofQVqp3/
+	 nr9ZzzTFZ1EcGlTIRGsCf+zLe1TRsvUZvbX/lT0z3cp5/WJzGW2taKpxZc7fdm+P16Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F4hMo4aP;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D58C3606A688
-	for <oe-kbuild-all@lists.linux.dev>; Tue,  1 Dec 2026 10:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D58C3606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=scylladb.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB4BB606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Tue,  1 Dec 2026 12:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB4BB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=scylladb.com header.i=@scylladb.com header.a=rsa-sha256 header.s=google header.b=rXu5+tYH
-Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7d2e14babc8so6755167137.2
-        for <oe-kbuild-all@lists.linux.dev>; Tue, 01 Dec 2026 02:35:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796121300; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lvz0j9zlyyNptiOhzxGHcNTCMJl66PNrSy5qCgi7SNIK1kVPCqPBTeyAeQ3S/WFN8F
-         c5L7B6xqsnVlqD1NFaMTSPooopS/BblcoqfOm1JD8n09WB8oblsdDF2CtZrGGpAmVuUV
-         qPCVwKPeQNfmUBlQexOUgmFdsd53Jra+pfvKOi2au9BWsW7FsMqoinQAmATsJzaiAnq5
-         JnR7B+YICrL15X0CFd8+gng4fb/vFs/hyCNEtP2DXxhqUDfmgwyiRTFQwMt79lrNZkdt
-         0rg2lGvx5kOpcgTNtOrTqjRw0eFARwQWrLHysgQMRSzWK3uAwZyVWy8EmEsnQ8/8E0gp
-         cDeQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=lhlbP4cIpIFU0za4WxkMdGWs4+EqySDkecOOoXQ66Pg=;
-        fh=fvmxOx1NbO7Ip5bUp/i1O6Rd86G2VNncuUlvlfPOq8E=;
-        b=oW3Rv2mDKWWa98yAr5SgfwSPOLYTglgQeDSALFPNoMAnEzjaq8aO+u8XJTajQNezQu
-         dkBDa8gH+7+Igy2Ixjkyf/hbr47e+GPlsXdE9YlnX7pWRw/I8ctt6o4/9dmu5oTCQ3OJ
-         woOCfL5Mv4lWfJrXJb0MWdKIIHfnCJtjjwClZd2YkIvYB6eH7b6K1CWhveaz1jeiWYtD
-         WZOK3iuKdJchpqJn+X9pyiEQNBt3k3LJKX6BI/aW1VZgNubmJqmEHS8NLUQB31OjiGfq
-         +vEnFcD9UOVKrXrHXekjp48MSBy47EWSAUKMZK1rHkX+JPz/mA4Yyw+G64UBmvgCQhNN
-         ck0Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F4hMo4aP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=scylladb.com; s=google; t=1796121300; x=1796726100; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lhlbP4cIpIFU0za4WxkMdGWs4+EqySDkecOOoXQ66Pg=;
-        b=rXu5+tYHjNkuITT/4p+U3KLwSH8xs0ss13jOU7tJqCwCE3ZNtJz36RnORi4oaIbL6b
-         hqk1gqaxhyuKvMklOZTR6LdJqaLI6XLbryFv2CtlVzIqoB6FW0f0hFSZ/6GQzRzRS5BR
-         GVyK8b5YxVhFZsbbi83dLVnRENZqo30u7fDKnNiEHbgivOLxvSzLNHm+A3hP75u1Qsh2
-         H2q3xcSok8ZTzaschbzQG5HEdkeSRV4srRgyMKRG6pvtf+pjBujvJmsMEhKGu92fBBPf
-         M66o1BLDtTpdvk54/w/MuZFCWazE+GLGZaw1wW0tZ1DqpAlSt9K5FcsokTrFjIzcPFZl
-         phSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796121300; x=1796726100;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lhlbP4cIpIFU0za4WxkMdGWs4+EqySDkecOOoXQ66Pg=;
-        b=rP8XgYvaNfqb2GO8PBA7t2Ep7GdzvzoEP2VogX2MMvZ9Hx37r811Xqr0U8WeLvG9v3
-         JNS/C0Auk1wkp/Eb0nhKt2tw9xqCSeuXg+qOAzqqZuN5OK7uLdM4BKFpUnkj6m8+PwJR
-         EbmLFhbiCnUbCXjpo7gIGfrv+yAqJFaRvbjumhvO4+4TLRNNVTIVg9StItebyEQa4pZ9
-         W/qEA5xbZE/ukOwfTaBsRpMCFGyEuYZhk15MaETrB5oYX4bb5sYKX3Xn5CBRME3th2HE
-         dQPRbY9P0BngfCtS4Y9rlrx/lk+1T/7D4Vkq4FDNnwEOvKyLaXVfVvQQsaNMqhbFhJzs
-         mPdQ==
-X-Forwarded-Encrypted: i=1; AL+hErH8q0tmHOdLro7WO9fqFtcNd8DgQJSh5sR6N4B02tlLteWAboqnDCYEq43UjEGT9pVhOuokmG4k5+hj4BPF@lists.linux.dev
-X-Gm-Message-State: APuU4Z88xWhwhuMD1zNWQXj4HTb+OelswVj2ySF3k0AY/wT9XCUgdq6i
-	+L45V6R2S8B+9bgbSQOIBWOddHOZNiiF7ZAS7UBjyny3hNt468tBIjts1d5BVNybVoErfZ5I+pf
-	5uy9ixdRXZ9O7ej9unaZFQBuUD6gFn6aYYxRYt+3PdA==
-X-Gm-Gg: AZFdTZfHJysBsf7W77xDcVpP/EOpVEY8K+TQ/sOpkk0woOIpev7Px6Z5Ayf+e/psLC4
-	Tm0RsYigA6eUcAZR9HFMYNldFQUaRqmvLdpEl/8enkWh961w1DANATftj4BxxmRybE9se4Enpsq
-	1pfpbTGnL/VmHj02R+pf0+BtnaY0QKJZmqBSNG6qtVhsaRtUKDubx4ZM6BFlA2fzrOBk4S5rPKf
-	JoAjU0FKA9rslvqWDYC5FWvvX4S7XAGausBle5UBkUXt8Wo+d00Wqg/GnFVAuDmU1BGJjPiwVi3
-	0HQHO5vuVuI8pnWO4X6EwCHOP4/o5yXBTC/IwYqtQ8Lk1R6og8s9Z+XafxowRA5n/kSwx9aZP7r
-	w4WjxarTHThI2bdSBR2FUjJeyHja9AB1GDgAZb532NvoKDLmlJV53/lBn30bjEiNx/tyF0gr+7m
-	Y8sYB/3kqZm2+7
-X-Received: by 2002:a05:6102:3911:b0:7cc:3eb0:6ece with SMTP id
- ada2fe7eead31-7d739688228mr24247497137.33.1796121300510; Tue, 01 Dec 2026
- 02:35:00 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796128381; x=1827664381;
+  h=date:from:to:cc:subject:message-id;
+  bh=vnjKQda+BirT3adriCvKP8a1J42toDHVlbx7wVZbo3A=;
+  b=F4hMo4aPSpLVa9zlHEyKl1qWj1ZlUogPXvQfljR0WXUtkKR/HncL4DKr
+   +Qcw6qXGhd+sYVvKFumsTcGFAMFenjth3ruthgp1syVVdkM3zE2afpkr+
+   3+z7dU/7inogaek317rVtvD0Kkv91f4RLaz7XbcjhHJVsKXSbS35AIt8Y
+   X8wqe7BPzSlVef4nuh0FEKF/q8dXHq/0Rym55z6olo8fopScwS6+q4Al1
+   88rDSMUGeA7FhG14rvMg9UKB0txqEz7NqYF/7FroBa/yFTzHcf2fv/4yS
+   C8JItvxUMN7h2lIyBwn9jrvvBfgqaqEl4m7mvsUjyrfF/xdr+gw0Usb0H
+   w==;
+X-CSE-ConnectionGUID: 01W+kivDQyOuh1QE4+Dufw==
+X-CSE-MsgGUID: 5S/3f8XLRNy0qH98eWISyw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5020980"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="5020980"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 04:33:00 -0800
+X-CSE-ConnectionGUID: 7gx+4dDnRJueIY0QM6zhNQ==
+X-CSE-MsgGUID: JaJHjsisT0e2M6Dm1ENLvg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13800082"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa010.fm.intel.com with ESMTP; 01 Dec 2026 04:32:58 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYN2W-000000001dy-3V2J;
+	Tue, 01 Dec 2026 12:32:56 +0000
+Date: Tue, 01 Dec 2026 13:32:01 +0100
+From: kernel test robot <lkp@intel.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android15-6.6 0/5]
+ drivers/bluetooth/btusb.c:2708:8: error: call to undeclared function
+ 'btmtk_usb_subsys_reset'; ISO C99 and later do not support implicit function
+ declarations
+Message-ID: <20261201132750.FN5qYXKc-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -104,25 +81,100 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261130161103.1972677-3-avi@lists.scylladb.com> <20261201162835.FD9ZTWyI-lkp@intel.com>
-In-Reply-To: <20261201162835.FD9ZTWyI-lkp@intel.com>
-From: Avi Kivity <avi@scylladb.com>
-Date: Tue, 1 Dec 2026 12:34:49 +0200
-X-Gm-Features: Aa3M54rnTOenPgaQBQBiT4vdWf_24c3fgxBdRB6ERu9POCjPQke4qykglNGkSKc
-Message-ID: <CAF950WKQmdhmrsbMuCn6TTCfryHGtVC8ajjAS6HnNJkspx+ijQ@mail.gmail.com>
-Subject: Re: [PATCH v1 2/5] nfs: run the direct write completion tail from task_work
-To: kernel test robot <lkp@intel.com>
-Cc: linux-nfs@vger.kernel.org, io-uring@vger.kernel.org, 
-	oe-kbuild-all@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 10:41=E2=80=AFAM kernel test robot <lkp@intel.com> w=
-rote:
->
-> >> ERROR: modpost: fs/nfs/nfs.ko: symbol 'task_work_add' undefined!
->
+tree:   https://android.googlesource.com/kernel/common android15-6.6
+head:   373fb9f1fde0edfbe47d53bd35c048c9721a1199
+commit: ade787f04790654849d20cd0706644ba51589aa5 [0/5] Bluetooth: btmtk: Fix btmtk.c undefined reference build error
+config: x86_64-randconfig-2102-20261201 (https://download.01.org/0day-ci/archive/20261201/20261201132750.FN5qYXKc-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201132750.FN5qYXKc-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261201132750.FN5qYXKc-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/bluetooth/btusb.c:2708:8: error: call to undeclared function 'btmtk_usb_subsys_reset'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    2708 |         err = btmtk_usb_subsys_reset(hdev, btmtk_data->dev_id);
+         |               ^
+>> drivers/bluetooth/btusb.c:2730:9: error: call to undeclared function 'btmtk_usb_setup'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    2730 |         return btmtk_usb_setup(hdev);
+         |                ^
+>> drivers/bluetooth/btusb.c:2735:9: error: call to undeclared function 'btmtk_usb_shutdown'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    2735 |         return btmtk_usb_shutdown(hdev);
+         |                ^
+   drivers/bluetooth/btusb.c:2735:9: note: did you mean 'btusb_mtk_shutdown'?
+   drivers/bluetooth/btusb.c:2733:12: note: 'btusb_mtk_shutdown' declared here
+    2733 | static int btusb_mtk_shutdown(struct hci_dev *hdev)
+         |            ^
+    2734 | {
+    2735 |         return btmtk_usb_shutdown(hdev);
+         |                ~~~~~~~~~~~~~~~~~~
+         |                btusb_mtk_shutdown
+   3 errors generated.
 
 
-Thanks bot. Will send v2 with a new patch exporting this symbol.
+vim +/btmtk_usb_subsys_reset +2708 drivers/bluetooth/btusb.c
+
+044014ce85a17c Hilda Wu  2023-04-27  2688  
+aa58d8366269e7 Hao Qin   2024-05-15  2689  static int btusb_mtk_reset(struct hci_dev *hdev, void *rst_data)
+aa58d8366269e7 Hao Qin   2024-05-15  2690  {
+aa58d8366269e7 Hao Qin   2024-05-15  2691  	struct btusb_data *data = hci_get_drvdata(hdev);
+73377cf3056ad7 Chris Lu  2024-07-04  2692  	struct btmtk_data *btmtk_data = hci_get_priv(hdev);
+aa58d8366269e7 Hao Qin   2024-05-15  2693  	int err;
+aa58d8366269e7 Hao Qin   2024-05-15  2694  
+aa58d8366269e7 Hao Qin   2024-05-15  2695  	/* It's MediaTek specific bluetooth reset mechanism via USB */
+f344a2d77d47e5 Chris Lu  2024-07-04  2696  	if (test_and_set_bit(BTMTK_HW_RESET_ACTIVE, &btmtk_data->flags)) {
+aa58d8366269e7 Hao Qin   2024-05-15  2697  		bt_dev_err(hdev, "last reset failed? Not resetting again");
+aa58d8366269e7 Hao Qin   2024-05-15  2698  		return -EBUSY;
+aa58d8366269e7 Hao Qin   2024-05-15  2699  	}
+aa58d8366269e7 Hao Qin   2024-05-15  2700  
+aa58d8366269e7 Hao Qin   2024-05-15  2701  	err = usb_autopm_get_interface(data->intf);
+aa58d8366269e7 Hao Qin   2024-05-15  2702  	if (err < 0)
+aa58d8366269e7 Hao Qin   2024-05-15  2703  		return err;
+aa58d8366269e7 Hao Qin   2024-05-15  2704  
+aa58d8366269e7 Hao Qin   2024-05-15  2705  	btusb_stop_traffic(data);
+aa58d8366269e7 Hao Qin   2024-05-15  2706  	usb_kill_anchored_urbs(&data->tx_anchor);
+aa58d8366269e7 Hao Qin   2024-05-15  2707  
+f344a2d77d47e5 Chris Lu  2024-07-04 @2708  	err = btmtk_usb_subsys_reset(hdev, btmtk_data->dev_id);
+aa58d8366269e7 Hao Qin   2024-05-15  2709  
+aa58d8366269e7 Hao Qin   2024-05-15  2710  	usb_queue_reset_device(data->intf);
+f344a2d77d47e5 Chris Lu  2024-07-04  2711  	clear_bit(BTMTK_HW_RESET_ACTIVE, &btmtk_data->flags);
+25b6d7593a3af7 Jing Cai  2023-06-29  2712  
+25b6d7593a3af7 Jing Cai  2023-06-29  2713  	return err;
+25b6d7593a3af7 Jing Cai  2023-06-29  2714  }
+25b6d7593a3af7 Jing Cai  2023-06-29  2715  
+a1c49c434e1505 Sean Wang 2019-06-02  2716  static int btusb_mtk_setup(struct hci_dev *hdev)
+a1c49c434e1505 Sean Wang 2019-06-02  2717  {
+a1c49c434e1505 Sean Wang 2019-06-02  2718  	struct btusb_data *data = hci_get_drvdata(hdev);
+f344a2d77d47e5 Chris Lu  2024-07-04  2719  	struct btmtk_data *btmtk_data = hci_get_priv(hdev);
+0b70151328781a Jing Cai  2023-06-29  2720  
+f344a2d77d47e5 Chris Lu  2024-07-04  2721  	/* MediaTek WMT vendor cmd requiring below USB resources to
+f344a2d77d47e5 Chris Lu  2024-07-04  2722  	 * complete the handshake.
+1c770a550df2fb Hao Qin   2024-05-15  2723  	 */
+f344a2d77d47e5 Chris Lu  2024-07-04  2724  	btmtk_data->drv_name = btusb_driver.name;
+f344a2d77d47e5 Chris Lu  2024-07-04  2725  	btmtk_data->intf = data->intf;
+f344a2d77d47e5 Chris Lu  2024-07-04  2726  	btmtk_data->udev = data->udev;
+f344a2d77d47e5 Chris Lu  2024-07-04  2727  	btmtk_data->ctrl_anchor = &data->ctrl_anchor;
+f344a2d77d47e5 Chris Lu  2024-07-04  2728  	btmtk_data->reset_sync = btusb_mtk_reset;
+1c770a550df2fb Hao Qin   2024-05-15  2729  
+f344a2d77d47e5 Chris Lu  2024-07-04 @2730  	return btmtk_usb_setup(hdev);
+a1c49c434e1505 Sean Wang 2019-06-02  2731  }
+a1c49c434e1505 Sean Wang 2019-06-02  2732  
+a1c49c434e1505 Sean Wang 2019-06-02  2733  static int btusb_mtk_shutdown(struct hci_dev *hdev)
+a1c49c434e1505 Sean Wang 2019-06-02  2734  {
+f344a2d77d47e5 Chris Lu  2024-07-04 @2735  	return btmtk_usb_shutdown(hdev);
+a1c49c434e1505 Sean Wang 2019-06-02  2736  }
+a1c49c434e1505 Sean Wang 2019-06-02  2737  
+
+:::::: The code at line 2708 was first introduced by commit
+:::::: f344a2d77d47e5fad74e1b72399380b0a8f11fdc Bluetooth: btmtk: move btusb_mtk_[setup, shutdown] to btmtk.c
+
+:::::: TO: Chris Lu <chris.lu@mediatek.com>
+:::::: CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
