@@ -1,90 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115196;
-	b=fzVFIGwNcEVAaO7HkcGBS1uOzKsOd1Ut9XVe8KWh3EGgNW1o69ATJbFzB/ZEb2NsdFRv
-	 CvQvDAJylxZ3/Wp5tEChanUvJ1RX9w/t2ILFAbF+HMOv96y8c9AbB5o4Qz1KMpbpTI4tS
-	 6BaTxWwr21eb3QZbPG+VnkvlLnNbpLj8c9O2rudh99DZGS+Y3II5w0Ew6L2Uz+5u3IPK2
-	 PXuVHVS2lUlBTKFH9UHzGVvWf/4FcFBDxdnDwvBlrvAHv7djxTdSTAoqZOCniWE4yBEq0
-	 E3/HRkZ5oB5YQHGAS/tajtJ2ka41pqrrKSgAHhneDy/0f/QInGeAaYpbOp1d7QMDITQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115196;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=CgixqWhLu0pCSqUo77zQl14ExvVq7EtpJEkMkwnODA4=;
-	b=1rS9pBbSHpdu1mjjbJXlAU1qVvvu1oBpuYUF316/kmyu5Bd/AlndRzpKP4h2yGhbilMc
-	 g/iW5xo3YrDD2iKcgCZLdk1XbBoT19pGMZrLLvpvOaQRvSmxmrb1cFyP9k1EwdBD9wiiY
-	 GMQHf/S2zXL3vKlxLXuLELSv/yKnaWq38/dLQI04qmzFTCJEKI0ua7l8TIK37d1BPwOer
-	 eGowlV0UTMZ4zSmOYLiP+8RPyBHlcN2IjngYwgBbrC5WvOrC/9zuErvlA+ewNyow7s7ao
-	 DNfMXXasG/SCkr56SvMpPI1/ZULm4RhtluxSA1FPFQhLNLPQmsCg6p2G+yuX42zt1ZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=AhVyFlHo;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796121302;
+	b=ovRUYqWV7NRKo8/RdMXRR5Lsym8wUvGt+/avxC5Q5VkDJ//xw5N6VxPG2QCA7pkAANKR
+	 lqMfMM+7okQ8kykqEhhU/d4a9XvrJ7Njr5fStr4YawHVT9sHdSxHeSTWryRDtQUOvoQnl
+	 Lk0oOSlznUJ4Bk9+i7oNaJl7LBT6GORv0ZoJSs7taWGFX0nkI1MkvOVIYjpLVumJvkYEk
+	 NW9UfhLMer1eKNIsWR3igotrIINXoHlOBZ9mYWE7TVrYbUDIcRYb0xFeKuOHZ5VUOTmX2
+	 p0ayZKnTgjJ0kdBk0ZpLGE9zz/51pjwkmTvKJaBeuIxzR746hb/5NWd2tbTrfgN0NnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121302;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=lhlbP4cIpIFU0za4WxkMdGWs4+EqySDkecOOoXQ66Pg=;
+	b=OeoIyiKvtdRLmVGN6fECHGxKz/qNB1BP+T08cuIYPc/ii9ps7eYuECSijnkzQTAdNePc
+	 lpKtbB9ThTeLaYZ5d7Y4oQvLz4yQBWMlUhQXWUmXLgCwV2TXRHuY71Or77I3VlAM0G9w6
+	 g3EGAjIEP/baqtsA6AUTljIi2e8Nou7xjyiTh/hBORzdy6UK+N0/Z0u9gEkYwaIFg77VE
+	 l3UW/KD19gjd2I+D1ZOhHlpTHkY5t9KXb0RB5G6QDUQ6Q/DYzuGQ5Z08+g6Iju0SeA0k9
+	 3hgsPjbTR2dRmP82iSK5ZQkLKps2jXHql6ZSpKn8SFyw3JjEsuEgCEbEeBOcmkvi23g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=scylladb.com;
+	spf=pass smtp.mailfrom=scylladb.com;
+	dkim=pass header.d=scylladb.com header.i=@scylladb.com header.a=rsa-sha256 header.s=google header.b=rXu5+tYH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.41
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17373606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Tue,  1 Dec 2026 08:53:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17373606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D58C3606A688
+	for <oe-kbuild-all@lists.linux.dev>; Tue,  1 Dec 2026 10:35:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D58C3606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=scylladb.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=AhVyFlHo
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.phl.internal (Postfix) with ESMTP id 25C82EC4CAC;
-	Tue,  1 Dec 2026 03:53:10 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Tue, 01 Dec 2026 03:53:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796115190; x=1796201590; bh=CgixqWhLu0pCSqUo77zQl14ExvVq7EtpJEk
-	MkwnODA4=; b=AhVyFlHoHwhG2qs+q2EQdScYoa8GgSUzTOB3e5Fw5zUMusf7J4C
-	j4iGtInND9+01u2G6u2lNM8u+hR+Hh4v1BbihAATf18Bi0UKvc+pf+fJKx2GMP0X
-	C67qT7UY5uOK7fLH4hH98/MwDQgDOHoCSqvByPl6dT7uwDWrmf2zjaLTK4nAWQgR
-	0A+0tv+SHe5pOKDI45EWRTeoq4SER+3cxDrtGEX/jOnQF+Mu7xYVw8dlps+z9Bzw
-	iE+8UtMEAv2KrUdlj4/9bwB7NkrZyPnfFuazx9VujLyBOFI/nUBIc8fF9OItcxjR
-	vENRpcjxVhiGM7wn4+2OYWh9ZFowD9GUOKw==
-X-ME-Sender: <xms:9YoOa2MeH_p5q94FQbhFVeCil9PPALlf8GIbRQEI1uKCmL81UPsbRg>
-    <xme:9YoOa-RRvjVk2_G1FT1wQLeHFlH7ynDPQvVY_JdZ8YciY6Ct99IKB3Yf5cdFVgllJ
-    oGufTz1LAehh64dvxLUSkTCeccxqMkVk0pnV46NE4iNeEzT7pnU8zY>
-X-ME-Received: <xmr:9YoOa0iFQXzDmdusnKBZIKK7jASa1WynJKABmGK2Uo74bMbAWOF48Gcj5ui8tV1z-yE84tMESvBCBioqPM4dsv8VUbLWwQlzqH8>
-X-ME-Proxy-Cause: dmFkZTEntXJSCCneLrOoPy+8HhScoDsVDdjZotloXd+XXLIhUCSXjeH2SnL6m0I9+/ZIs+
-    nty3tGnwbu6ZBwMFaX1zkRtmShNkx0Y4M66G5jsmEsgeI9Xhb54iYLtXVyM4KCrNdIU8fQ
-    78kQQvWhlpRnsslTnNSpkJGOsgup2+spkpPG4AFffuMWEZum3Kna2v3huflronojK5EeHr
-    KBObSGmuIMfEzcoYmENXXDXJHLPVbETlZ7d16Xmt1Yqt2CTU81s+i+8xsmjwvY3mlr+yvk
-    BJMC+W6Fl2lHRAqlTfDd3nku36uzuYLZLIUrEKxPDdCrIjTIsldT1hLjdD005wIhMgNEEM
-    yK9FeQWeGXQoukwk7yhznZQTF6S9CpIM/skXXs4+g7GDYE8jL8CT/aL1MER6YSD6jKLq03
-    EXbHsiA1Poi+bkoK26FRZ8WQ0NZ1JpqyTTX93JJTe3sqn2fEjdNjudcvpTaFbeGRk2yt+p
-    Sz54aBvrm9KveBy9eH0Au8JUGRFvhZ9REuGxyMBcIuJaJDfs/YEwtPpd5TG300YqG1EkJT
-    QstziX01OsOl0ifoSAiZR1LrLh2ZLWM4BDyXIio+X6XuYHNTkWHN4FoUkoLyQa8Nf4Rnzw
-    dACXeJYbfiHK+mY6R6jdA/DjqiSHfG5vsJgTif4aSAHiPQphCp/KbH4+1Dlw
-X-ME-Proxy: <xmx:9YoOa3-ONKMNk72ggryTZr0EPeHK4tavUHQLdBV4lIQWrdEnpwnR6A>
-    <xmx:9YoOa7E8g0IfJJRATdJaHqqCEpxFSDQ9MKU4Sef_diyikeeGLVN4Pw>
-    <xmx:9YoOa6nhYar9dVqGiEsN51dsgqMdHMnZOeVSHh5JUl1zUjxsY0tmLw>
-    <xmx:9YoOa_bGev3lFTjZ6J5vjxmOoql7L-VtyvxdgVMALNeincuFnzpujQ>
-    <xmx:9ooOaz-9dXYPFjy3A-YAs-ixX4ehxcs-otKsL2kDj_PHCKsleVWydcEi>
-Feedback-ID: i58a146ae:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 03:53:08 -0500 (EST)
-Date: Tue, 1 Dec 2026 19:53:10 +1100 (AEDT)
-From: Finn Thain <fthain@linux-m68k.org>
-To: kernel test robot <lkp@intel.com>
-cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
-    Andrew Morton <akpm@linux-foundation.org>, 
-    Linux Memory Management List <linux-mm@kvack.org>, 
-    Arnd Bergmann <arnd@arndb.de>
-Subject: Re: {standard input}:62623: Error: operands mismatch -- statement
- `move.l %d1,' ignored
-In-Reply-To: <20261129045221.UwiLNasG-lkp@intel.com>
-Message-ID: <de9d61f3-b3f3-b1f0-b78d-cedd4c0d9071@linux-m68k.org>
-References: <20261129045221.UwiLNasG-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=scylladb.com header.i=@scylladb.com header.a=rsa-sha256 header.s=google header.b=rXu5+tYH
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7d2e14babc8so6755167137.2
+        for <oe-kbuild-all@lists.linux.dev>; Tue, 01 Dec 2026 02:35:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796121300; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lvz0j9zlyyNptiOhzxGHcNTCMJl66PNrSy5qCgi7SNIK1kVPCqPBTeyAeQ3S/WFN8F
+         c5L7B6xqsnVlqD1NFaMTSPooopS/BblcoqfOm1JD8n09WB8oblsdDF2CtZrGGpAmVuUV
+         qPCVwKPeQNfmUBlQexOUgmFdsd53Jra+pfvKOi2au9BWsW7FsMqoinQAmATsJzaiAnq5
+         JnR7B+YICrL15X0CFd8+gng4fb/vFs/hyCNEtP2DXxhqUDfmgwyiRTFQwMt79lrNZkdt
+         0rg2lGvx5kOpcgTNtOrTqjRw0eFARwQWrLHysgQMRSzWK3uAwZyVWy8EmEsnQ8/8E0gp
+         cDeQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=lhlbP4cIpIFU0za4WxkMdGWs4+EqySDkecOOoXQ66Pg=;
+        fh=fvmxOx1NbO7Ip5bUp/i1O6Rd86G2VNncuUlvlfPOq8E=;
+        b=oW3Rv2mDKWWa98yAr5SgfwSPOLYTglgQeDSALFPNoMAnEzjaq8aO+u8XJTajQNezQu
+         dkBDa8gH+7+Igy2Ixjkyf/hbr47e+GPlsXdE9YlnX7pWRw/I8ctt6o4/9dmu5oTCQ3OJ
+         woOCfL5Mv4lWfJrXJb0MWdKIIHfnCJtjjwClZd2YkIvYB6eH7b6K1CWhveaz1jeiWYtD
+         WZOK3iuKdJchpqJn+X9pyiEQNBt3k3LJKX6BI/aW1VZgNubmJqmEHS8NLUQB31OjiGfq
+         +vEnFcD9UOVKrXrHXekjp48MSBy47EWSAUKMZK1rHkX+JPz/mA4Yyw+G64UBmvgCQhNN
+         ck0Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=scylladb.com; s=google; t=1796121300; x=1796726100; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lhlbP4cIpIFU0za4WxkMdGWs4+EqySDkecOOoXQ66Pg=;
+        b=rXu5+tYHjNkuITT/4p+U3KLwSH8xs0ss13jOU7tJqCwCE3ZNtJz36RnORi4oaIbL6b
+         hqk1gqaxhyuKvMklOZTR6LdJqaLI6XLbryFv2CtlVzIqoB6FW0f0hFSZ/6GQzRzRS5BR
+         GVyK8b5YxVhFZsbbi83dLVnRENZqo30u7fDKnNiEHbgivOLxvSzLNHm+A3hP75u1Qsh2
+         H2q3xcSok8ZTzaschbzQG5HEdkeSRV4srRgyMKRG6pvtf+pjBujvJmsMEhKGu92fBBPf
+         M66o1BLDtTpdvk54/w/MuZFCWazE+GLGZaw1wW0tZ1DqpAlSt9K5FcsokTrFjIzcPFZl
+         phSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796121300; x=1796726100;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lhlbP4cIpIFU0za4WxkMdGWs4+EqySDkecOOoXQ66Pg=;
+        b=rP8XgYvaNfqb2GO8PBA7t2Ep7GdzvzoEP2VogX2MMvZ9Hx37r811Xqr0U8WeLvG9v3
+         JNS/C0Auk1wkp/Eb0nhKt2tw9xqCSeuXg+qOAzqqZuN5OK7uLdM4BKFpUnkj6m8+PwJR
+         EbmLFhbiCnUbCXjpo7gIGfrv+yAqJFaRvbjumhvO4+4TLRNNVTIVg9StItebyEQa4pZ9
+         W/qEA5xbZE/ukOwfTaBsRpMCFGyEuYZhk15MaETrB5oYX4bb5sYKX3Xn5CBRME3th2HE
+         dQPRbY9P0BngfCtS4Y9rlrx/lk+1T/7D4Vkq4FDNnwEOvKyLaXVfVvQQsaNMqhbFhJzs
+         mPdQ==
+X-Forwarded-Encrypted: i=1; AL+hErH8q0tmHOdLro7WO9fqFtcNd8DgQJSh5sR6N4B02tlLteWAboqnDCYEq43UjEGT9pVhOuokmG4k5+hj4BPF@lists.linux.dev
+X-Gm-Message-State: APuU4Z88xWhwhuMD1zNWQXj4HTb+OelswVj2ySF3k0AY/wT9XCUgdq6i
+	+L45V6R2S8B+9bgbSQOIBWOddHOZNiiF7ZAS7UBjyny3hNt468tBIjts1d5BVNybVoErfZ5I+pf
+	5uy9ixdRXZ9O7ej9unaZFQBuUD6gFn6aYYxRYt+3PdA==
+X-Gm-Gg: AZFdTZfHJysBsf7W77xDcVpP/EOpVEY8K+TQ/sOpkk0woOIpev7Px6Z5Ayf+e/psLC4
+	Tm0RsYigA6eUcAZR9HFMYNldFQUaRqmvLdpEl/8enkWh961w1DANATftj4BxxmRybE9se4Enpsq
+	1pfpbTGnL/VmHj02R+pf0+BtnaY0QKJZmqBSNG6qtVhsaRtUKDubx4ZM6BFlA2fzrOBk4S5rPKf
+	JoAjU0FKA9rslvqWDYC5FWvvX4S7XAGausBle5UBkUXt8Wo+d00Wqg/GnFVAuDmU1BGJjPiwVi3
+	0HQHO5vuVuI8pnWO4X6EwCHOP4/o5yXBTC/IwYqtQ8Lk1R6og8s9Z+XafxowRA5n/kSwx9aZP7r
+	w4WjxarTHThI2bdSBR2FUjJeyHja9AB1GDgAZb532NvoKDLmlJV53/lBn30bjEiNx/tyF0gr+7m
+	Y8sYB/3kqZm2+7
+X-Received: by 2002:a05:6102:3911:b0:7cc:3eb0:6ece with SMTP id
+ ada2fe7eead31-7d739688228mr24247497137.33.1796121300510; Tue, 01 Dec 2026
+ 02:35:00 -0800 (PST)
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -94,27 +105,24 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+References: <20261130161103.1972677-3-avi@lists.scylladb.com> <20261201162835.FD9ZTWyI-lkp@intel.com>
+In-Reply-To: <20261201162835.FD9ZTWyI-lkp@intel.com>
+From: Avi Kivity <avi@scylladb.com>
+Date: Tue, 1 Dec 2026 12:34:49 +0200
+X-Gm-Features: Aa3M54rnTOenPgaQBQBiT4vdWf_24c3fgxBdRB6ERu9POCjPQke4qykglNGkSKc
+Message-ID: <CAF950WKQmdhmrsbMuCn6TTCfryHGtVC8ajjAS6HnNJkspx+ijQ@mail.gmail.com>
+Subject: Re: [PATCH v1 2/5] nfs: run the direct write completion tail from task_work
+To: kernel test robot <lkp@intel.com>
+Cc: linux-nfs@vger.kernel.org, io-uring@vger.kernel.org, 
+	oe-kbuild-all@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Tue, Dec 1, 2026 at 10:41=E2=80=AFAM kernel test robot <lkp@intel.com> w=
+rote:
+>
+> >> ERROR: modpost: fs/nfs/nfs.ko: symbol 'task_work_add' undefined!
+>
 
 
-On Sun, 29 Nov 2026, kernel test robot wrote:
-
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-> head:   3dbdc13bd4b313b3d94c0f719378a4641a39db46
-> commit: e428b013d9dff30f7a65509e33047ba975cce8ba atomic: specify alignment for atomic_t and atomic64_t
-> date:   10 months ago
-> config: m68k-randconfig-2001-20261129 (https://download.01.org/0day-ci/archive/20261129/20261129045221.UwiLNasG-lkp@intel.com/config)
-> compiler: m68k-linux-gcc (GCC) 15.3.0
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129045221.UwiLNasG-lkp@intel.com/reproduce)
-> 
-
-This failure seems to be confined to GCC 15. The other releases I tried 
-(12, 13, 14 and 16) do not have this problem.
-
-It looks a lot like the regression that was reported upstream by 
-Adrian Glaubitz last year:
-https://gcc.gnu.org/bugzilla/show_bug.cgi?id=122066
-
-Andreas Schwab committed a fix to master and this fix subsequently 
-appeared in the GCC 16 release. When GCC 15.4 eventually gets released, I 
-expect that it will include the same fix.
+Thanks bot. Will send v2 with a new patch exporting this symbol.
