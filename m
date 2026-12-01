@@ -1,77 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166426;
-	b=KdmbDuntQWvceeTUu1jfRAunWy9ZXIenDvI0BKT1MdLojEgpDiAo4z7n5jWECbho1UiJ
-	 4vVKiq3omFlhycmfJchlfYs9UZFjRqqbvohjezgWDIqBS7Mdzj8J7SUz6S11g4ApA6Rb8
-	 QaLh+slLqpBHM/+S0uU0CE6/Ew7pDSK11d1Sxua5YWprBQu9VehjT1PALTAXCrlwGIH9H
-	 Ep1B9UxV4sZRgm+37XT+ptHxrLbMc5pUYtXRjxoqfwp/8fofapCcM8WNxOfOkSYgEeRx2
-	 EVpakuMHuykloAGo4g2FHwhyl7Av004Two+i+rAWjcW14x3ZD3rnp8OnMU/Izw93KWg==
+	t=1796168996;
+	b=bcHsvpfURaCrLfBkcEHqKNfQrIEQbSeR5ZmbIQyAAu4+8+u0kFbn4sC/7m05tV2CvK8I
+	 FFzV1G1bAIwy2Orflsobn2dqr9bGr+Y34RiUtiEaZca5a0PRfmnHL5KiLazIvtQLt5y4r
+	 H/inujXXWwce5KE+XT9Ty5HxeBQbs/XMJ55PCnQUe//Hw9iAIIB/VpnnY3+MuS8UEyUbZ
+	 1kaj6c6pvOTzANaWIDv+Afqk7h10CP+2FNJ8ooR8okNeSwOZ9Wt1Ax8XrJ20mRfn3IoSE
+	 5rQ9eKZGiIpqTIvMfHEMf+mfxsPn8ReM7DRttp0OFEYZpqgVP9wIfbtJNkTInobA2mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168996;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=Fi83QPJMMYIqcsoiC7fcRamJMPItGhnuYdbjsYlsxKg=;
-	b=nmR3Ac4ldDFF3U2p2TjsuNngl0p52isIQ38eNUA1qZFG4nsk9kxyZeBcRyswLxSKbgf7
-	 fRaqKGaXCG6eSCLX3n4fZglC/ooC72CTNFAF0DM1Bx0vP6S+ge78GVMkMR7ac1q3KzXak
-	 oznhnG4Gpfxvvp9Wm0KBInGNXKxL8Ez1v623rwr5kWYEtTXEzg+256KWbk3lcZLyzX0e1
-	 lSDTjOTxayuC0/M5EVKog85INSmUruLvwziPdYiaYUrMqnV/2diYnf6dIvOkg8LhsYfpZ
-	 YFBGyQgIcaeTnGML/40zT/BPWgDBVdjGUwF6Tdyxr9AqvkUpFUgsXfzfvybPtb0mlZA==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ArxrVXWxaadbNs4gUz9TQ3wXRvUnTi5zPkRqi/epxC8=;
+	b=ddS8yiuZoIk5iKRCrFToqhYYaXvTc/pE9v9uO8FFzxNBE6B8QxDBND+q4+ZMCeIRDXEl
+	 t4MGO32V6nK06l2zzPqr37x67Ood5CIozcqHawFDYJ13W0L3ljKYHnHIgVyo2mD1quARo
+	 MnS4OwroyYSl2NCQ1fbOtGxzaP25ktyrSUmwSHpwTIbqnmIYhV0As1U3BJDhzk2pIF9Hj
+	 g0M/7lkJtF2xbI/WZ5Md+3EryFOvZl7H58Z8Act945gHo3Ds4q58tHc0jbsZvXd/C7CBk
+	 ptELYsP6alGZJoWfpc7o2/3dUtmPXrNVFODg6f/X3M4XUtMbl8f5YgJj/o00rQaxKjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CX0K4OUW;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SHs1i4kb;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46917606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Tue,  1 Dec 2026 23:07:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46917606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3030B606A320
+	for <oe-kbuild-all@lists.linux.dev>; Tue,  1 Dec 2026 23:49:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3030B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CX0K4OUW
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SHs1i4kb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796166426; x=1827702426;
-  h=date:from:to:cc:subject:message-id;
-  bh=Fi83QPJMMYIqcsoiC7fcRamJMPItGhnuYdbjsYlsxKg=;
-  b=CX0K4OUWLqiCi/Zp3GXJ+sczAxhyUHlD142fdI2e95WWm14/W7DjJ61a
-   zPxane4Oj8rI6qCTgQ11iIpuZVVaZYE2sq2PLmonhnWPgRL2+c4LepeYD
-   DrW/Oezpi0PZUGnxFJuUUm+RiYlNWURzZChl+RgQhpI3cc+UvQ0/6tyt0
-   pN8SOeiB90eqVqm9O0cILD0SGJYtFBdLcLhu7gXp17BMFKvKCev+Wjz2v
-   DZjc+0DQf0llnjCidKms/Q4/YDR+Qi7sfexgroiFq+jdPBzy1poJ/ge5b
-   lOy8CQIloscVIQFgTCzVFtK0mwoiYkQbIfyvrcWjEZj5q4qlMzVR9+oiY
+  t=1796168996; x=1827704996;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ArxrVXWxaadbNs4gUz9TQ3wXRvUnTi5zPkRqi/epxC8=;
+  b=SHs1i4kbIPUkOkQVh1TCElExn0c+S1txWmm2GKt0vrQyO44ECzBDNQ4O
+   aTEiHb3T/KBCGSxiX+BVZNVM2vWA+gDzj7fknTklYqxPw7CBA03LweqaG
+   nIKvh7yHax9s5y21sET3GOleHRcHO8rk7Gbi9eQ/6ioVcZjf6QW5ds71A
+   hNUrIsV++4dJzmh4087ICSbR5mRqZAwyJ3OSWwmDhc4z5P0DoUA7nw4I9
+   QMHQD5kEIOsddOpPh7fmNAXnvzbXhdrmRs3tYNT7fcKG1nRbTP8sytwAD
+   AJlkegqN11P12zyerHU4EsUXL9DOQaaNeqK4V3zvoU+KvsTWNN3au0Z7k
    w==;
-X-CSE-ConnectionGUID: N40LPec5Sp+x+USsFM4roQ==
-X-CSE-MsgGUID: 9gHbkrhLQUWqPYPhTrWyXw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4952158"
+X-CSE-ConnectionGUID: 5OYQBzgOSYuDixMEuAFwGg==
+X-CSE-MsgGUID: A1Ma9RVoS5iXpmGk4MuCQw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5074645"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4952158"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:07:05 -0800
-X-CSE-ConnectionGUID: 5Z/3PFlxQnWQLW8uZ4Sj/w==
-X-CSE-MsgGUID: rMOoSzKzScKARESSIXx3cA==
+   d="scan'208";a="5074645"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:49:55 -0800
+X-CSE-ConnectionGUID: r8sxDUGzRsWpAOM7mTZKSQ==
+X-CSE-MsgGUID: mj24ccFaR1iUoA/xAz/kKA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13146027"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 01 Dec 2026 15:07:03 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+   d="scan'208";a="13744571"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa009.jf.intel.com with ESMTP; 01 Dec 2026 15:49:52 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYWw8-000000002U2-2jpv;
-	Tue, 01 Dec 2026 23:07:00 +0000
-Date: Wed, 02 Dec 2026 00:06:37 +0100
+	id 1xYXbZ-00000001e5Z-2MbP;
+	Tue, 01 Dec 2026 23:49:49 +0000
+Date: Wed, 2 Dec 2026 07:49:00 +0800
 From: kernel test robot <lkp@intel.com>
-To: Dave Airlie <airlied@redhat.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-renesas-soc@vger.kernel.org,
- Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [geert-renesas-drivers:master 28/73]
- drivers/gpu/drm/xe/xe_hwmon.c:1887:18: warning: unused variable 'err'
-Message-ID: <20261201235608.3pQCcTqC-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Vinod Koul <vkoul@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH] spmi: Drop <linux/mod_devicetable.h> from <linux/spmi.h>
+Message-ID: <20261202074637.oWbgMqCi-lkp@intel.com>
+References: <20261201120410.687584-2-u.kleine-koenig@baylibre.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,93 +89,55 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201120410.687584-2-u.kleine-koenig@baylibre.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-drivers.git master
-head:   40dda8a5d83c49be6608066bf416001bf38bc0ca
-commit: 5e323b67e7244bd7e1c8235f649a47fe16890a93 [28/73] Merge remote-tracking branch 'drm/drm-next' into renesas-drivers
-config: um-randconfig-2200-20261201 (https://download.01.org/0day-ci/archive/20261201/20261201235608.3pQCcTqC-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201235608.3pQCcTqC-lkp@intel.com/reproduce)
+Hi Uwe,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on 253f86660c1f882fbf554db5eaa34bc5d66dc7e8]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Uwe-Kleine-K-nig/spmi-Drop-linux-mod_devicetable-h-from-linux-spmi-h/20261201-130410
+base:   253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+patch link:    https://lore.kernel.org/r/20261201120410.687584-2-u.kleine-koenig%40baylibre.com
+patch subject: [PATCH] spmi: Drop <linux/mod_devicetable.h> from <linux/spmi.h>
+config: arm64-randconfig-1003-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202074637.oWbgMqCi-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202074637.oWbgMqCi-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261201235608.3pQCcTqC-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261202074637.oWbgMqCi-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
-   drivers/gpu/drm/xe/xe_hwmon.c: In function 'xe_hwmon_register':
->> drivers/gpu/drm/xe/xe_hwmon.c:1887:18: warning: unused variable 'err' [-Wunused-variable]
-    1887 |         int ret, err;
-         |                  ^~~
-   drivers/gpu/drm/xe/xe_hwmon.c: At top level:
-   drivers/gpu/drm/xe/xe_hwmon.c:1955:6: error: redefinition of 'xe_hwmon_unregister'
-    1955 | void xe_hwmon_unregister(struct xe_device *xe)
-         |      ^~~~~~~~~~~~~~~~~~~
-   drivers/gpu/drm/xe/xe_hwmon.c:1939:6: note: previous definition of 'xe_hwmon_unregister' with type 'void(struct xe_device *)'
-    1939 | void xe_hwmon_unregister(struct xe_device *xe)
-         |      ^~~~~~~~~~~~~~~~~~~
+   drivers/spmi/spmi.c: In function 'spmi_device_match':
+>> drivers/spmi/spmi.c:68:11: error: 'SPMI_NAME_SIZE' undeclared (first use in this function); did you mean 'SI_MAX_SIZE'?
+              SPMI_NAME_SIZE) == 0;
+              ^~~~~~~~~~~~~~
+              SI_MAX_SIZE
+   drivers/spmi/spmi.c:68:11: note: each undeclared identifier is reported only once for each function it appears in
 
 
-vim +/err +1887 drivers/gpu/drm/xe/xe_hwmon.c
+vim +68 drivers/spmi/spmi.c
 
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1882  
-62fbc75b28a7a2e Lucas De Marchi     2025-02-13  1883  int xe_hwmon_register(struct xe_device *xe)
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1884  {
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1885  	struct device *dev = xe->drm.dev;
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1886  	struct xe_hwmon *hwmon;
-808951ee16738f7 Dnyaneshwar Bhadane 2026-10-12 @1887  	int ret, err;
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1888  
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1889  	/* hwmon is available only for dGfx */
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1890  	if (!IS_DGFX(xe))
-62fbc75b28a7a2e Lucas De Marchi     2025-02-13  1891  		return 0;
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1892  
-602f9ebf321a944 Michal Wajdeczko    2024-02-13  1893  	/* hwmon is not available on VFs */
-602f9ebf321a944 Michal Wajdeczko    2024-02-13  1894  	if (IS_SRIOV_VF(xe))
-62fbc75b28a7a2e Lucas De Marchi     2025-02-13  1895  		return 0;
-602f9ebf321a944 Michal Wajdeczko    2024-02-13  1896  
-4dd10fbbeb9c337 Kees Cook           2026-10-28  1897  	hwmon = devm_kzalloc_obj(dev, *hwmon);
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1898  	if (!hwmon)
-62fbc75b28a7a2e Lucas De Marchi     2025-02-13  1899  		return -ENOMEM;
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1900  
-7b77941724628e6 Christophe JAILLET  2025-09-07  1901  	ret = devm_mutex_init(dev, &hwmon->hwmon_lock);
-62fbc75b28a7a2e Lucas De Marchi     2025-02-13  1902  	if (ret)
-62fbc75b28a7a2e Lucas De Marchi     2025-02-13  1903  		return ret;
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1904  
-20f61c1ead989e5 Matt Roper          2024-08-29  1905  	/* There's only one instance of hwmon per device */
-20f61c1ead989e5 Matt Roper          2024-08-29  1906  	hwmon->xe = xe;
-62fbc75b28a7a2e Lucas De Marchi     2025-02-13  1907  	xe->hwmon = hwmon;
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1908  
-993338420540a35 Karthik Poosa       2026-10-15  1909  	ret = xe_hwmon_get_preregistration_info(hwmon);
-993338420540a35 Karthik Poosa       2026-10-15  1910  	if (ret)
-993338420540a35 Karthik Poosa       2026-10-15  1911  		goto err_null_hwmon;
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1912  
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1913  	drm_dbg(&xe->drm, "Register xe hwmon interface\n");
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1914  
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1915  	/*  hwmon_dev points to device hwmon<i> */
-72296e02b46a34e Rodrigo Vivi        2026-11-20  1916  	hwmon->hwmon_dev = hwmon_device_register_with_info(dev, "xe", hwmon,
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1917  							   &hwmon_chip_info,
-4446fcf220ceab4 Badal Nilawar       2023-10-30  1918  							   hwmon_groups);
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1919  	if (IS_ERR(hwmon->hwmon_dev)) {
-993338420540a35 Karthik Poosa       2026-10-15  1920  		ret = PTR_ERR(hwmon->hwmon_dev);
-993338420540a35 Karthik Poosa       2026-10-15  1921  		xe_log_err(xe, HWMON, ret, "Failed to register xe hwmon\n");
-993338420540a35 Karthik Poosa       2026-10-15  1922  		goto err_null_hwmon;
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1923  	}
-62fbc75b28a7a2e Lucas De Marchi     2025-02-13  1924  
-62fbc75b28a7a2e Lucas De Marchi     2025-02-13  1925  	return 0;
-993338420540a35 Karthik Poosa       2026-10-15  1926  
-993338420540a35 Karthik Poosa       2026-10-15  1927  err_null_hwmon:
-993338420540a35 Karthik Poosa       2026-10-15  1928  	xe->hwmon = NULL;
-993338420540a35 Karthik Poosa       2026-10-15  1929  	return ret;
-fb1b70607f73af5 Badal Nilawar       2023-09-25  1930  }
-6bae3d8f569445d Rodrigo Vivi        2026-11-20  1931  
-
-:::::: The code at line 1887 was first introduced by commit
-:::::: 808951ee16738f7629804e58dd34f1be6a036882 drm/xe/hwmon: Report errors using structured xe_log API
-
-:::::: TO: Dnyaneshwar Bhadane <dnyaneshwar.bhadane@intel.com>
-:::::: CC: Matthew Brost <matthew.brost@intel.com>
+5a86bf343976b9c Kenneth Heitke     2014-02-12  60  
+d69d804845985c2 Greg Kroah-Hartman 2024-07-01  61  static int spmi_device_match(struct device *dev, const struct device_driver *drv)
+5a86bf343976b9c Kenneth Heitke     2014-02-12  62  {
+5a86bf343976b9c Kenneth Heitke     2014-02-12  63  	if (of_driver_match_device(dev, drv))
+5a86bf343976b9c Kenneth Heitke     2014-02-12  64  		return 1;
+5a86bf343976b9c Kenneth Heitke     2014-02-12  65  
+5a86bf343976b9c Kenneth Heitke     2014-02-12  66  	if (drv->name)
+5a86bf343976b9c Kenneth Heitke     2014-02-12  67  		return strncmp(dev_name(dev), drv->name,
+5a86bf343976b9c Kenneth Heitke     2014-02-12 @68  			       SPMI_NAME_SIZE) == 0;
+5a86bf343976b9c Kenneth Heitke     2014-02-12  69  
+5a86bf343976b9c Kenneth Heitke     2014-02-12  70  	return 0;
+5a86bf343976b9c Kenneth Heitke     2014-02-12  71  }
+5a86bf343976b9c Kenneth Heitke     2014-02-12  72  
 
 -- 
 0-DAY CI Kernel Test Service
