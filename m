@@ -1,91 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102339;
-	b=nOLs4DMlfKj6z7zGjR37Wz8GTY7vwIFXn9GlJpaWqVLYYG0e7+ss5mZu6mcbLOTyiF5i
-	 9DViUJYgoEJnVjY6n+x8Vx5wgXb28Fz7XYOnqlYgKLZPK36KDwxlSDoq0zzYF5ker7xFh
-	 37h1eguLeensgUOmMjKTMXgbhvNfr+BYFDzeeA9nXMi/tRdiQAVKwiv+IgDepMvdYqVv+
-	 P3UI/at7RhL+8/Rx9N77KZ5XdPfnL1k2mMk6Rl67ymcki058ioPkth9IIxN9xWki7siLv
-	 ugMF6/+Egmv5dQZtKPk8oT6w92FnMysuhosVedXTT4Gm3p4GVtUI6bP4PSCRzxOBTbw==
+	t=1796105652;
+	b=AdmAT4v3JwbfBkmCjJrgasj0esGGLG/qPDdgwoHKLONQN3v/8jZKUT4DLTw/x/VlGa4p
+	 OacpUASWEvXB0wsTF912YK5atXTst4i3ebhVyh8KnlPDNl3hzVokUt6vvhfS006OWD6qc
+	 9ZXy7JT0rvL5WjoYfs0lKsNg6DGayzlBl1xmobcUKpayYJiwOoKd7cs894Gvp1I4xHfI2
+	 bO1aaiAHm05Y62gHDfxoAEwocEG8mc+d06bwq9r2hjZWJuxmlGUu9SjoOR3FBxW/gghJV
+	 dtH916zWATD+Zgrp7Tjp3puyKCUUta2A3PoWvSeVKvlehUbQQEHJBC8bSNyn91ehuow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102339;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=lp6S7YdWJ7XWVOjAtatNtjLJkwoAIkOeZSrDC2l4hiY=;
-	b=3vAFKuSc8DFfuTME8rnqQ2t5hK++vu3Dcj1tB0Tg+N7tc1z7a981ydkApdK1FRw8A6hZ
-	 uzjngO23179TJjAV5Qw/Jx66SUCMQ/j5owfcpF5trFSN2XJNfrJEjR6v/u258Tm+kZRhM
-	 Hg+TRHBMCZgdm0Vy5cNA8JXTGZH9qMM92XeqqZGBhOale0hH4/NHGT/JbQc4Ma7XCmZHW
-	 j1hRwEptaJLaC2ijMbNIRFDc4jGX8WhyQusqlnp19ZANvNov8v83I0HNuvlJ7j8GGeEU1
-	 2kLzkUibtf06iji/d3Q33eKctaam5Ob9l7pvkr28Lgi2KA1K2BienykUid5DUca65yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105652;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+ZsQX3qm15/ESwxVzKRBbrkpNVMN+TregQsE5wdvlKc=;
+	b=4o/6O+S/equqnCrDYWTnEaTkdI73VbRGVLejq+BUouvUsrkjVDA+kHvtD39Yx7zkXBkM
+	 T2KyllEgZhah7UUFJrT9DKybWOn/aMYyrIJ4K2Vj52Camj/LOb6HWMUPkF6G2O/MB4Tj4
+	 bYN3ILRoddkn27yMPySJT6ZpBFuccmy/bS+Jq7TSdUkYL0i27BwN4P77hQlyFeMHXR/7c
+	 vTPV9POTIJkfHrblgaAxz9VhgmYBmN5zgGBFD5yBT6HpK/ng6GrEe2q5wcjHzsfcoyvXK
+	 Nu0xQDvxDE3y8gGNxA0Nb+2pWQWZ27O61kSzxogygBoAw2gTUEMJmVmJ5eUg7MLIDeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zmJi7Biw;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FWgW4emv;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B43606A325
-	for <oe-kbuild-all@lists.linux.dev>; Tue,  1 Dec 2026 05:18:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46B43606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B7BD606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Tue,  1 Dec 2026 06:14:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B7BD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zmJi7Biw
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so9516101f8f.0
-        for <oe-kbuild-all@lists.linux.dev>; Mon, 30 Nov 2026 21:18:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FWgW4emv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796102338; x=1796707138; darn=lists.linux.dev;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lp6S7YdWJ7XWVOjAtatNtjLJkwoAIkOeZSrDC2l4hiY=;
-        b=zmJi7Biw2CwEEE02uDY0342m9meCpcyCd+wEBKfda4b3iP6uR1y6cVJC4kvK0nI4yx
-         R9iX2mnEtUpJmezcKvt2p/uKuCumGOVDCR9KI/a7S7ahqywqxkoF7ukTq3Maa+J8CMEv
-         Md91lToUCDh7N+e+k0cuk8fEmhNea8CQUqh8Umr5aIHgUiOZ4yh3UEmBDgiQhvAdxFkf
-         Az2oAqjG6aqoKd0awNvBFEsJwa4z90mh0T0cI3AjFHhk3uSwREDS7RMR2SIHucjqnIJr
-         phN3+9nh9eniHsL2ouSwGF9ITYaCRmUT5EJqxgcFdfHHs+eOt3NlXCJZi8fcXgGSMsZc
-         dcPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796102338; x=1796707138;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lp6S7YdWJ7XWVOjAtatNtjLJkwoAIkOeZSrDC2l4hiY=;
-        b=eMvNf+6R7D/emF6lsuFQxRQYc+FJBHLuR4SgF5GmgRdl2Y5FwclL576VPbRhCh+lSX
-         sD8pDirvF9FBopRTiPhTtQvwkVpdeAIIERR9HmwYAoO+WaP5NIcQzIaOxMfHzyLUJYS2
-         eyFLULqoLegaxD8ZctAHnzgJ63pY2m7yOlnkEbICA+06bbf2nH00h1yVVYHruUouHW1E
-         Wsv67SRba4ENWvfm2iQ1FaATUiunTdkE5htX0qxnyrVrZMZfsT7alOg+xg4Faexa6Tpb
-         bkKmWviKeLu7kiwcPDCOtQUEfmCgaJw5WiKgH3FaxUBHheiP5Q1oA9VFeKJOXXk4Ra3F
-         4nDA==
-X-Forwarded-Encrypted: i=1; AL+hErH06nd+954xdzRHQPUgCMlz2gwi5PFqZZz+mfpy4DW3rDkTu+wnSP95MM5Zd9Yv0nX51+qGOQ+fibH6KyVj@lists.linux.dev
-X-Gm-Message-State: APuU4Z8YW304dVERE1y8PsU1OO1HxkAkPnRVMKSAt9iI6jEOCfmTS/mF
-	/MCWAfSlHfsAwZIO4SzW5CCQN2nOWtyWwvGunRC3Tf38mKOQzCFXSUgv
-X-Gm-Gg: AZFdTZfBdU49o9pgJptfLgcpiP7jzeWrU9ZIFEodfaiLHdrSBwfTE4EhSQiApwK5W/1
-	7EiigYas4xha20t3JaW6bm2H//dhOMCdu1TRJnOpZvejjJ+812Ace9xZfVBYsJQd8sdAwmRW5MB
-	MQtDswkHzRdN/USTCJx2jZSaSBTuYcImJrGszMDHX04VMd5piKuy0EQFOwRkcs5+7LoFyTkoVPx
-	HkscE6ADqjHFZIxJTR+xJ+OqYEhUg4SuTTyFWGF7P/jHCN4Wte2kv7SP5b1yPXW/nIxu2q0hX64
-	aOQw3ktAvLfEOzCAR8KPKREbgm6wpTmNwZPAVdXHC9Yex3z/FUi85z9S/7okEJO9VUWYpezjPfU
-	BTYtaO9uldVNX+4ep7u0L1Yfww+4zhVR+hn70IwoHOHUh8w5Le45sLg0rvSKaT4jJEMyb/JLZb0
-	tZ42KGWc/o2qikiYlKqT/R3m0JEE2Z37XR8fxrdu2quHby6IXd0TJKVRCe125MMvyaotwVTzjzO
-	0WTZRX2V3jDmoif2Dle8794MXf5fYMpXld8uPraInoXRnIO8pEDH6JF1VhEuWiu7dVlSdcVNW/C
-	IyKJmwVOAg/p7/hfuDUT5EjmvVVS9QteFLf8HKS8g1SH8iLGPSztP8YsnUaTJsoXr4CkdKbAEbc
-	2zETw5/lYYFopP1M8lazQlKofiFmK511c+0WceHYSKhcNGccBZ3YP6qbYGLdF0algBw==
-X-Received: by 2002:a05:6000:4b15:b0:4bc:ae6f:3b64 with SMTP id ffacd0b85a97d-4bcae6f3c91mr27947677f8f.13.1796102337319;
-        Mon, 30 Nov 2026 21:18:57 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61f558sm70507276f8f.58.2026.11.30.21.18.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 21:18:56 -0800 (PST)
-Date: Tue, 1 Dec 2026 08:18:53 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: oe-kbuild@lists.linux.dev, Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev, linux-can@vger.kernel.org
-Subject: [mkl-can-next:testing 1/10] drivers/net/can/usb/gs_usb.c:1584
- gs_usb_probe() warn: passing zero to 'PTR_ERR'
-Message-ID: <20261130164854.GxDvgW5x-lkp@intel.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796105652; x=1827641652;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=+ZsQX3qm15/ESwxVzKRBbrkpNVMN+TregQsE5wdvlKc=;
+  b=FWgW4emv5RrefQxtqRPuI7WxhD7DvkxiqeX/iVhl1388PsKGeJ9KuRp8
+   6PPBj//qGakaztK9xyDycJhg2lCCdPxegaoAXQZ5WxQHbnRvjK1EQYj4w
+   pga4xgKcn7k9Kr+uCcT0ek3Z9KHF8CCtm+1KWY4c4tT1jbrHcw7Th5Km+
+   U7NvhmMs1Vg91AlFSh1NZxYAs/XseM46Az/DPcV99O2YLW9ICnZIrh6EI
+   xlAvKXkwsSxDLMLV0uIfmIIl+o62oAVCOlv7BVvQDrNSlFGUD72v1Yg6Z
+   b2h4uqnBrZojaqvZYavtJrzVykPwoH3R19ROa+xi6vfEu/chCiHzaH+FT
+   g==;
+X-CSE-ConnectionGUID: 6boYhfDGQNWPhT+10fGLyQ==
+X-CSE-MsgGUID: wX3cBM5MR6S0MwwQadkn0w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4871845"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4871845"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:14:11 -0800
+X-CSE-ConnectionGUID: BgYlEMSsQy+Mr9VHwdGERA==
+X-CSE-MsgGUID: WK6VxEknT9+Pv/26DzslSQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13376382"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa003.fm.intel.com with ESMTP; 30 Nov 2026 22:14:08 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYH7t-00000001cFt-3OCR;
+	Tue, 01 Dec 2026 06:14:05 +0000
+Date: Tue, 1 Dec 2026 14:13:54 +0800
+From: kernel test robot <lkp@intel.com>
+To: Xing Ma <maxing.lan@bytedance.com>, linux-ext4@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>, Jan Kara <jack@suse.cz>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Harshad Shirwadkar <harshadshirwadkar@gmail.com>,
+	Xin Yin <yinxin.x@bytedance.com>,
+	Xing Ma <maxing.lan@bytedance.com>, stable@vger.kernel.org
+Subject: Re: [PATCH 3/3] ext4: keep tracking newer transactions while older
+ tid is fc-ineligible
+Message-ID: <20261201135934.3nyhX0Cn-lkp@intel.com>
+References: <20261130163819.13819-4-maxing.lan@bytedance.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -97,165 +92,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261130163819.13819-4-maxing.lan@bytedance.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-next.git testing
-head:   5725ebed55a274653e504746eb817c357cce8f75
-commit: 1b0effd16b311489c2177d0b159de1f09a926419 [1/10] can: gs_usb: gs_usb_probe(): init netdev completely before register_candev()
-config: csky-randconfig-2200-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130164854.GxDvgW5x-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 16.2.0
-smatch: v0.5.0-9187-g5189e3fb
+Hi Xing,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on aceadbccd428fb8e6593b27a3091d961f80225d1]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Xing-Ma/ext4-do-not-skip-fast-commit-for-updates-queued-during-ongoing-commit/20261201-003817
+base:   aceadbccd428fb8e6593b27a3091d961f80225d1
+patch link:    https://lore.kernel.org/r/20261130163819.13819-4-maxing.lan%40bytedance.com
+patch subject: [PATCH 3/3] ext4: keep tracking newer transactions while older tid is fc-ineligible
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261201/20261201135934.3nyhX0Cn-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201135934.3nyhX0Cn-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261130164854.GxDvgW5x-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261201135934.3nyhX0Cn-lkp@intel.com/
 
-smatch warnings:
-drivers/net/can/usb/gs_usb.c:1584 gs_usb_probe() warn: passing zero to 'PTR_ERR'
+All warnings (new ones prefixed by >>):
 
-vim +/PTR_ERR +1584 drivers/net/can/usb/gs_usb.c
+>> fs/ext4/fast_commit.c:232:13: warning: 'ext4_fc_eligible' defined but not used [-Wunused-function]
+     232 | static bool ext4_fc_eligible(struct super_block *sb)
+         |             ^~~~~~~~~~~~~~~~
 
-05ca5270005c18 Maximilian Schneider 2016-06-10  1506  static int gs_usb_probe(struct usb_interface *intf,
-05ca5270005c18 Maximilian Schneider 2016-06-10  1507  			const struct usb_device_id *id)
-d08e973a77d128 Maximilian Schneider 2013-12-24  1508  {
-5374d083117caf Marc Kleine-Budde    2021-11-07  1509  	struct usb_device *udev = interface_to_usbdev(intf);
-889b2ae9139a87 Alexander Kozhinov   2024-10-18  1510  	struct usb_endpoint_descriptor *ep_in, *ep_out;
-c359931d254517 Peter Fink           2021-12-07  1511  	struct gs_host_frame *hf;
-b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1512  	struct gs_usb *parent;
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1513  	struct gs_host_config hconf = {
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1514  		.byte_order = cpu_to_le32(0x0000beef),
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1515  	};
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1516  	struct gs_device_config dconf;
-d08e973a77d128 Maximilian Schneider 2013-12-24  1517  	unsigned int icount, i;
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1518  	int rc;
-d08e973a77d128 Maximilian Schneider 2013-12-24  1519  
-889b2ae9139a87 Alexander Kozhinov   2024-10-18  1520  	rc = usb_find_common_endpoints(intf->cur_altsetting,
-889b2ae9139a87 Alexander Kozhinov   2024-10-18  1521  				       &ep_in, &ep_out, NULL, NULL);
-889b2ae9139a87 Alexander Kozhinov   2024-10-18  1522  	if (rc) {
-889b2ae9139a87 Alexander Kozhinov   2024-10-18  1523  		dev_err(&intf->dev, "Required endpoints not found\n");
-889b2ae9139a87 Alexander Kozhinov   2024-10-18  1524  		return rc;
-889b2ae9139a87 Alexander Kozhinov   2024-10-18  1525  	}
-889b2ae9139a87 Alexander Kozhinov   2024-10-18  1526  
-d08e973a77d128 Maximilian Schneider 2013-12-24  1527  	/* send host config */
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1528  	rc = usb_control_msg_send(udev, 0,
-d08e973a77d128 Maximilian Schneider 2013-12-24  1529  				  GS_USB_BREQ_HOST_FORMAT,
-d08e973a77d128 Maximilian Schneider 2013-12-24  1530  				  USB_DIR_OUT | USB_TYPE_VENDOR | USB_RECIP_INTERFACE,
-c1ee72690cdd59 Marc Kleine-Budde    2020-11-19  1531  				  1, intf->cur_altsetting->desc.bInterfaceNumber,
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1532  				  &hconf, sizeof(hconf), 1000,
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1533  				  GFP_KERNEL);
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1534  	if (rc) {
-d0cd2aa83fbc56 Marc Kleine-Budde    2020-11-19  1535  		dev_err(&intf->dev, "Couldn't send data format (err=%d)\n", rc);
-d08e973a77d128 Maximilian Schneider 2013-12-24  1536  		return rc;
-d08e973a77d128 Maximilian Schneider 2013-12-24  1537  	}
-d08e973a77d128 Maximilian Schneider 2013-12-24  1538  
-d08e973a77d128 Maximilian Schneider 2013-12-24  1539  	/* read device config */
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1540  	rc = usb_control_msg_recv(udev, 0,
-d08e973a77d128 Maximilian Schneider 2013-12-24  1541  				  GS_USB_BREQ_DEVICE_CONFIG,
-d08e973a77d128 Maximilian Schneider 2013-12-24  1542  				  USB_DIR_IN | USB_TYPE_VENDOR | USB_RECIP_INTERFACE,
-c1ee72690cdd59 Marc Kleine-Budde    2020-11-19  1543  				  1, intf->cur_altsetting->desc.bInterfaceNumber,
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1544  				  &dconf, sizeof(dconf), 1000,
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1545  				  GFP_KERNEL);
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1546  	if (rc) {
-d08e973a77d128 Maximilian Schneider 2013-12-24  1547  		dev_err(&intf->dev, "Couldn't get device config: (err=%d)\n",
-d08e973a77d128 Maximilian Schneider 2013-12-24  1548  			rc);
-d08e973a77d128 Maximilian Schneider 2013-12-24  1549  		return rc;
-d08e973a77d128 Maximilian Schneider 2013-12-24  1550  	}
-d08e973a77d128 Maximilian Schneider 2013-12-24  1551  
-3814ed27548a1e Marc Kleine-Budde    2022-09-18  1552  	icount = dconf.icount + 1;
-108194666a3f59 Marc Kleine-Budde    2021-09-09  1553  	dev_info(&intf->dev, "Configuring for %u interfaces\n", icount);
-d08e973a77d128 Maximilian Schneider 2013-12-24  1554  
-2a27f6a8fb5722 Celeste Liu          2025-09-30  1555  	if (icount > type_max(parent->channel_cnt)) {
-d08e973a77d128 Maximilian Schneider 2013-12-24  1556  		dev_err(&intf->dev,
-3392698d3c1db2 Fanbo He             2026-07-02  1557  			"Driver cannot handle more than %u CAN interfaces\n",
-2a27f6a8fb5722 Celeste Liu          2025-09-30  1558  			type_max(parent->channel_cnt));
-d08e973a77d128 Maximilian Schneider 2013-12-24  1559  		return -EINVAL;
-d08e973a77d128 Maximilian Schneider 2013-12-24  1560  	}
-d08e973a77d128 Maximilian Schneider 2013-12-24  1561  
-323bbfcf1ef883 Linus Torvalds       2026-02-21  1562  	parent = kzalloc_flex(*parent, canch, icount);
-b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1563  	if (!parent)
-37920a74abd6fd Colin Ian King       2015-03-16  1564  		return -ENOMEM;
-c919a3069c775c Ethan Zonca          2017-02-24  1565  
-2a27f6a8fb5722 Celeste Liu          2025-09-30  1566  	parent->channel_cnt = icount;
-2a27f6a8fb5722 Celeste Liu          2025-09-30  1567  
-b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1568  	init_usb_anchor(&parent->rx_submitted);
-d08e973a77d128 Maximilian Schneider 2013-12-24  1569  
-b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1570  	usb_set_intfdata(intf, parent);
-b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1571  	parent->udev = udev;
-d08e973a77d128 Maximilian Schneider 2013-12-24  1572  
-889b2ae9139a87 Alexander Kozhinov   2024-10-18  1573  	/* store the detected endpoints */
-889b2ae9139a87 Alexander Kozhinov   2024-10-18  1574  	parent->pipe_in = usb_rcvbulkpipe(parent->udev, ep_in->bEndpointAddress);
-889b2ae9139a87 Alexander Kozhinov   2024-10-18  1575  	parent->pipe_out = usb_sndbulkpipe(parent->udev, ep_out->bEndpointAddress);
-889b2ae9139a87 Alexander Kozhinov   2024-10-18  1576  
-d08e973a77d128 Maximilian Schneider 2013-12-24  1577  	for (i = 0; i < icount; i++) {
-45dfa45f52e66f John Whittington     2022-08-22  1578  		unsigned int hf_size_rx = 0;
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1579  		struct gs_can *dev;
-45dfa45f52e66f John Whittington     2022-08-22  1580  
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1581  		dev = gs_make_candev(i, intf, &dconf);
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1582  		if (IS_ERR_OR_NULL(dev)) {
 
-This should just be IS_ERR().  gs_make_candev() can't return NULL.
-https://staticthinking.wordpress.com/2022/08/01/mixing-error-pointers-and-null/
+vim +/ext4_fc_eligible +232 fs/ext4/fast_commit.c
 
-e9a2d81b176109 Maximilain Schneider 2016-02-23  1583  			/* save error code to return later */
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06 @1584  			rc = PTR_ERR(dev);
-e9a2d81b176109 Maximilain Schneider 2016-02-23  1585  
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1586  			goto out_gs_destroy_candev;
-d08e973a77d128 Maximilian Schneider 2013-12-24  1587  		}
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1588  		parent->canch[i] = dev;
-b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1589  		parent->canch[i]->parent = parent;
-26949ac935e37a Peter Fink           2021-12-07  1590  
-45dfa45f52e66f John Whittington     2022-08-22  1591  		/* set RX packet size based on FD and if hardware
-45dfa45f52e66f John Whittington     2022-08-22  1592  		 * timestamps are supported.
-45dfa45f52e66f John Whittington     2022-08-22  1593  		 */
-b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1594  		if (parent->canch[i]->can.ctrlmode_supported & CAN_CTRLMODE_FD) {
-b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1595  			if (parent->canch[i]->feature & GS_CAN_FEATURE_HW_TIMESTAMP)
-45dfa45f52e66f John Whittington     2022-08-22  1596  				hf_size_rx = struct_size(hf, canfd_ts, 1);
-45dfa45f52e66f John Whittington     2022-08-22  1597  			else
-45dfa45f52e66f John Whittington     2022-08-22  1598  				hf_size_rx = struct_size(hf, canfd, 1);
-45dfa45f52e66f John Whittington     2022-08-22  1599  		} else {
-b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1600  			if (parent->canch[i]->feature & GS_CAN_FEATURE_HW_TIMESTAMP)
-45dfa45f52e66f John Whittington     2022-08-22  1601  				hf_size_rx = struct_size(hf, classic_can_ts, 1);
-45dfa45f52e66f John Whittington     2022-08-22  1602  			else
-45dfa45f52e66f John Whittington     2022-08-22  1603  				hf_size_rx = struct_size(hf, classic_can, 1);
-45dfa45f52e66f John Whittington     2022-08-22  1604  		}
-b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1605  		parent->hf_size_rx = max(parent->hf_size_rx, hf_size_rx);
-d08e973a77d128 Maximilian Schneider 2013-12-24  1606  	}
-d08e973a77d128 Maximilian Schneider 2013-12-24  1607  
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1608  	for (i = 0; i < icount; i++) {
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1609  		struct gs_can *dev = parent->canch[i];
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1610  
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1611  		rc = register_candev(dev->netdev);
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1612  		if (rc) {
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1613  			const unsigned int cur = i;
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1614  
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1615  			dev_err(&intf->dev,
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1616  				"Couldn't register candev for channel %u (%pe)\n",
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1617  				i, ERR_PTR(rc));
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1618  
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1619  			for (i = 0; i < cur; i++)
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1620  				unregister_candev(parent->canch[i]->netdev);
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1621  
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1622  			goto out_gs_destroy_candev;
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1623  		}
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1624  	}
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1625  
-d08e973a77d128 Maximilian Schneider 2013-12-24  1626  	return 0;
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1627  
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1628  out_gs_destroy_candev:
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1629  	for (i = 0; i < parent->channel_cnt; i++) {
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1630  		if (!parent->canch[i])
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1631  			continue;
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1632  
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1633  		gs_destroy_candev(parent->canch[i]);
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1634  	}
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1635  
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1636  	kfree(parent);
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1637  
-1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1638  	return rc;
-d08e973a77d128 Maximilian Schneider 2013-12-24  1639  }
+b7b80a35fb51319 Ye Bin    2022-09-16  231  
+0f5f14f334c85ef NeilBrown 2026-03-20 @232  static bool ext4_fc_eligible(struct super_block *sb)
+0f5f14f334c85ef NeilBrown 2026-03-20  233  {
+0f5f14f334c85ef NeilBrown 2026-03-20  234  	return !ext4_fc_disabled(sb) &&
+0f5f14f334c85ef NeilBrown 2026-03-20  235  		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+0f5f14f334c85ef NeilBrown 2026-03-20  236  }
+0f5f14f334c85ef NeilBrown 2026-03-20  237  
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
-
