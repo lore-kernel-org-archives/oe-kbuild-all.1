@@ -1,77 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796090689;
-	b=cM+jn+oOQsCBxB94W2lv82egGAKXsP8B5OB8Hvrn/SjuQJLAKgoJZtrbTOPXqQiZS+Hi
-	 jjBxX9yGjOKFRe+9lnlH3yOFr9y23Xce6MqNDDXPXz5Cp9SFSsru4DEGhO6arfCKxX7kJ
-	 xXd0a8eKkGy/emZ3HOKYVboy/MUJTezlulN4Xwx67oH2TSV32BWrpcgcUbWd9IYtrMG8A
-	 YAJCP32kQ05uz9wzNCduZ4gh8mu4p9oKhFxoVjMWj2a5emJG7Csa03SDvpWfTiIrQLIVU
-	 h6zaN8iMd0zvpqTAtKzQRAoH3aICstEDri/l+nbkZU3q0E1gw1YISObGtbmzViQumxQ==
+	t=1796099508;
+	b=QzQ3k6Vfn0IdzNMsDBtCeWr2Py7Jlnakuv8zAY/fhO/8/39LVaSHJM2z2vqiSPWp08Hx
+	 t8+rxc6lDf3fTJTO334qo85G5ECVptBAe82kzW3RFcT1YSrdQl2P/x49zrDwpRTNCzHSE
+	 56oXGm5pZofJGgRJen5w74YbzpRUCHQPgLbPfQqiT+HIL+TBPPd4Ib/TxhIMKTPIRVnkt
+	 YJkduVXw0p9m7roMc0geH7MjwaHrXb7AMR7VjCZD3tgD3jO7Z2B6LO2q4ajeNMrjEnUvH
+	 iW5XE3rC/Jn3d/q76vjFFBdLw5Kh7wkbb4j+yA5VDbs1M3errN/ducWOfsL12LaP1yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090689;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=SasBSbpb1JDnQatW9V0Ff1U6zvZecHujqpl/npo6Xt8=;
-	b=3TgwZre8DU47Ss8PwHkt+dVmZJeAgPE9zKnhTsrabyGl2jadrFvq4u47LH97wyhIY/ol
-	 wgFiernTtW3KPa44SS0re3DG1nmz1f90NfmEIoizZkJFd5M6DMW6heZ1JVtpd8I831sOW
-	 nJPP/vIV4HpBbyVGthQpmRCDCFZvXhePr7mgmjzvghlj1J00vXy0wnDL1PqVZ/QpVXx5y
-	 JxAImQOR/5CBDHfgfZG0sBNyZZHm2V5iklBWMV8rrkiHFwrXgVxubh6K75D6v4nCx1Y5i
-	 z7LwVjakP9n/hyIs/WDHwCuzIX9kJdB97UltiO5BUCfhYeYrOs9T/PPTAsdnWl+Qf1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099508;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=gS1iQr4DnaOxVTzVhg64nORb4TpHCxJJpme/32ibX8I=;
+	b=JLH0Wszul7QOOTM00TRZ0WxqoIvwBn+W5oZDSEiKzTAESwvFPO7Yaa65kJ3UmIWWZX4y
+	 SsbUlCIwN5Rmk+PESuzSgiYSVK4VjAR6n1bWqnxr/T/5A2IWJ1fFxTRDun7lEpIDsdv6R
+	 vPvH/krrP2nUPqpjlHj7aKWDCV8KHuyhRLFAoGjQ3fO5MXpY2pY8varzocFNQZ6auv+lm
+	 LDgrRXd4/iETewTX5AIT6i1GLwSVSKcvqaA/A6mO6TWSVo7DSuLZ1U7J+qMC/90L38ooR
+	 Fka3iDPoR9owUJi5oQYWdcAf5/4PEfoahcDRk8/6MncVZO8tH5h0++Nl9gbGCbc7cIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="DYfW9oz/";
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=FUpLA0dX;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319CB606A32A
-	for <oe-kbuild-all@lists.linux.dev>; Tue,  1 Dec 2026 02:04:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 319CB606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC89B606A320
+	for <oe-kbuild-all@lists.linux.dev>; Tue,  1 Dec 2026 04:31:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC89B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DYfW9oz/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796090689; x=1827626689;
-  h=date:from:to:cc:subject:message-id;
-  bh=SasBSbpb1JDnQatW9V0Ff1U6zvZecHujqpl/npo6Xt8=;
-  b=DYfW9oz/naIaQZB3DEOoeab8fH/+Zjyu8AwpJ2pYfc/egMfdYeODSssc
-   Cqkx7xB+zH1tp749YroLs4iv/7H77dYEU2JRHKtSAvwpe4WOzJTqVyAq2
-   YEbpgkKVbg15a7ICq7irrL8reLvlgvVgcs1K8uL9hds9Hl1tcAI3IuE3m
-   UluQ6UBSu2F8aEqFiNG8WzEwByP/fbL07MMSiMp97effkWWe0B8Bfu3+U
-   v5f9pg1WoG0Bb4z3I7t6wVMJ6ThkGEuR8qszhgBuEDQxriqvXWX5sgSzx
-   +66Hm1ECqg5XGZqnZgAJDbjwP5z6qjLXRDcs/3gPtQENFdr1JpUvz1rru
-   Q==;
-X-CSE-ConnectionGUID: raDw46TmSTmB9dFU3HHQ8A==
-X-CSE-MsgGUID: Y03LHm1oRWOcuSao3R7JVQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4909850"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4909850"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 18:04:48 -0800
-X-CSE-ConnectionGUID: zNqq44HaSrKWTCPS1fZrjQ==
-X-CSE-MsgGUID: f4QOKXMkQ9GayqfdvGTHBw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13273306"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 30 Nov 2026 18:04:47 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYDEa-000000001YE-2h7R;
-	Tue, 01 Dec 2026 02:04:44 +0000
-Date: Tue, 01 Dec 2026 03:04:05 +0100
-From: kernel test robot <lkp@intel.com>
-To: Qu Wenruo <wqu@suse.com>
-Cc: oe-kbuild-all@lists.linux.dev, David Sterba <dsterba@suse.com>,
- Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Subject: [btrfs:pr/1630 14/105] {standard input}:74097: Error:
- operand out of range (0xffffffff not between 0 and 0x3f) `l.slli r7,r2,-1'
-Message-ID: <20261201025728.2ncGO3Fi-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=FUpLA0dX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=gS1iQr4DnaOxVTzVhg64nORb4TpHCxJJpme/32ibX8I=; 
+	b=FUpLA0dXvXUOIGjyCRQVnyL+KQaPcKHYOUTdWEq3FZtnEMh0QmgDVqEM72c/rXbPtq5UcbfVApX
+	C9cmfsQncvXfCDKKGptVoeUQORLcca5fnGcU5P9//fFDDJdWRFjrPMdjJ1bD/AmyUzSFQJtplom/b
+	ZM68WnK8a/ay6ioFHcY8WG8mZ4etqT+WkOLFB+QcyhC/19csxNjiZg+///9IJ4iMVfwW0wqgnzk0I
+	D91OpqU+//RvmY1byzvcX+yGKYNSbt8/ZAWruI7hiEK686LjTYpJvQbwWZi9jJ+fu0PMqyOFi0PtL
+	F8uh/jXMDzKA+CgaLP3sDpqCEzfMYgAUsx0w==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xYFWh-00000003oOu-2t12;
+	Tue, 01 Dec 2026 12:31:36 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Tue, 01 Dec 2026 12:31:35 +0800
+Date: Tue, 1 Dec 2026 12:31:35 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	kernel test robot <lkp@intel.com>, oe-kbuild-all@lists.linux.dev,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [linux-next:master 12487/13037]
+ arch/arm64/boot/dts/qcom/shikra-cqm-evk.dtb: crypto@1b3a000
+ (qcom,shikra-qce): 'clocks' is a required property
+Message-ID: <aw5Np_E24z1D0Wmr@gondor.apana.org.au>
+References: <20261128123056.jdS3jO2X-lkp@intel.com>
+ <bece1b5b-537b-4213-bb16-3b6ffb39a2fa@oss.qualcomm.com>
+ <aw0G2WD8wfl2zbI-@gondor.apana.org.au>
+ <9e0e80ae-8f4b-454e-8c78-513dc66e5297@oss.qualcomm.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,24 +70,23 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9e0e80ae-8f4b-454e-8c78-513dc66e5297@oss.qualcomm.com>
 
-tree:   https://github.com/btrfs/linux.git pr/1630
-head:   418f7723b545cf064fc584529710b28d1347188e
-commit: 0cc6acd5731629533408824409be466782f29da8 [14/105] btrfs: add a new 'stripe_len' parameter to btrfs_stripe_nr_to_offset()
-config: openrisc-randconfig-r2105-20261130 (https://download.01.org/0day-ci/archive/20261201/20261201025728.2ncGO3Fi-lkp@intel.com/config)
-compiler: or1k-linux-gcc (GCC) 9.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201025728.2ncGO3Fi-lkp@intel.com/reproduce)
+On Mon, Nov 30, 2026 at 10:57:53AM +0530, Kuldeep Singh wrote:
+>
+> Actually both dt-binding and dts change should go from same tree[1] to
+> avoid dtbs failures. Kindly check the cover letter also once.
+> 
+> Patch 2/2 of the series is also reviewed, so will you pick both?
+> or should be picked by bjorn only from soc tree?
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261201025728.2ncGO3Fi-lkp@intel.com/
+I think it should go in via the soc tree if there are dependencies.
 
-All errors (new ones prefixed by >>):
-
-   {standard input}: Assembler messages:
->> {standard input}:74097: Error: operand out of range (0xffffffff not between 0 and 0x3f) `l.slli r7,r2,-1'
-
+Thanks,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
