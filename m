@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228175;
-	b=MC/Gm351JyTNifzzz3tjCHT3Wrgj6EGBC0OYKyh55m06YoAm6aQhnBXxvPFHEBPVjvny
-	 8/XuiRNVXghuBtHhqVR6iLEnPwG5fb+JBsOPvhayctmTwGbJwxoHshjqRaG//6awibv2f
-	 PW0YIZbG4RryE/0Tbw+NFvZrQqcjrckswpbu1zBXnMXpGBaThD+KcaJIG0FtkYodkPUq9
-	 i74vAuwywXUyXn+7ch54DsIXMAUIa0/WHDXJzGWWhOtNR5Ftawb/J8XLYTQ6PeK9fMSzo
-	 uwwmrE49LC6weIRubDK+O8EIFrUxeR4ArdSkqhYSalvrYQA/r07hvmmHss/lLlNF3PQ==
+	t=1796229436;
+	b=brg8AifAuRtPAhvvYrwpbc2ki3T9G12ZqCYlt3QSJN2f02KZRkyVzOAxi3+rNlADBlS7
+	 rN5HsAEM0Cvk0htVpe7zOIT+EJN7ZBkiPcBfn5FkO548gCNn8jVwkPdwr0ROKhgxvEm37
+	 zkf5F7rCjuKRepjb6mlNj7RiQ7+U2lN/jO5IS1AhtjqJv286wE2QTvtGRfc/mc8i9kMcT
+	 6Bnid5w4pQHMqMhfwJZeYUSSKxvyGjOWwWnLHkjRRIrPgQ36S4aZvfjqFB36q1wMurHtL
+	 aK7rC0bhBbKSGBHpH3BgHWa4A2eZGWqanJ8hEA8T2CBqgobJKsp1CtvIkCkom9ruh+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229436;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=NTkVRtHIHZAKrf+ruNwWrtncTHYCKW+/ktTM0IS0D90=;
-	b=mxxL1F6KY+g2mX+tyWSMrX2gs9Y8nle1bazsdT7DfIjFEmbETGeRgrqEqeRf0cOv4G4G
-	 v3bl1tY31zY+SZB+V3ibwH4DedO0QS1tycYdlWUktrOuMx+KckDcDeM2C1vyNLL3IR43/
-	 Qu+uejVFrcXuU2zO7wBu7om0YINo3Yut/PVCoQWbKrPezHIWojaRx16LIBX3ZO5Rodtpy
-	 kjjsT7vgyuKOSp5FiM5tFSjrsaiPhjgGVsxmNCdRXrbChiu4aiq4ulTCl8hBoJyD3Cneh
-	 SIw0IfEeGl2mQcn6OKV/QyfJyAqvAanRnBCCHA6d+pE0LQ/WCSCcieytdcrprhzVR2A==
+	bh=z4g5zbc5Mo+SPOHsehNKlifFyLCxIfcffjrtE+CRsSA=;
+	b=Z7VLSNgoLLxKBF2zLhkkeEeH7IOaErGcU/kMPFuKLtbKX2dPaP2xs+RRoqqxJtDjrr8V
+	 KHGWJjR3J4cjyWg/tLd8VFi4FeJgvf28gJ8eu+1g+ApsreR62/laatKkfLT6KDWsT+uH+
+	 Wg94FyGugZXJeRzQNx0PWmB5tPnNh0IM4RfO9eEp/KvZvagB1Lirwf5rrvDAG0Z1exfYD
+	 6BPEt26smfdoV61DO4vBPelvgMgWtTD2AqEpkoBVCpKB28TwDSutLisEhyPX/lYzFn3C7
+	 Py45n8jla/REo8PZYhyeAN/PpjU9M3MSQvz/bTm1vW9Pn0FajQzrVqsuC6Raat7DtzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IVZNphJg;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gr5g01Yx;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB77B606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Wed,  2 Dec 2026 16:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB77B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8DC6606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Wed,  2 Dec 2026 16:37:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8DC6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IVZNphJg
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gr5g01Yx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796228175; x=1827764175;
+  t=1796229436; x=1827765436;
   h=date:from:to:cc:subject:message-id;
-  bh=NTkVRtHIHZAKrf+ruNwWrtncTHYCKW+/ktTM0IS0D90=;
-  b=IVZNphJgEP9bNgT7TLySTkB4usXUJd1+9Ns7p8JA0Ek9CP2uXer/c27m
-   mqQ1pzQ6J0xFcbNTs3QOiXemxjHIFrENXBDw/8AcyyU2d4Yc/Ojk1DiTA
-   A9x3XPM/UDmWBCSvjjKzzPZ4bn5twQkiPeCJ9epZ49ZxabVQx5yCjLTCi
-   g2meKluvNKhcALw3fUidokG4Q+dVBxN/L6befrszUnrGRT8bqX7iX6hz1
-   IVaSRaILZvpZigeDFgcihapa9kJLdqY+mgigAUgE3SCZcKxs61+LXmE4Z
-   wvmiV725sFhs93iJ6dB6ymkG76XWqemRYLMSiA0tFaOUHlOVyKuU9pyCA
+  bh=z4g5zbc5Mo+SPOHsehNKlifFyLCxIfcffjrtE+CRsSA=;
+  b=gr5g01YxWosFJcgj7WXKWIbYJ2iZkkGBClrPMx1Ax8KWVoXkAoJNa/2C
+   pJAZeXT09GHCRGhtzKKFoN/Cquk1MzisDWaZYKPY14PthAcf98xqY4vIp
+   3ZupLfsp6B0T3XDGyxwTr4I+rKN+ZpLH5iEjXRA54NpHDu769Yfug+vIy
+   2B1BkfzzQCflPMiAUFc9bMHtgEoRKX4Iao4jhxlfWh+xPgqHlWgpFwNPw
+   XoNBgSi0CGRJnZYRL+nmTp94CKIHl8eBIWn4SBDgPtIeq1imXR0Gx2z1J
+   2aa6vpavI4L3Se3WaiexQHLVvn7xNlgKgxiSSzMwOZEHgL0IRSa7XZlwF
    g==;
-X-CSE-ConnectionGUID: 02VnlfCPTcuLEOiLgvKAZQ==
-X-CSE-MsgGUID: vSmXFtUfRjKMkoYmkki+NA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203628"
+X-CSE-ConnectionGUID: ImLMRR7uSqu9du16OgNc4g==
+X-CSE-MsgGUID: ldB6/nbVQAiFCfH6HHDQdw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5070891"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203628"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:16:14 -0800
-X-CSE-ConnectionGUID: xrZqBzb/Q2a/s+8YG6qQuw==
-X-CSE-MsgGUID: RBdotS7JRy+AyU6TJvgY2Q==
+   d="scan'208";a="5070891"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:37:16 -0800
+X-CSE-ConnectionGUID: 7k13+YXRSLmFzbSHU04xhQ==
+X-CSE-MsgGUID: wnD+28etTICtu2m0CZB+ig==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13497009"
+   d="scan'208";a="13366937"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 02 Dec 2026 08:16:12 -0800
+  by orviesa008.jf.intel.com with ESMTP; 02 Dec 2026 08:37:14 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYn06-0000000034c-3PTY;
-	Wed, 02 Dec 2026 16:16:10 +0000
-Date: Wed, 02 Dec 2026 17:15:27 +0100
+	id 1xYnKR-00000000350-2zWS;
+	Wed, 02 Dec 2026 16:37:11 +0000
+Date: Wed, 02 Dec 2026 17:36:30 +0100
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
+To: Brian Cain <brian.cain@oss.qualcomm.com>
 Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android16-6.12-p3s 0/3] ERROR: modpost:
- module nfsd uses symbol vfs_getattr from namespace
- VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not
- import it.
-Message-ID: <20261202171352.fNy2gWHE-lkp@intel.com>
+Subject: [bcain:hexagon 44/102]
+ arch/hexagon/kernel/hmx/hmx_main.c:43:3: error: call to undeclared function
+ '__vmhwconfig'; ISO C99 and later do not support implicit function
+ declarations
+Message-ID: <20261202172624.YH9mASIf-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -82,93 +82,40 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-Hi Todd,
-
-FYI, the error/warning still remains.
-
-tree:   https://android.googlesource.com/kernel/common android16-6.12-p3s
-head:   e459f6d7f62ce839159224477bd7099c5c02e92d
-commit: e2c81a7fa3cb3fe3ff19af6fcf11cf014a578f24 [0/3] ANDROID: Fix incorrect namespacing for ANDROID_GKI_VFS_EXPORT_ONLY
-config: i386-randconfig-2003-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202171352.fNy2gWHE-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202171352.fNy2gWHE-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/bcain/linux.git hexagon
+head:   82b1d711952768ad0734c46b4ade218fa43ad0bd
+commit: 189134ae330fa301cbb5b80ea78c659859608dda [44/102] hexagon: add HMX coprocessor context management
+config: hexagon-randconfig-r2101-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202172624.YH9mASIf-lkp@intel.com/config)
+compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202172624.YH9mASIf-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202171352.fNy2gWHE-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261202172624.YH9mASIf-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+All errors (new ones prefixed by >>):
 
-WARNING: modpost: vmlinux: memblock_end_of_DRAM: EXPORT_SYMBOL used for init symbol. Remove __init or EXPORT_SYMBOL.
-WARNING: modpost: missing MODULE_DESCRIPTION() in drivers/dma-buf/heaps/system_heap.o
-ERROR: modpost: module nfsv4 uses symbol revert_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module nfsv4 uses symbol __break_lease from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module nfsv4 uses symbol d_drop from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module nfsv4 uses symbol override_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module nfsv4 uses symbol dget_parent from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module reiserfs uses symbol d_set_d_op from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module ext4 uses symbol d_drop from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module ext4 uses symbol dget_parent from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module ecryptfs uses symbol vfs_getattr from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module ecryptfs uses symbol d_drop from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module ecryptfs uses symbol lock_rename from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module ecryptfs uses symbol unlock_rename from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module ecryptfs uses symbol dentry_open from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module ecryptfs uses symbol mntget from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module ecryptfs uses symbol fsstack_copy_inode_size from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module nfsd uses symbol revert_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
->> ERROR: modpost: module nfsd uses symbol vfs_getattr from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
->> ERROR: modpost: module nfsd uses symbol __break_lease from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
->> ERROR: modpost: module nfsd uses symbol vfs_statfs from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module nfsd uses symbol prepare_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
->> ERROR: modpost: module nfsd uses symbol lock_rename from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
->> ERROR: modpost: module nfsd uses symbol unlock_rename from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module nfsd uses symbol override_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
->> ERROR: modpost: module nfsd uses symbol path_get from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
->> ERROR: modpost: module nfsd uses symbol dentry_open from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
->> ERROR: modpost: module nfsd uses symbol dget_parent from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
->> ERROR: modpost: module nfsd uses symbol mntget from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module xfs uses symbol __break_lease from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module xfs uses symbol dget_parent from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module xfs uses symbol dentry_open from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module ocfs2_dlmfs uses symbol mount_nodev from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module target_core_mod uses symbol revert_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
-ERROR: modpost: module target_core_mod uses symbol override_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+>> arch/hexagon/kernel/hmx/hmx_main.c:43:3: error: call to undeclared function '__vmhwconfig'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+      43 |                 __vmhwconfig(HWCONFIG_HMXBITS, 0,
+         |                 ^
+   1 error generated.
 
-Kconfig warnings: (for reference only)
-   WARNING: unmet direct dependencies detected for DRM_MIPI_DSI
-   Depends on [n]: HAS_IOMEM [=y] && DRM [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_DRM_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_PCM_IEC958
-   Depends on [n]: SOUND [=m] && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_SOC_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_COMPRESS_ACCEL
-   Depends on [n]: SOUND [=m] && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_JACK
-   Depends on [n]: SOUND [=m] && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_VMASTER
-   Depends on [n]: SOUND [=m] && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_JACK_INPUT_DEV
-   Depends on [n]: SOUND [=m] && SND [=n] && SND_JACK [=y]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_INTEL_NHLT
-   Depends on [n]: SOUND [=m] && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y] && ACPI [=y]
-   WARNING: unmet direct dependencies detected for SND_PCM_ELD
-   Depends on [n]: SOUND [=m] && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
+
+vim +/__vmhwconfig +43 arch/hexagon/kernel/hmx/hmx_main.c
+
+    37	
+    38	static void set_hardware(int xe2)
+    39	{
+    40		preempt_disable();
+    41		if (this_cpu_ptr(&hmx_extbits_cached)->xe2 != xe2) {
+    42			this_cpu_ptr(&hmx_extbits_cached)->xe2 = xe2;
+  > 43			__vmhwconfig(HWCONFIG_HMXBITS, 0,
+    44				     this_cpu_ptr(&hmx_extbits_cached)->xe2, 0);
+    45		}
+    46		preempt_enable();
+    47	}
+    48	
 
 -- 
 0-DAY CI Kernel Test Service
