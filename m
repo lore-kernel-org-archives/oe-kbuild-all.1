@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219421;
-	b=uLU6TXEJ6bzINPaayeKzy3hdUhTfcBaGRJh73BtOk4QykU7qyGQqZt8gybe7XqU7yEzF
-	 WEnKo0KC/Q/QKF+IdSBrLTK7ddiaaQKOESfGt2IZza92e4aD38CDRcp8Spf93hlwJ2Q4M
-	 YZBg2ExNDbhH76yydmQtRhoZRd2mlEnVLo20WfHxGvwFTjWoKbZ4a0zpU6ch8ykFA6LVj
-	 itlVG/qkHbADx40G+vFbmLfTn18aiYj9r6wETxHMwrDa16x3MWc3a818dU+u5/Nj4B9/K
-	 4nx42H+y7rg+Qa/+ZsKoWjlLkDEbUjkMB7+GBXeA6dcc3Mow5YqAJikMtHyFIcRHQeQ==
+	t=1796219508;
+	b=l16Y9GL8rmGDHkF8tpc8zQWJlqUrImF+MMEWyde+inpYt1me7BjWL14d72ksSCNWPf7X
+	 e1i4uxnMuGhDhpv56AellLCHVKUuCNiCPBab3kMaFeu8DAHaAQM5egzuy3L2QCwm9tf4b
+	 F+I7nL9nyOSx4VxLLq/gx0mQcSCo1TKRnt0TyItFQcUygzbeqaaf9wGsbm+faW/544UUq
+	 LiXjEDTOvq+Pu5UbN7KaShC9If4vQLEm731683eh5q7cAM6FhpxXRtK6phPkIrbuK/ONF
+	 SHvImJJRxN0HuAuS7EH5Rp3lNXCIp2Bxm7QD8de9UV1ttPaj6pVunnAy7hViq81oRLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219508;
 	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
 	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=Nx7hruL8YGstUOLOUVNMBJmj0xNT3/OcCqJy8Dd7TD8=;
-	b=BHUOqSGU8OTbiXo0BrQG7rHj2ZfCPAcVrgJQQmNCNizhYka4X9wZ+lxEjofzAJj3fDri
-	 X4B4en8BAfRPqWvauZ92vsa92CwSdvQ0BUj2sEZa/353Vls72c8VVmWMFG588i/nrwN00
-	 jz2gIbFMnj0PeDrr5jQz7+cjNJXhFmsCpzb/kokG3D2dTjRUrXYDhEkXu8SsXzDyeglpe
-	 fwdNm/Yfa2erHHX2hveyg/RAlJhZank1khY0y0wirSGItxkgfTvKZsUecI3O1F8q6ZshI
-	 cG+m4CcEJO8g4nyM1IJhC3oQPA4OaGDY80C+VYPwZH7sU6ptFJ+jBk+wvD+gVvEcmFg==
+	bh=OlSN+bn+j8DexH6OTYHi7S58H7icR+sTwt5of3NvmpA=;
+	b=WjXx8HvHNojDhon7pRfBUiQdqCw0ulhsFa99A+JiZAyGKAUlUdJh/YQJSo6CUw9aKycR
+	 8f7+GUVweqqqzvU8v6S7LtVEILJj+Ta0DUBb1PCA0iInCVzVcptE1KxMmD8ipT0Av/o5j
+	 r+PtM0qDzKG/8zuQwVAOGa+DspErCZ/xDNxVHZUx3y+BjNmiXBZSyLL0L0srvKg+MePWW
+	 P2fxzv7xoHvmjRhpYXsA/klW7NmlvA75GfKogFO1jv9xAdyVj0EvN8nilL+vmFVZazHYJ
+	 ZmIQkvyoLrDAleXheCRfMSSamqOJbORvA0biitUZ62jKUiC22IaTK7f+ZjQeJrK3V7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnPhMlPm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PN6GRbVg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA5B606A322
-	for <oe-kbuild-all@lists.linux.dev>; Wed,  2 Dec 2026 13:50:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7C3606A33B
+	for <oe-kbuild-all@lists.linux.dev>; Wed,  2 Dec 2026 13:51:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnPhMlPm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA5E1F0089A;
-	Wed,  2 Dec 2026 13:50:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PN6GRbVg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D25F1F0089B;
+	Wed,  2 Dec 2026 13:51:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219420;
-	bh=Nx7hruL8YGstUOLOUVNMBJmj0xNT3/OcCqJy8Dd7TD8=;
+	s=k20260515; t=1796219508;
+	bh=OlSN+bn+j8DexH6OTYHi7S58H7icR+sTwt5of3NvmpA=;
 	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=UnPhMlPmpqL2zp9RbemFJKrbwn1fWx0pkR3noNvkOXFVWucv1F2xwki8kB4PYc85F
-	 2EqrT8RaAHNPW/t+G1HdCoYMu8aUOGfjIYo/L1WNaGaNKLIEW9iO8cDSwBXEx2Hcvn
-	 KRoaTo1vonlsyGSgKUndPnE8fXnw5MdYIlD4nduz2/dLyN+/mA62r3HHETYTBA6i2M
-	 WF+JmFv/KL8XQIMhSjEfU8ig232pMCXU8IoECp/ptQXSyOWUgswR9bhDiVtFzbNO3g
-	 +xYwMmSBj3wQZz9E73DM07G7CzrpoAvvqyo+BgQAEwjmntG2kgze9f1Kfy9lRbK2e2
-	 Y3rVW6zu2W9BA==
+	b=PN6GRbVg8KtWREyED48bbcLDmK1X3/lEAWRt9JeJ0jSnjRpGWyFjf0IOiAnrbEcha
+	 aeqdGDaq1uNWLRXQaTZKvEwHNNkQ4PJyWpQWWKg0sBvwdu06jyKb10r4EwaNowNCMh
+	 2T7IzP3bhf6vZv961cLV/rMzQLEgc87EcSsZ+0luMYwHfDeyC+gjwPjO/RIvIrj2Dk
+	 S93SXLtI7QpnIPbHNxhAethSxWIM+ZJ8WD5ghc2dmc09LYhs2xXLDl/pdJoPGDSSlh
+	 uX9xczzkFkUOqs4+vkJWbA0DBq0urLIvlCqC5KUwkNr3gm/bQadnQpMiOhfRz/DwkA
+	 nETHV36Q5dOoA==
 Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 6ED97CE0B0B; Wed,  2 Dec 2026 05:50:20 -0800 (PST)
-Date: Wed, 2 Dec 2026 05:50:20 -0800
+	id 123AECE0B0B; Wed,  2 Dec 2026 05:51:48 -0800 (PST)
+Date: Wed, 2 Dec 2026 05:51:48 -0800
 From: "Paul E. McKenney" <paulmck@kernel.org>
 To: kernel test robot <lkp@intel.com>
 Cc: oe-kbuild-all@lists.linux.dev
-Subject: Re: [paulmckrcu:dev 23/23] kernel/rcu/tree.c:2188:32: warning:
- variable 'dummy' set but not used
-Message-ID: <4882ed15-b7ca-4162-b8ba-a53c0686b915@paulmck-laptop>
+Subject: Re: [paulmckrcu:dev 22/23] kernel/smp.c:51:33: warning:
+ 'trigger_backtrace' defined but not used
+Message-ID: <a6a23aab-c253-4723-b8d4-a47ccea708bc@paulmck-laptop>
 Reply-To: paulmck@kernel.org
-References: <20261202064444.zp7qKDod-lkp@intel.com>
+References: <20261202054435.WxZDwx4v-lkp@intel.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -62,50 +62,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202064444.zp7qKDod-lkp@intel.com>
+In-Reply-To: <20261202054435.WxZDwx4v-lkp@intel.com>
 
-On Wed, Dec 02, 2026 at 06:47:17AM +0100, kernel test robot wrote:
+On Wed, Dec 02, 2026 at 05:45:28AM +0100, kernel test robot wrote:
 > tree:   https://github.com/paulmckrcu/linux dev
 > head:   0a3255f7d3b85740b4db8284f8166ebaad51ab4f
-> commit: 0a3255f7d3b85740b4db8284f8166ebaad51ab4f [23/23] rcu: Provide tracing hook for periodic maximum GP duration sampling
-> config: hexagon-randconfig-2200-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202064444.zp7qKDod-lkp@intel.com/config)
-> compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-> smatch: v0.5.0-9187-g5189e3fb
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202064444.zp7qKDod-lkp@intel.com/reproduce)
+> commit: db5b678e69180946315fed0f2c5d59e176fffb23 [22/23] smp: Avoid redundant stack traces
+> config: arc-randconfig-r2111-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202054435.WxZDwx4v-lkp@intel.com/config)
+> compiler: arc-linux-gcc (GCC) 8.5.0
+> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202054435.WxZDwx4v-lkp@intel.com/reproduce)
 > 
 > If you fix the issue in a separate patch/commit (i.e. not just a new version of
 > the same patch/commit), kindly add following tags
 > | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261202064444.zp7qKDod-lkp@intel.com/
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261202054435.WxZDwx4v-lkp@intel.com/
 > 
 > All warnings (new ones prefixed by >>):
 > 
-> >> kernel/rcu/tree.c:2188:32: warning: variable 'dummy' set but not used [-Wunused-but-set-variable]
->     2188 |         static volatile unsigned long dummy;
->          |                                       ^
->    1 warning generated.
+>    In file included from include/asm-generic/percpu.h:9,
+>                     from ./arch/arc/include/generated/asm/percpu.h:1,
+>                     from include/linux/irqflags.h:19,
+>                     from arch/arc/include/asm/smp.h:104,
+>                     from arch/arc/include/asm/cmpxchg.h:14,
+>                     from arch/arc/include/asm/atomic.h:13,
+>                     from include/linux/atomic.h:7,
+>                     from include/linux/llist.h:51,
+>                     from include/linux/smp_types.h:5,
+>                     from include/linux/irq_work_types.h:5,
+>                     from include/linux/irq_work.h:5,
+>                     from kernel/smp.c:10:
+> >> kernel/smp.c:51:33: warning: 'trigger_backtrace' defined but not used [-Wunused-variable]
+>     static DEFINE_PER_CPU(atomic_t, trigger_backtrace);
+>                                     ^~~~~~~~~~~~~~~~~
+>    include/linux/percpu-defs.h:98:37: note: in definition of macro 'DEFINE_PER_CPU_SECTION'
+>      __PCPU_ATTRS(sec) __typeof__(type) name
+>                                         ^~~~
+>    kernel/smp.c:51:8: note: in expansion of macro 'DEFINE_PER_CPU'
+>     static DEFINE_PER_CPU(atomic_t, trigger_backtrace);
+>            ^~~~~~~~~~~~~~
 
-It is volatile, so it *is* being used, courtesy of the side-effect nature
-of volatile.  I suppose that I could work around this by making "dummy"
-a global variable?
+Thank you!
+
+I am moving trigger_backtrace under the CONFIG_CSD_LOCK_WAIT_DEBUG #ifdef.
+
+I will likely have to move it back out in a later commit, but there is
+always the need for bisectability.
 
 							Thanx, Paul
 
-> vim +/dummy +2188 kernel/rcu/tree.c
+> vim +/trigger_backtrace +51 kernel/smp.c
 > 
->   2180	
->   2181	// Tracepoint for per-interval RCU grace-period maxima.  The units
->   2182	// of gp_max are in jiffies, and its value gives the duration of
->   2183	// the longest grace period to complete during the just-ended time
->   2184	// interval.  The duration of the sampling periods is controlled by the
->   2185	// rcutree.rcu_normal_max_gp_interval kernel boot parameter.
->   2186	void rcu_normal_max_gp_interval_tp(unsigned long gp_max)
->   2187	{
-> > 2188		static volatile unsigned long dummy;
->   2189	
->   2190		dummy = gp_max;
->   2191	}
->   2192	
+>     50	
+>   > 51	static DEFINE_PER_CPU(atomic_t, trigger_backtrace);
+>     52	
 > 
 > -- 
 > 0-DAY CI Kernel Test Service
