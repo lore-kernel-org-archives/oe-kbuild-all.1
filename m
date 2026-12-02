@@ -1,89 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226155;
-	b=AG6gaLOAKacR9i2ThjlFH4yyktkLQFNVF0m6SaPW1I7S0F/L5hXNhMroAtku7BelzKZT
-	 Hqm7xMcaLB5sS2MUY71CZPU+mkdHV0nXdyFax88YD7hzXH5UpxSFpyxXgpZhrkU5taYia
-	 uAsvKKnYJiT3cad/4vT6YY+SzI3V4OrofFs8fVoS8YVCKW0hGUrvaZtRRptGQjUkawsqt
-	 ldZ/ULXZnBuCdnByjIpNX+J6VLgLCpNw3whMX8KYE5tk/QWAsJDovmvpcBdWRVl/4CiQ9
-	 dS6Y3kmyoHHkvTIFtdnzgJrf33zA/sXlTvHzGqgBmCKPhemXi539LzcO19hE3/pEqkQ==
+	t=1796228175;
+	b=MC/Gm351JyTNifzzz3tjCHT3Wrgj6EGBC0OYKyh55m06YoAm6aQhnBXxvPFHEBPVjvny
+	 8/XuiRNVXghuBtHhqVR6iLEnPwG5fb+JBsOPvhayctmTwGbJwxoHshjqRaG//6awibv2f
+	 PW0YIZbG4RryE/0Tbw+NFvZrQqcjrckswpbu1zBXnMXpGBaThD+KcaJIG0FtkYodkPUq9
+	 i74vAuwywXUyXn+7ch54DsIXMAUIa0/WHDXJzGWWhOtNR5Ftawb/J8XLYTQ6PeK9fMSzo
+	 uwwmrE49LC6weIRubDK+O8EIFrUxeR4ArdSkqhYSalvrYQA/r07hvmmHss/lLlNF3PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228175;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=6SeZIYjFs47YWb0fKb+CAdjP+L6nFlbMAmhssCczkOM=;
-	b=EbSdc/YeaEMNjaFXjJjyX4E0pGdu2JrpQYkB/TEp/aKOQbiUgN68VKpKCzeLPu8wK5/2
-	 5h1I8/25mV9nnIlhIicgyVSw/5YCFhgpiCF/3oQJ0ZU70LK8vGLqvAjK7MjmgDuTjFjPY
-	 2ZbBTscHPbRjSr9g+4llo/3HWuE8y2T6KfkKf/d7Ln2RPJK2O8uUOXFiUE5LTkEMrPj/3
-	 +0Boh7nqZvgysaSlPcyA26UMhTonYRFayY7k4sgcqsMstMUZEDsmF270bsr2f4gLmlMdW
-	 YnrGdYgJuZTxdvreCu+53ty5pX+8UJDW/erPCMkMdoS5MCqq5DMp4h8fnIw7T2I5A3Q==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=NTkVRtHIHZAKrf+ruNwWrtncTHYCKW+/ktTM0IS0D90=;
+	b=mxxL1F6KY+g2mX+tyWSMrX2gs9Y8nle1bazsdT7DfIjFEmbETGeRgrqEqeRf0cOv4G4G
+	 v3bl1tY31zY+SZB+V3ibwH4DedO0QS1tycYdlWUktrOuMx+KckDcDeM2C1vyNLL3IR43/
+	 Qu+uejVFrcXuU2zO7wBu7om0YINo3Yut/PVCoQWbKrPezHIWojaRx16LIBX3ZO5Rodtpy
+	 kjjsT7vgyuKOSp5FiM5tFSjrsaiPhjgGVsxmNCdRXrbChiu4aiq4ulTCl8hBoJyD3Cneh
+	 SIw0IfEeGl2mQcn6OKV/QyfJyAqvAanRnBCCHA6d+pE0LQ/WCSCcieytdcrprhzVR2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mbxnSPSn;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IVZNphJg;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5D4606A332
-	for <oe-kbuild-all@lists.linux.dev>; Wed,  2 Dec 2026 15:42:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D5D4606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB77B606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Wed,  2 Dec 2026 16:16:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB77B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mbxnSPSn
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IVZNphJg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796226154; x=1827762154;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=6SeZIYjFs47YWb0fKb+CAdjP+L6nFlbMAmhssCczkOM=;
-  b=mbxnSPSnKdVdvy5q5aEwJeJbCoBCUeLHzBZKoh7UzQP/vizSPfPrcy1z
-   MPixImXnojU6rSC28hM6NuFvOquI2wdgcxhWpX6ubGaX/3wlJ7sEQRNEn
-   s2m10hh42HF2gMKj6+MwBydlADsBVHoxkw3KJVpP265vz03jzMO42bKfa
-   pFoUUknGpiubCBa+L2FsfCk5bXSSHHXznzQPSaMvB1k25KFCUT99vTRR9
-   G5zphARcW0Odo8m1DfsLjbgtKDN1bcWczzK+dy1yh+GzAjMaWTM4MLq8B
-   4kFUqrAtjZf07PVyDZoB/oZwj8vmQ0HFcz274dEkbKKeJS3wv4hguKo6g
-   Q==;
-X-CSE-ConnectionGUID: Y3Dwu3tcSXOzZw9Y/4yQZA==
-X-CSE-MsgGUID: x8Cf66aOQ+mmSRfvwOsNLw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5052434"
+  t=1796228175; x=1827764175;
+  h=date:from:to:cc:subject:message-id;
+  bh=NTkVRtHIHZAKrf+ruNwWrtncTHYCKW+/ktTM0IS0D90=;
+  b=IVZNphJgEP9bNgT7TLySTkB4usXUJd1+9Ns7p8JA0Ek9CP2uXer/c27m
+   mqQ1pzQ6J0xFcbNTs3QOiXemxjHIFrENXBDw/8AcyyU2d4Yc/Ojk1DiTA
+   A9x3XPM/UDmWBCSvjjKzzPZ4bn5twQkiPeCJ9epZ49ZxabVQx5yCjLTCi
+   g2meKluvNKhcALw3fUidokG4Q+dVBxN/L6befrszUnrGRT8bqX7iX6hz1
+   IVaSRaILZvpZigeDFgcihapa9kJLdqY+mgigAUgE3SCZcKxs61+LXmE4Z
+   wvmiV725sFhs93iJ6dB6ymkG76XWqemRYLMSiA0tFaOUHlOVyKuU9pyCA
+   g==;
+X-CSE-ConnectionGUID: 02VnlfCPTcuLEOiLgvKAZQ==
+X-CSE-MsgGUID: vSmXFtUfRjKMkoYmkki+NA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203628"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5052434"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:42:33 -0800
-X-CSE-ConnectionGUID: Nri5EI0nQ4y8hpQPcfLpuQ==
-X-CSE-MsgGUID: lyHCYvEAQsGgKumvab/ibA==
+   d="scan'208";a="5203628"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:16:14 -0800
+X-CSE-ConnectionGUID: xrZqBzb/Q2a/s+8YG6qQuw==
+X-CSE-MsgGUID: RBdotS7JRy+AyU6TJvgY2Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13530923"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa002.jf.intel.com with ESMTP; 02 Dec 2026 07:42:29 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+   d="scan'208";a="13497009"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa004.fm.intel.com with ESMTP; 02 Dec 2026 08:16:12 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYmTS-00000001fWP-15lV;
-	Wed, 02 Dec 2026 15:42:26 +0000
-Date: Wed, 2 Dec 2026 23:41:34 +0800
+	id 1xYn06-0000000034c-3PTY;
+	Wed, 02 Dec 2026 16:16:10 +0000
+Date: Wed, 02 Dec 2026 17:15:27 +0100
 From: kernel test robot <lkp@intel.com>
-To: Matthew Brost <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Cc: oe-kbuild-all@lists.linux.dev, Carlos Santa <carlos.santa@intel.com>,
-	Ryan Neph <ryanneph@google.com>,
-	Natalie Vock <nat@pixelcluster.dev>,
-	Arun Pravin <arunpravin.paneerselvam@amd.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	linux-kernel@vger.kernel.org,
-	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v4 06/33] drm/ttm: Add fault injection for
- beneficial-order allocation failures
-Message-ID: <20261202231218.VCwHKWRQ-lkp@intel.com>
-References: <20261201234915.3305331-7-matthew.brost@intel.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android16-6.12-p3s 0/3] ERROR: modpost:
+ module nfsd uses symbol vfs_getattr from namespace
+ VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not
+ import it.
+Message-ID: <20261202171352.fNy2gWHE-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -92,59 +81,94 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201234915.3305331-7-matthew.brost@intel.com>
 
-Hi Matthew,
+Hi Todd,
 
-kernel test robot noticed the following build warnings:
+FYI, the error/warning still remains.
 
-[auto build test WARNING on drm-tip/drm-tip]
-[also build test WARNING on next-20261130]
-[cannot apply to drm-xe/drm-xe-next drm-misc/drm-misc-next daeinki-drm-exynos/exynos-drm-next drm/drm-next drm-i915/for-linux-next drm-i915/for-linux-next-fixes linus/master v7.4-rc5]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Matthew-Brost/drm-ttm-pool-Allow-backing-off-reclaim-at-the-beneficial-order/20261201-154843
-base:   https://gitlab.freedesktop.org/drm/tip.git drm-tip
-patch link:    https://lore.kernel.org/r/20261201234915.3305331-7-matthew.brost%40intel.com
-patch subject: [PATCH v4 06/33] drm/ttm: Add fault injection for beneficial-order allocation failures
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261202/20261202231218.VCwHKWRQ-lkp@intel.com/config)
+tree:   https://android.googlesource.com/kernel/common android16-6.12-p3s
+head:   e459f6d7f62ce839159224477bd7099c5c02e92d
+commit: e2c81a7fa3cb3fe3ff19af6fcf11cf014a578f24 [0/3] ANDROID: Fix incorrect namespacing for ANDROID_GKI_VFS_EXPORT_ONLY
+config: i386-randconfig-2003-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202171352.fNy2gWHE-lkp@intel.com/config)
 compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202231218.VCwHKWRQ-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202171352.fNy2gWHE-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202231218.VCwHKWRQ-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261202171352.fNy2gWHE-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'pool' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'tt' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'ctx' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'alloc' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'beneficial_order' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'gfp_flags' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'order' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'page_caching' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'allow_pools' not described in 'ttm_pool_alloc_iter'
->> Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'fail_beneficial' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'p' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'pool' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'tt' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'ctx' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'alloc' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'beneficial_order' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'gfp_flags' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'order' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'page_caching' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'allow_pools' not described in 'ttm_pool_alloc_iter'
->> Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'fail_beneficial' not described in 'ttm_pool_alloc_iter'
-   Warning: drivers/gpu/drm/ttm/ttm_pool.c:832 struct member 'p' not described in 'ttm_pool_alloc_iter'
+WARNING: modpost: vmlinux: memblock_end_of_DRAM: EXPORT_SYMBOL used for init symbol. Remove __init or EXPORT_SYMBOL.
+WARNING: modpost: missing MODULE_DESCRIPTION() in drivers/dma-buf/heaps/system_heap.o
+ERROR: modpost: module nfsv4 uses symbol revert_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module nfsv4 uses symbol __break_lease from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module nfsv4 uses symbol d_drop from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module nfsv4 uses symbol override_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module nfsv4 uses symbol dget_parent from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module reiserfs uses symbol d_set_d_op from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module ext4 uses symbol d_drop from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module ext4 uses symbol dget_parent from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module ecryptfs uses symbol vfs_getattr from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module ecryptfs uses symbol d_drop from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module ecryptfs uses symbol lock_rename from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module ecryptfs uses symbol unlock_rename from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module ecryptfs uses symbol dentry_open from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module ecryptfs uses symbol mntget from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module ecryptfs uses symbol fsstack_copy_inode_size from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module nfsd uses symbol revert_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+>> ERROR: modpost: module nfsd uses symbol vfs_getattr from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+>> ERROR: modpost: module nfsd uses symbol __break_lease from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+>> ERROR: modpost: module nfsd uses symbol vfs_statfs from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module nfsd uses symbol prepare_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+>> ERROR: modpost: module nfsd uses symbol lock_rename from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+>> ERROR: modpost: module nfsd uses symbol unlock_rename from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module nfsd uses symbol override_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+>> ERROR: modpost: module nfsd uses symbol path_get from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+>> ERROR: modpost: module nfsd uses symbol dentry_open from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+>> ERROR: modpost: module nfsd uses symbol dget_parent from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+>> ERROR: modpost: module nfsd uses symbol mntget from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module xfs uses symbol __break_lease from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module xfs uses symbol dget_parent from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module xfs uses symbol dentry_open from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module ocfs2_dlmfs uses symbol mount_nodev from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module target_core_mod uses symbol revert_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+ERROR: modpost: module target_core_mod uses symbol override_creds from namespace VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver, but does not import it.
+
+Kconfig warnings: (for reference only)
+   WARNING: unmet direct dependencies detected for DRM_MIPI_DSI
+   Depends on [n]: HAS_IOMEM [=y] && DRM [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_DRM_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_PCM_IEC958
+   Depends on [n]: SOUND [=m] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_SOC_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_COMPRESS_ACCEL
+   Depends on [n]: SOUND [=m] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_JACK
+   Depends on [n]: SOUND [=m] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_VMASTER
+   Depends on [n]: SOUND [=m] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_JACK_INPUT_DEV
+   Depends on [n]: SOUND [=m] && SND [=n] && SND_JACK [=y]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_INTEL_NHLT
+   Depends on [n]: SOUND [=m] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y] && ACPI [=y]
+   WARNING: unmet direct dependencies detected for SND_PCM_ELD
+   Depends on [n]: SOUND [=m] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
 
 -- 
 0-DAY CI Kernel Test Service
