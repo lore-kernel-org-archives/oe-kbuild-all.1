@@ -1,76 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209572;
-	b=PrMvyIEB4UG3SY32VgD+OzfUjsNfeZxwvs+vAoDP6Fqrfr2h1oZcO9uOV2kLetg+kYGz
-	 1w25MyqvqgJikeUjDlO3FzjvYQJAn6teGlerDixMkr0UNi/GwqobPw67RmOngJPPcUc/1
-	 ufLPpVVdpExbm94ozu5NLynRkoS1N2G/vPrVMgR2NysDDqFBYjuULWUekub1oEl/1iJGt
-	 MGTh98Eg1RkfZtb+KSyd8k4y7uqSgnkG9W5tcPpjosBdb/fjhG6/60xRQiDdSvNFtYXCl
-	 XyaOSshGo+oggHcR5POynspYP3jcLiVv2bq2/YCVuPxFk5AlsoBhiTUOds5OrLggduw==
+	t=1796211902;
+	b=RE9jXW3F4haqo64mYrhiVa87Zt9K19y2ynjercKBj+blH3DW3XnKVayEE9BKguViSS6C
+	 SaUT9ESX1FqiwclvACvCLTRvXGfXSpvrHuhtMPtF3bHOuhJM0O6fUHCEbDn0pVIZDYqPg
+	 hlhxc9td2lYJj11uCOeVXCjFiOWeSyD9Yj6cV2+5ABUNxgIpPBg9eleGJS9DTSnr7PpVc
+	 vO+a0hYB9QLopU//ISUhcP/zml05HTIxnwM64D0Wx1lguBPw43q/7qSuKxpsoIlw5NcVd
+	 L7EU0I1oz2KVtN2t9Bv4cxchffoN7INVLyReVfI+ugKU3HWt78nXYJt5ejhD7hF12Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209572;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=Y754BTnV9w5yvM+hUIZNkSA1n7+JyqFW4CB9Ue84LHE=;
-	b=A5BAPlroAQ7GOdluxyIvMZnM4ge6EH4l1TAdO6uAIa9Fwa0iR9d4xoDTWDau7/c4wNpG
-	 F5CtYda56MOzQwyfCluuoqd9R8M7rhF21LZH6dAuYzzIa77BLZRZ96RgFf4vxqlS59TJV
-	 4SUEjfsd33a6/z+EI/Uo5SLC+9mWuMfsSWk32RvyeGiFnShpdoPxOOS9p6wz4fkGuUKe3
-	 +K3tzoPmojyZx+CJbfP9qX4evoDI2MB4N0Bt7aKFaanVobHV8yls2IIJUZIznBf6R5Z7H
-	 ZDgcdi9u3Z39KWd3c0OAMSGkLhR1wIi11tKsqsRtpQiQUtjgPatdf9tGuD1o1mHHfjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211902;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=O/1bruzwXr4LQskmY5oWaEQ+/Jvp7e4+8TpTeF9SnWQ=;
+	b=tE35vQTXK0W/yuLSizxzP0ptDW0pC94DaDNhOSWy2zlkYrI3Lmtqef8KdBF7anAtYR1+
+	 m1+cvbmzAmO4HO0qa0lqWK+jMDcBDJrG92W+hhx9w1NQl20YEI/vDWBHoK7o8wNfkR/R/
+	 VAzu423iKqwXc8dg39IE5Ch0Ftcpe9nboFo0zjf8X6PMYRCXaNbRAAvsihjSDkIs/taT1
+	 UC+6zyROaO0fCNACvcs9gAYoSXFQU10cWd88m6LDvpdFyp3O4aDwsJZItgQhRu8c4DzOy
+	 y08byEFzet1sOgXVIU9RC+Am5Ih313GLJTvzVnWzEdQEqJ+CAtfqSN9l6YTpEGL26CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ALm82o+m;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KnLkKl2S;
+	arc=none smtp.remote-ip=91.218.175.31
+Received: from mta0.migadu.com (out-31.mta0.migadu.com [91.218.175.31])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 056BA606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Wed,  2 Dec 2026 11:06:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 056BA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06736606A32D
+	for <oe-kbuild-all@lists.linux.dev>; Wed,  2 Dec 2026 11:45:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06736606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ALm82o+m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796209571; x=1827745571;
-  h=date:from:to:cc:subject:message-id;
-  bh=Y754BTnV9w5yvM+hUIZNkSA1n7+JyqFW4CB9Ue84LHE=;
-  b=ALm82o+mtBAFTiQCJQ2+nYPXTNRcgEq+Be4aHbykipqTli47B1P0MSAl
-   MHL8uALP5oo65B/dmxuX5S0XadgRf5SSUugkhkeecPq+5irvirxRhDuV/
-   poQe5C8qIjAW6Rlr1wu66EGqjkc0W2zFCB46bQ4a31bEeL+o9b021yRk3
-   Pn+1Lp4gdukB+3OXMKi4Rilr+5OFqcl2g0JwmlXsnfXqAl6e/T7qyEP4M
-   RiVJeoYbr7LJTMZO0vV2vtaH1PwWjOaS6t9ytYtW2bHwd0wfZt2bAVNzW
-   Wh4wMa/UaHoWgnxx1rOxnf60UyElNv/q8wmtgtrQVfn8jUC9DT0Y+rApC
-   Q==;
-X-CSE-ConnectionGUID: ML2Ka/HpSueDTtmGhRA5aQ==
-X-CSE-MsgGUID: kJYBLVBaSk228ZYF7bj/DQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5146773"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5146773"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 03:06:10 -0800
-X-CSE-ConnectionGUID: OEIW+yCkQtGkJ0XVOLtuKQ==
-X-CSE-MsgGUID: IcL5DszSQvSgCqG5Ny6Y4g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13499342"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 02 Dec 2026 03:06:07 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYi9z-000000002wI-0Zar;
-	Wed, 02 Dec 2026 11:06:03 +0000
-Date: Wed, 02 Dec 2026 12:05:15 +0100
-From: kernel test robot <lkp@intel.com>
-To: Brian Cain <brian.cain@oss.qualcomm.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-doc@vger.kernel.org
-Subject: [bcain:hexagon 92/102] htmldocs:
- Documentation/arch/hexagon/memory.rst:4: WARNING: Title underline too short.
-Message-ID: <20261202120503.g5tR5FMO-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KnLkKl2S
+X-Envelope-To: oe-kbuild-all@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=j4QjQh3rmVlNjUDWNfS3esr/uiQ4kokxeSdpdlB8FqU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796211898; v=1; x=1796816698;
+ b=KnLkKl2SQlch43p6tG1imo0UaArjmJKFulrA92oGdaz7FR8aTPdoCZBQEBg4kSBVRqhgnyD4
+ N1NB8Ser0ickRUW9juyyOF8avUyDpL5FMKd073UK3nqg6PF5qGPO4ChxSRMyKgukJEkK5hQuat9
+ WdcN8v8o3OJg4rK62xbirb5Y=
+X-Envelope-To: oe-kbuild-all@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id fed6ddcaa6eefbf3;
+	Wed, 02 Dec 2026 11:44:58 +0000
+X-Mizu-Trace-ID: fed6ddcaa6eefbf3
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 11:44:37 +0000
+From: Hao Li <hao.li@linux.dev>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: kernel test robot <lkp@intel.com>, oe-kbuild-all@lists.linux.dev, 
+	Harry Yoo <harry@kernel.org>
+Subject: Re: [mm-slab:slab/for-next 1/2] mm/slab_common.c:1012
+ new_kmalloc_cache() warn: always true condition '(type >= 0) => (0-u32max >=
+ 0)'
+Message-ID: <axAB8lb-rHNneC6x@fedora>
+References: <20261120153115.isoaU88H-lkp@intel.com>
+ <ad7f1eaa-becd-4e30-92ff-fae19e86d6bb@kernel.org>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -79,37 +65,74 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ad7f1eaa-becd-4e30-92ff-fae19e86d6bb@kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/bcain/linux.git hexagon
-head:   82b1d711952768ad0734c46b4ade218fa43ad0bd
-commit: 71dd42a21b224234563369c08d5f2a30999fe7eb [92/102] docs: hexagon: document tracing, memory protection and preemption
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-docutils: docutils (Docutils 0.23, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261202/20261202120503.g5tR5FMO-lkp@intel.com/reproduce)
+On Wed, Dec 02, 2026 at 12:00:34PM +0100, Vlastimil Babka (SUSE) wrote:
+> On 11/20/26 15:32, kernel test robot wrote:
+> > tree:   https://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git slab/for-next
+> > head:   c6e6bf9b097d69a06974b2f8b5400b33e1faeb31
+> > commit: ec81fa8f7dbcf89d9b4112544f76f47c8eb5c725 [1/2] mm/slab: don't set SLAB_MAY_ACCOUNT for KMALLOC_PARTITION_CACHES
+> > config: um-randconfig-2200-20261120 (https://download.01.org/0day-ci/archive/20261120/20261120153115.isoaU88H-lkp@intel.com/config)
+> > compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 8db60b003f961f25c5cafe91ee44176f61374279)
+> > smatch: v0.5.0-9187-g5189e3fb
+> > 
+> > If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> > the same patch/commit), kindly add following tags
+> > | Reported-by: kernel test robot <lkp@intel.com>
+> > | Closes: https://lore.kernel.org/oe-kbuild-all/20261120153115.isoaU88H-lkp@intel.com/
+> > 
+> > smatch warnings:
+> > mm/slab_common.c:1012 new_kmalloc_cache() warn: always true condition '(type >= 0) => (0-u32max >= 0)'
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202120503.g5tR5FMO-lkp@intel.com/
+Oh, I somehow missed this robot email! Thanks for the heads-up.
 
-All warnings (new ones prefixed by >>):
+> 
+> While the condition can become tautology in certain configs, I'm not sure if
+> it's worth complicating the code just to silence smatch, hm. AFAIU the
+> recommendation is "don't".
+> If we had more tests like this that could make adding a
+> "is_kmalloc_partition_type" helper useful on its own, then perhaps.
 
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-class-power-rt9471:1: WARNING: Inline emphasis start-string without end-string. [docutils]
->> Documentation/arch/hexagon/memory.rst:4: WARNING: Title underline too short.
+Agreed, I also lean towards keeping it as-is for now, and we can always
+introduce a separate helper later if needed.
 
-
-vim +4 Documentation/arch/hexagon/memory.rst
-
-     2	
-     3	Kernel protection and preemption on Hexagon
-   > 4	=========================================
-     5	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> 
+> > vim +1012 mm/slab_common.c
+> > 
+> >   1001	
+> >   1002		/*
+> >   1003		 * If memcg_kmem is enabled and this is a KMALLOC_NORMAL or
+> >   1004		 * KMALLOC_PARTITION_CACHES cache and not aliased with any other type,
+> >   1005		 * make sure it's never merged with any other cache.
+> >   1006		 *
+> >   1007		 * In other cases the kmalloc cache may end up being used for a
+> >   1008		 * __GFP_ACCOUNT allocation so mark it as such. The exception is a
+> >   1009		 * KMALLOC_NO_OBJ_EXT cache.
+> >   1010		 */
+> >   1011		if (!mem_cgroup_kmem_disabled()) {
+> >> 1012			if (type >= KMALLOC_PARTITION_START &&
+> >   1013			    type <= KMALLOC_PARTITION_END &&
+> >   1014			    KMALLOC_RECLAIM != KMALLOC_NORMAL)
+> >   1015				flags |= SLAB_NO_MERGE;
+> >   1016			else if (!(flags & SLAB_NO_OBJ_EXT))
+> >   1017				flags |= SLAB_MAY_ACCOUNT;
+> >   1018		}
+> >   1019	
+> >   1020		if (minalign > ARCH_KMALLOC_MINALIGN) {
+> >   1021			aligned_size = ALIGN(aligned_size, minalign);
+> >   1022			aligned_idx = __kmalloc_index(aligned_size, false);
+> >   1023		}
+> >   1024	
+> >   1025		if (!kmalloc_caches[type][aligned_idx])
+> >   1026			kmalloc_caches[type][aligned_idx] = create_kmalloc_cache(
+> >   1027						kmalloc_info[aligned_idx].name[type],
+> >   1028						aligned_size, flags);
+> >   1029		if (idx != aligned_idx)
+> >   1030			kmalloc_caches[type][idx] = kmalloc_caches[type][aligned_idx];
+> >   1031	}
+> >   1032	
+> > 
+> 
