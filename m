@@ -1,93 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284550;
-	b=cSptP/mLv/l9YQfcoYLPI7jmcAKyEmjfIWrreDoY7mYPUiKdJZbKevetz5mAY89WtrtD
-	 Du2zaZrJbsEKrEcbOFZyMJZEOQSW7t1FRAXWli/o0e22iWOzazH6TaP2vFS26+9fBT9tl
-	 UR+5VrxUfASkaIT941jMbSw66bteak8aOTSW35uXOUe6LSN94IsuKJ2i9LMq6uB/azhNd
-	 iMI4nVCKIRGwTrhF/Tf/qlxSdCJiOuYvib+jpgc/BDe14IUQ+1gqceXuj2YjOhaE8kC07
-	 0oWSBynUYSCR36bYwpvYoewy94outAQvqLmqJO4a1uu5mFAD7eu4S/y5yrH+/hesDoA==
+	t=1796285094;
+	b=kiiCn+S70ogWataWWRRp519almhaLCvPzfHnV77E6RZGrpxVSo1/5TOyutL117FuWdp4
+	 z9JSjcuSy/stTgi6/RDSgIYxN2cCat6W9hbGYoVg+tQCWFKKUeVJyMLgGlYRwTxlgyERb
+	 L7FgDWwxaOFdmPMkufp4TTg1IorqFCyg03afXrqbmVW43+MpSPoLTH63HyrXLd3EMWoVt
+	 ekRcUfdjtNMWR3RQBG2oaxsyBVTMksloYq78piogAXFWgTXgXpvA2EphE8uCkn9yH6xZC
+	 IDcCeEFUbH3L3RWRaZWKK+y87af0mI87a2YFB69Ee4g3cFJ1yzt6ZGiGI36vRe3YdJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284550;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=46uZ9eqhfFtHViztGsjg33fYDD5LIF15AbEgfHdglvA=;
-	b=VPkXUV0VpiuJPdcXDXWhbGSP2HjiknYgB1UJAxR7ho2N37XVvJCItHljVHoIf0sNhWeC
-	 heCpuCNCdoyi40X8usJKVOmR+M+sUuDjHOsOINJUxBwfBItatkqZ+vlaWOlfi4zAHhZAC
-	 kCvDbEYwz1DgiyCNCIGcWyGCDB2z1YSVzZI/gL65XeNr1m4s8gyaUcXfeuftA9u3y3K1u
-	 f0RbZF0/HCdtf4jq/JspwbceRWz/wWTcxZgw7eMIL2LyiPhhL4tgVQACLNPRZHqox8Ieo
-	 TGK7P4aNgLsf5xDQADYfjXoCEezsmZ/P++TaQqZY4vdKxO6lXL/CktCk5E51lGEtYvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285094;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=NBzEx98HX1kUp1rYFj7WO2g2/vwZv3TLdrFE04Fm5jI=;
+	b=N50+gi8oTWCWanbQV2tqX5Jx9BvnCXXB2GHN9JwCzUa/MIGm8VyZZz0qnIT25tPYkRA+
+	 30YsCYvq1j9mda2Q95FiCOlIcBkxYHgDRdL0jRl/cZydFGJb+oPJL0awuby0MtbGSVWlo
+	 pCfYLtiFaTrzTF4MupVsZDVK738uQ8dZhHI33omzO8AhIiM3nMgu4LYj7C/DXlTpXgaH4
+	 kdDy6JjMTwryoDd9pYCRC6r/AeSBi/72EzC/mZSCn+oFRNxZDEc8tYUEMF2EgU9BDOcVt
+	 td1hp7JKDKw2n+ChjM11P2StAjIHUj6yriFrFSoWOU0+lzPmoFeXqdAjKZcfEgKicdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=j4lRH2Yr;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="DBi9L6/D";
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DD6606A322
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 07:55:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86DD6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C23606A32D
+	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 08:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4C23606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=j4lRH2Yr
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so142953985e9.3
-        for <oe-kbuild-all@lists.linux.dev>; Wed, 02 Dec 2026 23:55:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DBi9L6/D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796284548; x=1796889348; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=46uZ9eqhfFtHViztGsjg33fYDD5LIF15AbEgfHdglvA=;
-        b=j4lRH2YrQA1JSP4x1hSQmldJHlrAro8JuAxOKpXkqQQ6u47K7PJeBGGX1K0Kf1XMg3
-         zfuM+gv47erR9IC2pvciNk0gbhW+aDSU3glCFzFbUaRNxKReB9hq9m8KgkqQ314cTSn1
-         0HF//hCnFHY9Uztv20iQh//KtP3JVCRggYltPkPNR4+UA2ziB/4ykHPfbBjwsN9je0cF
-         yj8csyfxLUVTTUnA6B4kzaSCufmGJlqkEJcmZCbRXlpkaZtskNMaR/UUJ67y34heQN8a
-         36etZgf4BadsOhox00gTx4axnEpzYQ5wMPzhs0KSfL+MOPto1cCZxHsiOgM81UmuLFuA
-         n04w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796284548; x=1796889348;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=46uZ9eqhfFtHViztGsjg33fYDD5LIF15AbEgfHdglvA=;
-        b=IX6dxeApS1Uj1D/07CA2klY9AM0R5DsP/NwoHTBIXREsxjF+ZVgWXAZRT6+K9bKED7
-         bYNi3Lu7BPS64ZpQU6ebacpJpr3UYl6Q5EwnM67dH6ffqnTIuMfGcoYmQ5yTz0jpM//1
-         o4BLGT403DyJGTNSfw5JNvHYcPaC1adWrQ4h6DkLdEseGFfL/zKmBdpH4uj2ESBjOPgn
-         gaJ0LxcJlcuCse+dCWwGA6wW8mmQBw/6rmTC0OmXy3rpa3Nry9clklFKkmtba0HIEq1Z
-         3bV6lWai0eGpbTjOAMbQDsB3V93uJbDWFAsqr0EgHUB/aoovGRcgWHeQd35DPCO5EaB4
-         52tQ==
-X-Gm-Message-State: APuU4Z+Lcj5hgFexGnrkHoZ4vPcdERqySOu39IR5YkvroeAqSNLI0xTo
-	5fiJwLNP62rrfVYQXLbJ+Q2pPLcEeyecG43nm8Von5r4LueN3/g7t/l3WcPqRRhaeu6wpU2/k4N
-	umY5x8ZY=
-X-Gm-Gg: AZFdTZdoJuKSiTMGQkL4gxMFLVMIa3rqwDPVPbBGmLKXiIwA6fHaLoYvA678/rE95L+
-	D/zyEuyyQPih6ZL6XJIwe7BylbhRAWCmFkox0LNxAXuVDKKf5N9Gt2LleixeRhyKVYJHG4osr0s
-	mPDV2zJH71OPEgo+hHfkIE3ukGhVsS/1z4zzGUcJyjXnYnmrt3yuCRHeWTUHgu3KqIvjVqRxOqq
-	JL1olVkwo+j0XWEma+bhgkJfeO2/6mRWO8v+kgzqCNA5eD1RZstImpibtikbSbZ78B4QwsQxorL
-	cY60mswvCVS2DqUh+a7AvJkN8H7aQ5TX8wyp5rWK7LEBB3u5CjCzXgBNtBj48o7yMIS5C2uhrUb
-	K+gIXTNaN5wdJKAhXGfHzrStDfoKlonnwoij4L/V5yeymD0P7mLgoAZLpzMMFDiEELByNh1efJ5
-	bidkfTw2ilc4pjFeIc9+p9LQsj1n6JUZ8QUPt17KEfKiXT3ch20LT9B15gjcVtqy5ZTgDGI8HvO
-	lp8mGZ3FXKs9DjRX3MkCURNN/b0xZAV6tijv1K2V0CUVIWr54NFHw4msSdJRtM2HcdM+19QX2N+
-	QnYWdg7dFFjKs8fnfGyV4l5utqPUj2bN9AfFOVfv3pwHPqRYdi3CZDk=
-X-Received: by 2002:a05:600c:3b10:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bbdb7730b9mr65137215e9.22.1796284547895;
-        Wed, 02 Dec 2026 23:55:47 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe00daf7fsm56266795e9.13.2026.12.02.23.55.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 23:55:47 -0800 (PST)
-Date: Thu, 3 Dec 2026 08:55:45 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>
-To: Nicolas Schier <nsc@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, kernel test robot <lkp@intel.com>
-Subject: Re: [nsc-kbuild:kbuild-next-unstable 12/18]
- include/linux/page-flags-layout.h:6:10: fatal error: generated/bounds.h: No
- such file or directory
-Message-ID: <axEgJjNnGJtL5FKU@monoceros>
-References: <20261203150145.0zsgspfg-lkp@intel.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796285094; x=1827821094;
+  h=date:from:to:cc:subject:message-id;
+  bh=NBzEx98HX1kUp1rYFj7WO2g2/vwZv3TLdrFE04Fm5jI=;
+  b=DBi9L6/DTX62wCiHb1Y8cRidJPwvgD+jZSN80JY7zjyO2Woz8MaaVWTA
+   8R/TnGdYwQLMzvX8VZw7JbDwdlexZ1wwqDwgA0NvVKe5Cudt851mDkgCi
+   eCMajZIcGaoDSHKLeYiinZW4CfF/LbRpO24R1vtwr5Zs1i8vZ7AmC1+9R
+   to1g2/AlUKoMt2t1tqztCp/GPY3QgnxDvTbYAOMyV5ii1Kh80Hg80x3t2
+   bWhBlL1tc/Fe170Rey9Gg+t4qNCv/DFgJ5gDPYxTdfLeFZTx1Eb58QzEJ
+   0kyAuSpwXwDP49XlJyuRUDfOYx+KssQMPpN/Fkr9tQCDiMRL9HrNgGjPY
+   g==;
+X-CSE-ConnectionGUID: UIN9d4oFT1m+E7tCtoTDkw==
+X-CSE-MsgGUID: qhMpq4GiQcWY9icx0LkxQQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5120919"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5120919"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 00:04:54 -0800
+X-CSE-ConnectionGUID: B9KY449NT26l1u7Sll78PQ==
+X-CSE-MsgGUID: ZzANWcEjQ0mSLJBbLd53sQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="14307744"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa010.fm.intel.com with ESMTP; 03 Dec 2026 00:04:52 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZ1o9-000000003d2-3czk;
+	Thu, 03 Dec 2026 08:04:49 +0000
+Date: Thu, 03 Dec 2026 09:04:30 +0100
+From: kernel test robot <lkp@intel.com>
+To: Marco Elver <elver@google.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Peter Zijlstra <peterz@infradead.org>
+Subject: lib/test_context-analysis.c:470:17: sparse: sparse:
+ Initializer entry defined twice
+Message-ID: <20261203085455.zwCr6oYf-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -96,90 +80,57 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="reckrzqlocerhaub"
-Content-Disposition: inline
-In-Reply-To: <20261203150145.0zsgspfg-lkp@intel.com>
 
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+commit: d3febf16dee28a74b01ba43195ee4965edb6208f locking/local_lock: Support Clang's context analysis
+date:   11 months ago
+config: x86_64-randconfig-r2306-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203085455.zwCr6oYf-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203085455.zwCr6oYf-lkp@intel.com/reproduce)
 
---reckrzqlocerhaub
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [nsc-kbuild:kbuild-next-unstable 12/18]
- include/linux/page-flags-layout.h:6:10: fatal error: generated/bounds.h: No
- such file or directory
-MIME-Version: 1.0
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: d3febf16dee2 ("locking/local_lock: Support Clang's context analysis")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203085455.zwCr6oYf-lkp@intel.com/
 
-Hey Nicolas,
+sparse warnings: (new ones prefixed by >>)
+   lib/test_context-analysis.c:148:1: sparse: sparse: undefined identifier '__cond_acquire'
+   lib/test_context-analysis.c:83:1: sparse: sparse: context imbalance in 'test_raw_spinlock_trylock' - wrong count at exit
+   lib/test_context-analysis.c:83:1: sparse: sparse: context imbalance in 'test_raw_spinlock_guard' - wrong count at exit
+   lib/test_context-analysis.c:90:20: sparse: sparse: context imbalance in 'test_raw_spinlock_trylock_extra' - wrong count at exit
+   lib/test_context-analysis.c:107:1: sparse: sparse: context imbalance in 'test_spinlock_trylock' - wrong count at exit
+   lib/test_context-analysis.c:107:1: sparse: sparse: context imbalance in 'test_spinlock_guard' - wrong count at exit
+   lib/test_context-analysis.c:114:20: sparse: sparse: context imbalance in 'test_spinlock_trylock_extra' - wrong count at exit
+   lib/test_context-analysis.c:131:1: sparse: sparse: context imbalance in 'test_write_lock_guard' - wrong count at exit
+   lib/test_context-analysis.c:148:1: sparse: sparse: context imbalance in 'test_read_lock_guard' - wrong count at exit
+   lib/test_context-analysis.c:191:9: sparse: sparse: context imbalance in 'test_mutex_trylock' - wrong count at exit
+   lib/test_context-analysis.c:203:20: sparse: sparse: context imbalance in 'test_mutex_guard' - wrong count at exit
+   lib/test_context-analysis.c:209:20: sparse: sparse: context imbalance in 'test_mutex_cond_guard' - wrong count at exit
+   lib/test_context-analysis.c: note: in included file:
+   include/linux/seqlock.h:1255:28: sparse: sparse: context imbalance in 'test_seqlock_scoped' - unexpected unlock
+   lib/test_context-analysis.c:315:20: sparse: sparse: context imbalance in 'test_rwsem_guard' - wrong count at exit
+   lib/test_context-analysis.c:321:20: sparse: sparse: context imbalance in 'test_rwsem_cond_guard' - wrong count at exit
+   lib/test_context-analysis.c: note: in included file:
+   include/linux/rcupdate.h:908:9: sparse: sparse: context imbalance in 'test_rcu_guard' - unexpected unlock
+   lib/test_context-analysis.c:457:20: sparse: sparse: context imbalance in 'test_srcu_guard' - wrong count at exit
+>> lib/test_context-analysis.c:470:17: sparse: sparse: Initializer entry defined twice
+   lib/test_context-analysis.c:470:17: sparse:   also defined here
+   lib/test_context-analysis.c:500:20: sparse: sparse: context imbalance in 'test_local_lock_guard' - wrong count at exit
+   lib/test_context-analysis.c:514:17: sparse: sparse: Initializer entry defined twice
+   lib/test_context-analysis.c:514:17: sparse:   also defined here
+   lib/test_context-analysis.c:530:17: sparse: sparse: context imbalance in 'test_local_trylock' - unexpected unlock
 
-On Thu, Dec 03, 2026 at 03:06:03PM +0800, kernel test robot wrote:
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/nsc/kbuild.git kb=
-uild-next-unstable
-> head:   73d83cea1b6a47fb34128393b074d9a703c4b17f
-> commit: cdfdbc11552b99dbc5c45c55f62a76527ffcc73d [12/18] Move struct cpu_=
-feature to <linux/cpufeature.h>
-> config: mips-allyesconfig (https://download.01.org/0day-ci/archive/202612=
-03/20261203150145.0zsgspfg-lkp@intel.com/config)
-> compiler: mips-linux-gcc (GCC) 16.2.0
-> reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archi=
-ve/20261203/20261203150145.0zsgspfg-lkp@intel.com/reproduce)
->=20
-> If you fix the issue in a separate patch/commit (i.e. not just a new vers=
-ion of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261203150145.0zsgspfg-l=
-kp@intel.com/
->=20
-> All errors (new ones prefixed by >>):
->=20
->    In file included from include/linux/mmzone.h:20,
->                     from include/linux/gfp.h:7,
->                     from include/linux/xarray.h:16,
->                     from include/linux/list_lru.h:14,
->                     from include/linux/fs/super_types.h:7,
->                     from include/linux/fs/super.h:5,
->                     from include/linux/fs.h:5,
->                     from arch/mips/include/asm/elf.h:12,
->                     from arch/mips/include/asm/cpufeature.h:11,
->                     from include/linux/cpufeature.h:30,
->                     from scripts/mod/devicetable-offsets.c:3:
-> >> include/linux/page-flags-layout.h:6:10: fatal error: generated/bounds.=
-h: No such file or directory
->        6 | #include <generated/bounds.h>
->          |          ^~~~~~~~~~~~~~~~~~~~
->    compilation terminated.
->    make[3]: *** [scripts/Makefile.build:185: scripts/mod/devicetable-offs=
-ets.s] Error 1
->    make[3]: Target 'scripts/mod/' not remade because of errors.
->    make[2]: *** [Makefile:1416: prepare0] Error 2
->    make[2]: Target 'prepare' not remade because of errors.
->    make[1]: *** [Makefile:248: __sub-make] Error 2
->    make[1]: Target 'prepare' not remade because of errors.
->    make: *** [Makefile:248: __sub-make] Error 2
->    make: Target 'prepare' not remade because of errors.
+vim +470 lib/test_context-analysis.c
 
-I didn't look closely but I thought this was fixed by reordering the
-needed fixes before my patch. Is there still something to do?
+   468	
+   469	static DEFINE_PER_CPU(struct test_local_lock_data, test_local_lock_data) = {
+ > 470		.lock = INIT_LOCAL_LOCK(lock),
+   471	};
+   472	
 
-Best regards
-Uwe
-
---reckrzqlocerhaub
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRIH4ACgkQj4D7WH0S
-/k7J8Qf7BXcxZg+kiCJWjg06jjRlAIN/AICn3TPBl6DlVlQoZCm2oPqmKsJrrn1G
-BQWzIT+DYdDdKJA3orzFIOyqMLZb26qSxihpIU+OxLCkuEo+ZLcFaxXt1y7o9ehJ
-JworczGNli9IItcoDtV3EFaUggDDgjmR4+1yUS/7sPBypgdwfQcvWWZDjWwHAHPd
-bGJ5bbK1wIgudorKRymchGp27jleWU21TEw2k58nR497ajkBR2NFfCmnX48EVyu6
-mHZz0D6R8wfL3Elkp5GKS201k/9K5jsebe0lowUy4FItICTyvVJ039I7ZFBwEdpu
-eY6czt1tWywuIxPNnJoyTihulvSdNA==
-=kUN1
------END PGP SIGNATURE-----
-
---reckrzqlocerhaub--
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
