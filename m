@@ -1,78 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292091;
-	b=UrCPCR+0HkmzvggArxafNqG2gMeU/Sql3sGjCNuBwozta2IYdATxTwKHFYsZiXyVrmq0
-	 wfZZVpILk63UcFpav82/HIKC++ZArK+B6PkeA3obNqDjRM5DTxQQq/GQn/xtBBMrynznt
-	 8UJ6nzsQVmYMe1OFsf1IdN/Q3gRDwPYSUJMUQoLR5zuuA0jgwTy3egTmpmHbf36kZkUX4
-	 6NGnHR8PB3W9W2NYXePONLxN+p6LD6kSaH8wrH3EGwPRU0wQ7yFwPQXubIyiFLH6+cvdr
-	 mB54G44H5kVHSUdgGUeszpOUAyoYzGBQ6oPFp/o7UCOVpVDXDxQsupyoUdMhpGOvpLQ==
+	t=1796292311;
+	b=WmsyT2pNiWA6PtW9gswBkh5TEZtwy9+MzDVeEonKUMk+HRmq/7jdZr5VhcGcnb+L+Xkx
+	 jF6kr10nxzhnqRvWbakAEmgx3hdQ3eQu9rXLxcDuVgaf4MfqCgLPaPgSBUzCVCqXPH23J
+	 zZcDidRbcepCSGfrd69cs2F8/oyVZcGXUcJTv2Ei9w5a0zcZnM56I7BD9KydGK5NiMkGe
+	 //mKPRh+Gdw7uxxhDMmBVPIRxiJTSbw+XYQWIYm8nlYSDmzBptr4vw9GSULlOQ2sqdxcK
+	 lzNntfVGkyxpvKrzcXos4uky5PTQj37uUS4D6dOMewlHXNlV1wPMMjb9L55MPsKdEEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292091;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=99kZ0PTpHgWuPIWWZo0PYgZnN+im1QxwaYoLUDE2/EA=;
-	b=vsuuEkPzyf/s+Fea1oBNjtE6qXpqOOpUSyH/25WVa4k8StycKlNrs9TibuSw2gZufadS
-	 cib6mngqv2xPi+SfWyiz219C9IEPM0z64UZ8p9vBgV2TR7GHWr5n11M/cANupL49LchLb
-	 Prvqj4yycQeTAvBALh0kusSTeKYLFE1/Qen+BCAqTNRjICb6wzZsLoRNroUtdo5Gqr9Xi
-	 3PAFq525Z3InHDJ5Rq3VDgigOPEs4gL8hHatvkTGKZNd9o8DFBVi5ekvHqy02zP2O4CNn
-	 d4yCQnW5AVhtGQDqnK99+JER0TT8A4NSnfLuTQav8nTNCZ+wOSPr8Np55Jl5RwNJJrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292311;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=uUPm8LsU5oriLiXF2WH74mwEUcPvJH3ZoDRrje5puJE=;
+	b=uNSaD3d2LSd3G6NAGPC/QaF0XTw8GzO5Jm/Xi7iaQ7Xl9O3lXWqsk0WnHTH+ka7K3gmo
+	 PhfsgEOXxV83G90qxuC906LkAkVcq+0GpOcBMZS+hJE8gZLJVambdE5DcnD1OENJHiloW
+	 LBIRcXDD7iLXuCUUFyCW1V3nXGnkzhB/HUyMsVoEp4y7nVBcxajQKVOyp8+ZoKH8VW2BC
+	 pQQbz7+7C06aLT3iWk2xfwmABU8VQesWUUfWNAwEN1a+tEPw7EuikbmfvDA7LseJa/Hmz
+	 8lfFvIngFzieSsCuJ4VJwpOdCajZmRlpDM0YEn1K0VwsFWasUgTyrWiFB2JYhPBI6Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V561sRLG;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW9KPo6h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE14D606A330
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 10:01:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE14D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 38825606A32D
+	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 10:05:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V561sRLG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796292090; x=1827828090;
-  h=date:from:to:cc:subject:message-id;
-  bh=99kZ0PTpHgWuPIWWZo0PYgZnN+im1QxwaYoLUDE2/EA=;
-  b=V561sRLGZ4OniufNBIfo1tj1QbO7d7OiuzVS64aNJGlPZNWkR94zUidJ
-   PN2vxy9t510G1AgmVuZ+hg0SBAvf5uQxXggCj6DDKQ6/lJGg7Ii2rqqo2
-   kP1V6w1wGkRALczm/v5Q7G0iOuatv2yMubIjifD3M8hfWmZ3SoXzGZiop
-   Q118l9EC9uyIq5rzGlzEV1duzAf69b7hp2QUoA3Wf75GYDBLuPYRHduOk
-   VI+vidHxUH2mHF6c9lFCH4R4fsKlXGUDjgHXLe2/kPUm5esdtITzHpTBg
-   YJqhM9eWBSGGHuCaGG1B9UiUXsfFxcLq6pC/MvnybO8D1cp2jW9/a9ikv
-   Q==;
-X-CSE-ConnectionGUID: /T7c4g4pQD6G1aXaeKTHHw==
-X-CSE-MsgGUID: PyJI/fK1Tzi7cMGV4T5qYQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5156771"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5156771"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:00:56 -0800
-X-CSE-ConnectionGUID: SKB8t96jTnaImb74l2jFvQ==
-X-CSE-MsgGUID: hXjCy4yySc2TRs6QewkBIQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14326511"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 03 Dec 2026 02:00:55 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZ3cS-000000003fK-2Z6y;
-	Thu, 03 Dec 2026 10:00:52 +0000
-Date: Thu, 03 Dec 2026 10:59:54 +0100
-From: kernel test robot <lkp@intel.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Peter Zijlstra <peterz@infradead.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>
-Subject: kernel/unwind/deferred.c:52:1: sparse: sparse: Initializer
- entry defined twice
-Message-ID: <20261203105459.SYfOD3Tp-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW9KPo6h
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5CC4D1F00893;
+	Thu,  3 Dec 2026 10:05:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796292310;
+	bh=uUPm8LsU5oriLiXF2WH74mwEUcPvJH3ZoDRrje5puJE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fW9KPo6hyRQ7Uql9oc7sN4yeQtkAvGRMqy9vNSKxsa0HxK9ui7Ev0Q/7ZBzT60cwG
+	 32VoiMRri7l/vtc9Rv8ChZnUAojv53rYJGYgyxenHe52pn1C+uZsVPUQ+NLOOKtipE
+	 BrgZBeizepwR0Ebb7V/6c+G5CetfTLXoWJLl3FdVFDZ5cxLWstFoFsriFaL511Fqto
+	 Z8UnYwfUYJNYObysHdk+oLFtnbHtKuVw7tIzfgtLAmzoIstNNQe8+WBwArLpJs1aj7
+	 jC+PKT6pqS1eY5f6rkHrzVBwhK/m5PhI7N0X3xeVdj5kQCkbdPPXrJRKNEWeSmlX3/
+	 XgdbUi47DOODg==
+Date: Thu, 3 Dec 2026 11:04:25 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>
+Cc: oe-kbuild-all@lists.linux.dev, kernel test robot <lkp@intel.com>
+Subject: Re: [nsc-kbuild:kbuild-next-unstable 12/18]
+ include/linux/page-flags-layout.h:6:10: fatal error: generated/bounds.h: No
+ such file or directory
+Message-ID: <axE-qTXkPIYtaaZ4@levanger>
+References: <20261203150145.0zsgspfg-lkp@intel.com>
+ <axEgJjNnGJtL5FKU@monoceros>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -81,49 +58,67 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axEgJjNnGJtL5FKU@monoceros>
 
-Hi Josh,
+On Thu, Dec 03, 2026 at 08:55:45AM +0100, Uwe Kleine-König (The Capable Hub) wrote:
+> Hey Nicolas,
+> 
+> On Thu, Dec 03, 2026 at 03:06:03PM +0800, kernel test robot wrote:
+> > tree:   https://git.kernel.org/pub/scm/linux/kernel/git/nsc/kbuild.git kbuild-next-unstable
+> > head:   73d83cea1b6a47fb34128393b074d9a703c4b17f
+> > commit: cdfdbc11552b99dbc5c45c55f62a76527ffcc73d [12/18] Move struct cpu_feature to <linux/cpufeature.h>
+> > config: mips-allyesconfig (https://download.01.org/0day-ci/archive/20261203/20261203150145.0zsgspfg-lkp@intel.com/config)
+> > compiler: mips-linux-gcc (GCC) 16.2.0
+> > reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203150145.0zsgspfg-lkp@intel.com/reproduce)
+> > 
+> > If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> > the same patch/commit), kindly add following tags
+> > | Reported-by: kernel test robot <lkp@intel.com>
+> > | Closes: https://lore.kernel.org/oe-kbuild-all/20261203150145.0zsgspfg-lkp@intel.com/
+> > 
+> > All errors (new ones prefixed by >>):
+> > 
+> >    In file included from include/linux/mmzone.h:20,
+> >                     from include/linux/gfp.h:7,
+> >                     from include/linux/xarray.h:16,
+> >                     from include/linux/list_lru.h:14,
+> >                     from include/linux/fs/super_types.h:7,
+> >                     from include/linux/fs/super.h:5,
+> >                     from include/linux/fs.h:5,
+> >                     from arch/mips/include/asm/elf.h:12,
+> >                     from arch/mips/include/asm/cpufeature.h:11,
+> >                     from include/linux/cpufeature.h:30,
+> >                     from scripts/mod/devicetable-offsets.c:3:
+> > >> include/linux/page-flags-layout.h:6:10: fatal error: generated/bounds.h: No such file or directory
+> >        6 | #include <generated/bounds.h>
+> >          |          ^~~~~~~~~~~~~~~~~~~~
+> >    compilation terminated.
+> >    make[3]: *** [scripts/Makefile.build:185: scripts/mod/devicetable-offsets.s] Error 1
+> >    make[3]: Target 'scripts/mod/' not remade because of errors.
+> >    make[2]: *** [Makefile:1416: prepare0] Error 2
+> >    make[2]: Target 'prepare' not remade because of errors.
+> >    make[1]: *** [Makefile:248: __sub-make] Error 2
+> >    make[1]: Target 'prepare' not remade because of errors.
+> >    make: *** [Makefile:248: __sub-make] Error 2
+> >    make: Target 'prepare' not remade because of errors.
+> 
+> I didn't look closely but I thought this was fixed by reordering the
+> needed fixes before my patch. Is there still something to do?
 
-First bad commit (maybe != root cause):
+No, I am sorry.  kernel test robot built my private branch [1].  I
+wasn't aware that it builds any kind of branches it finds on
+git.kernel.org _and_ missed to update it synchronously to the official
+kbuild tree branch.
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: 49cf34c0815f93fb2ea3ab5cfbac1124bd9b45d0 unwind_user/x86: Enable frame pointer unwinding on x86
-date:   1 year, 1 month ago
-config: x86_64-randconfig-r2311-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203105459.SYfOD3Tp-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203105459.SYfOD3Tp-lkp@intel.com/reproduce)
+So, no, there is nothing to do.  Please ignore the report, I'll remove
+or update the branch.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 49cf34c0815f ("unwind_user/x86: Enable frame pointer unwinding on x86")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203105459.SYfOD3Tp-lkp@intel.com/
+Kind regards,
+Nicolas
 
-sparse warnings: (new ones prefixed by >>)
->> kernel/unwind/deferred.c:52:1: sparse: sparse: Initializer entry defined twice
-   kernel/unwind/deferred.c:52:1: sparse:   also defined here
-   kernel/unwind/deferred.c:149:13: sparse: sparse: context imbalance in 'process_unwind_deferred' - different lock contexts for basic block
-   kernel/unwind/deferred.c:257:13: sparse: sparse: unsigned value that used to be signed checked against zero?
-   kernel/unwind/deferred.c:256:15: sparse: signed value source
-   kernel/unwind/deferred.c: note: in included file (through include/linux/rbtree.h, include/linux/mm_types.h, include/asm-generic/fixmap.h, arch/x86/include/asm/fixmap.h, ...):
-   include/linux/rcupdate.h:897:25: sparse: sparse: context imbalance in 'unwind_deferred_cancel' - unexpected unlock
 
-vim +52 kernel/unwind/deferred.c
-
-be3d526a5b34109 Steven Rostedt 2025-07-29  49  
-be3d526a5b34109 Steven Rostedt 2025-07-29  50  /* Zero'd bits are available for assigning callback users */
-be3d526a5b34109 Steven Rostedt 2025-07-29  51  static unsigned long unwind_mask = RESERVED_BITS;
-357eda2d745054e Steven Rostedt 2025-07-29 @52  DEFINE_STATIC_SRCU(unwind_srcu);
-be3d526a5b34109 Steven Rostedt 2025-07-29  53  
-
-:::::: The code at line 52 was first introduced by commit
-:::::: 357eda2d745054eb737397368bc9b0f84814b0a5 unwind deferred: Use SRCU unwind_deferred_task_work()
-
-:::::: TO: Steven Rostedt <rostedt@goodmis.org>
-:::::: CC: Steven Rostedt (Google) <rostedt@goodmis.org>
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+[1]: https://git.kernel.org/pub/scm/linux/kernel/git/nsc/kbuild.git kbuild-next-unstable
