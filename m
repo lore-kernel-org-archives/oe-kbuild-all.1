@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270853;
-	b=wA3a0ifDOky9IMbYAeZKHNJ24/ffwaqMqW41+qUh9ACGiGDGUmrxms8RlseEWvqaRBMe
-	 PaFfdAZ7oye0RvRM8iqQX9RXlToKVKoDyJpXdhizWmUwg26HqIUhIIsEXctch8BSjbW0o
-	 4JHhN6qGJSqVTDNDCPkvaoDXzishZYcaFUH7vHcQ+jLQ4cLvSSujQBDsTsW239lhw/5Xk
-	 s6UPNOTDi20pNcmecYAEoC3YMLJv1hxq56J738fYX32KTCAbxe7FIBaiXSwKFsVaYQWG+
-	 /LM0f7aZcrh11/WUkS2RWuasZ6Jyn5tXFH//i7W+RluucMrXk3jK0BxUxccLwVoUTow==
+	t=1796273266;
+	b=L6MfyO1flGX0L42obDdDPzHWcxqvezIdHi3s6MqdrPyrl5cq9n8PPHh8q7/chuuQrYe/
+	 Goy6dpiqJ7pJyb+GQwMCBnf6vFuPwDQfvUajxnt4U/H7s/YbppVKcOyYSQZNAZa9WO5F5
+	 nyE1JRVdU/dFdY8MQcgz8BnLsf9emUvdq7iA+uXiu/I6/3alfL/VBsnXXmicNhK2tQ8do
+	 Jx67dVgq+Rwc1K7XyqAEA2YpTSxQex1Ddj9FO7AjGOFbQBrLNKnL6XfL1HEeuFGFwyMeQ
+	 9Mrl3zXlOMls/Ird4HCwnBSl2BcKDymSz/9lX8wkQO4ClBdO2I7N9jRd74lnCFJmg5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270853;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=e9TbCUDHWPO4qjnsRrOn9oaPtQvRbrAe8J2fVFS2q70=;
-	b=A7nbxTqHbs4XOghJRpaokm3fa4lZ54exCxyRFMA2VgRymc6KCUwux2gkwi+b/x+urLyj
-	 SXQ4t0MceEub9Etr/+zneqJJxDg8hp2Me3EfWk1Q13YMTutQTF2PSBVOKQU8f1FtL8bQm
-	 Qiuq92BXfuRxzWmHhD83UmoZdj1NfJ5ljgQE21/N2+RBIICQAvduE3J6HtgGSfBY5qisH
-	 V3skV181B+Ef+X5rxERnYpXM0e7hH/JvOeDofTTWXGea4k8KDhEzcoWaC3jeT7izg6u7I
-	 o03a/qkqBW5OKg7FzSCMFPDb7aNDuiNoMKr7r74GL8+prFrCnN0mcNJg+YucVsWXe9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796273266;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=w5DDCEF5xQZqB8y2LOjMyXB3XARYjOWIGQ2o25+xPLE=;
+	b=jwdEfpTwqXUY68nSTjJ5bn/GUuAUHiDMWKo2k5x9wKEOCWHU4DLBErHHVQsu5q5FWkbW
+	 Zqx3dEUd6r16I7gOIIJpXqC0TZtr1hiNzrJ62bpVbScFp0rFqzTL2q5jk+QD+6z4ELmVL
+	 GC9i96WiWWL7UrdBVtE/Z6n+/BXer9OR1CjH3qpg16hae5j3c1WP07jBwaMuoQU4sQwpN
+	 WqAy6pEiCFhgFh+Jws75msiAGt8HZ7fXSw0EQwwW+z9AzV5MGgiJrl1gpwCnAXCtH9pCc
+	 vo9HSABI43YWaUh0bI1uhjEONIyxyRgCSqyZ4JpoCKPwLrsjtzaGxZrnWSjSjvFXvJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=J7ZOLcWH;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gzRot8Ed;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4042606A337
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 04:07:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4042606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1192D606A322
+	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 04:47:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1192D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=J7ZOLcWH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=e9
-	TbCUDHWPO4qjnsRrOn9oaPtQvRbrAe8J2fVFS2q70=; b=J7ZOLcWHxG1a8mpisy
-	f0p049yR79EEZ64uk6+VhsC+YzxOmjsEOc/+v2Ugep2XDkO/v8NApHRexA8bRd/4
-	UU6+mRlm6tZiD19WcQv1l36IriLjcCVGqGEQ9L3GrRj0J2IBfiFZz3kee/VNx2i9
-	rNVkAZFy80y4oAyWkJgilAMbc=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgDnB5346hBrTg+BJg--.43149S2;
-	Thu, 03 Dec 2026 12:07:21 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: linusw@kernel.org
-Cc: Pengpeng Hou <hppiscas@163.com>,
-	oe-kbuild-all@lists.linux.dev,
-	andrea.porta@suse.com,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	kernel test robot <lkp@intel.com>
-Subject: Re: [PATCH] pinctrl: rp1: select GPIO IRQ and MMIO regmap support
-Date: Thu,  3 Dec 2026 12:07:18 +0800
-Message-ID: <20261203040718.74320-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261201052231.klYZZ3QS-lkp@intel.com>
-References: <20261130125741.77341-1-hppiscas@163.com> <20261201052231.klYZZ3QS-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gzRot8Ed
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796273266; x=1827809266;
+  h=date:from:to:cc:subject:message-id;
+  bh=w5DDCEF5xQZqB8y2LOjMyXB3XARYjOWIGQ2o25+xPLE=;
+  b=gzRot8EdaPGiZEy8Ul7mhBe8WrmcjTldmMu9kD9JanfNX/kZq7Z+9lwG
+   erxr7NTeZyKcuDYMHGMycV5/CVG4Amv7rcbhA9+XGIY9D6U6DqYrrks0i
+   7jVHecjpLHjizaPUqel8N2uZZCZWZM7iw0ftAswS15pQSFIdkPU5cj/3V
+   jYsjszmtc5YCKzI1fTc7IiTlDlnoVcSjaXfsmBmWOd6GeO4gt3C9EHdzf
+   pRwwlAOeBRPr0o9f1+5QJhPpdXpRMDbH79U6h0w6YofJ4qUb61J5PLI/6
+   p/9Eg1xrJu6vpnRzCqoWE4h+5QRS0zlXELDGTcUbCWnvLG4JIKhEivikV
+   Q==;
+X-CSE-ConnectionGUID: rlInSDqcQlGkqKj7nm2UQA==
+X-CSE-MsgGUID: 4+3x1y12THWsIpqLwIASdg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5214559"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5214559"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 20:47:46 -0800
+X-CSE-ConnectionGUID: rJ0MCMUPSt2EQYsywq33AQ==
+X-CSE-MsgGUID: eGf9f5VqRMSw/8+K8ISkFg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13693595"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 02 Dec 2026 20:47:45 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYyjN-000000003V8-3kor;
+	Thu, 03 Dec 2026 04:47:41 +0000
+Date: Thu, 03 Dec 2026 05:47:10 +0100
+From: kernel test robot <lkp@intel.com>
+To: Shi Lecun <shilc2025@mail.sustech.edu.cn>
+Cc: oe-kbuild-all@lists.linux.dev,
+ Christian Brauner <christianvanbrauner@gmail.com>,
+ Christian Brauner <brauner@kernel.org>
+Subject: [brauner-vfs:vfs-7.5.misc 75/93]
+ security/apparmor/lsm.c:1052:72: error: 'struct fown_struct' has no member
+ named 'cred'
+Message-ID: <20261203053748.d2ZDQyMn-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -65,24 +82,42 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgDnB5346hBrTg+BJg--.43149S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjfU5UDJUUUUU
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RnXoGsQ6vmDYQAA3J
 
-Hi Linus, Andrea,
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git vfs-7.5.misc
+head:   cf81e84891af29dea5fac2d3e75ec94ffc72f283
+commit: 3b7dbbe4a56462fc9363fc6c8bbded94938d424d [75/93] apparmor: mediate file-generated signals
+config: sparc-randconfig-2200-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203053748.d2ZDQyMn-lkp@intel.com/config)
+compiler: sparc-linux-gcc (GCC) 14.4.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203053748.d2ZDQyMn-lkp@intel.com/reproduce)
 
-Please don't apply v1. Selecting GPIOLIB from PINCTRL_RP1 closes a
-dependency loop through MISC_RP1, OF_IRQ, IRQ_DOMAIN and GPIO_MVEBU;
-0-day reported it at configuration time, before the driver is built.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203053748.d2ZDQyMn-lkp@intel.com/
 
-The MMIO regmap requirement doesn't by itself justify selecting the
-GPIO subsystem. I'll keep the two requirements separate and won't
-send a replacement until the GPIO dependency works with the reported
-configuration.
+All error/warnings (new ones prefixed by >>):
 
-Thanks,
-Pengpeng
+   security/apparmor/lsm.c: In function 'apparmor_file_send_sigiotask':
+>> security/apparmor/lsm.c:1052:72: error: 'struct fown_struct' has no member named 'cred'
+    1052 |         return apparmor_task_kill(target, NULL, sig ? sig : SIGIO, fown->cred);
+         |                                                                        ^~
+>> security/apparmor/lsm.c:1053:1: warning: control reaches end of non-void function [-Wreturn-type]
+    1053 | }
+         | ^
 
+
+vim +1052 security/apparmor/lsm.c
+
+  1047	
+  1048	static int apparmor_file_send_sigiotask(struct task_struct *target,
+  1049						struct fown_struct *fown, int sig)
+  1050	{
+  1051		lockdep_assert_held(&fown->lock);
+> 1052		return apparmor_task_kill(target, NULL, sig ? sig : SIGIO, fown->cred);
+> 1053	}
+  1054	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
