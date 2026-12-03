@@ -1,78 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796274528;
-	b=OAiMvZxPLhSrpa2ZWBhjS01gzI2Qvmm/pWGTjUSHrQLAKg611tX+41cRDLLI6Oqfhip/
-	 Xfz5SqBrVDUsarKnKmq4Lhkwrf6kgav9kHTMjsHtbJp+e9RVJuall3uSMB5/EkyoEJImE
-	 xUH4Ms92RogJLpElVJtBRf2sJuR5Y5kMilAmIGpYwE8NGRwFtRqbU08619qxsknf17V69
-	 UEIJakz0T8D/Y1+dUtdsEh6kBVuo/K7p5vc8Fmao7rzY+XE5UVkCPyinwfyTsbGpbTFTf
-	 rGfY4jaN41CQ5+MJRvp3sJsOlUEjeiryN9ZOcHd3SxXGlewf0/o1PZ6tlBEdMPILnpw==
+	t=1796276458;
+	b=mXUCmNJOOwgg4y7+RJzYnshGayhtCATUWJY/Yy6Mw0oq4c4Kg2LiOuUoG/TEms70vPgu
+	 Mt1nC2I6K2GXHeHQitgmcCuZNNYF+dtOQ+eFvKT6FjQIJs42IIqdS71ZOdsZkboehPGJT
+	 XqUYQd4VtoKUR837y8e82O68TUm05DYMJhX3bFvZMWk1u+DM1Yr8SLgB14e4EZsbGTaKp
+	 62X3dA2aAXfVx3O1OMoxaC3nV+adUC97B4VaUFPLJcnXSZYdra9uqkfVtyiWym4CMWavp
+	 pX4jUfe/R+aOUmzQqAxBocwK5+RwfVGTVTOrWZSP4xfbsj6SaP6ck2bN9t9GidIVzuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796276458;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3Ay7NT/RcW+z76EdeekSdW00zq6I+uVCSTBjnl9hs80=;
-	b=cgUujvbuPwuLUnrkR4U251jWLgdHqiESwKjZ+vtpVjDAxDbheDF7yYNMe68ZTUOuPkgg
-	 Lg3K/uoPlcvliQlrIp8Df2jB6+OvtDhf/kmRzrBmziS+oU4ZkkLd/RTwcvcbTARgZZUu6
-	 cS69ZC4wOuRI84LInpJDWeUiLYQsJ5r0R2rGha6h1qEVm9j1sHJrye49NWwUTFC03jmM1
-	 /C8rJ/ci7M3EcFei9vHj1EzWDJHdRwaT/DX1zKZL8//TprGqDdQx3f/PeXJlfdSg/Z0Hq
-	 CANOgSEZzgYTl8NgISrA8X4wTKCHYHwmwFYr8vVw7VOE86V+NNFi4+tR14tLeIcaoiQ==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Aj5G5138CdwjK58F2gVL8b6k96nSXIUPBRUOw+JBedI=;
+	b=AigivbBSB8gkOZvODXyc7Rb3MqBWAnFWLf5jYFNG2y+SgMGuptezLOlbRmDRox7FMjjM
+	 YLWD0aOAEW4DQc9AR/16TB5pbBuSHiHyhpTKA4XG77H0bPNcRWBr4EXXG9Xq/Y+Sqt/s8
+	 c9FT8fyC6UVhyvoMqQ255kvCPTZyt9S0Po2tuOnPfTBqQDojqEYJ0nBOj2dWGU1TrSWaV
+	 jSPMziliKQEMwq1e/AcV/e99fNYWkCDd5U1RnIbFA0newsp94X1K/845lqp/89FEYVGgh
+	 ZrxE6Yy+eA1nf+N7vex5S4It9xPCsI8ikIaEWeJzXAd1gV8pertEoS9U2FJzjCCA+mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bjfHIGbj;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VEwFcKEt;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6106C606A322
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 05:08:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6106C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15260606A32C
+	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 05:40:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15260606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bjfHIGbj
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VEwFcKEt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796274528; x=1827810528;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=3Ay7NT/RcW+z76EdeekSdW00zq6I+uVCSTBjnl9hs80=;
-  b=bjfHIGbjQo8AiWupEyuuZ9pIJLrEUUMT8H2+e3eVk+t0tlaCoaTAe1ld
-   RPhyxq6TePuswvEXaoYNE69OEnxLBhBAWRKe761LCSBJIHp0AmcvEKyxI
-   ssGJ24TERhPa0IsJfkuVeeC0f5SWqLajNXyXwmODbBN+AsR14hQ88ehl5
-   8QmONQmKkD4Rw3+TmYTLibPyo6no5zfh2XHtOVfY48zScZfvLl5KU4R6S
-   mRZwe0mgCQo9RIG+zIl/ewcI4Ss8iTzNr3wuFy551hCWWAn6QMfKWovZc
-   /QRxDIOBzoYeQqFX3noJX2AY5hAfzQJ1M2TRDP9N1Hi1q94luA0CGl28O
-   g==;
-X-CSE-ConnectionGUID: 5lL0QK9NTJKU6GSHanGhdQ==
-X-CSE-MsgGUID: aTrq2aZsRfaPhCtIh5XG+g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5234551"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5234551"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:08:47 -0800
-X-CSE-ConnectionGUID: 3hQVPaA2SZ+WxGacNY0pYg==
-X-CSE-MsgGUID: Nn9+zkMMR+yS4fYBdQRGsQ==
+  t=1796276457; x=1827812457;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Aj5G5138CdwjK58F2gVL8b6k96nSXIUPBRUOw+JBedI=;
+  b=VEwFcKEt6dsgLM6NgBFMkBrnWWmcoA5rwuwYPGWbpe1NAPJnB2kNDHzy
+   Cj1dhkzQW9PYQ3uolbRavVBsdro/1aeSntr5uOfv9ckY+fePfSMsmaJ56
+   78raFrILfofrl3IGo0bX0ZJCkJ/2KnRhSYjV/COqvScZbzOXH3e+06s5x
+   z8mWIpQe8tW6jaX/SA2bER/0yuhq/K3ye61kLzcCXTvdV8TJyp8x59EpQ
+   SITZM44i+ROG6ViVn0fIDHeftPuvmHdYZ68BE0bnFn2uCIXfoE/gXNDPT
+   tBiZlJYZ9Y+WgkSxnd/pkddr3h2t/Cyt4uoLj0w9/L9RAYeG8a1tU2x4i
+   Q==;
+X-CSE-ConnectionGUID: lbBsLoGuR3GXJuSLTnvrvg==
+X-CSE-MsgGUID: 6P6mBySARPWpUm/tZu7jDQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5125378"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5125378"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:40:56 -0800
+X-CSE-ConnectionGUID: 0aeAeJyNRKunZmI8Uk1G/w==
+X-CSE-MsgGUID: Yx7TLNlZRv2w3/t4PbEgXQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13535199"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa005.jf.intel.com with ESMTP; 02 Dec 2026 21:08:45 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="15469558"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa011.fm.intel.com with ESMTP; 02 Dec 2026 21:40:49 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYz3i-000000003W6-2dAn;
-	Thu, 03 Dec 2026 05:08:42 +0000
-Date: Thu, 03 Dec 2026 06:07:47 +0100
+	id 1xYzYk-00000001gzd-1QAx;
+	Thu, 03 Dec 2026 05:40:46 +0000
+Date: Thu, 3 Dec 2026 13:40:28 +0800
 From: kernel test robot <lkp@intel.com>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: drivers/platform/cznic/turris-omnia-mcu-base.c:230:14:
- sparse: sparse: incompatible types for 'case' statement
-Message-ID: <20261203060723.CD2wiA1r-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Ben Gardon <bgardon@google.com>, Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Tejun Heo <tj@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	JP Kobryn <jp.kobryn@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	David Rientjes <rientjes@google.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Josh Don <joshdon@google.com>,
+	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>,
+	Chuyi Zhou <zhouchuyi@bytedance.com>,
+	Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com,
+	bpf@vger.kernel.org, cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
+Subject: Re: [PATCH bpf-next v4 02/17] mm, bpf: introduce BPF OOM struct ops
+Message-ID: <20261203132803.GZKi3lWU-lkp@intel.com>
+References: <20261202210415.517651-3-bgardon@google.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -82,98 +106,80 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202210415.517651-3-bgardon@google.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git =
-master
-head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: 09472f591aa0b72c2dd6c693f48b2d6fea66c7ba bitfield: wire __bf_shf to=
- __builtin_ctzll
-date:   7 months ago
-config: xtensa-randconfig-r2303-20261203 (https://download.01.org/0day-ci/a=
-rchive/20261203/20261203060723.CD2wiA1r-lkp@intel.com/config)
-compiler: xtensa-linux-gcc (GCC) 15.3.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
-/20261203/20261203060723.CD2wiA1r-lkp@intel.com/reproduce)
+Hi Ben,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on bpf-next/master]
+[also build test WARNING on bpf/master linus/master v7.4-rc5 next-20261202]
+[cannot apply to akpm-mm/mm-everything bpf-next/net]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Ben-Gardon/bpf-mark-struct-oom_control-s-memcg-field-as-TRUSTED_OR_NULL/20261202-130351
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
+patch link:    https://lore.kernel.org/r/20261202210415.517651-3-bgardon%40google.com
+patch subject: [PATCH bpf-next v4 02/17] mm, bpf: introduce BPF OOM struct ops
+config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261203/20261203132803.GZKi3lWU-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203132803.GZKi3lWU-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 09472f591aa0 ("bitfield: wire __bf_shf to __builtin_ctzll")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203060723.CD2wiA1r-lkp=
-@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203132803.GZKi3lWU-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
-   drivers/platform/cznic/turris-omnia-mcu-base.c: note: in included file (=
-through arch/xtensa/include/asm/thread_info.h, arch/xtensa/include/asm/curr=
-ent.h, include/linux/sched.h, include/linux/ratelimit.h, ...):
-   arch/xtensa/include/asm/processor.h:105:2: sparse: sparse: Unsupported x=
-tensa ABI
-   arch/xtensa/include/asm/processor.h:135:2: sparse: sparse: Unsupported X=
-tensa ABI
-   drivers/platform/cznic/turris-omnia-mcu-base.c: note: in included file:
-   include/linux/turris-omnia-mcu-interface.h:102:51: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:103:51: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:104:51: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:135:43: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:136:43: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:158:51: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:159:51: sparse: sparse: bad c=
-onstant expression
-   include/linux/turris-omnia-mcu-interface.h:160:51: sparse: sparse: bad c=
-onstant expression
->> drivers/platform/cznic/turris-omnia-mcu-base.c:230:14: sparse: sparse: i=
-ncompatible types for 'case' statement
-   drivers/platform/cznic/turris-omnia-mcu-base.c:232:14: sparse: sparse: i=
-ncompatible types for 'case' statement
-   drivers/platform/cznic/turris-omnia-mcu-base.c:234:14: sparse: sparse: i=
-ncompatible types for 'case' statement
-   drivers/platform/cznic/turris-omnia-mcu-base.c:230:14: sparse: sparse: E=
-xpected constant expression in case statement
-   drivers/platform/cznic/turris-omnia-mcu-base.c:232:14: sparse: sparse: E=
-xpected constant expression in case statement
-   drivers/platform/cznic/turris-omnia-mcu-base.c:234:14: sparse: sparse: E=
-xpected constant expression in case statement
+All warnings (new ones prefixed by >>):
 
-vim +/case +230 drivers/platform/cznic/turris-omnia-mcu-base.c
+   In file included from include/linux/bpf-cgroup.h:5,
+                    from mm/bpf_oom.c:8:
+   mm/bpf_oom.c: In function 'bpf_oom_struct_ops_init':
+>> include/linux/bpf.h:2505:50: warning: statement with no effect [-Wunused-value]
+    2505 | #define register_bpf_struct_ops(st_ops, type) ({ (void *)(st_ops); 0; })
+         |                                                  ^~~~~~~~~~~~~~~~
+   mm/bpf_oom.c:185:16: note: in expansion of macro 'register_bpf_struct_ops'
+     185 |         return register_bpf_struct_ops(&bpf_oom_bpf_ops, bpf_oom_ops);
+         |                ^~~~~~~~~~~~~~~~~~~~~~~
 
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  226 =20
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  227  static const char *omnia_=
-status_to_mcu_type(u16 status)
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  228  {
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  229  	switch (status & OMNIA_S=
-TS_MCU_TYPE_MASK) {
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01 @230  	case OMNIA_STS_MCU_TYPE_=
-STM32:
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  231  		return "STM32";
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  232  	case OMNIA_STS_MCU_TYPE_=
-GD32:
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  233  		return "GD32";
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  234  	case OMNIA_STS_MCU_TYPE_=
-MKL:
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  235  		return "MKL";
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  236  	default:
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  237  		return "unknown";
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  238  	}
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  239  }
-992f1a3d4e88498 Marek Beh=C3=BAn 2024-07-01  240 =20
 
-:::::: The code at line 230 was first introduced by commit
-:::::: 992f1a3d4e88498de04b0b13b94705d8540f3d81 platform: cznic: Add prelim=
-inary support for Turris Omnia MCU
+vim +2505 include/linux/bpf.h
 
-:::::: TO: Marek Beh=C3=BAn <kabel@kernel.org>
-:::::: CC: Arnd Bergmann <arnd@arndb.de>
+c196906d50e360d Hou Tao          2021-10-25  2495  
+c196906d50e360d Hou Tao          2021-10-25  2496  int bpf_struct_ops_test_run(struct bpf_prog *prog, const union bpf_attr *kattr,
+c196906d50e360d Hou Tao          2021-10-25  2497  			    union bpf_attr __user *uattr);
+c196906d50e360d Hou Tao          2021-10-25  2498  #endif
+f6be98d19985411 Kui-Feng Lee     2024-01-19  2499  int bpf_struct_ops_desc_init(struct bpf_struct_ops_desc *st_ops_desc,
+f6be98d19985411 Kui-Feng Lee     2024-01-19  2500  			     struct btf *btf,
+f6be98d19985411 Kui-Feng Lee     2024-01-19  2501  			     struct bpf_verifier_log *log);
+1338b93346587a2 Kui-Feng Lee     2024-01-19  2502  void bpf_map_struct_ops_info_fill(struct bpf_map_info *info, struct bpf_map *map);
+1611603537a4b88 Kui-Feng Lee     2024-02-08  2503  void bpf_struct_ops_desc_release(struct bpf_struct_ops_desc *st_ops_desc);
+27ae7997a66174c Martin KaFai Lau 2020-01-08  2504  #else
+f6be98d19985411 Kui-Feng Lee     2024-01-19 @2505  #define register_bpf_struct_ops(st_ops, type) ({ (void *)(st_ops); 0; })
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2506  static inline bool bpf_try_module_get(const void *data, struct module *owner)
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2507  {
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2508  	return try_module_get(owner);
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2509  }
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2510  static inline void bpf_module_put(const void *data, struct module *owner)
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2511  {
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2512  	module_put(owner);
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2513  }
+e42ac14180554fa Martin KaFai Lau 2024-07-22  2514  static inline int bpf_struct_ops_supported(const struct bpf_struct_ops *st_ops, u32 moff)
+e42ac14180554fa Martin KaFai Lau 2024-07-22  2515  {
+e42ac14180554fa Martin KaFai Lau 2024-07-22  2516  	return -ENOTSUPP;
+e42ac14180554fa Martin KaFai Lau 2024-07-22  2517  }
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2518  static inline int bpf_struct_ops_map_sys_lookup_elem(struct bpf_map *map,
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2519  						     void *key,
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2520  						     void *value)
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2521  {
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2522  	return -EINVAL;
+85d33df357b6346 Martin KaFai Lau 2020-01-08  2523  }
+466ae6570ce8140 Siddharth Nayyar 2026-12-01  2524  
 
---=20
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
