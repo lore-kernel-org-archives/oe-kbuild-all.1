@@ -1,102 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796276458;
-	b=mXUCmNJOOwgg4y7+RJzYnshGayhtCATUWJY/Yy6Mw0oq4c4Kg2LiOuUoG/TEms70vPgu
-	 Mt1nC2I6K2GXHeHQitgmcCuZNNYF+dtOQ+eFvKT6FjQIJs42IIqdS71ZOdsZkboehPGJT
-	 XqUYQd4VtoKUR837y8e82O68TUm05DYMJhX3bFvZMWk1u+DM1Yr8SLgB14e4EZsbGTaKp
-	 62X3dA2aAXfVx3O1OMoxaC3nV+adUC97B4VaUFPLJcnXSZYdra9uqkfVtyiWym4CMWavp
-	 pX4jUfe/R+aOUmzQqAxBocwK5+RwfVGTVTOrWZSP4xfbsj6SaP6ck2bN9t9GidIVzuQ==
+	t=1796277122;
+	b=LT/eaad1MEM99me5j3z2uHKQ5wEBT9IZAopnJxRw5nccxxeRVg8ZSce+5443PJ8Gi+0p
+	 jxmnfdqaBEtvN1LIZflvUoyrvQs7I1E91OawJztaw16YmEBHtNczqSWzwQ2pFmnsWJrag
+	 N67mkGz7BuQlL+zid2lDXgKp+J0yptO/iVPx9oIs4qw1ZT08vFPuW7REwLmjHxnyETcLY
+	 jRhH5hvmJlQMkX0PpzjGNtXCZ+x0jFal+zuSxGh/k48ff+m5tOo6hJX+D7NsfCgAksIY8
+	 0zCqPO1TttXWRDWBfwZvJHCv0ZcKfanE502/CzvibcnGVla1Zo3FkRiu3F0kKIO33xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796276458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277122;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=Aj5G5138CdwjK58F2gVL8b6k96nSXIUPBRUOw+JBedI=;
-	b=AigivbBSB8gkOZvODXyc7Rb3MqBWAnFWLf5jYFNG2y+SgMGuptezLOlbRmDRox7FMjjM
-	 YLWD0aOAEW4DQc9AR/16TB5pbBuSHiHyhpTKA4XG77H0bPNcRWBr4EXXG9Xq/Y+Sqt/s8
-	 c9FT8fyC6UVhyvoMqQ255kvCPTZyt9S0Po2tuOnPfTBqQDojqEYJ0nBOj2dWGU1TrSWaV
-	 jSPMziliKQEMwq1e/AcV/e99fNYWkCDd5U1RnIbFA0newsp94X1K/845lqp/89FEYVGgh
-	 ZrxE6Yy+eA1nf+N7vex5S4It9xPCsI8ikIaEWeJzXAd1gV8pertEoS9U2FJzjCCA+mw==
+	bh=7IBGHUpdgqxlG8Ib4SYPgG9YymN1D+dfFEnn8TwosIE=;
+	b=tZoXplFfRO9Vrut6N2JATsLZ2tW/VjBV8ZbQf9iL0p6ncauMlQ1oiWV3736j/+lxjxcS
+	 J75jPzDy5QuOg0lxAc+zPmSqBAko/SU8qwunUXs+QXAYZMhBc7ryRTeX4UjdTfd/Lk2sA
+	 PRg04GWUfQmqwY8ms7XckOqpXTI6QfKPlMTmIjFfpMaQeF7g3UoZaq/oqhvGWvXeF77HF
+	 SsAvKL+ZAG2lwN059F50ctT7j7Iwqe/75HzgSruXvivUKj8bf0+gHKwS2ggjqLjTS5pHC
+	 Qxl+aZA18/i+p8hNJjKH6QvCN4G4PxZVbtqKNwRGt7WMSRZGsrepoGFO4jZZuL2C77g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VEwFcKEt;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P3tnIBDm;
 	arc=none smtp.remote-ip=192.198.163.12
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15260606A32C
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 05:40:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15260606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC4EA606A32C;
+	Thu,  3 Dec 2026 05:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC4EA606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VEwFcKEt
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P3tnIBDm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796276457; x=1827812457;
+  t=1796277122; x=1827813122;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=Aj5G5138CdwjK58F2gVL8b6k96nSXIUPBRUOw+JBedI=;
-  b=VEwFcKEt6dsgLM6NgBFMkBrnWWmcoA5rwuwYPGWbpe1NAPJnB2kNDHzy
-   Cj1dhkzQW9PYQ3uolbRavVBsdro/1aeSntr5uOfv9ckY+fePfSMsmaJ56
-   78raFrILfofrl3IGo0bX0ZJCkJ/2KnRhSYjV/COqvScZbzOXH3e+06s5x
-   z8mWIpQe8tW6jaX/SA2bER/0yuhq/K3ye61kLzcCXTvdV8TJyp8x59EpQ
-   SITZM44i+ROG6ViVn0fIDHeftPuvmHdYZ68BE0bnFn2uCIXfoE/gXNDPT
-   tBiZlJYZ9Y+WgkSxnd/pkddr3h2t/Cyt4uoLj0w9/L9RAYeG8a1tU2x4i
-   Q==;
-X-CSE-ConnectionGUID: lbBsLoGuR3GXJuSLTnvrvg==
-X-CSE-MsgGUID: 6P6mBySARPWpUm/tZu7jDQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5125378"
+  bh=7IBGHUpdgqxlG8Ib4SYPgG9YymN1D+dfFEnn8TwosIE=;
+  b=P3tnIBDmS64LpiwOsr+E1TPyyLq16qenvPNCWWdwBuGcjY7ym7H2qmep
+   ajUhr7n9OqWXvJZ09+zqxqzrsx0NnLGbXhxyv3VYG90X8veCuEqNxTDas
+   +1KYBX66B5kKE/7vtTvPg92S/KfoAsfO49kob6+C+QFD1+Epb/YWrXfnC
+   uD46XeeFB90ozh/xKZlx4n5OQ41AICjNl4VSgQ72Kbk5HPa1D0BN4ri11
+   RxuDEa5sARNbJpcZ/YAyb0sgqynM+cOg55AfIXAkqHp4QUI2LbSVMumMT
+   xbklQCxUUG9036Ym6dVxJjiffYCGoyjphqw+i1FqJQ6x1PYw1FPmsGlIz
+   A==;
+X-CSE-ConnectionGUID: HiqucBYvTPOpq5VJ6xLsaQ==
+X-CSE-MsgGUID: 2ENiNLEyTfSLQ1vKr5+8RA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5126281"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5125378"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:40:56 -0800
-X-CSE-ConnectionGUID: 0aeAeJyNRKunZmI8Uk1G/w==
-X-CSE-MsgGUID: Yx7TLNlZRv2w3/t4PbEgXQ==
+   d="scan'208";a="5126281"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:51:57 -0800
+X-CSE-ConnectionGUID: JJ/tFzfRRayavg3o64vK1g==
+X-CSE-MsgGUID: Og8FnRNITseTdAo1xT60Ug==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="15469558"
+   d="scan'208";a="13704351"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 02 Dec 2026 21:40:49 -0800
+  by orviesa002.jf.intel.com with ESMTP; 02 Dec 2026 21:51:53 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYzYk-00000001gzd-1QAx;
-	Thu, 03 Dec 2026 05:40:46 +0000
-Date: Thu, 3 Dec 2026 13:40:28 +0800
+	id 1xYzjR-00000001h0d-3LC2;
+	Thu, 03 Dec 2026 05:51:49 +0000
+Date: Thu, 3 Dec 2026 13:51:30 +0800
 From: kernel test robot <lkp@intel.com>
-To: Ben Gardon <bgardon@google.com>, Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Tejun Heo <tj@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	JP Kobryn <jp.kobryn@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	David Rientjes <rientjes@google.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Josh Don <joshdon@google.com>,
-	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>,
-	Chuyi Zhou <zhouchuyi@bytedance.com>,
-	Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com,
-	bpf@vger.kernel.org, cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
-Subject: Re: [PATCH bpf-next v4 02/17] mm, bpf: introduce BPF OOM struct ops
-Message-ID: <20261203132803.GZKi3lWU-lkp@intel.com>
-References: <20261202210415.517651-3-bgardon@google.com>
+To: Shivang Upadhyay <shivangu@linux.ibm.com>,
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+	jpoimboe@kernel.org, peterz@infradead.org, shivangu@linux.ibm.com,
+	ardb@kernel.org, will@kernel.org, sv@linux.ibm.com,
+	joe.lawrence@redhat.com, song@kernel.org, mingo@kernel.org,
+	mbenes@suse.cz
+Subject: Re: [PATCH v3 10/11] powerpc: Always build objtool for powerpc
+Message-ID: <20261203134446.vzB3KVC8-lkp@intel.com>
+References: <20261202074059.899491-11-shivangu@linux.ibm.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -108,77 +90,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202210415.517651-3-bgardon@google.com>
+In-Reply-To: <20261202074059.899491-11-shivangu@linux.ibm.com>
 
-Hi Ben,
+Hi Shivang,
 
-kernel test robot noticed the following build warnings:
+kernel test robot noticed the following build errors:
 
-[auto build test WARNING on bpf-next/master]
-[also build test WARNING on bpf/master linus/master v7.4-rc5 next-20261202]
-[cannot apply to akpm-mm/mm-everything bpf-next/net]
+[auto build test ERROR on powerpc/next]
+[also build test ERROR on powerpc/fixes linus/master v7.4-rc5 next-20261202]
 [If your patch is applied to the wrong git tree, kindly drop us a note.
 And when submitting patch, we suggest to use '--base' as documented in
 https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Ben-Gardon/bpf-mark-struct-oom_control-s-memcg-field-as-TRUSTED_OR_NULL/20261202-130351
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
-patch link:    https://lore.kernel.org/r/20261202210415.517651-3-bgardon%40google.com
-patch subject: [PATCH bpf-next v4 02/17] mm, bpf: introduce BPF OOM struct ops
-config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261203/20261203132803.GZKi3lWU-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203132803.GZKi3lWU-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Shivang-Upadhyay/objtool-Make-symbol-offsets-section-relative-in-linked-objects/20261202-131048
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/powerpc/linux.git next
+patch link:    https://lore.kernel.org/r/20261202074059.899491-11-shivangu%40linux.ibm.com
+patch subject: [PATCH v3 10/11] powerpc: Always build objtool for powerpc
+config: powerpc64-randconfig-1001-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203134446.vzB3KVC8-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203134446.vzB3KVC8-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203132803.GZKi3lWU-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203134446.vzB3KVC8-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
-   In file included from include/linux/bpf-cgroup.h:5,
-                    from mm/bpf_oom.c:8:
-   mm/bpf_oom.c: In function 'bpf_oom_struct_ops_init':
->> include/linux/bpf.h:2505:50: warning: statement with no effect [-Wunused-value]
-    2505 | #define register_bpf_struct_ops(st_ops, type) ({ (void *)(st_ops); 0; })
-         |                                                  ^~~~~~~~~~~~~~~~
-   mm/bpf_oom.c:185:16: note: in expansion of macro 'register_bpf_struct_ops'
-     185 |         return register_bpf_struct_ops(&bpf_oom_bpf_ops, bpf_oom_ops);
-         |                ^~~~~~~~~~~~~~~~~~~~~~~
-
-
-vim +2505 include/linux/bpf.h
-
-c196906d50e360d Hou Tao          2021-10-25  2495  
-c196906d50e360d Hou Tao          2021-10-25  2496  int bpf_struct_ops_test_run(struct bpf_prog *prog, const union bpf_attr *kattr,
-c196906d50e360d Hou Tao          2021-10-25  2497  			    union bpf_attr __user *uattr);
-c196906d50e360d Hou Tao          2021-10-25  2498  #endif
-f6be98d19985411 Kui-Feng Lee     2024-01-19  2499  int bpf_struct_ops_desc_init(struct bpf_struct_ops_desc *st_ops_desc,
-f6be98d19985411 Kui-Feng Lee     2024-01-19  2500  			     struct btf *btf,
-f6be98d19985411 Kui-Feng Lee     2024-01-19  2501  			     struct bpf_verifier_log *log);
-1338b93346587a2 Kui-Feng Lee     2024-01-19  2502  void bpf_map_struct_ops_info_fill(struct bpf_map_info *info, struct bpf_map *map);
-1611603537a4b88 Kui-Feng Lee     2024-02-08  2503  void bpf_struct_ops_desc_release(struct bpf_struct_ops_desc *st_ops_desc);
-27ae7997a66174c Martin KaFai Lau 2020-01-08  2504  #else
-f6be98d19985411 Kui-Feng Lee     2024-01-19 @2505  #define register_bpf_struct_ops(st_ops, type) ({ (void *)(st_ops); 0; })
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2506  static inline bool bpf_try_module_get(const void *data, struct module *owner)
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2507  {
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2508  	return try_module_get(owner);
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2509  }
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2510  static inline void bpf_module_put(const void *data, struct module *owner)
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2511  {
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2512  	module_put(owner);
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2513  }
-e42ac14180554fa Martin KaFai Lau 2024-07-22  2514  static inline int bpf_struct_ops_supported(const struct bpf_struct_ops *st_ops, u32 moff)
-e42ac14180554fa Martin KaFai Lau 2024-07-22  2515  {
-e42ac14180554fa Martin KaFai Lau 2024-07-22  2516  	return -ENOTSUPP;
-e42ac14180554fa Martin KaFai Lau 2024-07-22  2517  }
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2518  static inline int bpf_struct_ops_map_sys_lookup_elem(struct bpf_map *map,
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2519  						     void *key,
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2520  						     void *value)
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2521  {
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2522  	return -EINVAL;
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2523  }
-466ae6570ce8140 Siddharth Nayyar 2026-12-01  2524  
+   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
+   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
+   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
+   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
+>> make[4]: *** [arch/powerpc/Makefile.postlink:48: vmlinux.unstripped] Error 255 shuffle=359930169
+--
+>> vmlinux.unstripped: error: objtool: _etext(): can't find starting instruction
 
 -- 
 0-DAY CI Kernel Test Service
