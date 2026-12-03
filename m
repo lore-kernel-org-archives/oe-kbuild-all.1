@@ -1,77 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293317;
-	b=ikMrRFq6xl6t9HZjlEdnSoR8Iu1J2FWVhXIupRBspmOEjehuohazXablj4x//eLuZYFN
-	 I4BYZUQH2LU4ZeADeHdE+WiUszaIbRR01Y2HMwBO4l1sTxLqpDPyDtcEkjte0IikIeYJ+
-	 O//FSzFIzxl1iZPCZn/9DeWc5nJig0olsbPTtvK/7d/d/3tFEEytMLzaknf8rFiikJhx2
-	 Wphnm9BbYn7miApAMXOMPnx4BrXtWO8HUQC5FDY+6K6Z2duOtKLQlfcrf8i9tnyOrclr5
-	 Aq5en26J0PUPxbS+XUc93vSnw3LyVt/y6LbhoOSR/Lze+qogfmkQ5UsEcAJ+NRZ/5tw==
+	t=1796293318;
+	b=RUA7bbT9OPvb4gVtwOhrRtE2K0ebuJNaKeEYnBGPv8yUC0U4TWFL7LEW8VuFbXRBJXGe
+	 VuUDe/B+BuSHmmOVZmb6DqlcQK+s9wuOX6gzrDXpUuAF4EGuoLGdrYsiGtICohMOyYt1I
+	 OuTLhImQlAZinbueYG+JhN8ajH1Da5/oac5X4KIBXpmHqKNmtIS1ZMlnn6uoQMEaGshP8
+	 lRTZ4LhEtEveIbWGB0N64bAaerQGcb8gB14vvlLzg2xwrRmH9ievHOaEN32h2SCX8CgFz
+	 zO+jMhhm2LsFZu562ntoVigrLA/dFZidc1sWb/1gUHEw2xvAhWHV6SXDJuuV/ftfKeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293318;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=gla55pOwgHJTB5U21hXXEdAqYUr34qrNY0xCOQbBIzU=;
-	b=y3ta1+9bvLw+X87FpfhEM9c53wLPISD4IOOK7lkLHbtmCTkrE4E8sHjFgBQIb0U6eVbl
-	 SzanoMjOIsfZABDWnvqcjOQf2797nzCuF9j5pd50K+gd+EBMK16Cl46cE0jqPfOsuKJIp
-	 78i/wE8lBGo881Q3wHFRHlPxoQmtMfc3hcTKU9JRyjL17K7aVTDgj1H9sMomZMyUwJWEk
-	 HpRuCKlgznbCVAfZqnPUcaOi2KTzqWTeiyUsxzW6h8uU6nVs+8GF5s8v6UJ7JJBg4xmNl
-	 37Uhwp9MmYYlmN9cMFt5o7uauLVst9J35onsql19VRTckYoxDjWNCvkpN0gPIe/H4/A==
+	bh=00zWv50FpRg8zce+Dd8Tuy0AP+DQ2McSqjvFFK2Jslc=;
+	b=1ftJNoa0SYm5aN5053NZ9o2BcYMb+CtukR5AlGIJY23xocDaWCwuMvTCN7t/IF3mfyM3
+	 oV04GeLu+McL50/VOf3XvhiI/hc92jLVNuFiJqvi4kEsyG4hNtzRfZ4gYK1zm/Pkx/msu
+	 he29ZQxNH/lpwpQQIR+/KqRsN142nFN9HFKLtuQI8GZTKNn9T21Eyhu1ttqgj+vEwB/Dq
+	 feCKPleO3sBn0Tjb6KeU/qeVeEwX3jfCHPYlkuNltxR5xsXmA9mWFp8dQLPWYq1p3pT+j
+	 V7zL21Rwooesnm+WE0oiLx+bzXhE1zCw3+14gbT4Iz5IvB9pn9RjG83g2MEtQky+5Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cI6uvgXr;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="V1HjQnd/";
 	arc=none smtp.remote-ip=192.198.163.12
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB0A9606A330
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 10:21:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB0A9606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1ED606A338
+	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 10:21:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C1ED606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cI6uvgXr
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V1HjQnd/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796293317; x=1827829317;
+  t=1796293318; x=1827829318;
   h=date:from:to:cc:subject:message-id;
-  bh=gla55pOwgHJTB5U21hXXEdAqYUr34qrNY0xCOQbBIzU=;
-  b=cI6uvgXrdBy0yG9CmAlL0HRLqg8Dw8vL+E07wzTBMRfU7BSbb3HHFB79
-   Sv1ZC9IWjihFdSIZvoVhiJIxVYz5Ur0KyISuX93b4oRWxrZ6C4KL2tf8O
-   GtHLikEyDRa/aHufTSzCoLndPoy3zgDhJrBIj50mYWkkzbVJmX7p7xFux
-   6y0/5ogGrm2JDxXDSgm2g43YEreWkWNDTGwcF1ToXvHJ5m2XWQZL4bq6p
-   mPnxRSjXk0lpYYhSCq8wZRkoijdBhlycJU0faIP7J0+LbNP5PKnG32jmt
-   zRQ6qkZLWBtqg16WdItBtwL4x1om7k7vN87BGmIatW0x1Y1z8OIV6tDxY
-   A==;
-X-CSE-ConnectionGUID: E3fg66x6SJuYy+fIE5qc7w==
-X-CSE-MsgGUID: FdfwLutpSZ6EjKQvYcGt1Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5150850"
+  bh=00zWv50FpRg8zce+Dd8Tuy0AP+DQ2McSqjvFFK2Jslc=;
+  b=V1HjQnd/vuVDCO9nrUjSAVCUw3NWf4SbDRfnOKeKv8re6yxJTGd0Cb12
+   YDQ5mM4Z4kPvjW3DuRoqc0Hf+8Y9iWQoianKL/jcKzkFBh7I+G/RyA+bU
+   oNTNGh49uAVgJ/K8Qk/w9Mwlne7E8eBSx7mAmO8H5pYb4nb522bk2x76Y
+   TUmwPaOsVoCBGVWSTqAtKJPISYIPMyc7013Tkb/X4SmSXNOqfXzNvfRki
+   DH2HjFXupDcclZ2LvIyeM+1zbH2LX1Ek7JMpYJGgLLDT0/EvR+YWv50jl
+   6eFtCzExzZCp1xfd0d3Dw9sDN1IX3fGLrzGF/ELZXzq06etqTrBBzP3+q
+   Q==;
+X-CSE-ConnectionGUID: F8FvARezSReQsKeL7MhcZw==
+X-CSE-MsgGUID: C1DE/4D5Tp6Zu+UiXX0jww==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5150852"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5150850"
+   d="scan'208";a="5150852"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:21:57 -0800
-X-CSE-ConnectionGUID: TmZVx3YURoe/M+Zlq4TVdQ==
-X-CSE-MsgGUID: FxXQF5AfR3StjdhHDa55Aw==
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:21:58 -0800
+X-CSE-ConnectionGUID: vTcstxGcS8GJR0+VSpaw/w==
+X-CSE-MsgGUID: g7d+YBrLS/eM6+rAUbN9Ow==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13911146"
+   d="scan'208";a="13911149"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 03 Dec 2026 02:21:55 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 03 Dec 2026 02:21:56 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZ3wn-000000003fu-0WZ1;
+	id 1xZ3wn-000000003fx-429N;
 	Thu, 03 Dec 2026 10:21:53 +0000
-Date: Thu, 03 Dec 2026 11:21:19 +0100
+Date: Thu, 03 Dec 2026 11:21:17 +0100
 From: kernel test robot <lkp@intel.com>
-To: Tejas Upadhyay <tejas.upadhyay@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, intel-xe@lists.freedesktop.org,
- Arvind Yadav <arvind.yadav@intel.com>
-Subject: [drm-xe:drm-xe-next 2/3]
- drivers/gpu/drm/xe/xe_debugfs.c:124:3: warning: misleading indentation;
- statement is not part of the previous 'if'
-Message-ID: <20261203111901.XsHwVygi-lkp@intel.com>
+To: Radu Sabau <radu.sabau@analog.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>
+Subject: drivers/iio/adc/ad4691.c:757:9: sparse: sparse: Initializer
+ entry defined twice
+Message-ID: <20261203111302.ktkJAvh1-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -82,61 +82,37 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://gitlab.freedesktop.org/drm/xe/kernel.git drm-xe-next
-head:   9aebc8e322508d912451d9904b124bad09fa8dae
-commit: b2d368d1b266e6a4d0e0b400106847e8b4100c1f [2/3] drm/xe/vram: don't let firmware-confirmed permanent bad pages decay back in
-config: s390-randconfig-2200-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203111901.XsHwVygi-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203111901.XsHwVygi-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+commit: 40850443aa1239f71fc65b870a0f0ecd54e42c9d iio: adc: ad4691: add initial driver for AD4691 family
+date:   6 months ago
+config: x86_64-randconfig-r2306-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203111302.ktkJAvh1-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203111302.ktkJAvh1-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 40850443aa12 ("iio: adc: ad4691: add initial driver for AD4691 family")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203111901.XsHwVygi-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203111302.ktkJAvh1-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+>> drivers/iio/adc/ad4691.c:757:9: sparse: sparse: Initializer entry defined twice
+   drivers/iio/adc/ad4691.c:758:9: sparse:   also defined here
 
->> drivers/gpu/drm/xe/xe_debugfs.c:124:3: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
-     124 |                 return xe_ttm_vram_handle_addr_fault(xe, pfn << PAGE_SHIFT, false) ?: size;
-         |                 ^
-   drivers/gpu/drm/xe/xe_debugfs.c:120:2: note: previous statement is here
-     120 |         if (pfn == 0)
-         |         ^
-   1 warning generated.
+vim +757 drivers/iio/adc/ad4691.c
 
-
-vim +/if +124 drivers/gpu/drm/xe/xe_debugfs.c
-
-    98	
-    99	static ssize_t inject_mempage_offline_trigger(struct file *f,
-   100						      const char __user *ubuf,
-   101						      size_t size, loff_t *pos)
-   102	{
-   103		struct xe_device *xe = file_inode(f)->i_private;
-   104		struct xe_tile *tile = xe_device_get_root_tile(xe);
-   105		struct xe_vram_region *vr = tile->mem.vram;
-   106		u64 pfn;
-   107		int ret;
-   108	
-   109		if (!vr)
-   110			return -ENODEV;
-   111	
-   112		ret = kstrtou64_from_user(ubuf, size, 0, &pfn);
-   113		if (ret)
-   114			return ret;
-   115	
-   116		if (!xe_fault_mempage_offline())
-   117			return size;
-   118	
-   119		xe_warn(xe, "Page offlining test interface accessed. Notice: Offlined or reserved memory pages cannot be reclaimed dynamically. A driver rebind (unbind and bind loop) is required post-test to clean up.\n");
-   120		if (pfn == 0)
-   121			return xe_ttm_vram_inject_fault(xe) ?: size;
-   122	
-   123		/* User provided PFN - convert to DPA and inject */
- > 124			return xe_ttm_vram_handle_addr_fault(xe, pfn << PAGE_SHIFT, false) ?: size;
-   125	}
-   126	
+   752	
+   753	static const struct of_device_id ad4691_of_match[] = {
+   754		{ .compatible = "adi,ad4691", .data = &ad4691_chip_info },
+   755		{ .compatible = "adi,ad4692", .data = &ad4692_chip_info },
+   756		{ .compatible = "adi,ad4693", .data = &ad4693_chip_info },
+ > 757		{ .compatible = "adi,ad4694", .data = &ad4694_chip_info },
+   758		{ }
+   759	};
+   760	MODULE_DEVICE_TABLE(of, ad4691_of_match);
+   761	
 
 -- 
 0-DAY CI Kernel Test Service
