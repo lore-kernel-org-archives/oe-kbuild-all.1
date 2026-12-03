@@ -1,77 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258678;
-	b=ABZxNMYhw/ipVW90Pbwt+rZaESZ5uO0elazoHRdSTIQxmnsnx+ekJKcArJhacADNaV7n
-	 PUWuNaWYoSTSdOMx2teVik/bBXAiB5uAIQHKnMxtyDPIgunMUSW2zkJUKO5yVmKCL1nqn
-	 8L+wMaZVQR+F2fc4jVSJvkBAzUpiVCPSGCn6WrPLgtIjHUpTeD51hh0YOLeKxda6Br6xk
-	 NXJehPbyAZjdAz0f3kd+0MpERtB7CgAnfjcVc/wSgxYMr7U/rcstsoIhxgI6iIrj0S10V
-	 bIIjOPOTncZL5hO86jmetH9BJHRndXMOU9ZiA5O6GcTkvbNPCXjzSkr04he1CPVl4wQ==
+	t=1796259838;
+	b=gv9/FJ0X/wOdT3sB85GG/qkUaPaP8QDRZZA7OH/VBAVN9XlHEhipDKSOX63Yhs6Wopa9
+	 DpA4mamr+9VgyJMy9rnYWq3RNNBiCjPZr0oeHgqj77DDFjAdCaObG4Q1st8SdDbyjQKLu
+	 r82SDYKCGdJ/zxllxt0796E1i5tuT8M8aiLIZV0/PIgy8G1VqikKemxJ7Eg2ApH0wY2GW
+	 nhas4nN8uc8uEMyV9kNix2qGTQ6Kwy5Cr9/fhKR3yiPi2wHc5I2iv1fWo0Lsvc9lePvgs
+	 bDIlag941TCChnz9djnX7NdQDs+6TXhwk7l0//XbnGoX93lwGKb1ZbW/oX5JwlZ6bKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258678;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796259838;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=u3GEqHLh1Ai/w9iWfSNIJd5dwS7bFMe6VMLv/bqOZnY=;
-	b=cagN73Qch8n8Dz9nKZtx5mVqSlmuExZGLfkeh+8rFrVCmkiR3P9KZ3TwWZEyxl03EVGh
-	 85omq97WdrbYybmlxttsQp89TvKz5E1YCWqqAOnMpkVWchmpTZF5Y3Y8xVLYRG5+wNHCS
-	 Asm3rQy97g0ofXp8H1sPLd0wNBBVlo9MXGRqWNW5s5j6lNMLvBqIflDzTtrGGi+D2YEeo
-	 IJHgPalyRzPDUF+oIF/tMFw7KIlqHNl03euQpuOGTMAkriKmR5N6T8Vjozr1hO04ansUI
-	 /9/yIfQT7I1yYGOe+nwlNedT6AgbSrQQjWGHtU5vN4ciPQmU6+zb9lfX+CeFmNq3lIQ==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=duJDsPp5MbhHmRclGPvbg5+w6AfJyvD8QlNOnlJwu68=;
+	b=yAfe8Cxb/UasXHZwcsT2fuu98dPKjzIpZPTlRTEMoYlw17BZQt2897kb6kMTZG+CfoLN
+	 5LILMiJTNozuWGOoYybXoeupjl6E2XxScg7sF3LHjraikg1pwXcSLN6XWJrijVZBh7uQv
+	 Wbvdr0fBQRoLfEIpYFSg6QfuwE8i4jRGRhwVaSlLJeRauy3LBMKev/cQetSMD/4LR9gO8
+	 vmKqkRpu+w9qvFAbBZU6QfrhDjfeCDrspveZvGQIfDnItphWzNiIlfVywRgkEawL4h9Ch
+	 2J11ohs3wTVcCOs9iCzKA72dJS1p9HTTeUgL/XcdU1Uk1dzX/hIONmySeb9T3qGhLow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bWynTPh2;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WO7jjKmZ;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E626B606A322
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 00:44:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E626B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7148606A32C
+	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 01:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7148606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bWynTPh2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WO7jjKmZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796258678; x=1827794678;
-  h=date:from:to:cc:subject:message-id;
-  bh=u3GEqHLh1Ai/w9iWfSNIJd5dwS7bFMe6VMLv/bqOZnY=;
-  b=bWynTPh2JKRPyhq50gqGzwMAPQFwXkUWE/tDsfzjve+mHuAtbz8beHxi
-   xv85iZdjpB2YZFtlo1hxZaDJzxytuHNzWomFCOoIhrY3GwUQiG5eG5Y8Y
-   LUqQyw9eAzPyJEXphx2+CX8UoTXl5gns9WsR+0M4tcJvL37RCqmfRDVvz
-   YWj/v0sYOdJmdBoZ7VINjt44GgDMWoh2ZrukwhI79n//TYkOyEozEDf4P
-   8fjg4s5w3rW+LLspFd77P5ZjzcTXekcgEumHqI84D2Cx52ea3MVzHhQqO
-   ky8IVHa5hcs7iE9x53U0SYwtF9e46ibCc7IAARQTp53VgQey5WsympJXV
-   A==;
-X-CSE-ConnectionGUID: ozDpKvTZS1WicNWkIplcDg==
-X-CSE-MsgGUID: DoIyorTiSPyOtIbTmSQeKg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5247301"
+  t=1796259837; x=1827795837;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=duJDsPp5MbhHmRclGPvbg5+w6AfJyvD8QlNOnlJwu68=;
+  b=WO7jjKmZ1ymtEWg8GZdb++kwoDSUmEaDbkSlWVpJoxZtUqhKzqiDK+CF
+   3co63aEUeTUbOtT387zDXoh3OZoxNa/uDPMain1uKrzYtb+H3Z/zYvWDT
+   xDGwQbj8vpJ5ml7r4WNmivVf+zbC8Rn/y7TLfAtm2qRytsDAsOmdZxMw5
+   sj5arOJd8QqyydRl1alyxRZn9gAqYGeW9thLIrmaqXGSw0IbCX8CpZ9MH
+   HbADT/rLod633MHAe7XKmb+XrrNWFJ3sQyVkdAIdeS7jVCBNaOjZo29AV
+   xT/DMxe14XNTDciDws2vgsev+dCGijEf/uHCusxQyl5XR3zLmqtjQR4bJ
+   Q==;
+X-CSE-ConnectionGUID: XaajEPsDSoyQdwcPPXr4AA==
+X-CSE-MsgGUID: 0PB5pI5oRTiQNaNiTuwgcA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5141972"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5247301"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:44:37 -0800
-X-CSE-ConnectionGUID: Y3IAd2iOQ42G7tQYJLmJZw==
-X-CSE-MsgGUID: kkraoBqiRGqb69LSozwpuA==
+   d="scan'208";a="5141972"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 17:03:56 -0800
+X-CSE-ConnectionGUID: ZkRKJZvvQP+cXXBpyZHXYw==
+X-CSE-MsgGUID: lCWzfBWhQ8ORl6aoWJa2Sw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13649533"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 02 Dec 2026 16:44:37 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+   d="scan'208";a="13915739"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa007.fm.intel.com with ESMTP; 02 Dec 2026 17:03:54 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYuw5-000000003Mo-3aqr;
-	Thu, 03 Dec 2026 00:44:33 +0000
-Date: Thu, 03 Dec 2026 01:44:07 +0100
+	id 1xYvEl-00000001gYH-0Bfq;
+	Thu, 03 Dec 2026 01:03:51 +0000
+Date: Thu, 3 Dec 2026 09:03:45 +0800
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android15-6.6 6/6]
- arch/arm64/kvm/hyp/nvhe/trace.c:174:15: warning: no previous prototype for
- 'rb_event_size'
-Message-ID: <20261203013710.3n9ImS2d-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>, Jan Kara <jack@suse.cz>,
+	Amir Goldstein <amir73il@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev, Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Miklos Szeredi <mszeredi@redhat.com>, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] fsnotify: use rcu_access_pointer() to test the mark
+ connector pointers
+Message-ID: <20261203083353.XuNYnFsf-lkp@intel.com>
+References: <20261202181338.4162502-1-zhangjiayi1014@gmail.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,88 +87,100 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202181338.4162502-1-zhangjiayi1014@gmail.com>
 
-Hi Vincent,
+Hi Jiayi,
 
-FYI, the error/warning still remains.
+kernel test robot noticed the following build errors:
 
-tree:   https://android.googlesource.com/kernel/common android15-6.6
-head:   a88711805158e768eb3ff5d1a0a45216fe7c8847
-commit: 794f874404060e7e14863872950b53e6a7aa9b68 [6/6] ANDROID: KVM: arm64: Add tracing support for the nVHE hyp
-config: arm64-randconfig-r2110-20261202 (https://download.01.org/0day-ci/archive/20261203/20261203013710.3n9ImS2d-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 13.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203013710.3n9ImS2d-lkp@intel.com/reproduce)
+[auto build test ERROR on brauner-vfs/vfs.all]
+[also build test ERROR on jack-fs/fsnotify linus/master v7.4-rc5 next-20261130]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Jiayi-Zhang/fsnotify-use-rcu_access_pointer-to-test-the-mark-connector-pointers/20261202-181338
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git vfs.all
+patch link:    https://lore.kernel.org/r/20261202181338.4162502-1-zhangjiayi1014%40gmail.com
+patch subject: [PATCH] fsnotify: use rcu_access_pointer() to test the mark connector pointers
+config: arm-randconfig-1003-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203083353.XuNYnFsf-lkp@intel.com/config)
+compiler: arm-linux-gnueabi-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203083353.XuNYnFsf-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203013710.3n9ImS2d-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203083353.XuNYnFsf-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
-   arch/arm64/kvm/hyp/nvhe/trace.c: In function 'rb_move_tail':
-   arch/arm64/kvm/hyp/nvhe/trace.c:134:56: warning: variable 'new_head' set but not used [-Wunused-but-set-variable]
-     134 |         struct hyp_buffer_page *tail_page, *new_tail, *new_head;
-         |                                                        ^~~~~~~~
-   arch/arm64/kvm/hyp/nvhe/trace.c: At top level:
->> arch/arm64/kvm/hyp/nvhe/trace.c:174:15: warning: no previous prototype for 'rb_event_size' [-Wmissing-prototypes]
-     174 | unsigned long rb_event_size(unsigned long length)
-         |               ^~~~~~~~~~~~~
+   In file included from include/linux/compiler_types.h:44,
+                    from <command-line>:
+   fs/mount.h: In function 'mnt_notify_add':
+>> include/linux/rcupdate.h:504:9: error: dereferencing pointer to incomplete type 'struct fsnotify_mark_connector'
+     typeof(*p) *local = (typeof(*p) *__force)READ_ONCE(p); \
+            ^
+   include/linux/compiler-context-analysis.h:218:2: note: in definition of macro 'context_unsafe'
+     __VA_ARGS__;   \
+     ^~~~~~~~~~~
+   include/linux/rcupdate.h:625:31: note: in expansion of macro '__rcu_access_pointer'
+    #define rcu_access_pointer(p) __rcu_access_pointer((p), __UNIQUE_ID(rcu), __rcu)
+                                  ^~~~~~~~~~~~~~~~~~~~
+   fs/mount.h:247:20: note: in expansion of macro 'rcu_access_pointer'
+     if ((m->mnt_ns && rcu_access_pointer(m->mnt_ns->n_fsnotify_marks)) ||
+                       ^~~~~~~~~~~~~~~~~~
+--
+   In file included from include/linux/compiler_types.h:44,
+                    from <command-line>:
+   fs/autofs/../mount.h: In function 'mnt_notify_add':
+>> include/linux/rcupdate.h:504:9: error: dereferencing pointer to incomplete type 'struct fsnotify_mark_connector'
+     typeof(*p) *local = (typeof(*p) *__force)READ_ONCE(p); \
+            ^
+   include/linux/compiler-context-analysis.h:218:2: note: in definition of macro 'context_unsafe'
+     __VA_ARGS__;   \
+     ^~~~~~~~~~~
+   include/linux/rcupdate.h:625:31: note: in expansion of macro '__rcu_access_pointer'
+    #define rcu_access_pointer(p) __rcu_access_pointer((p), __UNIQUE_ID(rcu), __rcu)
+                                  ^~~~~~~~~~~~~~~~~~~~
+   fs/autofs/../mount.h:247:20: note: in expansion of macro 'rcu_access_pointer'
+     if ((m->mnt_ns && rcu_access_pointer(m->mnt_ns->n_fsnotify_marks)) ||
+                       ^~~~~~~~~~~~~~~~~~
 
 
-vim +/rb_event_size +174 arch/arm64/kvm/hyp/nvhe/trace.c
+vim +504 include/linux/rcupdate.h
 
-   130	
-   131	static struct hyp_buffer_page *
-   132	rb_move_tail(struct hyp_rb_per_cpu *cpu_buffer)
-   133	{
- > 134		struct hyp_buffer_page *tail_page, *new_tail, *new_head;
-   135	
-   136		tail_page = cpu_buffer->tail_page;
-   137		new_tail = rb_next_page(tail_page);
-   138	again:
-   139		/*
-   140		 * We caught the reader ... Let's try to move the head page.
-   141		 * The writer can only rely on ->next links to check if this is head.
-   142		 */
-   143		if ((unsigned long)tail_page->list.next & HYP_RB_PAGE_HEAD) {
-   144			/* The reader moved the head in between */
-   145			if (!rb_set_flag(tail_page, HYP_RB_PAGE_UPDATE))
-   146				goto again;
-   147	
-   148			WRITE_ONCE(cpu_buffer->meta->overrun,
-   149				   cpu_buffer->meta->overrun + new_tail->entries);
-   150			WRITE_ONCE(cpu_buffer->meta->pages_lost,
-   151				   cpu_buffer->meta->pages_lost + 1);
-   152	
-   153			/* Move the head */
-   154			rb_set_flag(new_tail, HYP_RB_PAGE_HEAD);
-   155	
-   156			/* The new head is in place, reset the update flag */
-   157			rb_set_flag(tail_page, 0);
-   158	
-   159			new_head = rb_next_page(new_tail);
-   160		}
-   161	
-   162		local_set(&new_tail->page->commit, 0);
-   163	
-   164		new_tail->write = 0;
-   165		new_tail->entries = 0;
-   166	
-   167		WRITE_ONCE(cpu_buffer->meta->pages_touched,
-   168			   cpu_buffer->meta->pages_touched + 1);
-   169		cpu_buffer->tail_page = new_tail;
-   170	
-   171		return new_tail;
-   172	}
-   173	
- > 174	unsigned long rb_event_size(unsigned long length)
-   175	{
-   176		struct ring_buffer_event *event;
-   177	
-   178		return length + RB_EVNT_HDR_SIZE + sizeof(event->array[0]);
-   179	}
-   180	
+76c8eaafe4f061f Paul E. McKenney        2021-04-21  501  
+573d76f7db5ba05 Paul E. McKenney        2026-06-28  502  #define __rcu_access_pointer(p, local, space) context_unsafe( \
+ca5ecddfa8fcbd9 Paul E. McKenney        2010-04-28  503  ({ \
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15 @504  	typeof(*p) *local = (typeof(*p) *__force)READ_ONCE(p); \
+423a86a610cad12 Joel Fernandes (Google  2018-12-12  505) 	rcu_check_sparse(p, space); \
+0381ade2ea82b48 Ricardo Ribalda         2026-09-14  506  	((TYPEOF_NO_ADDRESS_SPACE(*p) __force __kernel *)(local)); \
+573d76f7db5ba05 Paul E. McKenney        2026-06-28  507  }) )
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15  508  #define __rcu_dereference_check(p, local, c, space) \
+ca5ecddfa8fcbd9 Paul E. McKenney        2010-04-28  509  ({ \
+ac59853c06993a4 Pranith Kumar           2014-11-13  510  	/* Dependency order vs. p above. */ \
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15  511  	typeof(*p) *local = (typeof(*p) *__force)READ_ONCE(p); \
+f78f5b90c4ffa55 Paul E. McKenney        2015-06-18  512  	RCU_LOCKDEP_WARN(!(c), "suspicious rcu_dereference_check() usage"); \
+423a86a610cad12 Joel Fernandes (Google  2018-12-12  513) 	rcu_check_sparse(p, space); \
+0381ade2ea82b48 Ricardo Ribalda         2026-09-14  514  	((TYPEOF_NO_ADDRESS_SPACE(*p) __force __kernel *)(local)); \
+ca5ecddfa8fcbd9 Paul E. McKenney        2010-04-28  515  })
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15  516  #define __rcu_dereference_protected(p, local, c, space) \
+ca5ecddfa8fcbd9 Paul E. McKenney        2010-04-28  517  ({ \
+f78f5b90c4ffa55 Paul E. McKenney        2015-06-18  518  	RCU_LOCKDEP_WARN(!(c), "suspicious rcu_dereference_protected() usage"); \
+423a86a610cad12 Joel Fernandes (Google  2018-12-12  519) 	rcu_check_sparse(p, space); \
+0381ade2ea82b48 Ricardo Ribalda         2026-09-14  520  	((TYPEOF_NO_ADDRESS_SPACE(*p) __force __kernel *)(p)); \
+ca5ecddfa8fcbd9 Paul E. McKenney        2010-04-28  521  })
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15  522  #define __rcu_dereference_raw(p, local) \
+995f1405610bd84 Paul E. McKenney        2016-07-01  523  ({ \
+995f1405610bd84 Paul E. McKenney        2016-07-01  524  	/* Dependency order vs. p above. */ \
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15  525  	typeof(p) local = READ_ONCE(p); \
+0381ade2ea82b48 Ricardo Ribalda         2026-09-14  526  	((TYPEOF_NO_ADDRESS_SPACE(*p) __force __kernel *)(local)); \
+995f1405610bd84 Paul E. McKenney        2016-07-01  527  })
+24ba53017e188e0 Chun-Hung Tseng         2021-09-15  528  #define rcu_dereference_raw(p) __rcu_dereference_raw(p, __UNIQUE_ID(rcu))
+ca5ecddfa8fcbd9 Paul E. McKenney        2010-04-28  529  
 
 -- 
 0-DAY CI Kernel Test Service
