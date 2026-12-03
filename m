@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288215;
-	b=LziMza/PZ5RuUOufISeAvE14AtvSiZ25lMOEqSpgnPr3TVVw0T2ZSCZ7+08F4eBeSgQ9
-	 JMBZY0jkqiH/CC1yNjDHejsD/GQPnpvDNJ+t5Kntb5b6F2VivJJOEiGLoeA5hClf/wp1c
-	 7+wvKz+4X9IXbtUPwLzwguzZvY5MJVz0hH7X0+yddB/1x/bi4Zh/XZ5yqO0HSj1kuKHZo
-	 qfAmYB9rPeN117tDuemcEMowtbkwBTHKvsyC/PT3istyIU+XfNXyFGq+ur7aIzuODs4UA
-	 OWLI4mM0oG/vku41XSiUF1ZtLJs+C+J8a1ek4LG023mtCljlHg94KRT4MKN+SzteAcw==
+	t=1796288449;
+	b=YsvppwWTdfUhtCPPBIpgSzNNwafTby7Q0UTqXTULbAVQ/SyEu+W+9z9ZpbJAHK15q6fQ
+	 /lxroqHtevJU8Qh9YrokdNpmadhkcIVf9V+YukeJ0dAlldU4opV1kkZZhZf43lOpEM2H3
+	 btAbjU2ZgQoPRXc5BlLOCUD16b4Crj3WdiXe8BiPn6seO8zhU2ZurK/n52IAEx0QUlxiD
+	 mVxXk2drxPqGf/Jy0ynsn1C5HoklkGOn2l2eMBio64yCimsSnKTgEZUWggXtt0VD5MzL1
+	 xix8wWtotQVam8IHiZTbi3PcATJy83Uwwo3dYpR79hhIUlEo1SAzCh0lR7kH+M/+n6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288449;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=ZSvTkSdQ3Zx+ZrRkm/p9hw/ukHFfNesEHQvajMO8eys=;
-	b=XO5swL2eTm6/6nfMIhLZOIMpLAff+XtV6KtuGpHPUrb+CyfnLNOjz3NN9PzBwly6mhgD
-	 oi5SJSvxmlBj+S7WPmcPmKYYzhhsAPZIaEkx1GToRm4v3I79Yww9Uckd5UJOW5qiijR8J
-	 PPEdMdV6T4tc1wcTVG2KEZVlj+psz5Wci1HtlsAMAXA+lX/pfTQKjn0dQrOQaoqQWh0RR
-	 4ULP3vrZ5+T0qbZ7/FeaKZn26bH7Mr5Qduux1w7PM+3hfkCNkNPTyuWstoa0fd9CTau9r
-	 95kJhDkQdmxs2mjZyLgQSizEI0wRRxtJtPbYYBowgW36fvIlDxBbxAMeBG6mR9OMA6g==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zk5PrYGx2MNzuxqW8qha2fnz9s3iSoW7g30xH5u309Q=;
+	b=llw95ZO2StLg3ulKiRS0Sxj9rEevLJFWAjGKWvIBuuJkU6RuOCyWf1l+0a5hRzVgETkr
+	 VWBo5qaJeiTtj/F2FPMF+6m5nPOOJ4NWm+m0tKWeGGHFngs3tQ3FCQYRKb459uJf0+soH
+	 QjccuTgVqLsouI/l6fdCFMFaHre2cniYco3EVmQrY3xsLOvaqMShGIlPX89LDs2WaBVvu
+	 dvFVl1ftVd3En1TtjzoprOa6HHkp52gaGqekzHZOmfjXL3tFHDPgKqig078p1/8Hhq1eC
+	 AiOsQU62rCtXxS5tORUzbfSuXM+q5pWb/VbfNBmYP2sqYelgYtVYmS43/qFcNY0rq4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=diKrweCF;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WK9ij5fG;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C24FE606A330
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 08:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C24FE606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F46606A32C;
+	Thu,  3 Dec 2026 09:00:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0F46606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=diKrweCF
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WK9ij5fG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796288214; x=1827824214;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=ZSvTkSdQ3Zx+ZrRkm/p9hw/ukHFfNesEHQvajMO8eys=;
-  b=diKrweCFwEVVlpckX2YPH3wnMQ+/PIKvuW2dY8rreGIMn3GxTDMjSSJz
-   2/2hdMpEZuzE5DcTQZL2uT6UnnLDlaEWYDspfJf/Vg2SVhO6A8t7HR9JC
-   a2EAL3nHDXItu+CZ6NTuPSbRNBYsvTtgitQgZcxFQTsKNPSOa5nyoDhFk
-   ju4Fpk5uUfPtyp/zR+UtraGBExS59iKTIxM8sVmxGkii0Fy2X3GBVTnTF
-   KDSy2hbeu2WS72sI0M7suuM1rxJ3nGoau9iXLpopsJupTd0Esk2PYYuZx
-   TPbZjxW6HgN4l19Za+LwfKJCMFZcNRo4666Am4hVp5yIY/jFDZfVmhXPv
-   g==;
-X-CSE-ConnectionGUID: yyTJbrMLQXys133kKT0fQw==
-X-CSE-MsgGUID: Kn/4LuEoTAqTxwLkQNTuHg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5248639"
+  t=1796288449; x=1827824449;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=zk5PrYGx2MNzuxqW8qha2fnz9s3iSoW7g30xH5u309Q=;
+  b=WK9ij5fGZz4GXJnFkH6kLQlf9/oc/HfKVbLdfMN+mU/jesNDLya65cNK
+   EHF1tsBvqLEiWV86sKpTO5DlpoIsR+kehVXORZC+mfensFWQplawls5EG
+   sHxRl8bIWgvvk/osmxPMem5etY8SEi+9Zugl0ULFIRmRVtG8z7ig0DOZ0
+   zqYwcOtWH3rdoZgEsfQQdM67d86zsvN91dOQycgiFzYbdnFkY1jN9KE7g
+   PTxgnsFhsRjrF86TPKSEqkOmvK1UoVvngFKnZF7LQb8pw+8IXyv7az6qs
+   run3lmiRo/h4jrBnaoXXk04W4/D4o2YPMByPrU1MD6OJhskX57K4uh2n8
+   A==;
+X-CSE-ConnectionGUID: 1Ei0mc5sRRiNQktu+7uQbQ==
+X-CSE-MsgGUID: 2+XYGW73RtW7kGtLtg+NOA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5147263"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5248639"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 00:56:54 -0800
-X-CSE-ConnectionGUID: jDEyLECxTC6C2C6cfSMLow==
-X-CSE-MsgGUID: IAHon4kVRMan/eXYfHzqqg==
+   d="scan'208";a="5147263"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:00:42 -0800
+X-CSE-ConnectionGUID: zWJ8EFf4TJ24bVDEcjOO7A==
+X-CSE-MsgGUID: EQO4qLYHTFGWUU8zJvO6Dg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14315647"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 03 Dec 2026 00:56:53 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+   d="scan'208";a="15404893"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa012.fm.intel.com with ESMTP; 03 Dec 2026 01:00:41 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZ2cU-000000003du-34Gy;
-	Thu, 03 Dec 2026 08:56:50 +0000
-Date: Thu, 03 Dec 2026 09:56:42 +0100
+	id 1xZ2gA-00000001hGT-2Xdl;
+	Thu, 03 Dec 2026 09:00:38 +0000
+Date: Thu, 03 Dec 2026 17:00:22 +0800
 From: kernel test robot <lkp@intel.com>
-To: =?utf-8?Q?"Thi=C3=A9baud?= Weksteen" <tweek@google.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Paul Moore <paul@paul-moore.com>,
- Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: mm/memfd.c:452:26: sparse: sparse: Initializer entry defined
- twice
-Message-ID: <20261203094828.YwLaEPBb-lkp@intel.com>
+To: "Thomas =?utf-8?Q?Wei=C3=9Fschuh"?= <linux@weissschuh.net>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
+Subject: [thomas-weissschuh:b4/vdso-no-fallback 5/14]
+ arch/arm/vdso/vgettimeofday.c:23:9: error: call to undeclared function
+ '__cvdso_clock_getres_time32'; ISO C99 and later do not support implicit
+ function declarations
+Message-ID: <20261203164849.eC3L0ERC-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -82,78 +84,75 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: 094e94d13b606b820e3d1383e3a361f680ff023a memfd,selinux: call security_inode_init_security_anon()
-date:   1 year, 1 month ago
-config: um-randconfig-r2308-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203094828.YwLaEPBb-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203094828.YwLaEPBb-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/thomas.weissschuh/l=
+inux.git b4/vdso-no-fallback
+head:   e7585172d6d3d2531251aa75b9e9d84b1634d58d
+commit: c0e895b7273d04bdf8b313acba5f4aa887e2ea41 [5/14] arm
+config: arm-defconfig (https://download.01.org/0day-ci/archive/20261203/202=
+61203164849.eC3L0ERC-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 21c=
+85ffc5771af718a41402f20b1cd1fd3289984)
+reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
+/20261203/20261203164849.eC3L0ERC-lkp@intel.com/reproduce)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
+If you fix the issue in a separate patch/commit (i.e. not just a new versio=
+n of
 the same patch/commit), kindly add following tags
-| Fixes: 094e94d13b60 ("memfd,selinux: call security_inode_init_security_anon()")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203094828.YwLaEPBb-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203164849.eC3L0ERC-lkp=
+@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
->> mm/memfd.c:452:26: sparse: sparse: Initializer entry defined twice
-   mm/memfd.c:452:26: sparse:   also defined here
+All errors (new ones prefixed by >>):
 
-vim +452 mm/memfd.c
+>> arch/arm/vdso/vgettimeofday.c:23:9: error: call to undeclared function '=
+__cvdso_clock_getres_time32'; ISO C99 and later do not support implicit fun=
+ction declarations [-Wimplicit-function-declaration]
+      23 |         return __cvdso_clock_getres_time32(clock_id, res);
+         |                ^
+   arch/arm/vdso/vgettimeofday.c:23:9: note: did you mean '__vdso_clock_get=
+res_time64'?
+   include/vdso/gettime.h:23:5: note: '__vdso_clock_getres_time64' declared=
+ here
+      23 | int __vdso_clock_getres_time64(clockid_t clock, struct __kernel_=
+timespec *ts);
+         |     ^
+   arch/arm/vdso/vgettimeofday.c:41:9: error: call to undeclared function '=
+__cvdso_clock_getres'; ISO C99 and later do not support implicit function d=
+eclarations [-Wimplicit-function-declaration]
+      41 |         return __cvdso_clock_getres(clock_id, res);
+         |                ^
+   arch/arm/vdso/vgettimeofday.c:41:9: note: did you mean '__vdso_clock_get=
+res'?
+   arch/arm/vdso/vgettimeofday.c:20:5: note: '__vdso_clock_getres' declared=
+ here
+      20 | int __vdso_clock_getres(clockid_t clock_id,
+         |     ^
+   2 errors generated.
 
-   431	
-   432	static struct file *alloc_file(const char *name, unsigned int flags)
-   433	{
-   434		unsigned int *file_seals;
-   435		struct file *file;
-   436		struct inode *inode;
-   437		int err = 0;
-   438	
-   439		if (flags & MFD_HUGETLB) {
-   440			file = hugetlb_file_setup(name, 0, VM_NORESERVE,
-   441						HUGETLB_ANONHUGE_INODE,
-   442						(flags >> MFD_HUGE_SHIFT) &
-   443						MFD_HUGE_MASK);
-   444		} else {
-   445			file = shmem_file_setup(name, 0, VM_NORESERVE);
-   446		}
-   447		if (IS_ERR(file))
-   448			return file;
-   449	
-   450		inode = file_inode(file);
-   451		err = security_inode_init_security_anon(inode,
- > 452				&QSTR(MEMFD_ANON_NAME), NULL);
-   453		if (err) {
-   454			fput(file);
-   455			file = ERR_PTR(err);
-   456			return file;
-   457		}
-   458	
-   459		file->f_mode |= FMODE_LSEEK | FMODE_PREAD | FMODE_PWRITE;
-   460		file->f_flags |= O_LARGEFILE;
-   461	
-   462		if (flags & MFD_NOEXEC_SEAL) {
-   463			inode->i_mode &= ~0111;
-   464			file_seals = memfd_file_seals_ptr(file);
-   465			if (file_seals) {
-   466				*file_seals &= ~F_SEAL_SEAL;
-   467				*file_seals |= F_SEAL_EXEC;
-   468			}
-   469		} else if (flags & MFD_ALLOW_SEALING) {
-   470			/* MFD_EXEC and MFD_ALLOW_SEALING are set */
-   471			file_seals = memfd_file_seals_ptr(file);
-   472			if (file_seals)
-   473				*file_seals &= ~F_SEAL_SEAL;
-   474		}
-   475	
-   476		return file;
-   477	}
-   478	
 
--- 
+vim +/__cvdso_clock_getres_time32 +23 arch/arm/vdso/vgettimeofday.c
+
+8512287a8165592 Nathan Lynch      2015-03-25  19 =20
+95216f4647e7828 Thomas Wei=C3=9Fschuh  2026-07-02  20  int __vdso_clock_get=
+res(clockid_t clock_id,
+95216f4647e7828 Thomas Wei=C3=9Fschuh  2026-07-02  21  			struct old_timesp=
+ec32 *res)
+74d06efb9c2f99b Vincenzo Frascino 2019-11-04  22  {
+95216f4647e7828 Thomas Wei=C3=9Fschuh  2026-07-02 @23  	return __cvdso_cloc=
+k_getres_time32(clock_id, res);
+74d06efb9c2f99b Vincenzo Frascino 2019-11-04  24  }
+74d06efb9c2f99b Vincenzo Frascino 2019-11-04  25 =20
+
+:::::: The code at line 23 was first introduced by commit
+:::::: 95216f4647e7828de5d9d3a69978e7b8ba21e700 ARM: VDSO: Respect COMPAT_3=
+2BIT_TIME
+
+:::::: TO: Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
+:::::: CC: Thomas Gleixner <tglx@kernel.org>
+
+--=20
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
