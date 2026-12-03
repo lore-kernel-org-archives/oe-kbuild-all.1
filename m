@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796338350;
-	b=m5wwNq8QdoOBxUoynrsS758p0rKvHJVZOTmKXL87vHv6Ry+Ukw6KQv/mXrvWlZF2mzcD
-	 dSpqarWPslma0FgHeF6OZiGj6JGVfnCuxQ6vMujNcc7XSdqorCSqcLs1E4jOVUyLCDKfr
-	 Ot0sCQY75wEFDhW4TY+r6m9cK9dT7RVEaVloZKKfG/s7WSkTYP0YTZjOrtMICJWiSVFlX
-	 DiuJvFkA23fq25ZWaKqLn1W9K6WDyKGu+LliQuI9qb50+92kgL5Bc+DD5033HAOofc1nd
-	 Ksq5802IMYmNVeO4a0rko7bueq4NYBg6knJau+jZwbDYYPOnFdKRYUVSxCuSVOKo57w==
+	t=1796338670;
+	b=OuRDHFJrT6SyXdyxBciouIy3fLvKBz9K82pPtDsAVF9FInh8cqeVqyjTMpIFg3Tq9/dj
+	 vvKa7crIT9riYqaJywBbg/UlOPSp2LV68Me5d1J22YGrbobj4FSHNmafwi4lPOGlQkrk1
+	 mNziJJFlKafXVbqEIrbOn6YjJ4JcbFPdO4Fp981w2/fgis7la0pCV32zfjr4/V8mRpyua
+	 8bBWyEx8Wce/clObRNmeDbQOVSDWXYruqGE+Cl+WyQWUfRk2vmNj2kgtF3Prze7elDser
+	 LnHDHYSANc4n5ZPu/400tHx91ShYhtnqbfiLAs0o7XuzsVa1iIdcZEhjRw4P2OYQe1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796338350;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338670;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=QKYR3tIlRIw8cYzehmEr1oEzy5L5UvgOgiQ/nXTsOqk=;
-	b=OupzIaQhkd5JJQ5VFpM/I8ukTQ5IZDnjFuGvGW4O29+LPtOqDavduVMks1b9B/05oKHL
-	 Xy0+M3QkWNlelpJHEo2mP9zUoa3FG0Tin8A9yskAxHPbkDz2MyMkf42hS1X5UmGS/WH3s
-	 NFf1s+CpmiK0eLJbaNhbaVT0gOwPYHVHmWaQc3JdGAG0xUvphGG2p9bv2I+mAL0o/y9xI
-	 WEs8hyMjnnObYTKj0zTGg5iHk4InqU8kicEqv0lB7TmRrHLFBB7utbQ4k1aPwD5afsKIx
-	 fnn5Iz4YSAM7hGvZMwbYOshRYrZ6AWUMiMUC6jyS1pD3E4siVFymWnHzgzc4I6XROnQ==
+	bh=8IkPn2GGxF+LA1TLd8T/EUV9mCXvAtEvZrTiiTFGn6w=;
+	b=DiROvph8Fv5XgQtR+HT+Cl+ledIt6ibrYrLtK0V1ME2/S6CkN08/o1J+hcnBWUQbel9E
+	 YoPLdbi/di7LMT84vMWIWK7/eQ67J0yaLgs2k4IM+tqrUwQbtYV1kdVTYP/FbqI4awbnn
+	 vKSy+3/NwZG/NOWN8ZhsDQIlSHupCJL0seKfGc9ZKZdaWUZ7dJZtO7GEAtimMw7cScA57
+	 ejAMQUvEUP6+VYreeqStBz05pMUvwruO4VdQMsPZncYlMFVm7723BTGCwk/2rrTJ8qmRp
+	 l8HOj739asPRgYuMLupskYzAILG693eMasi684ZzozT3J2bFmn0n1jAjSgCa2WlzvOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YVmUChqI;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=heT9D42s;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EEBB606A332
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 22:52:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EEBB606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1229606A32C
+	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 22:57:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1229606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YVmUChqI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796338350; x=1827874350;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=QKYR3tIlRIw8cYzehmEr1oEzy5L5UvgOgiQ/nXTsOqk=;
-  b=YVmUChqIj229bEOGYj3/wl2BrJyWYzNsSlTdCGbEjxenaLXw4w0h94VE
-   c9x3IZDNzrU5lgrFn0J5CR8sDRi5B34J7yTwJk6pl5rJMlgyaZmfBGkgp
-   FPrY1ZJOOu2wp1gM8BVlk23jWU2+fcfvEpnFFZ19hZnQLHbzckBDmFS2j
-   1sv4/bD/yACMO2AxzRN5QvDNS6DydY+phhPLY1ANlWACp5bTem3Pc8PM2
-   2wBpfX+uFtFw0hBnV+2dTDmGuvdSL77jvNE5LO8w9E9gb/yTk2w3bT+Gk
-   kN54bbZxkYt0jn3jlD/2jKHU9ZTduOyXON7F1RyKkM//4Gg9dOJZJ8bt5
-   w==;
-X-CSE-ConnectionGUID: VDlj+zePT0SYOyksTWp7Wg==
-X-CSE-MsgGUID: tItaTHTjRHiOlbzaZbiRGA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5332383"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5332383"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 14:52:29 -0800
-X-CSE-ConnectionGUID: 9vjnsGHGTvSxCmw+S0WaWA==
-X-CSE-MsgGUID: F4thBWPdQvW6bZ8DzwHxtg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15577783"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 03 Dec 2026 14:52:28 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZFf7-0000000040A-44ch;
-	Thu, 03 Dec 2026 22:52:25 +0000
-Date: Thu, 03 Dec 2026 23:51:57 +0100
-From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android15-6.6 1/1]
- drivers/gpu/drm/i915/display/intel_color.c:785:15: sparse: sparse: unsigned
- value that used to be signed checked against zero?
-Message-ID: <20261203234037.pOzMSJM0-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=heT9D42s
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jgVQP1T6Pz1XNKtx;
+	Thu,  3 Dec 2026 22:57:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796338666; x=1798930667; bh=8IkPn2GGxF+LA1TLd8T/EUV9
+	mCXvAtEvZrTiiTFGn6w=; b=heT9D42s7rAPH1/oht/QRe6ocHJ0iR6hxCvcnZVi
+	+ENr81gJeTz8DFqbkYG//kSvKyCQVBOtWmHo0pEtuBer+LNNQe3OC1nkBMdb1siK
+	BcL4DTXBKU4UKzuSRekFSuTFKPV/TOyndI4mnjXLur6jmOE+5jOhKwlCLNfw3u8W
+	SlaFoNpAyVaJ0cRMlR5UFJ4HOc/zqjTdF4ag8I+cvW30yljw4jxZvYr3lFN2dmFh
+	FaXgeecdVXRXHei4KFmVkFzD0wbs/wz4pv9VSphziNsaK1el7OwvcKdhy7J0g0dY
+	w+Ig/OV+oaJ9ZJZDrNTBtiT7GKR4KNybWy2MambYRIyAfg==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id OfZVRhabMSsh; Thu,  3 Dec 2026 22:57:46 +0000 (UTC)
+Received: from [IPV6:2a00:79e0:2ed2:d:e3e0:7d5f:bc86:ba5c] (unknown [104.135.182.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jgVQL10shz1XMFvk;
+	Thu,  3 Dec 2026 22:57:46 +0000 (UTC)
+Message-ID: <f9fbbbb9-feed-4932-a725-7e63a5c0a53a@acm.org>
+Date: Thu, 3 Dec 2026 14:57:45 -0800
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -83,73 +70,57 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [linux-next:master 9454/14229]
+ kernel/sched/cpufreq_schedutil.c:732:31: sparse: sparse: Initializer entry
+ defined twice
+To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ kernel test robot <lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, "Rafael J. Wysocki" <rjw@rjwysocki.net>,
+ Christian Loehle <christian.loehle@arm.com>, linux-sparse@vger.kernel.org,
+ sparse@chrisli.org
+References: <20261203091753.WpTaK2OO-lkp@intel.com>
+ <be8c015c-87d2-4a22-be36-2efeba2dfceb@oss.qualcomm.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <be8c015c-87d2-4a22-be36-2efeba2dfceb@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
 
-tree:   https://android.googlesource.com/kernel/common android15-6.6
-head:   79b0613b1469034890f89c55eca1f22691874e5b
-commit: 26c3d697becf32cc4331c9f74fa1b6d0f261cc8c [1/1] minmax.h: use BUILD_=
-BUG_ON_MSG() for the lo < hi test in clamp()
-config: x86_64-randconfig-r2303-20261203 (https://download.01.org/0day-ci/a=
-rchive/20261203/20261203234037.pOzMSJM0-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
-/20261203/20261203234037.pOzMSJM0-lkp@intel.com/reproduce)
+On 12/3/26 1:21 AM, Zhongqiu Han wrote:
+> Ccing Chris and linux-sparse@vger.kernel.org
+>=20
+> This is a pre-existing sparse false positive in
+> __IRQ_WORK_INIT(), not something introduced by this patch.
+>=20
+> With the same sparse(v0.6.5-rc1-94-g0d159c10), config and W=3D1, the
+> parent commit already reports the identical warning, just at the header=
+:
+>=20
+>  =C2=A0 ./include/linux/irq_work.h:34:17: sparse: warning: Initializer =
+entry
+> defined twice
+>=20
+> which is init_irq_work() expanding the same __IRQ_WORK_INIT() macro. Th=
+e
+> patch replaces init_irq_work() with IRQ_WORK_INIT_HARD(), so the warnin=
+g
+> moves to the call site. Apart from that, the sparse output for
+> kernel/sched/build_utility.c is identical before and after the patch.
+>=20
+> Every IRQ_WORK_INIT*() user warns the same way under W=3D1, e.g.:
+>=20
+>  =C2=A0 kernel/irq_work.c:46:9: sparse: warning: Initializer entry defi=
+ned twice
+>  =C2=A0 kernel/task_work.c:20:9: sparse: warning: Initializer entry def=
+ined=20
+> twice
+>  =C2=A0 kernel/rcu/srcutree.c:267:35: sparse: warning: Initializer entr=
+y=20
+> defined twice
+Thanks for having reported this. I'm the new sparse maintainer and I'm
+working on a fix.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203234037.pOzMSJM0-lkp=
-@intel.com/
+Best regards,
 
-sparse warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/i915/display/intel_color.c:785:15: sparse: sparse: unsig=
-ned value that used to be signed checked against zero?
-   drivers/gpu/drm/i915/display/intel_color.c:783:35: sparse: signed value =
-source
-
-vim +785 drivers/gpu/drm/i915/display/intel_color.c
-
-29dc3739e50da357 drivers/gpu/drm/i915/intel_color.c         Lionel Landwerl=
-in 2016-03-16  779 =20
-0ff3b23f0c9b85df drivers/gpu/drm/i915/display/intel_color.c Ville Syrj=C3=
-=A4l=C3=A4     2020-03-03  780  /* convert hw value with given bit_precisio=
-n to lut property val */
-0ff3b23f0c9b85df drivers/gpu/drm/i915/display/intel_color.c Ville Syrj=C3=
-=A4l=C3=A4     2020-03-03  781  static u32 intel_color_lut_pack(u32 val, in=
-t bit_precision)
-0ff3b23f0c9b85df drivers/gpu/drm/i915/display/intel_color.c Ville Syrj=C3=
-=A4l=C3=A4     2020-03-03  782  {
-0ff3b23f0c9b85df drivers/gpu/drm/i915/display/intel_color.c Ville Syrj=C3=
-=A4l=C3=A4     2020-03-03  783  	u32 max =3D 0xffff >> (16 - bit_precision);
-0ff3b23f0c9b85df drivers/gpu/drm/i915/display/intel_color.c Ville Syrj=C3=
-=A4l=C3=A4     2020-03-03  784 =20
-0ff3b23f0c9b85df drivers/gpu/drm/i915/display/intel_color.c Ville Syrj=C3=
-=A4l=C3=A4     2020-03-03 @785  	val =3D clamp_val(val, 0, max);
-0ff3b23f0c9b85df drivers/gpu/drm/i915/display/intel_color.c Ville Syrj=C3=
-=A4l=C3=A4     2020-03-03  786 =20
-0ff3b23f0c9b85df drivers/gpu/drm/i915/display/intel_color.c Ville Syrj=C3=
-=A4l=C3=A4     2020-03-03  787  	if (bit_precision < 16)
-0ff3b23f0c9b85df drivers/gpu/drm/i915/display/intel_color.c Ville Syrj=C3=
-=A4l=C3=A4     2020-03-03  788  		val <<=3D 16 - bit_precision;
-0ff3b23f0c9b85df drivers/gpu/drm/i915/display/intel_color.c Ville Syrj=C3=
-=A4l=C3=A4     2020-03-03  789 =20
-0ff3b23f0c9b85df drivers/gpu/drm/i915/display/intel_color.c Ville Syrj=C3=
-=A4l=C3=A4     2020-03-03  790  	return val;
-0ff3b23f0c9b85df drivers/gpu/drm/i915/display/intel_color.c Ville Syrj=C3=
-=A4l=C3=A4     2020-03-03  791  }
-0ff3b23f0c9b85df drivers/gpu/drm/i915/display/intel_color.c Ville Syrj=C3=
-=A4l=C3=A4     2020-03-03  792 =20
-
-:::::: The code at line 785 was first introduced by commit
-:::::: 0ff3b23f0c9b85df195a97277963b9a834389b50 drm/i915: Refactor LUT read=
- functions
-
-:::::: TO: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
-:::::: CC: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
-
---=20
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Bart.
