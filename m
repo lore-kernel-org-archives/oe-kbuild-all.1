@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796265061;
-	b=y0HU7G5B9LnrZuSch91677k/oW+OIvKLml05kOOur+CnxZSsTBo+AJVEGqyE0QJnUfFw
-	 PfZxb59HgLRJSG6UIjIx8X+6rOhkP+znDBDV205lKLQnzE0dpg0BzjNg0ktoM42w7t8p7
-	 kBXjy3wY+wvuXQpwbnT2No1e+XiHtF4P7C603dNUkjUI3qy4hQo/0H6IgccA+QAkdsv4U
-	 vRgeuj066O5kX4qAKWR3KAQQdrdTr1A/JbC0DQCRhv5PS78qs6kvc8u5p0qicYRisjJo1
-	 cFLfI6M0ttlaLy7d3lq0mBrF1U4UIw3RrIJKSvCB5TfH3yhKDbmWmcAl39RUQdqMf7Q==
+	t=1796265192;
+	b=S2z3pzjF3oVKha/GboU1s6G5Vga14ezc1v10FdiohcuhwqoZVvSeiti2KQKpoys7h3fP
+	 LhaAB+9a/pv85x0erfbJlUj1PAoHQWXSX4S0XlfJ0sq+jtiASXLnX8hWaVh7ymn7BpOVp
+	 0uWvnZIhvqNEtfrUTnTfLOa/DaCTSYb0sCWXb6FFcZy/lii5Q+ZYv1dS7Roi1V5jIMOWO
+	 cHrCpz6BL0B0pek43DDzdr2uEnnhER4zR7s+dA8A7bDeubQgAe3uSUcXUYfOgxiREwmWK
+	 ShTV6PBYzi07I4KQdWiaJhdcaR09jgwaVj9UM8L4WT9yoxE8UmVTsQZ03xN7EsQGT/g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265192;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
@@ -27,97 +27,98 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=PetFlkihOUxyUhHqC/Jj3blauULRhB5cWf9m9pt4klA=;
-	b=kwUhPX8hJk4LBiJ/HU5eC6MAUVRzzIEaBMRyaDjdLm7LGoHFtKuRwS7MCGqR/UgxPKG1
-	 dXrXcIJFJOh5It6rz+kbJIdHihavz2rf4vgBaCNddPT2yKY3xMwOyQlL1jLkOmkADrrPr
-	 qOaMgUl+4TlMJtRLezHj+n4XAlrURPJpslcXVo/5Fn2ewu9zBqTJty3bTxKxwKxwXUMYQ
-	 39plPUOAWHk3u8LEv+EqlWhpDsbdeFweumyDRF/2DVlIBqbCradsijbp++ydb4NQ+Cm1x
-	 Nr4Di/DOopEThOk/4nmTlCww42f0rFzAr9RI6miiOf6sgpuWVuTdmTG1YhaQJh6NXqA==
+	bh=WlHfljXB9cinZ8hsrJoWq9SUoe3LTNzuruRQRtfxIfI=;
+	b=hb68iWubOrz3m+9RyTWD9uq4zDJqh15DUiU7vpPvjGP2lJkTnjQ8XlyDwvuK/aizkduj
+	 YgPmYIFgP2WgynLH7noh9DMp4Ndb2yAxswO45+Z1mCPLO5hGD2yiLaCmKvS45PlSIuJ9Z
+	 QC9limNdJx894Xfk0Bg68VhFjnjlENMM1id2D+wemell5283KARr62XhOgl5FzXRhQ8+L
+	 GsqELq/h0qNDvlTRzFydqHlGJutd5QgxSNAjUFi/gSKYv88URWvkz3NO2N1dURm2Rl7vk
+	 rJvQ0GDKBwq7Dy2rpvC3XdWGrly9KAUXebNCM6sXpP3aETY1kl9rf93J5t5VojCO5Gw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LJkZrxuI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="WgnrE/ts";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E97D606A322
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 02:31:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E97D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9E9F606A333
+	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 02:33:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9E9F606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LJkZrxuI
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WgnrE/ts
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796265060; x=1827801060;
+  t=1796265191; x=1827801191;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=PetFlkihOUxyUhHqC/Jj3blauULRhB5cWf9m9pt4klA=;
-  b=LJkZrxuIXgIU+akmqsHuApOjweOgpOn2da6g2pPmV2ZKqFiXVQBIeTEX
-   SvXk8Wp0F0sxmipqpmP0QKVU6hMIMAPh3SwIn4bTXVuXTgknDx1F7wml0
-   y4Ej20Ty2LldwwAdKTBok25q7yI/5IYXJu+HtonnjDMTipqJpF5wEkcGD
-   LnekKHim8nJGM/8ftOcu6cyB7o6+YlOkJ1ZKvQx7QGrgKxb7q0OYPh9n6
-   PpeCa6R2iK32Q82HDNGrsufkxVkSbHWW8FWQNP6qVl2MHsqKLsJ5DJnN+
-   SnM+7lUvSEbu99W9tCJSc1/6z/f1tsLMzlBpV86Kwhns85WLsP+x5Askh
-   Q==;
-X-CSE-ConnectionGUID: BxMspWj+SOqOzpqk4l9AKA==
-X-CSE-MsgGUID: T8PtFk21SBS8bBou2Q788A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5126986"
+  bh=WlHfljXB9cinZ8hsrJoWq9SUoe3LTNzuruRQRtfxIfI=;
+  b=WgnrE/ts1uJcAhgRrMWeH0Dxss5NJ52ubCyGqyAAmkSUDQyI0PzuPlVe
+   mrbuyTfp/XW1eXv4Fxwacy2vBx3MYIRr3crPjv9MwOvpDOGEeZv/sH+qI
+   UI9PV1wyx2iONAvTw94UEsYg472KHkO8tcwBfNq7ju/cIM2SyMc3K588q
+   3yr4Qwy81tGtxLbZ2CQ8NMpA2U411CmktfSushe6jeNjQGj1ptcLAfi+Y
+   b+VNFlZclnI1UcUwV8qUHXXF11oJmFX94tLHtol5mD6RFWFYWzDnMnLAY
+   0ZaD/gXF9JAbAuynwbT0IO6Bq8ooj3ALek65MG1SYMaBbHoBiE31bMing
+   g==;
+X-CSE-ConnectionGUID: xQEmy02lRH61cQpGmqujWw==
+X-CSE-MsgGUID: 6feyj9svTT2tV2ze2wns3Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5225388"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5126986"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:31:00 -0800
-X-CSE-ConnectionGUID: n0Bjkf2RQWChgTJiQ+QLpw==
-X-CSE-MsgGUID: tuzV52xJR2Ghl54RaCQXxw==
+   d="scan'208";a="5225388"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:33:10 -0800
+X-CSE-ConnectionGUID: mC9fr8Z3TkOaS04jA1E3bw==
+X-CSE-MsgGUID: vFdjHJlpQX+TCsLCOlZx2A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13781223"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:30:58 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+   d="scan'208";a="13891552"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:33:10 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 18:30:57 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ 15.2.2562.57; Wed, 2 Dec 2026 18:33:09 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 18:30:57 -0800
-Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.57) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 18:33:09 -0800
+Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.29) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 18:30:56 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 18:33:09 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dE7lcbds9b8eBjuWJIrjGn5d7h45Jk0Z4b9ItC1vGuo1yRHyDXS51++MvKRDCyfTk2BTBf3/ThmlzDn/t66+dwG2IFTfE+86jiwJtXaASnHcMpI7u8YXR76iYbZhxE52qZD9pTWGEGFhl3gJGj6+hGknK7xGGbH1rB+fUQUfHTrL6O3Z5P/ZXH8ybkwJ2LVnetn8O7EBz8zex46dA14Nta+02nPOg8EcAO+ycoLqIzkhImlc4slFTsfmiCFvbJhTfxAghekm+tKrkjKEcjPpUvqxfiGre13kWtB5uG8iDf64nb1yhvsBT6dBwH56ZamveV04KYYs2TT7tBhv2vcI9A==
+ b=cfa+Y4SBF7aVywpCKgz/OtfLgNeDf/li8Ros8wxVTFixa3fyrzXelug2RNIZsuqJCXcL+ax+pt6qUyYHHjLal6g37doA/Scv8YAXcsYoGR4+qPCZ813l93yGBjNJClxOnQIwpMFVySTI9BXLe/98Coz5SCHUhbWv1NzMY+bBQ30kH40YJ8rQk+1lbmwpdmMZEIHpSENRQEIx/OwFxa7PPlxGaILGsH4iwfF5C15mdbK+Cfp1DOMQxLnTc2NHLkDLUrZRFpF0t6yb5LVzKk/Uw8PLe+mjM232NoAprmVC6R/bZvFIah++XPRhHFB0tkhQN6KYxYtj2QxNXGRPfBDFcg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PetFlkihOUxyUhHqC/Jj3blauULRhB5cWf9m9pt4klA=;
- b=LlfmKoMPnXFSmLW2Un+EaN4BdSNP7o7QXwwqqF93n1xzXEhyuEBZErXUyLRlBYkM3nhfoy1xYPtsQRa9H5tDMFbKErE1xLSBZspbQ5Sm54vM75V2JEBbYKYgGEpJUWLY09g8wLawVvZ3pWDPhDLOlYk9Qy2Bl9egx3flqgyNUHAtZ0kWNNA9p8DTfuD941v37KXRHCF6xPNwrKwtsRDvngTKw6Gfl04JMWdTEgbaFk5xE4EzmA1DpHY3V4QCqTXP6M+haP6yiXdaBe+VqKuRHRvpxzUNT7PZJ3J2H2HCpGDd2zlryV3FBQd7obV4pAEPu2moLj7qZKEV4Kd1E77p3g==
+ bh=WlHfljXB9cinZ8hsrJoWq9SUoe3LTNzuruRQRtfxIfI=;
+ b=jCxlrTbps6AY4RK2LsEgmFOri7ZgNFB88IutYWKmQZoS/iTuepsgkSFyAEaqkInDW6VFRDMhHjLdvzcjjGszncxHRj4DzOfxKOlaM7qNZJnmuGJ553nUotyRRKqYnFr7FgU5a60f+v9DmdgCr+bj5pYiRCEAGEFjT/0sHKKrhcR93MJAJF2I5iyS5fZG/nBQA9rkIS+3fVqjeaNnPgdLtkO4BFSLYhIO8SISi9wxpEIbPh/+i558hHI00z0Mx2vsFRIp8W0QV5AX08rE7ZsdKzpYQEi/3AoRkIr/o2B6S7RXj7NDhCEijR2c1CxQ6G5yDFEy170lJESthUFFiAGtjA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from DS6PR11MB362586.namprd11.prod.outlook.com (2603:10b6:8:4c4::14)
- by CO1PR11MB4867.namprd11.prod.outlook.com (2603:10b6:303:9a::13) with
+ by SJ0PR11MB6768.namprd11.prod.outlook.com (2603:10b6:a03:47f::8) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 02:30:48 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 02:33:06 +0000
 Received: from DS6PR11MB362586.namprd11.prod.outlook.com
  ([fe80::71a6:38f9:43ed:8f8a]) by DS6PR11MB362586.namprd11.prod.outlook.com
  ([fe80::71a6:38f9:43ed:8f8a%5]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 02:30:47 +0000
-Date: Thu, 3 Dec 2026 10:30:39 +0800
+ 02:33:06 +0000
+Date: Thu, 3 Dec 2026 10:32:59 +0800
 From: kernel test robot <lkp@intel.com>
-To: Paolo Bonzini <pbonzini@redhat.com>
-CC: <oe-kbuild-all@lists.linux.dev>, <linux-kernel@vger.kernel.org>
-Subject: arch/x86/kvm/mmu/mmu.c:5596:82: sparse: warning: cast truncates bits
- from constant value (ffff5555 becomes 5555)
-Message-ID: <axDUTy6SM12//ke3@rli9-mobl>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+CC: <oe-kbuild-all@lists.linux.dev>, <linux-kernel@vger.kernel.org>, "Wolfram
+ Sang" <wsa-dev@sang-engineering.com>, Srinivas Kandagatla <srini@kernel.org>
+Subject: drivers/nvmem/m24lr.c:343:24: sparse: warning: cast to restricted
+ __le16
+Message-ID: <axDU22HfVzMg2UtB@rli9-mobl>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-X-ClientProxiedBy: SI2PR01CA0044.apcprd01.prod.exchangelabs.com
- (2603:1096:4:193::8) To DS6PR11MB362586.namprd11.prod.outlook.com
+X-ClientProxiedBy: PH8P220CA0041.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:510:2d9::20) To DS6PR11MB362586.namprd11.prod.outlook.com
  (2603:10b6:8:4c4::14)
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -130,202 +131,122 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS6PR11MB362586:EE_|CO1PR11MB4867:EE_
-X-MS-Office365-Filtering-Correlation-Id: ba923577-7e1e-469f-c23a-08df50e570a1
+X-MS-TrafficTypeDiagnostic: DS6PR11MB362586:EE_|SJ0PR11MB6768:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2e4847c4-bda4-49a5-267e-08df50e5c307
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261021135927099003|261021121427099003|261022075727099003|261102123227099003|261009223027099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: 3RiZkQ4whwhCIaTd4YLaaikN3YNfW3J0g8KKesoctYkeMkRHfxMxv8EvtETvUGb2HFlzPu/cjhxREr3NGpAmFPqygB0z1OwrasVRPBUdLCVgb1qLqIC0MoKC1jfmawA5DXT8bMW+SW21fVg4uKWAJYpPARXoyzDbVXNB0Jh/ROA+nU4VTuQEX9CojMi63QlX9BV+EtJfkcYrvcCTzCNig3QS4eP2RyaEhyl/m06WyfKJ/tsO0BdTMmjG3sYWQd8yX6HYIw+t1XIrpvycM8i6PgCXAtFl00I6p2WEEmG8balgn/CIR4jXJXHCsxlTU8G6QNH2/liY2Mhp/b7+dmzOFjfVsZc8gDwRLD7VrFfqp/gSdOs/JHBeUU3j2mroMM9/WsUC7wzogMu0nLkuyCvjfKJUCQUHq7lfVQS9LnAv9lrv8PvGAUWYmo0mUdKkkMUXPUaD4wTh7zhgrooa5YejrAuobEmgOt3iGBVXyEGwctVZTP/Z/15YxM7muca6xDGOR1BM+urZ9uBuQb+ObGgEB6im4ADW/3MoIJDUvkYu59U1o7jiOKS2Z2HrHaLl8oWAUax7fD6S6nb6g1e2obBYaCmd2Ict7P1sNhsXF44AmFikKDdzDrUCLJyeLvK3WVO0
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS6PR11MB362586.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021135927099003)(261021121427099003)(261022075727099003)(261102123227099003)(261009223027099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261022075727099003|261021121427099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|261009221227099003|261009223327099003|261009220027099003|261009221727099003|11063799006;
+X-Microsoft-Antispam-Message-Info: swpgyJVQKzHqqiSOQYbWVLVuYcrhlotvXjKbSPWsRU7GVNooTOKrknEKTwDWNjjOWdgHB1StWkxLnhz8FuRbxHi8mbRGrlOAenC07c4xKXICHIcNX/tuYr9XxalYrXk/MYN2AjTyOYT6EWfoEIHoE/YP9TyduhCnTeyJBcWrtATEKBR/VAGJNeAtzMlm3OhSzFX3yWaEIcSyyddbY0T6wUb4RzWpu8BpHYSncCWR2ZsgS6cYxgZ+jC03WM+144noxH5TlL4c+qkbgNSnhUUJKcsdaNsa1h9qsprXHF72/v2R7esEanA+w7YZmI/jBN3NOImOhU+5wiTw5YfSmaROU3SbHkeCeZV3fpKKXFvGEqZI6mjeR4M7tinExFzVfThEbEBef7fznNsVV6fKthUNVsP8sg831Jo+7V2V+2hIhxq4XdQwRCla4u00h6572Lp77HHhQxeWmz6icmB6tjguHl9MYmtGbeb9zfK1oFsjUhXwirN1n2psqtQruP3qb96yXyykN7rn5Wn0nnYOBGFCD984cCmjeEBQBJvJYtqMuumW4J7DnY2mHMAVABZQsYd49BeMiPf39KTaShTWVQNdW21LJ+mDk2WOjBZOeQILQHjfOut7y+Z/DGfqGGbNIxFF
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS6PR11MB362586.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261022075727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(261009221227099003)(261009223327099003)(261009220027099003)(261009221727099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?VcgTx+6yAgiTiiuuKPdHycCw/h2xuHsMF6E7bgE9kbwFBYX+fmy6J8EwoDR/?=
- =?us-ascii?Q?75SZljyt5JQZX6LiY1XYKnwRvJAHUEl7OQYkhO0UjMa9F7tfR0WOj8wX++Ui?=
- =?us-ascii?Q?19XdXXjpxeG/jWse76YhbIMpuYIoueI8U1XptA/jS+KoKAe5P8vLGDU8YQsT?=
- =?us-ascii?Q?yPDYQpWpeWcosHEvZvObLdluR3IdivpwG5u3d0wxrFLTZMBOD6AuHfvt1Hvh?=
- =?us-ascii?Q?OPM8k1YWxPoLcICbMoAEfoc54ljZQVRFeckN66gRXtsNcFNybc/6wujFXq5L?=
- =?us-ascii?Q?UAs3wHgYkPKaed2b9aCljQOfN+bIcGUeynkr2AB7EZVBJu7CaaV6LLwo8n0n?=
- =?us-ascii?Q?1ujuyTEaw32JxaR+9j5T+Ef7BF5gVD7QnEAYMhcx3CXiR5/bZNQmKQRY23KK?=
- =?us-ascii?Q?QUxZy+abKUy9XVVb2Fl2l1Rb1mJwGTEcCfOFjxFpRzUiNCLC+S5McLOsmtup?=
- =?us-ascii?Q?AP4UBQgQCb9BK5mRFzLkK8TAI8SoLO5FqmHtizSHiC4EAQb3zVexr4iUhvff?=
- =?us-ascii?Q?6lJPaQClq+3YIRZ0ali8U+1Tf8g6l2LQ+QPTywqwl/hQCjhYFPB6RJjjjamJ?=
- =?us-ascii?Q?n/OppiZFFy4HARtTHfC5Ws+f3FhlLCKM7ricQOnEc3W1C2EZRD+yp5a3ZQl1?=
- =?us-ascii?Q?OpFfVvtbWAJhM8alx1Y7+eAxPKxD5OZLH6/1ah33eDMWmukO7VDTkcbFSUvd?=
- =?us-ascii?Q?9hXb1d5e0RkkfmTVhFQKntJkoA7wbHO2WhBUZfUr17yrZHMHpV0ap+WP0OuI?=
- =?us-ascii?Q?oN/oiO3veLrfUwMtxsn3wIXXh4nBFobJuJHQSr77ar69C9RPDpSr/LNQdWx8?=
- =?us-ascii?Q?yc1jUakkAYXNLVs/i7YTKRATqPARqVnwsGTCmbZ+ywHpllpOvX+OafMDMt5h?=
- =?us-ascii?Q?krs7fmLjJUjyCepETSPF47PlpUUhE20gqg8hJ5NZ/blDBRO0JbEZivs3MZWQ?=
- =?us-ascii?Q?KTuHrpAofOkfQKK2GV5Ew7y1rIPf9BXLX7dmPmEO82GPDrKLpRUn28+fTpD9?=
- =?us-ascii?Q?Ayr32kJgky97rmb94CPiKX1/cj43IpOPJo3IaGa4FbUvoSLuEMGVn7/r/2b0?=
- =?us-ascii?Q?5o0WOkgDOVRmI+1Nivk2GN/SOCSjXE7TmasPxOvFQFfbKokP4RnMOUHKChIe?=
- =?us-ascii?Q?ko5o4Zsj4UkPiIKS3gYik9/LcT18MsbgUjdLRoz4NnUb/OLOQretLJWIefDR?=
- =?us-ascii?Q?oERLdiJjrW7v96irTFSmmmqhbKqUP6N/xjCrV85n1SXoxX+fy9hkE1J/oAXn?=
- =?us-ascii?Q?TTlkanqjKklY/eAEPXqSPrlHMwhjl+LsSIrgOHfJsPHwQWXKcF3gESrPXhSL?=
- =?us-ascii?Q?5rv7s6caT++B0oKVVT/po6ELLCACO8A/ybkiMSDTLqzRPID9zIrhBu3lc2BR?=
- =?us-ascii?Q?/8uHGJUFhpt3iHYlucQ+TIoRBU9TtDtbTOhM+uzZ4U0bT2PL6TVu0bvKmHN0?=
- =?us-ascii?Q?PaGx8sF0dxQ5Ft0CX41BhdTN8UTe8+3VUOl2LLjboJrfGCpCf2bUg5ysfN55?=
- =?us-ascii?Q?vV587kbrYhieTl5MvkwmPuTd6CWmRP2ckWhjrC6gP82nSxO+yHj9nT0USsu8?=
- =?us-ascii?Q?qe/fM4Jjn6O169m43cf8bFzsacp8nb953Wdt62nd32ckJPoa9VFj2c5VpCmm?=
- =?us-ascii?Q?WxPuHkH9DjBULRWa+jHEOzNcV0dLeELXyZJuVXzuy1ERu4qKWV1iZHftwh1n?=
- =?us-ascii?Q?HXGmXVhO5z6SWf2yyZFgl11upUc3s+8LRgI7uMY7L7wvppuSuUih3bt3LrOk?=
- =?us-ascii?Q?W/xHnf8C7A=3D=3D?=
-X-Exchange-RoutingPolicyChecked: YbhreY9r7y9DGpDeKSQYIHmevkDzeaN3LumaQ2aMepdCL8v3wTg9bVDD0Qgsqoton6lZNSqFD2UpCU00mAZtYYi5aXExh6oVH1D83tLIU0i6/OnumJ+qheR/eiZ3uI/l3THUvZGGAA4OBwIr7DzHfdiIzct48id3H0ya4eklqIZ67F1q8c0OLba0cHWMEB3TN38pgziHje7TQhozs2UUhU/viOl4rzlP+Xf+SeQE8mI+yeQAe/ZV2HNJSO6MbOeJJC8KNn11B/Y2JfAkdIzN5Yd32conMND9pBJY7lptni6G/vTSbud7YPCPtF1tYTTJibHHafpto3WqqQxvBBGVCw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: ba923577-7e1e-469f-c23a-08df50e570a1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?FP/NY8ykf2WxUrhWHxBt+cEekjuP5h+i70tAbSgWatDAhVtrNUmd8SyxK9AO?=
+ =?us-ascii?Q?P696ZmN9dEp9qdTY1ox2ThVbFkpOs5Jx9q0eeHQZRsNXvNE3FRNxn5zlP5kt?=
+ =?us-ascii?Q?LMp8AU9Zcw+JPZbc7m9ZLNjERL5tfJfZpmdPFUQiTd+6e8QZSTcqzKZlur3A?=
+ =?us-ascii?Q?VOkyandcpYLpWE0EJYOQeKr1ycyU35wLor4PlrKEy/Qei4dad2YDhAQHVbuM?=
+ =?us-ascii?Q?SzoBZD//avU3x+Gdq6umTqn7ty4iybAug6pMo6YXhrVWkc7HS2a9+kkFQ783?=
+ =?us-ascii?Q?hyvdRSmwKrwsJm2/owcJpgp63RMEHR/DXVhstd6GZkjSyTtqhKk5QqRjjDOA?=
+ =?us-ascii?Q?9RQAvyuOvHqTQukx/AIqy9gedWQt0aQyZIgawt+h5nmrGjFh5unTl5uFYxvy?=
+ =?us-ascii?Q?Un2BZs0tv/T5AR5FF+rHjxWm7TCH679O8sT9lMaU4JC6JnsCLZ7zUWXKp3G8?=
+ =?us-ascii?Q?v0KAG2srmPIg+N0NnFMj0u4ThKgu3Z1m88Sdy2duxtPibPw0edDQ6qqKUSok?=
+ =?us-ascii?Q?dmbctFju2kZWNvE4xIRLzTjxmsgV4+CksJ+84K+Qf0aNcG7w6WN1oiw4U6A/?=
+ =?us-ascii?Q?JL9Ojj8NZaoPxn0bKGhsR4rTbIQCKLdUfxUdy1ps0T5mDOXHIm38jq1dmUsU?=
+ =?us-ascii?Q?DiJ1pPT4YtmHBYkOP8CjU9574QoA4NQLmupG94zwuwP3Q1VMUswyrhg9BkP1?=
+ =?us-ascii?Q?65YCFIZz+bTUXtwaARM09ZqjH1hXuxIvc3XNlfyCXdiel4/aJ1/a6tt5I/V5?=
+ =?us-ascii?Q?tKDEgkHqqdr2DLM85LHFKReGD2JBX0hEBk6j+EcTI2pJcN2HfSFqxzRL5nZs?=
+ =?us-ascii?Q?IcPaEhFlES+TxbJdZk5kfSqRUZgPzlHftRW0dWNky+QelasEOIOJ4qAF2fNT?=
+ =?us-ascii?Q?PAUHKhLvPyPWFyaRn6qzwJ3RE80I3yg47GLFDw2rOvWyIPmfMUGEvRs+XIKS?=
+ =?us-ascii?Q?DC3CT10NfIPzgf2r90tmIQWTU8wu0VPIjdrCGHUMkH+v9jkuedekMFuGj/RB?=
+ =?us-ascii?Q?mErePTdrJc+Fu5CEprWfVT8wNQTSuWOq+/yHRGOY2ciHYg/EIed0B27+DqqF?=
+ =?us-ascii?Q?GMmiX+uQFQJIz4ASc2Ie5rXH7i6FJllpYcFfF2wS1B5LRqg4F2gWUFTtTAzL?=
+ =?us-ascii?Q?/ZBGZdIn6Sbi/xIRAjm8pEtz5G7IRpCwfTKzpGc0xpr5FNnxWeBVTXLJVGoX?=
+ =?us-ascii?Q?Crt1049osWrOQIePKX0p1vQ+DgX+a3c27eySgVNDJ6xdZm5LDAAxL6TWLWCy?=
+ =?us-ascii?Q?2mwrDzhCVF6x4gwcX8JaPxaV5YvoDrghyS9MY5rBtMEbsdBPO9wU4TXZ9Uy9?=
+ =?us-ascii?Q?Zp/PXIKVb2OpMUuUYRFI+A1Y1zPTNU0yu5Pg+8PhATm23uTKe4rFB8spIBxi?=
+ =?us-ascii?Q?Ul/1wFwmCxaNEyD3urCeZ8FaAukFY5lDuziRfv+zISCKw4yOE7glIDOP5c7u?=
+ =?us-ascii?Q?kqj77UfcqRcR7sTpiM/8227ixGQgCzEGOBTa+52+8MEzCZia1qkgX4dNL3+c?=
+ =?us-ascii?Q?lNHlgW/BreXLHOuUd+5uHUxYpjclMRBx8uvQZhLlgFU+mXLwWRwmtXoz3j/C?=
+ =?us-ascii?Q?4sI06fP/7hR5kSl4io/+w8NJAs+oB468d9sAe7ZvhB4enUNyghQETMpFEMQQ?=
+ =?us-ascii?Q?hQOj7bFhORCC8aezxRceaBHDg/ybiqAxr7aIWXLUGrLBay2WeCEIitLKEcMx?=
+ =?us-ascii?Q?Zqb5E/8IYAmAJxbTAcTKsA6h7oRLDPk/yr9H+kIrq4je3mLqgDQ1XZr9QeBd?=
+ =?us-ascii?Q?arhOAlzR8A=3D=3D?=
+X-Exchange-RoutingPolicyChecked: chHPrlyD2HVfYFxGZiEnhz/QkQx1YCxoIW8Q91DYj/2hGeDgoVrlnMLlf9LcIoQ1QqvjXRcXSAH5wmM2mGrAfxcJdo1ywrafilMx4GLLFF1aCDwpGGRzpmnSBK8Ty0neVjWPVMJz/6y6P9oTgkk/QKE5avpXYkwsHIL+diwLdSgNovC49+oANNpHngL+fD6ueXq+YFbIchZzX8F/vlB5OtML1p72rmbeFClDgeZpw/w3NXvOoBzK81AkZJ16E1rM6OP6vjmZxcVc6x8yvz5rb+8XxsmNsYb8NVLgOrgrJVZ//hpUzrsN7ssnXtZs0ffeJhp0+1BN0gPhRPWQNjzLiQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2e4847c4-bda4-49a5-267e-08df50e5c307
 X-MS-Exchange-CrossTenant-AuthSource: DS6PR11MB362586.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 02:30:47.8312
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 02:33:06.0970
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FnVLopiXigxYu0F9kGfCe6ccZKNiYFW6zjiH11nGu7lmYfulqgmcbaKk258pOuR+GgKQCT+6tW6NzaYzBVO5Nw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR11MB4867
+X-MS-Exchange-CrossTenant-UserPrincipalName: f7eSNa8RMjGrmRXa5wor10h9JAHv/DYJKYSVfGIp/BN1OKRUzK6EKHxyEqWEoCO/qDq4JByqWeI/OpnZq9FdgQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB6768
 X-OriginatorOrg: intel.com
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   693c2e04e3f1d4c59af236e1211b7b8cb165a790
-commit: a8827c19614629ee51f2355ceeea36b96d77eb60 KVM: x86/mmu: introduce ACC_READ_MASK
-config: i386-randconfig-2300-20261130 (https://download.01.org/0day-ci/archive/20261202/20261202153332.LLx12H5C-lkp@intel.com/config)
+commit: cf09b7a05618bea99468b67fe80202efba1b48ad eeprom: move nvmem EEPROM drivers to drivers/nvmem/
+config: x86_64-randconfig-2300-20261130 (https://download.01.org/0day-ci/archive/20261202/20261202123040.QucVF99z-lkp@intel.com/config)
 compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202153332.LLx12H5C-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202123040.QucVF99z-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: a8827c196146 ("KVM: x86/mmu: introduce ACC_READ_MASK")
+| Fixes: cf09b7a05618 ("eeprom: move nvmem EEPROM drivers to drivers/nvmem/")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/r/20261202153332.LLx12H5C-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261202123040.QucVF99z-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
-   arch/x86/kvm/mmu/mmu.c: note: in included file:
-   arch/x86/kvm/mmu/paging_tmpl.h:106:24: sparse: warning: cast truncates bits from constant value (ffffffffff000 becomes fffff000)
-   arch/x86/kvm/mmu/paging_tmpl.h:440:24: sparse: warning: cast truncates bits from constant value (ffffffffff000 becomes fffff000)
->> arch/x86/kvm/mmu/mmu.c:5596:82: sparse: warning: cast truncates bits from constant value (ffff5555 becomes 5555)
->> arch/x86/kvm/mmu/mmu.c:5598:59: sparse: warning: cast truncates bits from constant value (ffff3333 becomes 3333)
->> arch/x86/kvm/mmu/mmu.c:5607:63: sparse: warning: cast truncates bits from constant value (ffff00ff becomes ff)
->> arch/x86/kvm/mmu/mmu.c:5614:62: sparse: warning: cast truncates bits from constant value (ffff0f0f becomes f0f)
-   arch/x86/kvm/mmu/mmu.c:5617:72: sparse: warning: cast truncates bits from constant value (ffff00ff becomes ff)
+>> drivers/nvmem/m24lr.c:343:24: sparse: warning: cast to restricted __le16
+>> drivers/nvmem/m24lr.c:343:24: sparse: warning: cast from restricted __le64
+>> drivers/nvmem/m24lr.c:346:24: sparse: warning: cast to restricted __le32
+   drivers/nvmem/m24lr.c:346:24: sparse: warning: cast from restricted __le64
+>> drivers/nvmem/m24lr.c:117:9: sparse: warning: Initializer entry defined twice
+   drivers/nvmem/m24lr.c:118:9: sparse:   also defined here
 
-vim +5596 arch/x86/kvm/mmu/mmu.c
+vim +343 drivers/nvmem/m24lr.c
 
-c258b62b264fdc4 arch/x86/kvm/mmu.c     Xiao Guangrong      2015-08-05  5531  
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5532  /*
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5533   * Build a mask with all combinations of PTE access rights that
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5534   * include the given access bit.  The mask can be queried with
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5535   * "mask & (1 << access)", where access is a combination of
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5536   * ACC_* bits.
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5537   *
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5538   * By mixing and matching multiple masks returned by ACC_BITS_MASK,
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5539   * update_permission_bitmask() builds what is effectively a
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5540   * two-dimensional array of bools.  The second dimension is
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5541   * provided by individual bits of permissions[pfec >> 1], and
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5542   * logical &, | and ~ operations operate on all the 16 possible
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5543   * combinations of ACC_* bits.
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5544   */
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5545  #define ACC_BITS_MASK(access) \
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5546  	((1 & (access) ? 1 << 1 : 0) | \
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5547  	 (2 & (access) ? 1 << 2 : 0) | \
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5548  	 (3 & (access) ? 1 << 3 : 0) | \
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5549  	 (4 & (access) ? 1 << 4 : 0) | \
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5550  	 (5 & (access) ? 1 << 5 : 0) | \
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5551  	 (6 & (access) ? 1 << 6 : 0) | \
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5552  	 (7 & (access) ? 1 << 7 : 0) | \
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5553  	 (8 & (access) ? 1 << 8 : 0) | \
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5554  	 (9 & (access) ? 1 << 9 : 0) | \
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5555  	 (10 & (access) ? 1 << 10 : 0) | \
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5556  	 (11 & (access) ? 1 << 11 : 0) | \
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5557  	 (12 & (access) ? 1 << 12 : 0) | \
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5558  	 (13 & (access) ? 1 << 13 : 0) | \
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5559  	 (14 & (access) ? 1 << 14 : 0) | \
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5560  	 (15 & (access) ? 1 << 15 : 0))
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5561  
-c596f1470ab7adb arch/x86/kvm/mmu/mmu.c Sean Christopherson 2021-06-22  5562  static void update_permission_bitmask(struct kvm_mmu *mmu, bool ept)
-97d64b788114be1 arch/x86/kvm/mmu.c     Avi Kivity          2012-09-12  5563  {
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5564  	unsigned index;
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5565  
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5566  	const u16 x = ACC_BITS_MASK(ACC_EXEC_MASK);
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5567  	const u16 w = ACC_BITS_MASK(ACC_WRITE_MASK);
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5568  	const u16 r = ACC_BITS_MASK(ACC_READ_MASK);
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5569  
-c596f1470ab7adb arch/x86/kvm/mmu/mmu.c Sean Christopherson 2021-06-22  5570  	bool cr4_smep = is_cr4_smep(mmu);
-c596f1470ab7adb arch/x86/kvm/mmu/mmu.c Sean Christopherson 2021-06-22  5571  	bool cr4_smap = is_cr4_smap(mmu);
-c596f1470ab7adb arch/x86/kvm/mmu/mmu.c Sean Christopherson 2021-06-22  5572  	bool cr0_wp = is_cr0_wp(mmu);
-90599c280123618 arch/x86/kvm/mmu/mmu.c Sean Christopherson 2021-06-22  5573  	bool efer_nx = is_efer_nx(mmu);
-97d64b788114be1 arch/x86/kvm/mmu.c     Avi Kivity          2012-09-12  5574  
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5575  	/*
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5576  	 * In hardware, page fault error codes are generated (as the name
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5577  	 * suggests) on any kind of page fault.  permission_fault() and
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5578  	 * paging_tmpl.h already use the same bits after a successful page
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5579  	 * table walk, to indicate the kind of access being performed.
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5580  	 *
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5581  	 * However, PFERR_PRESENT_MASK and PFERR_RSVD_MASK are never set here,
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5582  	 * exactly because the page walk is successful.  PFERR_PRESENT_MASK is
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5583  	 * removed by the shift, while PFERR_RSVD_MASK is repurposed in
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5584  	 * permission_fault() to indicate accesses that are *not* subject to
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5585  	 * SMAP restrictions.
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5586  	 */
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5587  	for (index = 0; index < ARRAY_SIZE(mmu->permissions); ++index) {
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5588  		unsigned pfec = index << 1;
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5589  
-97ec8c067d322d3 arch/x86/kvm/mmu.c     Feng Wu             2014-04-01  5590  		/*
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5591  		 * Each "*f" variable has a 1 bit for each ACC_* combo
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5592  		 * that causes a fault with the given PFEC.
-97ec8c067d322d3 arch/x86/kvm/mmu.c     Feng Wu             2014-04-01  5593  		 */
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5594  
-949aa12e030eac4 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-05-01  5595  		/* Faults from reads to non-readable pages */
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08 @5596  		u16 rf = (pfec & (PFERR_WRITE_MASK|PFERR_FETCH_MASK)) ? 0 : (u16)~r;
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5597  		/* Faults from writes to non-writable pages */
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08 @5598  		u16 wf = (pfec & PFERR_WRITE_MASK) ? (u16)~w : 0;
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5599  		/* Faults from user mode accesses to supervisor pages */
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5600  		u16 uf = 0;
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5601  		/* Faults from fetches of non-executable pages */
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5602  		u16 ff = 0;
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5603  		/* Faults from kernel mode accesses of user pages */
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5604  		u16 smapf = 0;
-97d64b788114be1 arch/x86/kvm/mmu.c     Avi Kivity          2012-09-12  5605  
-949aa12e030eac4 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-05-01  5606  		if (ept) {
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08 @5607  			ff = (pfec & PFERR_FETCH_MASK) ? (u16)~x : 0;
-949aa12e030eac4 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-05-01  5608  		} else {
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5609  			const u16 u = ACC_BITS_MASK(ACC_USER_MASK);
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5610  
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5611  			/* Faults from kernel mode accesses to user pages */
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5612  			u16 kf = (pfec & PFERR_USER_MASK) ? 0 : u;
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5613  
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08 @5614  			uf = (pfec & PFERR_USER_MASK) ? (u16)~u : 0;
-949aa12e030eac4 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-05-01  5615  
-949aa12e030eac4 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-05-01  5616  			if (efer_nx)
-a8827c19614629e arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5617  				ff |= (pfec & PFERR_FETCH_MASK) ? (u16)~x : 0;
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5618  
-97d64b788114be1 arch/x86/kvm/mmu.c     Avi Kivity          2012-09-12  5619  			/* Allow supervisor writes if !cr0.wp */
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5620  			if (!cr0_wp)
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5621  				wf = (pfec & PFERR_USER_MASK) ? wf : 0;
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5622  
-97d64b788114be1 arch/x86/kvm/mmu.c     Avi Kivity          2012-09-12  5623  			/* Disallow supervisor fetches of user code if cr4.smep */
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5624  			if (cr4_smep)
-949aa12e030eac4 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-05-01  5625  				ff |= (pfec & PFERR_FETCH_MASK) ? kf : 0;
-97ec8c067d322d3 arch/x86/kvm/mmu.c     Feng Wu             2014-04-01  5626  
-97ec8c067d322d3 arch/x86/kvm/mmu.c     Feng Wu             2014-04-01  5627  			/*
-97ec8c067d322d3 arch/x86/kvm/mmu.c     Feng Wu             2014-04-01  5628  			 * SMAP:kernel-mode data accesses from user-mode
-97ec8c067d322d3 arch/x86/kvm/mmu.c     Feng Wu             2014-04-01  5629  			 * mappings should fault. A fault is considered
-97ec8c067d322d3 arch/x86/kvm/mmu.c     Feng Wu             2014-04-01  5630  			 * as a SMAP violation if all of the following
-39337ad1a783b8f arch/x86/kvm/mmu.c     Peng Hao            2018-10-04  5631  			 * conditions are true:
-97ec8c067d322d3 arch/x86/kvm/mmu.c     Feng Wu             2014-04-01  5632  			 *   - X86_CR4_SMAP is set in CR4
-9332ef9dbd172d4 arch/x86/kvm/mmu.c     Masahiro Yamada     2017-02-27  5633  			 *   - A user page is accessed
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5634  			 *   - The access is not a fetch
-4f4aa80e3b882cb arch/x86/kvm/mmu/mmu.c Lai Jiangshan       2022-03-11  5635  			 *   - The access is supervisor mode
-4f4aa80e3b882cb arch/x86/kvm/mmu/mmu.c Lai Jiangshan       2022-03-11  5636  			 *   - If implicit supervisor access or X86_EFLAGS_AC is clear
-97ec8c067d322d3 arch/x86/kvm/mmu.c     Feng Wu             2014-04-01  5637  			 *
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5638  			 * Here, we cover the first four conditions.  The fifth
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5639  			 * is computed dynamically in permission_fault() and
-296b29597db1cf9 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-04-08  5640  			 * communicated by setting PFERR_RSVD_MASK.
-97ec8c067d322d3 arch/x86/kvm/mmu.c     Feng Wu             2014-04-01  5641  			 */
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5642  			if (cr4_smap)
-09f037aa48f34c8 arch/x86/kvm/mmu.c     Paolo Bonzini       2017-08-24  5643  				smapf = (pfec & (PFERR_RSVD_MASK|PFERR_FETCH_MASK)) ? 0 : kf;
-d95c55687e11feb arch/x86/kvm/mmu.c     Bandan Das          2016-07-12  5644  		}
-97d64b788114be1 arch/x86/kvm/mmu.c     Avi Kivity          2012-09-12  5645  
-949aa12e030eac4 arch/x86/kvm/mmu/mmu.c Paolo Bonzini       2026-05-01  5646  		mmu->permissions[index] = ff | uf | wf | rf | smapf;
-97d64b788114be1 arch/x86/kvm/mmu.c     Avi Kivity          2012-09-12  5647  	}
-97d64b788114be1 arch/x86/kvm/mmu.c     Avi Kivity          2012-09-12  5648  }
-97d64b788114be1 arch/x86/kvm/mmu.c     Avi Kivity          2012-09-12  5649  
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  323  
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  324  static ssize_t m24lr_read_reg_le(struct m24lr *m24lr, u64 *val,
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  325  				 unsigned int reg_addr,
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  326  				 unsigned int reg_size)
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  327  {
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  328  	ssize_t ret;
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  329  	__le64 input = 0;
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  330  
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  331  	ret = m24lr_read(m24lr, (u8 *)&input, reg_size, reg_addr, false);
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  332  	if (IS_ERR_VALUE(ret))
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  333  		return ret;
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  334  
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  335  	if (ret != reg_size)
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  336  		return -EINVAL;
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  337  
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  338  	switch (reg_size) {
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  339  	case 1:
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  340  		*val = *(u8 *)&input;
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  341  		break;
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  342  	case 2:
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17 @343  		*val = le16_to_cpu((__le16)input);
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  344  		break;
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  345  	case 4:
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17 @346  		*val = le32_to_cpu((__le32)input);
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  347  		break;
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  348  	case 8:
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  349  		*val = le64_to_cpu((__le64)input);
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  350  		break;
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  351  	default:
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  352  		return -EINVAL;
+b009c1dbfc9854 drivers/misc/eeprom/m24lr.c Chen Ni              2025-08-21  353  	}
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  354  
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  355  	return 0;
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  356  }
+cd5c5e0231c538 drivers/misc/eeprom/m24lr.c Abd-Alrhman Masalkhi 2025-07-17  357  
+
+:::::: The code at line 343 was first introduced by commit
+:::::: cd5c5e0231c538a5d2d4a73f3b3ffc77ff08449c eeprom: add driver for ST M24LR series RFID/NFC EEPROM chips
+
+:::::: TO: Abd-Alrhman Masalkhi <abd.masalkhi@gmail.com>
+:::::: CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 -- 
 0-DAY CI Kernel Test Service
