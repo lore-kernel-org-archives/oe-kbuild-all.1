@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293921;
-	b=JLWbV5++mZ+zj7If5mfpviv0JuJ2v9v6ZfaljLXxbQf+zY4qhrnWrEHkCDI56u2AQ5bd
-	 u0AtIJJmOsLRepUehXam31h28tq6jj514BcRpaFMVXDtb5S+4YHgZuCyn4aOfao70oyBG
-	 nIv+OeJ2ECpNoIWE4CdQPOe77FLHytEQ6hAABbtTbSKXu1z8/80u0HGw7tfumo08GVkD1
-	 bioxSTLnlYNCyVrPD0qPpB92Ry9XWEDHxg5sFRrOXtZ/chtsMTjqjmwuFOyqoFvp9r1sh
-	 df3Jjqg6P05jfB7tqVYSMtF1A8TNrFwAkKmfTAaHYW1/yRkMQ5rQPGe0973Td6jXkXA==
+	t=1796293980;
+	b=O7iM6JwfsBtxj5+BL6hvLtzzOBObiLTdbiaGtnbHdzIBKxbyXLpPpNwhdF014nDL6Aia
+	 pSiOtxQ/r3ipIiova9W0X0oOPfiyQp2WApRmN6woArq0lgHMNAu8XsOCnXLBWP4i7GG0h
+	 E7Yzpcquu6itGE28zTdsebN0/kBe1+PjEwzSwZAgcqkzcBnbcdREcukihtJCIx49FF/s1
+	 /BQotBUQH/wjEqozMjYgu6KzM2WUcPC0y83jOq1mGWaVRKET+Ps4Sneonj7hM7b1e2Pei
+	 hrF5Iz/Myffyp20i47AC+08sWV7I1jzGAQ23E+yvVhAPbAY0x87BHPgRuvuEDqdcTkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293980;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=aOZTvLc9/mRwLpgit8Yb0e0d3mgYpfWXzQjnkxB5M/c=;
-	b=KYSAM7jzyQo8otFMwhCcCvU+PPco27LqujIhiMX5kAvpoqvG+69VckrWtheHEy8Vxzor
-	 0/xBpgW47HxEwScJr2hoeEkQJPyA5DLn6MkgmtyQz0kWMmCEaQ1zlw/lFnA4b/pO/zt6b
-	 TxzHu6SGEt8p1jAXV9QeJBO7LVKL5cPi6JQxzZcrRWKtwyIaIw20LwHswdAIUdhEqAKIt
-	 pqCKQOweOG1jq4P9lcv8bEOS1E61TeLUaTA0h7dcnupSYXt6uMi+xSoFOkXGoU0m8fD6e
-	 S6i9yxc6G8Iv74dQq2+DpwkwxTGxqWRfRjkAhBNij3Z/InskwuNfM2x4NI9oh++mhwg==
+	bh=Cfp6dv4tyr91cfK2LCZ9RSMpY79bczn/SafDAaxjV0E=;
+	b=OpqZTuFNUsI5+ne4XdMr1yCqI37nux8biXqzl89mTVWrJfA68zK6s6yPu60oUnBH7ecb
+	 r25EQ2tBLwhwc+n+p+adHcFxgjtZwYX/igtq4e/o/6ZthZFI/GpPNNT73zyPH8ot2UJ9f
+	 R6UXK19gE0UHPDHhvPm6GlRyOhRDqE7G+UJ1T1YRpXeYXoSmJATh8Tsiyt97Zm73zKMaE
+	 Uri9kCyrnA71Ke+WFBUOvHRS3z160rBVsKtQ6y5nffZBUQe6I4CakQ0jdi0JKMoOVcvJ8
+	 E1sqahAUwgHmVqscOLExom5N0xMaNu9sJqReF2BlbsLgA/+YR7QHNIq5WAWX9/XqBSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EJr7DJAW;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TLVlE1do;
 	arc=none smtp.remote-ip=192.198.163.13
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB5B7606A322
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 10:32:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB5B7606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E943606A32F
+	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 10:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E943606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EJr7DJAW
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TLVlE1do
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796293921; x=1827829921;
+  t=1796293981; x=1827829981;
   h=date:from:to:cc:subject:message-id;
-  bh=aOZTvLc9/mRwLpgit8Yb0e0d3mgYpfWXzQjnkxB5M/c=;
-  b=EJr7DJAW2ysiNx/VMj4TsejRJHHKW0kkEDF/ow+uVHHeQfRHrjRwipBP
-   tHfWmfGn8CQgwzIJdDpDe6tr7O58ZrAUwdfa4ePC2kH+LanjhczYI0Jd6
-   Mj3dyt26hSzGd74roJVJHqMWucL67yUp6B/D1WCS/JJICwFT5B4y9oLJQ
-   aQIB0O6IQWh1Z3b9+bXN7WoGC3+PNzyrD4FqEjWcaT0jR06tbhXUjfi3y
-   VRvprG0I2g6rCEbgd4gjBq56cUClgsJt1orIhDj5AdQq5U+FFGEV9IKX4
-   QH/UrcG8VVcJf0IMDWGRF9wYOfsGalE2P8O3CUOzhyJ6nCYz/VAfNUta9
-   Q==;
-X-CSE-ConnectionGUID: avHguP+vRpeEfmJs8RonVw==
-X-CSE-MsgGUID: B55ge+0MSnORk08LNg9WRg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5220578"
+  bh=Cfp6dv4tyr91cfK2LCZ9RSMpY79bczn/SafDAaxjV0E=;
+  b=TLVlE1don57eMNzspBm1CeQ9BExo/Lv7cGn8lPca4/E4jquOS/8dCGp+
+   JPihAIXif/iYNr4Cl/H4ZhXA+vOGWVcsuwFpuuFkxgkdIgDkSfzBODHiI
+   mOcSuCCrDeaaRbJWjgDmfMmwNmJL1FRDRfdIjUmgZ5/1egfpVB6b3MJmu
+   I05yYmek5gd5xO807ZiuTSe3Vmkx0OyooeJuuztlE5cGzpA3yOSEhfGrK
+   vynq9ZqLbsRu1H0NRNlc+/5Bp7DRT0pBj5VF/YMyV19vnyhq5EOvDdaKW
+   t4vvZUH7p6DhSPl21tXl9XVECBZ2zOr+Ef+OQ60ILCGGr9ChVO4XAktVU
+   g==;
+X-CSE-ConnectionGUID: XiLcRLxeTd226MesDatwSg==
+X-CSE-MsgGUID: mUIuXBkNSUeEwOc252RxZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5220645"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5220578"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:32:00 -0800
-X-CSE-ConnectionGUID: N/XY6T2VTVuJLO/UTiMpYg==
-X-CSE-MsgGUID: oDLHIaiQSqaK1X5cc7zHKg==
+   d="scan'208";a="5220645"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:33:00 -0800
+X-CSE-ConnectionGUID: SXT30TvrSPabqXaIZqqK5g==
+X-CSE-MsgGUID: LQY1Dy0oQyyWwrXWvcZ19g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14177758"
+   d="scan'208";a="13984828"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 03 Dec 2026 02:31:58 -0800
+  by orviesa001.jf.intel.com with ESMTP; 03 Dec 2026 02:32:58 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZ46W-000000003gU-0NkL;
-	Thu, 03 Dec 2026 10:31:56 +0000
-Date: Thu, 03 Dec 2026 11:31:55 +0100
+	id 1xZ47U-000000003gc-0mfy;
+	Thu, 03 Dec 2026 10:32:56 +0000
+Date: Thu, 03 Dec 2026 11:31:57 +0100
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android-mainline-riscv64 1/1]
- kernel/sched/core.c:9042:32: sparse: sparse: incorrect type in assignment
- (different address spaces)
-Message-ID: <20261203112543.Pb6aKOce-lkp@intel.com>
+To: Mateusz Guzik <mjguzik@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Christian Brauner <brauner@kernel.org>
+Subject: kernel/time/namespace.c:481:10: sparse: sparse: Initializer
+ entry defined twice
+Message-ID: <20261203113106.n3lyAHPh-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,216 +81,40 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://android.googlesource.com/kernel/common android-mainline-riscv64
-head:   09662e9dd1d7852e25c5504f6e55dfdb58852bc6
-commit: a8a8087e465a4a6370c96cec61c4da0e868abb64 [1/1] Merge 2cbf335f8ccc ("Merge tag 'sched-core-2026-06-14' of gitolite.kernel.org:pub/scm/linux/kernel/git/tip/tip") into android-mainline
-config: i386-randconfig-2301-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203112543.Pb6aKOce-lkp@intel.com/config)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+commit: c0aac5975bafc86f6817b14e9f71dcb5064a9183 ns: pad refcount
+date:   12 months ago
+config: i386-randconfig-2301-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203113106.n3lyAHPh-lkp@intel.com/config)
 compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203112543.Pb6aKOce-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203113106.n3lyAHPh-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: c0aac5975baf ("ns: pad refcount")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203112543.Pb6aKOce-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203113106.n3lyAHPh-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
-   kernel/sched/core.c:4605:25: sparse:     got struct rq *
-   kernel/sched/core.c:4611:13: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:4611:13: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:4611:13: sparse:     got struct rq *
-   kernel/sched/core.c:4611:13: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:4611:13: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:4611:13: sparse:     got struct rq *
-   kernel/sched/core.c:4611:13: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:4611:13: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:4611:13: sparse:     got struct rq *
-   kernel/sched/core.c:4611:13: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:4611:13: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:4611:13: sparse:     got struct rq *
-   kernel/sched/core.c:4611:13: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:4611:13: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:4611:13: sparse:     got struct rq *
-   kernel/sched/core.c:4611:13: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:4611:13: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:4611:13: sparse:     got struct rq *
-   kernel/sched/core.c:4611:13: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:4611:13: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:4611:13: sparse:     got struct rq *
-   kernel/sched/core.c:4611:13: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:4611:13: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:4611:13: sparse:     got struct rq *
-   kernel/sched/core.c:4611:13: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:4611:13: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:4611:13: sparse:     got struct rq *
-   kernel/sched/core.c:4611:13: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:4611:13: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:4611:13: sparse:     got struct rq *
-   kernel/sched/core.c:4611:13: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:4611:13: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:4611:13: sparse:     got struct rq *
-   kernel/sched/core.c:4611:13: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:4611:13: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:4611:13: sparse:     got struct rq *
-   kernel/sched/core.c:4611:13: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:4611:13: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:4611:13: sparse:     got struct rq *
-   kernel/sched/core.c:8546:43: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *push_task @@     got struct task_struct [noderef] __rcu *curr @@
-   kernel/sched/core.c:8546:43: sparse:     expected struct task_struct *push_task
-   kernel/sched/core.c:8546:43: sparse:     got struct task_struct [noderef] __rcu *curr
-   kernel/sched/core.c:5617:24: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:5617:24: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:5617:24: sparse:     got struct rq *
-   kernel/sched/core.c:5637:16: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:5637:16: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:5637:16: sparse:     got struct rq *
-   kernel/sched/core.c:5643:16: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:5643:16: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:5643:16: sparse:     got struct rq *
-   kernel/sched/core.c:5652:24: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:5652:24: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:5652:24: sparse:     got struct rq *
-   kernel/sched/core.c:5666:29: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:5666:29: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:5666:29: sparse:     got struct rq *
-   kernel/sched/core.c:5860:25: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:5860:25: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:5860:25: sparse:     got struct rq *
-   kernel/sched/core.c:5873:15: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct task_struct *donor @@     got struct task_struct [noderef] __rcu *donor @@
-   kernel/sched/core.c:5873:15: sparse:     expected struct task_struct *donor
-   kernel/sched/core.c:5873:15: sparse:     got struct task_struct [noderef] __rcu *donor
-   kernel/sched/core.c:7180:14: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:7180:14: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:7180:14: sparse:     got struct rq *
-   kernel/sched/core.c:7181:14: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct task_struct *prev @@     got struct task_struct [noderef] __rcu *curr @@
-   kernel/sched/core.c:7181:14: sparse:     expected struct task_struct *prev
-   kernel/sched/core.c:7181:14: sparse:     got struct task_struct [noderef] __rcu *curr
-   kernel/sched/core.c:7252:52: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *prev_donor @@     got struct task_struct [noderef] __rcu *donor @@
-   kernel/sched/core.c:7252:52: sparse:     expected struct task_struct *prev_donor
-   kernel/sched/core.c:7252:52: sparse:     got struct task_struct [noderef] __rcu *donor
-   kernel/sched/core.c:7267:31: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/core.c:7267:31: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/core.c:7267:31: sparse:    struct task_struct *
-   kernel/sched/core.c:7781:17: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/core.c:7781:17: sparse:    struct task_struct *
-   kernel/sched/core.c:7781:17: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/core.c:8361:25: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:8361:25: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:8361:25: sparse:     got struct rq *
-   kernel/sched/core.c:8525:21: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:8525:21: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:8525:21: sparse:     got struct rq *
-   kernel/sched/core.c:8609:25: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:8609:25: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:8609:25: sparse:     got struct rq *
-   kernel/sched/core.c:8767:25: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:8767:25: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:8767:25: sparse:     got struct rq *
-   kernel/sched/core.c:8805:25: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:8805:25: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:8805:25: sparse:     got struct rq *
-   kernel/sched/core.c:8866:25: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:8866:25: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:8866:25: sparse:     got struct rq *
-   kernel/sched/core.c:8939:25: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:8939:25: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:8939:25: sparse:     got struct rq *
->> kernel/sched/core.c:9042:32: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct cfs_rq [noderef] __percpu *cfs_rq @@     got struct cfs_rq * @@
-   kernel/sched/core.c:9042:32: sparse:     expected struct cfs_rq [noderef] __percpu *cfs_rq
-   kernel/sched/core.c:9042:32: sparse:     got struct cfs_rq *
-   kernel/sched/core.c:9080:22: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:9080:22: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:9080:22: sparse:     got struct rq *
-   kernel/sched/core.c:10738:25: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:10738:25: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:10738:25: sparse:     got struct rq *
-   kernel/sched/core.c:10738:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *curr @@
-   kernel/sched/core.c:10738:25: sparse:     expected struct task_struct *p
-   kernel/sched/core.c:10738:25: sparse:     got struct task_struct [noderef] __rcu *curr
-   kernel/sched/core.c:11045:33: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:11045:33: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:11045:33: sparse:     got struct rq *
-   kernel/sched/core.c:11056:58: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *t @@     got struct task_struct [noderef] __rcu *curr @@
-   kernel/sched/core.c:11056:58: sparse:     expected struct task_struct *t
-   kernel/sched/core.c:11056:58: sparse:     got struct task_struct [noderef] __rcu *curr
-   kernel/sched/core.c:11088:21: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:11088:21: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:11088:21: sparse:     got struct rq *
-   kernel/sched/core.c:11088:38: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/core.c:11088:38: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/core.c:11088:38: sparse:    struct task_struct *
-   kernel/sched/core.c:11331:25: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:11331:25: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:11331:25: sparse:     got struct rq *
-   kernel/sched/core.c:11378:25: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void const [noderef] __percpu *__vpp_verify @@     got struct rq * @@
-   kernel/sched/core.c:11378:25: sparse:     expected void const [noderef] __percpu *__vpp_verify
-   kernel/sched/core.c:11378:25: sparse:     got struct rq *
-   kernel/sched/core.c: note: in included file:
-   kernel/sched/pelt.h:109:13: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct const *p @@     got struct task_struct [noderef] __rcu *curr @@
-   kernel/sched/pelt.h:109:13: sparse:     expected struct task_struct const *p
-   kernel/sched/pelt.h:109:13: sparse:     got struct task_struct [noderef] __rcu *curr
-   kernel/sched/core.c:927:11: sparse: sparse: dereference of noderef expression
-   kernel/sched/core.c: note: in included file:
-   kernel/sched/sched.h:2479:26: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2479:26: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2479:26: sparse:    struct task_struct *
-   kernel/sched/sched.h:2468:25: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2468:25: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2468:25: sparse:    struct task_struct *
-   kernel/sched/core.c:2316:38: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/core.c:2316:38: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/core.c:2316:38: sparse:    struct task_struct const *
-   kernel/sched/sched.h:1432:25: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:1432:25: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:1432:25: sparse:    struct task_struct *
-   kernel/sched/sched.h:2479:26: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2479:26: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2479:26: sparse:    struct task_struct *
-   kernel/sched/sched.h:2781:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2781:9: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2781:9: sparse:    struct task_struct *
-   kernel/sched/sched.h:2781:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2781:9: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2781:9: sparse:    struct task_struct *
-   kernel/sched/sched.h:1432:25: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:1432:25: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:1432:25: sparse:    struct task_struct *
-   kernel/sched/sched.h:2479:26: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2479:26: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2479:26: sparse:    struct task_struct *
-   kernel/sched/sched.h:2758:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2758:9: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2758:9: sparse:    struct task_struct *
+>> kernel/time/namespace.c:481:10: sparse: sparse: Initializer entry defined twice
+   kernel/time/namespace.c:483:10: sparse:   also defined here
 
-vim +9042 kernel/sched/core.c
+vim +481 kernel/time/namespace.c
 
-c3a340f7e7eada kernel/sched/core.c Steven Rostedt (VMware  2019-12-19  9038) 
-5822a454d6d222 kernel/sched/core.c Ingo Molnar             2017-03-05  9039  	wait_bit_init();
-9dcb8b685fc308 kernel/sched/core.c Linus Torvalds          2016-10-26  9040  
-434d53b00d6bb7 kernel/sched.c      Mike Travis             2008-04-04  9041  #ifdef CONFIG_FAIR_GROUP_SCHED
-b8fea7af0e40fe kernel/sched/core.c Zecheng Li              2026-05-22 @9042  	root_task_group.cfs_rq = &runqueues.cfs;
-eff766a65c6023 kernel/sched.c      Peter Zijlstra          2008-04-19  9043  
-b1d1779e5ef7a6 kernel/sched/core.c Wei Yang                2020-04-23  9044  	root_task_group.shares = ROOT_TASK_GROUP_LOAD;
-c98c18270be115 kernel/sched/core.c Phil Auld               2023-07-14  9045  	init_cfs_bandwidth(&root_task_group.cfs_bandwidth, NULL);
-6d6bc0ad867c46 kernel/sched.c      Dhaval Giani            2008-05-30  9046  #endif /* CONFIG_FAIR_GROUP_SCHED */
-8195136669661f kernel/sched/core.c Tejun Heo               2024-09-04  9047  #ifdef CONFIG_EXT_GROUP_SCHED
-33796b91871ad4 kernel/sched/core.c Tejun Heo               2025-06-16  9048  	scx_tg_init(&root_task_group);
-8195136669661f kernel/sched/core.c Tejun Heo               2024-09-04  9049  #endif /* CONFIG_EXT_GROUP_SCHED */
-434d53b00d6bb7 kernel/sched.c      Mike Travis             2008-04-04  9050  #ifdef CONFIG_RT_GROUP_SCHED
-b8fea7af0e40fe kernel/sched/core.c Zecheng Li              2026-05-22  9051  	ptr += 2 * nr_cpu_ids * sizeof(void **);
-b8fea7af0e40fe kernel/sched/core.c Zecheng Li              2026-05-22  9052  	ptr = (unsigned long)kzalloc(ptr, GFP_NOWAIT);
-07e06b011db2b3 kernel/sched.c      Yong Zhang              2011-01-07  9053  	root_task_group.rt_se = (struct sched_rt_entity **)ptr;
-434d53b00d6bb7 kernel/sched.c      Mike Travis             2008-04-04  9054  	ptr += nr_cpu_ids * sizeof(void **);
-434d53b00d6bb7 kernel/sched.c      Mike Travis             2008-04-04  9055  
-07e06b011db2b3 kernel/sched.c      Yong Zhang              2011-01-07  9056  	root_task_group.rt_rq = (struct rt_rq **)ptr;
-eff766a65c6023 kernel/sched.c      Peter Zijlstra          2008-04-19  9057  	ptr += nr_cpu_ids * sizeof(void **);
-eff766a65c6023 kernel/sched.c      Peter Zijlstra          2008-04-19  9058  
+769071ac9f20b6 Andrei Vagin      2019-11-12  479  
+769071ac9f20b6 Andrei Vagin      2019-11-12  480  struct time_namespace init_time_ns = {
+c2bbd2db521b01 Christian Brauner 2025-11-10 @481  	.ns		= NS_COMMON_INIT(init_time_ns),
+769071ac9f20b6 Andrei Vagin      2019-11-12  482  	.user_ns	= &init_user_ns,
+afaa7b5ac7c874 Dmitry Safonov    2019-11-12  483  	.frozen_offsets	= true,
+769071ac9f20b6 Andrei Vagin      2019-11-12  484  };
+b36c823b9a4be5 Christian Brauner 2025-09-12  485  
 
-:::::: The code at line 9042 was first introduced by commit
-:::::: b8fea7af0e40feb6d9cbbd60b66ff0ec265e868f sched/fair: Allocate cfs_tg_state with percpu allocator
+:::::: The code at line 481 was first introduced by commit
+:::::: c2bbd2db521b018c59fb0ff8e1cdfa8ee907ba88 ns: drop custom reference count initialization for initial namespaces
 
-:::::: TO: Zecheng Li <zecheng@google.com>
-:::::: CC: Peter Zijlstra <peterz@infradead.org>
+:::::: TO: Christian Brauner <brauner@kernel.org>
+:::::: CC: Christian Brauner <brauner@kernel.org>
 
 -- 
 0-DAY CI Kernel Test Service
