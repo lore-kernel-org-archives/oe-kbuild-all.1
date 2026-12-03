@@ -1,79 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796337034;
-	b=pEFtuG1wFmQ9lXwckcbkZqwetk0D3rE9GjUGohM5EPN6QJ/QmPDBll0LX/kGcwP98PGv
-	 lSv2HtuprKLhisy6l6UDYBgquAMrMvWHVBLEYslJnn/C585TCWc73q/9bS3nFyrlGEpI/
-	 /+rX19ODDoFM36AKa1Bx61sLiX8Oj48Sq9fq5UF/Dpe3X00U+xvge0HceUIsgGMn0k6Zh
-	 0xrYDta4HPiWhKV+h0Wo4I1UfOFyykCcaLix9yTet4Qf5yctEk/wdoUxK6Cy8aiLFosbS
-	 Z/839QXcP5ymyLi/9Ue1JWsw1AKLDGGMQvNQWNeeuB1AAP6svzcZTyJ1tDYKk1l1okA==
+	t=1796337690;
+	b=W/YCveEHTQmpEmfTYBgnjWTmphdKLTc6f5CELDvL8MUz42v0Vm+XphmUAQqBUPRavjpR
+	 0MsRDQ6JJItwAxCWw+9nc6yxMre4lAY3BtV3NTfpH680Fg9r/zv+rjnrrDDA9QjufvZ8T
+	 Df1hDrnl5f0uod24wTZGRf7G7eZT2QZSP9UtOsfTnEbKfmSFvXvYMF9z4mYeTAMUCKbiY
+	 ER4C5Ke3RbOHs/u7Iqqw8eTAm/oRIFGWUX6zBPoVw28J0qK5wPuy83yNlUqqSzN2FlwfJ
+	 v1Zr8om/9mICLYF3E1GgDrNiSfmgZk0vcXRABWXwihhLDY+3kBF+bnXVafqTLzZWGAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796337034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796337690;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=+nGAT7iDLDXLwhoELlfFG5ytx3Ds0/p1QuUfG0uKfTs=;
-	b=v1h3WFkQYDG2iIGMfkdhN+yq4ot4NB7cbvtFkPGxStZK2VDUyX2T/f7Rr4Ob3oTBhqfK
-	 Qt4T6QkDO7pbMwbZVaK8ucbPPu06mrQnIj5KZD5VAyKau17G9HzLXt0j+BgthsiG0oHfS
-	 eqGF2PJEhdJwJUFdznFb4udEFmAW3lE+e4gJ57acXefTNk9QQAGXP87ksBeESVC0g6kEw
-	 fAHAdHMe4rph7Ath7rOxc+lxiosmwijWDciJOg/EdXVFPZ0S9mZSlnAQm3wZHA9NgJIHU
-	 0xi32uOdzlzwnAwRbUoH+aSfbKM81yfIuucvb196FdqHfpsT66Y9XtE1iXUjMtvNWGg==
+	bh=+/GWA2pgTXz8OavyGMr2fMcxTS3peif9aArVouf7PmA=;
+	b=RYdM/XalGS1XWIIXEV3TaD8D8lmM7zQKYNU55n1SO2IH5FGEFppug+M3CGa4BztX16wZ
+	 pthJ7onaxPxgY9XIujXAgoGqo4yLmjI6dPtZV2nyzpXHGjW5WnKxgerb4Wi+2bJfpgiR9
+	 UPObcCaOrcH73Au8iAvBDee+y4TEerohG5A15ljCP2R9BlQ1M3RFam5vSq9nvdnvYLJbg
+	 2SXg346tlLA1Rf/RJGD3GlpXVXhFIK/hZI2juYzwH65LZJfJ1trlEuWX4Nriaz3j07oTl
+	 WYeViSklo5SKNI/nPGsN1HATRfCRRQu6JTXJWn3Focfw2paqTyABkAsllwccTo0xl3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vegfz7FH;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B+PUAZZU;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A40606A322
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 22:30:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53A40606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28870606A336
+	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 22:41:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28870606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vegfz7FH
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B+PUAZZU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796337034; x=1827873034;
+  t=1796337690; x=1827873690;
   h=date:from:to:cc:subject:message-id;
-  bh=+nGAT7iDLDXLwhoELlfFG5ytx3Ds0/p1QuUfG0uKfTs=;
-  b=Vegfz7FHBNKQwUnZxIrR01tj9EueSf7ejlL9ejQ/ogbmKazDE07ud2l+
-   WoYbRZRBu+r1nm+qDygxbtg/3Yj6vHYor5y1rwBDrjaPBOOiJTz4bzg5i
-   Fzx4M0rkr/jgCg16PyczZoeTh11QTva7ZTshn1f0msK3bqdROBPxr0Ikh
-   y/K7GL6DfyV7fN6wxttmFKNBxGG3LcyZH3Sbx6pFc1vTjeDYBIcWTmv6N
-   Lz/onoaFQCJ1QAV+fthFFalV5Hj6HngGHRM0J29wtKe/O/G0vYhDccPhu
-   VjXtaEPz/YP7ry9UgRzfOGj37CSO+Fk08Ck48xigpIQb3C8VzUUTI6zVc
+  bh=+/GWA2pgTXz8OavyGMr2fMcxTS3peif9aArVouf7PmA=;
+  b=B+PUAZZUr+SJ571qsAfpNDPPcuu5B2lU0er3nFA0vbobtMj10ZQvQyQJ
+   d7eUdK3XLfyUavOqErftss+83878Kc1VX9xwfuwFkYDvrHGq4n5Rs2Wsm
+   8yH3JfQp9hf7L58P9ykRa4rp8NcOhCwbrhubW+ezBg58IEnJYja42TCMS
+   ExriMilwxSdb0NtY4tqvO+pMsbAiUSQg4TcQMztrQ3VERHtXUS3mguwe8
+   wQZep4KM7JBfanwXRTWpvFoSBRGy6VChXCKjdzQCsiIlse8HqhpO2M6aN
+   CQgAdxNq4HXVN4SzCV2LlaSuHsFJgb1o26MVCECaKLudxcXyVbHufKzq/
    A==;
-X-CSE-ConnectionGUID: 6csEMydFTVGkMLIjUsYhJg==
-X-CSE-MsgGUID: 2MevPxU3TwuzTDumGhMu6Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5329799"
+X-CSE-ConnectionGUID: YhQL5JPoSiCQwvWitMnLBw==
+X-CSE-MsgGUID: ISAP0rpaQwuYX2VYP2JHUg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5218832"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5329799"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 14:30:28 -0800
-X-CSE-ConnectionGUID: x2iSRaP5TF6eJ1Pl6dR2Lg==
-X-CSE-MsgGUID: XxfKwV3IQWa6gNsa96kgqA==
+   d="scan'208";a="5218832"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 14:41:29 -0800
+X-CSE-ConnectionGUID: 1gLEYNNMQPmyfUtxa2pRCA==
+X-CSE-MsgGUID: 0vjAOXaNRQ6iZMyZ5wW9zQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14208821"
+   d="scan'208";a="13834844"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa007.fm.intel.com with ESMTP; 03 Dec 2026 14:30:28 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 03 Dec 2026 14:41:28 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZFJp-000000003zc-0Xio;
-	Thu, 03 Dec 2026 22:30:25 +0000
-Date: Thu, 03 Dec 2026 23:30:04 +0100
+	id 1xZFUT-000000003zy-3ImR;
+	Thu, 03 Dec 2026 22:41:25 +0000
+Date: Thu, 03 Dec 2026 23:40:42 +0100
 From: kernel test robot <lkp@intel.com>
-To: Georgi Valkov <gvalkov@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev,
- Gregory CLEMENT <gregory.clement@bootlin.com>
-Subject: [linux-next:master 10775/14229]
- arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sdhci@d8000
- (marvell,armada-380-sdhci): Unevaluated properties are not allowed
- ('#address-cells', '#size-cells', 'bus-width', 'no-1-8-v', 'non-removable',
- 'wifi@1', 'wp-inverted' were unexpected)
-Message-ID: <20261203232919.g1yXOQod-lkp@intel.com>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [ardb:single-pass-kallsyms 9/9] s390-linux-ld: warning:
+ orphan section `.kallsyms_offsets.text' from `arch/s390/boot/kaslr.o' being
+ placed in section `.kallsyms_offsets.text'
+Message-ID: <20261203233743.Aq05tkki-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -84,41 +81,109 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   799dd936553182df5770dde7f38d94c8337df75a
-commit: 76546bd86e9500705a0121dc7c38894917af6970 [10775/14229] ARM: dts: armada: WRT3200ACM: add marvell,invalid-reg-hint-in-rom
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261203/20261203232919.g1yXOQod-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-dtschema: 2026.10.dev9+g7453fd0b0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203232919.g1yXOQod-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git single-pass-kallsyms
+head:   02d3ccd09ab6cdb8028b42a5a3d8d58161fbe3e4
+commit: 02d3ccd09ab6cdb8028b42a5a3d8d58161fbe3e4 [9/9] kallsyms: Generate the tables from the objects of vmlinux
+config: s390-randconfig-r2103-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203233743.Aq05tkki-lkp@intel.com/config)
+compiler: s390-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203233743.Aq05tkki-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203232919.g1yXOQod-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203233743.Aq05tkki-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   	from schema $id: http://devicetree.org/schemas/phy/marvell,armada-380-comphy.yaml
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/mbus-controller@20000: failed to match any schema with compatible: ['marvell,mbus-controller']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/cpurst@20800: failed to match any schema with compatible: ['marvell,armada-370-cpu-reset']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/mpcore-soc-ctrl@20d20: failed to match any schema with compatible: ['marvell,armada-380-mpcore-soc-ctrl']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/coherency-fabric@21010: failed to match any schema with compatible: ['marvell,armada-380-coherency-fabric']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/pmsu@22000: failed to match any schema with compatible: ['marvell,armada-380-pmsu']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/sata@a8000: failed to match any schema with compatible: ['marvell,armada-380-ahci']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/sata@e0000: failed to match any schema with compatible: ['marvell,armada-380-ahci']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sdhci@d8000 (marvell,armada-380-sdhci): $nodename:0: 'sdhci@d8000' does not match '^mmc(@.*)?$'
-   	from schema $id: http://devicetree.org/schemas/mmc/sdhci-pxa.yaml
->> arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sdhci@d8000 (marvell,armada-380-sdhci): Unevaluated properties are not allowed ('#address-cells', '#size-cells', 'bus-width', 'no-1-8-v', 'non-removable', 'wifi@1', 'wp-inverted' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/mmc/sdhci-pxa.yaml
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/audio-controller@e8000: failed to match any schema with compatible: ['marvell,armada-380-audio']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: usb3@f0000 (marvell,armada-380-xhci): reg: [[983040, 16384], [999424, 16384]] is too long
-   	from schema $id: http://devicetree.org/schemas/usb/generic-xhci.yaml
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: usb3@f8000 (marvell,armada-380-xhci): reg: [[1015808, 16384], [1032192, 16384]] is too long
-   	from schema $id: http://devicetree.org/schemas/usb/generic-xhci.yaml
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sa-sram0 (mmio-sram): $nodename:0: 'sa-sram0' does not match '^sram(@.*)?'
-   	from schema $id: http://devicetree.org/schemas/sram/sram.yaml
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sa-sram1 (mmio-sram): $nodename:0: 'sa-sram1' does not match '^sram(@.*)?'
-   	from schema $id: http://devicetree.org/schemas/sram/sram.yaml
+All warnings (new ones prefixed by >>):
+
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.head.text' from `arch/s390/boot/head.o' being placed in section `.kallsyms_offsets.head.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.data' from `arch/s390/boot/als.o' being placed in section `.kallsyms_offsets.data'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.rodata' from `arch/s390/boot/als.o' being placed in section `.kallsyms_offsets.rodata'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/als.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.MODULES_END' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.MODULES_END'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.MODULES_VADDR' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.MODULES_VADDR'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.VMALLOC_END' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.VMALLOC_END'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.VMALLOC_START' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.VMALLOC_START'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.__abs_lowcore' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.__abs_lowcore'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.__memcpy_real_area' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.__memcpy_real_area'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.clock_comparator_max' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.clock_comparator_max'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.max_mappable' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.max_mappable'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.memcpy_real_ptep' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.memcpy_real_ptep'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.oldmem_data' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.oldmem_data'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.page_noexec_mask' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.page_noexec_mask'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.region_noexec_mask' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.region_noexec_mask'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.segment_noexec_mask' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.segment_noexec_mask'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.stfle_fac_list[16]' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.stfle_fac_list[16]'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.tod_clock_base' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.tod_clock_base'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.vm_layout' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.vm_layout'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.vmemmap' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.vmemmap'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.vmemmap_size' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.boot.preserved.data.vmemmap_size'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.bss' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.bss'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.rodata' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.rodata'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/startup.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.data.physmem_info' from `arch/s390/boot/physmem_info.o' being placed in section `.kallsyms_offsets.boot.data.physmem_info'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.bss' from `arch/s390/boot/physmem_info.o' being placed in section `.kallsyms_offsets.bss'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/physmem_info.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.data.early_command_line' from `arch/s390/boot/ipl_parm.o' being placed in section `.kallsyms_offsets.boot.data.early_command_line'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.__kaslr_enabled' from `arch/s390/boot/ipl_parm.o' being placed in section `.kallsyms_offsets.boot.preserved.data.__kaslr_enabled'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.cmma_flag' from `arch/s390/boot/ipl_parm.o' being placed in section `.kallsyms_offsets.boot.preserved.data.cmma_flag'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.ipl_block' from `arch/s390/boot/ipl_parm.o' being placed in section `.kallsyms_offsets.boot.preserved.data.ipl_block'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.ipl_block_valid' from `arch/s390/boot/ipl_parm.o' being placed in section `.kallsyms_offsets.boot.preserved.data.ipl_block_valid'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.zlib_dfltcc_support' from `arch/s390/boot/ipl_parm.o' being placed in section `.kallsyms_offsets.boot.preserved.data.zlib_dfltcc_support'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.bss' from `arch/s390/boot/ipl_parm.o' being placed in section `.kallsyms_offsets.bss'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.data' from `arch/s390/boot/ipl_parm.o' being placed in section `.kallsyms_offsets.data'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.parmarea' from `arch/s390/boot/ipl_parm.o' being placed in section `.kallsyms_offsets.parmarea'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/ipl_parm.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.data.early_ipl_comp_list_addr' from `arch/s390/boot/ipl_report.o' being placed in section `.kallsyms_offsets.boot.data.early_ipl_comp_list_addr'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.data.early_ipl_comp_list_size' from `arch/s390/boot/ipl_report.o' being placed in section `.kallsyms_offsets.boot.data.early_ipl_comp_list_size'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.ipl_cert_list_addr' from `arch/s390/boot/ipl_report.o' being placed in section `.kallsyms_offsets.boot.preserved.data.ipl_cert_list_addr'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.ipl_cert_list_size' from `arch/s390/boot/ipl_report.o' being placed in section `.kallsyms_offsets.boot.preserved.data.ipl_cert_list_size'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.ipl_secure_flag' from `arch/s390/boot/ipl_report.o' being placed in section `.kallsyms_offsets.boot.preserved.data.ipl_secure_flag'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.bss' from `arch/s390/boot/ipl_report.o' being placed in section `.kallsyms_offsets.bss'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/ipl_report.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.direct_pages_count[PG_DIRECT_MAP_MAX]' from `arch/s390/boot/vmem.o' being placed in section `.kallsyms_offsets.boot.preserved.data.direct_pages_count[PG_DIRECT_MAP_MAX]'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.s390_invalid_asce' from `arch/s390/boot/vmem.o' being placed in section `.kallsyms_offsets.boot.preserved.data.s390_invalid_asce'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.bss' from `arch/s390/boot/vmem.o' being placed in section `.kallsyms_offsets.bss'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/vmem.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.noinstr.text' from `arch/s390/boot/string.o' being placed in section `.kallsyms_offsets.noinstr.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/string.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.data' from `arch/s390/boot/ebcdic.o' being placed in section `.kallsyms_offsets.data'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.rodata' from `arch/s390/boot/ebcdic.o' being placed in section `.kallsyms_offsets.rodata'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.data.sclp_info_sccb' from `arch/s390/boot/sclp_early_core.o' being placed in section `.kallsyms_offsets.boot.data.sclp_info_sccb'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.data.sclp_info_sccb_valid' from `arch/s390/boot/sclp_early_core.o' being placed in section `.kallsyms_offsets.boot.data.sclp_info_sccb_valid'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.sclp_early_sccb' from `arch/s390/boot/sclp_early_core.o' being placed in section `.kallsyms_offsets.boot.preserved.data.sclp_early_sccb'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.bss' from `arch/s390/boot/sclp_early_core.o' being placed in section `.kallsyms_offsets.bss'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.init.text' from `arch/s390/boot/sclp_early_core.o' being placed in section `.kallsyms_offsets.init.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/sclp_early_core.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/ipl_vmparm.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/cmdline.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.rodata' from `arch/s390/boot/version.o' being placed in section `.kallsyms_offsets.rodata'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.rodata' from `arch/s390/boot/pgm_check.o' being placed in section `.kallsyms_offsets.rodata'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/pgm_check.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.rodata' from `arch/s390/boot/ctype.o' being placed in section `.kallsyms_offsets.rodata'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.ipldata' from `arch/s390/boot/ipl_data.o' being placed in section `.kallsyms_offsets.ipldata'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.alt_debug' from `arch/s390/boot/alternative.o' being placed in section `.kallsyms_offsets.boot.preserved.data.alt_debug'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.machine_features[1]' from `arch/s390/boot/alternative.o' being placed in section `.kallsyms_offsets.boot.preserved.data.machine_features[1]'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/alternative.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.prot_virt_guest' from `arch/s390/boot/uv.o' being placed in section `.kallsyms_offsets.boot.preserved.data.prot_virt_guest'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.prot_virt_host' from `arch/s390/boot/uv.o' being placed in section `.kallsyms_offsets.boot.preserved.data.prot_virt_host'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.preserved.data.uv_info' from `arch/s390/boot/uv.o' being placed in section `.kallsyms_offsets.boot.preserved.data.uv_info'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/uv.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.data.boot_earlyprintk' from `arch/s390/boot/printk.o' being placed in section `.kallsyms_offsets.boot.data.boot_earlyprintk'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.data.boot_rb' from `arch/s390/boot/printk.o' being placed in section `.kallsyms_offsets.boot.data.boot_rb'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.data.boot_rb_off' from `arch/s390/boot/printk.o' being placed in section `.kallsyms_offsets.boot.data.boot_rb_off'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.data.bootdebug' from `arch/s390/boot/printk.o' being placed in section `.kallsyms_offsets.boot.data.bootdebug'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.boot.data.bootdebug_filter' from `arch/s390/boot/printk.o' being placed in section `.kallsyms_offsets.boot.data.bootdebug_filter'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.bss' from `arch/s390/boot/printk.o' being placed in section `.kallsyms_offsets.bss'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.data' from `arch/s390/boot/printk.o' being placed in section `.kallsyms_offsets.data'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.rodata' from `arch/s390/boot/printk.o' being placed in section `.kallsyms_offsets.rodata'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/printk.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/trampoline.o' being placed in section `.kallsyms_offsets.text'
+>> s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/kaslr.o' being placed in section `.kallsyms_offsets.text'
+>> s390-linux-ld: warning: orphan section `.kallsyms_offsets.bss' from `arch/s390/boot/decompressor.o' being placed in section `.kallsyms_offsets.bss'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.data.rel.ro' from `arch/s390/boot/decompressor.o' being placed in section `.kallsyms_offsets.data.rel.ro'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.rodata' from `arch/s390/boot/decompressor.o' being placed in section `.kallsyms_offsets.rodata'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.text' from `arch/s390/boot/decompressor.o' being placed in section `.kallsyms_offsets.text'
+   s390-linux-ld: warning: orphan section `.kallsyms_offsets.vmlinux.info' from `arch/s390/boot/info.o' being placed in section `.kallsyms_offsets.vmlinux.info'
 
 -- 
 0-DAY CI Kernel Test Service
