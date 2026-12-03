@@ -1,77 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297763;
-	b=YbC14dM39NgHYHA/4HCC9+dqNwP3s/swjdRktryfNzRa7aRnBCXB8SQEKHteGI43v6yN
-	 jdvZoV8pjlce4NOy7FUIamrpjJGk3i8x7o2FTOLfrTFzmOfX+U98Vm/LSVdSmAIsLx19I
-	 NFy12B7Kxztyxz4n45Wl5In79itteIwZmrXMbZJ0BBR4L2bIp/EsklKKyjvhwyQI4n1tZ
-	 F7hCVuom1O4edYieuK5FldQ1HcILKfkbVx6pijRgx4brAZGNu7RN6hoKZoLG8tvASEvT8
-	 lr5yo0CZ0ILRchMp7C34VajWjdL2PLnuJr4NMc0oMztkA4TkAAAIA41Nlob7qH9p8wA==
+	t=1796297764;
+	b=zvrUzTT4ZxyfVM/3Ae47vWp8PuJPoW2ZpqjZCfDotVZ6xPrhZeJCou614LDsed09DP2E
+	 3yhCXmbGx7zzA9HmN0DkiU6uDsAZZ5xB3NiyguDkJVMPzCs8N9O2aFLEeNDdqXZ/6pdwR
+	 Jy9+LC95KWkUx6JeU25TqNtE1UZcqkZZdxnLIJAaCF+N7pPiVeoR/H1YwWZNUMggE1j+A
+	 /aN/7VRC014buaGB0bpJDwlDY38Wv7KQ2qupbOcHA6J91lP2p4/L4Y0uHVQ/qVXh/tLBZ
+	 8WiIcCh+CGjUTsERXP+A7G7KKSi2mQ4rJf61aV0WViCskXmNKPFIRA3JKD5n/2q1dOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297764;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=21+dSLnvCkUo5XlheqL8y090aeLe7HsLnUwwn5S15/A=;
-	b=EQqKpY1BIf8Sm/EySr/WoMMRR3OsQslSjgrV9/uP1s/imwdJ3mJKqjTHYC3OzAI2l1Qx
-	 sjEUKSb/VpXbmq5gpGO1yvvzf+4jYf+RkIQhQRo1nd5xvZEp/7I1b0l7Yk/Ntv8CDSD7m
-	 +e0g7BE/EksBHjPnEAOOIqPhNzNwb8W9kVUh9hNHaRZfpiA5yaWkmwON3N364xsOFNfH6
-	 3u3DZnJ5fL4jQe3mtcODmlCa6FVhPrLXrn2xT2lrxPsm+9p+C3gCYmYFDXg4oJQOFAwT/
-	 mVnTUI9J4ZZo7uUYXSAJf4sxOwKofwJO6LPjQ49yBElohFqOGU3BmusSgBlPpBi9LZw==
+	bh=hmEsmd2X56fQgiHRGT2fuTGYO46FBPpszMSTCPvSePs=;
+	b=G5AD2StuxZNi80IN2Mxxk/79Fj36YLI5Y8q9NwDP8bA32W0tXXTdPN3R2pNL4x/OU7NE
+	 VFZpfApdQ3KwiiajYBLa4rKBGbBgm4te9BSAnNS1jJP9lQUbtqzt4ZVNduK6Re9pA/q/2
+	 mK8O4WTDQEdI+lTJ9aiR7ep+F9Ye1sSRX8dyw/vHpFeyEvo1gD2P566V5O5Dua7cwj/eS
+	 Cr8CKL9SywYRBA9JS1W7/q4UZ7Gwh8tqwhSfL9g2nmiIM3ruVI8fp3QtsMIIBuRRUORYg
+	 bRy6jEKv0IH7p6B5AFWOSxX4B4hL+aje6hQ+xU0ssO7xGmyWgGC2xYu+9krqMGzC1Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JwuJBuuR;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lqUk88kb;
 	arc=none smtp.remote-ip=198.175.65.17
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A194606A332
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 11:36:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A194606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C960606A33A
+	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 11:36:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C960606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JwuJBuuR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lqUk88kb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796297762; x=1827833762;
+  t=1796297763; x=1827833763;
   h=date:from:to:cc:subject:message-id;
-  bh=21+dSLnvCkUo5XlheqL8y090aeLe7HsLnUwwn5S15/A=;
-  b=JwuJBuuRL9Koj/NX7slh/Y8gOFO+xgwJJ5oC+GoEZYH4AOCZHEGIAhOk
-   DFVCELMAOgme7aFmYoFN+R43X+8E4PYEIUHDHqXhGB2tKDY0wJxn/fgn7
-   JKziJklAVo0Wa0Fs3nNG/5eI7QUPaVm5Kc2gDshIU1sBWPYqGnSKRmLYJ
-   JQrz/f8NKuTN2TtZd62Rpnn4vijPoNTWgs9Fg5t+FAJG+YxU/OeHKSLxv
-   vvOPegbNZv89BVxYXjVnAC9S4hvviIGDijysZyK4QiDGcNyKQnznpq+c3
-   Snygr8LCtoxeWNqLctOLvu2AzFOlftSV+ARW1HD4dXA6wcYaaqwvwr9qd
-   g==;
-X-CSE-ConnectionGUID: wKVizc2CTxKngHizQQjthQ==
-X-CSE-MsgGUID: UfBkB4uvTDuNzMLqu40VHw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5259961"
+  bh=hmEsmd2X56fQgiHRGT2fuTGYO46FBPpszMSTCPvSePs=;
+  b=lqUk88kbaa+MIi5pTIthFr9hWLBXoDFwkKnIAN5NRZ5bjE/xywMhpOf2
+   ixAjDD+kVWiAPKvxj3SjbToL9jggsMINq7P9ChAFjxAM59qV5gtv9jgY+
+   ybPC4Msy4PkAkyv6A51NTnJDLqtLqbb4RRSHyoSHQVCQGYgR3Pcnh6Lre
+   HUvZt3uhR0DVdjkY+IwNA+y3bbhRGiTarIY/lG4ZAuCgfir8dv0G77bc7
+   DAE0GTM9TLN1xNaq4ypveT0Sbm6PoCCTgoTm/D0inI6ZMt+zZgF11fwGm
+   dINuIRjFsQ3+Qx7O3Nleg4u30uVzxWoZQ8sJi8CS+QyMjh1VC6bwP4h8W
+   Q==;
+X-CSE-ConnectionGUID: 8Ut9aXErQpmRA42w8UZQSw==
+X-CSE-MsgGUID: cj4R0G5iSbe41sdSAMedCQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5259964"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5259961"
+   d="scan'208";a="5259964"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
   by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:36:02 -0800
-X-CSE-ConnectionGUID: nklb7Q6IRdq9Alb2koBAMQ==
-X-CSE-MsgGUID: KmE/pH2zTZ6HlRxk633hgw==
+X-CSE-ConnectionGUID: kxf2WYerTJaRgkG2fDpi7Q==
+X-CSE-MsgGUID: pjch+bzuQe6cvsAx/qJcYA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13774846"
+   d="scan'208";a="13774848"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 03 Dec 2026 03:36:00 -0800
+  by orviesa002.jf.intel.com with ESMTP; 03 Dec 2026 03:36:01 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZ56U-000000003iE-0HtY;
+	id 1xZ56U-000000003iH-25Ny;
 	Thu, 03 Dec 2026 11:35:58 +0000
-Date: Thu, 03 Dec 2026 12:35:17 +0100
+Date: Thu, 03 Dec 2026 12:35:18 +0100
 From: kernel test robot <lkp@intel.com>
-To: GyoungBo Min <mingyoungbo@coasia.com>
+To: Teguh Sobirin <teguh@sobir.in>
 Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Ravi Patel <ravi.patel@samsung.com>
-Subject: drivers/clk/samsung/clk-artpec9.c:1204:12: sparse: sparse:
- Initializer entry defined twice
-Message-ID: <20261203122821.Tgkm28Pa-lkp@intel.com>
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Aaron Kling <webgeek1234@gmail.com>
+Subject: drivers/gpu/drm/panel/panel-chipone-icna35xx.c:406:9:
+ sparse: sparse: Initializer entry defined twice
+Message-ID: <20261203123141.DZlJZxw3-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -84,52 +84,35 @@ Precedence: list
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: 85cc5be65b82481d9eb14afb6a6d52d5bde36cb0 clk: samsung: artpec-9: Add initial clock support for ARTPEC-9 SoC
-date:   9 months ago
-config: nios2-randconfig-r2309-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203122821.Tgkm28Pa-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 9.5.0
+commit: f747473a838ecc25e842e3c60ea95a5175be932e drm/panel: Add panel driver for Chipone ICNA35XX based panels
+date:   6 months ago
+config: csky-randconfig-r2311-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203123141.DZlJZxw3-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 10.5.0
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203122821.Tgkm28Pa-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203123141.DZlJZxw3-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 85cc5be65b82 ("clk: samsung: artpec-9: Add initial clock support for ARTPEC-9 SoC")
+| Fixes: f747473a838e ("drm/panel: Add panel driver for Chipone ICNA35XX based panels")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203122821.Tgkm28Pa-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203123141.DZlJZxw3-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/clk/samsung/clk-artpec9.c:1204:12: sparse: sparse: Initializer entry defined twice
-   drivers/clk/samsung/clk-artpec9.c:1207:12: sparse:   also defined here
+>> drivers/gpu/drm/panel/panel-chipone-icna35xx.c:406:9: sparse: sparse: Initializer entry defined twice
+   drivers/gpu/drm/panel/panel-chipone-icna35xx.c:407:9: sparse:   also defined here
 
-vim +1204 drivers/clk/samsung/clk-artpec9.c
+vim +406 drivers/gpu/drm/panel/panel-chipone-icna35xx.c
 
-  1184	
-  1185	static const struct of_device_id artpec9_cmu_of_match[] = {
-  1186		{
-  1187			.compatible = "axis,artpec9-cmu-cmu",
-  1188			.data = &cmu_cmu_info,
-  1189		}, {
-  1190			.compatible = "axis,artpec9-cmu-bus",
-  1191			.data = &cmu_bus_info,
-  1192		}, {
-  1193			.compatible = "axis,artpec9-cmu-core",
-  1194			.data = &cmu_core_info,
-  1195		}, {
-  1196			.compatible = "axis,artpec9-cmu-cpucl",
-  1197			.data = &cmu_cpucl_info,
-  1198		}, {
-  1199			.compatible = "axis,artpec9-cmu-fsys0",
-  1200			.data = &cmu_fsys0_info,
-  1201		}, {
-  1202			.compatible = "axis,artpec9-cmu-fsys1",
-  1203			.data = &cmu_fsys1_info,
-> 1204		}, {
-  1205			.compatible = "axis,artpec9-cmu-peri",
-  1206			.data = &cmu_peri_info,
-  1207		}, {
-  1208		},
-  1209	};
-  1210	
+   401	
+   402	static const struct of_device_id icna35xx_of_match[] = {
+   403		{ .compatible = "ayaneo,pocketds-panel-top", .data = &odin2portal_desc },
+   404		{ .compatible = "ayntec,odin2portal-panel", .data = &odin2portal_desc },
+   405		{ .compatible = "ayntec,odin3-panel", .data = &thor_top_desc },
+ > 406		{ .compatible = "ayntec,thor-panel-top", .data = &thor_top_desc },
+   407		{ /* sentinel */ }
+   408	};
+   409	MODULE_DEVICE_TABLE(of, icna35xx_of_match);
+   410	
 
 -- 
 0-DAY CI Kernel Test Service
