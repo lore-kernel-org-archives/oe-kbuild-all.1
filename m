@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290797;
-	b=azK/aHm7nL5r2pf3TTjHuzIni8Z3zKjfOhLTkQVVYnty6gsHsYg+q5HYdFonq9v986XU
-	 7tjfPSfa8+mbMcgE+YUGpWvimJV1wsZbAapK2lzj0bfShygE5R+b9ijr/VBrBuPiS7gJA
-	 6jHWRWN5hTGylkQf73J7JoW2z8IKYWseB4Fv/7buV8An1NNXtlD2EJjvWtz776TXlLw7j
-	 g5VReCDrO8e310dpylLYVj+nAGTTgq5zUdFXTfVI/ulgmpcpHPIm35fBLqgi4UNyQDqEd
-	 4pFIf7WGWzMkdjadrwMjhbueBm901YVg9ruy4AI0X0aJHJ2wehl1aw0zPgcHp2Cpusg==
+	t=1796292091;
+	b=UrCPCR+0HkmzvggArxafNqG2gMeU/Sql3sGjCNuBwozta2IYdATxTwKHFYsZiXyVrmq0
+	 wfZZVpILk63UcFpav82/HIKC++ZArK+B6PkeA3obNqDjRM5DTxQQq/GQn/xtBBMrynznt
+	 8UJ6nzsQVmYMe1OFsf1IdN/Q3gRDwPYSUJMUQoLR5zuuA0jgwTy3egTmpmHbf36kZkUX4
+	 6NGnHR8PB3W9W2NYXePONLxN+p6LD6kSaH8wrH3EGwPRU0wQ7yFwPQXubIyiFLH6+cvdr
+	 mB54G44H5kVHSUdgGUeszpOUAyoYzGBQ6oPFp/o7UCOVpVDXDxQsupyoUdMhpGOvpLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292091;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=0+h3e2OpvnwqGmgxyjDT0rq+v5AMf9Gso6qSKICFSno=;
-	b=IPsQYQnx1wXXvrvbuonsl9nZ1TB9eTGp303dLy7cRTXZ8DnW5EQVmMFQ6+Zwy+abDEaG
-	 mPJAU9nChoR7V+dJCGwGHqdUFT5DQQrYqCjhoMHrFmTqm4T9pZiIiEMOcN0CS01h8YApL
-	 4X4Z8h7U2JgIzFJ42LwNDwKlylGq671cUdGmJRp1/3+JdjDEFmUCN+Jznth9yFIZo+L84
-	 ST4m7Z50ytDKwG34D0hnhZMLkBKwBbLjbbfVVggheGXws4IxxU8TPEK7CfPd9jJ6+uZsk
-	 pmhcz1fZX5tlTW0X+W+fPcCphJm2YMyICyVvghg/y0aT0Sw6wskg2/K636rPY7LX60w==
+	bh=99kZ0PTpHgWuPIWWZo0PYgZnN+im1QxwaYoLUDE2/EA=;
+	b=vsuuEkPzyf/s+Fea1oBNjtE6qXpqOOpUSyH/25WVa4k8StycKlNrs9TibuSw2gZufadS
+	 cib6mngqv2xPi+SfWyiz219C9IEPM0z64UZ8p9vBgV2TR7GHWr5n11M/cANupL49LchLb
+	 Prvqj4yycQeTAvBALh0kusSTeKYLFE1/Qen+BCAqTNRjICb6wzZsLoRNroUtdo5Gqr9Xi
+	 3PAFq525Z3InHDJ5Rq3VDgigOPEs4gL8hHatvkTGKZNd9o8DFBVi5ekvHqy02zP2O4CNn
+	 d4yCQnW5AVhtGQDqnK99+JER0TT8A4NSnfLuTQav8nTNCZ+wOSPr8Np55Jl5RwNJJrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FhChtHBj;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V561sRLG;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B01606A332
-	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 09:39:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B01606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE14D606A330
+	for <oe-kbuild-all@lists.linux.dev>; Thu,  3 Dec 2026 10:01:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE14D606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FhChtHBj
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V561sRLG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796290795; x=1827826795;
+  t=1796292090; x=1827828090;
   h=date:from:to:cc:subject:message-id;
-  bh=0+h3e2OpvnwqGmgxyjDT0rq+v5AMf9Gso6qSKICFSno=;
-  b=FhChtHBjsA+udlFPsFXE4hEPBIyQqsVyemSB32wsNES+WkuJAjyH1LFM
-   mTTJjxd/Yp7MwHzG2aNhZjjiyldCBlW/V/pP6IZKMAt/oiIWJk407Sz0N
-   QYs8wViGGitKCcZRaupWnI8p2afQ3CQBaZPFNqxA6FAgeWuniHdMAjoum
-   vTToU6re3mWvK/6+XR8sT8AAJIgsVWOOmr0fn9uI7VJBTfzbjKBhEyeng
-   GUICN6hHntBY8rtaofdUkcObIPyEbIXD0TgLD/WP3iNCBfU9jU8UGha+w
-   JomUqRbTJoWaKW8ZWGmR95s/hCDUG+bA7cTBUle6hBEM1r/ByVGESXLhD
-   g==;
-X-CSE-ConnectionGUID: V7EXqAQIQYivUwVCVZMKUw==
-X-CSE-MsgGUID: dcnFue/+ShmpalGVpegEFg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5347976"
+  bh=99kZ0PTpHgWuPIWWZo0PYgZnN+im1QxwaYoLUDE2/EA=;
+  b=V561sRLGZ4OniufNBIfo1tj1QbO7d7OiuzVS64aNJGlPZNWkR94zUidJ
+   PN2vxy9t510G1AgmVuZ+hg0SBAvf5uQxXggCj6DDKQ6/lJGg7Ii2rqqo2
+   kP1V6w1wGkRALczm/v5Q7G0iOuatv2yMubIjifD3M8hfWmZ3SoXzGZiop
+   Q118l9EC9uyIq5rzGlzEV1duzAf69b7hp2QUoA3Wf75GYDBLuPYRHduOk
+   VI+vidHxUH2mHF6c9lFCH4R4fsKlXGUDjgHXLe2/kPUm5esdtITzHpTBg
+   YJqhM9eWBSGGHuCaGG1B9UiUXsfFxcLq6pC/MvnybO8D1cp2jW9/a9ikv
+   Q==;
+X-CSE-ConnectionGUID: /T7c4g4pQD6G1aXaeKTHHw==
+X-CSE-MsgGUID: PyJI/fK1Tzi7cMGV4T5qYQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5156771"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5347976"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:39:55 -0800
-X-CSE-ConnectionGUID: m5J87SilSJ21jQBcFqRLpw==
-X-CSE-MsgGUID: 8wKQEj/FTgaHq51XesIWpQ==
+   d="scan'208";a="5156771"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:00:56 -0800
+X-CSE-ConnectionGUID: SKB8t96jTnaImb74l2jFvQ==
+X-CSE-MsgGUID: hXjCy4yySc2TRs6QewkBIQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14159109"
+   d="scan'208";a="14326511"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 03 Dec 2026 01:39:53 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 03 Dec 2026 02:00:55 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZ3I7-000000003eu-30ya;
-	Thu, 03 Dec 2026 09:39:51 +0000
-Date: Thu, 03 Dec 2026 10:39:18 +0100
+	id 1xZ3cS-000000003fK-2Z6y;
+	Thu, 03 Dec 2026 10:00:52 +0000
+Date: Thu, 03 Dec 2026 10:59:54 +0100
 From: kernel test robot <lkp@intel.com>
-To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Josh Poimboeuf <jpoimboe@kernel.org>
 Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Neil Armstrong <neil.armstrong@linaro.org>
-Subject: drivers/gpu/drm/panel/panel-ilitek-ili9806e-dsi.c:547:9:
- sparse: sparse: Initializer entry defined twice
-Message-ID: <20261203103336.YheDGZik-lkp@intel.com>
+ Peter Zijlstra <peterz@infradead.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>
+Subject: kernel/unwind/deferred.c:52:1: sparse: sparse: Initializer
+ entry defined twice
+Message-ID: <20261203105459.SYfOD3Tp-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,41 +82,47 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
+Hi Josh,
+
+First bad commit (maybe != root cause):
+
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: 3bdd847ac2278d675e86000fced794fd61159974 drm/panel: ilitek-ili9806e: rename to specific DSI driver
-date:   8 months ago
-config: csky-randconfig-r2311-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203103336.YheDGZik-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 10.5.0
+commit: 49cf34c0815f93fb2ea3ab5cfbac1124bd9b45d0 unwind_user/x86: Enable frame pointer unwinding on x86
+date:   1 year, 1 month ago
+config: x86_64-randconfig-r2311-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203105459.SYfOD3Tp-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
 sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203103336.YheDGZik-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203105459.SYfOD3Tp-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 3bdd847ac227 ("drm/panel: ilitek-ili9806e: rename to specific DSI driver")
+| Fixes: 49cf34c0815f ("unwind_user/x86: Enable frame pointer unwinding on x86")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203103336.YheDGZik-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203105459.SYfOD3Tp-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/panel/panel-ilitek-ili9806e-dsi.c:547:9: sparse: sparse: Initializer entry defined twice
-   drivers/gpu/drm/panel/panel-ilitek-ili9806e-dsi.c:548:9: sparse:   also defined here
+>> kernel/unwind/deferred.c:52:1: sparse: sparse: Initializer entry defined twice
+   kernel/unwind/deferred.c:52:1: sparse:   also defined here
+   kernel/unwind/deferred.c:149:13: sparse: sparse: context imbalance in 'process_unwind_deferred' - different lock contexts for basic block
+   kernel/unwind/deferred.c:257:13: sparse: sparse: unsigned value that used to be signed checked against zero?
+   kernel/unwind/deferred.c:256:15: sparse: signed value source
+   kernel/unwind/deferred.c: note: in included file (through include/linux/rbtree.h, include/linux/mm_types.h, include/asm-generic/fixmap.h, arch/x86/include/asm/fixmap.h, ...):
+   include/linux/rcupdate.h:897:25: sparse: sparse: context imbalance in 'unwind_deferred_cancel' - unexpected unlock
 
-vim +547 drivers/gpu/drm/panel/panel-ilitek-ili9806e-dsi.c
+vim +52 kernel/unwind/deferred.c
 
-2108cdcee58b064 drivers/gpu/drm/panel/panel-ilitek-ili9806e.c Marek Vasut   2024-07-24  544  
-baf272bac637d32 drivers/gpu/drm/panel/panel-ilitek-ili9806e.c Michael Walle 2024-06-26  545  static const struct of_device_id ili9806e_of_match[] = {
-2108cdcee58b064 drivers/gpu/drm/panel/panel-ilitek-ili9806e.c Marek Vasut   2024-07-24  546  	{ .compatible = "densitron,dmt028vghmcmi-1d", .data = &dmt028vghmcmi_1d_desc },
-baf272bac637d32 drivers/gpu/drm/panel/panel-ilitek-ili9806e.c Michael Walle 2024-06-26 @547  	{ .compatible = "ortustech,com35h3p70ulc", .data = &com35h3p70ulc_desc },
-baf272bac637d32 drivers/gpu/drm/panel/panel-ilitek-ili9806e.c Michael Walle 2024-06-26  548  	{ }
-baf272bac637d32 drivers/gpu/drm/panel/panel-ilitek-ili9806e.c Michael Walle 2024-06-26  549  };
-baf272bac637d32 drivers/gpu/drm/panel/panel-ilitek-ili9806e.c Michael Walle 2024-06-26  550  MODULE_DEVICE_TABLE(of, ili9806e_of_match);
-baf272bac637d32 drivers/gpu/drm/panel/panel-ilitek-ili9806e.c Michael Walle 2024-06-26  551  
+be3d526a5b34109 Steven Rostedt 2025-07-29  49  
+be3d526a5b34109 Steven Rostedt 2025-07-29  50  /* Zero'd bits are available for assigning callback users */
+be3d526a5b34109 Steven Rostedt 2025-07-29  51  static unsigned long unwind_mask = RESERVED_BITS;
+357eda2d745054e Steven Rostedt 2025-07-29 @52  DEFINE_STATIC_SRCU(unwind_srcu);
+be3d526a5b34109 Steven Rostedt 2025-07-29  53  
 
-:::::: The code at line 547 was first introduced by commit
-:::::: baf272bac637d3275bb83c17ac849b44a4590655 drm/panel: add Ilitek ILI9806E panel driver
+:::::: The code at line 52 was first introduced by commit
+:::::: 357eda2d745054eb737397368bc9b0f84814b0a5 unwind deferred: Use SRCU unwind_deferred_task_work()
 
-:::::: TO: Michael Walle <mwalle@kernel.org>
-:::::: CC: Neil Armstrong <neil.armstrong@linaro.org>
+:::::: TO: Steven Rostedt <rostedt@goodmis.org>
+:::::: CC: Steven Rostedt (Google) <rostedt@goodmis.org>
 
 -- 
 0-DAY CI Kernel Test Service
