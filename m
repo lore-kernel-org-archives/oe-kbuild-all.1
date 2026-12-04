@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.183.30.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352260;
-	b=angptUYdmawom2kW/Lmq7ZvI7IkGqG+PFQfXq3T8yTQTz+vGAVjDR6GknBC2qbonf8cf
-	 iqcCtMQdsxGnrOREMVfE7yqQMhFPr8xLCpBXhZvCkXnvXLCxYCLnKmxE1zgtrliBUqjye
-	 28mAkCR9TQFy+sFBnjEqshZYXZ6xS5VD5EibEJJw/axqiKkKKeLYfBHmpMVTQiZKOyIkQ
-	 v8oEGcyLvNnZvu2ZnRWMAfZymibmovz94teCgHoicSAVtf5SeCHPZT6eDofYAicvoSYAW
-	 FiihxXUboj8a5KpW+Zkhjsk0wVVNsACm0M9AYZri6Bp37t1v5fMwjoR8MEGi76btB3Q==
+	t=1796352399;
+	b=SmLQuWVm2+L9nakxe4ug7oTqDzw4uNtevAi1uSJXBdwj88KuykR5ULbv/yWQicpUWZTl
+	 I8uURmncLiOyQnQcT0DPyqllQXwW1zdmu/IbqVyiVPjH3hoBPfPfJ5o5VEeZjzQ52Q6wh
+	 f3UAXUsC5I3izWW6/UFq/BXfzThZ3go5zi91bNA4zVT/2LKt/DhSvAvXCVdGNw/ImK6Fb
+	 mMGbShZv/RdUEbSHiFMb0bmhhSmbGC47hNYUicGaudT7RWbJBj74gk8XDZk7kNnH7sGaA
+	 3knd45LhskBjYLia31YsuCkL7CuNthVqQEftrQpNMLLBMHf7J78WUEamv8GdLKnv8Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352260;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 Cc:References:Content-Language:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Sony-BusinessRelay-GUID:
-	 X-Proofpoint-Virus-Version:X-Sony-EdgeRelay-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Sony-Outbound-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=+S/3M2g2u7GHjvuYbYQ2xIjP+uMPnPHAl0DiQ71eFGA=;
-	b=f5Scl7UFwLtJj9SO6/KCgsiSt7UD0mM2uPykovyabHpSDw10mAKbL5KvOe+ReDOFKm88
-	 9qq2KIfpDAHa2vn0AMv7WebxdiYuwLwPKyof4a/9/xkk+DoNZr0KQ6u8LPotvk4pErukP
-	 kzc9gxT4N++wV0Q8LLzQff84UEaolXskhN0Z6kyu/KAkXV99asLQ57YoTWSud21Nii4eq
-	 QqL2DadJleRTd7ThE2Yn6lUEstcYrG3A+zItoVsqzsgo+MsZvkzUMYw23n4s84HviQhK/
-	 fxuxmIZ2PiZoEZ4Qzugr1/y93aL3FvAbGyp9mY71JravCtYJozcpMZApaLcLKDhZ3Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352399;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=phx27IJyGi30sBVEkQZWwWA3dmeuiAFFGaxVlUDHP34=;
+	b=zVUIjjId1io+WJh7oDqt5BWPJXWyl4iF7iQrDTximlzd4KQsUzXGlrlaEyDMlpMZYl+d
+	 iIv000nlm5eDImEq0+djnPcleaAHCfxaAuGMP2a53wUgWN9TB3EBjMWzL1natOBrE6yTT
+	 h+GZ0V9L3Av5QPAWp4zGgAVdlBcyYiSxNZOWAKxWIcRgt5LN8NJNaEFvGlOJPqXhS33Zb
+	 RJOq4pQSPrYsQFusBrLCUSUFOHluaVDkxe1GZVPwwhMIN7K9JEiWzVlcG/PTm28R5m6Ua
+	 EAuWEp+afkIP5YMDChmcFptaEY99oyBkxlOsY5mlC/AjbHNZHUFRbVx585xY/bPXL0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sony.com;
-	spf=pass smtp.mailfrom=sony.com;
-	dkim=pass header.d=sony.com header.i=@sony.com header.a=rsa-sha256 header.s=p1 header.b=qjjVipjh;
-	arc=none smtp.remote-ip=185.183.30.70
-Received: from mx08-001d1705.pphosted.com (mx08-001d1705.pphosted.com [185.183.30.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DNWwBOXo;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C8B606A322
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  4 Dec 2026 02:44:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C8B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sony.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sony.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D69606A322
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  4 Dec 2026 02:46:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3D69606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sony.com header.i=@sony.com header.a=rsa-sha256 header.s=p1 header.b=qjjVipjh
-Received: from pps.filterd (m0209318.ppops.net [127.0.0.1])
-	by mx08-001d1705.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B40o27D2964665;
-	Fri, 4 Dec 2026 02:43:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sony.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=p1; bh=+S/3M2g
-	2u7GHjvuYbYQ2xIjP+uMPnPHAl0DiQ71eFGA=; b=qjjVipjhBMVzbPQzyWyQ2Pm
-	nOL6JJ11oKAFFAoa8tTLVwg7HSGy6L2Q+YWyicr0RWCrtBiB3Npvi67eRCLbgEi5
-	0UATN83+xCZ9G4HsR/3nhpOSS2hYbXhkV6fYTwAQ9dxGh59f0ANZd9K1P26SpQIR
-	TK+m8ybk2OapfaIXkZQNIyhda+oHpYwdlBTHSAQ/g7PgltRfe/FkDrEH9NrHS5gR
-	fOjIOhhcgqg5MmGao/TSecDSWK418oM+XW0apNj7plQeB9HPSkrVS0kYDIZ3v2qn
-	q2P/rc1sB5rgkxU3/hwnIXopJ4xMtCcmFHfJPNdr2ghtPtQKO16Z6cXK6BIcd5w=
-	=
-Received: from ppe0a02.dcjp.sony.co.jp ([137.153.60.34])
-	by mx08-001d1705.pphosted.com (PPS) with ESMTPS id 4jbg34ga0r-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Fri, 04 Dec 2026 02:43:59 +0000 (GMT)
-Received: from pps.filterd (ppe0a02.dcjp.sony.co.jp [127.0.0.1])
-	by ppe0a02.dcjp.sony.co.jp (8.18.1.11/8.18.1.11) with ESMTP id 6B42TQlr2009651;
-	Fri, 4 Dec 2026 02:43:55 GMT
-Received: from usculxsntmt01v.am.sony.com ([137.153.79.152])
-	by ppe0a02.dcjp.sony.co.jp (PPS) with ESMTPS id 4jbbffth3c-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 02:43:55 +0000 (GMT)
-Received: from pps.filterd (ppb0a04.dcjp.sony.co.jp [127.0.0.1])
-	by USCULXSNTMT01v.am.sony.com (8.18.1.11/8.18.1.11) with ESMTP id 6B42YLk1047036;
-	Fri, 4 Dec 2026 02:43:30 GMT
-Received: from [43.3.252.247] ([43.2.208.251])
-	by ppb0a04.dcjp.sony.co.jp (PPS) with ESMTPS id 4jbbef1arj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT);
-	Fri, 04 Dec 2026 02:43:30 +0000 (GMT)
-Message-ID: <a8041291-ded3-4042-a960-7aff3cf1c0d8@sony.com>
-Date: Fri, 4 Dec 2026 11:43:56 +0900
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DNWwBOXo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796352399; x=1827888399;
+  h=date:from:to:cc:subject:message-id;
+  bh=5GmHYHW/LeopW2r/cgdfK+wIrQdEaZNUdBjWbQl5esQ=;
+  b=DNWwBOXof5t9v5up/57zF75MKEidCa0tkzMxjIBvEGFvYKwP2hMi+kbm
+   TmJuwYffffFlO62QQnvta6CDgPMSHeU5JtLNcTxYqlQTMoRT6R4rfqkdw
+   47O7Sl5uJrRNE2TJjb6lchr+SmfO4LqXry4e1yDwivigel60PzRIvmypB
+   DX+KHRqL27SUjAfUoa3cI+/dVB+TfM/NJuMkWCwDljxEgyaxFTMGSwoO+
+   fnHWRe3vsOKnFgGMxAQzmxJrxUtn6VoS+cwin4HQVUUb37NUBsF9f2LL0
+   KPA770+JHV4bLTP5tPRORtkn2fTKXw1zs4ETcc4vL75wAmqjYwEf2Hxdr
+   w==;
+X-CSE-ConnectionGUID: tvmlmldPTWidNzV9OiE7uQ==
+X-CSE-MsgGUID: vJVw7QUVRB2gR6XIWRvdCQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="81029"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="81029"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 18:46:39 -0800
+X-CSE-ConnectionGUID: dwKMiEdFTb+r+C4j7Lf2yg==
+X-CSE-MsgGUID: dcnUlRZxSpOdXVCJF2zKDw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="15925999"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa013.fm.intel.com with ESMTP; 03 Dec 2026 18:46:37 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZJJj-0000000048w-0PY1;
+	Fri, 04 Dec 2026 02:46:35 +0000
+Date: Fri, 04 Dec 2026 03:46:26 +0100
+From: kernel test robot <lkp@intel.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android15-6.6 6/6]
+ arch/arm64/kvm/hyp_events.c:134:6: warning: no previous prototype for
+ 'hyp_trace_init_event_early'
+Message-ID: <20261204034150.jLzlzHSA-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,77 +80,91 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [linux-next:master 5015/14229] drivers/media/i2c/imx908.c:1142:9:
- sparse: sparse: Initializer entry defined twice
-To: kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev,
-        Sakari Ailus
- <sakari.ailus@linux.intel.com>,
-        Jai Luthra <jai.luthra@ideasonboard.com>
-References: <20261203130615.auFEmXkI-lkp@intel.com>
-Content-Language: en-US
-From: Lachlan Michael <Lachlan.Michael@sony.com>
-Organization: Sony Semiconductor Solutions Corporation
-In-Reply-To: <20261203130615.auFEmXkI-lkp@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Sony-BusinessRelay-GUID: tB7A8gimSFtyD1BIGKBjz_ovyL2UiMxh
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Sony-EdgeRelay-GUID: geto0TJMjlBTd14E2uAKyJ3Oi0IDWTxu
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-ORIG-GUID: JvH64181cv8lyA75nvMiQWB2yy6AdJ86
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAxMCBTYWx0ZWRfXwfev9oADlj2N
- vuMDSOCfX9FHuXxkfTx3k4CVRQgKe94BSmNWa3j4LPgu7KPKgWl9/g0e6sYu3Bjy4oUyUvf7wB8
- 6ieXPT8zsgtkaOb+K2cBLlcOupR+rLlhX2hsGBk6QMrsbfjpRmeZvgfnX6xlvie5kunkGGcEZHu
- TVj0qUHX9nprdYfByQKOLQnmlzkR+O9zC9llevTmdMXhAn/rso0k4xWvGbe/rK6U+oZ3Lx73YxC
- t3cg/XFB/PvNthtMTzOLdESdxLhQlmlj20jqItYBe52jicBSV6UvUAXxRW9FP/v1Xv59tARB/Em
- EkfzIfy68iJGNfwYrJAp7yOcl3Dx0+S2Co+fUEyOwZ1miPNfXrJzWgHIQfunhK2ruv+WnpqX9Ad
- HuzH4jHUJyG25GWRGwc0hujyO5MJ5GfI0SUvJXMvCTSN3IoEeuxhUHEF+9QgQq/OBdxLclivho/
- A9V1zhTrNIi5jBou8bA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAxMCBTYWx0ZWRfX/AfdYKCuMekD
- 3LMMjU01yw4jYBaT4M5w47SWlHinE+Cwppnoxih73NuJBdp5dZNzw/ox8Cwqehmou3+8uJ4xUVq
- 0bU37CcIWaxK5+Nd6m+4yPXqgYPRUQmlFxeurDRgLXED5SM4xPTr
-X-Authority-Analysis: v=2.4 cv=cokOAF4i c=1 sm=1 tr=0 ts=6b1228ef cx=c_pps
- a=1V6Le3iOSQYKU2CDAoXDjw==:117 a=1V6Le3iOSQYKU2CDAoXDjw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=KAb5x4SsHD3PzxGk7EmX:22 a=XGr2FpfLDd2dUKU_94WB:22 a=rbJwSpOD0tTwxC52_LsA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: JvH64181cv8lyA75nvMiQWB2yy6AdJ86
-X-Sony-Outbound-GUID: JvH64181cv8lyA75nvMiQWB2yy6AdJ86
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
 
-Hi All,
+Hi Vincent,
 
-On 12/3/2026 9:07 PM, kernel test robot wrote:
-> sparse warnings: (new ones prefixed by >>)
->>> drivers/media/i2c/imx908.c:1142:9: sparse: sparse: Initializer entry defined twice
->     drivers/media/i2c/imx908.c:1143:9: sparse:   also defined here
-> 
-> vim +1142 drivers/media/i2c/imx908.c
-> 
->    1140	
->    1141	static const struct of_device_id imx908_of_ids[] = {
->> 1142		{ .compatible = "sony,imx908" },
->    1143		{ /* sentinel */ }
->    1144	};
->    1145	MODULE_DEVICE_TABLE(of, imx908_of_ids);
->    1146	
-> 
+FYI, the error/warning still remains.
 
-I believe this is a sparse false positive. Lines 1142 and 1143 are two 
-separate array elements (the match entry and the sentinel) of a standard 
-OF match table, with no duplicated designators.
+tree:   https://android.googlesource.com/kernel/common android15-6.6
+head:   79b0613b1469034890f89c55eca1f22691874e5b
+commit: 898e4d2aa33bd70705040b7c2f485c968cc3d594 [6/6] ANDROID: KVM: arm64: add support for early enablement nVHE hyp events
+config: arm64-randconfig-r2110-20261202 (https://download.01.org/0day-ci/archive/20261204/20261204034150.jLzlzHSA-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 13.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204034150.jLzlzHSA-lkp@intel.com/reproduce)
 
-Please let me know if I'm missing something.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204034150.jLzlzHSA-lkp@intel.com/
 
-Best Regards,
+All warnings (new ones prefixed by >>):
 
-Lachlan
+   In file included from arch/arm64/kvm/hyp_events.c:9:
+   arch/arm64/include/asm/kvm_define_hypevents.h:17:14: warning: no previous prototype for 'hyp_event_trace_hyp_enter' [-Wmissing-prototypes]
+      17 |         void hyp_event_trace_##__name(struct ht_iterator *iter)                 \
+         |              ^~~~~~~~~~~~~~~~
+   arch/arm64/include/asm/kvm_hypevents.h:14:1: note: in expansion of macro 'HYP_EVENT'
+      14 | HYP_EVENT(hyp_enter,
+         | ^~~~~~~~~
+   arch/arm64/include/asm/kvm_define_hypevents.h:17:14: warning: no previous prototype for 'hyp_event_trace_hyp_exit' [-Wmissing-prototypes]
+      17 |         void hyp_event_trace_##__name(struct ht_iterator *iter)                 \
+         |              ^~~~~~~~~~~~~~~~
+   arch/arm64/include/asm/kvm_hypevents.h:23:1: note: in expansion of macro 'HYP_EVENT'
+      23 | HYP_EVENT(hyp_exit,
+         | ^~~~~~~~~
+>> arch/arm64/kvm/hyp_events.c:134:6: warning: no previous prototype for 'hyp_trace_init_event_early' [-Wmissing-prototypes]
+     134 | bool hyp_trace_init_event_early(void)
+         |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp_events.c:169:6: warning: no previous prototype for 'hyp_trace_init_event_tracefs' [-Wmissing-prototypes]
+     169 | void hyp_trace_init_event_tracefs(struct dentry *parent)
+         |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp_events.c:199:19: warning: no previous prototype for 'hyp_trace_find_event' [-Wmissing-prototypes]
+     199 | struct hyp_event *hyp_trace_find_event(int id)
+         |                   ^~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp_events.c:212:5: warning: no previous prototype for 'hyp_trace_init_events' [-Wmissing-prototypes]
+     212 | int hyp_trace_init_events(void)
+         |     ^~~~~~~~~~~~~~~~~~~~~
+
+
+vim +/hyp_trace_init_event_early +134 arch/arm64/kvm/hyp_events.c
+
+   133	
+ > 134	bool hyp_trace_init_event_early(void)
+   135	{
+   136		char *token, *buf = early_events;
+   137		bool enabled = false;
+   138	
+   139		while (true) {
+   140			token = strsep(&buf, ",");
+   141	
+   142			if (!token)
+   143				break;
+   144	
+   145			if (*token) {
+   146				struct hyp_event *event;
+   147				int ret;
+   148	
+   149				event = find_hyp_event(token);
+   150				if (event) {
+   151					ret = enable_hyp_event(event, true);
+   152					if (ret)
+   153						pr_warn("Couldn't enable hyp event %s:%d\n",
+   154							token, ret);
+   155					else
+   156						enabled = true;
+   157				} else {
+   158					pr_warn("Couldn't find hyp event %s\n", token);
+   159				}
+   160			}
+   161	
+   162			if (buf)
+   163				*(buf - 1) = ',';
+   164		}
+   165	
+   166		return enabled;
+   167	}
+   168	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
