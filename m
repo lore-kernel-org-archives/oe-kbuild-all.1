@@ -1,77 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365383;
-	b=mGCpS/imf2699FVpk+0mmmkk2/Evuyw7bMj3XdLjbhH/4LU3NhTniHoQ5JCCV48nNBNL
-	 /W6Bv+ZaHr7us3d1dDPzYm3nh08gO9P2MF0yRLujqrHhCwIWOHWuqL7IYLw7qDjnHeq6S
-	 /hgpMJDQzBtiy6r2NYLfywuTnwHIu2EUK9fUAunpDPRql9H4HxbdT4JrVuTWwZ4SsEWgZ
-	 Ijp145TgByQ3czlGNL6krTJ0wAQA4hV+3/Ep9DYVEjjMYpq++kiWixrSfMoQvihGTmXxC
-	 HSWiBDtTJaumQM0pCpXBT8tjIiVGINLaS/Y3LLr6s3Fo/qCqbkfhF8Ml9gQNILzRJpQ==
+	t=1796375708;
+	b=YSggPjNb0Tgd+vpt9g/aHb6J2bZ9geoHrjXIrVD6DuKoBVCD4Y3u6+9a26MOKroW86d0
+	 yP4Ky/W4y98sQOqgrjsCO5yu1kIr2MGBbeYEbj19+o0l9dXwRvAxI2jXEQdFAEXqgmNQl
+	 5cEWUaD57tlEPtmyjmp/XDmSnymEgeh8dXlZnWd5jtrTKTZDp6UJD/qgQH8ObTVJNwIPx
+	 wLuFDi6QEwg3VxqoGNZmAPU79dwVReJJ+ojyerrwoQI6AeAq4X2rcZWRV+r68ZzHBISNk
+	 4PcM6Wb6Y0PeFUBk28y8b2WhH4oVzxGxWO7AyA5Y2nWhC2VY8sVRfdHvZXmnaOwRhlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375708;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=/6wVr7d8PAe3vr07ALmosJw8M4bEV2FG8Cl0n7zDbs8=;
-	b=NMC8K87TaUEZ1nZM1mdWVXAwkaJNBSDlomDawlCFJuTCPGBro6HEg0X9iZYthHErPif3
-	 YRf9Vig9FxyhTSifc6XvnSw+fRysUSq7jgCZJtrz+lC61lgiYBYKKA+YT+kU/jzd0Z3O7
-	 MgUF+TtT81wMkcqzi8fhERG4VxEirhjFnMtcY1KBWVOpLlKYibSB80ACEMooaZ95g3K8y
-	 ETD74kb9eWUx+lzK3HtZTgz6DEy0T03bqJyuqk8AxVO4nzqvPvhreZdh984HgWWFhkspx
-	 uiSkQKtD7Xv5VQFYT3PJZ+F5sJ9sOp6ipGQhvaceHIn8bH/Pd/8R9dWMD6Wq0x+/D+g==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=hWu+waeEkxGzzTqBPWQlTD/IYzAeNN4DKq66B/EzfbI=;
+	b=BBilJyIHXZ7OtUhnJoUdQE8Ju1hreaamlSO6tU7HIoS7MA1xvSLKyOIJfX4Y83rr4P9X
+	 czQ+SBcaikg9YjD7FN8MdVZiSPLJoD9q4rEAo7h4gPO5C05f9YXXAJiD676vao5RD7/0P
+	 6b2I06kakSLtqHiIVsXK1xLnqtoZIM0NYg0stsljMTGNuz1qSxzXM7Gmeq+LFVzZr/2kA
+	 WQLjhuTQGkqfPEqhvmB94fSwKyLb/FDTWBWKgbC0qkMTdk0yS5lk3aPTxYaHoSfmTNJ/W
+	 J62cs/OKtGgOkGcuYbtGUG4zOEPyTkEAQB8gIOdmroZV3VegJHfSyLMa8T1x7DJ+zKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M+IhEM1p;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PbpmTy0H;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A875D606A322;
-	Fri,  4 Dec 2026 06:23:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A875D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E44ED606A322
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  4 Dec 2026 09:15:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E44ED606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M+IhEM1p
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PbpmTy0H
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796365383; x=1827901383;
-  h=date:from:to:cc:subject:message-id;
-  bh=/6wVr7d8PAe3vr07ALmosJw8M4bEV2FG8Cl0n7zDbs8=;
-  b=M+IhEM1pqpAxz6O2XcYtKs5GrdgNJe8wjy2j7wXlo8bmKAcSGTamVquj
-   8J4QQIA4eBep4+1pEamKZUzJpg4IJYL9m9i6/KoDMSKalt8mHtJLBKbRI
-   u9oa4zwe+ZZrnWoF857wHLX5PCt+WH19CURPURXtQRUMwLH8bDQqOA8SS
-   4Vtxr4lKDM2+yy+jPhaLig9ttZ59H4OQj9uY3HCkC4XZc//KObXZL2t1c
-   EydU+r6C9gjnU5TdE+8J5wQYWnCtlN7TS9a0UjyfdidxjoPjOQ6V2tcIa
-   vyKawOa3CmjA4xGZGW/w3Dw+X8ueo7/WD+iw61xJaWV+ILv+3mzohLx9e
-   A==;
-X-CSE-ConnectionGUID: 5YTLkUb4QtWwfhZ+GNkJ2g==
-X-CSE-MsgGUID: r92WZRtqRwitCt59jkGrTw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5319698"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5319698"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:23:02 -0800
-X-CSE-ConnectionGUID: fNTpnk5bSTuBtcDPmgWhjw==
-X-CSE-MsgGUID: btXkVRtHR6OYbOf91WxITA==
+  t=1796375708; x=1827911708;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=hWu+waeEkxGzzTqBPWQlTD/IYzAeNN4DKq66B/EzfbI=;
+  b=PbpmTy0HdgIOi/ip15Wl07+DuNyCZ+Jz1D5JevEl7INA5zBn4C1yeyEM
+   Hg62SPeACQY22b9jmz8hlgEz46nyMxCL9Xbg2xkF3QOa1njS3efwdykft
+   9reCrqf+OoGQawnc60mPvavfaZNS4JARVGoFkmcJBSbi7OIdXnVm1BbRQ
+   qr8T1060KLO1G5QI+c11/KnxVO9zQ2gr5XMI2O3ofIgr9X09jxCTO3WkY
+   Re9G4wmrqhFmwx0JGGQs6khkkI2RO1ZAI0VaCRKBxA2opb5RhBRFOkqzu
+   lWCjmVpNoCh5UtNmrXYE4tC2TLUyE3wUz4/+Q944p9bnAiWIgtOfrSQN9
+   w==;
+X-CSE-ConnectionGUID: 9O/tVP/nRv+r346ip4heEQ==
+X-CSE-MsgGUID: ccBOw6bCQL+oHNzgo+SyOw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5353095"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5353095"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:15:08 -0800
+X-CSE-ConnectionGUID: PNMWIha3QMqfTN60ARLKCQ==
+X-CSE-MsgGUID: +Y0fakf+RW+oBKL7Kh+/6w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13912801"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa006.jf.intel.com with ESMTP; 03 Dec 2026 22:23:00 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZMh7-00000001jQc-47Vi;
-	Fri, 04 Dec 2026 06:22:57 +0000
-Date: Fri, 04 Dec 2026 14:22:18 +0800
-From: kernel test robot <lkp@intel.com>
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, mptcp@lists.linux.dev,
- matthieu.baerts@tessares.net
-Subject: [mptcp:export 48/81] .github/FUNDING.yml: warning: ignored
- by one of the .gitignore files
-Message-ID: <20261204141332.dWN8BFwl-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14327043"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.252])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:15:06 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id D0B55121B3F;
+	Fri, 04 Dec 2026 11:15:04 +0200 (EET)
+Date: Fri, 4 Dec 2026 11:15:04 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Lachlan Michael <Lachlan.Michael@sony.com>
+Cc: kernel test robot <lkp@intel.com>, oe-kbuild-all@lists.linux.dev,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	Ricardo Ribalda <ribalda@chromium.org>
+Subject: Re: [linux-next:master 5015/14229]
+ drivers/media/i2c/imx908.c:1142:9: sparse: sparse: Initializer entry defined
+ twice
+Message-ID: <axKEmHTnWYal8Co2@kekkonen.localdomain>
+References: <20261203130615.auFEmXkI-lkp@intel.com>
+ <a8041291-ded3-4042-a960-7aff3cf1c0d8@sony.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,36 +85,42 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a8041291-ded3-4042-a960-7aff3cf1c0d8@sony.com>
 
-tree:   https://github.com/multipath-tcp/mptcp_net-next.git export
-head:   033ea9dd8c2a762003e9d2141b22b06553cc137a
-commit: 521ab8b72d59e9e7dffec30d89157d5a72ef6f83 [48/81] DO-NOT-MERGE: mptcp: add CI support
-config: i386-allmodconfig (https://download.01.org/0day-ci/archive/20261204/20261204141332.dWN8BFwl-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204141332.dWN8BFwl-lkp@intel.com/reproduce)
+Hi Lachlan,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261204141332.dWN8BFwl-lkp@intel.com/
+On Fri, Dec 04, 2026 at 11:43:56AM +0900, Lachlan Michael wrote:
+> Hi All,
+> 
+> On 12/3/2026 9:07 PM, kernel test robot wrote:
+> > sparse warnings: (new ones prefixed by >>)
+> > > > drivers/media/i2c/imx908.c:1142:9: sparse: sparse: Initializer entry defined twice
+> >     drivers/media/i2c/imx908.c:1143:9: sparse:   also defined here
+> > 
+> > vim +1142 drivers/media/i2c/imx908.c
+> > 
+> >    1140	
+> >    1141	static const struct of_device_id imx908_of_ids[] = {
+> > > 1142		{ .compatible = "sony,imx908" },
+> >    1143		{ /* sentinel */ }
+> >    1144	};
+> >    1145	MODULE_DEVICE_TABLE(of, imx908_of_ids);
+> >    1146	
+> > 
+> 
+> I believe this is a sparse false positive. Lines 1142 and 1143 are two
+> separate array elements (the match entry and the sentinel) of a standard OF
+> match table, with no duplicated designators.
 
-All warnings (new ones prefixed by >>):
+I was wondering, too, where that warning came from. I guess we can ignore
+it for now.
 
-   .b4-config: warning: ignored by one of the .gitignore files
-   .git_markup: warning: ignored by one of the .gitignore files
->> .github/FUNDING.yml: warning: ignored by one of the .gitignore files
-   .github/ISSUE_TEMPLATE/01-bug.yml: warning: ignored by one of the .gitignore files
-   .github/ISSUE_TEMPLATE/02-feature.yml: warning: ignored by one of the .gitignore files
-   .github/ISSUE_TEMPLATE/03-question.yml: warning: ignored by one of the .gitignore files
-   .github/dependabot.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/build-validation.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/checkpatch.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/notif.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/stable.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/tests.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/update-tg-tree.yml: warning: ignored by one of the .gitignore files
-   Documentation/.renames.txt: warning: ignored by one of the .gitignore files
+Also cc Ricardo.
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Regards,
+
+Sakari Ailus
