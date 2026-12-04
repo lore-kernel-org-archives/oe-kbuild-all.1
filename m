@@ -1,92 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796362622;
-	b=4CrazdbucRinkS/9iokpXW05hl3dtk64ah3xE+JHf85S5AS6A9ZRLY/lTduDzDd6oSDh
-	 kapqKQfFMBd6mChSu+8GOoP/jckVQaKooLf21+EsnMmaO9/nB+WN16MZynOm+v3okp1g9
-	 gjofQRQtXX+0+3aZq1bbNhLMROo1HiDcuWm1LkgL/rvetPY4w7NYZkxyD7PvwV4QUxMmF
-	 g1pmu1cqhdUXDQwTdaEey92RnoLyWkrrqShp+v/0OXXGU75eMaUQMpwwEjAtclcUH/wsD
-	 yqy8tZgUyvXun9khUp2zAnmeKZfsn/GrHfrmD3KMv99SZ2ywZIM2fBUnJORRlPrR3RA==
+	t=1796363569;
+	b=fQ52VvBCDmuta5BjKtTn/qQ5mKPcrn6faIm0N3lUFxr4eBxZ6G9f4Euy052WF2wyHFyk
+	 gte4obLqhniq1wy0cE2cQGDbwheFHZFBhQryz5nmAtlwY1RUS7TcxFwGPSoNltSk4Jydk
+	 WAiEmE7jE96T06pyqJzByzys77EH//CDZIJTqwmAWTA4DQhYvfeKkWWT5jkd7ii4SaBne
+	 YAZsoZtvSFVCnGT4Y6FWkdw3RhpzYWGYFKGzbdqMSxHzgu0WvefsL+e3WDWVCChd97vGB
+	 2FFdfAGMcHJYHDRXytkoOS0asmbZ9Rq0v9ldPje3vS7etcQFajKpI3IK5s1CZyUzKcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362622;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=xsTwJd5uU5lu4/EiQ2M7Qs7fBArs+wR23Kj10f/drK8=;
-	b=U9dscYuj2enSQ7PRd/+6LlbCA4coMKvETc4zWAOZqWZ4/n8EGmKtb6OOrS9bel3bn4bh
-	 Gs2YAYnTVtVfMisngYoX+pNfWBkHIB2yBKbDvP+tKU4pLbSi8T0+22OrStG3ZJzX3F60f
-	 PI7UplwlHtT2z3F+ZL9hBtqmymBTEwdicLTvTXbBaGO+bhHoFkN4lavtYpPjVgCJDopas
-	 +x5BQZYuNPOSMoqnhJfk9pnbDIfDnxOzxVQZ15uETNIq4NO5mQF+A09nGvhrrf6gf6UAm
-	 8ekGnl6R1K0NYuk1OZ7oxoFd+rt09kLRb1QL3eGfRSowmrUZw/syhCUpHIhwCJ1dlYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363569;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=9SnezhcUZAGaf6oTTGGe7CqYQHwxwFJHaGxphv9OaQA=;
+	b=KwAs9B0y++DmFbZaoYu3IgUEjGeO978XCsrER1cv+FD0VGphXIaU4LRQ7CZ3zwaOgSxV
+	 0HgVMeiDv/626g86p69uL8fH7sbp0Ma2hhllWoOiP1YAfRP1zU6WhPUhwu244EXFygkwx
+	 zhBRcSBhubpwaZj3lepwezZ0FmsJ6eowTNa7N8tQaLapsCTdcKv3IMbVL66MMmn7CgYr4
+	 eLceNCG0J1JNRI2ucnEG0sxARiVwO8xtmiVvBq5ba0xvGdEzZGIq5sb1TakURfVqdYAyD
+	 cbRbhWfC9t+wXTAMWvIqDS+lRj/NYrfcO4+JiDB0fEGZGPhLzEfJyeNuuKQMm3QbAsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vyHZ0dGE;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HH6NKldC;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215B4606A322
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  4 Dec 2026 05:37:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 215B4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F4B606A32C
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  4 Dec 2026 05:52:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2F4B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vyHZ0dGE
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso3158455e9.2
-        for <oe-kbuild-all@lists.linux.dev>; Thu, 03 Dec 2026 21:37:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HH6NKldC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796362620; x=1796967420; darn=lists.linux.dev;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xsTwJd5uU5lu4/EiQ2M7Qs7fBArs+wR23Kj10f/drK8=;
-        b=vyHZ0dGEPRmx52I3dnzvVL3iSWSqYso5ReS7Vkl/GGkrW4Gdra9N1zfixkmsc1Cp0R
-         UGa4zM9fX4ylPEdKZQlpAeXXbZzTYiHwllDIXYCyZh+zS5Ttr4oLal1e2ZmoshI5BJsM
-         56M5ULpScRQmbh4yaFxSO+uZ2FlC5hGoABMmEO4fcjNaGOaULFAJZjlFK2nzptKxVd4K
-         m46XAashPGJYGVQpE0QUGBno0plZPK45iQUspKnEyuPJMMFY5u10s3bYITQIDN2xBDpS
-         TCweyWDyNxW+lqvkLctynBg1ZCqvJnII359OzIFImUyKkWKB/gLHCN59dafG9BQIHmNw
-         G/1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796362620; x=1796967420;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xsTwJd5uU5lu4/EiQ2M7Qs7fBArs+wR23Kj10f/drK8=;
-        b=NIpgLs5ohzLMGMkXp9NossYTBAvvltbK1/qiavfxKtvbdgv/JVGXwKVzwemIlQaKw8
-         cydv6MrabSP0p4Oo/J83wMGtfv/xT6mHiSJGh9wiok+dJyduNWYVoENlAttPAiiRJpid
-         x8St3m+I3xNzDql5mUss45vo3lqCEAoq+OIwusXz9+2wRbb4I+oQPous51ei+bd++dMM
-         QCZumquHdSgec3acoXN22joz9lbPD2tzo9fxzXnWi7S+D/UqvZEYITTlv6/BZI/6+BOb
-         1ucyo/ymRi0TZjqgyFpFuoDzVW72T3tAd4EhEdSURMXg2Om2YnLR2TdvxQ+yvPfuDOrq
-         qcCw==
-X-Forwarded-Encrypted: i=1; AL+hErE7pw+q5rvrDDiQiMsp7PP/A1SCjeo1/kMRBJ73GvK0DoghmiyJWjnyzPVLnxzaz20L296yOztzwp6ucNVa@lists.linux.dev
-X-Gm-Message-State: APuU4Z9t/fI6XHa4WLHzD3vrZoJk/e4X8t0FnzqiIqoZqX1hCBjniWGc
-	kgUuPAJntb9RYz2wnMJOIiDxREyMCyRJ+nQkmC405YQUox3POzc1VCUp
-X-Gm-Gg: AZFdTZeP03KmJtqe1I9ikliuz4Qb1YwZsU5Stlw6xd0X5lN79huecgK/2Xddn2e/OWW
-	n0YlbKkVHIufCuNUMpdGWP3a9WlILYfVvwpf+HGWa/MIzLOdIrT8b5YPLi/RtCKW3eNip/vbtar
-	311bWAphDnKkuhE42z26dCK9eBrhXpvVvUHOaCh2Tgfignopxo5xdFpYIegv2v9Zd9ARBSNn1aZ
-	JrTGWq6SNdn6wvoM2uwnpAEtHnvDdhhszkO5BFjTrazoPlzwM0Ux6Z3lBqrjAS1mlwRUKFFb/Ya
-	aNTfW2KkHHvw+aOikungJuvkalMKQc1FWnhqLiun+H6ViOxyjRtQxmiehgkeAtpW97RNpLJPNBD
-	2fgAQfJOqr+bJ33wBbn2LUf9SShN5nqMisHjjab19YpriNmphNy+s+PjciOiJiFfPQo6CzJv35x
-	hRz12F0mSbrh1Y617jJGdVWK00smUXoDfzb4ho1SQuG49cj22rDeh+nj7mDBisyK7dZC4ixYOP0
-	BSUuPS8H6vh6p03gxgCe9gvnd1dpLLwI8+95WWOEB155EyGWpKnKARRj6dqcAs5GAZ9Mk+JRL7l
-	sCp+Deo0CvLxJlf4kp4TVR3xkXoxWal2r02tCiuMrsbizfHWwihTBQeYvRyRahiOY92/epFu5FP
-	kzPoRJUr1H9BXeimXd/iRmX4hS37XRE3KH1j8v1bXkMwxQHZmfg778zDa+YONFw2J3Q==
-X-Received: by 2002:a05:600c:4f84:b0:49f:ce78:356d with SMTP id 5b1f17b1804b1-4bbeb8f719amr13567205e9.30.1796362620388;
-        Thu, 03 Dec 2026 21:37:00 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d76sm3210045f8f.23.2026.12.03.21.36.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 21:36:59 -0800 (PST)
-Date: Fri, 4 Dec 2026 08:36:56 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: oe-kbuild@lists.linux.dev, Kunwu Chan <kunwu.chan@gmail.com>
-Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev,
-	"Paul E. McKenney" <paulmck@kernel.org>
-Subject: [paulmckrcu:dev 25/45] kernel/rcu/srcutree.c:1032 __srcu_gp_end()
- warn: mixing irqsave and irq
-Message-ID: <20261204044744.g723gsTX-lkp@intel.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796363569; x=1827899569;
+  h=date:from:to:cc:subject:message-id;
+  bh=9SnezhcUZAGaf6oTTGGe7CqYQHwxwFJHaGxphv9OaQA=;
+  b=HH6NKldC36HR7PwX+F3qFVA7Iag8FDANfuhPb6th3uTezdKdopXX/en1
+   6IqxeZcwiGv+6wvU9tphZBKsMnv5f9qf+bVMMkiTeB2XmnikR1d2O0mj3
+   w2yuxf/SvGo+9nleXVjAXZ3R8vmab1+Qaa4xFGWhe1xsc79MG5G+48POQ
+   duL2onVjy5uB7x+So30+J+XQaoLBnN3FsY7ktCT1XU0te4OirYdnYNoW1
+   ALZ0HndRORHqmLTx9a1FyB98CfmSS5V+6lOn4IiqOmDstIEfjbCXvqIXs
+   qG9NspB/EnNTaS6v2L1wnsc3Z1JlL1jXiZuRJl7ICL/lWaG0JrIpCENMa
+   g==;
+X-CSE-ConnectionGUID: cEWgiIZGS12iogLRNZAv0w==
+X-CSE-MsgGUID: yBwuDiPkQD2QYMtEH8cnAg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5261896"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5261896"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 21:52:46 -0800
+X-CSE-ConnectionGUID: YpGMq4OLQEyKER2WVWcRHQ==
+X-CSE-MsgGUID: 4uI43XrsRQKUP0rq4znRkw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="14368251"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by orviesa009.jf.intel.com with ESMTP; 03 Dec 2026 21:52:44 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZMDm-000000004Bm-2DRS;
+	Fri, 04 Dec 2026 05:52:38 +0000
+Date: Fri, 04 Dec 2026 06:52:18 +0100
+From: kernel test robot <lkp@intel.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android18-7.3 2/2]
+ arch/arm64/kvm/hyp/include/nvhe/modules.h:45:9: error: use of undeclared
+ identifier 'GUEST_SMC_NOT_HANDLED'
+Message-ID: <20261204065107.Gs3qvp2z-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -95,143 +80,328 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-tree:   https://github.com/paulmckrcu/linux dev
-head:   bd3077e798e3587ef9aa91c6d8122ca2f0e08064
-commit: 27d78ee5235ad852ea1dd497ba01b5884d76d405 [25/45] srcu: Move callback mutex acquisition to the GP end wrapper
-config: s390-randconfig-2200-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204044744.g723gsTX-lkp@intel.com/config)
-compiler: s390-linux-gcc (GCC) 8.5.0
-smatch: v0.5.0-9187-g5189e3fb
+tree:   https://android.googlesource.com/kernel/common android18-7.3
+head:   61d02782b82c7c4c976ef9ee933389832feadcd7
+commit: 000dd0273ddf672cf2abc21884219238b438a155 [2/2] BACKPORT: ANDROID: KVM: arm64: Allow memcache topup from guest SMC handler
+config: arm64-randconfig-r2300-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204065107.Gs3qvp2z-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project c99f32ca9e5361a2006927ca6839a4eb93832d0e)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204065107.Gs3qvp2z-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261204044744.g723gsTX-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204065107.Gs3qvp2z-lkp@intel.com/
 
-smatch warnings:
-kernel/rcu/srcutree.c:1032 __srcu_gp_end() warn: mixing irqsave and irq
+All errors (new ones prefixed by >>):
 
-vim +1032 kernel/rcu/srcutree.c
+   In file included from arch/arm64/kvm/hyp/nvhe/psci-relay.c:19:
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:39:6: warning: no previous prototype for function 'module_handle_host_perm_fault' [-Wmissing-prototypes]
+      39 | bool module_handle_host_perm_fault(struct user_pt_regs *regs, u64 esr, u64 addr) { return false; }
+         |      ^
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:39:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+      39 | bool module_handle_host_perm_fault(struct user_pt_regs *regs, u64 esr, u64 addr) { return false; }
+         | ^
+         | static 
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:40:6: warning: no previous prototype for function 'module_handle_host_smc' [-Wmissing-prototypes]
+      40 | bool module_handle_host_smc(struct user_pt_regs *regs) { return false; }
+         |      ^
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:40:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+      40 | bool module_handle_host_smc(struct user_pt_regs *regs) { return false; }
+         | ^
+         | static 
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:42:1: error: incomplete result type 'enum pkvm_smc_handler_ret' in function definition
+      42 | module_handle_guest_smc(struct arm_smccc_1_2_regs *regs, struct arm_smccc_1_2_regs *res,
+         | ^
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:41:6: note: forward declaration of 'enum pkvm_smc_handler_ret'
+      41 | enum pkvm_smc_handler_ret
+         |      ^
+>> arch/arm64/kvm/hyp/include/nvhe/modules.h:45:9: error: use of undeclared identifier 'GUEST_SMC_NOT_HANDLED'
+      45 |         return GUEST_SMC_NOT_HANDLED;
+         |                ^~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/psci-relay.c:32:58: error: variable has incomplete type 'enum pkvm_psci_notification'
+      32 | static void pkvm_psci_notify(enum pkvm_psci_notification notif, struct kvm_cpu_context *host_ctxt)
+         |                                                          ^
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:14:6: note: forward declaration of 'enum pkvm_psci_notification'
+      14 | enum pkvm_psci_notification;
+         |      ^
+   arch/arm64/kvm/hyp/nvhe/psci-relay.c:193:19: error: use of undeclared identifier 'PKVM_PSCI_CPU_SUSPEND'
+     193 |         pkvm_psci_notify(PKVM_PSCI_CPU_SUSPEND, host_ctxt);
+         |                          ^~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/psci-relay.c:222:19: error: use of undeclared identifier 'PKVM_PSCI_SYSTEM_SUSPEND'
+     222 |         pkvm_psci_notify(PKVM_PSCI_SYSTEM_SUSPEND, host_ctxt);
+         |                          ^~~~~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/psci-relay.c:292:19: error: use of undeclared identifier 'PKVM_PSCI_CPU_ENTRY'
+     292 |         pkvm_psci_notify(PKVM_PSCI_CPU_ENTRY, host_ctxt);
+         |                          ^~~~~~~~~~~~~~~~~~~
+   2 warnings and 6 errors generated.
+--
+   In file included from arch/arm64/kvm/hyp/nvhe/pkvm.c:24:
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:39:6: warning: no previous prototype for function 'module_handle_host_perm_fault' [-Wmissing-prototypes]
+      39 | bool module_handle_host_perm_fault(struct user_pt_regs *regs, u64 esr, u64 addr) { return false; }
+         |      ^
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:39:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+      39 | bool module_handle_host_perm_fault(struct user_pt_regs *regs, u64 esr, u64 addr) { return false; }
+         | ^
+         | static 
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:40:6: warning: no previous prototype for function 'module_handle_host_smc' [-Wmissing-prototypes]
+      40 | bool module_handle_host_smc(struct user_pt_regs *regs) { return false; }
+         |      ^
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:40:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+      40 | bool module_handle_host_smc(struct user_pt_regs *regs) { return false; }
+         | ^
+         | static 
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:42:1: error: incomplete result type 'enum pkvm_smc_handler_ret' in function definition
+      42 | module_handle_guest_smc(struct arm_smccc_1_2_regs *regs, struct arm_smccc_1_2_regs *res,
+         | ^
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:41:6: note: forward declaration of 'enum pkvm_smc_handler_ret'
+      41 | enum pkvm_smc_handler_ret
+         |      ^
+>> arch/arm64/kvm/hyp/include/nvhe/modules.h:45:9: error: use of undeclared identifier 'GUEST_SMC_NOT_HANDLED'
+      45 |         return GUEST_SMC_NOT_HANDLED;
+         |                ^~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/pkvm.c:1972:8: error: call to undeclared function 'module_get_guest_trng_rng'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    1972 |         ret = module_get_guest_trng_rng(entropy, nbits);
+         |               ^
+   arch/arm64/kvm/hyp/nvhe/pkvm.c:1972:8: note: did you mean 'module_handle_guest_trng_rng'?
+   arch/arm64/kvm/hyp/nvhe/pkvm.c:1958:13: note: 'module_handle_guest_trng_rng' declared here
+    1958 | static bool module_handle_guest_trng_rng(struct kvm_vcpu *vcpu)
+         |             ^
+    1959 | {
+    1960 |         u64 ret;
+    1961 |         u64 entropy[DIV_ROUND_UP(ARM_SMCCC_TRNG_SMC64_BITS, 64)];
+    1962 |         u64 nbits;
+    1963 | 
+    1964 |         nbits = smccc_get_arg1(vcpu);
+    1965 |         if (nbits == 0 || nbits > ARM_SMCCC_TRNG_SMC64_BITS) {
+    1966 |                 ret = ARM_SMCCC_TRNG_INVALID_PARAMETERS;
+    1967 |                 goto err;
+    1968 |         }
+    1969 | 
+    1970 |         memset(entropy, 0, sizeof(entropy));
+    1971 | 
+    1972 |         ret = module_get_guest_trng_rng(entropy, nbits);
+         |               ~~~~~~~~~~~~~~~~~~~~~~~~~
+         |               module_handle_guest_trng_rng
+   arch/arm64/kvm/hyp/nvhe/pkvm.c:1991:9: error: call to undeclared function 'module_get_guest_trng_uuid'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    1991 |         uuid = module_get_guest_trng_uuid();
+         |                ^
+   arch/arm64/kvm/hyp/nvhe/pkvm.c:1991:7: error: incompatible integer to pointer conversion assigning to 'const uuid_t *' from 'int' [-Wint-conversion]
+    1991 |         uuid = module_get_guest_trng_uuid();
+         |              ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/pkvm.c:2058:7: error: use of undeclared identifier 'GUEST_SMC_HANDLED'
+    2058 |         case GUEST_SMC_HANDLED:
+         |              ^~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/pkvm.c:2061:7: error: use of undeclared identifier 'GUEST_SMC_NOT_HANDLED'
+    2061 |         case GUEST_SMC_NOT_HANDLED:
+         |              ^~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/pkvm.c:2064:7: error: use of undeclared identifier 'GUEST_SMC_NEED_TOPUP'
+    2064 |         case GUEST_SMC_NEED_TOPUP:
+         |              ^~~~~~~~~~~~~~~~~~~~
+   2 warnings and 8 errors generated.
+--
+   In file included from arch/arm64/kvm/hyp/nvhe/hyp-main.c:27:
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:39:6: warning: no previous prototype for function 'module_handle_host_perm_fault' [-Wmissing-prototypes]
+      39 | bool module_handle_host_perm_fault(struct user_pt_regs *regs, u64 esr, u64 addr) { return false; }
+         |      ^
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:39:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+      39 | bool module_handle_host_perm_fault(struct user_pt_regs *regs, u64 esr, u64 addr) { return false; }
+         | ^
+         | static 
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:40:6: warning: no previous prototype for function 'module_handle_host_smc' [-Wmissing-prototypes]
+      40 | bool module_handle_host_smc(struct user_pt_regs *regs) { return false; }
+         |      ^
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:40:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+      40 | bool module_handle_host_smc(struct user_pt_regs *regs) { return false; }
+         | ^
+         | static 
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:42:1: error: incomplete result type 'enum pkvm_smc_handler_ret' in function definition
+      42 | module_handle_guest_smc(struct arm_smccc_1_2_regs *regs, struct arm_smccc_1_2_regs *res,
+         | ^
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:41:6: note: forward declaration of 'enum pkvm_smc_handler_ret'
+      41 | enum pkvm_smc_handler_ret
+         |      ^
+>> arch/arm64/kvm/hyp/include/nvhe/modules.h:45:9: error: use of undeclared identifier 'GUEST_SMC_NOT_HANDLED'
+      45 |         return GUEST_SMC_NOT_HANDLED;
+         |                ^~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:545:22: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+     545 |         [ESR_ELx_EC_WFx]                = handle_pvm_entry_wfx,
+         |                                           ^~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:544:28: note: previous initialization is here
+     544 |         [0 ... ESR_ELx_EC_MAX]          = NULL,
+         |                                           ^~~~
+   include/linux/stddef.h:8:14: note: expanded from macro 'NULL'
+       8 | #define NULL ((void *)0)
+         |              ^~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:546:24: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+     546 |         [ESR_ELx_EC_SYS64]              = handle_pvm_entry_sys64,
+         |                                           ^~~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:544:28: note: previous initialization is here
+     544 |         [0 ... ESR_ELx_EC_MAX]          = NULL,
+         |                                           ^~~~
+   include/linux/stddef.h:8:14: note: expanded from macro 'NULL'
+       8 | #define NULL ((void *)0)
+         |              ^~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:547:27: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+     547 |         [ESR_ELx_EC_IABT_LOW]           = handle_pvm_entry_iabt,
+         |                                           ^~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:544:28: note: previous initialization is here
+     544 |         [0 ... ESR_ELx_EC_MAX]          = NULL,
+         |                                           ^~~~
+   include/linux/stddef.h:8:14: note: expanded from macro 'NULL'
+       8 | #define NULL ((void *)0)
+         |              ^~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:548:27: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+     548 |         [ESR_ELx_EC_DABT_LOW]           = handle_pvm_entry_dabt,
+         |                                           ^~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:544:28: note: previous initialization is here
+     544 |         [0 ... ESR_ELx_EC_MAX]          = NULL,
+         |                                           ^~~~
+   include/linux/stddef.h:8:14: note: expanded from macro 'NULL'
+       8 | #define NULL ((void *)0)
+         |              ^~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:549:24: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+     549 |         [ESR_ELx_EC_HVC64]              = handle_pvm_entry_hvc64,
+         |                                           ^~~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:544:28: note: previous initialization is here
+     544 |         [0 ... ESR_ELx_EC_MAX]          = NULL,
+         |                                           ^~~~
+   include/linux/stddef.h:8:14: note: expanded from macro 'NULL'
+       8 | #define NULL ((void *)0)
+         |              ^~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:554:22: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+     554 |         [ESR_ELx_EC_WFx]                = handle_pvm_exit_wfx,
+         |                                           ^~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:553:28: note: previous initialization is here
+     553 |         [0 ... ESR_ELx_EC_MAX]          = NULL,
+         |                                           ^~~~
+   include/linux/stddef.h:8:14: note: expanded from macro 'NULL'
+       8 | #define NULL ((void *)0)
+         |              ^~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:555:24: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+     555 |         [ESR_ELx_EC_SYS64]              = handle_pvm_exit_sys64,
+         |                                           ^~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:553:28: note: previous initialization is here
+     553 |         [0 ... ESR_ELx_EC_MAX]          = NULL,
+         |                                           ^~~~
+   include/linux/stddef.h:8:14: note: expanded from macro 'NULL'
+       8 | #define NULL ((void *)0)
+         |              ^~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:556:27: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+     556 |         [ESR_ELx_EC_IABT_LOW]           = handle_pvm_exit_iabt,
+         |                                           ^~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:553:28: note: previous initialization is here
+     553 |         [0 ... ESR_ELx_EC_MAX]          = NULL,
+         |                                           ^~~~
+   include/linux/stddef.h:8:14: note: expanded from macro 'NULL'
+       8 | #define NULL ((void *)0)
+         |              ^~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:557:27: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+     557 |         [ESR_ELx_EC_DABT_LOW]           = handle_pvm_exit_dabt,
+         |                                           ^~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:553:28: note: previous initialization is here
+     553 |         [0 ... ESR_ELx_EC_MAX]          = NULL,
+         |                                           ^~~~
+   include/linux/stddef.h:8:14: note: expanded from macro 'NULL'
+       8 | #define NULL ((void *)0)
+         |              ^~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:558:24: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+     558 |         [ESR_ELx_EC_HVC64]              = handle_pvm_exit_hvc64,
+         |                                           ^~~~~~~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:553:28: note: previous initialization is here
+     553 |         [0 ... ESR_ELx_EC_MAX]          = NULL,
+         |                                           ^~~~
+   include/linux/stddef.h:8:14: note: expanded from macro 'NULL'
+       8 | #define NULL ((void *)0)
+         |              ^~~~~~~~~~~
+   arch/arm64/kvm/hyp/nvhe/hyp-main.c:1858:32: error: incompatible pointer types passing 'struct user_pt_regs *' to parameter of type 'struct kvm_cpu_context *' [-Wincompatible-pointer-types]
+    1858 |         if (handle_host_dynamic_hcall(&host_ctxt->regs, id) == HCALL_HANDLED)
+         |                                       ^~~~~~~~~~~~~~~~
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:34:51: note: passing argument to parameter 'host_ctxt' here
+      34 | handle_host_dynamic_hcall(struct kvm_cpu_context *host_ctxt, int id)
+         |                                                   ^
+   12 warnings and 3 errors generated.
+--
+   In file included from arch/arm64/kvm/hyp/nvhe/mem_protect.c:26:
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:39:6: warning: no previous prototype for function 'module_handle_host_perm_fault' [-Wmissing-prototypes]
+      39 | bool module_handle_host_perm_fault(struct user_pt_regs *regs, u64 esr, u64 addr) { return false; }
+         |      ^
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:39:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+      39 | bool module_handle_host_perm_fault(struct user_pt_regs *regs, u64 esr, u64 addr) { return false; }
+         | ^
+         | static 
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:40:6: warning: no previous prototype for function 'module_handle_host_smc' [-Wmissing-prototypes]
+      40 | bool module_handle_host_smc(struct user_pt_regs *regs) { return false; }
+         |      ^
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:40:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+      40 | bool module_handle_host_smc(struct user_pt_regs *regs) { return false; }
+         | ^
+         | static 
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:42:1: error: incomplete result type 'enum pkvm_smc_handler_ret' in function definition
+      42 | module_handle_guest_smc(struct arm_smccc_1_2_regs *regs, struct arm_smccc_1_2_regs *res,
+         | ^
+   arch/arm64/kvm/hyp/include/nvhe/modules.h:41:6: note: forward declaration of 'enum pkvm_smc_handler_ret'
+      41 | enum pkvm_smc_handler_ret
+         |      ^
+>> arch/arm64/kvm/hyp/include/nvhe/modules.h:45:9: error: use of undeclared identifier 'GUEST_SMC_NOT_HANDLED'
+      45 |         return GUEST_SMC_NOT_HANDLED;
+         |                ^~~~~~~~~~~~~~~~~~~~~
+   2 warnings and 2 errors generated.
 
-27d78ee5235ad8 Kunwu Chan       2026-12-02   986  static void __srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
-da915ad5cf25b5 Paul E. McKenney 2017-04-05   987  {
-4f2bfd9494a072 Neeraj Upadhyay  2022-07-01   988  	unsigned long cbdelay = 1;
-da915ad5cf25b5 Paul E. McKenney 2017-04-05   989  	bool cbs;
-8ddbd8832d2546 Ildar Ismagilov  2018-01-31   990  	bool last_lvl;
-c350c008297643 Paul E. McKenney 2017-05-03   991  	int cpu;
-13fbbaefb0ac4e Kunwu Chan       2026-09-14   992  	unsigned long flags;
-da915ad5cf25b5 Paul E. McKenney 2017-04-05   993  	unsigned long gpseq;
-da915ad5cf25b5 Paul E. McKenney 2017-04-05   994  	int idx;
-c7e88067c1ae89 Paul E. McKenney 2017-04-18   995  	unsigned long mask;
-c350c008297643 Paul E. McKenney 2017-05-03   996  	struct srcu_data *sdp;
-cbdc98e93efa7b Paul E. McKenney 2022-01-26   997  	unsigned long sgsne;
-da915ad5cf25b5 Paul E. McKenney 2017-04-05   998  	struct srcu_node *snp;
-e2f638365dd628 Paul E. McKenney 2022-01-24   999  	int ss_state;
-6c366522e10f2b Paul E. McKenney 2023-03-18  1000  	struct srcu_usage *sup = ssp->srcu_sup;
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1001  
-27d78ee5235ad8 Kunwu Chan       2026-12-02  1002  	if (!is_atomic) {
-27d78ee5235ad8 Kunwu Chan       2026-12-02  1003  		lockdep_assert_held(&sup->srcu_gp_mutex);
-27d78ee5235ad8 Kunwu Chan       2026-12-02  1004  		lockdep_assert_held(&sup->srcu_cb_mutex);
-27d78ee5235ad8 Kunwu Chan       2026-12-02  1005  	}
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1006  
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1007  	/* End the current grace period. */
-13fbbaefb0ac4e Kunwu Chan       2026-09-14  1008  	raw_spin_lock_irqsave_rcu_node(sup, flags);
+Kconfig warnings: (for reference only)
+   WARNING: unmet direct dependencies detected for XFRM_OFFLOAD
+   Depends on [n]: NET [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_XFRM_OFFLOAD_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for VIDEO_V4L2_SUBDEV_API
+   Depends on [n]: MEDIA_SUPPORT [=y] && VIDEO_DEV [=n] && MEDIA_CONTROLLER [=y]
+   Selected by [y]:
+   - GKI_HIDDEN_MEDIA_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_PCM_IEC958
+   Depends on [n]: SOUND [=n] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_SOC_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for CAN_RX_OFFLOAD
+   Depends on [n]: NETDEVICES [=n] && CAN_DEV [=n] && CAN_NETLINK [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_MCP251XFD_CONFIGS [=y]
 
-irqsave here
 
-6c366522e10f2b Paul E. McKenney 2023-03-18  1009  	idx = rcu_seq_state(sup->srcu_gp_seq);
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1010  	WARN_ON_ONCE(idx != SRCU_STATE_SCAN2);
-e3d67186776286 Paul E. McKenney 2024-10-15  1011  	if (srcu_gp_is_expedited(ssp))
-4f2bfd9494a072 Neeraj Upadhyay  2022-07-01  1012  		cbdelay = 0;
-4f2bfd9494a072 Neeraj Upadhyay  2022-07-01  1013  
-6c366522e10f2b Paul E. McKenney 2023-03-18  1014  	WRITE_ONCE(sup->srcu_last_gp_end, ktime_get_mono_fast_ns());
-6c366522e10f2b Paul E. McKenney 2023-03-18  1015  	rcu_seq_end(&sup->srcu_gp_seq);
-6c366522e10f2b Paul E. McKenney 2023-03-18  1016  	gpseq = rcu_seq_current(&sup->srcu_gp_seq);
-6c366522e10f2b Paul E. McKenney 2023-03-18  1017  	if (ULONG_CMP_LT(sup->srcu_gp_seq_needed_exp, gpseq))
-6c366522e10f2b Paul E. McKenney 2023-03-18  1018  		WRITE_ONCE(sup->srcu_gp_seq_needed_exp, gpseq);
-13fbbaefb0ac4e Kunwu Chan       2026-09-14  1019  	raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-60df507b60919b Paul E. McKenney 2026-08-18  1020  	if (!is_atomic)
-6c366522e10f2b Paul E. McKenney 2023-03-18  1021  		mutex_unlock(&sup->srcu_gp_mutex);
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1022  	/* A new grace period can start at this point.  But only one. */
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1023  
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1024  	/* Initiate callback invocation as needed. */
-6c366522e10f2b Paul E. McKenney 2023-03-18  1025  	ss_state = smp_load_acquire(&sup->srcu_size_state);
-41f899f18d0e1f Kunwu Chan       2026-09-07  1026  	if (!is_atomic && ss_state < SRCU_SIZE_WAIT_BARRIER) {
-7f24626d6dd844 Pingfan Liu      2022-10-31  1027  		srcu_schedule_cbs_sdp(per_cpu_ptr(ssp->sda, get_boot_cpu_id()),
-7f24626d6dd844 Pingfan Liu      2022-10-31  1028  					cbdelay);
-41f899f18d0e1f Kunwu Chan       2026-09-07  1029  	} else if (!is_atomic) {
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1030  		idx = rcu_seq_ctr(gpseq) % ARRAY_SIZE(snp->srcu_have_cbs);
-aacb5d91ab1bfb Paul E. McKenney 2018-10-28  1031  		srcu_for_each_node_breadth_first(ssp, snp) {
-175b45ed343a9c Paul E. McKenney 2026-03-14 @1032  			raw_spin_lock_irq_rcu_node(snp);
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1033  			cbs = false;
-6c366522e10f2b Paul E. McKenney 2023-03-18  1034  			last_lvl = snp >= sup->level[rcu_num_lvls - 1];
-8ddbd8832d2546 Ildar Ismagilov  2018-01-31  1035  			if (last_lvl)
-c69a00a12e26cf Paul E. McKenney 2022-01-25  1036  				cbs = ss_state < SRCU_SIZE_BIG || snp->srcu_have_cbs[idx] == gpseq;
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1037  			snp->srcu_have_cbs[idx] = gpseq;
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1038  			rcu_seq_set_state(&snp->srcu_have_cbs[idx], 1);
-cbdc98e93efa7b Paul E. McKenney 2022-01-26  1039  			sgsne = snp->srcu_gp_seq_needed_exp;
-cbdc98e93efa7b Paul E. McKenney 2022-01-26  1040  			if (srcu_invl_snp_seq(sgsne) || ULONG_CMP_LT(sgsne, gpseq))
-7ff8b4502bc0f5 Paul E. McKenney 2019-12-22  1041  				WRITE_ONCE(snp->srcu_gp_seq_needed_exp, gpseq);
-c69a00a12e26cf Paul E. McKenney 2022-01-25  1042  			if (ss_state < SRCU_SIZE_BIG)
-c69a00a12e26cf Paul E. McKenney 2022-01-25  1043  				mask = ~0;
-c69a00a12e26cf Paul E. McKenney 2022-01-25  1044  			else
-c7e88067c1ae89 Paul E. McKenney 2017-04-18  1045  				mask = snp->srcu_data_have_cbs[idx];
-c7e88067c1ae89 Paul E. McKenney 2017-04-18  1046  			snp->srcu_data_have_cbs[idx] = 0;
-175b45ed343a9c Paul E. McKenney 2026-03-14  1047  			raw_spin_unlock_irq_rcu_node(snp);
+vim +/GUEST_SMC_NOT_HANDLED +45 arch/arm64/kvm/hyp/include/nvhe/modules.h
 
-Enabled unconditionally here.  Should this be irqrestore or should
-the other callers change?
-
-a3883df3935e10 Paul E. McKenney 2017-05-09  1048  			if (cbs)
-aacb5d91ab1bfb Paul E. McKenney 2018-10-28  1049  				srcu_schedule_cbs_snp(ssp, snp, mask, cbdelay);
-994f706872e6ce Paul E. McKenney 2022-01-24  1050  		}
-994f706872e6ce Paul E. McKenney 2022-01-24  1051  	}
-c350c008297643 Paul E. McKenney 2017-05-03  1052  
-c350c008297643 Paul E. McKenney 2017-05-03  1053  	/* Occasionally prevent srcu_data counter wrap. */
-994f706872e6ce Paul E. McKenney 2022-01-24  1054  	if (!(gpseq & counter_wrap_check))
-994f706872e6ce Paul E. McKenney 2022-01-24  1055  		for_each_possible_cpu(cpu) {
-aacb5d91ab1bfb Paul E. McKenney 2018-10-28  1056  			sdp = per_cpu_ptr(ssp->sda, cpu);
-13fbbaefb0ac4e Kunwu Chan       2026-09-14  1057  			raw_spin_lock_irqsave_rcu_node(sdp, flags);
-994f706872e6ce Paul E. McKenney 2022-01-24  1058  			if (ULONG_CMP_GE(gpseq, sdp->srcu_gp_seq_needed + 100))
-c350c008297643 Paul E. McKenney 2017-05-03  1059  				sdp->srcu_gp_seq_needed = gpseq;
-994f706872e6ce Paul E. McKenney 2022-01-24  1060  			if (ULONG_CMP_GE(gpseq, sdp->srcu_gp_seq_needed_exp + 100))
-a35d13ec368661 Ildar Ismagilov  2018-01-31  1061  				sdp->srcu_gp_seq_needed_exp = gpseq;
-13fbbaefb0ac4e Kunwu Chan       2026-09-14  1062  			raw_spin_unlock_irqrestore_rcu_node(sdp, flags);
-c350c008297643 Paul E. McKenney 2017-05-03  1063  		}
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1064  
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1065  	/* Callback initiation done, allow grace periods after next. */
-60df507b60919b Paul E. McKenney 2026-08-18  1066  	if (!is_atomic)
-6c366522e10f2b Paul E. McKenney 2023-03-18  1067  		mutex_unlock(&sup->srcu_cb_mutex);
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1068  
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1069  	/* Start a new grace period if needed. */
-13fbbaefb0ac4e Kunwu Chan       2026-09-14  1070  	raw_spin_lock_irqsave_rcu_node(sup, flags);
-6c366522e10f2b Paul E. McKenney 2023-03-18  1071  	gpseq = rcu_seq_current(&sup->srcu_gp_seq);
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1072  	if (!rcu_seq_state(gpseq) &&
-6c366522e10f2b Paul E. McKenney 2023-03-18  1073  	    ULONG_CMP_LT(gpseq, sup->srcu_gp_seq_needed)) {
-60df507b60919b Paul E. McKenney 2026-08-18  1074  		WARN_ON_ONCE(ssp->srcu_reader_flavor & SRCU_READ_FLAVOR_ATOMIC);
-aacb5d91ab1bfb Paul E. McKenney 2018-10-28  1075  		srcu_gp_start(ssp);
-13fbbaefb0ac4e Kunwu Chan       2026-09-14  1076  		raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-aacb5d91ab1bfb Paul E. McKenney 2018-10-28  1077  		srcu_reschedule(ssp, 0);
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1078  	} else {
-13fbbaefb0ac4e Kunwu Chan       2026-09-14  1079  		raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1080  	}
-e2f638365dd628 Paul E. McKenney 2022-01-24  1081  
-378ee30c813edf Kunwu Chan       2026-09-11  1082  	/* Transition to big if needed, but never for atomic SRCU. */
-378ee30c813edf Kunwu Chan       2026-09-11  1083  	if (ssp->srcu_reader_flavor == SRCU_READ_FLAVOR_ATOMIC && ss_state != SRCU_SIZE_SMALL) {
-378ee30c813edf Kunwu Chan       2026-09-11  1084  		WARN_ON_ONCE(1);
-378ee30c813edf Kunwu Chan       2026-09-11  1085  	} else if (ss_state != SRCU_SIZE_SMALL && ss_state != SRCU_SIZE_BIG) {
-e2f638365dd628 Paul E. McKenney 2022-01-24  1086  		if (ss_state == SRCU_SIZE_ALLOC)
-c69a00a12e26cf Paul E. McKenney 2022-01-25  1087  			init_srcu_struct_nodes(ssp, GFP_KERNEL);
-e2f638365dd628 Paul E. McKenney 2022-01-24  1088  		else
-6c366522e10f2b Paul E. McKenney 2023-03-18  1089  			smp_store_release(&sup->srcu_size_state, ss_state + 1);
-e2f638365dd628 Paul E. McKenney 2022-01-24  1090  	}
-da915ad5cf25b5 Paul E. McKenney 2017-04-05  1091  }
+    16	
+    17	#ifdef CONFIG_MODULES
+    18	int __pkvm_init_module(void *host_mod);
+    19	int __pkvm_register_hcall(unsigned long hfn_hyp_va);
+    20	int handle_host_dynamic_hcall(struct user_pt_regs *regs, int id);
+    21	void __pkvm_close_module_registration(void);
+    22	bool module_handle_host_perm_fault(struct user_pt_regs *regs, u64 esr, u64 addr);
+    23	bool module_handle_host_smc(struct user_pt_regs *regs);
+    24	enum pkvm_smc_handler_ret
+    25	module_handle_guest_smc(struct arm_smccc_1_2_regs *regs, struct arm_smccc_1_2_regs *res,
+    26				pkvm_handle_t handle);
+    27	const uuid_t *module_get_guest_trng_uuid(void);
+    28	u64 module_get_guest_trng_rng(u64 *entropy, int nbits);
+    29	#else
+    30	static inline int __pkvm_init_module(void *module_init) { return -EOPNOTSUPP; }
+    31	static inline int
+    32	__pkvm_register_hcall(unsigned long hfn_hyp_va) { return -EOPNOTSUPP; }
+    33	static inline int
+    34	handle_host_dynamic_hcall(struct kvm_cpu_context *host_ctxt, int id)
+    35	{
+    36		return HCALL_UNHANDLED;
+    37	}
+    38	static inline void __pkvm_close_module_registration(void) { }
+    39	bool module_handle_host_perm_fault(struct user_pt_regs *regs, u64 esr, u64 addr) { return false; }
+    40	bool module_handle_host_smc(struct user_pt_regs *regs) { return false; }
+    41	enum pkvm_smc_handler_ret
+  > 42	module_handle_guest_smc(struct arm_smccc_1_2_regs *regs, struct arm_smccc_1_2_regs *res,
+    43				pkvm_handle_t handle)
+    44	{
+  > 45		return GUEST_SMC_NOT_HANDLED;
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
-
