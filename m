@@ -1,81 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360139;
-	b=JH8pDQWHSSYl48onhCPF913JjiPJXpui2Omx2XkTRfnQgdtBMrmIzEsRNvektzJSmruD
-	 TfFnh5wIGNHUWvAVEIsnRS/VrnZc+7zF5zLo8b0xFXtjKNkr9l+yJ3E+7z8Vp02MC7trq
-	 kA45Euqz0kEY//JE9G+X1dfr/BSGhN7FG8rJ1GDzBdbD+ueBFnNXxV2lCNJLHy5Z5SPTE
-	 fDCmF8p9BmMjYI/yzBTvOHB++cmrzzSsUgbXijzP8xye5uQq41dyRje0YXZw/vRCgFrlW
-	 uBC/phRqvh+MZ76zTvRV78V4cQ85eI3919e96VOYLj18oD4Vxg7qA5qo1d1k4xRVC8w==
+	t=1796360441;
+	b=ISsAysdLq2A+SmPONhNhF8OlaV55URxAelJuV4KHwWPTJVjyEv0aakpwK9iSzhga4C5S
+	 mOYBZZBV+xwYeHszs6hc4Zg0mad+k+BP/OQuc9coqLmXxJ8xSv+R4AnEh2sKu+1T0w1tp
+	 RtYNXu8D167gK1BMkFmZbRRPQN/9OtlzyMXhymq/lxGTTvvwKZbbBycGrGB73/xvyI6X4
+	 47rENGx5CIYO7ty4pwiGyRQsFB02wNV0GPwqMp9H9vznRQvBEvpX0atxV/zhxstzaVf+e
+	 MYSkv1nlFAXsJEsdL7soh0gt9MiJNMCFvUnpeWMnpOaZ77deu3ZYAQf7M4T04lCTnHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360441;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=WmRbKbDcVKirYQFhfNQB1dlCdKiQtR+8qTMOpsYGrg8=;
-	b=yng5GwAu2RaAMothEHNGSja2EPslmhwBJ5f7qFHUg8ZgY3KYR3vagHBXvYuejCgcJFh4
-	 3OQU+ttTHVb7KC9hQNCbFDfUfFYhjdxli/XWE2i2pynrZfBsWQaoQyLTr0KWMpYbp9IkW
-	 fUFIX52AoB+vVRTzoxg/GqdZ6+wbU+wx9goJs6vpoVxuqes/vBeoMGDx7TimMIQGdnyfL
-	 WJLYWDL3xO9j6WbeKg7wS1Y7RWETP5VSDqtPY3zOAdyfx9X8sV7nr8GPQ5Jg/thulndAo
-	 MMP4ApRx90x8YjnIBBwqNM9FPMk/mayaCBg86TJiIdnKKbjtuOtWGgTx1TBsLWpT+lQ==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=5YNVUtxjyChI70LrpYiR0sVbRu2Z6NSUx+KBS7ICh3I=;
+	b=LN+5eN/PR7j/NP4u9NpVV1zkKL6fKgpL3GorInuFUXRoDymSLNrLFr7CsQkXx4zTWtea
+	 BMIav8HjbibAvP4ix/+NUT2nBsC8Gp+95epjrHp6iw3UCp16w6g+zDaMmZ3i8Lq7qi2u5
+	 7TNwWpd6QgQmB4qn+6jhlH+gWl8vYwwSYYnxUsWyYKD+RiZGbzAQ71ZaMRrdjCG3u+E9e
+	 hZSAHmvxKr8zx6GGPmTRWRbJ2v10Hs/0g70ZMGJqUu20pX3NedrE1+m7eZ6sv3bH+HCHx
+	 y4Bzw1+Pi+CpSuz7odOOFvFlmfTH4VnL+C+MtMUykvDCCIPdne7N1K29Lc7oNzptpUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ipdWjRA1;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jEZlshdj;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F147606A322
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  4 Dec 2026 04:55:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F147606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02677606A33D
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  4 Dec 2026 05:00:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02677606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ipdWjRA1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jEZlshdj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796360139; x=1827896139;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=WmRbKbDcVKirYQFhfNQB1dlCdKiQtR+8qTMOpsYGrg8=;
-  b=ipdWjRA1iq/ZA8PvSfl2gMD3JTBHGEspXwFme5tQ+Gvog+H6iB8VBxwQ
-   tDZRhvq/D2XDFcHaVpuBIMIql6ef1Htu/IqO9fPap+DOnwHthsw2Q5Wz5
-   xO0GvFr6arndSlZpwGnNLD3PiVCKs+XgQKQXUQ6KxOB0iJ6A86i+I5lUl
-   5LVdF3H4Ld7tyE34tkfYxmfWb2+yQ34a4Wt0HzUx4WipdhgJsAT+GJqMy
-   DFyPKplvtUXOSMkQJomHm+oAkHVHz06NP6QdyXe2huEv4CqaXLCIzqRdZ
-   bOR//yAokFJcnYgwiTLlqPQ/I+JHKzfqgvsmo7GZvQt4xF2JCpBSatbtr
-   Q==;
-X-CSE-ConnectionGUID: KABD93/6RuqOAsIlvHh4Yg==
-X-CSE-MsgGUID: /t3zXr6RRJewermm6B0OKQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5440530"
+  t=1796360441; x=1827896441;
+  h=date:from:to:cc:subject:message-id;
+  bh=5YNVUtxjyChI70LrpYiR0sVbRu2Z6NSUx+KBS7ICh3I=;
+  b=jEZlshdjxO6fG2CoTLyZFQdomZGUKf2Sk78vp8eZdxc7bZ5gCyAEUrLz
+   Dsd68+vmIYMrWvLVq4oprVdtGFJsdp+uQpLO9vFs9NaB4Q2Y6RWW3pHVn
+   tf+7c1JFNt8dVVd+PS9RyQZrSDGw7O+TwJ1CGuUw9+bdUb7pgSN5H5k32
+   TZp+7jukaPdsruD1ONPTgwBP7VyubaH1S3SMEC7tkiOiCxE5dnrAgPfCE
+   KQZe61EmcaoxzBGm/R/G7btEtjxEyieWIj5qLikdPFyWmGYNzyVCbkJhj
+   hJAnkbVcPBIle2rHwLfJtnkIhIZ0uZIAIpzxPC5VhFNoBQ4LOVoTTD8ww
+   A==;
+X-CSE-ConnectionGUID: 9skoaD1sToaj3fhz8pCS+w==
+X-CSE-MsgGUID: A9ifbknfTQG+4l6Mvfx1tg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5413635"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5440530"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 20:55:38 -0800
-X-CSE-ConnectionGUID: gPtPDaVjS8WHhx/BVgTNZw==
-X-CSE-MsgGUID: GH7eWlNCQeClT32n4NuJIQ==
+   d="scan'208";a="5413635"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 21:00:40 -0800
+X-CSE-ConnectionGUID: RYSrNa8FQtuChMUbgL9NAA==
+X-CSE-MsgGUID: dQoRYdFzR8mYkIUwLZLphQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13849395"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa003.jf.intel.com with ESMTP; 03 Dec 2026 20:55:37 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+   d="scan'208";a="14156167"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa009.fm.intel.com with ESMTP; 03 Dec 2026 21:00:39 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZLKX-00000001jA1-1ruy;
-	Fri, 04 Dec 2026 04:55:33 +0000
-Date: Fri, 4 Dec 2026 12:54:35 +0800
+	id 1xZLPQ-000000004As-3Ool;
+	Fri, 04 Dec 2026 05:00:36 +0000
+Date: Fri, 04 Dec 2026 06:00:31 +0100
 From: kernel test robot <lkp@intel.com>
-To: Sreeraj S Kurup <sreekuttan2156239@gmail.com>, perex@perex.cz,
-	tiwai@suse.de, lgirdwood@gmail.com, broonie@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Subject: Re: [PATCH 2/3] ALSA: hda: hdmi_chmap: Update HDMI channel map codec
- read callers
-Message-ID: <20261204125206.uCtXT7cD-lkp@intel.com>
-References: <20261203170741.3873-3-sreekuttan2156239@gmail.com>
+To: Sean Young <sean@mess.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Hans Verkuil <hverkuil@kernel.org>
+Subject: drivers/media/rc/bpf-lirc.c:240:17: sparse: sparse:
+ incorrect type in initializer (different base types)
+Message-ID: <20261204055830.VxYkpYsF-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -84,90 +80,52 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203170741.3873-3-sreekuttan2156239@gmail.com>
 
-Hi Sreeraj,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on tiwai-sound/for-next]
-[also build test ERROR on tiwai-sound/for-linus broonie-sound/for-next linus/master v7.4-rc5 next-20261203]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Sreeraj-S-Kurup/ALSA-hda-core-Fix-command-creation-error-handling/20261203-170500
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git for-next
-patch link:    https://lore.kernel.org/r/20261203170741.3873-3-sreekuttan2156239%40gmail.com
-patch subject: [PATCH 2/3] ALSA: hda: hdmi_chmap: Update HDMI channel map codec read callers
-config: parisc-randconfig-1001-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204125206.uCtXT7cD-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 12.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204125206.uCtXT7cD-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   007722b8211f7b34fdf21b1e6a9c32497633ea29
+commit: f95a9f8472f97c30106513fc7494b7abad243949 media: rc: Fix use after free in bpf progs
+date:   3 months ago
+config: microblaze-randconfig-r2310-20261203 (https://download.01.org/0day-ci/archive/20261204/20261204055830.VxYkpYsF-lkp@intel.com/config)
+compiler: microblaze-linux-gcc (GCC) 13.5.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204055830.VxYkpYsF-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: f95a9f8472f9 ("media: rc: Fix use after free in bpf progs")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261204125206.uCtXT7cD-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204055830.VxYkpYsF-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+>> drivers/media/rc/bpf-lirc.c:240:17: sparse: sparse: incorrect type in initializer (different base types) @@     expected void *__tmp @@     got struct bpf_prog_array * @@
+   drivers/media/rc/bpf-lirc.c:240:17: sparse:     expected void *__tmp
+   drivers/media/rc/bpf-lirc.c:240:17: sparse:     got struct bpf_prog_array *
 
-   sound/hda/core/hdmi_chmap.c: In function 'hdmi_set_channel_count':
-   sound/hda/core/hdmi_chmap.c:221:9: error: function declaration isn't a prototype [-Werror=strict-prototypes]
-     221 |         int current;
-         |         ^~~
-   In file included from include/linux/mutex.h:14,
-                    from include/linux/kernfs.h:11,
-                    from include/linux/sysfs.h:16,
-                    from include/linux/kobject.h:20,
-                    from include/linux/module.h:22,
-                    from sound/hda/core/hdmi_chmap.c:6:
->> arch/parisc/include/asm/current.h:17:17: error: conflicting types for 'get_current'; have 'int()'
-      17 | #define current get_current()
-         |                 ^~~~~~~~~~~
-   sound/hda/core/hdmi_chmap.c:221:13: note: in expansion of macro 'current'
-     221 |         int current;
-         |             ^~~~~~~
-   arch/parisc/include/asm/current.h:8:44: note: previous definition of 'get_current' with type 'struct task_struct *(void)'
-       8 | static __always_inline struct task_struct *get_current(void)
-         |                                            ^~~~~~~~~~~
-   sound/hda/core/hdmi_chmap.c:223:17: error: lvalue required as left operand of assignment
-     223 |         current = hdmi_get_channel_count(codec, cvt_nid);
-         |                 ^
-   cc1: some warnings being treated as errors
---
-   hdmi_chmap.c: In function 'hdmi_set_channel_count':
-   hdmi_chmap.c:221:9: error: function declaration isn't a prototype [-Werror=strict-prototypes]
-     221 |         int current;
-         |         ^~~
-   In file included from include/linux/mutex.h:14,
-                    from include/linux/kernfs.h:11,
-                    from include/linux/sysfs.h:16,
-                    from include/linux/kobject.h:20,
-                    from include/linux/module.h:22,
-                    from hdmi_chmap.c:6:
->> arch/parisc/include/asm/current.h:17:17: error: conflicting types for 'get_current'; have 'int()'
-      17 | #define current get_current()
-         |                 ^~~~~~~~~~~
-   hdmi_chmap.c:221:13: note: in expansion of macro 'current'
-     221 |         int current;
-         |             ^~~~~~~
-   arch/parisc/include/asm/current.h:8:44: note: previous definition of 'get_current' with type 'struct task_struct *(void)'
-       8 | static __always_inline struct task_struct *get_current(void)
-         |                                            ^~~~~~~~~~~
-   hdmi_chmap.c:223:17: error: lvalue required as left operand of assignment
-     223 |         current = hdmi_get_channel_count(codec, cvt_nid);
-         |                 ^
-   cc1: some warnings being treated as errors
+vim +240 drivers/media/rc/bpf-lirc.c
 
-
-vim +17 arch/parisc/include/asm/current.h
-
-2214c0e77259b42 Helge Deller 2021-10-15  16  
-2214c0e77259b42 Helge Deller 2021-10-15 @17  #define current get_current()
-2214c0e77259b42 Helge Deller 2021-10-15  18  
+   228	
+   229	/*
+   230	 * This should be called once the rc thread has been stopped, so there can be
+   231	 * no concurrent bpf execution.
+   232	 *
+   233	 * Should be called with the ir_raw_handler_lock held.
+   234	 */
+   235	void lirc_bpf_free(struct rc_dev *rcdev)
+   236	{
+   237		struct bpf_prog_array_item *item;
+   238		struct bpf_prog_array *array;
+   239	
+ > 240		array = rcu_replace_pointer(rcdev->raw->progs, NULL,
+   241					    lockdep_is_held(&ir_raw_handler_lock));
+   242		if (!array)
+   243			return;
+   244	
+   245		for (item = array->items; item->prog; item++)
+   246			bpf_prog_put(item->prog);
+   247	
+   248		bpf_prog_array_free(array);
+   249	}
+   250	
 
 -- 
 0-DAY CI Kernel Test Service
