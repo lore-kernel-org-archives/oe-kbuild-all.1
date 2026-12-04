@@ -1,132 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796388723;
-	b=2z2wL6EILI9nj0LdYYbwMLQLMkr0ilCpApj9MHGUBYv9buYr6vkIZSze/p8hgtFXug0P
-	 w8MrrMfIS0cryRhx3YpnIwwT7iVLctQjQZCqVmiWYygpuOvzE29LVNvdKdLcWPTPO9D4i
-	 M7GXNFlJW2jN8iRZdgjmDRQ5aPOS7OOIuoXBevUaME6hdpMWs3YqVuezpjnQQgPx2of1D
-	 +XaR2uHPcUKAoK10YXHuqW6U4ko4n8dlmABuuuXTi0sTyihbGdbwff8/tnLfg6s9WB5vr
-	 6lgwLWpXNQMs2J11xlL+t7myENJNpIlTKR7jGigB+2BEUmEDvkaLgoRrcfmq0SvJnEA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388723;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=Aaou71ohGylTK5gIHJtbZzrd5ZP623Y7Ye6dlbsOVRM=;
-	b=r+T3pnQgURP5yJ+amPnHmFdEF4BWAgIIP4Q1F08PfaHrmR3VVbRyLXUTcquYh/qyrHq4
-	 H+iOu8RAH4LsUkNHuJsvqE5YB3uIzoCB65mpxtAhbMd2NQVSUPYZ3gfR7ZoQh24ga6gTr
-	 SeK33NGe984g9LioqYnQsf8yXdgeSeMLMlM9VZ7gYty6NKSDcpnj7EtG8a2FZbC9FZAfb
-	 ScVWx0FUIZo2SEt3q7AzII0Eo0Cskb6HJ5RKPB8aZ3i30WcpHyYEBaFBwsvK8BBoBvH21
-	 CnVLITeRF3PGZfDT8L8NfxbMOxVI4sRQOdUknkCzas0dzDAaAZl5MNLS3w8feu0P2Aw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fS7DqWw7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796402252;
+	b=y3vG2AAyNBBfCf5GCyH+ov4fMLZIkGBppb7a5KblQ0ZwUGyVWN0/1ykkDoioBo2nnuZE
+	 90+RCmr/whRDUtwLq3+UW+bTtV6DJeYhAPcQmmyes+0bjk9WV6Z4jy81Q8CyUMveIq6kx
+	 NDjlWt7aA7UcTmUAoevzQIeZjd4nvyDPw6Ww4ABLWEJ3nSvlOg9UP0D8JpXGu7tMgeIoJ
+	 Sy1inRZwHKX+iKaA7jjbR1ow/4QLaXQpPKn9TZ50fHbpmsJXcta7X+RdnSrzhgUOIxh5r
+	 XpCDLp1mUYr6YNdXxMP/KI/wmc7RbCJ8Cc/2XPdCd21E1+Fg7etf9CYiWpQSYWjv3EA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402252;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:MIME-Version:
+	 Content-Type:X-Last-TLS-Session-Version;
+	bh=yTCMHnSxaW+Ie3rliiIFHmOJDhkkdHQFsw+rCNsCQ8M=;
+	b=QNfEk36V+geAF5StD8AIiy1L6qUzB1slb6QjN1H/iVsMs6vULlIkEN/GU8nVlgpaGRI/
+	 40g3Ya/2wnLn4Px+HkctD+r2dst86qJ8FGBPmLVvB673tjYhVMzr68drXTAi+1jK1IANl
+	 hAnE9zNOdPLS3cSCQQY0mQlqo/OtU8vqeveN9Br78GzoQSvE3tletqmJzRXj04RdCApiD
+	 lcoZoBqgWOCv4s0KZIf3pnMaTCm/zL8QBmDgpZ7ZgAS5+HfrmYi/JaigZYdUxUL9PBQ6Q
+	 76cq8aCVlCeyIyr1SI9B+Z+MHLYlWc0+jmkWUaB3c0GnPtqtMtXRvfO3m6Ye1zlS2uQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=V9PLTTbq;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE21606A33E
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  4 Dec 2026 12:52:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE21606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8508F606A32D
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  4 Dec 2026 16:37:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8508F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fS7DqWw7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796388723; x=1827924723;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=Aaou71ohGylTK5gIHJtbZzrd5ZP623Y7Ye6dlbsOVRM=;
-  b=fS7DqWw7pzY5nI6+/RvKCad7NsIZs2UVebMrU1rdqp9OYVEXCPZDc1tW
-   5+LyT02y9Cn/eL8babJuBQp1+XWW8dMD4SAjv64fYVOBR48lf7ApWa7CL
-   81a3ppGxxNBT73TQZZrk3Oc2NG7kkTa9ZbZXTMFk2TkJZdzJYycHPHE3P
-   2XjIjkbtqgT7L8EqzF0R2rXrKKRIiQwtBzqRpMOQc/Hsui7lD4xLLQHRu
-   87xZQDIXH8iI3WUHxT0Ca5qqxT7DHqd1uSaB3holfbhzAdwmEoYJqJ/zB
-   MgZtYF9YNqJY7qt+j7ALFQeXYLAcmuTo8ADaNDvxfXnpEllqfq36FWGys
-   g==;
-X-CSE-ConnectionGUID: E6Mo4CNBRQyPA8QG+VpuyA==
-X-CSE-MsgGUID: SvCL47NATXeJKiYt+j8DVQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5292017"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5292017"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:52:03 -0800
-X-CSE-ConnectionGUID: Wl7AdLOsSomm6HParsI1dw==
-X-CSE-MsgGUID: /OnXlokuT1iMMb4sEVZbaQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14278045"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:52:02 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 04:52:01 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 04:52:01 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.30) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 04:52:01 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=agLEKFNSIe5KD9MjkISxf/KLMoo571GjgSh3WX1+o24iQpW7FqbwSMEgYSJ4jI/3h9tl0BUp/PgJWH9iDbZgpsN7RIGMGmeUT9e/pCzu+aBOYiybURDswniT2+WOv9g/GVUXkHsdagznzhV/PNXamnuymJkX5NcpyJjrRp2av+9BoVs1IfPx4P27MknwEJUUFzZkFcKi+mT/JrX0Q9UTyGX1VBFgAeLAZRIDC5XKr9JKEhTKobxinL/XR3AOvA501tAG6l1G/XlW2mvTpCadt/We4vC11nbaeUQjA5DI1Q6c6ZTrTHsr4Fp7YjvWbvj+hxG/jLTUEalI4BHv+19OIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Aaou71ohGylTK5gIHJtbZzrd5ZP623Y7Ye6dlbsOVRM=;
- b=v5Nu22PBkarYUpttch7GLh6lugOkMYIRH8ng1QbCZ0a5GHAulNHRBjgLxPHA7er3DM6fMcOWkPSpMFERrOTq8bJYqszryyx9A7g89JH4sUgXu9m1fLsn0EcwDOeShGE0KUAdeWaAp+WOgeXvmHpDgsC0WBppowuqD9Q6wsjFZQbXLBGtEKWtRKXMnR/MvuBLoDq2Yhb9izobki4RA35wdRpJlfljonH6wYpu+N7BsoVEf2gpysYWWPFOWcHBo2veHw4ln6MqXdWnCdBJ9dAtskNTx7kxOLpC1oOTice+72zi6ZmwAih9GtrL4IyrMPnlPm2HwKlsKaqgmMHBCDCYdg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS6PR11MB362586.namprd11.prod.outlook.com (2603:10b6:8:4c4::14)
- by DS6PR11MB183042.namprd11.prod.outlook.com (2603:10b6:8:530::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 12:51:52 +0000
-Received: from DS6PR11MB362586.namprd11.prod.outlook.com
- ([fe80::71a6:38f9:43ed:8f8a]) by DS6PR11MB362586.namprd11.prod.outlook.com
- ([fe80::71a6:38f9:43ed:8f8a%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 12:51:52 +0000
-Date: Fri, 4 Dec 2026 20:51:45 +0800
-From: Philip Li <philip.li@intel.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>
-CC: Lachlan Michael <Lachlan.Michael@sony.com>, kernel test robot
-	<lkp@intel.com>, <oe-kbuild-all@lists.linux.dev>, Jai Luthra
-	<jai.luthra@ideasonboard.com>, Ricardo Ribalda <ribalda@chromium.org>
-Subject: Re: [linux-next:master 5015/14229]
- drivers/media/i2c/imx908.c:1142:9: sparse: sparse: Initializer entry defined
- twice
-Message-ID: <axK3YaEgLbj5MlkX@rli9-mobl>
-References: <20261203130615.auFEmXkI-lkp@intel.com>
- <a8041291-ded3-4042-a960-7aff3cf1c0d8@sony.com>
- <axKEmHTnWYal8Co2@kekkonen.localdomain>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axKEmHTnWYal8Co2@kekkonen.localdomain>
-X-ClientProxiedBy: PH7P220CA0014.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:326::28) To DS6PR11MB362586.namprd11.prod.outlook.com
- (2603:10b6:8:4c4::14)
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=V9PLTTbq
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 9C96DC026D3;
+	Fri,  4 Dec 2026 16:37:34 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B0535603C4;
+	Fri,  4 Dec 2026 16:37:22 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9B6C511EA04FF;
+	Fri, 04 Dec 2026 17:37:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796402242; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=yTCMHnSxaW+Ie3rliiIFHmOJDhkkdHQFsw+rCNsCQ8M=;
+	b=V9PLTTbqLXaqEvT8OHuRHjG3zRTDTcnfFnqeSkQ5947vNHWu5BmFmPRvKNKFRHkBoSuBzn
+	9ZKChWeXboRlaeohKkFAC3ogd3gd7RHISy3eHiiefk2Xq3AykCG/QydVsE3+Qc53tQ0rIH
+	j9rYra316ZpposPrOi2JvfkRR+8Rs0WEYRhELgQP4Qwb82pydxBBoHh/zWlVJrJfnwNCw8
+	WaOz2fZZhz9zZ7v7rJRKdOwiH81COv8TutwCSHK9RtLLkUeOhF3oPEoemBpEHCxKfYN401
+	TIng2OSP5W7K9OlekiQTm3DcXO88AK1OVPrebARqxS766glXG8v1bsddFwXWFw==
+From: Gregory CLEMENT <gregory.clement@bootlin.com>
+To: kernel test robot <lkp@intel.com>, Georgi Valkov <gvalkov@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: Re: [linux-next:master 10775/14229]
+ arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sdhci@d8000
+ (marvell,armada-380-sdhci): Unevaluated properties are not allowed
+ ('#address-cells', '#size-cells', 'bus-width', 'no-1-8-v',
+ 'non-removable', 'wifi@1', 'wp-inverted' were unexpected)
+In-Reply-To: <20261203232919.g1yXOQod-lkp@intel.com>
+References: <20261203232919.g1yXOQod-lkp@intel.com>
+Date: Fri, 04 Dec 2026 17:37:20 +0100
+Message-ID: <87mrql9f3z.fsf@BLaptop.bootlin.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -136,97 +70,219 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS6PR11MB362586:EE_|DS6PR11MB183042:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5ddcf8d0-c2fe-4439-5499-08df52055e9e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|22082099003|18002099003|10067099003|56012099006|261022075727099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261009223027099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: aSEL9BWm3iqmQ0GQnAzK03Y/B85ievHHz0x9T/daOEfAxhKwCpxAyobeLO/XZleCdvmUGOiOdqgwaMp/D1SThN2bDNmqYZBTgcqLTpNO8aselQoHazsMxi6OmDGjiRtIm6aGmdeEVA05fjK7uKe7D9S36qZfCFM8eIXNt92KIEvVI5VbUz28+wj0qcm7U/vGcg8pq744Y+kpCHHYjhVXAkwKYzedEDyref9RN1NRc8vNvgb42zHbZ70jiQSZw586Jj9Bp3fBYITQmZ3fFM7DE85Kc89AYfveOyRYV4Bzx8ViXOrlc35vaIfuhFYJDllAGliIu0zDGeL0XZibjexcgkZOLJq9wBm57qQCRoddrHCySneCMJGecETpJCk9SjdTaxMchW7Ol06e3IdGseUZf/F5uJ6SmRp4znPAQaX8VbHbbZniIy0p5Qgkjt+Bg2qVa93ws78Nky0qnDBW5TCK14Oc9y+XtglBEq5j65TFWgevev6D5L+M6lYl9oXKzDpURcFpLrOgTq4/guNlyLdle3P99R7segGuJfyqWaaHRTw1nrOJOicET+4WgfoMn0fzwO1m1P6VYcM2X3fxVfgud+tC8fHILY8AxOMzjWhJCZ/GvvXHmGAxzk6gR68qXijS
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS6PR11MB362586.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261022075727099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Krd1hY8meQ100Rx1bE5q76gt1QPNSShGPr53JVdoYxXyNOCCOzBMLhueS3hA?=
- =?us-ascii?Q?SZqg8COS1ygpbg2KvOJo4OU/jIOgYritv79/Uk7URJ5tFbUJarNEjsSi/sWB?=
- =?us-ascii?Q?kl24TVFAjt0dGymky5B0/dYudqti5/03FXJ8PkjyRbnjt5DkCkf0YzBEAtrS?=
- =?us-ascii?Q?htCOgxLkSCNFzIVVKczYOT+uD1+z0z7JBW5BqxStnsZoFHtwbcNulxeUWim5?=
- =?us-ascii?Q?db61Wmnly2ciEot8HLEw/gi74zyDyFgs/Wra4ohhLmVss9/UACkeKJUQID4t?=
- =?us-ascii?Q?W4gYG4+4PAbgU4xeYZ4QbhBWyXPHq2ipxaGSIPaHl+glYkhreHiLVWZTXls4?=
- =?us-ascii?Q?yWeRHdVhF8/SMqUemgJhuIRgMXtAnuqTEJ51b/6EmwF2DsB1O2QhwnmT1XVQ?=
- =?us-ascii?Q?LqAz+vFJmqsCZc1SSJs0u/VcAd1SyD/ZmG2zpQTjkEZkMJhsa1D95Y4Wjp9x?=
- =?us-ascii?Q?SyVLYou0uYbGNArH+udeiI+VCdaCs4zOjpIbCCk0BYThLUNm3a410umpgyvB?=
- =?us-ascii?Q?QgZJx1l5mMHPfiNx+DcQO4cFIKZuzOxuGxubKNQvu1QXuECxofuQXDPm/F5w?=
- =?us-ascii?Q?mWSQPqb2Hrw2jiQusedYDRfa+mTzksxINtN8WTYvFRYCdq76fJXgg1zRWW5q?=
- =?us-ascii?Q?M5hQaPg0mU3VyxPkpn6VEIw+vfgIiKdDDju6oixQAR3SShangiRBlSLGLQB7?=
- =?us-ascii?Q?THi1zz8NvmowZOlXgb72VTSDrasI6uWBlD9yxFKsnL2OKj52CsS0hB7OB2O7?=
- =?us-ascii?Q?GkEZcjZHVHh01Rqj6XkV2xoT3PxHshKC1056FrbEyEMB3Sl3iG2MjOTwsgGX?=
- =?us-ascii?Q?ZTW5kly+OiPLMj67HpxGjpN3+x6iUhidILVJr1ZMqCC+u9PeSSk/ZNQ7nutR?=
- =?us-ascii?Q?MhCd4frDTmYTLwUcbijwOtmbsf/Bevv8UY+KxhXbRn+BiD6p8IFx7bbFZJct?=
- =?us-ascii?Q?ytn54KTPabX+74E7shqkwV2DhH6LeaQHSqKPOj72P7v0loi7b7jkicfFCI3B?=
- =?us-ascii?Q?Rs2aLSCsH/h4o4LxDYwROCj4LO4FkheUAqz9w+7kOI7P7f8qW4jXOQnn2mPv?=
- =?us-ascii?Q?aC96u21/EWUsVz5+kqwPbC3CJ1zcs6vwdpX15XTyYOfWs5UBsbfYK7a1vc1j?=
- =?us-ascii?Q?mTyrER7rkockZQO3esmayIYbFqDaadhLJgu5QBUAj3sBZOiOq0CsxcKMmJBF?=
- =?us-ascii?Q?Ta8RmNMRbiSbUJippIbD63rcFt+f+Jw3JXiPsTp40bhR0n2breMRDrst87Dq?=
- =?us-ascii?Q?jdEGYWT7V1Uj7WdWciQbv2NMOTQmmcqh/kPeyZyHHerly+SJxBnWNsrxgPXY?=
- =?us-ascii?Q?fKHQyPINOw9G+21IBS+ZhwTwd75983ShhnhrP3XP35HTOsSS6nrpZ36IVK3+?=
- =?us-ascii?Q?nrHICdqeDUSn1z5XAD6zQlVQW5DuR1/msGIV+pE7JraQU67f1GDpDcJKxbX9?=
- =?us-ascii?Q?p6zfhHng+kC2zDxPEUNAay3ztRTaWTPsTR5T5ShIRgW3ZfQFHXl30GmFOGSM?=
- =?us-ascii?Q?f6K+VWLq05gdzTh12vCy2Er3O3rYnteXwz5rrYb4wcGSG1k9P6z2uISkD0As?=
- =?us-ascii?Q?dRp/s3t02ZqWjWbBermgjWXz/IC+m1aEbPP+yJPLR/sw+gHW+JFG28VA4AMQ?=
- =?us-ascii?Q?J4M5MhXmGGQTXQxJWpoPe0DHvqRyEQMl/rHpb5ZwvxTtsHHtH13v5n8T2Dgz?=
- =?us-ascii?Q?MKZ6id671BXyBwY9QOdhFKHktR+11+7bdeAo91/oYti18ejsZiRM/WuUC4ue?=
- =?us-ascii?Q?4+HCFZ0cwA=3D=3D?=
-X-Exchange-RoutingPolicyChecked: iiFFHnvzdtp65yUqyLtQsDS+OgHvks4neGHtp/6d/sxKQDcSoRbL7HpTd7X6kmSIYTEx4UkKZ19w6OmR/iECsKw7XLHhZeMH94Xl4sj6dJFgHtuEEnm3SWz+lhIEdO3D5+wIt8jxLGYHtwcj0j3MubjjfR4eiHAJkWSnl451WUTlZBR0nBqg4MF2kIDrTVguSfLUMDV6VdqF+mSHCemzOeEv3x76maRkqFkxsqhvaEjCuAocQffgx4Tlf+Bh5O+6Rf0xfgGbiA/3mNFX/saLIduTueQfRaDZuFLZzNtshqOhdHxkSGu2eXzKgRJwzECzuw3KjIaMg90PKO7tTLw9kQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5ddcf8d0-c2fe-4439-5499-08df52055e9e
-X-MS-Exchange-CrossTenant-AuthSource: DS6PR11MB362586.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 12:51:52.6520
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: D8xH8BfT/xJsynR4RdCWpQvzENzKyZIfseFS8frKA+YsZuB5wBBFtwAkgNDLtaf8yFl2pdq0DgPY2zMsnCoe7w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB183042
-X-OriginatorOrg: intel.com
+Content-Type: multipart/mixed; boundary="=-=-="
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, Dec 04, 2026 at 11:15:04AM +0200, Sakari Ailus wrote:
-> Hi Lachlan,
-> 
-> On Fri, Dec 04, 2026 at 11:43:56AM +0900, Lachlan Michael wrote:
-> > Hi All,
-> > 
-> > On 12/3/2026 9:07 PM, kernel test robot wrote:
-> > > sparse warnings: (new ones prefixed by >>)
-> > > > > drivers/media/i2c/imx908.c:1142:9: sparse: sparse: Initializer entry defined twice
-> > >     drivers/media/i2c/imx908.c:1143:9: sparse:   also defined here
-> > > 
-> > > vim +1142 drivers/media/i2c/imx908.c
-> > > 
-> > >    1140	
-> > >    1141	static const struct of_device_id imx908_of_ids[] = {
-> > > > 1142		{ .compatible = "sony,imx908" },
-> > >    1143		{ /* sentinel */ }
-> > >    1144	};
-> > >    1145	MODULE_DEVICE_TABLE(of, imx908_of_ids);
-> > >    1146	
-> > > 
-> > 
-> > I believe this is a sparse false positive. Lines 1142 and 1143 are two
-> > separate array elements (the match entry and the sentinel) of a standard OF
-> > match table, with no duplicated designators.
-> 
-> I was wondering, too, where that warning came from. I guess we can ignore
-> it for now.
+--=-=-=
+Content-Type: text/plain
 
-Sorry for the false positive, this looks like a sparse issue and under fix [1].
-Meanwhile I will update the bot to avoid sending out such reports.
+Hello,
 
-[1] https://lore.kernel.org/oe-kbuild-all/f9fbbbb9-feed-4932-a725-7e63a5c0a53a@acm.org/
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+> head:   799dd936553182df5770dde7f38d94c8337df75a
+> commit: 76546bd86e9500705a0121dc7c38894917af6970 [10775/14229] ARM: dts: armada: WRT3200ACM: add marvell,invalid-reg-hint-in-rom
+> config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261203/20261203232919.g1yXOQod-lkp@intel.com/config)
+> compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+> dtschema: 2026.10.dev9+g7453fd0b0
+> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203232919.g1yXOQod-lkp@intel.com/reproduce)
+>
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261203232919.g1yXOQod-lkp@intel.com/
+>
+> dtcheck warnings: (new ones prefixed by >>)
+>    	from schema $id: http://devicetree.org/schemas/phy/marvell,armada-380-comphy.yaml
+>    arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/mbus-controller@20000: failed to match any schema with compatible: ['marvell,mbus-controller']
+>    arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/cpurst@20800: failed to match any schema with compatible: ['marvell,armada-370-cpu-reset']
+>    arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/mpcore-soc-ctrl@20d20: failed to match any schema with compatible: ['marvell,armada-380-mpcore-soc-ctrl']
+>    arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/coherency-fabric@21010: failed to match any schema with compatible: ['marvell,armada-380-coherency-fabric']
+>    arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/pmsu@22000: failed to match any schema with compatible: ['marvell,armada-380-pmsu']
+>    arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/sata@a8000: failed to match any schema with compatible: ['marvell,armada-380-ahci']
+>    arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/sata@e0000: failed to match any schema with compatible: ['marvell,armada-380-ahci']
+>    arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sdhci@d8000 (marvell,armada-380-sdhci): $nodename:0: 'sdhci@d8000' does not match '^mmc(@.*)?$'
+>    	from schema $id: http://devicetree.org/schemas/mmc/sdhci-pxa.yaml
+>>> arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sdhci@d8000
+(marvell,armada-380-sdhci): Unevaluated properties are not allowed
+('#address-cells', '#size-cells', 'bus-width', 'no-1-8-v',
+'non-removable', 'wifi@1', 'wp-inverted' were unexpected)
 
-> 
-> Also cc Ricardo.
-> 
-> -- 
-> Regards,
-> 
-> Sakari Ailus
-> 
+Actually this issue is not related to this patch but it just triggered
+an existing issue. So I propose to add the following patch to the
+mvebu/fixes branch.
+
+
+--=-=-=
+Content-Type: text/x-diff
+Content-Disposition: inline;
+ filename=0001-ARM-dts-armada-38x-rename-sdhci-d8000-node-to-mmc-d8.patch
+
+From c4ed2d0162282f49aab6763eaa2f857622b0c0ca Mon Sep 17 00:00:00 2001
+From: Gregory CLEMENT <gregory.clement@bootlin.com>
+Date: Fri, 4 Dec 2026 17:20:54 +0100
+Subject: [PATCH] ARM: dts: armada-38x: rename sdhci@d8000 node to mmc@d8000
+
+The MMC controller node name does not match the ^mmc(@.*)?$ pattern of
+mmc-controller.yaml. sdhci-pxa.yaml references that schema and sets
+unevaluatedProperties: false. Because this reference fails, the
+validation reports the MMC common properties and child nodes as
+unevaluated.
+
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261203232919.g1yXOQod-lkp@intel.com/
+Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+---
+ arch/arm/boot/dts/marvell/armada-385-clearfog-gtr.dtsi | 2 +-
+ arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts  | 2 +-
+ arch/arm/boot/dts/marvell/armada-388-clearfog.dtsi     | 2 +-
+ arch/arm/boot/dts/marvell/armada-388-db.dts            | 2 +-
+ arch/arm/boot/dts/marvell/armada-388-gp.dts            | 2 +-
+ arch/arm/boot/dts/marvell/armada-388-helios4.dts       | 2 +-
+ arch/arm/boot/dts/marvell/armada-388-rd.dts            | 2 +-
+ arch/arm/boot/dts/marvell/armada-38x.dtsi              | 2 +-
+ 8 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/arch/arm/boot/dts/marvell/armada-385-clearfog-gtr.dtsi b/arch/arm/boot/dts/marvell/armada-385-clearfog-gtr.dtsi
+index 16e9a258876c..edddea9bc3d5 100644
+--- a/arch/arm/boot/dts/marvell/armada-385-clearfog-gtr.dtsi
++++ b/arch/arm/boot/dts/marvell/armada-385-clearfog-gtr.dtsi
+@@ -228,7 +228,7 @@ cf_gtr_wifi_disable_pins: wifi-disable-pins {
+ 				};
+ 			};
+ 
+-			sdhci@d8000 {
++			mmc@d8000 {
+ 				bus-width = <4>;
+ 				no-1-8-v;
+ 				non-removable;
+diff --git a/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts b/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts
+index 83fe00abd652..7562bf067d68 100644
+--- a/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts
++++ b/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts
+@@ -52,7 +52,7 @@ sata@a8000 {
+ 				status = "okay";
+ 			};
+ 
+-			sdhci@d8000 {
++			mmc@d8000 {
+ 				pinctrl-names = "default";
+ 				pinctrl-0 = <&sdhci_pins>;
+ 				status = "okay";
+diff --git a/arch/arm/boot/dts/marvell/armada-388-clearfog.dtsi b/arch/arm/boot/dts/marvell/armada-388-clearfog.dtsi
+index f8a06ae4a3c9..b75dbce844cf 100644
+--- a/arch/arm/boot/dts/marvell/armada-388-clearfog.dtsi
++++ b/arch/arm/boot/dts/marvell/armada-388-clearfog.dtsi
+@@ -40,7 +40,7 @@ sata@e0000 {
+ 				status = "okay";
+ 			};
+ 
+-			sdhci@d8000 {
++			mmc@d8000 {
+ 				bus-width = <4>;
+ 				cd-gpios = <&gpio0 20 GPIO_ACTIVE_LOW>;
+ 				no-1-8-v;
+diff --git a/arch/arm/boot/dts/marvell/armada-388-db.dts b/arch/arm/boot/dts/marvell/armada-388-db.dts
+index 45cc784659fd..9768b0d29a85 100644
+--- a/arch/arm/boot/dts/marvell/armada-388-db.dts
++++ b/arch/arm/boot/dts/marvell/armada-388-db.dts
+@@ -96,7 +96,7 @@ bm@c8000 {
+ 				status = "okay";
+ 			};
+ 
+-			sdhci@d8000 {
++			mmc@d8000 {
+ 				broken-cd;
+ 				wp-inverted;
+ 				bus-width = <8>;
+diff --git a/arch/arm/boot/dts/marvell/armada-388-gp.dts b/arch/arm/boot/dts/marvell/armada-388-gp.dts
+index 1de0a172aa5f..94c7bb7f40d2 100644
+--- a/arch/arm/boot/dts/marvell/armada-388-gp.dts
++++ b/arch/arm/boot/dts/marvell/armada-388-gp.dts
+@@ -169,7 +169,7 @@ sata3: sata-port@1 {
+ 				};
+ 			};
+ 
+-			sdhci@d8000 {
++			mmc@d8000 {
+ 				pinctrl-names = "default";
+ 				pinctrl-0 = <&sdhci_pins>;
+ 				no-1-8-v;
+diff --git a/arch/arm/boot/dts/marvell/armada-388-helios4.dts b/arch/arm/boot/dts/marvell/armada-388-helios4.dts
+index 782688331801..a6baa9f66800 100644
+--- a/arch/arm/boot/dts/marvell/armada-388-helios4.dts
++++ b/arch/arm/boot/dts/marvell/armada-388-helios4.dts
+@@ -256,7 +256,7 @@ sata3: sata-port@1 {
+ 				};
+ 			};
+ 
+-			sdhci@d8000 {
++			mmc@d8000 {
+ 				bus-width = <4>;
+ 				cd-gpios = <&gpio0 20 GPIO_ACTIVE_LOW>;
+ 				no-1-8-v;
+diff --git a/arch/arm/boot/dts/marvell/armada-388-rd.dts b/arch/arm/boot/dts/marvell/armada-388-rd.dts
+index c0efafd45b33..d827543e9960 100644
+--- a/arch/arm/boot/dts/marvell/armada-388-rd.dts
++++ b/arch/arm/boot/dts/marvell/armada-388-rd.dts
+@@ -38,7 +38,7 @@ i2c@11000 {
+ 				clock-frequency = <100000>;
+ 			};
+ 
+-			sdhci@d8000 {
++			mmc@d8000 {
+ 				pinctrl-names = "default";
+ 				pinctrl-0 = <&sdhci_pins>;
+ 				broken-cd;
+diff --git a/arch/arm/boot/dts/marvell/armada-38x.dtsi b/arch/arm/boot/dts/marvell/armada-38x.dtsi
+index 0618779090d0..598022645dd2 100644
+--- a/arch/arm/boot/dts/marvell/armada-38x.dtsi
++++ b/arch/arm/boot/dts/marvell/armada-38x.dtsi
+@@ -619,7 +619,7 @@ nand_controller: nand-controller@d0000 {
+ 				status = "disabled";
+ 			};
+ 
+-			sdhci: sdhci@d8000 {
++			sdhci: mmc@d8000 {
+ 				compatible = "marvell,armada-380-sdhci";
+ 				reg-names = "sdhci", "mbus", "conf-sdio3";
+ 				reg = <0xd8000 0x1000>,
+-- 
+2.53.0
+
+
+--=-=-=
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+
+
+
+
+>    	from schema $id: http://devicetree.org/schemas/mmc/sdhci-pxa.yaml
+>    arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-=
+regs/audio-controller@e8000: failed to match any schema with compatible: ['=
+marvell,armada-380-audio']
+>    arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: usb3@f0000 (ma=
+rvell,armada-380-xhci): reg: [[983040, 16384], [999424, 16384]] is too long
+>    	from schema $id: http://devicetree.org/schemas/usb/generic-xhci.yaml
+>    arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: usb3@f8000 (ma=
+rvell,armada-380-xhci): reg: [[1015808, 16384], [1032192, 16384]] is too lo=
+ng
+>    	from schema $id: http://devicetree.org/schemas/usb/generic-xhci.yaml
+>    arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sa-sram0 (mmio=
+-sram): $nodename:0: 'sa-sram0' does not match '^sram(@.*)?'
+>    	from schema $id: http://devicetree.org/schemas/sram/sram.yaml
+>    arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sa-sram1 (mmio=
+-sram): $nodename:0: 'sa-sram1' does not match '^sram(@.*)?'
+>    	from schema $id: http://devicetree.org/schemas/sram/sram.yaml
+>
+> --=20
+> 0-DAY CI Kernel Test Service
+> https://github.com/intel/lkp-tests/wiki
+
+--=20
+Gr=C3=A9gory CLEMENT, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
+--=-=-=--
