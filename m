@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464562;
-	b=lU6jL+QtKcdaurGPfIr1nsUrR2my218SorCMOsEfFx70ImNfVe+hDL6V5kR8Tuz1nLHh
-	 kQvHcv+7GIL3wlYddCDFnOS2iQYSqoavrLt+msJA4gszAUk+dxHkHqHfrCr8Ur9ZPxice
-	 hyo9lnu09QkT9jHbCvsAw6V9I4l0aU7JBeKDFDFHmmjfE9IefagIHncLxtqTbrPQYUlQr
-	 v/euwRHorNiYRvlRvE4yOXlRbjrZ/r2Yt5rznC9aGQ4vGWMmQydjgj5Cw8JP/6uebtFEA
-	 tAwzAj2LyYlivdGQmYk1eqn6e8k0lT+bPwRZDRVr9x1JrgVlV05iHplm1oGMu0DbcWA==
+	t=1796464564;
+	b=SLqCnRTNNWXxrfjl8qLLwTzaGRyg+0dbgs5ftRCZA5vV+P8h3nWZNdLXhLQ80vBUrR9t
+	 2y1RRFtiY730q+a1JHTn0M056YHsxEQi1Hy58gD/sPzm/mYDvaoodKf8vAIPuUdkTOI8p
+	 CGTimKtkBbv1O87y9eQTxlPbHYLk/CBWTgfd1yHBspO04K+fhr7vRCGD6Tvz5ZMCFuuVk
+	 Po13DpiAoweZ43HEyKuR0TmM64hMy9pO5vFwPx0DtmB1gkbNAIb5fSGAQ/mI+bRRRHs87
+	 HWMXfW7q2A5HF/3AahHDqoTZnSCX14l8aFISgsnCOvq0NhCAbOf5uO/AJwmQ6s1i2aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464564;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=DHA1eGK2GOEsX6XJHm0Rd7tn89eWamEFM/Pzrn8Z4hw=;
-	b=x8YjhS8ixgLm5KXMFN5lU24c9P1l/LqJUW9eFY8A5LWxE7yziPw41XL7WlTZnMQYzJiI
-	 MV9S7oOCbSatSqWlEiGN4DhsE3i6e30JBStFfechtSJmDcVHPJJ1TiUrIB9X06TpMYQ+8
-	 35+XG708X9nzRtpnj57BR2IyTQhvnXNtyo4UXdkB2KgSSrf/hq4lcLzx8XncDOhu8iovP
-	 r9skMiju+n8tiYw8/JWP1mvx6a0IpT8GZnvAeyQ512DOlBp6PEHHjl33NTzN97v3pnlpf
-	 aR7DqeiBh10YtotvmnF7oJpNCNPuuQeBeYHKKjqjWjRTxwfVSzoOpsNLSZqhmPyBy5g==
+	bh=yyv7/iVhpC41rnJW13784hOJxgv47J1aNLy3+jK4EDo=;
+	b=Uj7HvG/QGb6FvUDbZcgdm5lJl6itJliGyJz0jkgZN4FiSc8jPi/39rpb0fQo04Xaz9AU
+	 zWwdxr8JJmY6gAOEpKqSwCQZGPVHZs5w2zh6Q9f0nck8J7kGtsdByYRJKnV7BvnzCOQrg
+	 VJfsyG7S4jgm5Afh0/eTVpBaFt87wSQKfDSUQ34S7gs+QlQrmSSBWKx+ZqszWg5i98hvO
+	 rfKR6xFCezeyCuXV93YyzC/JAniw43SBIrs1IJ/XNttM6vBf0iSpSQVponVtJ+R30TyFJ
+	 akN67zFYW/9iYEzK8nmcz6BlzxhfI/V53/AqCOI/wNIjluJzkyYlu0AJSX8VAP2+k2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Se9ofpjo;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JPBxveIL;
 	arc=none smtp.remote-ip=192.198.163.19
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50187606A681
-	for <oe-kbuild-all@lists.linux.dev>; Sat,  5 Dec 2026 09:56:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50187606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841E9606A33D
+	for <oe-kbuild-all@lists.linux.dev>; Sat,  5 Dec 2026 09:56:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 841E9606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Se9ofpjo
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JPBxveIL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796464562; x=1828000562;
+  t=1796464564; x=1828000564;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=DHA1eGK2GOEsX6XJHm0Rd7tn89eWamEFM/Pzrn8Z4hw=;
-  b=Se9ofpjoRjdj9KTJfQ8fHt8KV4KT8i3Lc5BeExa9C7IlJUPtiJUXxaS8
-   9uBIDTDyP+5nY1xO8bzIrlxd5JqGoC17m5EPQ8KzuXUIFCZCZnzPqPlQA
-   7Uc93ns3kEY74Wyk4xccGjCARQehnnutvtxl2Ym99rdN/GMdKsUnuim9Y
-   /tnxq1bZJJs3YHYIy1HfbMtp9iY9SbPIC/zJ9fcAT09J0J8xLlqhQMpot
-   ZpMn9gxhYij/DhnbY87tYHyOEd+41UWU/GDMocy2AIbf1CBNSPDBR+yUr
-   iirg/zBuMM9kNXMysQJ/j6bDnKPSlv1eMTDjF8NKLJM9cow1YSS714cdg
-   A==;
-X-CSE-ConnectionGUID: v6turND4Sxuw8jUj6mvGeg==
-X-CSE-MsgGUID: pecaBn0nQO632Xj1Ke3MMw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5457046"
+  bh=yyv7/iVhpC41rnJW13784hOJxgv47J1aNLy3+jK4EDo=;
+  b=JPBxveILNw3YvpHRiqYoYt9vyTsRliw0G/vSp2yTHO/HkEB9a0ErDQ3d
+   3ctbTDJPPicGcLKrb7dwA4Np3megGueYIBsT0npwefGt1LqJwIAuC1AIP
+   DBotAsHfKClgzlJPZ2+XwDDcejET252kZxHEBj9ZgDOh993IwZqoeivJ9
+   kwFV3e4ZriBIABulD7qQuojkeq92VAR5RFSEYLigiO5Lostyq389sUhJD
+   mdNMeOlnl413dSGuKJO/P5UTH2+Zf53UL/E2sRL2qaK8tDAQ4mWwgHh0y
+   u8rSCSZWFEwuoLoy6cFWqtSvDnl2+YjlIsZ7kSbI9s8WmYP40TIoG1jkF
+   w==;
+X-CSE-ConnectionGUID: mgw4sKmjT1Oma+l/Z0XnAQ==
+X-CSE-MsgGUID: BMohdfsJSnKuqNo6dt8hlA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5457052"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5457046"
+   d="scan'208";a="5457052"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
   by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:01 -0800
-X-CSE-ConnectionGUID: 2evZvCyiSw626mXqoOxB2w==
-X-CSE-MsgGUID: WHEbuce+TrqmQe0Unp7ZmQ==
+X-CSE-ConnectionGUID: bLqgJ70wT2+Vjis8wGOhJg==
+X-CSE-MsgGUID: bWo7RoraT/+sNcQu198bUg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14169171"
+   d="scan'208";a="14169147"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
   by orviesa006.jf.intel.com with ESMTP; 05 Dec 2026 01:56:00 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZmUm-00000001m1q-45kE;
+	id 1xZmUm-00000001m1T-2zgE;
 	Sat, 05 Dec 2026 09:55:56 +0000
-Date: Sat, 5 Dec 2026 17:55:31 +0800
+Date: Sat, 5 Dec 2026 17:55:11 +0800
 From: kernel test robot <lkp@intel.com>
-To: Jani Nikula <jani.nikula@intel.com>, intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: oe-kbuild-all@lists.linux.dev, jani.nikula@intel.com
-Subject: Re: [PATCH 4/8] drm/intel-display: introduce new kernel module for
- Intel display
-Message-ID: <20261205061118.wPbQLc5V-lkp@intel.com>
-References: <89d3ef4c53e7e69db6fc39f6a54631af4086c20b.1796304421.git.jani.nikula@intel.com>
+To: Mark Pearson <mpearson-lenovo@squebb.ca>
+Cc: oe-kbuild-all@lists.linux.dev, derekjohn.clark@gmail.com, i@rong.moe,
+	hansg@kernel.org, ilpo.jarvinen@linux.intel.com,
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 05/13] platform/x86: lenovo: tlmi: New tlmi driver for
+ common WMI implementation
+Message-ID: <20261205012559.FBN3JiSI-lkp@intel.com>
+References: <20261204022032.3074618-6-mpearson-lenovo@squebb.ca>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -85,103 +86,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <89d3ef4c53e7e69db6fc39f6a54631af4086c20b.1796304421.git.jani.nikula@intel.com>
+In-Reply-To: <20261204022032.3074618-6-mpearson-lenovo@squebb.ca>
 
-Hi Jani,
+Hi Mark,
 
 kernel test robot noticed the following build errors:
 
-[auto build test ERROR on 510efc2b4932f99250fd283990d633498e301ce2]
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc5 next-20261203]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jani-Nikula/drm-xe-Enable-unclaimed-register-detection-on-xe-for-pre-LNL/20261203-153053
-base:   510efc2b4932f99250fd283990d633498e301ce2
-patch link:    https://lore.kernel.org/r/89d3ef4c53e7e69db6fc39f6a54631af4086c20b.1796304421.git.jani.nikula%40intel.com
-patch subject: [PATCH 4/8] drm/intel-display: introduce new kernel module for Intel display
-config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261205/20261205061118.wPbQLc5V-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205061118.wPbQLc5V-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Mark-Pearson/platform-x86-lenovo-think-lmi-Convert-name-arrays-to-pointers/20261203-212010
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261204022032.3074618-6-mpearson-lenovo%40squebb.ca
+patch subject: [PATCH 05/13] platform/x86: lenovo: tlmi: New tlmi driver for common WMI implementation
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261205/20261205012559.FBN3JiSI-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205012559.FBN3JiSI-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261205061118.wPbQLc5V-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261205012559.FBN3JiSI-lkp@intel.com/
 
-All error/warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
-   drivers/gpu/drm/i915/display/intel_rom.c: In function 'pci_free':
-   drivers/gpu/drm/i915/display/intel_rom.c:88:9: error: implicit declaration of function 'pci_unmap_rom' [-Werror=implicit-function-declaration]
-      88 |         pci_unmap_rom(rom->pdev, rom->oprom);
-         |         ^~~~~~~~~~~~~
-   drivers/gpu/drm/i915/display/intel_rom.c: In function 'intel_rom_pci':
-   drivers/gpu/drm/i915/display/intel_rom.c:101:22: error: implicit declaration of function 'pci_map_rom'; did you mean 'pcie_caps_reg'? [-Werror=implicit-function-declaration]
-     101 |         rom->oprom = pci_map_rom(rom->pdev, &rom->size);
-         |                      ^~~~~~~~~~~
-         |                      pcie_caps_reg
->> drivers/gpu/drm/i915/display/intel_rom.c:101:20: warning: assignment to 'void *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
-     101 |         rom->oprom = pci_map_rom(rom->pdev, &rom->size);
-         |                    ^
-   cc1: some warnings being treated as errors
---
-   drivers/gpu/drm/i915/display/intel_display_device.c: In function 'probe_gmdid_display':
->> drivers/gpu/drm/i915/display/intel_display_device.c:1534:16: error: implicit declaration of function 'pci_iomap_range'; did you mean 'pcim_iomap_range'? [-Werror=implicit-function-declaration]
-    1534 |         addr = pci_iomap_range(pdev, 0, intel_reg_offset(GMD_ID_DISPLAY), sizeof(u32));
-         |                ^~~~~~~~~~~~~~~
-         |                pcim_iomap_range
->> drivers/gpu/drm/i915/display/intel_display_device.c:1534:14: warning: assignment to 'void *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
-    1534 |         addr = pci_iomap_range(pdev, 0, intel_reg_offset(GMD_ID_DISPLAY), sizeof(u32));
-         |              ^
->> drivers/gpu/drm/i915/display/intel_display_device.c:1542:9: error: implicit declaration of function 'pci_iounmap'; did you mean 'pcim_iounmap'? [-Werror=implicit-function-declaration]
-    1542 |         pci_iounmap(pdev, addr);
-         |         ^~~~~~~~~~~
-         |         pcim_iounmap
-   cc1: some warnings being treated as errors
+   drivers/platform/x86/lenovo/tlmi-config.c: In function 'tlmi_config_probe':
+>> drivers/platform/x86/lenovo/tlmi-config.c:73:73: error: implicit declaration of function 'MKDEV' [-Wimplicit-function-declaration]
+      73 |         td->class_dev = device_create(&firmware_attributes_class, NULL, MKDEV(0, 0),
+         |                                                                         ^~~~~
 
 
-vim +1534 drivers/gpu/drm/i915/display/intel_display_device.c
+vim +/MKDEV +73 drivers/platform/x86/lenovo/tlmi-config.c
 
-69d439818fe501e Matt Roper  2023-05-23  1524  
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1525  static const struct intel_display_device_info *
-1a6330df069f90b Jani Nikula 2024-11-11  1526  probe_gmdid_display(struct intel_display *display, struct intel_display_ip_ver *ip_ver)
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1527  {
-1a6330df069f90b Jani Nikula 2024-11-11  1528  	struct pci_dev *pdev = to_pci_dev(display->drm->dev);
-fdf531b80345aa0 Jani Nikula 2024-05-22  1529  	struct intel_display_ip_ver gmd_id;
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1530  	void __iomem *addr;
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1531  	u32 val;
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1532  	int i;
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1533  
-d1dc0c08e251728 Jani Nikula 2026-05-05 @1534  	addr = pci_iomap_range(pdev, 0, intel_reg_offset(GMD_ID_DISPLAY), sizeof(u32));
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1535  	if (!addr) {
-1a6330df069f90b Jani Nikula 2024-11-11  1536  		drm_err(display->drm,
-1a6330df069f90b Jani Nikula 2024-11-11  1537  			"Cannot map MMIO BAR to read display GMD_ID\n");
-ae6daede02d2a31 Jani Nikula 2024-05-22  1538  		return NULL;
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1539  	}
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1540  
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1541  	val = ioread32(addr);
-12e6f6dc78e4f4a Matt Roper  2023-05-23 @1542  	pci_iounmap(pdev, addr);
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1543  
-bf9e1bdaf125f8a Jani Nikula 2023-08-04  1544  	if (val == 0) {
-1a6330df069f90b Jani Nikula 2024-11-11  1545  		drm_dbg_kms(display->drm, "Device doesn't have display\n");
-ae6daede02d2a31 Jani Nikula 2024-05-22  1546  		return NULL;
-bf9e1bdaf125f8a Jani Nikula 2023-08-04  1547  	}
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1548  
-08b970ab01c94e9 Uma Shankar 2026-02-05  1549  	gmd_id.ver = REG_FIELD_GET(GMD_ID_DISPLAY_ARCH_MASK, val);
-08b970ab01c94e9 Uma Shankar 2026-02-05  1550  	gmd_id.rel = REG_FIELD_GET(GMD_ID_DISPLAY_RELEASE_MASK, val);
-08b970ab01c94e9 Uma Shankar 2026-02-05  1551  	gmd_id.step = REG_FIELD_GET(GMD_ID_DISPLAY_STEP, val);
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1552  
-fdf531b80345aa0 Jani Nikula 2024-05-22  1553  	for (i = 0; i < ARRAY_SIZE(gmdid_display_map); i++) {
-fdf531b80345aa0 Jani Nikula 2024-05-22  1554  		if (gmd_id.ver == gmdid_display_map[i].ver &&
-fdf531b80345aa0 Jani Nikula 2024-05-22  1555  		    gmd_id.rel == gmdid_display_map[i].rel) {
-fdf531b80345aa0 Jani Nikula 2024-05-22  1556  			*ip_ver = gmd_id;
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1557  			return gmdid_display_map[i].display;
-fdf531b80345aa0 Jani Nikula 2024-05-22  1558  		}
-fdf531b80345aa0 Jani Nikula 2024-05-22  1559  	}
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1560  
-1a6330df069f90b Jani Nikula 2024-11-11  1561  	drm_err(display->drm,
-1a6330df069f90b Jani Nikula 2024-11-11  1562  		"Unrecognized display IP version %d.%02d; disabling display.\n",
-fdf531b80345aa0 Jani Nikula 2024-05-22  1563  		gmd_id.ver, gmd_id.rel);
-ae6daede02d2a31 Jani Nikula 2024-05-22  1564  	return NULL;
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1565  }
-12e6f6dc78e4f4a Matt Roper  2023-05-23  1566  
+    52	
+    53	static int tlmi_config_probe(struct wmi_device *wdev, const void *context)
+    54	{
+    55		struct component_match *match = NULL;
+    56		guid_t tlmi_attr_guid;
+    57		struct think_lmi *td;
+    58		int ret;
+    59	
+    60		guid_parse(TLMI_ATTRIBUTE_GUID, &tlmi_attr_guid);
+    61	
+    62		/* At minimum need to support BIOS settings */
+    63		if (!wmidev_exists(&tlmi_attr_guid))
+    64			return -EOPNOTSUPP;
+    65	
+    66		td = devm_kzalloc(&wdev->dev, sizeof(struct think_lmi), GFP_KERNEL);
+    67		if (!td)
+    68			return -ENOMEM;
+    69	
+    70		td->config_wdev = wdev;
+    71		dev_set_drvdata(&wdev->dev, td);
+    72	
+  > 73		td->class_dev = device_create(&firmware_attributes_class, NULL, MKDEV(0, 0),
+    74					      NULL, "%s", "tlmi");
+    75		if (IS_ERR(td->class_dev))
+    76			return PTR_ERR(td->class_dev);
+    77		dev_set_drvdata(td->class_dev, td);
+    78	
+    79		/* Register the other components */
+    80		tlmi_attr_match_add(&wdev->dev, &match);
+    81	
+    82		ret = component_master_add_with_match(&wdev->dev, &aggregate_ops, match);
+    83		if (ret)
+    84			device_unregister(td->class_dev);
+    85	
+    86		return ret;
+    87	}
+    88	
 
 -- 
 0-DAY CI Kernel Test Service
