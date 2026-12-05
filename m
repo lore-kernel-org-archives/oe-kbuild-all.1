@@ -1,89 +1,94 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796464568;
-	b=YEAxhLLKQpvkTydA4sNnW3TpjZ0GdAGQEtsShr3U4EucSgg2lpPeqbmc9+XczCs1gh1O
-	 JjPhe+vDNA/Lwtev0dZohT50VDMj40Pe5KHRgCerIbH4Dbd3E8OltLTM8g/oBPrVXH7KH
-	 r7VIiCNqJ1+VAXvqegpqHQsOfeU768SnoQMaECTFovvzhPrRxy4HjDtSI6MMwQ8NHS5s1
-	 Pvftov9iePfS94iZmCFp3Wn0ZShUKZa2siOZ+XTLWetRLfpbFI2K72eGSgWBzDEWEYM+c
-	 xl5UTuAoOGY04nXtRqYFtdO9Tmeu/PUnIi0ImOz4H3eGDUOSopy7vacESV/ChA647ig==
+	b=P2tVoFuyTZRudNPhTaq6YpzD2Du8ELNSCgaof2X03gytTgNgRvgdF4oLacOdiYj1cryM
+	 YGWYEFAhvjiw3zP3eibxMn/Fe8l2VOhpM1KkEnC4w230bwk0v4vgKAl1TM48FNFOcolOZ
+	 u7phcn6+DsreALsxLDdKSE0NdXLW6S/5VNZOIoXRseGhDUciCCE4iRNo26gDQdZIJ8dlI
+	 qHqxs6nI8ggDZuBB3G0CmMeDebyN6u1hk8gFMa+uTRPUycd5Qf+Sa6OW8lD0b8u9MSfFs
+	 9av/dby+IdO9UWjBeS0HhWIX0xnb+ajn+lVKHvRMGW/iPWEX8KK/oyYABZkRY+6qcpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796464568;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=GRRf2zz0OjAlwAAuUN/GzEHzgW3zwSrn1DNkcKQwxcg=;
-	b=xloZ9+m4Kfe6s+MwwHBSX78arJoMT3VohvZllZLE7Ntop3qYbW8UCZ5lzAAwmE0sKTYI
-	 jXoyD5wkVV7DhZzHXsNyLtm/RFsP+G7tDKfJu3qPYnARUW9OIpbFhCXQrQtj1wd8PdvAm
-	 4Xv56jJJbGeUlyU2lOgAHHNO1XZ1C85zjz7esTr1Qi7WsNSUrx5D7MLtgRqB7szs/3oVx
-	 nxp1ErbIe7uoZqfe3JCDfVqWsVoXYbFba0vo27sw5Ik+14D6O15kHpqoOWwR2jkrfm1tE
-	 PAN0Vtu4OSAeybpqRZ5I26enrmRG583qQ1wA9hVxX3qX8qVQ75g/aDuzZKDFDvZcuXA==
+	 Content-Disposition:In-Reply-To;
+	bh=BHfVT3KJdBUbozOlAjJKppfBN+OzFpUP6JnOAKqZTl8=;
+	b=ZRXjDiVuP1blnyvzPA/VPzTaFDxyyOV7pCxuVnYN/F0O3uwEk0m0QMBc11bhOfZk0nBH
+	 LjhwPLCFonx9dL243gu215Ur3WFcDQojcovry0uI9NyWPwKvwKJ+DU9S2/nCuGv4Deuas
+	 55mx9LDP2WcqFsewP4XydH/SOWdJafQXZjilxtKZdutt0ehkaRPXvnF2weBxQn9ZwY/cH
+	 80f+qEzx1ioXY73wPxVeRqkVWjbko7t6WvvpWYYTs0gOPW7/LjZscH4tQpcwtz4FWQPfc
+	 IkJs1gY++DJdBUiNEVtETJOnMiMFqaLYvhiRky8UKxHTalIcDZLnK9nL/VrjwaDRhfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oEbOtVJR;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JO1duPUr;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A540F60A3832
-	for <oe-kbuild-all@lists.linux.dev>; Sat,  5 Dec 2026 09:56:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A540F60A3832
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B0360A3831;
+	Sat,  5 Dec 2026 09:56:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B0360A3831
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oEbOtVJR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JO1duPUr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796464568; x=1828000568;
   h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=GRRf2zz0OjAlwAAuUN/GzEHzgW3zwSrn1DNkcKQwxcg=;
-  b=oEbOtVJRZn6EpRMDAPGX6+stVZnpoiQ5isE6nGGordlk22+T34YpNLbx
-   1XxwjOs5IFyQY51lpERuHEZraDZnEDbshOBKq69q/XLVGeG0Pvkx9L8c+
-   /0C0HahvTmQx9nzROob1pgoy9snXHNduGOWcRmVhFrIZNbhedSzs3X/WQ
-   g8R7/hCP1xFqvwBG3yMKdOeKHyBO7FFbcdReBUme4bDwOPv/FfRb324KC
-   ICRwj5OsM2RVrqYpjlhmff1VhHrMeYQSXRryS6Rr9/JQStU3Gw4KLFszy
-   SiW1ceNhORT+b1Q9sCHRagXuRnFgylRBkgqc5JiozIuDyS8niueRhf62G
-   g==;
-X-CSE-ConnectionGUID: 4oez1OOSR6+pJ7lsvg1VmQ==
-X-CSE-MsgGUID: WAyOcgAxQqy0Rn9jFpyemw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442150"
+   mime-version:in-reply-to;
+  bh=BHfVT3KJdBUbozOlAjJKppfBN+OzFpUP6JnOAKqZTl8=;
+  b=JO1duPUr8EnSeCHYX58+y95EwTg2K7mAi9XLCj8U8EBwZ+FrlZETfNe7
+   E+makMB5OIMdf1P5S/ZTV3ewvX1whujnOZ5NGi5PqWc/+qeE/cfV/qWZ1
+   tBtD/4eaPPcGbWOwBv7kJIHE9vHh5YBX5uArtcvcrOoazVTpSShZwXYZV
+   ujhKlT61ykqXL1M/AL5k8TQrtt2OsYOCCub2qg33ZNoOzPVLzAzFflLf/
+   6sNkFtqY2JG/DX1Ho1tEwovP54mvOMeB9VPaDgRQ4fuflaf8vbwVIJwhU
+   V37ISd/lyLK29WhP80jclys92pR4o7fULk4WGf3+OzoabprTPAXiDzgPJ
+   w==;
+X-CSE-ConnectionGUID: DpGxZwgYSkGGhTB7FL0XCA==
+X-CSE-MsgGUID: E15BcUs/QomngVZCJkTpVQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442160"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5442150"
+   d="scan'208";a="5442160"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
   by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:04 -0800
-X-CSE-ConnectionGUID: HPL8xXAjSXmtiJc9oUDJfw==
-X-CSE-MsgGUID: vMJzPP4ARTSl7JhHN+Nv2Q==
+X-CSE-ConnectionGUID: wW1S6GZvSiS9zFrf+NQ8mA==
+X-CSE-MsgGUID: YLcxHa/0SN6MfAMRl+0FNA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14292205"
+   d="scan'208";a="14292196"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
   by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:56:00 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZmUn-00000001m2e-1KQ4;
+	id 1xZmUn-00000001m2M-0mst;
 	Sat, 05 Dec 2026 09:55:57 +0000
-Date: Sat, 5 Dec 2026 17:55:21 +0800
+Date: Sat, 5 Dec 2026 17:55:26 +0800
 From: kernel test robot <lkp@intel.com>
-To: =?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Darren Hart <dvhart@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>, Arnd Bergmann <arnd@arndb.de>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Waiman Long <longman@redhat.com>,
-	Ryan Houdek <Sonicadvance1@gmail.com>,
-	Florian Weimer <fweimer@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-api@vger.kernel.org,
-	kernel-dev@igalia.com, libc-coord@lists.openwall.com,
-	=?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>
-Subject: Re: [PATCH v9 11/14] futex: Wire up set_robust_list2 syscall
-Message-ID: <20261205043229.GW1ixpGT-lkp@intel.com>
-References: <20261204-tonyk-robust_futex-v9-11-743d68d488b5@igalia.com>
+To: Robert Mader <robert.mader@collabora.com>,
+	dri-devel@lists.freedesktop.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Pekka Paalanen <pekka.paalanen@collabora.com>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Melissa Wen <mwen@igalia.com>,
+	Sebastian Wick <sebastian.wick@redhat.com>,
+	Robert Mader <robert.mader@collabora.com>,
+	Louis Chauvet <louis.chauvet@bootlin.com>,
+	Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Oarora Etimis <oaroraetimis@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Leandro Ribeiro <leandro.ribeiro@collabora.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 4/4] drm/vkms: Add support for
+ DRM_COLOROP_1D_CURVE_GAMMA24
+Message-ID: <20261205052018.UwTod31F-lkp@intel.com>
+References: <20261204145427.221618-5-robert.mader@collabora.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -93,138 +98,152 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204-tonyk-robust_futex-v9-11-743d68d488b5@igalia.com>
+In-Reply-To: <20261204145427.221618-5-robert.mader@collabora.com>
 
-Hi André,
+Hi Robert,
 
 kernel test robot noticed the following build errors:
 
-[auto build test ERROR on 39cc4e512ebcd2a6d106d710285040a4e43c2dd9]
+[auto build test ERROR on drm-misc/drm-misc-next]
+[also build test ERROR on drm/drm-next drm-tip/drm-tip next-20261203]
+[cannot apply to linus/master v7.4-rc5]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Andr-Almeida/futex-Use-explicit-sizes-for-compat_robust_list-structs/20261204-131517
-base:   39cc4e512ebcd2a6d106d710285040a4e43c2dd9
-patch link:    https://lore.kernel.org/r/20261204-tonyk-robust_futex-v9-11-743d68d488b5%40igalia.com
-patch subject: [PATCH v9 11/14] futex: Wire up set_robust_list2 syscall
-config: nios2-allnoconfig (https://download.01.org/0day-ci/archive/20261205/20261205043229.GW1ixpGT-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205043229.GW1ixpGT-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Robert-Mader/drm-vkms-Fix-inverse-lut-naming-scheme-in-script/20261204-155340
+base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+patch link:    https://lore.kernel.org/r/20261204145427.221618-5-robert.mader%40collabora.com
+patch subject: [PATCH v2 4/4] drm/vkms: Add support for DRM_COLOROP_1D_CURVE_GAMMA24
+config: powerpc64-randconfig-1001-20261205 (https://download.01.org/0day-ci/archive/20261205/20261205052018.UwTod31F-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205052018.UwTod31F-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261205043229.GW1ixpGT-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261205052018.UwTod31F-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:465:1: note: in expansion of macro '__SYSCALL'
-     465 | __SYSCALL(464, sys_getxattrat)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: warning: initialized field overwritten [-Woverride-init]
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:466:1: note: in expansion of macro '__SYSCALL'
-     466 | __SYSCALL(465, sys_listxattrat)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: note: (near initialization for 'sys_call_table[465]')
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:466:1: note: in expansion of macro '__SYSCALL'
-     466 | __SYSCALL(465, sys_listxattrat)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: warning: initialized field overwritten [-Woverride-init]
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:467:1: note: in expansion of macro '__SYSCALL'
-     467 | __SYSCALL(466, sys_removexattrat)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: note: (near initialization for 'sys_call_table[466]')
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:467:1: note: in expansion of macro '__SYSCALL'
-     467 | __SYSCALL(466, sys_removexattrat)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: warning: initialized field overwritten [-Woverride-init]
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:468:1: note: in expansion of macro '__SYSCALL'
-     468 | __SYSCALL(467, sys_open_tree_attr)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: note: (near initialization for 'sys_call_table[467]')
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:468:1: note: in expansion of macro '__SYSCALL'
-     468 | __SYSCALL(467, sys_open_tree_attr)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: warning: initialized field overwritten [-Woverride-init]
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:469:1: note: in expansion of macro '__SYSCALL'
-     469 | __SYSCALL(468, sys_file_getattr)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: note: (near initialization for 'sys_call_table[468]')
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:469:1: note: in expansion of macro '__SYSCALL'
-     469 | __SYSCALL(468, sys_file_getattr)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: warning: initialized field overwritten [-Woverride-init]
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:470:1: note: in expansion of macro '__SYSCALL'
-     470 | __SYSCALL(469, sys_file_setattr)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: note: (near initialization for 'sys_call_table[469]')
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:470:1: note: in expansion of macro '__SYSCALL'
-     470 | __SYSCALL(469, sys_file_setattr)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: warning: initialized field overwritten [-Woverride-init]
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:471:1: note: in expansion of macro '__SYSCALL'
-     471 | __SYSCALL(470, sys_listns)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: note: (near initialization for 'sys_call_table[470]')
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:471:1: note: in expansion of macro '__SYSCALL'
-     471 | __SYSCALL(470, sys_listns)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: warning: initialized field overwritten [-Woverride-init]
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:472:1: note: in expansion of macro '__SYSCALL'
-     472 | __SYSCALL(471, sys_rseq_slice_yield)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: note: (near initialization for 'sys_call_table[471]')
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:472:1: note: in expansion of macro '__SYSCALL'
-     472 | __SYSCALL(471, sys_rseq_slice_yield)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: warning: initialized field overwritten [-Woverride-init]
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:473:1: note: in expansion of macro '__SYSCALL'
-     473 | __SYSCALL(472, sys_fchroot)
-         | ^~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:36: note: (near initialization for 'sys_call_table[472]')
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                    ^
-   ./arch/nios2/include/generated/asm/syscall_table_32.h:473:1: note: in expansion of macro '__SYSCALL'
-     473 | __SYSCALL(472, sys_fchroot)
-         | ^~~~~~~~~
->> ./arch/nios2/include/generated/asm/syscall_table_32.h:474:16: error: 'sys_set_robust_list2' undeclared here (not in a function); did you mean 'sys_set_robust_list'?
-     474 | __SYSCALL(473, sys_set_robust_list2)
-         |                ^~~~~~~~~~~~~~~~~~~~
-   arch/nios2/kernel/syscall_table.c:12:37: note: in definition of macro '__SYSCALL'
-      12 | #define __SYSCALL(nr, call) [nr] = (call),
-         |                                     ^~~~
+>> drivers/gpu/drm/vkms/vkms_composer.c:280:8: error: use of undeclared identifier 'DRM_COLOROP_1D_CURVE_GAMMA24'; did you mean 'DRM_COLOROP_1D_CURVE_GAMMA22'?
+     280 |                 case DRM_COLOROP_1D_CURVE_GAMMA24:
+         |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         |                      DRM_COLOROP_1D_CURVE_GAMMA22
+   include/drm/drm_colorop.h:119:2: note: 'DRM_COLOROP_1D_CURVE_GAMMA22' declared here
+     119 |         DRM_COLOROP_1D_CURVE_GAMMA22,
+         |         ^
+>> drivers/gpu/drm/vkms/vkms_composer.c:285:8: error: use of undeclared identifier 'DRM_COLOROP_1D_CURVE_GAMMA24_INV'; did you mean 'DRM_COLOROP_1D_CURVE_GAMMA22_INV'?
+     285 |                 case DRM_COLOROP_1D_CURVE_GAMMA24_INV:
+         |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         |                      DRM_COLOROP_1D_CURVE_GAMMA22_INV
+   include/drm/drm_colorop.h:128:2: note: 'DRM_COLOROP_1D_CURVE_GAMMA22_INV' declared here
+     128 |         DRM_COLOROP_1D_CURVE_GAMMA22_INV,
+         |         ^
+>> drivers/gpu/drm/vkms/vkms_composer.c:280:8: error: duplicate case value 'DRM_COLOROP_1D_CURVE_GAMMA22'
+     280 |                 case DRM_COLOROP_1D_CURVE_GAMMA24:
+         |                      ^
+   drivers/gpu/drm/vkms/vkms_composer.c:267:8: note: previous case defined here
+     267 |                 case DRM_COLOROP_1D_CURVE_GAMMA22:
+         |                      ^
+>> drivers/gpu/drm/vkms/vkms_composer.c:285:8: error: duplicate case value 'DRM_COLOROP_1D_CURVE_GAMMA22_INV'
+     285 |                 case DRM_COLOROP_1D_CURVE_GAMMA24_INV:
+         |                      ^
+   drivers/gpu/drm/vkms/vkms_composer.c:272:8: note: previous case defined here
+     272 |                 case DRM_COLOROP_1D_CURVE_GAMMA22_INV:
+         |                      ^
+   4 errors generated.
+--
+>> drivers/gpu/drm/vkms/vkms_colorop.c:16:6: error: use of undeclared identifier 'DRM_COLOROP_1D_CURVE_GAMMA24'; did you mean 'DRM_COLOROP_1D_CURVE_GAMMA22'?
+      16 |         BIT(DRM_COLOROP_1D_CURVE_GAMMA24) |
+         |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         |             DRM_COLOROP_1D_CURVE_GAMMA22
+   include/vdso/bits.h:7:30: note: expanded from macro 'BIT'
+       7 | #define BIT(nr)                 (UL(1) << (nr))
+         |                                            ^
+   include/drm/drm_colorop.h:119:2: note: 'DRM_COLOROP_1D_CURVE_GAMMA22' declared here
+     119 |         DRM_COLOROP_1D_CURVE_GAMMA22,
+         |         ^
+>> drivers/gpu/drm/vkms/vkms_colorop.c:17:6: error: use of undeclared identifier 'DRM_COLOROP_1D_CURVE_GAMMA24_INV'; did you mean 'DRM_COLOROP_1D_CURVE_GAMMA22_INV'?
+      17 |         BIT(DRM_COLOROP_1D_CURVE_GAMMA24_INV);
+         |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         |             DRM_COLOROP_1D_CURVE_GAMMA22_INV
+   include/vdso/bits.h:7:30: note: expanded from macro 'BIT'
+       7 | #define BIT(nr)                 (UL(1) << (nr))
+         |                                            ^
+   include/drm/drm_colorop.h:128:2: note: 'DRM_COLOROP_1D_CURVE_GAMMA22_INV' declared here
+     128 |         DRM_COLOROP_1D_CURVE_GAMMA22_INV,
+         |         ^
+   2 errors generated.
+
+
+vim +280 drivers/gpu/drm/vkms/vkms_composer.c
+
+   249	
+   250	static void apply_colorop(struct pixel_argb_s32 *pixel, struct drm_colorop *colorop)
+   251	{
+   252		struct drm_colorop_state *colorop_state = colorop->state;
+   253		struct drm_device *dev = colorop->dev;
+   254	
+   255		if (colorop->type == DRM_COLOROP_1D_CURVE) {
+   256			switch (colorop_state->curve_1d_type) {
+   257			case DRM_COLOROP_1D_CURVE_SRGB_INV_EOTF:
+   258				pixel->r = apply_lut_to_channel_value(&srgb_inv_eotf, pixel->r, LUT_RED);
+   259				pixel->g = apply_lut_to_channel_value(&srgb_inv_eotf, pixel->g, LUT_GREEN);
+   260				pixel->b = apply_lut_to_channel_value(&srgb_inv_eotf, pixel->b, LUT_BLUE);
+   261				break;
+   262			case DRM_COLOROP_1D_CURVE_SRGB_EOTF:
+   263				pixel->r = apply_lut_to_channel_value(&srgb_eotf, pixel->r, LUT_RED);
+   264				pixel->g = apply_lut_to_channel_value(&srgb_eotf, pixel->g, LUT_GREEN);
+   265				pixel->b = apply_lut_to_channel_value(&srgb_eotf, pixel->b, LUT_BLUE);
+   266				break;
+   267			case DRM_COLOROP_1D_CURVE_GAMMA22:
+   268				pixel->r = apply_lut_to_channel_value(&gamma22_eotf, pixel->r, LUT_RED);
+   269				pixel->g = apply_lut_to_channel_value(&gamma22_eotf, pixel->g, LUT_GREEN);
+   270				pixel->b = apply_lut_to_channel_value(&gamma22_eotf, pixel->b, LUT_BLUE);
+   271				break;
+   272			case DRM_COLOROP_1D_CURVE_GAMMA22_INV:
+   273				pixel->r = apply_lut_to_channel_value(&gamma22_inv_eotf, pixel->r,
+   274								      LUT_RED);
+   275				pixel->g = apply_lut_to_channel_value(&gamma22_inv_eotf, pixel->g,
+   276								      LUT_GREEN);
+   277				pixel->b = apply_lut_to_channel_value(&gamma22_inv_eotf, pixel->b,
+   278								      LUT_BLUE);
+   279				break;
+ > 280			case DRM_COLOROP_1D_CURVE_GAMMA24:
+   281				pixel->r = apply_lut_to_channel_value(&gamma24_eotf, pixel->r, LUT_RED);
+   282				pixel->g = apply_lut_to_channel_value(&gamma24_eotf, pixel->g, LUT_GREEN);
+   283				pixel->b = apply_lut_to_channel_value(&gamma24_eotf, pixel->b, LUT_BLUE);
+   284				break;
+ > 285			case DRM_COLOROP_1D_CURVE_GAMMA24_INV:
+   286				pixel->r = apply_lut_to_channel_value(&gamma24_inv_eotf, pixel->r,
+   287								      LUT_RED);
+   288				pixel->g = apply_lut_to_channel_value(&gamma24_inv_eotf, pixel->g,
+   289								      LUT_GREEN);
+   290				pixel->b = apply_lut_to_channel_value(&gamma24_inv_eotf, pixel->b,
+   291								      LUT_BLUE);
+   292				break;
+   293			default:
+   294				drm_WARN_ONCE(dev, true,
+   295					      "unknown colorop 1D curve type %d\n",
+   296					      colorop_state->curve_1d_type);
+   297				break;
+   298			}
+   299		} else if (colorop->type == DRM_COLOROP_CTM_3X4) {
+   300			if (colorop_state->data)
+   301				apply_3x4_matrix(pixel,
+   302						 (struct drm_color_ctm_3x4 *)colorop_state->data->data);
+   303		} else if (colorop->type == DRM_COLOROP_FIXED_MATRIX) {
+   304			/*
+   305			 * Fixed Matrix is a no-op here. YUV-to-RGB conversion
+   306			 * is handled at format read time via the
+   307			 * conversion_matrix set in vkms_plane_atomic_update().
+   308			 */
+   309		}
+   310	}
+   311	
 
 -- 
 0-DAY CI Kernel Test Service
