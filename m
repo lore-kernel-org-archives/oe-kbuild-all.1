@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796464566;
-	b=FTmZdvNDnTzA/p9elZAksVieOFZG/XWHZAzN2tbAijvEsvssb1Ug7VaXJSQf4DgEUAuF
-	 z9xonaBtMRqAHqPtE5vOgLJ9cnw/q2oJ0aZ2JdpBTv+EBc5GoLfwGHwFoUYY8Ki5P+nPw
-	 1eI3ALW5br1co3z3ABCQxSnGFQ7XuTbYUDilLnzMA+NDT43cf8A43O604WvbmeKP24OEC
-	 XrM7wJlyuR+vc/1g3lMEtTelPM/BT8VARd9FCSL2klU44TBHtI/EODyUuDJqcV5DTeYnJ
-	 1npOz/vBAtc4tgy4NmbGt6oCr4d5t6vt7LrGPFCq+G1HwPxQpiH6vUjaFwgMUkdCHdw==
+	b=TKuIjuOTa0S5FNIXOsXNCk1kP7cwAt4MrN3Rnts4qUfS+OzxdrmMkm9H4yYoDjOd7aBc
+	 FJEzUfCLvcEqQUddWjF4wNVoReO0O/Pi84CiYyw2KWoOhN3iEY6yX18dvw4RKuwrXZqur
+	 +m3UD58V2owcVnXSWRZkvMDjo79D3W6+xS00k54E1nCq8y9ANN9rNkgAFztii+wRUTneG
+	 astFo4S/S8vY5WNu1oma6ErWyDBaDWSk0+CnkERVJ0lB+xhL4FNZbKnfNq/zw0Gu5oI3Y
+	 O1uwFP02PdViAQdiE6LTfUvxeO0wZwacKJ+bU8r3cY7U+mZLiHtBasLb88Y8wC1pC5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796464566;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,70 +13,69 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=vfBSzrlt1G/X+DWmfIRmR8kCK1+r/jvmUZU3kuKa9r8=;
-	b=k4tBnyu6PtWYaD2TuuF+ylmkGshzf9wOPN1mJs2Ek30lBE1eTeha1cnHwJdvyjujtk0h
-	 GrGNRR+aKzq+N6sJNsCJgSK6nBYQJvcZKoE9ULjHL9yRAvRKTu/6y+d/ABcyXYuNnSZPX
-	 Jtic2NR48UUxGJ3q+qBAUpoSYbYKtOJZ2qg9MzEOpElV8BhrKTVHdUrIvl40uE/GE6WHe
-	 p68A+2Lv3xBDukS4HL269coE4qCaBpDP0+P45KM4tvNLvPImvo3dzQxR1eigYV6jMK4Tn
-	 DLeNxVQ42AhJIg8pJdpO8pXs9lZHEinM74LqdjczP1RpMsSjphZIojhGdN/dnwznFpw==
+	bh=nU/Dkswk/JhW6PgVXpwl2rHTNozfJWJYMJLhHVoDizY=;
+	b=uAHB5z9H6ND4JJjU3AGiTTERqp45PiQ0AbnKrkTKNBREXZjOPbdQ9Lz5uPknuMW58xIN
+	 xA9Y/gSPosAK8nFe0lFe227V0o6n1yZkn+jYtgyBWlBdyFzYPabCCGuvmM1xus5/MpFbm
+	 JAG9JiMdozWzX0OOA6BDmqUOemFzjjk9ITAGfYR616weZ5lKH4DJeEbV/NiilgeyWSBTi
+	 aBJJTJ0MEpgAK31t1bVdZbVzDFQvtzJkiikdeDAQgcvY0FZnLBMcVrmGaA6FiBOmJKh/V
+	 SisT3OMT6hmZtM51c2J8k/Iddifliwm+e5XAYJ+Cfz3FPOSLKWtoX/d5WosMNydmOzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XG+C4qPb;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YXvSAfUm;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3043960A2639
-	for <oe-kbuild-all@lists.linux.dev>; Sat,  5 Dec 2026 09:56:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3043960A2639
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E50060A3804;
+	Sat,  5 Dec 2026 09:56:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E50060A3804
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XG+C4qPb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YXvSAfUm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796464566; x=1828000566;
+  t=1796464567; x=1828000567;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=vfBSzrlt1G/X+DWmfIRmR8kCK1+r/jvmUZU3kuKa9r8=;
-  b=XG+C4qPb2C83AsRNqa+BrkNJDHeCe3bmCrDHck6gn82/9HxJyoxIacpS
-   TeNbeBsluf9CfWWT0H7D/ZJnwh0xhRiO/vd0vxbQtpQlbJMEh2f57YpMb
-   qMixQA1Cp1yIQE7tnl7ZUGvKGyWH5RKAqUubZnj53aed3evrqIbMASS07
-   jpl11say+Il6F8xGxcX3tUXeImQ1FalantahIXNKDniFjzQ5ybnYD/ps4
-   xMQmFlC+PfpWnuyaGe5E2i1fs4NYUNKTVlh7fLU4/MXgB5Wo/egjYaeuA
-   62HqNBlv8FmTiOARrQUCFYk3YFyBn81/8zm2IOuXkmRbpWKJ0OjTXf9/y
-   g==;
-X-CSE-ConnectionGUID: SB+0lwzoRuWSYqxgFcUQsg==
-X-CSE-MsgGUID: 4pyvZilmTNCXNKjNIvXHTQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442075"
+  bh=nU/Dkswk/JhW6PgVXpwl2rHTNozfJWJYMJLhHVoDizY=;
+  b=YXvSAfUmWN84FNeosZhzLCW6Kp5ng795Zq4+Piaksl2JjNB+YEXe1olO
+   MVrtaRijlb3XPZk/AeAXWgh4jYAf5PL4bew1xJzJVHWH6PN5nXpUZGXJp
+   ksEFyHQ4h8n49X7gkr53jawRqLXctbhmvl5CRIPkyXUB2N94KZ/7eTfi0
+   31BxOcJ6ovsnBfDs5Qio0D6W6pgR972z8cANHviod8tecxlp4112TRuJQ
+   jDBV9iDdSdpXv1OfSYHHkGt3i3haePan6F3V70TEG6geZyoNSK8pwvXi2
+   DWtkl1WuujtSYTTFOnxflLSIFALQrRV1nlB4/7nstSBEHwmZO/IhuHv97
+   Q==;
+X-CSE-ConnectionGUID: g/D8exB+S7y9gm5YHsUVhQ==
+X-CSE-MsgGUID: +ir6s2vnQI6ZPag9tf+jPQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442085"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5442075"
+   d="scan'208";a="5442085"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
   by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:01 -0800
-X-CSE-ConnectionGUID: hgUhPYaDQZqvwuD7KwEGlA==
-X-CSE-MsgGUID: wjC3GSqwTAWISJ1qqmzvTw==
+X-CSE-ConnectionGUID: BfUEEOXASW+sbGR3+x3rYg==
+X-CSE-MsgGUID: 00ISyHL+SKCJ8Ow4IIpgKA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14292158"
+   d="scan'208";a="14292155"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:56:00 -0800
+  by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:55:59 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZmUm-00000001m1g-3idQ;
+	id 1xZmUm-00000001m1X-3NmJ;
 	Sat, 05 Dec 2026 09:55:56 +0000
-Date: Sat, 5 Dec 2026 17:55:01 +0800
+Date: Sat, 5 Dec 2026 17:55:10 +0800
 From: kernel test robot <lkp@intel.com>
-To: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>,
-	Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: oe-kbuild-all@lists.linux.dev, ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
-Subject: Re: [PATCH 2/2] ceph: don't let a mapped write overwrite other
- clients' writes
-Message-ID: <20261204215859.a5U1Zloy-lkp@intel.com>
-References: <20261204-ceph-mmap-no-overwrite-v1-2-323689b39a29@clyso.com>
+To: Mark Pearson <mpearson-lenovo@squebb.ca>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	derekjohn.clark@gmail.com, i@rong.moe, hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com, platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 09/13] platform/x86: lenovo: tlmi: Add authentication
+ sysfs entries
+Message-ID: <20261205003244.J2YIJH3E-lkp@intel.com>
+References: <20261204022032.3074618-10-mpearson-lenovo@squebb.ca>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -88,217 +87,149 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204-ceph-mmap-no-overwrite-v1-2-323689b39a29@clyso.com>
+In-Reply-To: <20261204022032.3074618-10-mpearson-lenovo@squebb.ca>
 
-Hi Xiubo,
+Hi Mark,
 
-kernel test robot noticed the following build warnings:
+kernel test robot noticed the following build errors:
 
-[auto build test WARNING on 3f90412e989cb381d4bf96260468f5c7b2d08655]
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc5 next-20261203]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Xiubo-Li-via-B4-Relay/libceph-add-the-CMPEXT-OSD-op/20261204-012211
-base:   3f90412e989cb381d4bf96260468f5c7b2d08655
-patch link:    https://lore.kernel.org/r/20261204-ceph-mmap-no-overwrite-v1-2-323689b39a29%40clyso.com
-patch subject: [PATCH 2/2] ceph: don't let a mapped write overwrite other clients' writes
-config: arm-allyesconfig (https://download.01.org/0day-ci/archive/20261204/20261204215859.a5U1Zloy-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204215859.a5U1Zloy-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Mark-Pearson/platform-x86-lenovo-think-lmi-Convert-name-arrays-to-pointers/20261203-212010
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261204022032.3074618-10-mpearson-lenovo%40squebb.ca
+patch subject: [PATCH 09/13] platform/x86: lenovo: tlmi: Add authentication sysfs entries
+config: i386-randconfig-1006-20261204 (https://download.01.org/0day-ci/archive/20261205/20261205003244.J2YIJH3E-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205003244.J2YIJH3E-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261204215859.a5U1Zloy-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261205003244.J2YIJH3E-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
-   fs/ceph/addr.c: In function 'ceph_write_kept':
->> fs/ceph/addr.c:1517:1: warning: the frame size of 1352 bytes is larger than 1280 bytes [-Wframe-larger-than=]
-    1517 | }
-         | ^
+>> drivers/platform/x86/lenovo/tlmi-auth.c:144:7: error: call to undeclared function 'capable'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     144 |         if (!capable(CAP_SYS_ADMIN))
+         |              ^
+>> drivers/platform/x86/lenovo/tlmi-auth.c:144:15: error: use of undeclared identifier 'CAP_SYS_ADMIN'
+     144 |         if (!capable(CAP_SYS_ADMIN))
+         |                      ^~~~~~~~~~~~~
+   drivers/platform/x86/lenovo/tlmi-auth.c:409:7: error: call to undeclared function 'capable'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     409 |         if (!capable(CAP_SYS_ADMIN))
+         |              ^
+   drivers/platform/x86/lenovo/tlmi-auth.c:409:15: error: use of undeclared identifier 'CAP_SYS_ADMIN'
+     409 |         if (!capable(CAP_SYS_ADMIN))
+         |                      ^~~~~~~~~~~~~
+   drivers/platform/x86/lenovo/tlmi-auth.c:476:7: error: call to undeclared function 'capable'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     476 |         if (!capable(CAP_SYS_ADMIN))
+         |              ^
+   drivers/platform/x86/lenovo/tlmi-auth.c:476:15: error: use of undeclared identifier 'CAP_SYS_ADMIN'
+     476 |         if (!capable(CAP_SYS_ADMIN))
+         |                      ^~~~~~~~~~~~~
+   drivers/platform/x86/lenovo/tlmi-auth.c:585:7: error: call to undeclared function 'capable'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     585 |         if (!capable(CAP_SYS_ADMIN))
+         |              ^
+   drivers/platform/x86/lenovo/tlmi-auth.c:585:15: error: use of undeclared identifier 'CAP_SYS_ADMIN'
+     585 |         if (!capable(CAP_SYS_ADMIN))
+         |                      ^~~~~~~~~~~~~
+   drivers/platform/x86/lenovo/tlmi-auth.c:612:7: error: call to undeclared function 'capable'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     612 |         if (!capable(CAP_SYS_ADMIN))
+         |              ^
+   drivers/platform/x86/lenovo/tlmi-auth.c:612:15: error: use of undeclared identifier 'CAP_SYS_ADMIN'
+     612 |         if (!capable(CAP_SYS_ADMIN))
+         |                      ^~~~~~~~~~~~~
+   10 errors generated.
 
 
-vim +1517 fs/ceph/addr.c
+vim +/capable +144 drivers/platform/x86/lenovo/tlmi-auth.c
 
-  1339	
-  1340	/*
-  1341	 * Write back the runs @ext[0..@n) of the locked @folios, which
-  1342	 * ceph_folio_keep_base() kept a copy of when they got dirty.  See there.
-  1343	 * The runs are all in one object.
-  1344	 *
-  1345	 * Send the folios whole, each run after a compare of the object's bytes
-  1346	 * against the copy, in the same request: the OSD writes a request only
-  1347	 * if no other client wrote there since.  The requests are all in flight
-  1348	 * at once.
-  1349	 *
-  1350	 * A request that lost its compare goes again with only the bytes this
-  1351	 * client changed: the bytes it did not change are left as other clients
-  1352	 * wrote them meanwhile.  That is what a merge of the folio with what is
-  1353	 * there now would write, in one more round trip, and without a read.
-  1354	 * Whole folios go out when nobody else writes, though: writes that do
-  1355	 * not cover whole blocks are more work for the OSD.  For a while after a
-  1356	 * lost compare, the changed bytes are sent right away.
-  1357	 *
-  1358	 * A byte this client set to the value it had in the copy, after another
-  1359	 * client changed it, is taken as not changed: that store is ordered
-  1360	 * before the other client's write.
-  1361	 *
-  1362	 * Returns 0 or a negative error.
-  1363	 */
-  1364	static int ceph_write_kept(struct inode *inode, struct folio **folios,
-  1365				   struct ceph_merge_ext *ext, int n,
-  1366				   struct page **pgbuf,
-  1367				   struct ceph_snap_context *snapc,
-  1368				   struct ceph_writeback_ctl *ceph_wbc)
-  1369	{
-  1370		struct ceph_inode_info *ci = ceph_inode(inode);
-  1371		struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
-  1372		struct ceph_client *cl = fsc->client;
-  1373		struct ceph_osd_client *osdc = &fsc->client->osdc;
-  1374		int nreq = DIV_ROUND_UP(n, CEPH_MERGE_EXTS_PER_REQ);
-  1375		struct ceph_osd_request *reqs[DIV_ROUND_UP(CEPH_MERGE_MAX_EXTS,
-  1376							   CEPH_MERGE_EXTS_PER_REQ)];
-  1377		struct page **pages, **bpages;
-  1378		unsigned long conflict = READ_ONCE(ci->i_kept_conflict);
-  1379		int i, q, f, npages = 0, nlost = 0, err = 0, err2;
-  1380	
-  1381		for (i = 0; i < n; i++)
-  1382			for (f = ext[i].first; f < ext[i].first + ext[i].nr; f++)
-  1383				npages += folio_nr_pages(folios[f]);
-  1384		if (pgbuf && npages <= CEPH_MERGE_MAX_FOLIOS) {
-  1385			/* no allocation for order-0 folios gathered in a batch */
-  1386			pages = pgbuf;
-  1387			bpages = pgbuf + npages;
-  1388		} else {
-  1389			pgbuf = NULL;
-  1390			pages = kmalloc_array(npages, sizeof(*pages), GFP_NOFS);
-  1391			bpages = kmalloc_array(npages, sizeof(*bpages), GFP_NOFS);
-  1392			if (!pages || !bpages) {
-  1393				kfree(bpages);
-  1394				kfree(pages);
-  1395				return -ENOMEM;
-  1396			}
-  1397		}
-  1398		npages = 0;
-  1399		for (i = 0; i < n; i++) {
-  1400			ext[i].pg = npages;
-  1401			for (f = ext[i].first; f < ext[i].first + ext[i].nr; f++) {
-  1402				struct folio *base = ceph_folio_base(folios[f]);
-  1403				int pg;
-  1404	
-  1405				for (pg = 0; pg < folio_nr_pages(folios[f]); pg++) {
-  1406					pages[npages] = folio_page(folios[f], pg);
-  1407					bpages[npages++] = folio_page(base, pg);
-  1408				}
-  1409			}
-  1410		}
-  1411	
-  1412		if (!time_in_range(jiffies, conflict,
-  1413				   conflict + CEPH_KEPT_CONFLICT_HOLD)) {
-  1414			struct ceph_diff_run runs[2 * CEPH_MERGE_MAX_EXTS];
-  1415			int ext_of[2 * CEPH_MERGE_MAX_EXTS];
-  1416			int total = ceph_diff_runs(ext, n, folios, runs, ext_of,
-  1417						   2 * n);
-  1418	
-  1419			if (total <= 2 * n) {
-  1420				err = total ? ceph_send_diff(inode, pages, ext, runs,
-  1421							     ext_of, total, snapc,
-  1422							     ceph_wbc) : 0;
-  1423				goto out;
-  1424			}
-  1425		}
-  1426		if (time_in_range(jiffies, conflict,
-  1427				  conflict + CEPH_KEPT_CONFLICT_HOLD)) {
-  1428			err = ceph_write_diff(inode, folios, pages, ext, n, snapc,
-  1429					      ceph_wbc);
-  1430			goto out;
-  1431		}
-  1432	
-  1433		for (q = 0; q < nreq; q++) {
-  1434			struct ceph_merge_ext *qe = &ext[q * CEPH_MERGE_EXTS_PER_REQ];
-  1435			int m = min(n - q * CEPH_MERGE_EXTS_PER_REQ,
-  1436				    CEPH_MERGE_EXTS_PER_REQ);
-  1437			struct ceph_osd_request *req;
-  1438			u64 wlen = qe[0].len, tsize;
-  1439			u32 tseq;
-  1440	
-  1441			req = ceph_osdc_new_request(osdc, &ci->i_layout,
-  1442						    ceph_vino(inode), qe[0].off, &wlen,
-  1443						    1, 2 * m, CEPH_OSD_OP_WRITE,
-  1444						    CEPH_OSD_FLAG_WRITE, snapc,
-  1445						    ceph_wbc->truncate_seq,
-  1446						    ceph_wbc->truncate_size, false);
-  1447			if (IS_ERR(req)) {
-  1448				reqs[q] = NULL;
-  1449				err = PTR_ERR(req);
-  1450				continue;
-  1451			}
-  1452			if (WARN_ON_ONCE(wlen != qe[0].len)) {
-  1453				/* a folio crosses an object boundary */
-  1454				ceph_osdc_put_request(req);
-  1455				reqs[q] = NULL;
-  1456				err = -EIO;
-  1457				continue;
-  1458			}
-  1459			tsize = req->r_ops[1].extent.truncate_size;
-  1460			tseq = req->r_ops[1].extent.truncate_seq;
-  1461			for (i = 0; i < m; i++) {
-  1462				const struct ceph_merge_ext *e = &qe[i];
-  1463	
-  1464				osd_req_op_extent_init(req, 2 * i, CEPH_OSD_OP_CMPEXT,
-  1465						       e->objoff, e->len, tsize, tseq);
-  1466				osd_req_op_extent_osd_data_pages(req, 2 * i,
-  1467								 bpages + e->pg, e->len,
-  1468								 0, false, false);
-  1469				if (i)
-  1470					osd_req_op_extent_init(req, 2 * i + 1,
-  1471							       CEPH_OSD_OP_WRITE,
-  1472							       e->objoff, e->len,
-  1473							       tsize, tseq);
-  1474				osd_req_op_extent_osd_data_pages(req, 2 * i + 1,
-  1475								 pages + e->pg, e->len,
-  1476								 0, false, false);
-  1477			}
-  1478			req->r_mtime = inode_get_mtime(inode);
-  1479			ceph_osdc_start_request(osdc, req);
-  1480			reqs[q] = req;
-  1481		}
-  1482	
-  1483		for (q = 0; q < nreq; q++) {
-  1484			struct ceph_merge_ext *qe = &ext[q * CEPH_MERGE_EXTS_PER_REQ];
-  1485			int m = min(n - q * CEPH_MERGE_EXTS_PER_REQ,
-  1486				    CEPH_MERGE_EXTS_PER_REQ);
-  1487			size_t bytes = 0;
-  1488	
-  1489			if (!reqs[q])
-  1490				continue;
-  1491			err2 = ceph_osdc_wait_request(osdc, reqs[q]);
-  1492			for (i = 0; i < m; i++)
-  1493				bytes += qe[i].len;
-  1494			ceph_update_write_metrics(&fsc->mdsc->metric,
-  1495						  reqs[q]->r_start_latency,
-  1496						  reqs[q]->r_end_latency, bytes,
-  1497						  CEPH_CMPEXT_MISMATCH(err2) ? 0 : err2);
-  1498			ceph_osdc_put_request(reqs[q]);
-  1499			if (CEPH_CMPEXT_MISMATCH(err2)) {
-  1500				/* lost the compare: send what this client changed */
-  1501				nlost++;
-  1502				WRITE_ONCE(ci->i_kept_conflict, jiffies);
-  1503				err2 = ceph_write_diff(inode, folios, pages, qe, m,
-  1504						       snapc, ceph_wbc);
-  1505			}
-  1506			if (!err)
-  1507				err = err2;
-  1508		}
-  1509		doutc(cl, "%llx.%llx %llu~%zu %d runs of folios, %d requests lost the compare\n",
-  1510		      ceph_vinop(inode), ext[0].off, ext[0].len, n, nlost);
-  1511	out:
-  1512		if (!pgbuf) {
-  1513			kfree(bpages);
-  1514			kfree(pages);
-  1515		}
-  1516		return err;
-> 1517	}
-  1518	
+   130	
+   131	static ssize_t new_password_store(struct kobject *kobj,
+   132					  struct kobj_attribute *attr,
+   133					  const char *buf, size_t count)
+   134	{
+   135		struct tlmi_pwd_setting *setting = to_tlmi_pwd_setting(kobj);
+   136		struct think_lmi *td = dev_get_drvdata(&setting->wdev->dev);
+   137		enum pwd_type_v2 pwd_type;
+   138		size_t pwdlen, cur_pwdlen;
+   139		struct wmi_buffer wmibuf;
+   140		char *start;
+   141		int ix = 0;
+   142		int ret;
+   143	
+ > 144		if (!capable(CAP_SYS_ADMIN))
+   145			return -EPERM;
+   146	
+   147		guard(mutex)(&td->tlmi_auth_lock);
+   148	
+   149		/* Authorisation needs to be done first */
+   150		ret = tlmi_auth_authenticate_user(td);
+   151		/* Ignore most errors. We might be in deployment mode */
+   152		if (ret == -ENOMEM)
+   153			return ret;
+   154	
+   155		/* Strip out CR if one is present, setting password won't work if it is present */
+   156		char *new_pwd __free(kfree_sensitive) = kstrdup_and_replace(buf, '\n', '\0', GFP_KERNEL);
+   157		if (!new_pwd)
+   158			return -ENOMEM;
+   159	
+   160		pwdlen = strlen(new_pwd);
+   161		/* pwdlen == 0 is allowed to clear the password */
+   162		if (pwdlen && (pwdlen < setting->minlen || pwdlen > setting->maxlen))
+   163			return -EINVAL;
+   164	
+   165		cur_pwdlen = struct_size_t(struct wmi_string, chars, strlen(setting->password) + 1);
+   166		pwdlen = struct_size_t(struct wmi_string, chars, strlen(new_pwd) + 1);
+   167		wmibuf.length = 2 + cur_pwdlen + pwdlen;
+   168		char *wmidata __free(kfree_sensitive) = kzalloc(wmibuf.length, GFP_KERNEL);
+   169		if (!wmidata)
+   170			return -ENOMEM;
+   171		wmibuf.data = wmidata;
+   172	
+   173		if (setting == td->pwd_admin) {
+   174			pwd_type = SVP;
+   175		} else if (setting == td->pwd_power) {
+   176			pwd_type = POP;
+   177		} else if (setting == td->pwd_system) {
+   178			pwd_type = SMP;
+   179		} else if (setting == td->pwd_hdd) {
+   180			if (setting->level == TLMI_LEVEL_MASTER)
+   181				pwd_type = MASTERHDD;
+   182			else
+   183				pwd_type = HDD;
+   184			pwd_type += setting->index - 1;
+   185		} else if (setting == td->pwd_nvme) {
+   186			if (setting->level == TLMI_LEVEL_MASTER)
+   187				pwd_type = MASTERNVME;
+   188			else
+   189				pwd_type = NVME;
+   190			pwd_type += setting->index - 1;
+   191		} else {
+   192			return -EOPNOTSUPP;
+   193		}
+   194	
+   195		start = wmibuf.data;
+   196		start[0] = pwd_type;
+   197		start += 2;
+   198	
+   199		ix = tlmi_populate_string_buffer(start, cur_pwdlen, setting->password);
+   200		if (ix < 0)
+   201			return ix;
+   202		start += ix;
+   203		ix = tlmi_populate_string_buffer(start, pwdlen, new_pwd);
+   204		if (ix < 0)
+   205			return ix;
+   206	
+   207		ret = tlmi_request(td->auth_wdev, 0, SET_PASSWORD, &wmibuf);
+   208		return ret ?: count;
+   209	}
+   210	
 
 -- 
 0-DAY CI Kernel Test Service
