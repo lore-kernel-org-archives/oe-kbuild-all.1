@@ -1,97 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464568;
-	b=0uPsMw0/qoVEernjl5KWH73Vghme5KMqYZ/ftAveNcO1nfysLHgI5RV75YP9rW93iHs0
-	 p/2O1SBF2ituSwWw0e6e0+NQGfVaL7fznA+4gvrrAq/uK9rdmk63JX2vrOGBPotV4CMwp
-	 08VqCV8YWNzRHAKEzH5ktpU9E4QIDRpJrvcCvgwPzcSFIyMcy8cVc5PNsjUCNUVUKbCul
-	 9ed0y/wv6ecqPK03NiQ55ipfHSjxM/zl9kA/B342GhNFqYp8RqXi9RYYFHw7yyvLw7qR6
-	 q0vS+kg8zU9B4x7hDnt3oCflc0EiKkBIb5X1fg82t0usgvjfbnyNZzVP57eVMaxIMow==
+	t=1796464623;
+	b=jy+EpOgHCp9gXrtLWb59trZk5ZS4bYf9MCCMt78LsS809QAf7iCwtx1TFXxzpwstOkLF
+	 H48ejEAZ0korNesdUFn6Wkzz5axgndgkWz9t136oFZLGc+amIanDW5v/NTduxZSsbdCjT
+	 3TexKkMuurMqAhmw9Gqn110/wyVDnH1uWJFiHx85jZVkXDBG++WOhMao29eKPwC6Pyi6M
+	 46oZpDwPtdHN4lYd5pSYdkzlAjBBRHVzmCJ4QfUkLk87eh5nLMgXyXtU6G5TOKQr6cMnN
+	 wYepsiKznrArjxBAl7+aIajY+koNE9e6mE1TGKF+D8p4xk2lY1rpTWYalV9TuIzJjzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464623;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=wV44nXhtGPgD4oHOOYEHr/Qqb3kZPUCGyMFjCuFYSQ4=;
-	b=P6L/Vx1nWBmoTjo5GP9OnKUj6lgGI4pmfgkrV/t+2OaMvfDdY4Pj0LoOsvyvZB+ZXcym
-	 LjSWdJ8Hk+TfHbhrHSq2iwAFqbT5RorT5NArRrm9ZIb9VGzgUEwVm2U+dCF8/JbxOlaal
-	 RzDGcGkvgjHuQ0RqO1hVF2tLW1Mu/tYegPx/aDesqaqHifSkIeoAZcA0HEk0M+OVUqVWB
-	 FZyizWJfIHybuHUa7bq9tDEIB7I2FcXwcomCylhk91pWvV+x2ayXMFWPVneAkXKu0YCnj
-	 n2fRt57WhjRVRrVGmHjgej/kM3ZFnAnKM+pJqwZpsNoFbE2NI6Dv6gTS6Wcu9SizFPg==
+	bh=CB57qEEF6DCdYqQr1jQfpbheAdz9VsgADlSgqPLIQPo=;
+	b=UZjIX0So/QCUn4MX1XE2AkNXhOxhCf1yCXR7uN4Js3N71NbszPWgdua/coJtReKjsPRp
+	 bhRiEA4bJyL1l9ygY5U7s2PhCypKkkoVM+gAmNIuiYaRNJJ28gT9tQM2WxxADXZGeeYXH
+	 pkG6GJJK7GX3aG1CsQtzmUmKP7PesXYhsxFLBKUlCb8iJUZg82gZCS+GquLqb1ZOmEKjM
+	 qtyjh8H/HyQZ2/wHgIY5wCyvlWWIA59ol/Lbl+y7I+Xj+nDTF1sjP96wLkgbj+t4hLoWq
+	 Z5GtPmuJ6rPoKKIHx/+BL4DPVM64Qsd9AKvFKYwDvzHsYOK5wWpJ7nmdBBrujCaIFig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BJAzIn8Y;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bxYWn9QU;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F80360A3834
-	for <oe-kbuild-all@lists.linux.dev>; Sat,  5 Dec 2026 09:56:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F80360A3834
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF39606A330
+	for <oe-kbuild-all@lists.linux.dev>; Sat,  5 Dec 2026 09:57:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEF39606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BJAzIn8Y
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bxYWn9QU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796464568; x=1828000568;
+  t=1796464623; x=1828000623;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=wV44nXhtGPgD4oHOOYEHr/Qqb3kZPUCGyMFjCuFYSQ4=;
-  b=BJAzIn8YD7JN13hb96gGcXK7LrDFNfOJOBULGArK9PRli6TRHqvbx8mv
-   qo1DYop5Ibx+todQMmXSSGC6ledSYUIcaarK6pGb5QAzHYh8rGQ/83mPD
-   JBpIg+/IPgzI/pMkfLt0SD6QCw1xMTAEffPiAE2FeH8zVFZmJVqJ8vask
-   fJszvk24tEkzvVNWznBthnsM5VpuMoyAwSomDY2uVmVzpwXvp8+496jxM
-   xCgLZNO0ugYWUMReATw2O7iAhAUOtojzxe6u+LsyquOUwUAXs/ty9phDm
-   yOP79Cb+Zvq8By9cLpOuGsI+TROMVdVirbhTmDgWi9DnLflYzgjL+ztoU
-   g==;
-X-CSE-ConnectionGUID: f6GjSbLnS22FFW44b6tS1w==
-X-CSE-MsgGUID: Mn670ee6QCGZotXLUoVDLw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442178"
+  bh=CB57qEEF6DCdYqQr1jQfpbheAdz9VsgADlSgqPLIQPo=;
+  b=bxYWn9QUr7fA7cUhpy+9hy7fbiiwl+WDteZtjbIcntBuVUg49W0zv22T
+   UEqjfYaS1x6c6kF+Wn1Ia7wM/njnRFsjd1QfxBAmOgwVVE4aTSHpo57Kh
+   bgLW7DK47NWotLxXO06Nz3yFUfHDK29uQ2GHgtJArfcJ+7WxotU7JGIkH
+   Xeuc7Zzbt3LD60ok/2voZMLGvREzb3qmMunH1objwT6viNgioGSOiMnEm
+   EqawNCmK4+1I9Dheg+nsVC0yUbv01SJuO+RADZunWhuIFTdzpmqHtCFxf
+   /24K0ECc5c2wk4ab/LgZip69Xzk+KCrzbxxJmZWQs3vDyK/rxlSLDBhEj
+   Q==;
+X-CSE-ConnectionGUID: RWhDPxytSkaz6uAeDRq7zw==
+X-CSE-MsgGUID: W/heWqECQPuXfzV7KKbDJg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5357634"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5442178"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:05 -0800
-X-CSE-ConnectionGUID: qjnSrIqwQpS0U50HqtrzRQ==
-X-CSE-MsgGUID: wx6FKQmdQuCJ9o3iom5kaQ==
+   d="scan'208";a="5357634"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:57:03 -0800
+X-CSE-ConnectionGUID: C+6qdC41SQ+hgweUMBlVjw==
+X-CSE-MsgGUID: KJ9W00AaQwSJLxvU6zkU1g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14292177"
+   d="scan'208";a="14059278"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:56:00 -0800
+  by orviesa008.jf.intel.com with ESMTP; 05 Dec 2026 01:57:01 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZmUn-00000001m24-0H62;
-	Sat, 05 Dec 2026 09:55:57 +0000
-Date: Sat, 5 Dec 2026 17:55:14 +0800
+	id 1xZmVl-00000001m4X-38xx;
+	Sat, 05 Dec 2026 09:56:57 +0000
+Date: Sat, 5 Dec 2026 17:55:58 +0800
 From: kernel test robot <lkp@intel.com>
-To: Viktor Malik <vmalik@redhat.com>, bpf@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Thomas Gleixner <tglx@kernel.org>, Borislav Petkov <bp@alien8.de>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Tomas Glozar <tglozar@redhat.com>, Viktor Malik <vmalik@redhat.com>
-Subject: Re: [PATCH bpf-next 1/2] bpf: Track CPUs that have executed a BPF
- program
-Message-ID: <20261205022615.mCaIxAaM-lkp@intel.com>
-References: <5cf89312e3fea4409dc1fc9da6aa37b1e7a7f3b5.1796391323.git.vmalik@redhat.com>
+To: Shawn Shao <shawnq1@163.com>, tytso@mit.edu
+Cc: oe-kbuild-all@lists.linux.dev,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, linux-ext4@vger.kernel.org
+Subject: Re: [PATCH] ext4: check fsnotify permissions before MOVE_EXT
+Message-ID: <20261205170004.DDiEANEH-lkp@intel.com>
+References: <20261204140055.832696-1-shawnq1@163.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -103,89 +88,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <5cf89312e3fea4409dc1fc9da6aa37b1e7a7f3b5.1796391323.git.vmalik@redhat.com>
+In-Reply-To: <20261204140055.832696-1-shawnq1@163.com>
 
-Hi Viktor,
+Hi Shawn,
 
 kernel test robot noticed the following build errors:
 
-[auto build test ERROR on bpf-next/master]
-[also build test ERROR on linux-review/Xu-Kuohai/bpf-Invalidate-freed-prog-pack-memory-without-holding-pack_mutex/20261203-140921 next-20261203]
-[cannot apply to bpf/master tip/x86/core linus/master v7.4-rc5]
+[auto build test ERROR on tytso-ext4/dev]
+[also build test ERROR on linus/master v7.4-rc5 next-20261204]
 [If your patch is applied to the wrong git tree, kindly drop us a note.
 And when submitting patch, we suggest to use '--base' as documented in
 https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Viktor-Malik/bpf-Track-CPUs-that-have-executed-a-BPF-program/20261204-144401
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
-patch link:    https://lore.kernel.org/r/5cf89312e3fea4409dc1fc9da6aa37b1e7a7f3b5.1796391323.git.vmalik%40redhat.com
-patch subject: [PATCH bpf-next 1/2] bpf: Track CPUs that have executed a BPF program
-config: m68k-m5208evb_defconfig (https://download.01.org/0day-ci/archive/20261205/20261205022615.mCaIxAaM-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205022615.mCaIxAaM-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Shawn-Shao/ext4-check-fsnotify-permissions-before-MOVE_EXT/20261204-140054
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4.git dev
+patch link:    https://lore.kernel.org/r/20261204140055.832696-1-shawnq1%40163.com
+patch subject: [PATCH] ext4: check fsnotify permissions before MOVE_EXT
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261205/20261205170004.DDiEANEH-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205170004.DDiEANEH-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261205022615.mCaIxAaM-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261205170004.DDiEANEH-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
-   m68k-linux-ld: drivers/net/ethernet/freescale/fec_main.o: in function `fec_enet_rx_queue_xdp':
->> fec_main.c:(.text+0x50a6): undefined reference to `bpf_prog_ran'
->> m68k-linux-ld: fec_main.c:(.text+0x50b2): undefined reference to `bpf_prog_ran'
->> m68k-linux-ld: fec_main.c:(.text+0x4e60): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: fec_main.c:(.text+0x517c): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: net/core/dev.o: in function `bpf_prog_run_generic_xdp':
->> dev.c:(.text+0xd960): undefined reference to `bpf_prog_ran'
->> m68k-linux-ld: dev.c:(.text+0xd96c): undefined reference to `bpf_prog_ran'
->> m68k-linux-ld: dev.c:(.text+0xd77c): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: dev.c:(.text+0xda9a): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: net/packet/af_packet.o: in function `bpf_prog_run_pin_on_cpu':
->> af_packet.c:(.text+0x418): undefined reference to `bpf_prog_ran'
->> m68k-linux-ld: af_packet.c:(.text+0x424): undefined reference to `bpf_prog_ran'
->> m68k-linux-ld: af_packet.c:(.text+0x30c): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: af_packet.c:(.text+0x40e): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: kernel/seccomp.o: in function `seccomp_run_filters':
->> seccomp.c:(.text+0x11a0): undefined reference to `bpf_prog_ran'
->> m68k-linux-ld: seccomp.c:(.text+0x11b8): undefined reference to `bpf_prog_ran'
->> m68k-linux-ld: seccomp.c:(.text+0x10f8): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: seccomp.c:(.text+0x12a2): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: io_uring/bpf_filter.o: in function `__io_uring_run_bpf_filters':
->> bpf_filter.c:(.text+0x4f4): undefined reference to `bpf_prog_ran'
->> m68k-linux-ld: bpf_filter.c:(.text+0x502): undefined reference to `bpf_prog_ran'
->> m68k-linux-ld: bpf_filter.c:(.text+0x45a): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: net/core/flow_dissector.o: in function `bpf_prog_run_pin_on_cpu':
->> flow_dissector.c:(.text+0x3d8): undefined reference to `bpf_prog_ran'
->> m68k-linux-ld: flow_dissector.c:(.text+0x3e4): undefined reference to `bpf_prog_ran'
->> m68k-linux-ld: flow_dissector.c:(.text+0x2cc): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: flow_dissector.c:(.text+0x3ce): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: net/core/filter.o: in function `__bpf_prog_run_save_cb':
->> filter.c:(.text+0x80a8): undefined reference to `bpf_prog_ran'
->> m68k-linux-ld: filter.c:(.text+0x80b2): undefined reference to `bpf_prog_ran'
-   m68k-linux-ld: net/core/filter.o: in function `bpf_run_sk_reuseport':
-   filter.c:(.text+0x1952c): undefined reference to `bpf_prog_ran'
-   m68k-linux-ld: filter.c:(.text+0x19536): undefined reference to `bpf_prog_ran'
-   m68k-linux-ld: net/core/filter.o: in function `__bpf_prog_run_save_cb':
-   filter.c:(.text+0x8060): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: filter.c:(.text+0x81a0): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: net/core/filter.o: in function `bpf_run_sk_reuseport':
-   filter.c:(.text+0x194fe): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: filter.c:(.text+0x195b8): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: net/core/sock_reuseport.o: in function `__bpf_prog_run_save_cb':
-   sock_reuseport.c:(.text+0x2e8): undefined reference to `bpf_prog_ran'
-   m68k-linux-ld: sock_reuseport.c:(.text+0x2f2): undefined reference to `bpf_prog_ran'
-   m68k-linux-ld: sock_reuseport.c:(.text+0x2a0): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: sock_reuseport.c:(.text+0x3e0): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: net/core/ptp_classifier.o: in function `ptp_classify_raw':
-   ptp_classifier.c:(.text+0xc0): undefined reference to `bpf_prog_ran'
-   m68k-linux-ld: ptp_classifier.c:(.text+0xce): undefined reference to `bpf_prog_ran'
-   m68k-linux-ld: ptp_classifier.c:(.text+0xac): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: ptp_classifier.c:(.text+0x168): undefined reference to `bpf_pred_flush_enabled'
-   m68k-linux-ld: net/ipv4/inet_hashtables.o: in function `bpf_sk_lookup_run_v4':
-   inet_hashtables.c:(.text+0x240): undefined reference to `bpf_prog_ran'
-   m68k-linux-ld: inet_hashtables.c:(.text+0x24e): undefined reference to `bpf_prog_ran'
-   m68k-linux-ld: inet_hashtables.c:(.text+0x190): undefined reference to `bpf_pred_flush_enabled'
+>> ERROR: modpost: fs/ext4/ext4.ko: symbol 'fsnotify_pre_content' undefined!
 
 -- 
 0-DAY CI Kernel Test Service
