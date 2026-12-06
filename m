@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796556601;
-	b=F+Wh2Gi89BUr19LpxSlHUIsX8k7WQqZCrf+uWV0HCPqk8mnuGqGn+X6a4+HstOoWj6V5
-	 NdpDzkUYnUcJlgbzNC5FkLUonO4V1rX201hNLoYQYa9sydO/kdAdD3rBXPXeLAY/iLPNb
-	 RNAgb/x9u/vNaFNcv0KRrwTXXFORxdWR4waLlVJADiDaEnNBJNLtHTS9DHk99xu0Y2r2a
-	 ctkw8FYZzAUn0iuXT6ktt5qxRm4MpS3FAi7yZLKT7CUH/bl34eQ2eP8cbSpYdl97jNlim
-	 nAY7Vid4DQ4dboZVv/IIR+yJ2AXDIveA+PSoK6KHRlddMEVCCuqQajntI0DKzWHPIdw==
+	b=KJqlpxDtOOt+LVHxpv8cHRQIhR2FXQAxJOVmZJWTUmVCsJ2ceuN81bqlkXM6KvSRfs05
+	 0+wXCIvkEXCxXZDyq9uebv0be4FVkTrWU2K2viuACabVDKpKMChm9RDz8imziyWYqjl4O
+	 w0dgdgg28DZP7TXZqm/XAufX0qbRRjLDebmYhE/GORU+ignrxjutATALc6tUJm2U/Zci1
+	 3E9900OzbGOSfDhyOiGsk+syG5IEMNgH1PaODxpzmvRKCWxAU2Xqpm3dKgn0LYzv35Mbe
+	 LeXKa/dj5EjXFNZYq2c9UGBB2idt+1EVhSa+TCLYOMhlxM9PXyK7hSccdRJt1lxU5Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796556601;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=25QN20dZeKD/Wca8k6fmwojaHFva5tlho9h3dKiRqqg=;
-	b=b5jIkijWFB3OWZupNGhSLpb1mH79mVBuxX1lu9XzDypMsVbO+Uu7Ybwu3AnFqCkiNP1T
-	 0OG4ol9gZBUaC/xI2ML0uNRrZ5f+y2WmFm0TEn5eQ9Jkb5vl/IZUjrLrAa5qLCP/Ybg9T
-	 2ox/hfpEKSXQaTFwkd1/Jq3KyJRIvc0amVaja1cGzTPvZ459j6XQ3iIafJMFG/BG4ZONI
-	 drI5GLl6jFufTQ9Avlq3Ud47CLgXLPZje4CYErNnQjOCCgycjcCc444DYXX+2EU6+A2AA
-	 lFEACGo5eBWcBkLwhEKwE41AfbH08Eb3vRC+PW9MiiHNaALyLffq17LRw1pDn6s4KkA==
+	bh=hCjsKuxFfw3+KVQsbiOhSODkAI0rG0TvhdoBN/vSdRw=;
+	b=qldFB7/3Zkdy+qJKcgwKSzNBGGYRRXQA9NE8hE7LvNE/dcjWyQuz+cbgk09CJMSAxkt/
+	 1jX4O7UDnghTyexumAL1c/AcaqsK/mDPqTNtDRYCw53th9opS7dXpdxEswTft5tH4Scux
+	 VP/FfIOizJlOz/54NZ/6TE/wNGGk2V8yA+s6qFS1EsFhoaUar86J8kgLGs6seJYIEWg9s
+	 5Ovi2MNL2YUGzTLjFkXxhXaId/L4ZjwsMZ1TabZDIa15iQ+BTMp7S7/x2jqMDRvVUWurt
+	 9V0CunZ2NAgJbkKA4HhDnQ8OCyq2v25SK+QLL4qa5MUv2ppPOcLCnufR0NefuKkJ6VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C3Lap4M2;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SmEBksDv;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC5B606A691
-	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 11:30:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC5B606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88111606A687
+	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 11:30:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88111606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C3Lap4M2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SmEBksDv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796556601; x=1828092601;
   h=date:from:to:cc:subject:message-id;
-  bh=25QN20dZeKD/Wca8k6fmwojaHFva5tlho9h3dKiRqqg=;
-  b=C3Lap4M23dU4i74HYyz497ZRSRMIFxviwyqOcSZZR8K7icsGQ3uLUMez
-   c+dbvPrhN9RoY2/XCzOK+SfAjkIj4RFLO/rVV6S/f5kGWQxjck29gyAT6
-   ZusakGYP7vpUqAAuVJ7eYR3NvQC67kz3mEUI5AKvcpaSasPn2cu1sq4CK
-   fQCZjuWEjUtJIzGizsYGKgeODkS3YTvCoxyqH7j3xT4bHqOq1InGWW4/L
-   FEgH3u0+iK65dFojLv5iPG1cfv7qiOWiuLOYJYSdWCbq+Q86hRb3lEnnY
-   D0vwyqhLXY6K7l02Q4XelA97fnNjUC4iDCrVSbm8rROnWytvltwbSQQqY
-   Q==;
-X-CSE-ConnectionGUID: AXWTLZ75QLmfhYtIYw81sQ==
-X-CSE-MsgGUID: UVvWEqobR3S3rY+dVxWGcw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5455601"
+  bh=hCjsKuxFfw3+KVQsbiOhSODkAI0rG0TvhdoBN/vSdRw=;
+  b=SmEBksDvfPq0AHL6K1s7rUgoahS0vvncK1KUYSVq8AoTPEFwJOwgx4sn
+   bqI7eKdTBuHtSPxeLeEPpWxQxy/O1IA/BM4fIHrQndscl5De0jBb3bfkS
+   li01c+2Jd+PGjJ1a3JstfK8z3s7iCB2/PpzqR+7upOdnyCjqCA3i8uj3Z
+   nmswa3vYIbINycHyqG83W60EHPMFadrKz9pm+Hf9V0GRIJC3Ot+c3F2ZF
+   MtW0MPDJ1PExvF/WEpF2Od85NaECi2LBNwQK1d5CG2wjkBkNS8y7oamz/
+   bMv7FNM0xcPos0afIBVhpdUzVUTBYTh8LiTi1YGbhPFgUdmrdbfGWQ9+h
+   A==;
+X-CSE-ConnectionGUID: QYTrgslMRYGB1a5ezxBZqw==
+X-CSE-MsgGUID: oI3JWwVQQfyKXfw34JcxBg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5393374"
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5455601"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:29:58 -0800
-X-CSE-ConnectionGUID: YXBVvi51S1+PBuQ33wTEew==
-X-CSE-MsgGUID: PwWKq7qhTsK0U3CrfQENUQ==
+   d="scan'208";a="5393374"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:29:59 -0800
+X-CSE-ConnectionGUID: qJpVDg7PRu6cu9+kVtzYzQ==
+X-CSE-MsgGUID: Io4lrjOMRSmQ7w5Kfn5/Fw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14693651"
+   d="scan'208";a="14266621"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 06 Dec 2026 03:29:56 -0800
+  by orviesa008.jf.intel.com with ESMTP; 06 Dec 2026 03:29:57 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaARG-000000004yo-1W8L;
-	Sun, 06 Dec 2026 11:29:54 +0000
-Date: Sun, 06 Dec 2026 12:28:53 +0100
+	id 1xaARH-00000000507-2UNo;
+	Sun, 06 Dec 2026 11:29:55 +0000
+Date: Sun, 06 Dec 2026 12:29:25 +0100
 From: kernel test robot <lkp@intel.com>
-To: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [kkdwivedi:reclaim-ext 181/195] mm/bpf_reclaim.c:671:23:
- error: invalid use of undefined type 'struct mem_cgroup'
-Message-ID: <20261205113957.3bxs1gHJ-lkp@intel.com>
+To: Tejun Heo <tj@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: kernel/sched/ext/ext.c:5693:27: sparse: sparse: incorrect
+ type in initializer (different base types)
+Message-ID: <20261205223455.Us8mlQnj-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -80,69 +80,198 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://github.com/kkdwivedi/linux reclaim-ext
-head:   53f12513c74891e9f5f3a380e415fcf94ee164fc
-commit: fa2ecade06ca01fe47b3cff79b51cf203cb28eaa [181/195] mm: Let a program request a scan, and say how long its lists are
-config: s390-randconfig-2002-20261205 (https://download.01.org/0day-ci/archive/20261205/20261205113957.3bxs1gHJ-lkp@intel.com/config)
-compiler: s390-linux-gcc (GCC) 15.3.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205113957.3bxs1gHJ-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   8e5ca834ee396006ec90fb3b9e404bdb5e3357d7
+commit: 115d1ce989747045bd7745c7ab020982660c7e42 sched_ext: Annotate ksyncs with __rcu in alloc/free_kick_syncs()
+date:   5 months ago
+config: riscv-randconfig-r2311-20261205 (https://download.01.org/0day-ci/archive/20261205/20261205223455.Us8mlQnj-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205223455.Us8mlQnj-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 115d1ce98974 ("sched_ext: Annotate ksyncs with __rcu in alloc/free_kick_syncs()")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261205113957.3bxs1gHJ-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261205223455.Us8mlQnj-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+   kernel/sched/deadline.c:2754:38: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/deadline.c:1188:39: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/deadline.c:1188:39: sparse:     expected struct task_struct *p
+   kernel/sched/deadline.c:1188:39: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/deadline.c:1188:85: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected struct sched_dl_entity const *b @@     got struct sched_dl_entity [noderef] __rcu * @@
+   kernel/sched/deadline.c:1188:85: sparse:     expected struct sched_dl_entity const *b
+   kernel/sched/deadline.c:1188:85: sparse:     got struct sched_dl_entity [noderef] __rcu *
+   kernel/sched/deadline.c:1286:23: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *donor @@
+   kernel/sched/deadline.c:1286:23: sparse:     expected struct task_struct *p
+   kernel/sched/deadline.c:1286:23: sparse:     got struct task_struct [noderef] __rcu *donor
+   kernel/sched/deadline.c:1815:31: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/deadline.c:1815:31: sparse:     expected struct task_struct *p
+   kernel/sched/deadline.c:1815:31: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/deadline.c:1815:70: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected struct sched_dl_entity const *b @@     got struct sched_dl_entity [noderef] __rcu * @@
+   kernel/sched/deadline.c:1815:70: sparse:     expected struct sched_dl_entity const *b
+   kernel/sched/deadline.c:1815:70: sparse:     got struct sched_dl_entity [noderef] __rcu *
+   kernel/sched/deadline.c:2130:39: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *donor @@     got struct task_struct [noderef] __rcu *donor @@
+   kernel/sched/deadline.c:2130:39: sparse:     expected struct task_struct *donor
+   kernel/sched/deadline.c:2130:39: sparse:     got struct task_struct [noderef] __rcu *donor
+   kernel/sched/deadline.c:2973:9: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct sched_domain *[assigned] sd @@     got struct sched_domain [noderef] __rcu *parent @@
+   kernel/sched/deadline.c:2973:9: sparse:     expected struct sched_domain *[assigned] sd
+   kernel/sched/deadline.c:2973:9: sparse:     got struct sched_domain [noderef] __rcu *parent
+   kernel/sched/deadline.c:2618:14: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct task_struct *curr @@     got struct task_struct [noderef] __rcu * @@
+   kernel/sched/deadline.c:2618:14: sparse:     expected struct task_struct *curr
+   kernel/sched/deadline.c:2618:14: sparse:     got struct task_struct [noderef] __rcu *
+   kernel/sched/deadline.c:2619:15: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct task_struct *donor @@     got struct task_struct [noderef] __rcu * @@
+   kernel/sched/deadline.c:2619:15: sparse:     expected struct task_struct *donor
+   kernel/sched/deadline.c:2619:15: sparse:     got struct task_struct [noderef] __rcu *
+   kernel/sched/deadline.c:2693:43: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *donor @@
+   kernel/sched/deadline.c:2693:43: sparse:     expected struct task_struct *p
+   kernel/sched/deadline.c:2693:43: sparse:     got struct task_struct [noderef] __rcu *donor
+   kernel/sched/deadline.c:2713:35: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *donor @@
+   kernel/sched/deadline.c:2713:35: sparse:     expected struct task_struct *p
+   kernel/sched/deadline.c:2713:35: sparse:     got struct task_struct [noderef] __rcu *donor
+   kernel/sched/deadline.c:3312:38: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *tsk @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/deadline.c:3312:38: sparse:     expected struct task_struct *tsk
+   kernel/sched/deadline.c:3312:38: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/deadline.c:3314:23: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *donor @@
+   kernel/sched/deadline.c:3314:23: sparse:     expected struct task_struct *p
+   kernel/sched/deadline.c:3314:23: sparse:     got struct task_struct [noderef] __rcu *donor
+   kernel/sched/deadline.c:3316:44: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected struct sched_dl_entity const *b @@     got struct sched_dl_entity [noderef] __rcu * @@
+   kernel/sched/deadline.c:3316:44: sparse:     expected struct sched_dl_entity const *b
+   kernel/sched/deadline.c:3316:44: sparse:     got struct sched_dl_entity [noderef] __rcu *
+   kernel/sched/deadline.c:3578:23: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/deadline.c:3578:23: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/deadline.c:3578:23: sparse:    struct task_struct *
+   kernel/sched/deadline.c:3631:32: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/build_policy.c: note: in included file:
+   kernel/sched/ext/ext.c:1323:38: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *curr @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/ext/ext.c:1494:48: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/ext/ext.c:1494:48: sparse:    struct task_struct *
+   kernel/sched/ext/ext.c:1494:48: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/ext/ext.c:1643:66: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/ext/ext.c:1643:66: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/ext/ext.c:1643:66: sparse:    struct task_struct *
+   kernel/sched/ext/ext.c:2187:35: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *donor @@
+   kernel/sched/ext/ext.c:2187:35: sparse:     expected struct task_struct *p
+   kernel/sched/ext/ext.c:2187:35: sparse:     got struct task_struct [noderef] __rcu *donor
+   kernel/sched/ext/ext.c:2198:38: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *from @@     got struct task_struct [noderef] __rcu *donor @@
+   kernel/sched/ext/ext.c:2198:38: sparse:     expected struct task_struct *from
+   kernel/sched/ext/ext.c:2198:38: sparse:     got struct task_struct [noderef] __rcu *donor
+   kernel/sched/ext/ext.c:2880:33: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root @@
+   kernel/sched/ext/ext.c:2880:33: sparse:     expected struct scx_sched *sch
+   kernel/sched/ext/ext.c:2880:33: sparse:     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root
+   kernel/sched/ext/ext.c:3016:33: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root @@
+   kernel/sched/ext/ext.c:3016:33: sparse:     expected struct scx_sched *sch
+   kernel/sched/ext/ext.c:3016:33: sparse:     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root
+   kernel/sched/ext/ext.c:3158:38: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *prev @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/ext/ext.c:3158:38: sparse:     expected struct task_struct *prev
+   kernel/sched/ext/ext.c:3158:38: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/ext/ext.c:3389:33: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root @@
+   kernel/sched/ext/ext.c:3389:33: sparse:     expected struct scx_sched *sch
+   kernel/sched/ext/ext.c:3389:33: sparse:     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root
+   kernel/sched/ext/ext.c:3802:62: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *scx_sched @@
+   kernel/sched/ext/ext.c:3802:62: sparse:     expected struct scx_sched *sch
+   kernel/sched/ext/ext.c:3802:62: sparse:     got struct scx_sched [noderef] __rcu *scx_sched
+   kernel/sched/ext/ext.c:4346:33: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root @@
+   kernel/sched/ext/ext.c:4346:33: sparse:     expected struct scx_sched *sch
+   kernel/sched/ext/ext.c:4346:33: sparse:     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root
+   kernel/sched/ext/ext.c:4375:33: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root @@
+   kernel/sched/ext/ext.c:4375:33: sparse:     expected struct scx_sched *sch
+   kernel/sched/ext/ext.c:4375:33: sparse:     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root
+   kernel/sched/ext/ext.c:4387:33: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root @@
+   kernel/sched/ext/ext.c:4387:33: sparse:     expected struct scx_sched *sch
+   kernel/sched/ext/ext.c:4387:33: sparse:     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root
+   kernel/sched/ext/ext.c:4435:33: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root @@
+   kernel/sched/ext/ext.c:4435:33: sparse:     expected struct scx_sched *sch
+   kernel/sched/ext/ext.c:4435:33: sparse:     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root
+   kernel/sched/ext/ext.c:4456:33: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root @@
+   kernel/sched/ext/ext.c:4456:33: sparse:     expected struct scx_sched *sch
+   kernel/sched/ext/ext.c:4456:33: sparse:     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root
+   kernel/sched/ext/ext.c:4477:13: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root @@
+   kernel/sched/ext/ext.c:4477:13: sparse:     expected struct scx_sched *sch
+   kernel/sched/ext/ext.c:4477:13: sparse:     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root
+   kernel/sched/ext/ext.c:4493:13: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root @@
+   kernel/sched/ext/ext.c:4493:13: sparse:     expected struct scx_sched *sch
+   kernel/sched/ext/ext.c:4493:13: sparse:     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root
+   kernel/sched/ext/ext.c:4510:13: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root @@
+   kernel/sched/ext/ext.c:4510:13: sparse:     expected struct scx_sched *sch
+   kernel/sched/ext/ext.c:4510:13: sparse:     got struct scx_sched [noderef] __rcu *[addressable] [toplevel] scx_root
+>> kernel/sched/ext/ext.c:5693:27: sparse: sparse: incorrect type in initializer (different base types) @@     expected void *__tmp @@     got struct scx_kick_syncs * @@
+   kernel/sched/ext/ext.c:5693:27: sparse:     expected void *__tmp
+   kernel/sched/ext/ext.c:5693:27: sparse:     got struct scx_kick_syncs *
+   kernel/sched/ext/ext.c:6513:57: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected struct task_struct const *p @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/ext/ext.c:6513:57: sparse:     expected struct task_struct const *p
+   kernel/sched/ext/ext.c:6513:57: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/ext/ext.c:6514:51: sparse: sparse: incorrect type in argument 5 (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/ext/ext.c:6514:51: sparse:     expected struct task_struct *p
+   kernel/sched/ext/ext.c:6514:51: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/ext/ext.c:7410:40: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct scx_sched *parent @@     got struct scx_sched [noderef] __rcu *scx_sched @@
+   kernel/sched/ext/ext.c:7410:40: sparse:     expected struct scx_sched *parent
+   kernel/sched/ext/ext.c:7410:40: sparse:     got struct scx_sched [noderef] __rcu *scx_sched
+   kernel/sched/ext/ext.c:7726:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *scx_sched @@
+   kernel/sched/ext/ext.c:7726:25: sparse:     expected struct scx_sched *sch
+   kernel/sched/ext/ext.c:7726:25: sparse:     got struct scx_sched [noderef] __rcu *scx_sched
+   kernel/sched/ext/ext.c:8266:32: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct const *p @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/ext/ext.c:8266:32: sparse:     expected struct task_struct const *p
+   kernel/sched/ext/ext.c:8266:32: sparse:     got struct task_struct [noderef] __rcu *curr
+   kernel/sched/ext/ext.c:8615:18: sparse: sparse: symbol 'scx_bpf_dsq_insert___v2' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:8707:1: sparse: sparse: symbol '__scx_bpf_dsq_insert_vtime' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:8934:18: sparse: sparse: symbol 'scx_bpf_dsq_move_to_local___v2' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:9266:18: sparse: sparse: symbol 'scx_bpf_task_set_slice' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:9289:18: sparse: sparse: symbol 'scx_bpf_task_set_dsq_vtime' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:9383:17: sparse: sparse: symbol 'scx_bpf_kick_cid' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:9563:32: sparse: sparse: symbol 'scx_bpf_dsq_peek' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:9602:18: sparse: sparse: symbol 'scx_bpf_dsq_reenq' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:9638:18: sparse: sparse: symbol 'scx_bpf_reenqueue_local___v2' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:9834:17: sparse: sparse: symbol 'scx_bpf_cidperf_cap' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:9885:17: sparse: sparse: symbol 'scx_bpf_cidperf_cur' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:9969:18: sparse: sparse: symbol 'scx_bpf_cidperf_set' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:10011:17: sparse: sparse: symbol 'scx_bpf_nr_cids' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:10025:17: sparse: sparse: symbol 'scx_bpf_nr_online_cids' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:10038:17: sparse: sparse: symbol 'scx_bpf_this_cid' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:10083:33: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   kernel/sched/ext/ext.c:10083:33: sparse:    struct task_struct [noderef] __rcu *
+   kernel/sched/ext/ext.c:10083:33: sparse:    struct task_struct const *
+   kernel/sched/ext/ext.c:10103:17: sparse: sparse: symbol 'scx_bpf_task_cid' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:10198:32: sparse: sparse: symbol 'scx_bpf_cid_curr' was not declared. Should it be static?
+   kernel/sched/ext/ext.c:10223:32: sparse: sparse: symbol 'scx_bpf_tid_to_task' was not declared. Should it be static?
+   kernel/sched/build_policy.c: note: in included file:
+   kernel/sched/ext/cid.c:290:18: sparse: sparse: symbol 'scx_bpf_cid_override' was not declared. Should it be static?
+   kernel/sched/ext/cid.c:351:17: sparse: sparse: symbol 'scx_bpf_cid_to_cpu' was not declared. Should it be static?
+   kernel/sched/ext/cid.c:373:17: sparse: sparse: symbol 'scx_bpf_cpu_to_cid' was not declared. Should it be static?
+   kernel/sched/ext/cid.c:665:18: sparse: sparse: symbol 'scx_bpf_cid_topo' was not declared. Should it be static?
+   kernel/sched/build_policy.c: note: in included file:
+   kernel/sched/ext/idle.c:751:33: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct scx_sched *sch @@     got struct scx_sched [noderef] __rcu *[addressable] [assigned] [toplevel] scx_root @@
+   kernel/sched/ext/idle.c:771:49: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct const *p @@     got struct task_struct [noderef] __rcu *curr @@
+   kernel/sched/ext/idle.c:1065:1: sparse: sparse: symbol '__scx_bpf_select_cpu_and' was not declared. Should it be static?
+   kernel/sched/build_policy.c: note: in included file:
+   kernel/sched/syscalls.c:1418:22: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct task_struct *curr @@     got struct task_struct [noderef] __rcu *donor @@
+   kernel/sched/build_policy.c: note: in included file:
+   kernel/sched/rt.c:1313:23: sparse: sparse: incompatible types in comparison expression (different address spaces):
 
-   mm/bpf_reclaim.c: In function 'bpf_reclaim_request':
->> mm/bpf_reclaim.c:671:23: error: invalid use of undefined type 'struct mem_cgroup'
-     671 |         css_get(&memcg->css);
-         |                       ^~
-   mm/bpf_reclaim.c: In function 'bpf_reclaim_scan_done':
-   mm/bpf_reclaim.c:708:29: error: invalid use of undefined type 'struct mem_cgroup'
-     708 |         css_put(&scan->memcg->css);
-         |                             ^~
+vim +5693 kernel/sched/ext/ext.c
 
+f0e1a0643a59bf kernel/sched/ext.c     Tejun Heo 2024-06-18  5684  
+987e00035c0e68 kernel/sched/ext.c     Tejun Heo 2025-10-22  5685  static void free_kick_syncs(void)
+14c1da3895a116 kernel/sched/ext.c     Tejun Heo 2025-10-08  5686  {
+14c1da3895a116 kernel/sched/ext.c     Tejun Heo 2025-10-08  5687  	int cpu;
+14c1da3895a116 kernel/sched/ext.c     Tejun Heo 2025-10-08  5688  
+14c1da3895a116 kernel/sched/ext.c     Tejun Heo 2025-10-08  5689  	for_each_possible_cpu(cpu) {
+115d1ce9897470 kernel/sched/ext/ext.c Tejun Heo 2026-06-24  5690  		struct scx_kick_syncs __rcu **ksyncs = per_cpu_ptr(&scx_kick_syncs, cpu);
+987e00035c0e68 kernel/sched/ext.c     Tejun Heo 2025-10-22  5691  		struct scx_kick_syncs *to_free;
+14c1da3895a116 kernel/sched/ext.c     Tejun Heo 2025-10-08  5692  
+987e00035c0e68 kernel/sched/ext.c     Tejun Heo 2025-10-22 @5693  		to_free = rcu_replace_pointer(*ksyncs, NULL, true);
+14c1da3895a116 kernel/sched/ext.c     Tejun Heo 2025-10-08  5694  		if (to_free)
+348d3c587ac6fa kernel/sched/ext.c     Zqiang    2025-11-17  5695  			kvfree_rcu(to_free, rcu);
+14c1da3895a116 kernel/sched/ext.c     Tejun Heo 2025-10-08  5696  	}
+14c1da3895a116 kernel/sched/ext.c     Tejun Heo 2025-10-08  5697  }
+14c1da3895a116 kernel/sched/ext.c     Tejun Heo 2025-10-08  5698  
 
-vim +671 mm/bpf_reclaim.c
+:::::: The code at line 5693 was first introduced by commit
+:::::: 987e00035c0e68bc0d44dec811cc9c26310b5bff sched_ext: Rename pnt_seq to kick_sync
 
-   642	
-   643	/**
-   644	 * bpf_reclaim_request - make a request to reclaim from a memcg
-   645	 * @memcg: the memcg
-   646	 * @nr_pages: the pages to reclaim
-   647	 * @swappiness: the swappiness of the scan, as for bpf_proactive_reclaim(). -1 is that of
-   648	 *	the memcg.
-   649	 * @list: the number of folios that the scan takes off the LRU at a time, see struct
-   650	 *	bpf_reclaim_scan. A value above BPF_RECLAIM_LIST_MAX is brought down to it.
-   651	 *
-   652	 * The request is at the node "requested" of the path "reclaim_scan". The program runs its
-   653	 * scan with bpf_reclaim_scan_run() and ends it with bpf_reclaim_scan_done().
-   654	 *
-   655	 * Returns the request, or NULL if there is no memory for it or @swappiness is not valid.
-   656	 */
-   657	__bpf_kfunc struct bpf_reclaim_scan *bpf_reclaim_request(struct mem_cgroup *memcg,
-   658								 unsigned long nr_pages, int swappiness,
-   659								 u32 list)
-   660	{
-   661		struct bpf_reclaim_scan *scan;
-   662	
-   663		if (!IS_ENABLED(CONFIG_MEMCG))
-   664			return NULL;
-   665		if (swappiness != -1 && swappiness != SWAPPINESS_ANON_ONLY &&
-   666		    (swappiness < MIN_SWAPPINESS || swappiness > MAX_SWAPPINESS))
-   667			return NULL;
-   668		scan = kzalloc(sizeof(*scan), GFP_KERNEL);
-   669		if (!scan)
-   670			return NULL;
- > 671		css_get(&memcg->css);
-   672		scan->memcg = memcg;
-   673		scan->nr_to_reclaim = nr_pages;
-   674		scan->swappiness = swappiness;
-   675		scan->list = min(list, BPF_RECLAIM_LIST_MAX);
-   676		return scan;
-   677	}
-   678	
+:::::: TO: Tejun Heo <tj@kernel.org>
+:::::: CC: Tejun Heo <tj@kernel.org>
 
 -- 
 0-DAY CI Kernel Test Service
