@@ -1,47 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524909;
-	b=a3TizLuPy/0H2DmCRT2OrXHo2ufPuHN9wQLcA3/mkLt180KA4RHaqW1P7jjI3hctBblZ
-	 izkAiHXOpmQ+4eeJfR4WuNzfZp5MP0wWvgzr9H0cftmYqZ1NTojmPBrdPBjWP/ZjXN7IK
-	 j3HsWTY1LBrtdMjY4KYs5wQhZ6eOGax8yVLbH8xSq74Hcs41ElPgF8MBo5XmMWxTtnq0p
-	 dCwa0+oNR9yBaYbzF973OwMnrNxpsZrjlNfY7jM3maIaFCI16ww6IE0w/9aNVzwnj/o5a
-	 ozEpe9/YPef9CyOGs9DoH6pMThTXX00THPKq324z1E9vaZsflLTxM8c7h99DE70hHew==
+	t=1796529968;
+	b=ehrdDMIMVnU0Zxbn4rMDBLmklx2YjOGEuHiJ3wU3xOMYMEFF0qSPOHBUKbj15kSWNm4F
+	 EGJdttXmU+SbvITd8hjCF5LvB5DjEhupGzvEuURcgnNq+C3N9o9MUOjheGWoIlGjoNIP/
+	 ko47dEXAk/TN2kUSeqTkDpQH4wzJOmJc6fhZEmKxZ41gSpMVHM1GoTNG4Q7mDjJkO3qEj
+	 fOWFjpUefVWMobDq/gHhpf+2UcqevaOIvL57+wX90Ym/my59DmWkCoMCUp4EHK4fwdgHq
+	 BZ/rPTBd8VZerrOhLebjW3jtpcr3a1Db31yBwtUnBJdlAVDeZquSFCQX4vprJy8HXlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524909;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=JrIEVh0HUIeDM2sbZvlmD+5b9kcpyyPx8Oa3n06E5dg=;
-	b=22U6Z58ZIyfzVUrdfLsskudjn3w4oJsqiyaqPh9ekJZ5z6dbJhkbz35YoBvuGdTOQhOk
-	 gJRv96OU3BBw/5ty9D/AvEt7p0KegNkC5Ik4CD0Jz5prc+pDW3LStFCmL45brq7+kMAxC
-	 5CQCmpPNAFSOc/kEP3XEhUFc36iFVZ4l0AS7SIHfEzNhfl0qSNz3xYD85811PaDwS10W3
-	 d99DPBWO+GzZU4ir1swtRLt1fjh3BqNLHG56gMbC9CTLJOJka5cPghyQEYkh3PWgYyqaC
-	 YLnvgnG9/tHyBNgTL5rRq16F/p3iHb7g4eYzYBT8Y5ua5IhGw3ennNOcBFcfoHdxPdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796529968;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=CwUqvb0J5Myl4+ChZo270NWWxRXWCOrkBKLlfW30KZc=;
+	b=qQooQfqf8irxNSHizoAhNv0rnujkKNwBCKnqMVHkwfA7YlwN8kyGBgqsuPkvylmAVGhz
+	 ZlioeW1o4TIN+2eJt3+y/S/rVemayqMbm7UcNx9483hcaqrFbRAVCScHWT2FnNzG065cv
+	 r+Gqr+I7W4dpayWJXQRM3vSt+1Zn25PPA7KDyxYtDAe5KT1+E1CrTkDcI5sMTBS3gaeEK
+	 q3ISUiKN01NUbBQExfIybN3ohN4ujIWVeNhMxNkzM2oRfZLmQnfRWfjD7gt90k3C0Rv44
+	 tniVvaZ9hw8kMMH0/f12IxddeeVr7eNivRrAaQ3CVSt1/9kozaWrazyVs6IcZE9HeTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lNp1kttT;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bJ9pCD+E;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9131606A31F;
-	Sun,  6 Dec 2026 02:41:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9131606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F68B606A321
+	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 04:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F68B606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lNp1kttT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=JrIEVh0HUIeDM2sbZvlmD+5b9kcpyyPx8Oa3n06E5dg=;
-	b=lNp1kttTgOBdanqRbYLkh8Okn1wTouVI6JmHRFoO/puLfPh2q8FWuHuFt6zGKK
-	Z1MsEKqh91rwpPNBDp1NbXsPLiQ60Axd9r24jaKzbrW6hr6ipOrD+oDBQtsK8bnO
-	dA5nVjY2l/4y4dtbc6FewhcjHxAvZ7C079cqo86jZwjgs=
-Message-ID: <b8031ada-1a24-4614-832d-79064dcef7d9@163.com>
-Date: Sun, 6 Dec 2026 10:41:15 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bJ9pCD+E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796529966; x=1828065966;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=CwUqvb0J5Myl4+ChZo270NWWxRXWCOrkBKLlfW30KZc=;
+  b=bJ9pCD+E0CpKYseQdX25xjV5kJiKQdwrShx3ENOGZ1NEquwZOxDdunB9
+   tz7aBTZ7BPH4hZ7m6M/G+K5Gi7NHv/qDYZFjOENfkjmbh2s3nPNRfaDrG
+   PJVjL1f2EGXVKvkSSitoN8e96vePVpuDB6RV6cyzAcz46A1SC+VpTCeCe
+   4xcZcQwj5Y8a7yxYfhoNEeg/wwxlIoAmh3YCzO0gCnERzy4zbkPix59bO
+   VlsXpmr/+3r7/kqt/afw3dGWsxgg0Yzw270eipZtMpThbC1jWF57wC9Wq
+   DyDhRvX13E2Xijw0cV7FHKDEH0VyNNZYSYkneyS2H9daQUdbDmZJTAdfh
+   Q==;
+X-CSE-ConnectionGUID: LbdjoAwhSsqKRs9eRouDVg==
+X-CSE-MsgGUID: GrK2Nhf9SfCM5YaTSMdoyg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5484559"
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="5484559"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 20:06:05 -0800
+X-CSE-ConnectionGUID: aymvd9KIQfORtTTPUj+t9w==
+X-CSE-MsgGUID: 2hb4uQWXRrG2wYfwtY2yDw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="14630307"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa003.fm.intel.com with ESMTP; 05 Dec 2026 20:05:59 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xa3Vc-00000001nOX-1aCv;
+	Sun, 06 Dec 2026 04:05:56 +0000
+Date: Sun, 6 Dec 2026 12:05:40 +0800
+From: kernel test robot <lkp@intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, willy@infradead.org,
+	mathieu.desnoyers@efficios.com,
+	David Laight <david.laight.linux@gmail.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	akpm@linux-foundation.org, Yafang Shao <laoar.shao@gmail.com>,
+	andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com,
+	Petr Mladek <pmladek@suse.com>
+Cc: oe-kbuild-all@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
+	kernel-dev@igalia.com, linux-mm@kvack.org,
+	linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	=?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>
+Subject: Re: [PATCH v9 6/7] prctl: Add support for long user thread names
+Message-ID: <20261206115743.H5syVLf6-lkp@intel.com>
+References: <20261205-tonyk-long_name-v9-6-98244983d8b3@igalia.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -51,125 +96,68 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 2/6] ntfs: roll back the size update when the attribute
- lookup fails
-To: kernel test robot <lkp@intel.com>, Hongling Zeng
- <zenghongling@kylinos.cn>, linkinjeon@kernel.org, hyc.lee@gmail.com
-Cc: oe-kbuild-all@lists.linux.dev, ntfs@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Baolin Liu <liubaolin@kylinos.cn>
-References: <20261202054112.1138977-3-zenghongling@kylinos.cn>
- <20261205213335.QXttRKO7-lkp@intel.com>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261205213335.QXttRKO7-lkp@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgDXPEBLyxRrfmkeKQ--.57463S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGFWfAF43Jw48Ar1xAr4kCrg_yoWrAw4kpr
-	Wj9rn2yrWUXrn7Jrs7KrW5Xw15Kw4kXw45WFyDGF1fAFWDWr10qF1xKrWI9FZ2v34kKry5
-	tryqqrZ3Zr1DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U5xhJUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6g3lsGsUy03SEwAA3K
+In-Reply-To: <20261205-tonyk-long_name-v9-6-98244983d8b3@igalia.com>
+
+Hi Andr�,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on 1f9c740f15dae336d5dea23faf51e451e7e9f55b]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Andr-Almeida/treewide-Get-rid-of-get_task_comm/20261205-223915
+base:   1f9c740f15dae336d5dea23faf51e451e7e9f55b
+patch link:    https://lore.kernel.org/r/20261205-tonyk-long_name-v9-6-98244983d8b3%40igalia.com
+patch subject: [PATCH v9 6/7] prctl: Add support for long user thread names
+config: arm64-randconfig-1001-20261206 (https://download.01.org/0day-ci/archive/20261206/20261206115743.H5syVLf6-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206115743.H5syVLf6-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261206115743.H5syVLf6-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from arch/arm64/include/asm/pointer_auth.h:6,
+                    from arch/arm64/include/asm/processor.h:45,
+                    from include/linux/processor.h:6,
+                    from include/linux/interrupt_rc.h:17,
+                    from include/linux/spinlock.h:60,
+                    from include/linux/mmzone.h:8,
+                    from include/linux/gfp.h:7,
+                    from include/linux/slab.h:17,
+                    from include/linux/resource_ext.h:11,
+                    from include/linux/acpi.h:14,
+                    from include/acpi/apei.h:9,
+                    from include/acpi/ghes.h:5,
+                    from include/linux/arm_sdei.h:8,
+                    from arch/arm64/kernel/asm-offsets.c:11:
+>> include/uapi/linux/prctl.h:62:27: error: expected identifier before numeric constant
+      62 | #define TASK_COMM_EXT_LEN 64
+         |                           ^~
+   include/linux/sched.h:326:9: note: in expansion of macro 'TASK_COMM_EXT_LEN'
+     326 |         TASK_COMM_EXT_LEN = 64,
+         |         ^~~~~~~~~~~~~~~~~
+   make[3]: *** [scripts/Makefile.build:185: arch/arm64/kernel/asm-offsets.s] Error 1 shuffle=1059348822
+   make[3]: Target 'prepare' not remade because of errors.
+   make[2]: *** [Makefile:1417: prepare0] Error 2 shuffle=1059348822
+   make[2]: Target 'prepare' not remade because of errors.
+   make[1]: *** [Makefile:248: __sub-make] Error 2 shuffle=1059348822
+   make[1]: Target 'prepare' not remade because of errors.
+   make: *** [Makefile:248: __sub-make] Error 2 shuffle=1059348822
+   make: Target 'prepare' not remade because of errors.
 
 
+vim +62 include/uapi/linux/prctl.h
 
-在 2026/12/5 21:38, kernel test robot 写道:
-> Hi Hongling,
-> 
-> kernel test robot noticed the following build errors:
-> 
-> [auto build test ERROR on next-20261130]
-> [also build test ERROR on v7.4-rc5]
-> [cannot apply to brauner-vfs/vfs.all linus/master v7.4-rc5 v7.4-rc4 v7.4-rc3]
-> [If your patch is applied to the wrong git tree, kindly drop us a note.
-> And when submitting patch, we suggest to use '--base' as documented in
-> https://git-scm.com/docs/git-format-patch#_base_tree_information]
-> 
-> url:    https://github.com/intel-lab-lkp/linux/commits/Hongling-Zeng/ntfs-mark-the-record-dirtied-by-a-resident-write-in-iomap_end/20261202-134107
-> base:   next-20261130
-> patch link:    https://lore.kernel.org/r/20261202054112.1138977-3-zenghongling%40kylinos.cn
-> patch subject: [PATCH v6 2/6] ntfs: roll back the size update when the attribute lookup fails
-> config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261205/20261205213335.QXttRKO7-lkp@intel.com/config)
-> compiler: sh4-linux-gcc (GCC) 16.2.0
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205213335.QXttRKO7-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261205213335.QXttRKO7-lkp@intel.com/
-> 
-> All errors (new ones prefixed by >>):
-> 
->     fs/ntfs/inode.c: In function 'ntfs_inode_rollback_enlarge':
->>> fs/ntfs/inode.c:4173:40: error: implicit declaration of function 'ntfs_attr_set_data_size' [-Wimplicit-function-declaration]
->      4173 |                         rollback_err = ntfs_attr_set_data_size(ni,
->           |                                        ^~~~~~~~~~~~~~~~~~~~~~~
-> 
-> 
-> vim +/ntfs_attr_set_data_size +4173 fs/ntfs/inode.c
+    61	
+  > 62	#define TASK_COMM_EXT_LEN 64
+    63	
 
-Hi Hongling,
-    I think this one comes from the base tree rather than the patch.
-    2/6 calls ntfs_attr_set_data_size(), which was added by "ntfs: trim the
-sizes after a short write",
-and the series is based on that commit. The tree the robot used,
-next-20261130, did not have it yet; next-20261204 does.
-    On ntfs-next the series builds fine for me, so I would leave the
-code as it is.
-
-Thanks,
-Baolin.
-> 
->    4146	
->    4147	/* Undo the deferred size update like ntfs_write_rollback() does. */
->    4148	static void ntfs_inode_rollback_enlarge(struct inode *vi,
->    4149			struct ntfs_inode *mrec_ni, s64 new_data_size,
->    4150			s64 old_data_size, s64 old_alloc_size)
->    4151	{
->    4152		struct ntfs_inode *ni = NTFS_I(vi);
->    4153		bool stream = ntfs_inode_is_named_stream(ni);
->    4154		unsigned long flags;
->    4155		s64 current_data_size;
->    4156		int rollback_err = 0;
->    4157	
->    4158		if (stream)
->    4159			truncate_setsize(vi, old_data_size);
->    4160	
->    4161		mutex_lock(&mrec_ni->mrec_lock);
->    4162		read_lock_irqsave(&ni->size_lock, flags);
->    4163		current_data_size = ni->data_size;
->    4164		read_unlock_irqrestore(&ni->size_lock, flags);
->    4165		if (current_data_size == new_data_size) {
->    4166			/* Free only what the write allocated. */
->    4167			s64 keep = max(old_data_size, old_alloc_size);
->    4168	
->    4169			if (ni->allocated_size > keep)
->    4170				rollback_err = __ntfs_attr_truncate_vfs(ni, keep,
->    4171						keep);
->    4172			if (!rollback_err && ni->data_size != old_data_size)
->> 4173				rollback_err = ntfs_attr_set_data_size(ni,
->    4174						old_data_size);
->    4175		}
->    4176		mutex_unlock(&mrec_ni->mrec_lock);
->    4177		if (rollback_err) {
->    4178			/* The sizes may be inconsistent now. */
->    4179			read_lock_irqsave(&ni->size_lock, flags);
->    4180			current_data_size = ni->data_size;
->    4181			read_unlock_irqrestore(&ni->size_lock, flags);
->    4182			i_size_write(vi, current_data_size);
->    4183			NVolSetErrors(ni->vol);
->    4184			ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
->    4185					rollback_err);
->    4186		} else if (current_data_size != new_data_size) {
->    4187			/* A concurrent write took over the extension. */
->    4188			i_size_write(vi, current_data_size);
->    4189		} else if (!stream) {
->    4190			/* No folio was dropped. */
->    4191			i_size_write(vi, old_data_size);
->    4192		}
->    4193	}
->    4194	
-> 
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
