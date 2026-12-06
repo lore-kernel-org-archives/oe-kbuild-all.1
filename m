@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597496;
-	b=voHvZZVRtoStL3fCWfZA/7R/PftslvYAspRt7soDMTPxaEANeE61LSqPTiJl+FGV/SI1
-	 8gndsqfGJSI16hHUdkD/j5i2yOlyyYWERGiw/RPGPjSNuolsXbJ8Sgl4yZzyLVrP45yBt
-	 lTsAkheupDJlnRw7zGq+lQz9kRNNSlr0o740L+hy/NbQ6wkKMHpltuhsUpB2KU/v1Y94N
-	 b3+L3tsqxYeQARbNnM7zy3fPFnisenLMV2fwVnXAyX61Nv2wcQh7ToUmL0l1aaf/lrHTk
-	 blTGx5GoiSWAOJ0kGQQJuYSylBAihtd2tdQbz/HzyPdTOccMvsGnTh6MFJ2fAdLPJTA==
+	t=1796599042;
+	b=GD5ubCr55o+wa1AOXdHeTh0CHkykdA8ooQ33YTCjHu8Xeg1Q6FunT4+I7cfeeLucPMZP
+	 U5sfzlS3iez1ffBzeHuAN9HFSGOp19nDrmyV9K/9yl1nHdw3hObIxWKSLLuhhFGo0YuGL
+	 Ac666TpXt2GR1Dfz+SmltlyqkZt/ZWBV2IdNAXnla4U7XTp3ihKA8LmZMWJgeGI+MFvlE
+	 DtjIPjgnr2uIrlWnIeybCHt/aUxUDdwnVyPvWos98uVfB6rT1glx2rp6ThvVWKL9TfJ4F
+	 0C9eDo0RNMOjqzPDpz0U2NvLceBEw1xuR4Y/Y/DkMIXNp9ou6wc/5by1a7S4Sg4Pyjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597496;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=43MGJ30VN0kfuExxmNbbwcCMRE6DDlYHAQR/nxkCiBY=;
-	b=zNK6Yzf0mZYKAoUt7ZU2/kWGUsHKkYn19sAn8sZozoNuAt3Fqlrzj5dMltDQSAmHDt2b
-	 CRhBTKcwUvo4y7nfCQxhwI938+2O4ag7COxRus661H9+T3daEMGhmDKNnkO5sHVZZkam+
-	 Yjd8cuoQtAjLAhEJDVKR+dUo90qKlxtwQ8Xicikaw8R+ySbFMea2ge25GvrUa8pNpF5P/
-	 5NLXF8WsquQ4hW7p7rtHpdU+LWQskXwGlm9VOPxcQKSd8n9XtF7FOFI2rbiDF3lRjSjjG
-	 vGvCKal5yRvc8nGGQlOxNqf4hZkkFZDyH+ooulroi2xCb+7sRurCfa6yjcpDIWpDEtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796599042;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=TMH3EnQ3TTXPnJTyoV56SIpCs0Pl93XGbi7xhpE7/R4=;
+	b=2mL084aEz9vzYW/RbpbtVQMi0uwnMomXtt7XGIraW2uRB0cmCcN1EXxHtev8VcT5Xtu+
+	 A1so0DLVWNUgUQ2gmL2uuY38aO1zQx3/nBNrfElcy9cTEzqWH72nC/unto4wm1EXA9fg6
+	 yndtiNgZ4Kk4Z/gpVgJXtSujO/JaQK4G1dl4eVZV32VRjG2PGLpJ9dYTwOfHn6fEnfLid
+	 XlB2qvSNDT3dWXSBmruEOg+ByTGFb6V28lmp0dTOjlx1ntmSZrFH6y20/ENvF3JE7XAmY
+	 h2XOq5s1kuGoPXVI9o5CSBan4fbCC9cifdCoJ2Lsue6y3fZnlKVg/Vy6qeW6tHr5N/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSzzp4mV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L2Q8OXYc;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44942606A32F
-	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 22:51:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D70606A321
+	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 23:17:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34D70606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSzzp4mV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D132E1F0092B
-	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 22:51:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796597495;
-	bh=43MGJ30VN0kfuExxmNbbwcCMRE6DDlYHAQR/nxkCiBY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=DSzzp4mV/DaoHK1lUyOgZYAKva0rZnaFcOgp3FOBCqkuiFJ9h0bV7Ga04G+d3gyNO
-	 nVehIFVbOOLnz2U90d7Z5FAqbIq+88IgT3g1ZqfoHHOOyjc/H2Y5ZGPkm/F5FvmiDo
-	 fjt7N947vA/826aT0kZmZbe9Y6ft1Ea+ntT8axaSFw4C+PlIBdPRK16jEW8X2bd7iN
-	 jp4Zo032+G5xLCpyNHWUssrrJA1MkakB3oIAn+hEkWCMxgwcJEGUxzvkMnzunmtO/s
-	 z7yCkzaXefntg34JMJSnLXSwWYrVvFci/UxP0YsYxYNyvNxRYJJjzeRniYM6Tl3Pnd
-	 wuCfmBzY06DUg==
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55410acdb0so149520666b.1
-        for <oe-kbuild-all@lists.linux.dev>; Sun, 06 Dec 2026 14:51:35 -0800 (PST)
-X-Gm-Message-State: APuU4Z8saWoLUvJub6BQyEA4Ii6NpsOaj1RPt3+txs7j196ddagoUgEI
-	zkK/J7N0WrAQEb9QJkGPoN6mPUILk5NHHx9cKbWsejGlMzbGlI2gxKxHrvcTWsGrM+Gmfjn/ygL
-	JwvT9g/7sjL7kChVX7HU3I3atJ/LTzjk=
-X-Received: by 2002:a17:907:9618:b0:c52:5552:4fc0 with SMTP id
- a640c23a62f3a-c526223e763mr517637266b.28.1796597494562; Sun, 06 Dec 2026
- 14:51:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L2Q8OXYc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796599043; x=1828135043;
+  h=date:from:to:cc:subject:message-id;
+  bh=TMH3EnQ3TTXPnJTyoV56SIpCs0Pl93XGbi7xhpE7/R4=;
+  b=L2Q8OXYcrbpGfJpdMr63O1CIkX/09SXPuiVvPVstk8qWXk+ea7wjyAGa
+   GeQnnuvzz59XfHJ+0WOTTyK+4QCcr8tOCip/gIzCVlXnffLGCbtbDvvlY
+   +pWahyRNYFglvpDvdvytpgadM9kNLF6EbIgX9Icwy5mESqhYh4Ap8Z3aq
+   1paxe2ZMO/SqHS/q/cv+CRiGfry0ppoixSsI2Klxr9FcDxZy/LwVpj0Nh
+   asDyaJbSN5IXyE+s4MoI76unb08WYDiWd3ezmBhkNmR+ijWcfI2RYuLed
+   Ioo6jIT9x5I4ufHjLtLxj+i3VHNSwkz/gmdKp9CovMkXPP/6lF5MyvCsI
+   g==;
+X-CSE-ConnectionGUID: W5L8VV7mQcu6b2PVOFTXiQ==
+X-CSE-MsgGUID: 44XUeqnyTBCBEEBvz3JaBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5521380"
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="5521380"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 15:17:22 -0800
+X-CSE-ConnectionGUID: uk28v81DTLa0QqrloHSIVQ==
+X-CSE-MsgGUID: Mx7cOcaGTFO697dW6CQojA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="14850834"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa007.fm.intel.com with ESMTP; 06 Dec 2026 15:17:20 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xaLTp-000000005Ei-29cU;
+	Sun, 06 Dec 2026 23:17:17 +0000
+Date: Mon, 07 Dec 2026 00:16:38 +0100
+From: kernel test robot <lkp@intel.com>
+To: Janne Grunau <j@jannau.net>
+Cc: oe-kbuild-all@lists.linux.dev, Sven Peter <sven@kernel.org>,
+ Michael Reeves <michael.reeves077@gmail.com>
+Subject: [linux-next:master 15490/16297]
+ arch/arm64/boot/dts/apple/t8122-j433.dtb: spmi@2e4714000 (apple,t8122-spmi):
+ compatible: 'oneOf' conditional failed, one must be fixed:
+Message-ID: <20261207000755.uqBtUc7q-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -57,48 +81,56 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261205142120.HZZ7Krp9-lkp@intel.com>
-In-Reply-To: <20261205142120.HZZ7Krp9-lkp@intel.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 7 Dec 2026 07:51:22 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-mschmbQG1=MYyYfCDNjVp1hmO9YHUsP3PimkAPzrLgw@mail.gmail.com>
-X-Gm-Features: Aa3M54oEKcAlcaSNfJNPRK13DtZNS7UDGlyNUkUJRriO9Y58HVlaCjeHdfxmJso
-Message-ID: <CAKYAXd-mschmbQG1=MYyYfCDNjVp1hmO9YHUsP3PimkAPzrLgw@mail.gmail.com>
-Subject: Re: fs/ntfs/ea.c:683:31: sparse: sparse: cast truncates bits from
- constant value (ffff7fff becomes 7fff)
-To: kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 6, 2026 at 8:30=E2=80=AFPM kernel test robot <lkp@intel.com> wr=
-ote:
->
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.gi=
-t master
-> head:   28a23309c8e40d651faf4cc3cc9b71458a11b987
-> commit: 48996054b7069c4107956d685810535ce90486b4 ntfs: add named stream i=
-octls support
-> date:   7 weeks ago
-> config: hexagon-randconfig-r2305-20261203 (https://download.01.org/0day-c=
-i/archive/20261205/20261205142120.HZZ7Krp9-lkp@intel.com/config)
-> compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project c=
-81a35549c5c976f799dc394e6eaf41da1ff2f64)
-> sparse: v0.6.5-rc1-94-g0d159c10
-> reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archi=
-ve/20261205/20261205142120.HZZ7Krp9-lkp@intel.com/reproduce)
->
-> If you fix the issue in a separate patch/commit (i.e. not just a new vers=
-ion of
-> the same patch/commit), kindly add following tags
-> | Fixes: 48996054b706 ("ntfs: add named stream ioctls support")
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261205142120.HZZ7Krp9-l=
-kp@intel.com/
->
-> sparse warnings: (new ones prefixed by >>)
-> >> fs/ntfs/ea.c:683:31: sparse: sparse: cast truncates bits from constant=
- value (ffff7fff becomes 7fff)
-I will fix it.
-Thanks for the report!
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+head:   29beb21c21ada7207692b2d69fc58dcd15dab6e9
+commit: ab8224429ddd008acbc953cf3be69261d9f9821c [15490/16297] arm64: dts: apple: t8122: Add NUB SPMI controller and PMIC
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261207/20261207000755.uqBtUc7q-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.10.dev9+g7453fd0b0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207000755.uqBtUc7q-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261207000755.uqBtUc7q-lkp@intel.com/
+
+dtcheck warnings: (new ones prefixed by >>)
+>> arch/arm64/boot/dts/apple/t8122-j433.dtb: spmi@2e4714000 (apple,t8122-spmi): compatible: 'oneOf' conditional failed, one must be fixed:
+   	'apple,t8122-spmi' is not one of ['apple,t6020-spmi', 'apple,t8012-spmi', 'apple,t8015-spmi']
+   	'apple,t8122-spmi' is not one of ['apple,t8103-spmi', 'apple,t6000-spmi', 'apple,t8112-spmi']
+   	'apple,spmi' was expected
+   	from schema $id: http://devicetree.org/schemas/spmi/apple,spmi.yaml
+>> arch/arm64/boot/dts/apple/t8122-j433.dtb: /soc/spmi@2e4714000: failed to match any schema with compatible: ['apple,t8122-spmi', 'apple,t8103-spmi']
+--
+>> arch/arm64/boot/dts/apple/t8122-j434.dtb: spmi@2e4714000 (apple,t8122-spmi): compatible: 'oneOf' conditional failed, one must be fixed:
+   	'apple,t8122-spmi' is not one of ['apple,t6020-spmi', 'apple,t8012-spmi', 'apple,t8015-spmi']
+   	'apple,t8122-spmi' is not one of ['apple,t8103-spmi', 'apple,t6000-spmi', 'apple,t8112-spmi']
+   	'apple,spmi' was expected
+   	from schema $id: http://devicetree.org/schemas/spmi/apple,spmi.yaml
+>> arch/arm64/boot/dts/apple/t8122-j434.dtb: /soc/spmi@2e4714000: failed to match any schema with compatible: ['apple,t8122-spmi', 'apple,t8103-spmi']
+--
+>> arch/arm64/boot/dts/apple/t8122-j504.dtb: spmi@2e4714000 (apple,t8122-spmi): compatible: 'oneOf' conditional failed, one must be fixed:
+   	'apple,t8122-spmi' is not one of ['apple,t6020-spmi', 'apple,t8012-spmi', 'apple,t8015-spmi']
+   	'apple,t8122-spmi' is not one of ['apple,t8103-spmi', 'apple,t6000-spmi', 'apple,t8112-spmi']
+   	'apple,spmi' was expected
+   	from schema $id: http://devicetree.org/schemas/spmi/apple,spmi.yaml
+>> arch/arm64/boot/dts/apple/t8122-j504.dtb: /soc/spmi@2e4714000: failed to match any schema with compatible: ['apple,t8122-spmi', 'apple,t8103-spmi']
+--
+>> arch/arm64/boot/dts/apple/t8122-j613.dtb: spmi@2e4714000 (apple,t8122-spmi): compatible: 'oneOf' conditional failed, one must be fixed:
+   	'apple,t8122-spmi' is not one of ['apple,t6020-spmi', 'apple,t8012-spmi', 'apple,t8015-spmi']
+   	'apple,t8122-spmi' is not one of ['apple,t8103-spmi', 'apple,t6000-spmi', 'apple,t8112-spmi']
+   	'apple,spmi' was expected
+   	from schema $id: http://devicetree.org/schemas/spmi/apple,spmi.yaml
+>> arch/arm64/boot/dts/apple/t8122-j613.dtb: /soc/spmi@2e4714000: failed to match any schema with compatible: ['apple,t8122-spmi', 'apple,t8103-spmi']
+--
+>> arch/arm64/boot/dts/apple/t8122-j615.dtb: spmi@2e4714000 (apple,t8122-spmi): compatible: 'oneOf' conditional failed, one must be fixed:
+   	'apple,t8122-spmi' is not one of ['apple,t6020-spmi', 'apple,t8012-spmi', 'apple,t8015-spmi']
+   	'apple,t8122-spmi' is not one of ['apple,t8103-spmi', 'apple,t6000-spmi', 'apple,t8112-spmi']
+   	'apple,spmi' was expected
+   	from schema $id: http://devicetree.org/schemas/spmi/apple,spmi.yaml
+>> arch/arm64/boot/dts/apple/t8122-j615.dtb: /soc/spmi@2e4714000: failed to match any schema with compatible: ['apple,t8122-spmi', 'apple,t8103-spmi']
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
