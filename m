@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796556539;
-	b=QTbf43s7uhvQT/3lBawMyOrrfIETO2mms4y+yOauYrZzYMxE4/NkSeonwJnrJvKMoZKf
-	 ou7aLyIMvkzDIwxjaU92uBS2IGbWpbGFNzRjPDWd/T51LOMsX/SxScot0Tk3msGf521CI
-	 07NrDrGllgLlb3S/SxxQuBqGQyrHKNeu9oehxRzuV8cO4X0HJ5a8u6O86WjmGnhmIJSVw
-	 Tn4ZkeE8453/RBIQz8U1P1OiTgRM+tLSnOPkuUMWNMbKcG6jSEvfOxmJPd2JTat6Thb9U
-	 QOeTYnaGNpXW/NAsUYkLkPgNVMamSYtvKM/n1YSxAgB0YMdYLsS9Znsqh/zPvC8YxYg==
+	t=1796556540;
+	b=aPZl5lq18n33Fo7+NZAiaaSH9k2qi303QJttaTcUK1L8plC6loiJvll+pLplzIHlxb27
+	 LHB2r+6WrS/Njz+6jtD30pZ+/WYUrIjz4uog0Ec9C0j0NX4FrSIdPuto3C/hinbPTiPMl
+	 qSy5qAiTKtKHgVra3/DWlrJ9F2ktxSe2bOHaceTmR49fcAqgD5BVsYfRcNjAJaFjnMail
+	 JtDTNSbURYpmCuz6GCT2sy/uY5FkyN1Q2jUEiRhSbpN1WAywjRqhMYxhroKYLFIrr1JFE
+	 mVN2ggUreOyuBDPG5lLLzerBVC7QWXVsBEfRn8TZnnpofNgzHYqrh14BA+k/j31QLVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796556539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796556540;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=Ip2If9jUqzdF6xaap319fjJ6Oq3/H44/ykYRDOk/F6Q=;
-	b=JJp0+9Iue6w5dQv9nt2W9H+M/tnnswpeqivsLrG+dbU2E+BBs9bq3c1l8n1PwEWq7AMZ
-	 AE0y6g+QsalIrBt0q+m/qsw2uQyC/MBgRhYdngiqpIJU/iHJ3eyW6BADh8+7Rg5mVCAgj
-	 EMukjLMytw0VymKuARAYa1senet/lpIiFFrbuOADLwfcifJqURpNYzJPZXVhqpCJp6Pew
-	 VLk7TYO5FFjTgSM89jMdwiZqa9iKFsVmw3IU4bIgElEeald7bSZrusX8rrvIyU1g6/+2g
-	 6hmBbel6uFh0smdYtBDGzdTe/W4cIoNTc+CNwbVlQNS0+WCuyJoei/cq66ZrCkcgWFA==
+	bh=gfIE8cZjV9cvAZ0gCLXPgeKQHOaZATE5N+0vTfC3fp0=;
+	b=jFqMQCRTRF2oSn0L0EGo6coboUQ7cy/BvgzunS8kQN4C+sVaa0FaFnkd80KBxCjOk90Y
+	 TAb5onMOfFOCVYa/ee6LDNzcNQZhs1I+AauOKUQ58syv9GSdHMyfZZ37vwancCVq1scBi
+	 HzIvaXpGPL5KoUw0Ztc8DPK+9SIVjZhjfuNbEHmIslLwi3FUlJnqmPpbPHf0CxEkbYBuw
+	 B65BIzptcTzrrIT/aalYIoVRrYNiD8pGcG42ppNRzO76y4JgrzDflPvfQpiKytTtl7FEz
+	 MBoHuI5NaREQCATjUdx3ivX5pTO4gH/gJkX0rKBUorERBMlvQykfh23VUoMf72QNqQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Spx1DPOI;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Kafh3ZR/";
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21034606A699
-	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 11:28:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21034606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0FCA606A68F
+	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 11:28:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0FCA606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Spx1DPOI
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kafh3ZR/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796556539; x=1828092539;
   h=date:from:to:cc:subject:message-id;
-  bh=Ip2If9jUqzdF6xaap319fjJ6Oq3/H44/ykYRDOk/F6Q=;
-  b=Spx1DPOIU1EFfpgmxKzA6yn6+4LHaHEHncN/T0AnqPGH062WtASdGeIL
-   xIpDbQkkC1Z1G9C6H/uMoDvUva/NYA2EPDY+5l8EMVeOOQ79Ytv+5Msib
-   K0tUX6IltEzUFKtj5W9ttN3rb//faXnyKTSFUAUyfiIeISSTQBOsH25Pi
-   Ay8CnAaXbxlYjODcEInDrNA+sJ+9F5g/tiJI6X/M2pPPnbnASpkjN15++
-   Lr6YCa5QQ1rQbBs3rcEumnNkzfa9gYqI91jaqMHnR9/9QQzwsZu06s/vG
-   vWRHX2wzh9/wNOJV7+64qv53UsUTQlHkjOyoCrD6arsCFgXK0nxAF5quJ
-   g==;
-X-CSE-ConnectionGUID: yNXAvVLGTDmEQ/ClWV3atA==
-X-CSE-MsgGUID: L/mj53STSBKX3xsPsZ662w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5393304"
+  bh=gfIE8cZjV9cvAZ0gCLXPgeKQHOaZATE5N+0vTfC3fp0=;
+  b=Kafh3ZR/aRH0od9fQ2QAUf9uGN5tv4dUZs2I2FSFKNGXSm1PHNJqyxoF
+   PTZNFLr1Qzh4HrC81mFeBolgh9nO59JiOIcy3qdOCGtIs5w/TBgfOcVMY
+   yQlmoH4p8fUdBUeijUjKZtu2WBHlZrEgV8RxvTNLg13FgJoa+Dj2OzC4g
+   Y5h624KLm8yPVewy7mc3ePzwB5ckPGz6Aav5XsT18X8K/SzZtulkttzJY
+   9gralkDWF4NHKCDNkETAeQREoLNw2oGp142PRwP4n+3vyLL5rih0nSKdy
+   QN3RAjs+w2Wzc5MPxs9QkdvV74JKhhwLs3tLV2XhwOfMRZQnq7VXPij7v
+   A==;
+X-CSE-ConnectionGUID: NJOG0AcxSt+jXxmmgM5PtA==
+X-CSE-MsgGUID: 9AINMv6DS12mU9cEAHLh0A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5498709"
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5393304"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:28:56 -0800
-X-CSE-ConnectionGUID: NvSRddBsQKeRdDz/TkJe4g==
-X-CSE-MsgGUID: IkCWZYCjS5KIeOYL7KvA1w==
+   d="scan'208";a="5498709"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:28:56 -0800
+X-CSE-ConnectionGUID: hn+VOCx/SRuH+7001QKlIg==
+X-CSE-MsgGUID: 2b2DvszgSYu9d7VeCjtcSw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5930814"
+   d="scan'208";a="14804115"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 06 Dec 2026 03:28:54 -0800
+  by fmviesa006.fm.intel.com with ESMTP; 06 Dec 2026 03:28:55 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaAQG-000000004w9-2qnr;
-	Sun, 06 Dec 2026 11:28:52 +0000
-Date: Sun, 06 Dec 2026 12:27:51 +0100
+	id 1xaAQH-000000004wj-0to8;
+	Sun, 06 Dec 2026 11:28:53 +0000
+Date: Sun, 06 Dec 2026 12:28:09 +0100
 From: kernel test robot <lkp@intel.com>
-To: Ajay KV <ajay.k.v@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev,
- Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Subject: [linux-next:master 14609/15362]
- drivers/bluetooth/btintel_pcie.c:981:2: warning: mutex 'data->hdev->req_lock'
- is not held on every path through here
-Message-ID: <20261204161436.vzWHrHAx-lkp@intel.com>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Joerg Roedel <joerg.roedel@amd.com>,
+ Tomasz Jeznach <tjeznach@rivosinc.com>
+Subject: drivers/iommu/riscv/iommu.c:164:29: sparse: sparse:
+ incorrect type in assignment (different address spaces)
+Message-ID: <20261204213420.lxpla6QX-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -82,185 +82,122 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   0b5bb03d26a268f2606e3f574b277a1105136328
-commit: 738af1958d2e7205008ca818352199ae8e454509 [14609/15362] Bluetooth: btintel_pcie: Dispatch yoyo triggers at timepoints
-config: riscv-allmodconfig (https://download.01.org/0day-ci/archive/20261204/20261204161436.vzWHrHAx-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project c81a35549c5c976f799dc394e6eaf41da1ff2f64)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204161436.vzWHrHAx-lkp@intel.com/reproduce)
+Hi Jason,
+
+First bad commit (maybe != root cause):
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   5dff0c81e94cd72d52bdfbb6044462c1be10f8d0
+commit: 7cd0c655f02f08a5de851059ac8360e5d10fae62 iommu/riscv: Allow RISC_VIOMMU to COMPILE_TEST
+date:   9 months ago
+config: powerpc64-randconfig-r2308-20261203 (https://download.01.org/0day-ci/archive/20261204/20261204213420.lxpla6QX-lkp@intel.com/config)
+compiler: powerpc64-linux-gcc (GCC) 11.5.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204213420.lxpla6QX-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 7cd0c655f02f ("iommu/riscv: Allow RISC_VIOMMU to COMPILE_TEST")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261204161436.vzWHrHAx-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204213420.lxpla6QX-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+>> drivers/iommu/riscv/iommu.c:164:29: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void *base @@     got void [noderef] __iomem * @@
+   drivers/iommu/riscv/iommu.c:164:29: sparse:     expected void *base
+   drivers/iommu/riscv/iommu.c:164:29: sparse:     got void [noderef] __iomem *
+>> drivers/iommu/riscv/iommu.c:700:41: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected unsigned long long [usertype] *ddt_root @@     got void [noderef] __iomem * @@
+   drivers/iommu/riscv/iommu.c:700:41: sparse:     expected unsigned long long [usertype] *ddt_root
+   drivers/iommu/riscv/iommu.c:700:41: sparse:     got void [noderef] __iomem *
+   drivers/iommu/riscv/iommu.c:859:16: sparse: sparse: Initializer entry defined twice
+   drivers/iommu/riscv/iommu.c:859:16: sparse:   also defined here
+   drivers/iommu/riscv/iommu.c:1184:18: sparse: sparse: Initializer entry defined twice
+   drivers/iommu/riscv/iommu.c:1184:18: sparse:   also defined here
+   drivers/iommu/riscv/iommu.c:1293:16: sparse: sparse: Initializer entry defined twice
+   drivers/iommu/riscv/iommu.c:1293:16: sparse:   also defined here
 
->> drivers/bluetooth/btintel_pcie.c:981:2: warning: mutex 'data->hdev->req_lock' is not held on every path through here [-Wthread-safety-analysis]
-     981 |         mutex_lock(&data->yoyo.lock);
-         |         ^
-   include/linux/mutex.h:193:26: note: expanded from macro 'mutex_lock'
-     193 | #define mutex_lock(lock) mutex_lock_nested(lock, 0)
-         |                          ^
-   drivers/bluetooth/btintel_pcie.c:965:3: note: mutex acquired here
-     965 |                 hci_req_sync_lock(hdev);
-         |                 ^
-   include/net/bluetooth/hci_sync.h:15:35: note: expanded from macro 'hci_req_sync_lock'
-      15 | #define hci_req_sync_lock(hdev)   mutex_lock(&hdev->req_lock)
-         |                                   ^
-   include/linux/mutex.h:193:26: note: expanded from macro 'mutex_lock'
-     193 | #define mutex_lock(lock) mutex_lock_nested(lock, 0)
-         |                          ^
->> drivers/bluetooth/btintel_pcie.c:1049:3: warning: releasing mutex 'data->hdev->req_lock' that was not held [-Wthread-safety-analysis]
-    1049 |                 hci_req_sync_unlock(hdev);
-         |                 ^
-   include/net/bluetooth/hci_sync.h:16:35: note: expanded from macro 'hci_req_sync_unlock'
-      16 | #define hci_req_sync_unlock(hdev) mutex_unlock(&hdev->req_lock)
-         |                                   ^
-   drivers/bluetooth/btintel_pcie.c:1104:12: warning: mutex 'data->mac_access_lock' is not held on every path through here [-Wthread-safety-analysis]
-    1104 |                 for (i = 0; i < config_set->num_pairs; i++) {
-         |                          ^
-   drivers/bluetooth/btintel_pcie.c:1089:4: note: mutex acquired here
-    1089 |                         mutex_lock(&data->mac_access_lock);
-         |                         ^
-   include/linux/mutex.h:193:26: note: expanded from macro 'mutex_lock'
-     193 | #define mutex_lock(lock) mutex_lock_nested(lock, 0)
-         |                          ^
-   drivers/bluetooth/btintel_pcie.c:1162:4: warning: releasing mutex 'data->mac_access_lock' that was not held [-Wthread-safety-analysis]
-    1162 |                         mutex_unlock(&data->mac_access_lock);
-         |                         ^
-   4 warnings generated.
+vim +164 drivers/iommu/riscv/iommu.c
 
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  123  
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  124  /*
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  125   * Discover queue ring buffer hardware configuration, allocate in-memory
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  126   * ring buffer or use fixed I/O memory location, configure queue base register.
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  127   * Must be called before hardware queue is enabled.
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  128   *
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  129   * @queue - data structure, configured with RISCV_IOMMU_QUEUE_INIT()
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  130   * @entry_size - queue single element size in bytes.
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  131   */
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  132  static int riscv_iommu_queue_alloc(struct riscv_iommu_device *iommu,
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  133  				   struct riscv_iommu_queue *queue,
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  134  				   size_t entry_size)
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  135  {
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  136  	unsigned int logsz;
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  137  	u64 qb, rb;
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  138  
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  139  	/*
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  140  	 * Use WARL base register property to discover maximum allowed
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  141  	 * number of entries and optional fixed IO address for queue location.
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  142  	 */
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  143  	riscv_iommu_writeq(iommu, queue->qbr, RISCV_IOMMU_QUEUE_LOG2SZ_FIELD);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  144  	qb = riscv_iommu_readq(iommu, queue->qbr);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  145  
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  146  	/*
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  147  	 * Calculate and verify hardware supported queue length, as reported
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  148  	 * by the field LOG2SZ, where max queue length is equal to 2^(LOG2SZ + 1).
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  149  	 * Update queue size based on hardware supported value.
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  150  	 */
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  151  	logsz = ilog2(queue->mask);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  152  	if (logsz > FIELD_GET(RISCV_IOMMU_QUEUE_LOG2SZ_FIELD, qb))
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  153  		logsz = FIELD_GET(RISCV_IOMMU_QUEUE_LOG2SZ_FIELD, qb);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  154  
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  155  	/*
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  156  	 * Use WARL base register property to discover an optional fixed IO
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  157  	 * address for queue ring buffer location. Otherwise allocate contiguous
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  158  	 * system memory.
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  159  	 */
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  160  	if (FIELD_GET(RISCV_IOMMU_PPN_FIELD, qb)) {
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  161  		const size_t queue_size = entry_size << (logsz + 1);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  162  
+7cd0c655f02f08a Jason Gunthorpe 2026-02-27  163  		queue->phys = PFN_PHYS(FIELD_GET(RISCV_IOMMU_PPN_FIELD, qb));
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15 @164  		queue->base = devm_ioremap(iommu->dev, queue->phys, queue_size);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  165  	} else {
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  166  		do {
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  167  			const size_t queue_size = entry_size << (logsz + 1);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  168  
+9dda3f01ddf056e Jason Gunthorpe 2025-04-08  169  			queue->base = riscv_iommu_get_pages(
+9dda3f01ddf056e Jason Gunthorpe 2025-04-08  170  				iommu, max(queue_size, SZ_4K));
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  171  			queue->phys = __pa(queue->base);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  172  		} while (!queue->base && logsz-- > 0);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  173  	}
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  174  
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  175  	if (!queue->base)
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  176  		return -ENOMEM;
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  177  
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  178  	qb = phys_to_ppn(queue->phys) |
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  179  	     FIELD_PREP(RISCV_IOMMU_QUEUE_LOG2SZ_FIELD, logsz);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  180  
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  181  	/* Update base register and read back to verify hw accepted our write */
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  182  	riscv_iommu_writeq(iommu, queue->qbr, qb);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  183  	rb = riscv_iommu_readq(iommu, queue->qbr);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  184  	if (rb != qb) {
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  185  		dev_err(iommu->dev, "queue #%u allocation failed\n", queue->qid);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  186  		return -ENODEV;
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  187  	}
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  188  
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  189  	/* Update actual queue mask */
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  190  	queue->mask = (2U << logsz) - 1;
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  191  
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  192  	dev_dbg(iommu->dev, "queue #%u allocated 2^%u entries",
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  193  		queue->qid, logsz + 1);
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  194  
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  195  	return 0;
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  196  }
+856c0cfe5c5f6a2 Tomasz Jeznach  2024-10-15  197  
 
-vim +981 drivers/bluetooth/btintel_pcie.c
+:::::: The code at line 164 was first introduced by commit
+:::::: 856c0cfe5c5f6a2cc8d995872eb67bff9c68c57c iommu/riscv: Command and fault queue support
 
-   925	
-   926	/* btintel_pcie_yoyo_send_hcmds - Send all HCI commands configured for a timepoint */
-   927	static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
-   928						 enum btintel_pcie_dbg_timepoint tp,
-   929						 bool req_locked)
-   930	{
-   931		struct btintel_pcie_yoyo_hcmd *hcmd;
-   932		struct hci_dev *hdev;
-   933		struct sk_buff *skb;
-   934		u8 plen;
-   935		u16 opcode;
-   936	
-   937		if (!data)
-   938			return;
-   939	
-   940		hdev = data->hdev;
-   941		if (!hdev)
-   942			return;
-   943	
-   944		/* __hci_cmd_sync() requires req_lock, taken before yoyo.lock to match
-   945		 * the order setup established. Suspend and resume do not hold it, so
-   946		 * take it only when the timepoint has commands to send.
-   947		 */
-   948		if (!req_locked) {
-   949			bool found = false;
-   950	
-   951			mutex_lock(&data->yoyo.lock);
-   952			if (data->yoyo.enabled) {
-   953				list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
-   954					if (hcmd->time_point == tp) {
-   955						found = true;
-   956						break;
-   957					}
-   958				}
-   959			}
-   960			mutex_unlock(&data->yoyo.lock);
-   961	
-   962			if (!found)
-   963				return;
-   964	
-   965			hci_req_sync_lock(hdev);
-   966	
-   967			/* A closed device rejects the commands and a user channel
-   968			 * consumes their completion, so __hci_cmd_sync() would only
-   969			 * fail or time out into a controller reset.
-   970			 */
-   971			if (!test_bit(HCI_UP, &hdev->flags) ||
-   972			    hci_dev_test_flag(hdev, HCI_USER_CHANNEL)) {
-   973				bt_dev_dbg(hdev, "YoYo: hdev down or user channel, tp %u commands skipped",
-   974					   tp);
-   975				hci_req_sync_unlock(hdev);
-   976				return;
-   977			}
-   978		}
-   979	
-   980		/* Held across __hci_cmd_sync() so cleanup cannot free entries in use */
- > 981		mutex_lock(&data->yoyo.lock);
-   982		if (!data->yoyo.enabled) {
-   983			mutex_unlock(&data->yoyo.lock);
-   984			goto unlock;
-   985		}
-   986	
-   987		list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
-   988			long err;
-   989	
-   990			if (hcmd->time_point != tp)
-   991				continue;
-   992	
-   993			/* Stop if device state changed or driver is shutting down */
-   994			if (test_bit(BTINTEL_PCIE_CORE_HALTED, &data->flags) ||
-   995			    test_bit(BTINTEL_PCIE_RECOVERY_IN_PROGRESS, &data->flags) ||
-   996			    btintel_pcie_in_d3(data) ||
-   997			    hci_dev_test_flag(data->hdev, HCI_UNREGISTER))
-   998				break;
-   999	
-  1000			if (hcmd->cmd_len < 3) {
-  1001				bt_dev_warn(data->hdev, "YoYo: hci command too short (%u bytes)",
-  1002					    hcmd->cmd_len);
-  1003				continue;
-  1004			}
-  1005	
-  1006			opcode = get_unaligned_le16(hcmd->cmd_data);
-  1007			plen = hcmd->cmd_data[2];
-  1008	
-  1009			if (plen != hcmd->cmd_len - 3) {
-  1010				bt_dev_warn(data->hdev,
-  1011					    "YoYo: hci command 0x%04x plen %u does not match tlv payload %u",
-  1012					    opcode, plen, hcmd->cmd_len - 3);
-  1013				continue;
-  1014			}
-  1015	
-  1016			bt_dev_dbg(data->hdev, "YoYo: sending hci command, opcode=0x%04x len=%u at tp=%u",
-  1017				   opcode, plen, tp);
-  1018	
-  1019			skb = __hci_cmd_sync(data->hdev, opcode, plen,
-  1020					     hcmd->cmd_data + 3,
-  1021					     HCI_CMD_TIMEOUT);
-  1022			/* HCI Err 0x11 corresponds to errno -95 (UNSUPPORTED)
-  1023			 * HCI Err 0x12 corresponds to errno -22 (INVAL)
-  1024			 * HCI Err 0x0C corresponds to errno -16 (EBUSY/CMD DISALLOWED)
-  1025			 */
-  1026			if (IS_ERR(skb)) {
-  1027				err = PTR_ERR(skb);
-  1028	
-  1029				/* Command completed with Command Status (0x0F) */
-  1030				if (err == -ENODATA)
-  1031					continue;
-  1032	
-  1033				bt_dev_warn(data->hdev, "YoYo: hci command 0x%04x failed: %ld",
-  1034					    opcode, err);
-  1035				/* Stop on timeout or device loss instead of stacking more timeouts */
-  1036				if (err == -ETIMEDOUT || err == -ETIME ||
-  1037				    err == -ENODEV || err == -EHOSTDOWN || err == -EINTR)
-  1038					break;
-  1039			} else {
-  1040				bt_dev_dbg(data->hdev, "YoYo: hci command 0x%04x completed successfully",
-  1041					   opcode);
-  1042				kfree_skb(skb);
-  1043			}
-  1044		}
-  1045	
-  1046		mutex_unlock(&data->yoyo.lock);
-  1047	unlock:
-  1048		if (!req_locked)
-> 1049			hci_req_sync_unlock(hdev);
-  1050	}
-  1051	
+:::::: TO: Tomasz Jeznach <tjeznach@rivosinc.com>
+:::::: CC: Joerg Roedel <jroedel@suse.de>
 
 -- 
 0-DAY CI Kernel Test Service
