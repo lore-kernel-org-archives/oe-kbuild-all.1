@@ -1,83 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796556055;
-	b=m/3RKknpOC1n+b6FAuuyWkzQw4e3DaXiKzCen2HMmylQLCtLHCbOFdb9v7GxKM230brL
-	 Wu60iiryph0lrXr7budTbbqxTH629Gw0+NGRRzLfqnL0PxTnGyfBit4qOFjdv1Xfymxq3
-	 eKJ2OCDgXsLb8ktHRlAdc/+ShbScfbxcYo9GrGZfgnIkRnGLH9IwAKMMmZGO2d9spz6bn
-	 8k/5nCXp5HQs9dRqy7TOJkbQz2R+9bnZN/9Pdg0C38k1VuM67ll+nbJYGo+Ha6Rfss9Ut
-	 0r8YfJGJEtYpzzk5/R7+TgaffhioJXXzOTKbFWwzkwuqgvvfO2MzFvYbe/hJTxBQ6RA==
+	t=1796556475;
+	b=FotqZu+rWTYu1EP6MRi7I0vo1C+LI+4VXGclSHF2zILHF6ydXL7tO9OrothsnIBOXCvy
+	 0Sv1yNvZNkksg0AqaZ0ncaJl72bQs2PFjO9dZiogpbAUqAWz97bELYjQLhNmrrdn2hnR5
+	 n7lJbSNWl8qXx/8UotjxZMJ1cS/TBIsJ5iYwcuuqY4miIFUvVnE1QJ0wPyQNP2I40PL8u
+	 thGFpLzg9eck+fyuXClvx71hqMBj5Gdldl043rWwK1GCG08qi3nRFzjOvC6kNcfSC1Z5R
+	 HUjUxG2qDDM4rJ05eYqpINsACfSf0raZGeFX7pedrZ1HOpY9T/myjjU/uFOx5htrzuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796556055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796556475;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=KbmD2DAEjI6t/N6ETjbXfepgd+wKzve69e1OxLNiTUw=;
-	b=cGgYwB29tGo3ibDc1VnWjGTwjNU69lC+kr+4AzYFQD/RzJuJXu1B0ATn7a4UJEDoYCa9
-	 tJ7IflV6uaYaA6WHT5Rccw+fwHhV/4L9/GkmIlUJY1YazdrAqUz9c6Z+RXAOY4rY0mt7j
-	 oJipWauVHlPNNOyjOFPin5u5+Prn8br9X9VG+ZIAkmfisJW/EWdRJjLzFCdzkFxvrT8TM
-	 +cOSuzTRCZjSShItiVa2ElKZJoLJ6IM/tVtk/37153QJikEQmdWlIdh3RU7CNRDhoPsOE
-	 2PATKNpNybIkVfIC2+old6x5+VpjSPxdWkHxk904yGRe0HEIGSxGZzVp2sKdpaVrWHw==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=GEmKVnmdgdqDHqtq9n90cDe7r/yZPHVAjW4QUn3ilfA=;
+	b=EYjgmPJvDpNa9/kasGiwtEL7fcA/R3bL2SmEVI7dLhtmw9bzW0oMJVEUPsGJlz0UE0N6
+	 7Ll8TsiCpd6TUZWWg1kRAtd1WnDcq8ijmdvYkjsDYcXoVPCsDbkM/56V6L9Vq7tT4HxvT
+	 2+j6aULwpd5M6ffNR8rVHw40hCOm7RMltikcJGlkqcnho98oC+V1H6WsH+jf9wDvPrisu
+	 Z5NY69Mapx4ZbtkBKcHZLp16ffz0eryR5zKl9l9reqEIL9T3Eza3y3nGeIvDP8/PaM5s6
+	 F/SnFDAryQ/uDBLpYcR8Ci/CuLjbPjempq2dmUueqfpQaxqo0uyBIGvme+8p9jvG1Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lwG9FtfY;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JA0fdLht;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B36606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 11:20:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2B36606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E12606A334
+	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 11:27:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E12606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lwG9FtfY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JA0fdLht
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796556055; x=1828092055;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=KbmD2DAEjI6t/N6ETjbXfepgd+wKzve69e1OxLNiTUw=;
-  b=lwG9FtfYml/79SC2BXMHBdNo3Rus3/9EViYTDyrzuBqWtyrzNh3e9rnZ
-   mGqlz7OzEhORTrF1h3V+Z7HQHnzh4SNSsKpvvNDCkuljvL9toP582Max4
-   HnbqE+10OQKqmhGTt2HgkuaEs7NaCnLsaU4pl0gb0DHdXUwD48cuon62H
-   uJMZXeJuQzCneKC9GsZsv1v97hyi8LoawgKhFpUHRTsDVxNMrMijiETSf
-   66hleeCPemD4UZliBmRyfjdnmeuFiTaCN2g6zUTWUFGqElmaW+O7k0hy3
-   UuZW0KM7EkVvIlAnqJcWDVoS0iugnGE0IzByNFcF1nVcTFEqA8kjg8u3E
+  t=1796556475; x=1828092475;
+  h=date:from:to:cc:subject:message-id;
+  bh=GEmKVnmdgdqDHqtq9n90cDe7r/yZPHVAjW4QUn3ilfA=;
+  b=JA0fdLhtpxywg6tDGp+98Ues9z3X7AWhIIjpBFHMHP3rZef9kukg408k
+   PIOs+Jwj615S6idlc5yvRquG5ypRGN00abnxxannvJk+CXiGFTsDRwN9V
+   01wbJOdGs3NK83YBCECo9+LoXgGuPv30IO614vpxg2w6Vi/rDC7ofVxNc
+   8d8s2HFbXlHjrRY72hsd1EDhj/FJTML8eOP97+XANrYQVs2OWSse1Y3vr
+   ZuatGMiDdUqJxKanQCNHYfodpIuxAAtOp8B/LSShKn7QftA+Lo2AlC51J
+   6PCt6buCzLrt+YkYH7DUbITmd1lsaHVmyweI9v7IZTVQGOoG4EyN8H7i2
    Q==;
-X-CSE-ConnectionGUID: w8Ww/hkrS0mYSwyQhl3yKQ==
-X-CSE-MsgGUID: vE+0ljRnSwOLG+B0nJhbDg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5458120"
+X-CSE-ConnectionGUID: GNJM5hy1RLiRw2lfOg0mVw==
+X-CSE-MsgGUID: GA+Oan2FQEmpsRDxKiR2MQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5384234"
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5458120"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:20:54 -0800
-X-CSE-ConnectionGUID: EsF63sKkRgqX1OaBH8roiA==
-X-CSE-MsgGUID: 9k2jmSG8TEy8s2eqVkAuTA==
+   d="scan'208";a="5384234"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:27:53 -0800
+X-CSE-ConnectionGUID: YKMMiQ3fTOel5k2FZoFJ5Q==
+X-CSE-MsgGUID: ZSzhxwffS921WSfpazG3kg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="16098431"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa012.fm.intel.com with ESMTP; 06 Dec 2026 03:20:52 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+   d="scan'208";a="14498737"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by orviesa007.jf.intel.com with ESMTP; 06 Dec 2026 03:27:52 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaAIT-00000001nlx-0NWV;
-	Sun, 06 Dec 2026 11:20:49 +0000
-Date: Sun, 6 Dec 2026 19:19:53 +0800
+	id 1xaAPG-000000004st-1OuK;
+	Sun, 06 Dec 2026 11:27:50 +0000
+Date: Sun, 06 Dec 2026 12:27:11 +0100
 From: kernel test robot <lkp@intel.com>
-To: David Yang <mmyangfl@gmail.com>, netdev@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, David Yang <mmyangfl@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net-next v5 7/7] net: dsa: motorcomm: Recompute redirect
- rules on bridge changes
-Message-ID: <20261206191337.dwvguvoV-lkp@intel.com>
-References: <20261206022040.4020726-8-mmyangfl@gmail.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android17-6.18 1/1]
+ drivers/irqchip/irq-aspeed-scu-ic.c:107:20: warning: variable 'mask' set but
+ not used
+Message-ID: <20261204080549.aI2WKfWX-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -86,67 +80,62 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206022040.4020726-8-mmyangfl@gmail.com>
 
-Hi David,
+Hi Ryan,
 
-kernel test robot noticed the following build warnings:
+FYI, the error/warning still remains.
 
-[auto build test WARNING on net-next/main]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/David-Yang/net-dsa-motorcomm-Remove-local-cpu_ports_mask/20261206-102032
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261206022040.4020726-8-mmyangfl%40gmail.com
-patch subject: [PATCH net-next v5 7/7] net: dsa: motorcomm: Recompute redirect rules on bridge changes
-config: parisc-randconfig-1000-20261206 (https://download.01.org/0day-ci/archive/20261206/20261206191337.dwvguvoV-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 12.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206191337.dwvguvoV-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android17-6.18
+head:   5956063c81a5fd8b28763ca89787c549cfb05db3
+commit: b2a0c13f8b4fc3f6c8b279fdc4395a5fa57dda5d [1/1] irqchip/aspeed-scu-ic: Add support for AST2700 SCU interrupt controllers
+config: arm-randconfig-2000-20261203 (https://download.01.org/0day-ci/archive/20261204/20261204080549.aI2WKfWX-lkp@intel.com/config)
+compiler: arm-linux-gnueabi-gcc (GCC) 10.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204080549.aI2WKfWX-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: b2a0c13f8b4f ("irqchip/aspeed-scu-ic: Add support for AST2700 SCU interrupt controllers")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261206191337.dwvguvoV-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204080549.aI2WKfWX-lkp@intel.com/
 
 All warnings (new ones prefixed by >>):
 
-   drivers/net/dsa/motorcomm/chip.c: In function 'yt921x_acl_refresh_extack':
->> drivers/net/dsa/motorcomm/chip.c:1516:17: warning: suggest explicit braces to avoid ambiguous 'else' [-Wdangling-else]
-    1516 |         else if (res > 0)
-         |                 ^
+   drivers/irqchip/irq-aspeed-scu-ic.c: In function 'aspeed_scu_ic_irq_handler_split':
+>> drivers/irqchip/irq-aspeed-scu-ic.c:107:20: warning: variable 'mask' set but not used [-Wunused-but-set-variable]
+     107 |  unsigned int sts, mask;
+         |                    ^~~~
 
 
-vim +/else +1516 drivers/net/dsa/motorcomm/chip.c
+vim +/mask +107 drivers/irqchip/irq-aspeed-scu-ic.c
 
-  1498	
-  1499	static void
-  1500	yt921x_acl_refresh_extack(struct yt921x_priv *priv, int port, int res, int res2,
-  1501				  struct netlink_ext_ack *extack)
-  1502	{
-  1503		struct device *dev = yt921x_priv_to_device(priv);
-  1504	
-  1505		if (!res || (res > 0 && res2 < 0))
-  1506			res = res2;
-  1507	
-  1508		if (res < 0)
-  1509			if (extack)
-  1510				NL_SET_ERR_MSG_FMT_MOD(extack,
-  1511						       "Failed to refresh ACL rules: %i",
-  1512						       res);
-  1513			else
-  1514				dev_err(dev, "Failed to refresh ACL rules for port %d: %i\n",
-  1515					port, res);
-> 1516		else if (res > 0)
-  1517			if (extack)
-  1518				NL_SET_ERR_MSG_MOD(extack,
-  1519						   "Could not reload some redirect rules due to skip_sw, they no longer work as expected");
-  1520			else
-  1521				dev_warn(dev, "Could not reload some redirect rules for port %d due to skip_sw, they no longer work as expected\n",
-  1522					 port);
-  1523	}
-  1524	
+   101	
+   102	static void aspeed_scu_ic_irq_handler_split(struct irq_desc *desc)
+   103	{
+   104		struct aspeed_scu_ic *scu_ic = irq_desc_get_handler_data(desc);
+   105		struct irq_chip *chip = irq_desc_get_chip(desc);
+   106		unsigned long bit, enabled, max, status;
+ > 107		unsigned int sts, mask;
+   108	
+   109		chained_irq_enter(chip, desc);
+   110	
+   111		mask = scu_ic->irq_enable;
+   112		sts = readl(scu_ic->base + scu_ic->isr);
+   113		enabled = sts & scu_ic->irq_enable;
+   114		sts = readl(scu_ic->base + scu_ic->isr);
+   115		status = sts & enabled;
+   116	
+   117		bit = scu_ic->irq_shift;
+   118		max = scu_ic->num_irqs + bit;
+   119	
+   120		for_each_set_bit_from(bit, &status, max) {
+   121			generic_handle_domain_irq(scu_ic->irq_domain, bit - scu_ic->irq_shift);
+   122			/* Clear interrupt */
+   123			writel(BIT(bit), scu_ic->base + scu_ic->isr);
+   124		}
+   125	
+   126		chained_irq_exit(chip, desc);
+   127	}
+   128	
 
 -- 
 0-DAY CI Kernel Test Service
