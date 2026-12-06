@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796565724;
-	b=5SkhKQKAuxwYPdid8WB4VkCwSAaO0wzZpSD8cDgqYzujDTaOKFdbiGuAYyaXMp5pqmgm
-	 KQ3syaQQ4bmtRhY/CkRBMgtsiJYRXASmKPkccd745/gPUP+q7VDx3wVcE/NebSqB909sq
-	 cXOdWuDkkCilTYGk8RrZpiJ2zWM/JvXZGdyGW/QDJfJdhz0uNuW5CPdWnV6Lmm60EuFsw
-	 t1y2bTeghj4VG5lqtdfb5gUsUV9M6+PZhCZ8nKUEYKHhp9n6LHUSQNQeXv+wWWCFFa70s
-	 aVdyZpqoyCcIX2ej+lqpXQX2llrt0ssNKop8sM8ZAwkTbxGT19mOvU/2/VJu3/cag8A==
+	t=1796572986;
+	b=b+PkwoU4yvHdIQENa8euHKt9GKj4mF8vbSTM26LgO4kZ/pVkWnZSIgvuBq+t5H0N6PJj
+	 kjyx1dwic087kzFbU3h3sW53N6/kzw9C/Dp9ceehR9gftQnXw+SbNa5E9k6bT1wHKJcHQ
+	 ZRKnRkPisUuSx4HPmrGwkmbyBVEkvX1nFbmgP7SsNgP7qazwP9ewZcYf9tkA9o9S3yhMM
+	 n3YfS7H6pi+oIjjwo0SohnUT9Fj7YlkNUgySq136BrDO4fe0dFmKtbKc5jSI+fpbwV/sd
+	 peR5pVt+Qfg0pmh1JoMFCSp0XY+DnylclF4VNt7zGuYPjZOxfDsmzeBFTJbfosM4lAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796572986;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=YUI82aBkc0Exch48y+/L5/gC5MBmgFIL3NEwD7VS4p4=;
-	b=Ow7tPTUOLvl102LivM6kn44it060yShbG033X+znfY1o50ecokkMt+71LKr8GpzjVkNC
-	 2/HOWs0WXrRyy1utnNp//CPcLYOdrwwaEgeQMtNMWrJmd3+mmMSjthGv8IuFl9AXWYL8e
-	 lE+cBi7paDCe5a7yoGSqXFqzs9dQFwQKMFFG1AhMmjwNysfMZbEHDmSUysFZ6jsTr51LU
-	 9TobIBO7Np7vTWFXBbcoLIpOQKl1Jut714xrG00bP90vB4HM/9/h07PrjUQfpvAcP3g/A
-	 r/v0CjZxz4FlF8FUCpFoA3AjO3T/xDUUhVpVhrfg0sPgWTiFSf3t6oEoyjhhSySihyg==
+	bh=SxzyNlUr7xnaGwtGbNKZKTijbqV83qViV+7U3I6kd3E=;
+	b=ybLgSIe49/SyFp6d2FNa36G890QyFAiCFmka08j6ef69uNiQ0YR2/QFqXT/ec3euBr0F
+	 nO6FPS5czZ0WJ0i+KRZyxCtwU7UoAhdFtLUMuP61RTXX2q/j3Ky+vaVL7nLiR59xIK1T/
+	 e/9+z0rVaOH9YuYzNJHwgI2xdosqS4YjqrV2f9pnif8Vp1CICgpMa6TqgVGS+VN8ArLRA
+	 un+rL91iwQT0e6OTc5QbzCe/s2c+Y2dE1ODCsc/I7L9rmKBoqD8clgQ1ITY/9X9zJhATC
+	 y+QZVu0ERqwE3HogOFz55ZHX9aS8yTQ/P9nQOj7aV0mNAXMC5QgT+Fuwgw2rsC73UGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I1Fqlpal;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SZ4VXGwP;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C8F5606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 14:02:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C8F5606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6F4606A321
+	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 16:03:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F6F4606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I1Fqlpal
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SZ4VXGwP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796565722; x=1828101722;
+  t=1796572986; x=1828108986;
   h=date:from:to:cc:subject:message-id;
-  bh=YUI82aBkc0Exch48y+/L5/gC5MBmgFIL3NEwD7VS4p4=;
-  b=I1Fqlpal/5miu+aGUa2JgAgVeKChp92BfshBmSUXcJUfoMoCgyqngAVq
-   8Dzgw+++Q6d8cNPqF5egJJoxaXMy+BWyX1JN33rzPdh8vkntoybGzypTH
-   BGYOaUk5nO3b3ySjfG+rqmDZZaeR7OLWEOlGONkxOnZ3OuznYHhHzefp2
-   21x/MDte990ssXc+MlxgREPDovWqKZwPACrgqSkvnh2REvOyCaHNYefHt
-   f1fJoDEqp+jqkneCV/X8O5k4YsF1/oBSATf5sqxcOGyv6mppijHguz8z4
-   yPhWXam/+sbldnrNYkV3Hr6J0hx6NwjUMCd/lx5MGOfj4hsdrmC328/8d
+  bh=SxzyNlUr7xnaGwtGbNKZKTijbqV83qViV+7U3I6kd3E=;
+  b=SZ4VXGwPBeUfSLAFVe46zkncfs1IXnhLnNt1N6KMAHVEfERanVQkqRE6
+   u5V75mp3U5Nxii/PPnPH/kRW4a100dco4+jCXu7IG3+shV2mNe97uFDsQ
+   kOJO9HUg3bNRLQsgBjIdYo5ARSau4LDZFC4ea5soYCrongzzUh3Ku4un0
+   wxJVFzZOAxxgIEk73sSTY3YqqUOUrADk7lSqoborDiCO8kbOPiKy+pi0y
+   7nWHfl/0Vub4kyHacHrFSP2LEUGSePgwYP2K3eEEL7B6J1v2jH/8mD9gE
+   qOxmaI8ks+LRzGUgklAMOveZN1xk2eKzvqkkE/BBJTc7g4/VQmv1cElXe
    w==;
-X-CSE-ConnectionGUID: tFvuOeaPQxODEk9SJxiPVw==
-X-CSE-MsgGUID: ABEuoTzAROG3EzJt8z/BlA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5372747"
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5372747"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 06:02:02 -0800
-X-CSE-ConnectionGUID: blvJN9wVRVqI5MR4XA1Hxg==
-X-CSE-MsgGUID: WErhzG0yTxyKGmLAztEytw==
+X-CSE-ConnectionGUID: UfXkMCzuSxaapwWAXXvb7w==
+X-CSE-MsgGUID: +HIc+DrqRNiEKr7PUxwq5Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5397118"
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="5397118"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 08:03:06 -0800
+X-CSE-ConnectionGUID: 4lhaBffESU2vARXT2Z8+uQ==
+X-CSE-MsgGUID: Ce/3J0sOTBq8FbJ8nXZ/kg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14384322"
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="5967124"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 06 Dec 2026 06:02:01 -0800
+  by orviesa010.jf.intel.com with ESMTP; 06 Dec 2026 08:03:04 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaCoQ-0000000052m-29bO;
-	Sun, 06 Dec 2026 14:01:58 +0000
-Date: Sun, 06 Dec 2026 15:01:28 +0100
+	id 1xaEhZ-0000000053u-31Qk;
+	Sun, 06 Dec 2026 16:03:01 +0000
+Date: Sun, 06 Dec 2026 17:02:32 +0100
 From: kernel test robot <lkp@intel.com>
-To: Frank Wunderlich <frank-w@public-files.de>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [frank-w-bpi-r2-4.14:7.4-pcs-v23 163/163] ERROR: modpost:
- drivers/net/pcs/pcs-mtk-usxgmii.ko: symbol 'mtk_xfi_tphy_valid_ctle'
- undefined!
-Message-ID: <20261206150015.FhNa7pzu-lkp@intel.com>
+To: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Paulo Alcantara <pc@manguebit.org>
+Subject: fs/smb/client/file.c:2082:6-25: WARNING: atomic_dec_and_test
+ variation before object free at line 2080.
+Message-ID: <20261206170212.gzVFzX18-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,25 +81,70 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://github.com/frank-w/BPI-R2-4.14 7.4-pcs-v23
-head:   cb5720c4c38140ac0a56c307ac8e7bfb22be73fb
-commit: 71ebc34157f52de481ea2bfa16a4b15b26ff0469 [163/163] net: pcs: mtk-usxgmii: check link status and phy ctle before reset
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261206/20261206150015.FhNa7pzu-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206150015.FhNa7pzu-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+commit: 340ca61e9d31c31403013dc9190550d615844828 smb: client: fix busy dentry on unmount from persistent handle reopen
+date:   2 weeks ago
+config: i386-randconfig-2100-20261206 (https://download.01.org/0day-ci/archive/20261206/20261206170212.gzVFzX18-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 340ca61e9d31 ("smb: client: fix busy dentry on unmount from persistent handle reopen")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261206150015.FhNa7pzu-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261206170212.gzVFzX18-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+cocci warnings: (new ones prefixed by >>)
+>> fs/smb/client/file.c:2082:6-25: WARNING: atomic_dec_and_test variation before object free at line 2080.
 
-ERROR: modpost: drivers/net/mdio/mdio-cavium.ko: symbol '__delay' undefined!
->> ERROR: modpost: drivers/net/pcs/pcs-mtk-usxgmii.ko: symbol 'mtk_xfi_tphy_valid_ctle' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_of_clk_add_hw_provider' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_clk_hw_register' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'of_clk_hw_simple_get' undefined!
+vim +2082 fs/smb/client/file.c
+
+  2042	
+  2043	bool
+  2044	cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
+  2045	{
+  2046		struct cifsFileInfo *open_file, *tmp;
+  2047		struct cifs_sb_info *cifs_sb;
+  2048		LIST_HEAD(tmp_list);
+  2049		bool retry = false;
+  2050		int rc;
+  2051	
+  2052		if (!tcon->use_persistent || !tcon->need_reopen_files)
+  2053			return false;
+  2054	
+  2055		tcon->need_reopen_files = false;
+  2056	
+  2057		cifs_dbg(FYI, "Reopen persistent handles\n");
+  2058	
+  2059		/* list all files open on tree connection, reopen resilient handles  */
+  2060		spin_lock(&tcon->open_file_lock);
+  2061		list_for_each_entry(open_file, &tcon->openFileList, tlist) {
+  2062			if (!open_file->invalidHandle)
+  2063				continue;
+  2064			cifs_sb = CIFS_SB(open_file->dentry);
+  2065			cifsFileInfo_get(open_file);
+  2066			atomic_inc(&cifs_sb->outstanding_rreq);
+  2067			list_add_tail(&open_file->rlist, &tmp_list);
+  2068		}
+  2069		spin_unlock(&tcon->open_file_lock);
+  2070	
+  2071		list_for_each_entry_safe(open_file, tmp, &tmp_list, rlist) {
+  2072			cifs_sb = CIFS_SB(open_file->dentry);
+  2073			/* do not flush */
+  2074			rc = cifs_reopen_file(open_file, false,
+  2075					      CIFS_REOPEN_BOUND | CIFS_REOPEN_NOWAIT);
+  2076			if (rc) {
+  2077				tcon->need_reopen_files = true;
+  2078				retry |= is_replayable_error(rc);
+  2079			}
+> 2080			list_del_init(&open_file->rlist);
+  2081			cifsFileInfo_put(open_file);
+> 2082			if (atomic_dec_and_test(&cifs_sb->outstanding_rreq))
+  2083				wake_up_var(&cifs_sb->outstanding_rreq);
+  2084		}
+  2085		return retry;
+  2086	}
+  2087	
 
 -- 
 0-DAY CI Kernel Test Service
