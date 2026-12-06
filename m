@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796595381;
-	b=ghkKcwtiuNCP7hfGQAgKheR4Fz1W39jWUJxDhEapK1aLQzrsHu/sWI1ikZxluDUrdwPr
-	 I2pOPGO+vyziOWV4tLm7fEhtLMG0cllJ1o+0gejEA0E6tUfiUjjKUyOOrlLJsbiI8aVnr
-	 aPbnAaqE7wb8Wgpal1BcR/rzNjjWQV1bi4zSkB7uiSQtVg75OHXUYCPeXaBRR3cj0mo9y
-	 Mr4jCw0HWOQgbt5mURMV2OgJooz1tsJz/QZKvf3RJMpB8S6GqoPsz2bLbaD7G+c2IYkG+
-	 8uWA9PoFMzHoyDo5vfEFSBsqTiLK1oM1hdRPVP0V+uM1baGK2UGmWwrd0F9qTy/fB8A==
+	t=1796597481;
+	b=M8UNvtQBuYEATN9LLenzkVFbj77+jWYPT3I374NssQVvrEJ0EkeFBy3/dXj9qru1Kv/W
+	 e4ohsRwvi3i3LPAHxM82FuYEtxb7VCJTrzEC7tSYqR3fdb58ig3BSBVP0RpADzbuJUoE6
+	 n/Hb3Jp3Lr+pUkkh0pteY31TwYs+4nCkUUHQ3QM5ZCQBKVtYKMtfFTOsJyduJk0TJs8Wn
+	 lNX7MkjUvs/frMVUNYBW1CZa9XnvB0f+Q6fldV2sl9ZPRcQ+L7vCJN0yV4EdEoQOGGR4v
+	 4kFV4vLNXz20AMUe/F266b5/s+WeogRxWj3LDPZ1zgvIdbKJB8q06gz+rhMK7UM7OBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796595381;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=icm3bkDLH0zM1gSWiUdyKfECauhOn03y3GFLKe5+Z9k=;
-	b=c5+FYoVKtQuWUwWVZBAi1ORcTCNixbghc8b+oCbHWkVfQLmVZ+x6i3ycXb5KyAsOkq2q
-	 P+dvTH2OI5oLWiJXcr7p/oLUsRhmdBfK8hLar+zrFw6R3JWuBjEY84+u6O65zA//NPJzc
-	 jbfFLFuRnSPyu2Z72RBiEN+xkgtJWLpVwOQnsJfDNsQVx9ZBCZTx5ij/LnzslJbyHshJk
-	 ZWtAWQwimCR2pS0hQZxUlvDZyHAQX4+R769r4NY08WJIKfbaNBKv75rgn2muCFM8vFnoH
-	 r9bByDVivCV2r9MmMhxVElEuW6WfooGpMpH3QVDylPnQofr1WHnpUXwmVn4KwvrbqAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597481;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PTzRqxd2aS2QRv6vzp186byiLBXAFzX4rm4VHgHyLgQ=;
+	b=ykYa8YYsD3eliiwenuSpfSr4bPUiTqHmtivDqQ9xpnsTlTmWT71OLOil5JVo7pQSI9mw
+	 VoqBz3gBrXF4yf/wzZC4peR9dualq4IvBLdGfmVINLGCd+FMd7jX2vRwdHzcnfPmwvgf+
+	 7TGBzGoqVVy79tghU2kGijxwHVCw9IGxvNIi31iZ67e0zaRc3d7VZV+n7xGeLodpYxS2g
+	 y3/D3VQm6Mm0/iBLwzTrkITN7s1wWhn2rcaIumNCvHqjUhadCnKICp+THZ76w+UONBYDu
+	 Xx4aRKCopYRdkQUKZgk2Eoy3PwhILIDWcGyHvFnXl8K35iFwrceDPs9LLFVk3gvk22g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yu4X9Prs;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aqn/ihs5";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E277C606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 22:16:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E277C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2602606A322
+	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 22:51:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yu4X9Prs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796595380; x=1828131380;
-  h=date:from:to:cc:subject:message-id;
-  bh=icm3bkDLH0zM1gSWiUdyKfECauhOn03y3GFLKe5+Z9k=;
-  b=Yu4X9PrsrUjRSCPwk3QUph8TzNP1AhBwtGE2hn3CXm8sH8oOKLjvrFBy
-   JEYEgNjdZFOoUo6r5ehAOBCGx0PLE3buuqZ/i+5dbKL8FB/gU52x+7TBR
-   ul6InssT7/bJXpeVf4tVlXHJ45UXTNVTD2InsgmbR6C6UvunGZVPjXElG
-   wBA+6AKBWAI4cYKfZ7eLmKUgQrRPpBqhYz4eym1/ThZV3dM9GFOEU993+
-   ZO2VHZy0/i2B5xAFTcXM4Yq9dQZrOSZ+Pilunaf3QBsAev1+9qR2Ip/OK
-   sw5PEjG7ivDKepzQW6NlzNBPRJ80jHzZ3qw3ROup7rjw5Qi/HxjFCFlT9
-   Q==;
-X-CSE-ConnectionGUID: sCIbsflwQAu0kD6VhfwFvA==
-X-CSE-MsgGUID: CJjFOfQpTySOFnVe/U8cqQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5479436"
-X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="5479436"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 14:16:19 -0800
-X-CSE-ConnectionGUID: eN+8+uTNS96JM5QbWOvITQ==
-X-CSE-MsgGUID: FqL6gC5xRO6CtWbL/8bYiQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="14462759"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 06 Dec 2026 14:16:17 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaKWl-000000005DO-23J6;
-	Sun, 06 Dec 2026 22:16:15 +0000
-Date: Sun, 06 Dec 2026 23:16:01 +0100
-From: kernel test robot <lkp@intel.com>
-To: Igor Velkov <iav@iav.lv>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- x86@kernel.org, Thomas Gleixner <tglx@kernel.org>
-Subject: [tip:timers/core 43/47] kernel/time/alarmtimer.c:66:26:
- warning: unused variable 'wakeup_ctl'
-Message-ID: <20261206231130.vPgxytQj-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqn/ihs5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9251F00A07
+	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 22:51:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796597481;
+	bh=PTzRqxd2aS2QRv6vzp186byiLBXAFzX4rm4VHgHyLgQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=aqn/ihs5wPe3Gr1K2N1aSKZNUkAqwtojS5ZpWeE7fusbduUL68fETqwNn1p8d3opO
+	 lqYi0tObkVxcMRazDhGmMrDXsrl08OPY3uqbj5CZpeEeKqoF85c9/TsUx5QFM1zMeG
+	 W4PYbWyjk2NYjfOk8KTyg98tzvu0NIfDPLv3aHwlhom/v/DHfjiaMgXfh4bhnvllkM
+	 4cY1/TYZqFdStjPm+i0PR0LNVaJV3s+FpFR9aStUmD/UMhQQw1gNzFqjqkOCrC74gK
+	 yZWcWe2DpwPYa5uNwKmzmAkQCrOrV9eR/VQ9MSpy2PyRyZQsizz8bUu9Lu5PnmYSZh
+	 vYkFMlTq8YWog==
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso3422046a12.3
+        for <oe-kbuild-all@lists.linux.dev>; Sun, 06 Dec 2026 14:51:21 -0800 (PST)
+X-Gm-Message-State: AB4q+uHaXCAWqA4jpg6Zw4eOjwB84zfTg4pvop/BIA4mv2ugnspuhAhq
+	/8kjq7YDka1pyXsh4qSXLHeJtGbRY40KOHjF8aqUm7s9aduJWfNi2L/DpqFYcDh5Us7owgw09xI
+	t3yPHCIMcOlmtcom+iGAIeYV9eaKOxFg=
+X-Received: by 2002:aa7:d7ca:0:b0:6bc:df72:a660 with SMTP id
+ 4fb4d7f45d1cf-6bcdf72be28mr2142738a12.25.1796597480143; Sun, 06 Dec 2026
+ 14:51:20 -0800 (PST)
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,40 +57,52 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+References: <20261204200749.M5KLEwCb-lkp@intel.com>
+In-Reply-To: <20261204200749.M5KLEwCb-lkp@intel.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Mon, 7 Dec 2026 07:51:05 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-mm9Ryv+ZSP1uPrABdFXL=VWzLu=J-6_CBa+pfrTDZtw@mail.gmail.com>
+X-Gm-Features: Aa3M54ri8tXSlhIPf7gG5y_0_RfNVCWwSrk9ZrFYVAlIy2zWeSbajPmRi9Sp8is
+Message-ID: <CAKYAXd-mm9Ryv+ZSP1uPrABdFXL=VWzLu=J-6_CBa+pfrTDZtw@mail.gmail.com>
+Subject: Re: fs/ntfs/attrib.c:2875:29: sparse: sparse: cast truncates bits
+ from constant value (ffff00ff becomes ff)
+To: kernel test robot <lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Amir Goldstein <amir73il@gmail.com>, Christoph Hellwig <hch@lst.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git timers/core
-head:   cf991ba56293172546a929eac2ce2a40d80975b4
-commit: c82831781ec2dca16e0474cce9ef2858ec0d5d8a [43/47] alarmtimer: Replace the freezer delta with per type expiry times
-config: s390-allmodconfig (https://download.01.org/0day-ci/archive/20261206/20261206231130.vPgxytQj-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 41615e87e7aabd6a85e3cb2f1bbfaced36e0f9fb)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206231130.vPgxytQj-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261206231130.vPgxytQj-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> kernel/time/alarmtimer.c:66:26: warning: unused variable 'wakeup_ctl' [-Wunused-variable]
-      66 | static struct rtc_wakeup wakeup_ctl;
-         |                          ^~~~~~~~~~
-   1 warning generated.
-
-
-vim +/wakeup_ctl +66 kernel/time/alarmtimer.c
-
-2c988df1fc8c35 Igor Velkov     2026-11-16  65  
-2c988df1fc8c35 Igor Velkov     2026-11-16 @66  static struct rtc_wakeup wakeup_ctl;
-b6b3b80fceb175 Thomas Gleixner 2017-05-27  67  #endif
-c008ba58af24dc John Stultz     2011-06-16  68  
-
-:::::: The code at line 66 was first introduced by commit
-:::::: 2c988df1fc8c35cf406f25cd22fc673f0b4f53a7 alarmtimer: Move the wakeup state into struct rtc_wakeup
-
-:::::: TO: Igor Velkov <iav@iav.lv>
-:::::: CC: Thomas Gleixner <tglx@kernel.org>
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+On Sun, Dec 6, 2026 at 8:29=E2=80=AFPM kernel test robot <lkp@intel.com> wr=
+ote:
+>
+> Hi Namjae,
+>
+> First bad commit (maybe !=3D root cause):
+>
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.gi=
+t master
+> head:   0d72e70dfd66108a44c9b6a8bb7f04b3e9b07ae1
+> commit: 47503f989736d6c4c9f8bfca1c28d267473ccd4b ntfs: add Kconfig and Ma=
+kefile
+> date:   10 months ago
+> config: sparc-randconfig-r2300-20261203 (https://download.01.org/0day-ci/=
+archive/20261204/20261204200749.M5KLEwCb-lkp@intel.com/config)
+> compiler: sparc-linux-gcc (GCC) 14.4.0
+> sparse: v0.6.5-rc1-94-g0d159c10
+> reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archi=
+ve/20261204/20261204200749.M5KLEwCb-lkp@intel.com/reproduce)
+>
+> If you fix the issue in a separate patch/commit (i.e. not just a new vers=
+ion of
+> the same patch/commit), kindly add following tags
+> | Fixes: 47503f989736 ("ntfs: add Kconfig and Makefile")
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261204200749.M5KLEwCb-l=
+kp@intel.com/
+>
+> sparse warnings: (new ones prefixed by >>)
+> >> fs/ntfs/attrib.c:2875:29: sparse: sparse: cast truncates bits from con=
+stant value (ffff00ff becomes ff)
+I will fix it.
+Thanks for the report!
