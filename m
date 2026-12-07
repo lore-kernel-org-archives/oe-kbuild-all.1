@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660630;
-	b=ZWXz2a1Y6GqF2MCCFY6yvR9Dd0fOyo/EMdSAAQ3959pykdw8771byzBsBAy++weTEsav
-	 AL979pPDrCqEiqYY3SwKynarDBOuKMAUljvQgrCJF5x0iuSEcviQpGlTxW4Gt32CZShfc
-	 dJ9O+cM45nZf9XROIjOewLeI/autZXzfDvn/Ckm+9P26foO5mE+PTy6wfdsQYaE3+gmyI
-	 YIuJpMv4zREbvcEjKdpSPQW3c+AIse+hEQWeHHrn5eJz2H16nhUxjzwAcII4grXCrP+qD
-	 3dgp+tYB0gkPWlkEBnjn02a5rsagrK79yYo4LALSEqxDf0wGQOszDrXS3fh3INuwhoQ==
+	t=1796669088;
+	b=gnEZ1NqM+q06b+gmA7x0Yqp/eDvrP56Q76+iO624q53YymNIa8cOdW+BFFlnPgGaz+Uy
+	 RaYxggl/zvP72EEaE7bJ8K/mxW3FD+45wNhALTlKy7uFfS5mEVvxBEzDKPRP2qrxFGXfq
+	 KUOSJ41uptFxnmCBWFsuWoj++UdCH/s/ITbTsFaVL4tqN8h7GkJ3bMwhGVzSfd0Vd+lWw
+	 n2BdEUXZ9YPkdgtD929hmkgdIbWMafWOa7iiwddglbT4PVkaJevMom3u+lbPfU31GyUtm
+	 G4EPpSFfsVnvD+usOjr9Ya9k4+aLPzQwtSfTfoIX4ioiF0LiQEnRRXmIJOkP0uG/ipg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660630;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=3obr81ENENveK9nia+XGtGsv8JmiAK0+S6tFwrB4kN0=;
-	b=W1OIvgG12OITI8KgN4jM3ht8pLPMp6pT/mkiE8GKrxRSRV2RMYO72/KL48bwlovs58qk
-	 BDwoXbO6LzWKn6wAepbG85iF0xrJ+OcjX95YEIreZj55nkG7OT7q1wDljE4HSmV0bFikU
-	 xyWps7vC4LJySmhtYekHN9pueBeNe7BQiutb8FgybHMr6jAa/tZLUB9BTXW+0wzG2lqnc
-	 qANscx/hkRr8hQxjo1p1SPXg2EfDvops1xUh/PvffNUAW8EfQ1t59X4Xv6dE11cz8WvQS
-	 D8MbozRYYVHruzIpSXJy1C3koSrTxjfzWD225ns0Kp+z4XL/ua6rrPzlNU1HIu+VNxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669088;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=vSwn+1V+kRdYWDOzlyB7xwgqd3Il/BZz9wafFeWF8iw=;
+	b=y2Ri+fQPOVklGw3oTKq8K1Jr/d5BSm4p/q72qwSV2dH66oPYBRy0RCQF7s1WVjGxnN1J
+	 Zrqrzo4yHg2bYrXLN7F5/ECXbLXlIBuYxNIxiQx5Yyd0T0Om2QktnNaxtHiDgDC8Osyjk
+	 8rydwkdRqAlDe96sEgA4j83Z3WAt27gg+5un6pIO7/GZbOADW5y8wt53oWh2GmJe4jybk
+	 HHIdFCX3mp3DIM/NrhqLDpLKA9ydSZijzW4Ljj4nLWsrB0NT8K7Zbs9Nw2jD26Lc7y9oz
+	 6CuCpOxesKczJ5GRYbg04zCUwLpHJwlnRvb1vys+T9nhGQGi6DK0BUacG/+5ObQ0+Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HVDfXvxD;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CW+SgtoC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B9C606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Mon,  7 Dec 2026 16:23:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16B9C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CBAE606A333;
+	Mon,  7 Dec 2026 18:44:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HVDfXvxD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796660630; x=1828196630;
-  h=date:from:to:cc:subject:message-id;
-  bh=3obr81ENENveK9nia+XGtGsv8JmiAK0+S6tFwrB4kN0=;
-  b=HVDfXvxDGJzDjgTuGRl1/xkbsYf1vJNCQ1cw3niiCaUyrou7Sj/F0dcM
-   4eCSZuWN2gCG7plBcQyJW88hv/FhFtlBbnD5JeGTB6ChaRRISVfwcQD+6
-   PFS/F1K+BenNMbYTFXHKe7AaU9h49Ttw9qRai/54XwMvMQVl47Ptp1iEY
-   CH+bCx490cP61Z1Gbp4Viqre1zd+biJRQbuYPSBopqYHlQCKuEWwSvFkN
-   a5XHuZay93QxIs2gIhlBEVguEZ+xszFnCyqly8kZpoOe5xB5pWAqBv8Uj
-   opQR/aheyzF4A5EzsU14KwJpKj3+AXrMFIItEFRS5tB1qOcBNQUQZLLBm
-   Q==;
-X-CSE-ConnectionGUID: bQoOho7cSKmmRRxZdKc7ew==
-X-CSE-MsgGUID: 4ucwu+giQ2K5AY1oCMXPsQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5682820"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5682820"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:23:49 -0800
-X-CSE-ConnectionGUID: AH2gLKuISHerGY3lmTSTiA==
-X-CSE-MsgGUID: RltoroqmT6mN3104162KuA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="16490446"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 07 Dec 2026 08:23:47 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xabVA-000000005ZG-3fSE;
-	Mon, 07 Dec 2026 16:23:44 +0000
-Date: Mon, 07 Dec 2026 17:23:08 +0100
-From: kernel test robot <lkp@intel.com>
-To: Scott Mayhew <smayhew@redhat.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Anna Schumaker <anna.schumaker@hammerspace.com>,
- Christoph Hellwig <hch@lst.de>
-Subject: WARNING: modpost: vmlinux: section mismatch in reference:
- 0x711c (section: .init.literal) -> ikheaders_cleanup (section: .exit.text)
-Message-ID: <20261207171941.O8nx8vgR-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CW+SgtoC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4CA1F0093B;
+	Mon,  7 Dec 2026 18:44:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669087;
+	bh=vSwn+1V+kRdYWDOzlyB7xwgqd3Il/BZz9wafFeWF8iw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=CW+SgtoCk+OfCRuDG7qkThidUojDgVJVF30l4cIrVch69ResdZQdvP92RmrfLIXhO
+	 bpxAfvU6sDuTI5BvsA2e7gnme9kYAVTHHXGvZ/8HZWobqotJUhxgxOMxra1a9GVeUT
+	 ehRlDKrYaMpD4s65L4pjojrdEU9KZQOFA/3tATze+lKyOOO6WDYhL1IRID+5134EEL
+	 y7MEfqd734GFNWnws+gNlMKHrfAyubxDLI+DIU/uI84xCo4pxDPseZflr9krRlHhg0
+	 Ncc80aOd4bBzkPkOWSxVEkKj9fvYL+d31NsAkFbSUUczSeDLePjykjOhtl/tCPaLPR
+	 XbBosN1S8GxEw==
+Date: Mon, 7 Dec 2026 12:44:46 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>
+Cc: kernel test robot <lkp@intel.com>, Borislav Petkov <bp@alien8.de>,
+	oe-kbuild-all@lists.linux.dev, linux-pci@vger.kernel.org
+Subject: Re: [pci:resource 23/31] drivers/edac/i82875p_edac.c:293:17: error:
+ implicit declaration of function 'pci_bus_assign_resources'; did you mean
+ 'pci_bus_claim_resources'?
+Message-ID: <20261207184446.GA1344347@bhelgaas>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -81,28 +57,68 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <2b200af7-b981-1094-a518-454918d1973c@linux.intel.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   292ac9b693fa0ccb541abb54c60a8507507ce364
-commit: 65a83a613c4630232fb3e382229719df8558f7ae nfs: split up block layout and SCSI layout support
-date:   9 weeks ago
-config: xtensa-randconfig-r2302-20261205 (https://download.01.org/0day-ci/archive/20261207/20261207171941.O8nx8vgR-lkp@intel.com/config)
-compiler: xtensa-linux-gcc (GCC) 15.3.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207171941.O8nx8vgR-lkp@intel.com/reproduce)
+On Mon, Dec 07, 2026 at 03:04:54PM +0200, Ilpo Järvinen wrote:
+> On Mon, 7 Dec 2026, kernel test robot wrote:
+> 
+> > tree:   https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git resource
+> > head:   f3e72ae65605707d433fa96e87afc3594eafe7a1
+> > commit: 970e8e3c8ee834ff713fabc71dc1d3ac3cf7708c [23/31] PCI: Remove pci_bus_assign_resources()
+> > config: i386-randconfig-2105-20261207 (https://download.01.org/0day-ci/archive/20261207/20261207092922.9M12Bv7u-lkp@intel.com/config)
+> > compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+> > reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207092922.9M12Bv7u-lkp@intel.com/reproduce)
+> > 
+> > If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> > the same patch/commit), kindly add following tags
+> > | Reported-by: kernel test robot <lkp@intel.com>
+> > | Closes: https://lore.kernel.org/oe-kbuild-all/20261207092922.9M12Bv7u-lkp@intel.com/
+> > 
+> > All errors (new ones prefixed by >>):
+> > 
+> >    drivers/edac/i82875p_edac.c: In function 'i82875p_setup_overfl_dev':
+> > >> drivers/edac/i82875p_edac.c:293:17: error: implicit declaration of function 'pci_bus_assign_resources'; did you mean 'pci_bus_claim_resources'? [-Werror=implicit-function-declaration]
+> >      293 |                 pci_bus_assign_resources(dev->bus);
+> >          |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+> >          |                 pci_bus_claim_resources
+> >    cc1: some warnings being treated as errors
+> 
+> So now that i82875p patch went to the edac tree so of course the remove 
+> patch breaks.
+> 
+> Bjorn, so either arrange with Boris to have the patch here or drop the 
+> remove patch until the next cycle.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 65a83a613c46 ("nfs: split up block layout and SCSI layout support")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261207171941.O8nx8vgR-lkp@intel.com/
+OK.  The series at [1] includes several patches that remove uses of
+pci_bus_assign_resources(), e.g.:
 
-All warnings (new ones prefixed by >>, old ones prefixed by <<):
+  -       pci_bus_assign_resources(bus);
+  +       pci_assign_unassigned_bus_resources(bus);
 
->> WARNING: modpost: vmlinux: section mismatch in reference: 0x711c (section: .init.literal) -> ikheaders_cleanup (section: .exit.text)
-WARNING: modpost: vmlinux: section mismatch in reference: trace_define_generic_fields+0xf4 (section: .text.unlikely) -> initcall_level_names (section: .init.data)
-WARNING: modpost: vmlinux: section mismatch in reference: nfs4blocklayout_init+0x3c (section: .init.text) -> pnfs_unregister_blocklayout (section: .exit.text)
+followed by removing pci_bus_assign_resources() itself:
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+  platform/x86: asus-wmi: Convert to pci_assign_unassigned_bus_resources()
+  platform/x86: eeepc-laptop: Convert to pci_assign_unassigned_bus_resources()
+  parisc/PCI: Convert to pci_assign_unassigned_bus_resources()
+  PCI: octep_hp: Convert to pci_assign_unassigned_bus_resources()
+  PCI: ftpci100: Convert to pci_assign_unassigned_bus_resources()
+  PCI: hv: Convert to pci_assign_unassigned_bus_resources()
+  EDAC/i82875p: Convert to pci_assign_unassigned_bus_resources()
+  PCI: Remove pci_bus_assign_resources()
+
+I included all of these on pci/resource except the EDAC one which is
+included in ras/edac-misc.  So the ras/edac-misc branch is fine
+(pci_assign_unassigned_bus_resources() already exists), but
+pci/resource didn't build because the i82875p_edac.c on that branch
+still calls pci_bus_assign_resources() after the last patch removed
+it.
+
+I dropped the "PCI: Remove pci_bus_assign_resources()" so both
+branches should build and can be merged in either order, and we can
+remove pci_bus_assign_resources() in the next cycle.
+
+[1] https://lore.kernel.org/all/20261125230925.2441-1-ilpo.jarvinen@linux.intel.com
