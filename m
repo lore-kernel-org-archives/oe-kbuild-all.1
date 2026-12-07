@@ -1,80 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644905;
-	b=T2ZwFP10Tp35h/ARXTTiIq1587yHPQd203+RcjTqVx9lMmnWkshQfOCMH/dNJMjMw4E/
-	 YXOXDZsu44l7yzewl3f7/WrlykUqOAEEdbrIpn42Hg/lfFyoBMXtHrI8tFzONHgZcQxbE
-	 1IJARUXe+UuMzXnY8Cmei1NqG4EEWPDLWHkR/PYd727WHvIID/S2rZUFvDQGQkT1N14zt
-	 LDUFcUC6iLyQRLnEy89LpjPQRhkRDD5DeWOMs0yOA9wm13piR9uzsDObeqyJGtOVTTrpL
-	 XerucD2Yl9tBloLKQRDOEfWhM6LFU+/d7huwpq7f2HPbcYGs3DS6XlRTiNRQpkU7+Pg==
+	t=1796648703;
+	b=RCdRWk1f4KvELP4/QWGAUvU2EYsrMhagk93hitP4jIuUfsHEDcbTYJM6J+Esw5xeX4yS
+	 E6+XLGgxeXn5tcP/FFKfdT9e4uBvMmuDV6TLT7i51bwrOl+8tPLQOBIzHRc6mxr48S3wm
+	 g+wkG1zzFS1VCFHNUjH7A6gczOwASwkWxBcI4ArDWroiz866FdGzNb1SwQOffiycNTWAu
+	 FJ3w8O3/DO5m59RRmT4lrcwalLs65I9Bj4Qy1N1uTDLPhzBbjU6mfX6UcaI4Bm/mW8uHh
+	 7RMxKBwJTmbg9NZ9GE09KKQTeZP5+D2sMU/OmLDgH76cbh0t3dQpJVu3xK2ZX+HPP4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648703;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=3lR1aVpVVxzCCX2+XdbSmYkVZni17BIC1HOj5yIjJBk=;
-	b=DwSWCrMO24ZMt2LkSbajyWIXLdSZbuWZHOS70cUKbsI6FLle5iKb8Fdm+I9NZJOGqqFF
-	 WxB09a2jiIyUjCr+2uyDJFBQKOIEqBsmFX8D2G0Dmj5fmeQzas0e2v33hH0uQWzWoBSnV
-	 g53FsXImlwpLKMxNpDNqZy3ZtRdtF3MkaX+FYN5CTNZoEeqoG02DXWneLVwdlYavyqNzH
-	 tmXZrF5skfTzT5Eoai1VRfJ3aE+AEpDJBr52oX+t80Zh4iXR87gfbjVEJz+o9szDsSMag
-	 O9FpQV+ITzgsEY6wzYXzLFGOLkN7b23Dk26n35siXv/7DDMCwJj8wVpOdpkeYPf44QQ==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type:
+	 Content-ID;
+	bh=oB7PlWYeVfCU9XRoeF26pPrS/YRUW9lyLOFAkBAWki4=;
+	b=pkWCfOAKSvq9by/zrltasuD+PV0SS7E/+VGfG8Und6fBQKFc9aP/XPyL5ucAvmucaZzk
+	 cH5sfq7l19mXkWPrtrR4Z2E4KTPk9zqS3dvLCSFVddB9x5RqxT6zOvYQwxXsGVkNmODTq
+	 BQrjX1lUdujk9KO5fTo9qGmqGlZ4KJeTAnps4VVFdoAeGnmjfVZUU1J7K1qdgW/THBjdX
+	 JzidgrZlzXlMZBuKdUVOu1NRdpbtYxTzSdW15jN7/EuVTKIFZtBwQEkB84XfWiImLeHCi
+	 FrxfTcn0H15fAlVs8M3I6sQRZ7hsakXg8lRg2MIFMRQU13nVkpMc2JqWmHSxq9ki4oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PHdDW2b3;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gSLCDDeN;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDCF9606A321
-	for <oe-kbuild-all@lists.linux.dev>; Mon,  7 Dec 2026 12:01:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDCF9606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3A9C606A321
+	for <oe-kbuild-all@lists.linux.dev>; Mon,  7 Dec 2026 13:05:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3A9C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PHdDW2b3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gSLCDDeN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796644904; x=1828180904;
-  h=date:from:to:cc:subject:message-id;
-  bh=3lR1aVpVVxzCCX2+XdbSmYkVZni17BIC1HOj5yIjJBk=;
-  b=PHdDW2b3knrcVBzaqK1r7VB9/ap0G/Brxzap4pzu0XVXWtynuVkCmbv/
-   QBm7omivuf2wzOkF8XwLlj9CoI4GmZzpjRAx1MrnezZ2u8wwn3pPVT9j/
-   bek3db4nfRUqihfEAa0g3xxZHijjrG7mZzzZn9R8xfD2EznmE6Lufqlhc
-   y3ejvXAn4SztHr1rCcH3X/k4roPAqUfxa6UA0kCwyrmAcSdzKmyEolZxo
-   xihKVhHOdm0BRNOta6TRCL2bzL1UPIke+I2wyC03GrCiYxt1BrlBnBr5Y
-   AZIG112/D/j+I966/90hPErIChGp5fbUI/jOsvR1GWLD+qjYngi3H/tvv
+  t=1796648702; x=1828184702;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version:content-id;
+  bh=oB7PlWYeVfCU9XRoeF26pPrS/YRUW9lyLOFAkBAWki4=;
+  b=gSLCDDeNY37V4Y3v5XDN42fXA3vW9WKOWxh6xH3eii+M+9hIDNbX6Pma
+   e6OMWktd7fMXipU1aflONmXeC/4/FAoDfW8+P1SOGrMnkOFRn7LL+mN9E
+   XTr9mBB7ouYEPPr3yf4OJBmD7r6vTnDsjz6sm43a1Yq55i6qkIXva7j+X
+   LWOo4AnS5IwTYMl5vmELg/cf+WA8USZdGs61ih0NQGavL+vTsU9eRrcGj
+   8bBUtXGu5NE6TZgR0Nm+2CDbbevITUXYCs7saaUjtVKbKacsJnNoIU91l
+   oYNnJnZT7auqlO1CYv0fiZmeLUTz8fDRJyP1H4/Gg8393+xdYSMi2EP77
    A==;
-X-CSE-ConnectionGUID: xNIxYndeTzWhGEJXu+tgPw==
-X-CSE-MsgGUID: CAIlmkThQwCzUk6Z8DVH7Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5464142"
+X-CSE-ConnectionGUID: 9iPpKED0QFGhF5K/mI1WsQ==
+X-CSE-MsgGUID: YExhyV97QeGVDZddUVd4ww==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5447798"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5464142"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:01:43 -0800
-X-CSE-ConnectionGUID: qJpLwxu6QGGVv1sSBwKIcg==
-X-CSE-MsgGUID: +t3kj7svTPaNM6Oq5jbtNQ==
+   d="scan'208";a="5447798"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:05:02 -0800
+X-CSE-ConnectionGUID: 9rdRh8fqRJOgsmUnrvEtag==
+X-CSE-MsgGUID: DtSDDQnJTqWtatPNnxx4uQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14800722"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 07 Dec 2026 04:01:42 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaXPY-000000005WK-0RAl;
-	Mon, 07 Dec 2026 12:01:40 +0000
-Date: Mon, 07 Dec 2026 13:00:43 +0100
-From: kernel test robot <lkp@intel.com>
-To: Georgi Valkov <gvalkov@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev,
- Gregory CLEMENT <gregory.clement@bootlin.com>
-Subject: [linux-next:master 11006/16297]
- arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sdhci@d8000
- (marvell,armada-380-sdhci): Unevaluated properties are not allowed
- ('#address-cells', '#size-cells', 'bus-width', 'no-1-8-v', 'non-removable',
- 'wifi@1', 'wp-inverted' were unexpected)
-Message-ID: <20261207125822.9LfRHDSx-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+   d="scan'208";a="15050233"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.41])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:04:59 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 7 Dec 2026 15:04:54 +0200 (EET)
+To: kernel test robot <lkp@intel.com>, Borislav Petkov <bp@alien8.de>, 
+    Bjorn Helgaas <helgaas@kernel.org>
+cc: oe-kbuild-all@lists.linux.dev, linux-pci@vger.kernel.org
+Subject: Re: [pci:resource 23/31] drivers/edac/i82875p_edac.c:293:17: error:
+ implicit declaration of function 'pci_bus_assign_resources'; did you mean
+ 'pci_bus_claim_resources'?
+In-Reply-To: <20261207092922.9M12Bv7u-lkp@intel.com>
+Message-ID: <2b200af7-b981-1094-a518-454918d1973c@linux.intel.com>
+References: <20261207092922.9M12Bv7u-lkp@intel.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -83,43 +80,163 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/mixed; BOUNDARY="8323328-1238912917-1796647746=:1155"
+Content-ID: <39514b85-a293-b6ce-b3c0-c56d42d601e7@linux.intel.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   29beb21c21ada7207692b2d69fc58dcd15dab6e9
-commit: 76546bd86e9500705a0121dc7c38894917af6970 [11006/16297] ARM: dts: armada: WRT3200ACM: add marvell,invalid-reg-hint-in-rom
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261207/20261207125822.9LfRHDSx-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-dtschema: 2026.10.dev9+g7453fd0b0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207125822.9LfRHDSx-lkp@intel.com/reproduce)
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261207125822.9LfRHDSx-lkp@intel.com/
+--8323328-1238912917-1796647746=:1155
+Content-Type: text/plain; CHARSET=ISO-8859-15
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-ID: <ee463006-17c7-43d3-1ad8-61a9e50f1b1f@linux.intel.com>
 
-dtcheck warnings: (new ones prefixed by >>)
-   	from schema $id: http://devicetree.org/schemas/phy/marvell,armada-380-comphy.yaml
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/mbus-controller@20000: failed to match any schema with compatible: ['marvell,mbus-controller']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/cpurst@20800: failed to match any schema with compatible: ['marvell,armada-370-cpu-reset']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/mpcore-soc-ctrl@20d20: failed to match any schema with compatible: ['marvell,armada-380-mpcore-soc-ctrl']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/coherency-fabric@21010: failed to match any schema with compatible: ['marvell,armada-380-coherency-fabric']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/pmsu@22000: failed to match any schema with compatible: ['marvell,armada-380-pmsu']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/sata@a8000: failed to match any schema with compatible: ['marvell,armada-380-ahci']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/sata@e0000: failed to match any schema with compatible: ['marvell,armada-380-ahci']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sdhci@d8000 (marvell,armada-380-sdhci): $nodename:0: 'sdhci@d8000' does not match '^mmc(@.*)?$'
-   	from schema $id: http://devicetree.org/schemas/mmc/sdhci-pxa.yaml
->> arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sdhci@d8000 (marvell,armada-380-sdhci): Unevaluated properties are not allowed ('#address-cells', '#size-cells', 'bus-width', 'no-1-8-v', 'non-removable', 'wifi@1', 'wp-inverted' were unexpected)
-   	from schema $id: http://devicetree.org/schemas/mmc/sdhci-pxa.yaml
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: /soc/internal-regs/audio-controller@e8000: failed to match any schema with compatible: ['marvell,armada-380-audio']
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: usb3@f0000 (marvell,armada-380-xhci): reg: [[983040, 16384], [999424, 16384]] is too long
-   	from schema $id: http://devicetree.org/schemas/usb/generic-xhci.yaml
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: usb3@f8000 (marvell,armada-380-xhci): reg: [[1015808, 16384], [1032192, 16384]] is too long
-   	from schema $id: http://devicetree.org/schemas/usb/generic-xhci.yaml
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sa-sram0 (mmio-sram): $nodename:0: 'sa-sram0' does not match '^sram(@.*)?'
-   	from schema $id: http://devicetree.org/schemas/sram/sram.yaml
-   arch/arm/boot/dts/marvell/armada-385-linksys-rango.dtb: sa-sram1 (mmio-sram): $nodename:0: 'sa-sram1' does not match '^sram(@.*)?'
-   	from schema $id: http://devicetree.org/schemas/sram/sram.yaml
+On Mon, 7 Dec 2026, kernel test robot wrote:
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git resou=
+rce
+> head:   f3e72ae65605707d433fa96e87afc3594eafe7a1
+> commit: 970e8e3c8ee834ff713fabc71dc1d3ac3cf7708c [23/31] PCI: Remove pci_=
+bus_assign_resources()
+> config: i386-randconfig-2105-20261207 (https://download.01.org/0day-ci/ar=
+chive/20261207/20261207092922.9M12Bv7u-lkp@intel.com/config)
+> compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+> reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archi=
+ve/20261207/20261207092922.9M12Bv7u-lkp@intel.com/reproduce)
+>=20
+> If you fix the issue in a separate patch/commit (i.e. not just a new vers=
+ion of
+> the same patch/commit), kindly add following tags
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261207092922.9M12Bv7u-l=
+kp@intel.com/
+>=20
+> All errors (new ones prefixed by >>):
+>=20
+>    drivers/edac/i82875p_edac.c: In function 'i82875p_setup_overfl_dev':
+> >> drivers/edac/i82875p_edac.c:293:17: error: implicit declaration of fun=
+ction 'pci_bus_assign_resources'; did you mean 'pci_bus_claim_resources'? [=
+-Werror=3Dimplicit-function-declaration]
+>      293 |                 pci_bus_assign_resources(dev->bus);
+>          |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+>          |                 pci_bus_claim_resources
+>    cc1: some warnings being treated as errors
+
+So now that i82875p patch went to the edac tree so of course the remove=20
+patch breaks.
+
+Bjorn, so either arrange with Boris to have the patch here or drop the=20
+remove patch until the next cycle.
+
+--=20
+ i.
+
+> vim +293 drivers/edac/i82875p_edac.c
+>=20
+> 0d88a10e566d46 Alan Cox                           2006-01-18  268 =20
+> 1318952514d565 Doug Thompson                      2006-06-30  269  /* Ret=
+urn 0 on success or 1 on failure. */
+> 1318952514d565 Doug Thompson                      2006-06-30  270  static=
+ int i82875p_setup_overfl_dev(struct pci_dev *pdev,
+> 466b71d58413a5 Dave Jiang                         2007-07-19  271  =09=09=
+=09=09struct pci_dev **ovrfl_pdev,
+> 466b71d58413a5 Dave Jiang                         2007-07-19  272  =09=09=
+=09=09void __iomem **ovrfl_window)
+> 0d88a10e566d46 Alan Cox                           2006-01-18  273  {
+> 1318952514d565 Doug Thompson                      2006-06-30  274  =09str=
+uct pci_dev *dev;
+> 1318952514d565 Doug Thompson                      2006-06-30  275  =09voi=
+d __iomem *window;
+> 0d88a10e566d46 Alan Cox                           2006-01-18  276 =20
+> 1318952514d565 Doug Thompson                      2006-06-30  277  =09*ov=
+rfl_pdev =3D NULL;
+> 1318952514d565 Doug Thompson                      2006-06-30  278  =09*ov=
+rfl_window =3D NULL;
+> 78d86a71de6ea7 Uwe Kleine-K=F6nig (The Capable Hub  2026-05-27  279) =09d=
+ev =3D pci_get_device(PCI_VENDOR_ID_INTEL, PCI_DEVICE_ID_INTEL_82875_6, NUL=
+L);
+> 0d88a10e566d46 Alan Cox                           2006-01-18  280 =20
+> 1318952514d565 Doug Thompson                      2006-06-30  281  =09if =
+(dev =3D=3D NULL) {
+> 1318952514d565 Doug Thompson                      2006-06-30  282  =09=09=
+/* Intel tells BIOS developers to hide device 6 which
+> 0d88a10e566d46 Alan Cox                           2006-01-18  283  =09=09=
+ * configures the overflow device access containing
+> 0d88a10e566d46 Alan Cox                           2006-01-18  284  =09=09=
+ * the DRBs - this is where we expose device 6.
+> 0d88a10e566d46 Alan Cox                           2006-01-18  285  =09=09=
+ * http://www.x86-secret.com/articles/tweak/pat/patsecrets-2.htm
+> 0d88a10e566d46 Alan Cox                           2006-01-18  286  =09=09=
+ */
+> 0d88a10e566d46 Alan Cox                           2006-01-18  287  =09=09=
+pci_write_bits8(pdev, 0xf4, 0x2, 0x2);
+> 1318952514d565 Doug Thompson                      2006-06-30  288  =09=09=
+dev =3D pci_scan_single_device(pdev->bus, PCI_DEVFN(6, 0));
+> e7ecd891029356 Dave Peterson                      2006-03-26  289 =20
+> 1318952514d565 Doug Thompson                      2006-06-30  290  =09=09=
+if (dev =3D=3D NULL)
+> 1318952514d565 Doug Thompson                      2006-06-30  291  =09=09=
+=09return 1;
+> 62456726d71504 John Feeney                        2007-05-08  292 =20
+> 307d114441f905 Jarkko Lavinen                     2008-12-01 @293  =09=09=
+pci_bus_assign_resources(dev->bus);
+> 617b4157a5c82a Bjorn Helgaas                      2014-05-30  294  =09=09=
+pci_bus_add_device(dev);
+> 0d88a10e566d46 Alan Cox                           2006-01-18  295  =09}
+> e7ecd891029356 Dave Peterson                      2006-03-26  296 =20
+> 1318952514d565 Doug Thompson                      2006-06-30  297  =09*ov=
+rfl_pdev =3D dev;
+> 1318952514d565 Doug Thompson                      2006-06-30  298 =20
+> 1318952514d565 Doug Thompson                      2006-06-30  299  =09if =
+(pci_enable_device(dev)) {
+> 1318952514d565 Doug Thompson                      2006-06-30  300  =09=09=
+i82875p_printk(KERN_ERR, "%s(): Failed to enable overflow "
+> 1318952514d565 Doug Thompson                      2006-06-30  301  =09=09=
+=09"device\n", __func__);
+> 1318952514d565 Doug Thompson                      2006-06-30  302  =09=09=
+return 1;
+> 0d88a10e566d46 Alan Cox                           2006-01-18  303  =09}
+> 0d88a10e566d46 Alan Cox                           2006-01-18  304 =20
+> 1318952514d565 Doug Thompson                      2006-06-30  305  =09if =
+(pci_request_regions(dev, pci_name(dev))) {
+> 0d88a10e566d46 Alan Cox                           2006-01-18  306  #ifdef=
+ CORRECT_BIOS
+> 637beb697b8dc7 Dave Peterson                      2006-03-26  307  =09=09=
+goto fail0;
+> 0d88a10e566d46 Alan Cox                           2006-01-18  308  #endif
+> 0d88a10e566d46 Alan Cox                           2006-01-18  309  =09}
+> e7ecd891029356 Dave Peterson                      2006-03-26  310 =20
+> 0d88a10e566d46 Alan Cox                           2006-01-18  311  =09/* =
+cache is irrelevant for PCI bus reads/writes */
+> 1dca00bd028e96 Arjan van de Ven                   2009-01-06  312  =09win=
+dow =3D pci_ioremap_bar(dev, 0);
+> 1318952514d565 Doug Thompson                      2006-06-30  313  =09if =
+(window =3D=3D NULL) {
+> 537fba28928c01 Dave Peterson                      2006-03-26  314  =09=09=
+i82875p_printk(KERN_ERR, "%s(): Failed to ioremap bar6\n",
+> 537fba28928c01 Dave Peterson                      2006-03-26  315  =09=09=
+=09__func__);
+> 637beb697b8dc7 Dave Peterson                      2006-03-26  316  =09=09=
+goto fail1;
+> 0d88a10e566d46 Alan Cox                           2006-01-18  317  =09}
+> 0d88a10e566d46 Alan Cox                           2006-01-18  318 =20
+> 1318952514d565 Doug Thompson                      2006-06-30  319  =09*ov=
+rfl_window =3D window;
+> 1318952514d565 Doug Thompson                      2006-06-30  320  =09ret=
+urn 0;
+> 0d88a10e566d46 Alan Cox                           2006-01-18  321 =20
+> 1318952514d565 Doug Thompson                      2006-06-30  322  fail1:
+> 1318952514d565 Doug Thompson                      2006-06-30  323  =09pci=
+_release_regions(dev);
+> 0d88a10e566d46 Alan Cox                           2006-01-18  324 =20
+>=20
+> :::::: The code at line 293 was first introduced by commit
+> :::::: 307d114441f905e4576871ff28d06408a1af1a7e i82875p_edac: fix overflo=
+w device resource setup
+>=20
+> :::::: TO: Jarkko Lavinen <jlavi@iki.fi>
+> :::::: CC: Linus Torvalds <torvalds@linux-foundation.org>
+>=20
+>=20
+--8323328-1238912917-1796647746=:1155--
