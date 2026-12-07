@@ -1,86 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677409;
-	b=C7W0m/tuBSsRs3xD5mz/rdVEsWuRMr33LB6EFq2SzCFqVvZrxbVMTkiJOecYeqQXH6E7
-	 2WpENJCWX8vLZTVfzRURmGCGd4KYWh64PcZHwwD7hM1msZqfveqjZ9YexkPTNfmfkYHpQ
-	 6hk9HGgTpMzwFHqCG2x0sQTpKaOf2KIeYQLTHkjiATuCU+wlhL0DuIJzwSag6LBfdlPov
-	 89CaMvvKHessXwvtKGjwj1FTZOhcOPnrRWwDnp4YT4Cmq7oC+IeLI7Io6HI4bkSC3A93v
-	 OJCf83RI5z+w4a0k0JtGZJnVS6Lexhni+bEp9qLEEH/3JLbFH4ej7tCyIzgXLOHcmgQ==
+	t=1796684824;
+	b=i+bDetpv2xpJXIXNlHyoqTpF0gTjeZxHp85df74D91vMby8235MohVEe6tUxXJIubYUI
+	 fNfW5z301Rw8DjonhNqrJE2YPvlrfR4zcubuPetP8K88Bz76s1h9g9tw+7bHFXjKc7/sC
+	 yjuchzSfO01pFp1wfwPDRkAeinXu6tWADO+izJlhgYaiKqXUWNZhEx7PUm5tVLsxmSSO0
+	 I1ZBFGmk4AbqrZ3gJeRg82htdXfdThy/wWWtffJ8hA6e69SG8c6NxJcWmW7wE1YOFv89F
+	 AhBNDculqxX6DCk9YuKu0l/mqaUzf7MbqVF6NTL2Cpn9xSNSMEohI9jC1QfOrbe5CwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684824;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ByWa6BjHhfezKUhxyzETfCA9M6d8iGq8XwT4MGizmjo=;
-	b=239VeeSs0F0vmKsFfG+rlxK/oCSrhzGykkySJjufG1STl2Nin+A48JqxCUw8kjgYpnTx
-	 GGTgiWN5CzOTeeAXcOO6DjRMVwmDA114OChuH7NU+F4FPB3t7YEjpnBSu+554195UpKRE
-	 kmq+ixctfYy2wAZV0FoHm3fofErSVuSK2tlDtL3LyObKrpTPw7Rpggk7lWFxqJazgZPJk
-	 zaBx/5ZTQ+AOeq+Y5x2Ik515qZJvUhNcitteBtO05CejpbJcY+Aqbc2PHpFY6gEV6Ysl5
-	 pGFcSby4E8QC/efUFqEtjArM4deRYdoxDCw9cT4OnJp5lBPyNBSZdLsBXpsnZVDJTTA==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=eAlF5en/KbS9h0Nfyw97DvEEOi3XCGsH0wXe6kgFZ+A=;
+	b=cFf6r5+T71jvTsSUFbAg283+3DkmDQPnfKAMhRTW26oPXUw6kr0zFXq7Cw1Z7frnMJO0
+	 Qgrru9YrBYcLtUvKKkPOJrzK5u76V4hfNc4NTr065Kl/NJOHkj7jnUV4h+WJPO3KIDfk4
+	 56Qk9yPza0j9aFqfmAuxPDT2AOhCQalse0IdLg544kZHtATDoN9ZHx+TCyYCUchiinMdN
+	 jiGuxxsk9kncOBTvWozNV4GrHQoEzSKn9wNPqsl4uVNGs/l/Z5apcnA5zc4Ffp2/YS4xB
+	 V/ZmpWVPzwdNy/H2GR4LyfOfgEZrS4GDS3iWkgj/hQdPixdY1zafUmblH2fD2Wm00hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZOrOgm6z;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BimoLOrT;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F19606A334
-	for <oe-kbuild-all@lists.linux.dev>; Mon,  7 Dec 2026 21:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F19606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAFDA606A32D
+	for <oe-kbuild-all@lists.linux.dev>; Mon,  7 Dec 2026 23:07:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAFDA606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZOrOgm6z
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BimoLOrT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796677407; x=1828213407;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ByWa6BjHhfezKUhxyzETfCA9M6d8iGq8XwT4MGizmjo=;
-  b=ZOrOgm6zJHxb8GgjMRGzB0aHyB+C0FK1CRhnOX76U4o06vR8LIRU3gB9
-   aW9+HcUupOddPxuYg7/f3s6NvEgcOvVwmq9Bt8CRRYrPU6ZQW9dDEfwBl
-   QqBfyPRM3F1Vo77bVOGI+4IYEGXD2mfBW8IMp7V4HSfzEmaLYNfliA8JN
-   tF829CPM+hvurs7PqvuRpGrOhVoBobZEkd7CnRH7Si9nvJ83I6+xV9Xjk
-   l1Kwp8HCYb8NutGoB3pXfGjb3zs9usFpKFYZ4ACA5BuypajEguRq/T0qX
-   jhPN1gbehTl9/W3CqV5PlUM7j5AN39ht/sgvHzPX1NqAtDX4d4KWWyybD
+  t=1796684821; x=1828220821;
+  h=date:from:to:cc:subject:message-id;
+  bh=eAlF5en/KbS9h0Nfyw97DvEEOi3XCGsH0wXe6kgFZ+A=;
+  b=BimoLOrTClHPKwK2PYTtxfvuusINwdDMCU/pbzqWNLpwV2sY/FLcWg+k
+   CNo8HHP8PdOSG1X9xQqRClZoaTaAtM1pXymJh9NYhrC0ezF8aP3wM1cka
+   UlUgTcWDWAAzf7uPr0jbMh0BLguPqShFA1pOap4CA0lXyw2mmC3N5wUMN
+   JEQoO7LUQf/2w2DCMbTPd30Jtvq8QfcTIi1ca65OTVSsGS+AFJrFxulga
+   y7X9dz0PtKOyN1w/J+TfAcBRLjt/uzpBmhU/8ASEgUp/oUrMn+MYMzePy
+   wBFgY6qaxe2d1T5YLIDVQPYPHUL0pklyVI7Ut2G5fytG7TXJHAHtkuAp0
    g==;
-X-CSE-ConnectionGUID: vxo7Mn4ATDeWQUZLMDSuUg==
-X-CSE-MsgGUID: 1jWJG2vfQLyk+TVR75Oj6w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5521147"
+X-CSE-ConnectionGUID: mPv6Tyy4RzGSIEvdX/thbg==
+X-CSE-MsgGUID: xPHBUELyQbCCANvyhh0hVw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5592364"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5521147"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:03:26 -0800
-X-CSE-ConnectionGUID: hvyCd9JkRvKTdSfrxhndzA==
-X-CSE-MsgGUID: nJ/oWDraReyB/mYzkMHCvQ==
+   d="scan'208";a="5592364"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:07:00 -0800
+X-CSE-ConnectionGUID: xkf+tebwSZKFf7C22QoJkw==
+X-CSE-MsgGUID: l2vVU6xSSO2vfYx3c+HDQw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="16447060"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa012.fm.intel.com with ESMTP; 07 Dec 2026 13:03:23 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+   d="scan'208";a="14837108"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 07 Dec 2026 15:06:59 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xafrk-00000001qYP-0tVi;
-	Mon, 07 Dec 2026 21:03:20 +0000
-Date: Tue, 8 Dec 2026 05:02:40 +0800
+	id 1xahnM-000000005fm-39Xr;
+	Mon, 07 Dec 2026 23:06:56 +0000
+Date: Tue, 08 Dec 2026 00:06:40 +0100
 From: kernel test robot <lkp@intel.com>
-To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-spi@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
-	Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com,
-	Prakriti Sharma <Prakriti.Sharma@synopsys.com>
-Subject: Re: [PATCH v3 2/5] spi: dw-g2: Add support for Synopsys DWC SSI
- v2.02a controller
-Message-ID: <20261208045849.5RsQL3fE-lkp@intel.com>
-References: <20261207085728.190151-3-prakriti@synopsys.com>
+To: Raju Rangoju <Raju.Rangoju@amd.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Jakub Kicinski <kuba@kernel.org>
+Subject: arch/powerpc/boot/decompress.c:132: undefined reference to
+ `__decompress'
+Message-ID: <20261208000119.QP9k1EBf-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -89,166 +80,76 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207085728.190151-3-prakriti@synopsys.com>
 
-Hi Prakriti,
+Hi Raju,
 
-kernel test robot noticed the following build errors:
+First bad commit (maybe != root cause):
 
-[auto build test ERROR on 6ac2371c7e3134613584b34e439fd3e8f6185a6f]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Prakriti-Sharma/spi-dt-bindings-snps-dwc-ssi-2-02a-Add-DWC-SSI-v2-02a-controller/20261207-142724
-base:   6ac2371c7e3134613584b34e439fd3e8f6185a6f
-patch link:    https://lore.kernel.org/r/20261207085728.190151-3-prakriti%40synopsys.com
-patch subject: [PATCH v3 2/5] spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
-config: m68k-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208045849.5RsQL3fE-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208045849.5RsQL3fE-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   36727e33dc6a7655d52370afb22696a0b418d70c
+commit: ee9241524b4682a34ed4b66d8c68c33304810b93 amd-xgbe: do not select NET_SELFTESTS when INET is disabled
+date:   10 months ago
+config: powerpc-randconfig-r2302-20261206 (https://download.01.org/0day-ci/archive/20261208/20261208000119.QP9k1EBf-lkp@intel.com/config)
+compiler: powerpc-linux-gcc (GCC) 8.5.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208000119.QP9k1EBf-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: ee9241524b46 ("amd-xgbe: do not select NET_SELFTESTS when INET is disabled")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261208045849.5RsQL3fE-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208000119.QP9k1EBf-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   drivers/spi/spi-dw-g2-mmio.c: In function 'dw_spi_g2_mmio_probe':
->> drivers/spi/spi-dw-g2-mmio.c:120:31: error: implicit declaration of function 'devm_request_irq'; did you mean 'devm_request_region'? [-Wimplicit-function-declaration]
-     120 |                         ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
-         |                               ^~~~~~~~~~~~~~~~
-         |                               devm_request_region
+   powerpc-linux-ld: arch/powerpc/boot/wrapper.a(decompress.o): in function `partial_decompress':
+>> arch/powerpc/boot/decompress.c:132: undefined reference to `__decompress'
 
 
-vim +120 drivers/spi/spi-dw-g2-mmio.c
+vim +132 arch/powerpc/boot/decompress.c
 
-    18	
-    19	static int dw_spi_g2_mmio_probe(struct platform_device *pdev)
-    20	{
-    21		struct device *dev = &pdev->dev;
-    22		struct dw_spi_g2_mmio *dwsmmio;
-    23		struct dw_spi_g2 *dws;
-    24		struct resource *mem;
-    25		struct spi_controller *ctlr;
-    26		u32 num_cs = DW_SPI_G2_MAX_CS;
-    27		int irq, i;
-    28		int ret;
-    29	
-    30		ctlr = devm_spi_alloc_host(dev, sizeof(*dwsmmio));
-    31		if (!ctlr)
-    32			return -ENOMEM;
-    33	
-    34		platform_set_drvdata(pdev, ctlr);
-    35	
-    36		dwsmmio = spi_controller_get_devdata(ctlr);
-    37		dws = &dwsmmio->dws;
-    38	
-    39		dws->dev = dev;
-    40		dws->ctlr = ctlr;
-    41	
-    42		/* MMIO */
-    43		mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-    44		dws->regs = devm_ioremap_resource(dev, mem);
-    45		if (IS_ERR(dws->regs))
-    46			return PTR_ERR(dws->regs);
-    47	
-    48		/* clocks */
-    49		dwsmmio->clk = devm_clk_get_enabled(dev, NULL);
-    50		if (IS_ERR(dwsmmio->clk))
-    51			return PTR_ERR(dwsmmio->clk);
-    52	
-    53		dwsmmio->pclk = devm_clk_get_optional_enabled(dev, "pclk");
-    54		if (IS_ERR(dwsmmio->pclk))
-    55			return PTR_ERR(dwsmmio->pclk);
-    56	
-    57		dws->clk_rate = clk_get_rate(dwsmmio->clk);
-    58		dev_dbg(dev, "SSI clock rate = %u Hz\n", dws->clk_rate);
-    59	
-    60		/* Reset control (shared: multiple IPs may use same reset line) */
-    61		dwsmmio->rstc = devm_reset_control_get_optional_shared_deasserted(dev, NULL);
-    62		if (IS_ERR(dwsmmio->rstc))
-    63			return PTR_ERR(dwsmmio->rstc);
-    64	
-    65		device_property_read_u32(dev, "num-cs", &num_cs);
-    66		if (num_cs < 1 || num_cs > DW_SPI_G2_MAX_CS)
-    67			return dev_err_probe(dev, -EINVAL, "invalid num-cs %u (1..%u)\n",
-    68					     num_cs, DW_SPI_G2_MAX_CS);
-    69		ctlr->num_chipselect = num_cs;
-    70	
-    71		dw_spi_g2_writel(dws->regs, DW_SPI_G2_SER, 0);
-    72		dw_spi_g2_writel(dws->regs, DW_SPI_G2_DEDICATED_CS_EN,
-    73				 GENMASK(ctlr->num_chipselect - 1, 0));
-    74		dw_spi_g2_enable(dws, false);
-    75		dw_spi_g2_writel(dws->regs, DW_SPI_G2_IMR, 0);
-    76		/* Clear all interrupts by writing 1s to defined ICR bits */
-    77		dw_spi_g2_writel(dws->regs, DW_SPI_G2_ICR, DW_SPI_G2_ICR_ALL);
-    78	
-    79		/*
-    80		 * Latch the static controller identity once. VERSION_ID and
-    81		 * HW_CAPABILITIES are read-only and never change at runtime.
-    82		 */
-    83		dws->version_id = dw_spi_g2_readl(dws->regs, DW_SPI_G2_VERSION_ID);
-    84		dws->hw_caps = dw_spi_g2_readl(dws->regs, DW_SPI_G2_HW_CAPABILITIES);
-    85	
-    86		dev_dbg(dws->dev, "VERSION_ID = 0x%08x\n", dws->version_id);
-    87		dev_dbg(dws->dev, "HW_CAPS = 0x%08x\n", dws->hw_caps);
-    88	
-    89		dws->max_freq = clk_get_rate(dwsmmio->clk);
-    90	
-    91		/* SPI Controller Setup */
-    92		ctlr->dev.of_node = pdev->dev.of_node;
-    93	
-    94		spi_controller_set_devdata(ctlr, dws);
-    95	
-    96		/* core init */
-    97		ret = dw_spi_g2_init(dws);
-    98		if (ret)
-    99			return ret;
-   100	
-   101		/*
-   102		 * The IP has a combined interrupt output and four per-source
-   103		 * outputs (ssi_rxf_intr, ssi_txe_intr, ssi_txaf_intr,
-   104		 * spi_wr_status_fail_intr). DT either omits interrupt-names for
-   105		 * the combined line, or lists all four names in that fixed order.
-   106		 * The handler always decodes ISR centrally.
-   107		 */
-   108		if (device_property_present(dev, "interrupt-names")) {
-   109			static const char * const irq_names[] = {
-   110				"rxf", "txe", "txaf", "wsf",
-   111			};
-   112	
-   113			for (i = 0; i < ARRAY_SIZE(irq_names); i++) {
-   114				irq = platform_get_irq_byname(pdev, irq_names[i]);
-   115				if (irq < 0)
-   116					return dev_err_probe(dev, irq,
-   117							     "failed to get IRQ %s\n",
-   118							     irq_names[i]);
-   119	
- > 120				ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
-   121						       dev_name(dev), dws);
-   122				if (ret)
-   123					return dev_err_probe(dev, ret,
-   124							     "failed to request IRQ %s\n",
-   125							     irq_names[i]);
-   126			}
-   127		} else {
-   128			irq = platform_get_irq(pdev, 0);
-   129			if (irq < 0)
-   130				return dev_err_probe(dev, irq,
-   131						     "no interrupt specified\n");
-   132	
-   133			ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
-   134					       dev_name(dev), dws);
-   135			if (ret)
-   136				return dev_err_probe(dev, ret,
-   137						     "failed to request IRQ 0\n");
-   138		}
-   139	
-   140		return devm_spi_register_controller(dev, ctlr);
-   141	}
-   142	
+1b7898ee276b39 Oliver O'Halloran 2016-09-22   97  
+1b7898ee276b39 Oliver O'Halloran 2016-09-22   98  /**
+1b7898ee276b39 Oliver O'Halloran 2016-09-22   99   * partial_decompress - decompresses part or all of a compressed buffer
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  100   * @inbuf:       input buffer
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  101   * @input_size:  length of the input buffer
+930a77c3ad79c3 Zhang Jianhua     2021-05-10  102   * @outbuf:      output buffer
+930a77c3ad79c3 Zhang Jianhua     2021-05-10  103   * @output_size: length of the output buffer
+6efc2f1a64ef62 Yang Li           2024-04-08  104   * @_skip:       number of output bytes to ignore
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  105   *
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  106   * This function takes compressed data from inbuf, decompresses and write it to
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  107   * outbuf. Once output_size bytes are written to the output buffer, or the
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  108   * stream is exhausted the function will return the number of bytes that were
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  109   * decompressed. Otherwise it will return whatever error code the decompressor
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  110   * reported (NB: This is specific to each decompressor type).
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  111   *
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  112   * The skip functionality is mainly there so the program and discover
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  113   * the size of the compressed image so that it can ask firmware (if present)
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  114   * for an appropriately sized buffer.
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  115   */
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  116  long partial_decompress(void *inbuf, unsigned long input_size,
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  117  	void *outbuf, unsigned long output_size, unsigned long _skip)
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  118  {
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  119  	int ret;
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  120  
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  121  	/*
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  122  	 * The skipped bytes needs to be included in the size of data we want
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  123  	 * to decompress.
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  124  	 */
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  125  	output_size += _skip;
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  126  
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  127  	decompressed_bytes = 0;
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  128  	output_buffer = outbuf;
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  129  	limit = output_size;
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  130  	skip = _skip;
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  131  
+1b7898ee276b39 Oliver O'Halloran 2016-09-22 @132  	ret = __decompress(inbuf, input_size, NULL, flush, outbuf,
+
+:::::: The code at line 132 was first introduced by commit
+:::::: 1b7898ee276b39e54d870dc4ef3374f663d0b426 powerpc/boot: Use the pre-boot decompression API
+
+:::::: TO: Oliver O'Halloran <oohall@gmail.com>
+:::::: CC: Michael Ellerman <mpe@ellerman.id.au>
 
 -- 
 0-DAY CI Kernel Test Service
