@@ -1,78 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674558;
-	b=mHSHzfcql3Rhzcc2/hI0dXc30+/DWHatRcS9fHeYIIeNUE2k0oru0gcVBpW2CWsBppo1
-	 0LZRs5hfISVeLrdHxUYCfjCrjdme3RYDgKp8UA8gcWABxszLq46TMbDtRSdpNc7dvis9f
-	 fstuIP+CfsqYUZRkGi78PaVKcfcSE5eMahaOa6dZ5iKa/ctzLhTC7j+v/WgEumjjtkcMC
-	 cEEWUrThw9K4qdQx/ekmltE/hc+1wL5jdCC8H54x6Uhy4E4iCtj4cBmaXA8ZIX6nL8ANu
-	 TW4cDmj7woBms78Yb4pB8nXASFaW2zZ++IHiRp5NB44oCIsClKTs4YcRdCF5H9dFCRg==
+	t=1796677409;
+	b=C7W0m/tuBSsRs3xD5mz/rdVEsWuRMr33LB6EFq2SzCFqVvZrxbVMTkiJOecYeqQXH6E7
+	 2WpENJCWX8vLZTVfzRURmGCGd4KYWh64PcZHwwD7hM1msZqfveqjZ9YexkPTNfmfkYHpQ
+	 6hk9HGgTpMzwFHqCG2x0sQTpKaOf2KIeYQLTHkjiATuCU+wlhL0DuIJzwSag6LBfdlPov
+	 89CaMvvKHessXwvtKGjwj1FTZOhcOPnrRWwDnp4YT4Cmq7oC+IeLI7Io6HI4bkSC3A93v
+	 OJCf83RI5z+w4a0k0JtGZJnVS6Lexhni+bEp9qLEEH/3JLbFH4ej7tCyIzgXLOHcmgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677409;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=GaKdaHYiWgoRjt/RvSDZVP2tdmzMUO9NePJ2mM5WUnM=;
-	b=KWlbuCaEYC28rHarXONrI2ke2KMLDxw0/bliMI5O+km6M+kC7jX/XptiT8MXLFLFBt9C
-	 v8dx8guN3Bj5dA1qtSBGuIVZrSz1psNNFPIeP6qh7QfCxkLY0sa9oP1c9jgL9qCFJbbxF
-	 X+/iCT9VLfcf9ejxARGssEz/TxShsA5W5O6Sb/XkqBkodW5YlCoYM9Mjhcrk9hYvMCxau
-	 4LF9ZCU+HvKEFnkAT1/p6SSQm1DA15c+/ERufPcZI0erXFftjznYp3sF/D5mQwtHEgnFc
-	 raY6QFo82O9p++JkYeb7oiZsqbCu40RrJWJIs5QiiJO5Eq6ZBCK0QzcNuuTEeL1J3jw==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ByWa6BjHhfezKUhxyzETfCA9M6d8iGq8XwT4MGizmjo=;
+	b=239VeeSs0F0vmKsFfG+rlxK/oCSrhzGykkySJjufG1STl2Nin+A48JqxCUw8kjgYpnTx
+	 GGTgiWN5CzOTeeAXcOO6DjRMVwmDA114OChuH7NU+F4FPB3t7YEjpnBSu+554195UpKRE
+	 kmq+ixctfYy2wAZV0FoHm3fofErSVuSK2tlDtL3LyObKrpTPw7Rpggk7lWFxqJazgZPJk
+	 zaBx/5ZTQ+AOeq+Y5x2Ik515qZJvUhNcitteBtO05CejpbJcY+Aqbc2PHpFY6gEV6Ysl5
+	 pGFcSby4E8QC/efUFqEtjArM4deRYdoxDCw9cT4OnJp5lBPyNBSZdLsBXpsnZVDJTTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PC9zUKZr;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZOrOgm6z;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72799606A686
-	for <oe-kbuild-all@lists.linux.dev>; Mon,  7 Dec 2026 20:15:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72799606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F19606A334
+	for <oe-kbuild-all@lists.linux.dev>; Mon,  7 Dec 2026 21:03:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F19606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PC9zUKZr
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZOrOgm6z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796674555; x=1828210555;
-  h=date:from:to:cc:subject:message-id;
-  bh=GaKdaHYiWgoRjt/RvSDZVP2tdmzMUO9NePJ2mM5WUnM=;
-  b=PC9zUKZrQyMAF+/EV7TJoHQ3LDhOswI/9JJAw4Zm/PNN6hKJQMUA54Cu
-   DAOmSJRU2Q/OqxEjohImF7ySuFuQwZt2jKoMOknS4oV8sN7q6kMtnWyRM
-   gTHkldOiiCNmh3WCEymDkeXtE3SMow8QQ3nGmMc0nfgKGljT9JD1zigcu
-   0g81TRn9B3pF/FICFvnTJRMIxyvRg3HrV4mdmlKta6ijUTCXe+DmmjweK
-   EUM8NdIo6ZyWG3ZP1GKXqfUSbwIX31wS7yoi24bmB1pLuvORXXXBhCFaP
-   ERNcDUdUU3NZy+Iv7izc9mMUPM6S75o6dOnx8+kVvGwOT3VOS434bH4kk
+  t=1796677407; x=1828213407;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ByWa6BjHhfezKUhxyzETfCA9M6d8iGq8XwT4MGizmjo=;
+  b=ZOrOgm6zJHxb8GgjMRGzB0aHyB+C0FK1CRhnOX76U4o06vR8LIRU3gB9
+   aW9+HcUupOddPxuYg7/f3s6NvEgcOvVwmq9Bt8CRRYrPU6ZQW9dDEfwBl
+   QqBfyPRM3F1Vo77bVOGI+4IYEGXD2mfBW8IMp7V4HSfzEmaLYNfliA8JN
+   tF829CPM+hvurs7PqvuRpGrOhVoBobZEkd7CnRH7Si9nvJ83I6+xV9Xjk
+   l1Kwp8HCYb8NutGoB3pXfGjb3zs9usFpKFYZ4ACA5BuypajEguRq/T0qX
+   jhPN1gbehTl9/W3CqV5PlUM7j5AN39ht/sgvHzPX1NqAtDX4d4KWWyybD
    g==;
-X-CSE-ConnectionGUID: ypDYz2OQQDqFkiZJvbz8Sw==
-X-CSE-MsgGUID: 4yxKTNN5SR2o0ehdJEUC0A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5510170"
+X-CSE-ConnectionGUID: vxo7Mn4ATDeWQUZLMDSuUg==
+X-CSE-MsgGUID: 1jWJG2vfQLyk+TVR75Oj6w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5521147"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5510170"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 12:15:55 -0800
-X-CSE-ConnectionGUID: bTP2dCBTSSqmSkjy+jqh3w==
-X-CSE-MsgGUID: vfvtAgxzS0iDoCVwWTIiKQ==
+   d="scan'208";a="5521147"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:03:26 -0800
+X-CSE-ConnectionGUID: hvyCd9JkRvKTdSfrxhndzA==
+X-CSE-MsgGUID: nJ/oWDraReyB/mYzkMHCvQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14847663"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 07 Dec 2026 12:15:53 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+   d="scan'208";a="16447060"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa012.fm.intel.com with ESMTP; 07 Dec 2026 13:03:23 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaf7n-000000005dG-2Kki;
-	Mon, 07 Dec 2026 20:15:51 +0000
-Date: Mon, 07 Dec 2026 21:15:09 +0100
+	id 1xafrk-00000001qYP-0tVi;
+	Mon, 07 Dec 2026 21:03:20 +0000
+Date: Tue, 8 Dec 2026 05:02:40 +0800
 From: kernel test robot <lkp@intel.com>
-To: Badal Nilawar <badal.nilawar@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev,
- Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
-Subject: [linux-next:master 1805/17698]
- drivers/gpu/drm/xe/xe_sysctrl.c:236:35: sparse: sparse: Using plain integer
- as NULL pointer
-Message-ID: <20261207211125.XWcfh20o-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>,
+	Mark Brown <broonie@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-spi@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
+	Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com,
+	Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Subject: Re: [PATCH v3 2/5] spi: dw-g2: Add support for Synopsys DWC SSI
+ v2.02a controller
+Message-ID: <20261208045849.5RsQL3fE-lkp@intel.com>
+References: <20261207085728.190151-3-prakriti@synopsys.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -81,42 +89,166 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207085728.190151-3-prakriti@synopsys.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-commit: 918e85a4f597eac1f566bfc9f315d18def8ec8d3 [1805/17698] drm/xe/xe_late_bind_fw: Add support to load Ocode firmware
-config: sh-randconfig-r2308-20261207 (https://download.01.org/0day-ci/archive/20261207/20261207211125.XWcfh20o-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 14.4.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207211125.XWcfh20o-lkp@intel.com/reproduce)
+Hi Prakriti,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on 6ac2371c7e3134613584b34e439fd3e8f6185a6f]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Prakriti-Sharma/spi-dt-bindings-snps-dwc-ssi-2-02a-Add-DWC-SSI-v2-02a-controller/20261207-142724
+base:   6ac2371c7e3134613584b34e439fd3e8f6185a6f
+patch link:    https://lore.kernel.org/r/20261207085728.190151-3-prakriti%40synopsys.com
+patch subject: [PATCH v3 2/5] spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
+config: m68k-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208045849.5RsQL3fE-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208045849.5RsQL3fE-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261207211125.XWcfh20o-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208045849.5RsQL3fE-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/xe/xe_sysctrl.c:236:35: sparse: sparse: Using plain integer as NULL pointer
+All errors (new ones prefixed by >>):
 
-vim +236 drivers/gpu/drm/xe/xe_sysctrl.c
+   drivers/spi/spi-dw-g2-mmio.c: In function 'dw_spi_g2_mmio_probe':
+>> drivers/spi/spi-dw-g2-mmio.c:120:31: error: implicit declaration of function 'devm_request_irq'; did you mean 'devm_request_region'? [-Wimplicit-function-declaration]
+     120 |                         ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
+         |                               ^~~~~~~~~~~~~~~~
+         |                               devm_request_region
 
-   220	
-   221	/**
-   222	 * xe_sysctrl_sdk_api_version - Get SDK API version
-   223	 * @xe: Xe device
-   224	 * @version: SDK API version
-   225	 *
-   226	 * Return: 0 on success, negative error code on failure.
-   227	 */
-   228	int xe_sysctrl_sdk_api_version(struct xe_device *xe, u16 *version)
-   229	{
-   230		struct xe_sysctrl_sdk_api_resp resp = {};
-   231		struct xe_sysctrl_mailbox_command cmd = {};
-   232		size_t out_len = 0;
-   233		int ret;
-   234	
-   235		xe_sysctrl_create_command(&cmd, XE_SYSCTRL_GROUP_CORE, XE_SYSCTRL_CMD_SDK_API_VERSION,
- > 236					  0, 0, &resp, sizeof(resp));
+
+vim +120 drivers/spi/spi-dw-g2-mmio.c
+
+    18	
+    19	static int dw_spi_g2_mmio_probe(struct platform_device *pdev)
+    20	{
+    21		struct device *dev = &pdev->dev;
+    22		struct dw_spi_g2_mmio *dwsmmio;
+    23		struct dw_spi_g2 *dws;
+    24		struct resource *mem;
+    25		struct spi_controller *ctlr;
+    26		u32 num_cs = DW_SPI_G2_MAX_CS;
+    27		int irq, i;
+    28		int ret;
+    29	
+    30		ctlr = devm_spi_alloc_host(dev, sizeof(*dwsmmio));
+    31		if (!ctlr)
+    32			return -ENOMEM;
+    33	
+    34		platform_set_drvdata(pdev, ctlr);
+    35	
+    36		dwsmmio = spi_controller_get_devdata(ctlr);
+    37		dws = &dwsmmio->dws;
+    38	
+    39		dws->dev = dev;
+    40		dws->ctlr = ctlr;
+    41	
+    42		/* MMIO */
+    43		mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+    44		dws->regs = devm_ioremap_resource(dev, mem);
+    45		if (IS_ERR(dws->regs))
+    46			return PTR_ERR(dws->regs);
+    47	
+    48		/* clocks */
+    49		dwsmmio->clk = devm_clk_get_enabled(dev, NULL);
+    50		if (IS_ERR(dwsmmio->clk))
+    51			return PTR_ERR(dwsmmio->clk);
+    52	
+    53		dwsmmio->pclk = devm_clk_get_optional_enabled(dev, "pclk");
+    54		if (IS_ERR(dwsmmio->pclk))
+    55			return PTR_ERR(dwsmmio->pclk);
+    56	
+    57		dws->clk_rate = clk_get_rate(dwsmmio->clk);
+    58		dev_dbg(dev, "SSI clock rate = %u Hz\n", dws->clk_rate);
+    59	
+    60		/* Reset control (shared: multiple IPs may use same reset line) */
+    61		dwsmmio->rstc = devm_reset_control_get_optional_shared_deasserted(dev, NULL);
+    62		if (IS_ERR(dwsmmio->rstc))
+    63			return PTR_ERR(dwsmmio->rstc);
+    64	
+    65		device_property_read_u32(dev, "num-cs", &num_cs);
+    66		if (num_cs < 1 || num_cs > DW_SPI_G2_MAX_CS)
+    67			return dev_err_probe(dev, -EINVAL, "invalid num-cs %u (1..%u)\n",
+    68					     num_cs, DW_SPI_G2_MAX_CS);
+    69		ctlr->num_chipselect = num_cs;
+    70	
+    71		dw_spi_g2_writel(dws->regs, DW_SPI_G2_SER, 0);
+    72		dw_spi_g2_writel(dws->regs, DW_SPI_G2_DEDICATED_CS_EN,
+    73				 GENMASK(ctlr->num_chipselect - 1, 0));
+    74		dw_spi_g2_enable(dws, false);
+    75		dw_spi_g2_writel(dws->regs, DW_SPI_G2_IMR, 0);
+    76		/* Clear all interrupts by writing 1s to defined ICR bits */
+    77		dw_spi_g2_writel(dws->regs, DW_SPI_G2_ICR, DW_SPI_G2_ICR_ALL);
+    78	
+    79		/*
+    80		 * Latch the static controller identity once. VERSION_ID and
+    81		 * HW_CAPABILITIES are read-only and never change at runtime.
+    82		 */
+    83		dws->version_id = dw_spi_g2_readl(dws->regs, DW_SPI_G2_VERSION_ID);
+    84		dws->hw_caps = dw_spi_g2_readl(dws->regs, DW_SPI_G2_HW_CAPABILITIES);
+    85	
+    86		dev_dbg(dws->dev, "VERSION_ID = 0x%08x\n", dws->version_id);
+    87		dev_dbg(dws->dev, "HW_CAPS = 0x%08x\n", dws->hw_caps);
+    88	
+    89		dws->max_freq = clk_get_rate(dwsmmio->clk);
+    90	
+    91		/* SPI Controller Setup */
+    92		ctlr->dev.of_node = pdev->dev.of_node;
+    93	
+    94		spi_controller_set_devdata(ctlr, dws);
+    95	
+    96		/* core init */
+    97		ret = dw_spi_g2_init(dws);
+    98		if (ret)
+    99			return ret;
+   100	
+   101		/*
+   102		 * The IP has a combined interrupt output and four per-source
+   103		 * outputs (ssi_rxf_intr, ssi_txe_intr, ssi_txaf_intr,
+   104		 * spi_wr_status_fail_intr). DT either omits interrupt-names for
+   105		 * the combined line, or lists all four names in that fixed order.
+   106		 * The handler always decodes ISR centrally.
+   107		 */
+   108		if (device_property_present(dev, "interrupt-names")) {
+   109			static const char * const irq_names[] = {
+   110				"rxf", "txe", "txaf", "wsf",
+   111			};
+   112	
+   113			for (i = 0; i < ARRAY_SIZE(irq_names); i++) {
+   114				irq = platform_get_irq_byname(pdev, irq_names[i]);
+   115				if (irq < 0)
+   116					return dev_err_probe(dev, irq,
+   117							     "failed to get IRQ %s\n",
+   118							     irq_names[i]);
+   119	
+ > 120				ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
+   121						       dev_name(dev), dws);
+   122				if (ret)
+   123					return dev_err_probe(dev, ret,
+   124							     "failed to request IRQ %s\n",
+   125							     irq_names[i]);
+   126			}
+   127		} else {
+   128			irq = platform_get_irq(pdev, 0);
+   129			if (irq < 0)
+   130				return dev_err_probe(dev, irq,
+   131						     "no interrupt specified\n");
+   132	
+   133			ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
+   134					       dev_name(dev), dws);
+   135			if (ret)
+   136				return dev_err_probe(dev, ret,
+   137						     "failed to request IRQ 0\n");
+   138		}
+   139	
+   140		return devm_spi_register_controller(dev, ctlr);
+   141	}
+   142	
 
 -- 
 0-DAY CI Kernel Test Service
