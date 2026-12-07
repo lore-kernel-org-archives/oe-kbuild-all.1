@@ -1,100 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657993;
-	b=qyZ9WsWom6S+WzDkhh2Qr/Y+ZSikx2SVdEDgI+D+zh3E5JXIu5c82xvhInrJK9n6m2+1
-	 MVS+5vq8vsRkN4pp4XPoIAGiYKdZpQzO8sPwM2La2T/Ojzfq301zqt1Y0eCA9KIQx8FrL
-	 z7aK+b58oBoHVUluOc5a7kVjnMEgInhjf56rkBDPaMdK8OMDEQUDZ8PJX+B1/wrHJeqjT
-	 VWY3M79Rk2+objLsnIAmIZgF0JfWO19yQnC9jKdVt4AsU6Is8wA15kQPR2eOQJ1Hrujme
-	 5ua288KWaTthzYgCwKwDZSgJTj+3i/tv1h4GazdgTHtUPl93vJq6X0rOK24WI1Jff0A==
+	t=1796659427;
+	b=yKEdblqs8wbUE4tnJKsAJwcryh6+tmlK6HwM6VCV+r4woLutNu409osu/ZqPOEdhpW4A
+	 iJS0s9sOZINFD8Iy805NycTKd7s4RHyG8Da0x+ttogQ3hF0WJ6x2Sy12eNbNpVtItoaml
+	 m9OoUVot/4tH3vJKnhQ7R677as/1zQGGGe79AnL100bfSgUuDC2k8bCphuxhkHS7hlL6A
+	 Pm1Ff7nvFg1f3Va71YfrVk2BMCCrZOWcLeYT4G37hvVSmifgJlEc7Vgsaf793Hr6sIaz5
+	 qD6vLxQlqHFPjAApu+mBZk2Do/GXQpwadYJX4X5vr4kcnat47Mbc59cHmZelOaVLtYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659427;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=/ungpw197PV0WRGxuYy+qecqQ8XXb3qdA9IIu5GbPB4=;
-	b=zUdfKZD/1RWutiWFzHDrmQw1hXZ/XfxUy+ixkicP6cWcpdGAGYGJ/hBbK5JbG3hZ+RMW
-	 WajzzB9hBWBZh7Vrsf1EvFL1QNl8c2u2b60P9R3jPAu2eKK58bzTRzWfMLo5QSAatvAda
-	 CIx+VFtLlG2E1muQdCLnaPx9tY5BuFE8cnCfn+DykHQduoOAFxTLxRAGNx4Uun/02e2Li
-	 gHQE5EQdNu+7mY73b1v7u/yUp65HBpScpcvDSHV5qG5w4K9xVvv4pP/h8ydFZbTAHGZwB
-	 NRGe5esZwP7K8ssvdpTNYF+4XGE269iSaF0FdQFRttCb9PYKGyatUGYtzVJ1PQjBE/g==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=ZhwMulWD72vlYDEmIwWDfcgCXuSBanAT9raofOUiV4A=;
+	b=BTl5NTd6gOmc7Xg9fnDDjZi/SuVIKNTmv602pEBZGuysFGYOXSTXldv7q1XnnHEbb8Yq
+	 B97pXnkJcMPZaF1qX18D7tn5Ss7EFgbxEI3PI0LWEDQSKMsG2RECKL2em2nOTSo5gPRqG
+	 0tQbWk3H45Ewa4KsS7Dcru/QG8xFmTYKfvL3o8zgLnS1MoVe9gmHk7DVTWHadavU1iH5j
+	 r8XUF0sWQtxxLOL6Rj/g36pwj6uLeBMnOZBamHgJr3qWvwEiDcUUh+Fp6Ihb9JaM10oRH
+	 vKTNDwsx0UruKp/hvY77O4lUOXfL+Je39tISNF7JkzwQMaIvl3iMnD7ZFftXnmLdhlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hKI7JRoL;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WcIR5Ksb;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2AA606A33E;
-	Mon,  7 Dec 2026 15:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF2AA606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF448606A333
+	for <oe-kbuild-all@lists.linux.dev>; Mon,  7 Dec 2026 16:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF448606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hKI7JRoL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WcIR5Ksb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796657991; x=1828193991;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=/ungpw197PV0WRGxuYy+qecqQ8XXb3qdA9IIu5GbPB4=;
-  b=hKI7JRoLTKmT4j+PjIkZh3W8ONA/3XKBPl7C1mGOisRg2UXHCjYwz8lv
-   vqsUrLqvM0l8FfdUj0H+zmSK9ducWcNSNZ6/Jdt4dLkiwKliRLde8eWAC
-   v8QTUm783PbBbK8IbA5y6dA3dYC6UNV3q9YkNafl0Dk+7x8oqvhiIt+2R
-   htVBcwOnJCjsJNV6Qzy7svmY85wDGSTWohownkGogMwfV8nK7FzS/V/KV
-   sg/yT+Wx7K+E6jQ8SVUD8isIYddkyRflEUdE3uCiVeveinzw0wOVQWDHu
-   YEk/xsyztqsgbdEkjUGQaw8YYH9GNhg+baPFhWDf13b9WvFK9tupYpx+K
+  t=1796659427; x=1828195427;
+  h=date:from:to:cc:subject:message-id;
+  bh=ZhwMulWD72vlYDEmIwWDfcgCXuSBanAT9raofOUiV4A=;
+  b=WcIR5Ksbog4c6e+Turr/Fq+wB3p3NnTdvAlIKtPquIIz7AI0DOfaLsZ7
+   ElyHihbkgVWxPfCsqDerMATsYEy9lc1l3U/dG+vjgI7ExLpJ7MOVoHruF
+   o5szELYNVTJf//d0NcS9JmqJJzCq0mFBjZazP7CCyKSRNkey33YAsSqcf
+   ZzCbd3K6iKZdW99TDVNs0rod6L91K3dkePgSLyHPQlh6uAK7YM9tQri3z
+   ObX8q2JRaK4srmQhh8fhhn6W254CePYNNk0zUEXvr3dXChuK85KpLKzQ3
+   paWljl8Tf77SPR9aStxCeqcFZDLoQFOmjkPcGbKNd4mXdDN9OpORfJL/X
    Q==;
-X-CSE-ConnectionGUID: Nk23dCS7SXaXzfLX8VHZOw==
-X-CSE-MsgGUID: JJXA+tHrS46Cw5KAH54KDw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5576617"
+X-CSE-ConnectionGUID: 0PjXLwsySHWzYVLPLuof5Q==
+X-CSE-MsgGUID: iaZpbz1gQ3OdMQ0l9TwfRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5500582"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5576617"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:39:50 -0800
-X-CSE-ConnectionGUID: JD+vCHAHRsetfsWGDv06NQ==
-X-CSE-MsgGUID: 4ZaOJOvZQx2y4kO6FeM0vA==
+   d="scan'208";a="5500582"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:03:47 -0800
+X-CSE-ConnectionGUID: yDvQNyMzQCWtOJmB2+pxaQ==
+X-CSE-MsgGUID: WuQbvk+FSkSIBS9aNZ4YvA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14587138"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa003.jf.intel.com with ESMTP; 07 Dec 2026 07:39:43 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+   d="scan'208";a="15010643"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa002.fm.intel.com with ESMTP; 07 Dec 2026 08:03:45 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaaoV-00000001puc-1Ft9;
-	Mon, 07 Dec 2026 15:39:39 +0000
-Date: Mon, 7 Dec 2026 23:39:37 +0800
+	id 1xabBm-000000005Yk-3FCF;
+	Mon, 07 Dec 2026 16:03:42 +0000
+Date: Mon, 07 Dec 2026 17:02:56 +0100
 From: kernel test robot <lkp@intel.com>
-To: Nam Cao <namcao@linutronix.de>, Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>,
-	Justinien Bouron <jbouron@amazon.com>,
-	Nam Cao <namcao@linutronix.de>, Peter Xu <peterx@redhat.com>
-Subject: Re: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
-Message-ID: <20261207232920.VE8AQ6qm-lkp@intel.com>
-References: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
+To: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [kkdwivedi:reclaim-ext 93/281] ld.lld: warning: parsing line
+ table prologue at offset 0x00001386: unsupported version 13059
+Message-ID: <20261207165549.h7Eykt1y-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -103,73 +79,29 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
 
-Hi Nam,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on tip/x86/mm]
-[also build test ERROR on mm-core/for-next vgupta-arc/for-curr arm64/for-next/core deller-parisc/for-next powerpc/next powerpc/fixes s390/features jcmvbkbc-xtensa/xtensa-for-next linus/master geert-m68k/for-next geert-m68k/for-linus v7.4-rc6 next-20261204]
-[cannot apply to vgupta-arc/for-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Nam-Cao/mm-Generalize-PERF_COUNT_SW_PAGE_FAULTS/20261207-110059
-base:   tip/x86/mm
-patch link:    https://lore.kernel.org/r/0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao%40linutronix.de
-patch subject: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261207/20261207232920.VE8AQ6qm-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207232920.VE8AQ6qm-lkp@intel.com/reproduce)
+tree:   https://github.com/kkdwivedi/linux reclaim-ext
+head:   9aec177650a4dc9fa1eb1893a96203d330b78821
+commit: cdcca3abea98249a14bead884b845de47d8771aa [93/281] bpf: Bind the programs that call a program's parked coroutine frames to it
+config: riscv-randconfig-r2304-20261207 (https://download.01.org/0day-ci/archive/20261207/20261207165549.h7Eykt1y-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207165549.h7Eykt1y-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261207232920.VE8AQ6qm-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261207165549.h7Eykt1y-lkp@intel.com/
 
-All error/warnings (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
->> arch/arm/mm/fault.c:124:46: error: call to undeclared function 'str_write_read'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     124 |                  msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
-         |                                                            ^
->> arch/arm/mm/fault.c:124:32: warning: pointer/integer type mismatch in conditional expression ('char *' and 'int') [-Wconditional-type-mismatch]
-     124 |                  msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
-         |                                              ^ ~~~~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/printk.h:534:35: note: expanded from macro 'pr_alert'
-     534 |         printk(KERN_ALERT pr_fmt(fmt), ##__VA_ARGS__)
-         |                                          ^~~~~~~~~~~
-   include/linux/printk.h:511:60: note: expanded from macro 'printk'
-     511 | #define printk(fmt, ...) printk_index_wrap(_printk, fmt, ##__VA_ARGS__)
-         |                                                            ^~~~~~~~~~~
-   include/linux/printk.h:483:19: note: expanded from macro 'printk_index_wrap'
-     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
-         |                                 ^~~~~~~~~~~
-   1 warning and 1 error generated.
-
-
-vim +/str_write_read +124 arch/arm/mm/fault.c
-
-3c341b217414d1 Wang Kefeng       2021-12-03  116  
-2e707106fac7f8 Wang Kefeng       2021-09-22  117  static void die_kernel_fault(const char *msg, struct mm_struct *mm,
-2e707106fac7f8 Wang Kefeng       2021-09-22  118  			     unsigned long addr, unsigned int fsr,
-2e707106fac7f8 Wang Kefeng       2021-09-22  119  			     struct pt_regs *regs)
-2e707106fac7f8 Wang Kefeng       2021-09-22  120  {
-2e707106fac7f8 Wang Kefeng       2021-09-22  121  	bust_spinlocks(1);
-2e707106fac7f8 Wang Kefeng       2021-09-22  122  	pr_alert("8<--- cut here ---\n");
-b40b84b120f5cb Wang Kefeng       2022-10-11  123  	pr_alert("Unable to handle kernel %s at virtual address %08lx when %s\n",
-fb0e5f266ebc86 Kuninori Morimoto 2025-08-07 @124  		 msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
-2e707106fac7f8 Wang Kefeng       2021-09-22  125  
-2e707106fac7f8 Wang Kefeng       2021-09-22  126  	show_pte(KERN_ALERT, mm, addr);
-2e707106fac7f8 Wang Kefeng       2021-09-22  127  	die("Oops", regs, fsr);
-2e707106fac7f8 Wang Kefeng       2021-09-22  128  	bust_spinlocks(0);
-0e25498f8cd43c Eric W. Biederman 2021-06-28  129  	make_task_dead(SIGKILL);
-2e707106fac7f8 Wang Kefeng       2021-09-22  130  }
-2e707106fac7f8 Wang Kefeng       2021-09-22  131  
+>> ld.lld: warning: parsing line table prologue at offset 0x00001386: unsupported version 13059
+   ld.lld: warning: parsing line table prologue at offset 0x000000d8: unsupported version 842
+   ld.lld: warning: parsing line table prologue at offset 0x00103438: unsupported version 41731
+   ld.lld: error: relocation R_RISCV_PCREL_HI20 cannot refer to absolute symbol: __efistub_$d
+   >>> defined in vmlinux.o
+   >>> referenced by head.S:78 (arch/riscv/kernel/head.S:78)
+   >>>               vmlinux.o:(.head.text+0x1220)
 
 -- 
 0-DAY CI Kernel Test Service
