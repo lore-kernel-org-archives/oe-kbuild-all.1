@@ -1,81 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655785;
-	b=4KJl9KuL8JGzuitJU5V/p9lje/4GfI7PliElUl1ywyqTh/q/z70GXtb14dGONae9CFKf
-	 wGrz3Brc1kkBg/OpjYJF8f/OS8qDpKRAQTtrfx/KlqBZs8zivXlLuy2+v+9awW2KVVMDr
-	 KnS9m9kPCcvEO6JxLuB5wkdWBRXyBUSPrpi4DMc0iO1N4sA2IgaeoJrmmhAg+Gwxn8oXI
-	 lcxZzq1Ev6B8RgpVr2wGP3+S6Q/nvr/iCmN7jQIE8T0aeRhVvPMIrzF1iR95UPGWyEj51
-	 HkkZbEtDaoWEZXgbH5sskTjj75p5WoKOJdxdI7fAE8/S4UCjp/dBqnmbPmKDlLD9C/g==
+	t=1796657993;
+	b=qyZ9WsWom6S+WzDkhh2Qr/Y+ZSikx2SVdEDgI+D+zh3E5JXIu5c82xvhInrJK9n6m2+1
+	 MVS+5vq8vsRkN4pp4XPoIAGiYKdZpQzO8sPwM2La2T/Ojzfq301zqt1Y0eCA9KIQx8FrL
+	 z7aK+b58oBoHVUluOc5a7kVjnMEgInhjf56rkBDPaMdK8OMDEQUDZ8PJX+B1/wrHJeqjT
+	 VWY3M79Rk2+objLsnIAmIZgF0JfWO19yQnC9jKdVt4AsU6Is8wA15kQPR2eOQJ1Hrujme
+	 5ua288KWaTthzYgCwKwDZSgJTj+3i/tv1h4GazdgTHtUPl93vJq6X0rOK24WI1Jff0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657993;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=CUHFR01iRGmcQAW//JnNO/M8sQ3ypgRYuuRG0Or6mWs=;
-	b=2SOy1ZNgZ3cie5cfN9RJtpvwF+JVMwYjz0LTfTRlclt/loA/wFEvzEW6CMlTlfFfxDZ+
-	 jewJ+scjnsWZjlm2OdfgPku5OUtLc5lwiO7q8DgxI4Tqf6pi/NxyxI4U5dUMaiasuFqn+
-	 5pqTJkxWzXmfLa/bhvoIDhTuLwd9iU4tXIKss6TH81qvySEEEIYPb7gUTXmKHPWsKu1M2
-	 +nztFS5wppkRK9lR9FPiuPEnWV/yeztiAPHj3sieec4u6ko17fELFz17wk8UzZ9AJReBp
-	 9FIOZC3byST7GDL+CEUlXijBvRfulYoMS6p1vGSOu5pqN9+OFkudJNlB4+5tHkxLAow==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=/ungpw197PV0WRGxuYy+qecqQ8XXb3qdA9IIu5GbPB4=;
+	b=zUdfKZD/1RWutiWFzHDrmQw1hXZ/XfxUy+ixkicP6cWcpdGAGYGJ/hBbK5JbG3hZ+RMW
+	 WajzzB9hBWBZh7Vrsf1EvFL1QNl8c2u2b60P9R3jPAu2eKK58bzTRzWfMLo5QSAatvAda
+	 CIx+VFtLlG2E1muQdCLnaPx9tY5BuFE8cnCfn+DykHQduoOAFxTLxRAGNx4Uun/02e2Li
+	 gHQE5EQdNu+7mY73b1v7u/yUp65HBpScpcvDSHV5qG5w4K9xVvv4pP/h8ydFZbTAHGZwB
+	 NRGe5esZwP7K8ssvdpTNYF+4XGE269iSaF0FdQFRttCb9PYKGyatUGYtzVJ1PQjBE/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AuVrfePI;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hKI7JRoL;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50C160A260C
-	for <oe-kbuild-all@lists.linux.dev>; Mon,  7 Dec 2026 15:02:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D50C160A260C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2AA606A33E;
+	Mon,  7 Dec 2026 15:39:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF2AA606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AuVrfePI
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hKI7JRoL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796655768; x=1828191768;
-  h=date:from:to:cc:subject:message-id;
-  bh=CUHFR01iRGmcQAW//JnNO/M8sQ3ypgRYuuRG0Or6mWs=;
-  b=AuVrfePIRqKqS/QTcsqQEJvprnbGFVz1ODI0h52gU2zbtwfDoM8KoOOW
-   e6R/FH+z47dUCVN52ACKzIye4R2ufaxt3pZJOE6RZkPO8jGfLaYeykIR5
-   LFY2dj9GLA3b9gYvn93fA+zk8i5kcD90VCNFZWnEFyq+WLIGqOkmHDJtr
-   fqpAI6Bu0W/yC13wQr1dBDqo4HiN9d/R+2qSjrXYIoSu0boBkNHx0j0Zw
-   MgOmFLEhVNPTCSRCUMzCoH33dz9vdxHy/KI7i0j0emc7wO2lggJ8q4tXH
-   TtdKcfaxttEhUbJvkUxFHQ6hX3sma88cE/h0ffEty+OVRRH/UgzzcXZTf
-   A==;
-X-CSE-ConnectionGUID: uQAJ5+43R0Kc1S208/7RqA==
-X-CSE-MsgGUID: /+ywLp/fRAGXKkmaWxidsA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5428926"
+  t=1796657991; x=1828193991;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=/ungpw197PV0WRGxuYy+qecqQ8XXb3qdA9IIu5GbPB4=;
+  b=hKI7JRoLTKmT4j+PjIkZh3W8ONA/3XKBPl7C1mGOisRg2UXHCjYwz8lv
+   vqsUrLqvM0l8FfdUj0H+zmSK9ducWcNSNZ6/Jdt4dLkiwKliRLde8eWAC
+   v8QTUm783PbBbK8IbA5y6dA3dYC6UNV3q9YkNafl0Dk+7x8oqvhiIt+2R
+   htVBcwOnJCjsJNV6Qzy7svmY85wDGSTWohownkGogMwfV8nK7FzS/V/KV
+   sg/yT+Wx7K+E6jQ8SVUD8isIYddkyRflEUdE3uCiVeveinzw0wOVQWDHu
+   YEk/xsyztqsgbdEkjUGQaw8YYH9GNhg+baPFhWDf13b9WvFK9tupYpx+K
+   Q==;
+X-CSE-ConnectionGUID: Nk23dCS7SXaXzfLX8VHZOw==
+X-CSE-MsgGUID: JJXA+tHrS46Cw5KAH54KDw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5576617"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5428926"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:02:47 -0800
-X-CSE-ConnectionGUID: U3ivqIZfS2Cp2GgURdwh9g==
-X-CSE-MsgGUID: QRay3mv9TV+Aa555Pp8VPQ==
+   d="scan'208";a="5576617"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:39:50 -0800
+X-CSE-ConnectionGUID: JD+vCHAHRsetfsWGDv06NQ==
+X-CSE-MsgGUID: 4ZaOJOvZQx2y4kO6FeM0vA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14743419"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 07 Dec 2026 07:02:45 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+   d="scan'208";a="14587138"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa003.jf.intel.com with ESMTP; 07 Dec 2026 07:39:43 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaaEk-000000005YC-0rrh;
-	Mon, 07 Dec 2026 15:02:42 +0000
-Date: Mon, 07 Dec 2026 16:02:18 +0100
+	id 1xaaoV-00000001puc-1Ft9;
+	Mon, 07 Dec 2026 15:39:39 +0000
+Date: Mon, 7 Dec 2026 23:39:37 +0800
 From: kernel test robot <lkp@intel.com>
-To: Karan Tilak Kumar <kartilak@cisco.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- "Martin K. Petersen" <martin.petersen@oracle.com>,
- Sesidhar Baddela <sebaddel@cisco.com>,
- Arulprabhu Ponnusamy <arulponn@cisco.com>,
- Gian Carlo Boffa <gcboffa@cisco.com>, Arun Easi <aeasi@cisco.com>,
- Hannes Reinecke <hare@kernel.org>, Lee Duncan <lduncan@suse.com>
-Subject: drivers/scsi/fnic/fnic_nvme.c:1660:23: sparse: sparse:
- symbol 'nvfnic_port' was not declared. Should it be static?
-Message-ID: <20261207155739.El7rKsje-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Nam Cao <namcao@linutronix.de>, Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>,
+	Justinien Bouron <jbouron@amazon.com>,
+	Nam Cao <namcao@linutronix.de>, Peter Xu <peterx@redhat.com>
+Subject: Re: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
+Message-ID: <20261207232920.VE8AQ6qm-lkp@intel.com>
+References: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -84,51 +103,73 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   292ac9b693fa0ccb541abb54c60a8507507ce364
-commit: 5efdd5cf928188023080a01312323bb38e02656e scsi: fnic: Add the NVMe/FC transport path
-date:   4 months ago
-config: x86_64-randconfig-r2305-20261207 (https://download.01.org/0day-ci/archive/20261207/20261207155739.El7rKsje-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207155739.El7rKsje-lkp@intel.com/reproduce)
+Hi Nam,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on tip/x86/mm]
+[also build test ERROR on mm-core/for-next vgupta-arc/for-curr arm64/for-next/core deller-parisc/for-next powerpc/next powerpc/fixes s390/features jcmvbkbc-xtensa/xtensa-for-next linus/master geert-m68k/for-next geert-m68k/for-linus v7.4-rc6 next-20261204]
+[cannot apply to vgupta-arc/for-next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Nam-Cao/mm-Generalize-PERF_COUNT_SW_PAGE_FAULTS/20261207-110059
+base:   tip/x86/mm
+patch link:    https://lore.kernel.org/r/0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao%40linutronix.de
+patch subject: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261207/20261207232920.VE8AQ6qm-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207232920.VE8AQ6qm-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 5efdd5cf9281 ("scsi: fnic: Add the NVMe/FC transport path")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261207155739.El7rKsje-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261207232920.VE8AQ6qm-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
-   drivers/scsi/fnic/fnic_nvme.c: note: in included file (through drivers/scsi/fnic/fdls_fc.h, drivers/scsi/fnic/fnic_fdls.h, drivers/scsi/fnic/fnic_io.h, drivers/scsi/fnic/fnic.h):
-   include/uapi/scsi/fc/fc_els.h:1152:37: sparse: sparse: array of flexible structures
-   include/uapi/scsi/fc/fc_els.h:1170:37: sparse: sparse: array of flexible structures
->> drivers/scsi/fnic/fnic_nvme.c:1660:23: sparse: sparse: symbol 'nvfnic_port' was not declared. Should it be static?
+All error/warnings (new ones prefixed by >>):
 
-vim +/nvfnic_port +1660 drivers/scsi/fnic/fnic_nvme.c
+>> arch/arm/mm/fault.c:124:46: error: call to undeclared function 'str_write_read'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     124 |                  msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
+         |                                                            ^
+>> arch/arm/mm/fault.c:124:32: warning: pointer/integer type mismatch in conditional expression ('char *' and 'int') [-Wconditional-type-mismatch]
+     124 |                  msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
+         |                                              ^ ~~~~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/printk.h:534:35: note: expanded from macro 'pr_alert'
+     534 |         printk(KERN_ALERT pr_fmt(fmt), ##__VA_ARGS__)
+         |                                          ^~~~~~~~~~~
+   include/linux/printk.h:511:60: note: expanded from macro 'printk'
+     511 | #define printk(fmt, ...) printk_index_wrap(_printk, fmt, ##__VA_ARGS__)
+         |                                                            ^~~~~~~~~~~
+   include/linux/printk.h:483:19: note: expanded from macro 'printk_index_wrap'
+     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+         |                                 ^~~~~~~~~~~
+   1 warning and 1 error generated.
 
-  1658	
-  1659	struct
-> 1660	nvme_fc_port_template nvfnic_port = {
-  1661		.localport_delete = nvfnic_local_port_delete,
-  1662		.remoteport_delete = nvfnic_remote_port_delete,
-  1663		.create_queue = nvfnic_create_queue,
-  1664		.delete_queue = NULL,
-  1665		.ls_req = NULL,
-  1666		.ls_abort = nvfnic_ls_req_abort,
-  1667		.fcp_io = nvfnic_fcpio_send,
-  1668		.fcp_abort = nvfnic_fcpio_abort,
-  1669		.max_hw_queues = 1,
-  1670		.max_sgl_segments = 256,
-  1671		.max_dif_sgl_segments = 64,
-  1672		.dma_boundary = 0xFFFFFFFF,
-  1673		.local_priv_sz = sizeof(struct fnic_iport_s *),
-  1674		.remote_priv_sz = sizeof(struct fnic_tport_s *),
-  1675		.lsrqst_priv_sz = sizeof(struct nvfnic_ls_req),
-  1676		.fcprqst_priv_sz = sizeof(struct fnic_io_req),
-  1677	};
-  1678	
+
+vim +/str_write_read +124 arch/arm/mm/fault.c
+
+3c341b217414d1 Wang Kefeng       2021-12-03  116  
+2e707106fac7f8 Wang Kefeng       2021-09-22  117  static void die_kernel_fault(const char *msg, struct mm_struct *mm,
+2e707106fac7f8 Wang Kefeng       2021-09-22  118  			     unsigned long addr, unsigned int fsr,
+2e707106fac7f8 Wang Kefeng       2021-09-22  119  			     struct pt_regs *regs)
+2e707106fac7f8 Wang Kefeng       2021-09-22  120  {
+2e707106fac7f8 Wang Kefeng       2021-09-22  121  	bust_spinlocks(1);
+2e707106fac7f8 Wang Kefeng       2021-09-22  122  	pr_alert("8<--- cut here ---\n");
+b40b84b120f5cb Wang Kefeng       2022-10-11  123  	pr_alert("Unable to handle kernel %s at virtual address %08lx when %s\n",
+fb0e5f266ebc86 Kuninori Morimoto 2025-08-07 @124  		 msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
+2e707106fac7f8 Wang Kefeng       2021-09-22  125  
+2e707106fac7f8 Wang Kefeng       2021-09-22  126  	show_pte(KERN_ALERT, mm, addr);
+2e707106fac7f8 Wang Kefeng       2021-09-22  127  	die("Oops", regs, fsr);
+2e707106fac7f8 Wang Kefeng       2021-09-22  128  	bust_spinlocks(0);
+0e25498f8cd43c Eric W. Biederman 2021-06-28  129  	make_task_dead(SIGKILL);
+2e707106fac7f8 Wang Kefeng       2021-09-22  130  }
+2e707106fac7f8 Wang Kefeng       2021-09-22  131  
 
 -- 
 0-DAY CI Kernel Test Service
