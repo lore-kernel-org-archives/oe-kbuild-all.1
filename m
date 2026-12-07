@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796601446;
-	b=RSnOT9YNh+O3h6mZw1R+p1uXWz1hkAbq+EHhxjbakqoS/vaFGbpE5YBxJWJg1vOq0tqD
-	 hBWR3+I3fc4dItQq5xDiMim5T8Nu8b5/VGglzZBUuYvlSNumHwQ5LWMSeK31AYl73esFq
-	 BGNCHU/NAgIkvauka3twl5PLaWI0iVDtQ43AOKwUPWUISqhd7eKFIVbyVeKChANG7nhXv
-	 4RXqRBm2xzYzYrQip3AQ4dME4t967KXsl0KBD8GZhgVnTmt1xGvAot4pcvUWR2WelCwn+
-	 8GbDJoZbPOMhoUzFsRTStiD5RbuWlh9zVAWgf2hLys9scDKLfWZJHJALPnRnRCNh+zA==
+	t=1796604703;
+	b=v5xEgoaRJw7b8lAW7Z1wFj4OjCGsgpezzL+Sgsnl08cNixm2br6+4HK7Zpd+6n9AQfKs
+	 U8KaQ4yp0tbuL1izAH/yMICgXvsGX3QZBFK6anI6AcitiAyzKeXkSt8XvBpIgb49fDgSG
+	 N//l8K9yAvYWH5LkcG0OM8/+U0MfRvAMe35RE13addc0KCV4jyd9RrOLK+kn6crT7Wd7e
+	 ZA9m72BQtx2KcLPahFP5LfdSwfyFKKgtZ6+bGKETxkQt8ZnKNtFpPGTYanFhjOelX5wMZ
+	 OpPW1eAPFuIWnWHJpMjU1zoajpJes+K0Jeiwi63TklnSPwN+HoQ7/iTHWOVvvDv5kGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796601446;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=e8bupz/rYNE+RnROG5pINvO63PfkO34dlnqYj3PtBKk=;
-	b=l6mcKiF66AbSJHsnQBsI0wTBUDiQ8/mLkSws9Z9ITiogDJJSIttL8jmKPT/P4rwdFQJp
-	 cp9oPkYlKqNhYIRynEeI/jG/rc31RFycwT2qI+wfFwOI6eCLB11dUsRXDuPkst497PxKa
-	 Ybuch7S67BJ/WyqCGozg2QA2wJHpEeO0NhoGPtZLRCOq1yX4L9xovNpAjhnjq/aFYaZg9
-	 Q8fv7byjno83fdre9AZ/lLoQSa9hEy/gjlTyY27AgeRhHAWeKa844ka+RGT0v8ysgnR/B
-	 PumzaaI+lu7eVBpOTILtk6N4XVl6dqV9RhIgb3jpiVmQVB7jaRp+ZVdTxuI1nW4QouA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796604703;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lGoijoPZ7Pn1SIYd4JOvfrdm5R/CLurKwQVxvZzmKrU=;
+	b=ViJ/I73t07mL+hY3+6fdl26lDgsK+ch99JQEKW8ah4iy7/4Yycbw4S6lBdIdwBqRfzV3
+	 F95I8ELTCS/cq8rFalJ8/sF4z5mCmR6SianNggjXVvUjC0NI/h1fBgIc4TglapErlKA76
+	 HurvYeHtj/37v10tdbuytQXqmXdiDgHnFpPUm8ScJWV5CNSPL52TcHH9yzF/m+OUUx3zr
+	 ucZ3UYIJ8p2pvOZeeYWbKgnsBHDsPo90FJNdcmjw9j9CHnFaDL95e4YfgGW0XK4kb3rau
+	 4usv5iM1x2/dZXxWSFYGm6f6CBiqbxzb1fMLqB33VzKXwdmwM0ghO786pmprSOGLNFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=URN4xjp3;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBLE0m76;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C4B606A326
-	for <oe-kbuild-all@lists.linux.dev>; Sun,  6 Dec 2026 23:57:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87C4B606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6AF5606A31F;
+	Mon,  7 Dec 2026 00:51:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=URN4xjp3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796601446; x=1828137446;
-  h=date:from:to:cc:subject:message-id;
-  bh=e8bupz/rYNE+RnROG5pINvO63PfkO34dlnqYj3PtBKk=;
-  b=URN4xjp3xmcEExbsN7XDbpjyes0w81Kn1m06EhP/BGKsWNt223KlbFHR
-   5tDhR1pffu6hS+CLEYYpXP4j91oVaQH88uDInSyy6oFxfl0yT55H6kgJk
-   kTF20PhLT+HFGdX6tNCWOM5ETyQX3M9mZLnUFBWpmW+7LSEeXAKYHZ8Rd
-   nj13EiEzv6a4IyiZc9VURz3ApLSeCVljdz2oKMbe9QDZgq40b2dtepZ5a
-   WRzh3wUNgL6nTYXDNBkbaw5qr2/ceeGAzq+MXuXFdcmejNiYFAF+4S8fN
-   p+uuy8aspIeV2lN60zlBHx0txikC2J5J/dh9vgT90PXs5jV0Bf2guMYrx
-   g==;
-X-CSE-ConnectionGUID: x8ly0FjxSe+ZH+nnTDITqQ==
-X-CSE-MsgGUID: M9AEaSWaTam9ma5Xq1gNow==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5607079"
-X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="5607079"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 15:57:25 -0800
-X-CSE-ConnectionGUID: iQ7HKlKmQwWvBaeusfZfbw==
-X-CSE-MsgGUID: mUkMSXtBR2yHGgkRDg9zcw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="14765814"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 06 Dec 2026 15:57:23 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaM6b-000000005H8-0zSE;
-	Sun, 06 Dec 2026 23:57:21 +0000
-Date: Mon, 07 Dec 2026 00:57:00 +0100
-From: kernel test robot <lkp@intel.com>
-To: David Woodhouse <dwmw@amazon.co.uk>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- x86@kernel.org, Thomas Gleixner <tglx@kernel.org>
-Subject: [tip:timers/core 34/47] timekeeping.o:undefined reference to
- `__udivdi3'
-Message-ID: <20261207004857.RXNm4tE5-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBLE0m76
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8230E1F00A07;
+	Mon,  7 Dec 2026 00:51:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796604703;
+	bh=lGoijoPZ7Pn1SIYd4JOvfrdm5R/CLurKwQVxvZzmKrU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=KBLE0m76i6txuWCymvaHXxK0cryEHrdhJ8r9+Q7t1oo5a589MyMFPtLAIzRyjXKwv
+	 bOrP1DPLF90U1TYD1vawMYusIRrY0FtXfkMJyKoR9RRshAT8A7/JSpRZu98ODdVGPB
+	 Hzr6Mcr5zPOTOgo/231zp4g6Y/0Ru0RB+4a+dAIywmjhgbPRKwL2HL03bm9KdGoiR1
+	 bYKTm+U29q+TGXbs2QZRQ7qGUJK/pX0STJ0R9VtrNmRzEsriat6tck8gPX4BUH4N4o
+	 de5unxLbYCUWi/dmSJFbua3IiwK9qzNGmjpra4VGFABge5QCK8TSSXg2/vzLmUgGg0
+	 t/0MusADCeLrg==
+Date: Mon, 7 Dec 2026 00:51:35 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: kernel test robot <lkp@intel.com>
+Cc: Radu Sabau <radu.sabau@analog.com>, oe-kbuild-all@lists.linux.dev,
+ linux-kernel@vger.kernel.org, David Lechner <dlechner@baylibre.com>
+Subject: Re: drivers/iio/adc/ad4691.c:757:9: sparse: sparse: Initializer
+ entry defined twice
+Message-ID: <20261207005135.7a51654e@jic23-hlaptop>
+In-Reply-To: <20261203111302.ktkJAvh1-lkp@intel.com>
+References: <20261203111302.ktkJAvh1-lkp@intel.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,25 +59,46 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git timers/core
-head:   fc9bb1facaa463c378537ce07feb6932ba08f6c2
-commit: 740289e8596538a6b24ffca848bc4c997fa8bb71 [34/47] timekeeping: Reinstate proportional correction of ntp_error
-config: microblaze-randconfig-2200-20261206 (https://download.01.org/0day-ci/archive/20261207/20261207004857.RXNm4tE5-lkp@intel.com/config)
-compiler: microblaze-linux-gcc (GCC) 15.3.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207004857.RXNm4tE5-lkp@intel.com/reproduce)
+On Thu, 03 Dec 2026 11:21:17 +0100
+kernel test robot <lkp@intel.com> wrote:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261207004857.RXNm4tE5-lkp@intel.com/
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+> head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+> commit: 40850443aa1239f71fc65b870a0f0ecd54e42c9d iio: adc: ad4691: add initial driver for AD4691 family
+> date:   6 months ago
+> config: x86_64-randconfig-r2306-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203111302.ktkJAvh1-lkp@intel.com/config)
+> compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+> sparse: v0.6.5-rc1-94-g0d159c10
+> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203111302.ktkJAvh1-lkp@intel.com/reproduce)
+> 
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Fixes: 40850443aa12 ("iio: adc: ad4691: add initial driver for AD4691 family")
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261203111302.ktkJAvh1-lkp@intel.com/
+> 
+> sparse warnings: (new ones prefixed by >>)
+> >> drivers/iio/adc/ad4691.c:757:9: sparse: sparse: Initializer entry defined twice  
+>    drivers/iio/adc/ad4691.c:758:9: sparse:   also defined here
+> 
+> vim +757 drivers/iio/adc/ad4691.c
+> 
+>    752	
+>    753	static const struct of_device_id ad4691_of_match[] = {
+>    754		{ .compatible = "adi,ad4691", .data = &ad4691_chip_info },
+>    755		{ .compatible = "adi,ad4692", .data = &ad4692_chip_info },
+>    756		{ .compatible = "adi,ad4693", .data = &ad4693_chip_info },
+>  > 757		{ .compatible = "adi,ad4694", .data = &ad4694_chip_info },  
+>    758		{ }
 
-All errors (new ones prefixed by >>):
+I've stared at this for a while and have no idea what sparse is on about...
 
-   microblaze-linux-ld: kernel/time/timekeeping.o: in function `accumulate_nsecs_to_secs.constprop.0':
->> timekeeping.o:(.text+0x48e4): undefined reference to `__udivdi3'
+>    759	};
+>    760	MODULE_DEVICE_TABLE(of, ad4691_of_match);
+>    761	
+> 
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
