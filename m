@@ -1,100 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648913;
-	b=AC/yEEQvILMMZF6q8RD83TfRg9lp6ZStsZBYB3FTmk2RAKnP/Z8gNqfe74G60Nx9WF17
-	 600QYCxaqGYlSYSfuH+VzSomQTnzCDyMY8iIe2PnCkKH8c2EvnL1vE1CJC34QMEUfdQce
-	 PsXBVrpKIpNcG/8/aEUB4F6KkTgdQp1FUY1KjinMB+E2XSFzVM2z64KqQHyuiv1udaNIm
-	 RJhaYXgqowzjKOTMd8o/lFUF8TQKpckAXNvQ6rcqs4yzOvC1Jn5HveQLnpOSFH+lMtax7
-	 g6HCBz9eCyMvSJm2fcM1LADAMp/2ZSYfgU/8OvYTAOUVa4SmFtn0fl4j2H8ifL7q2Ew==
+	t=1796655785;
+	b=4KJl9KuL8JGzuitJU5V/p9lje/4GfI7PliElUl1ywyqTh/q/z70GXtb14dGONae9CFKf
+	 wGrz3Brc1kkBg/OpjYJF8f/OS8qDpKRAQTtrfx/KlqBZs8zivXlLuy2+v+9awW2KVVMDr
+	 KnS9m9kPCcvEO6JxLuB5wkdWBRXyBUSPrpi4DMc0iO1N4sA2IgaeoJrmmhAg+Gwxn8oXI
+	 lcxZzq1Ev6B8RgpVr2wGP3+S6Q/nvr/iCmN7jQIE8T0aeRhVvPMIrzF1iR95UPGWyEj51
+	 HkkZbEtDaoWEZXgbH5sskTjj75p5WoKOJdxdI7fAE8/S4UCjp/dBqnmbPmKDlLD9C/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655785;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=b0IuIk3IKXGeOfJvs/J86BBDs+bAqJwXS+NTNsLAXao=;
-	b=1ak6YhHVvOo/lI6ddlsIG72Iu4vM2v4gXtfeyb/cbAWzjle6RYjkNssLNpMIHYFFLRGM
-	 9frSDxlSyMfGQG9tJa9q3pJIOxAcZl+SM6AfERUe7a+xAy6llPrylofg34MpLoqkKjQo1
-	 Qk5leWhm8ZMcBEA/pig+9jDPNyTFma2X5KuC5Iuf1qEiHb7IyNLb7ExodNnG97FHIbkcB
-	 jBYzEdsmu01+PkYp22jAMqqcBpn8ux1zyf1sY7QzOfzbrST/rdnB6Z9/BvT96d41uD/Vx
-	 Fw7g0kWDTLpAp6yZ34AqJbbH41A1useF/tSmDoUcPvBny0D5Hbc4ifMDJGm/UlW8iJA==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=CUHFR01iRGmcQAW//JnNO/M8sQ3ypgRYuuRG0Or6mWs=;
+	b=2SOy1ZNgZ3cie5cfN9RJtpvwF+JVMwYjz0LTfTRlclt/loA/wFEvzEW6CMlTlfFfxDZ+
+	 jewJ+scjnsWZjlm2OdfgPku5OUtLc5lwiO7q8DgxI4Tqf6pi/NxyxI4U5dUMaiasuFqn+
+	 5pqTJkxWzXmfLa/bhvoIDhTuLwd9iU4tXIKss6TH81qvySEEEIYPb7gUTXmKHPWsKu1M2
+	 +nztFS5wppkRK9lR9FPiuPEnWV/yeztiAPHj3sieec4u6ko17fELFz17wk8UzZ9AJReBp
+	 9FIOZC3byST7GDL+CEUlXijBvRfulYoMS6p1vGSOu5pqN9+OFkudJNlB4+5tHkxLAow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IO1kVqdu;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AuVrfePI;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC36B606A31D;
-	Mon,  7 Dec 2026 13:08:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC36B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50C160A260C
+	for <oe-kbuild-all@lists.linux.dev>; Mon,  7 Dec 2026 15:02:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D50C160A260C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IO1kVqdu
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AuVrfePI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796648912; x=1828184912;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=b0IuIk3IKXGeOfJvs/J86BBDs+bAqJwXS+NTNsLAXao=;
-  b=IO1kVqdudXGpo43rQcnEZ6jnydVoMv/POdep0o3jmPXI+sGq5uJlyBW3
-   1Fw65XZsdfMMs/CQfILFPf//mZm8+ndUTXwRyWfzD6JBKmmI3BT58CVnz
-   eiM0+hMpRt3l/rK4kBxlXv7v/AY0RRWa/IWJvbO2uIDCvvrQAYtgdoQP9
-   dSI/LlMRY7LV4mah7BtuORnop/rpGrw3xTO3xmeetV6HDl0YO1jF97bmv
-   7WL0Ky/tvaOj8ESSTvzx7wZd3QQzWFJHnE9I29kkH+KlVDiG9Zau0cp1c
-   YKm9pMVxBGoRGCqrPuG9LWhSU9/LL3Nynpl91MA/+nDvIvec8uu34JH1N
-   g==;
-X-CSE-ConnectionGUID: 8lHszFK7R96nf52v/PI3gA==
-X-CSE-MsgGUID: HdCr5GxlRiOkYyaP59uZRw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5540442"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5540442"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:08:32 -0800
-X-CSE-ConnectionGUID: YcChCduXSiCfhK/U0VtwSA==
-X-CSE-MsgGUID: Kt8pdeLjT668Fly6+hH/5A==
+  t=1796655768; x=1828191768;
+  h=date:from:to:cc:subject:message-id;
+  bh=CUHFR01iRGmcQAW//JnNO/M8sQ3ypgRYuuRG0Or6mWs=;
+  b=AuVrfePIRqKqS/QTcsqQEJvprnbGFVz1ODI0h52gU2zbtwfDoM8KoOOW
+   e6R/FH+z47dUCVN52ACKzIye4R2ufaxt3pZJOE6RZkPO8jGfLaYeykIR5
+   LFY2dj9GLA3b9gYvn93fA+zk8i5kcD90VCNFZWnEFyq+WLIGqOkmHDJtr
+   fqpAI6Bu0W/yC13wQr1dBDqo4HiN9d/R+2qSjrXYIoSu0boBkNHx0j0Zw
+   MgOmFLEhVNPTCSRCUMzCoH33dz9vdxHy/KI7i0j0emc7wO2lggJ8q4tXH
+   TtdKcfaxttEhUbJvkUxFHQ6hX3sma88cE/h0ffEty+OVRRH/UgzzcXZTf
+   A==;
+X-CSE-ConnectionGUID: uQAJ5+43R0Kc1S208/7RqA==
+X-CSE-MsgGUID: /+ywLp/fRAGXKkmaWxidsA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5428926"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5428926"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:02:47 -0800
+X-CSE-ConnectionGUID: U3ivqIZfS2Cp2GgURdwh9g==
+X-CSE-MsgGUID: QRay3mv9TV+Aa555Pp8VPQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="15165310"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 07 Dec 2026 05:08:26 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14743419"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by orviesa007.jf.intel.com with ESMTP; 07 Dec 2026 07:02:45 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xaYS6-00000001peb-21XS;
-	Mon, 07 Dec 2026 13:08:22 +0000
-Date: Mon, 7 Dec 2026 21:08:19 +0800
+	id 1xaaEk-000000005YC-0rrh;
+	Mon, 07 Dec 2026 15:02:42 +0000
+Date: Mon, 07 Dec 2026 16:02:18 +0100
 From: kernel test robot <lkp@intel.com>
-To: Brian Masney <bmasney@redhat.com>, Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Artur =?utf-8?B?xZp3aWdvxYQ=?= <a.swigon@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
-Message-ID: <20261207210629.SSNzPyIB-lkp@intel.com>
-References: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+To: Karan Tilak Kumar <kartilak@cisco.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Martin K. Petersen" <martin.petersen@oracle.com>,
+ Sesidhar Baddela <sebaddel@cisco.com>,
+ Arulprabhu Ponnusamy <arulponn@cisco.com>,
+ Gian Carlo Boffa <gcboffa@cisco.com>, Arun Easi <aeasi@cisco.com>,
+ Hannes Reinecke <hare@kernel.org>, Lee Duncan <lduncan@suse.com>
+Subject: drivers/scsi/fnic/fnic_nvme.c:1660:23: sparse: sparse:
+ symbol 'nvfnic_port' was not declared. Should it be static?
+Message-ID: <20261207155739.El7rKsje-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -103,66 +84,51 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
 
-Hi Brian,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Brian-Masney/clk-implement-sync_state-support/20261206-204934
-base:   6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-patch link:    https://lore.kernel.org/r/20261206-clk-sync-state-v4-4-5990a685ecc6%40redhat.com
-patch subject: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261207/20261207210629.SSNzPyIB-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207210629.SSNzPyIB-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   292ac9b693fa0ccb541abb54c60a8507507ce364
+commit: 5efdd5cf928188023080a01312323bb38e02656e scsi: fnic: Add the NVMe/FC transport path
+date:   4 months ago
+config: x86_64-randconfig-r2305-20261207 (https://download.01.org/0day-ci/archive/20261207/20261207155739.El7rKsje-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207155739.El7rKsje-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 5efdd5cf9281 ("scsi: fnic: Add the NVMe/FC transport path")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261207210629.SSNzPyIB-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261207155739.El7rKsje-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+   drivers/scsi/fnic/fnic_nvme.c: note: in included file (through drivers/scsi/fnic/fdls_fc.h, drivers/scsi/fnic/fnic_fdls.h, drivers/scsi/fnic/fnic_io.h, drivers/scsi/fnic/fnic.h):
+   include/uapi/scsi/fc/fc_els.h:1152:37: sparse: sparse: array of flexible structures
+   include/uapi/scsi/fc/fc_els.h:1170:37: sparse: sparse: array of flexible structures
+>> drivers/scsi/fnic/fnic_nvme.c:1660:23: sparse: sparse: symbol 'nvfnic_port' was not declared. Should it be static?
 
-   ld: vmlinux.o: in function `dev_shared_sync_state':
->> drivers/base/core.c:3279:(.text+0xb157e7): undefined reference to `genpd_sync_state'
+vim +/nvfnic_port +1660 drivers/scsi/fnic/fnic_nvme.c
 
-
-vim +3279 drivers/base/core.c
-
-  3256	
-  3257	/**
-  3258	 * dev_shared_sync_state - shared sync_state callback for multi-resource devices
-  3259	 * @dev: device whose consumers have all probed
-  3260	 *
-  3261	 * A single device node can be a provider for several kinds of resources at
-  3262	 * once (clocks, interconnects, power domains, ...), but the driver core only
-  3263	 * allows a single sync_state callback per device.  Rather than have each
-  3264	 * framework install its own (mutually exclusive) callback, the clk, icc and
-  3265	 * genpd subsystems all install this one shared callback via
-  3266	 * dev_set_drv_sync_state().  Because they install the same function pointer,
-  3267	 * there is no collision, and every relevant framework gets a chance to run its
-  3268	 * sync_state handling once all consumers of @dev have probed.
-  3269	 */
-  3270	void dev_shared_sync_state(struct device *dev)
-  3271	{
-  3272	#if IS_ENABLED(CONFIG_COMMON_CLK)
-  3273		clk_sync_state(dev);
-  3274	#endif
-  3275	#if IS_ENABLED(CONFIG_INTERCONNECT)
-  3276		icc_sync_state(dev);
-  3277	#endif
-  3278	#if IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)
-> 3279		genpd_sync_state(dev);
-  3280	#endif
-  3281	}
-  3282	EXPORT_SYMBOL_GPL(dev_shared_sync_state);
-  3283	
+  1658	
+  1659	struct
+> 1660	nvme_fc_port_template nvfnic_port = {
+  1661		.localport_delete = nvfnic_local_port_delete,
+  1662		.remoteport_delete = nvfnic_remote_port_delete,
+  1663		.create_queue = nvfnic_create_queue,
+  1664		.delete_queue = NULL,
+  1665		.ls_req = NULL,
+  1666		.ls_abort = nvfnic_ls_req_abort,
+  1667		.fcp_io = nvfnic_fcpio_send,
+  1668		.fcp_abort = nvfnic_fcpio_abort,
+  1669		.max_hw_queues = 1,
+  1670		.max_sgl_segments = 256,
+  1671		.max_dif_sgl_segments = 64,
+  1672		.dma_boundary = 0xFFFFFFFF,
+  1673		.local_priv_sz = sizeof(struct fnic_iport_s *),
+  1674		.remote_priv_sz = sizeof(struct fnic_tport_s *),
+  1675		.lsrqst_priv_sz = sizeof(struct nvfnic_ls_req),
+  1676		.fcprqst_priv_sz = sizeof(struct fnic_io_req),
+  1677	};
+  1678	
 
 -- 
 0-DAY CI Kernel Test Service
