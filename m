@@ -1,96 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747791;
-	b=aAGan6cc1Dl8gOPXg1/g1v5a//H84hVWlVIRiRSg/mxXTKJp8RUMdfDifde5p3jbWDTx
-	 qCuWy3y8RF5NsW1yUzSbScSQ53+tZX+oZ0uuQkSggpVrPbwkstuoYhNDxTW5ig5gF1tBP
-	 R49R9Bgsx88nYJ+7U+xnDtPz0bALFVyCh/h2AiwFYNKbdV6MF2IeIIEFSwp3z6pRxnKSa
-	 b5N3ROdRZPoHV57lVsKNDntHFqARmE6bxF0Tv6LCeMGVmoRZRLKG2BTLEmF9S7GDw9o6f
-	 CUhuSV7hmPyhQS3GaX8SwIJIvDb8QOafd/WJSblaAXIcud4AiInsws/JDvykpxO50RA==
+	t=1796749353;
+	b=OlfIb6bF0+OtgwVzBfEorERgfccJpz1uJdUTyZTzbUIwYTfwn3fCgKY67tAr93OFT9S3
+	 GFXg67zAkS5JAWC7WfYoMZ/kdj/n5V7fGdt46tpvOO6OqfAkHnOkN+f92eN8qCRE0isuz
+	 wodYhy2CMGt23AfGM/KbksH8D0G4dBm9RlkVNB6Yi7h+ZdW3AlCx+q/xYGlaoi46spn0X
+	 DN+7modou4wZFF30MLfZvo7yNQmjVC1iWTVssWtTxLEVjvrufnrXOJAA4qd4Fgiuu0oW2
+	 xj4Y/BWKskXraUaM6i3FZezcGItFEPsL8F/FCY5NGz7hMK5mojvAnmi2qoFAW0Nx7Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747791;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
-	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5FbMdFqyS4EQua8wBj+jbEQlSwJZHjEblGVGS2diFi4=;
-	b=hskfmylXOFNjfNgzogDRMmcC7gHsI220ie5v2XYYqAd/CYlkkSTeihoNGtfqi+VP32Pn
-	 Ilk6FOx+lCUYwne4t515wpL1yF0K3VQ3a45D+lXJnE9CuMdQLggEHSWgNT8F+GSt66stJ
-	 0xe52dazF6phn6u5LSmsciDT8j2oHIwoNMjX8n4fmob3PF/QHPhEu7Of0YZGH/4VHGd+Z
-	 A8/aKkRoe02xMdIQ0UsImR4VKbZW0qvUFxefJlbVkKISA5HbSfh+hOGsVKuplysSTzVI8
-	 a2sTeqmBd97fs6GIjTi8VuTe2QZU+ST+LzroJYtitm8cOjX5zHBBGs5Y0HFoy4qiGYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749353;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=trmUH7mJUwt9Ze9dDx9e9zY3RD1OXIqztFXQUXtJNuw=;
+	b=JZ9O0cgzkzMJ79Fjlm/WYkP9eEWGMojXDI9jbQ1L/XEl/MeLGwDTu6MJ/GoL1gcLyGsm
+	 YQpSOVlhic9rZJDAIFs98OfzHqz8W+BwJIUhLayYTatQNXoezwPuY2ZSIrEPi7+1DQLHY
+	 gUtQgT1RiwY9WuPtpJ9r/SrG9UjWBlSu8zA8Dycg1zJoBheuOJzzaUCv2m5oLZxBIUdCv
+	 w6hr+WPtwGwkxAgX86x635Gl+hxoTkn8Rw4UJDwZW85qYDblU0dZBRWW+YmAmwX+ujz1b
+	 SVeYCZjT2+RJNekBJgfPa+fdjhQxAAH4tPcBX/dbD8CB+7jg27odx2SXQIHnH35HIcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxwtZzkV;
-	arc=none smtp.remote-ip=209.85.221.172
-Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Kx/dFeJy";
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A0A8606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Tue,  8 Dec 2026 16:36:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A0A8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8AE0606A32F
+	for <oe-kbuild-all@lists.linux.dev>; Tue,  8 Dec 2026 17:02:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8AE0606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxwtZzkV
-Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f01b0434c0so11386e0c.3
-        for <oe-kbuild-all@lists.linux.dev>; Tue, 08 Dec 2026 08:36:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796747788; x=1797352588; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5FbMdFqyS4EQua8wBj+jbEQlSwJZHjEblGVGS2diFi4=;
-        b=MxwtZzkVWlfebRBS4nyVJWku01Iti+QGcOj4QafA46cUsDFhMyX4HZIpEP5+36Au0V
-         GepgyackIWxf+lpp4PJPL5h6gDvWh+FUChSSP6wAFNVmpokmoc2uJBHak/qSL5eGArPp
-         554XwU3TuBu/1b1eMLBOVDpnSzIbPERSKWnilUaF++zV6GptyTZqRZjZDF5sO9+ymL7p
-         8uGbrIaIbDx9YpZlDTK3dHar6H1y2n6L3vdcJZjcI4BoUWgKP1FwS2YUhdrRSv2FXK4j
-         6MuB15zLsK8OLuwPE24Kvul12mUVwWuhlixCEBImYC2A/TTOimEQWqfuFuEH/kVOZv5V
-         q7rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747788; x=1797352588;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5FbMdFqyS4EQua8wBj+jbEQlSwJZHjEblGVGS2diFi4=;
-        b=Pw1AdbvEN45MhKoVtoVZgfEmpk0vZkOD2D4mjc/Chjd/v7JYgUbpEIbO2eaOMxU6tm
-         tQ3Molykvo3n8sfp6TsH77SAIn31dT4iva1DXf9JnQ9GWpA4+JZzB+Qt8wG7MUGY8gca
-         v6Yjmqac5k2gYpDcFMj8YBJ/1yfjcLXCl+haQrwJfpDBPfoNJTvT9kzKCjoEV/ZxZKv4
-         Q84TGz2jtPEmCPesX8CB/xRnhP5E4iuSLK9hZRRawo8Y9ZTdM+ufJnBg+eAmoZZcuWEh
-         vH/eDe4SMjmLkbpdK1F6RAeB95uFzJEbdzqJkMQngLivQ4lr21Dts9M58YStlDuT/+mr
-         L2cw==
-X-Gm-Message-State: AB4q+uFMPKAdEizEkqTcRtD2mReJEPx4l4w2+1Bd/Mp294nalHFDiuel
-	RGe8X2zh+bBkLY6RmDQnok3GRXhE2YzW/LmveBq39Ov0IZ/xXTyh3YjnXPxD6g==
-X-Gm-Gg: AZFdTZeDK0SzHGyfa196KMqa68fNj2kfBmfC5Tm/L/BqUfbRoxxqz0GvHtBovmK3HhG
-	d6Sd1PIDCAKoYpJndQG4eDL/Lk21OYbYvTlHYvl6FAt53xqa/n1FHAkSiwxWdVlYI51mH78jK9b
-	y4noJqebcMVqQqW9cwTh6p+lGXsexzYKwP+xhNIa3oXcwLU7D6JH/i36WKaTeVj3mATmUWAejVM
-	KW6fsV7/KRx3nlVYBxMH5ta5YqFnPEBq6MZFwXS7yO4JNuPx7Wfpb35m2nmtZd5EiZ8Zpqrbrlg
-	sDUBA8HJos+r7V/yLND4f0vb/bre4JIwAc16FFqPVYDzKnZnW0LOpLUnaUXjVV2BQ8q9Go+P0xJ
-	zhYOLiMHgZhy0rUtw68l6L02BTCSQlwbBAdnJt5nq0ut1GlPSOlfM1//FNUYapZyF8XCdYDgPAc
-	eM8vNGh/vfT9JutY27jW+dw+GZsC2WCtCn12pVcFsou8edLLKao+tMyzGoKUOLnsm0tHrfTo6YU
-	00c0HB4xou2vdPMeEJhfgJ2SQuEERTWSAIjIDnXm73aaoQxDCwH2XljajbEP7VYJjfsttdAyp2H
-	OWdGtlG9yBfoFLtTJUg20INCsN9RRAr306mhKZJnz4Q+6zs4/o7UuVl3aVF6a+OS7i2mGVnLSSu
-	7hGoLCpN+uWOuuobo5nf2tyN9v3O7iL79OdLPTr5J3luAkup2WMLynvwDmg==
-X-Received: by 2002:a05:6122:3a0b:b0:5ea:d32a:16de with SMTP id 71dfb90a1353d-5f01d0d6d8fmr12934815e0c.15.1796747788368;
-        Tue, 08 Dec 2026 08:36:28 -0800 (PST)
-Received: from [127.0.0.1] (251.204.73.34.bc.googleusercontent.com. [34.73.204.251])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d3ecd41sm9224899e0c.12.2026.12.08.08.36.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:36:27 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 08:36:26 -0800
-Message-Id: <DNFHXM0E20KK.18F2OEWAN901C@gmail.com>
-Cc: <oe-kbuild-all@lists.linux.dev>, <pjw@kernel.org>,
- <linux-riscv@lists.infradead.org>
-Subject: Re: [linux-next:master 2195/17698] kernel/bpf/arena.c:1082:13:
- sparse: sparse: cast removes address space '__percpu' of expression
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "kernel test robot" <lkp@intel.com>
-In-Reply-To: <20261208094343.plvuTIgb-lkp@intel.com>
-References: <20261208094343.plvuTIgb-lkp@intel.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kx/dFeJy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796749353; x=1828285353;
+  h=date:from:to:cc:subject:message-id;
+  bh=IGfT7XT5tuf8bObvoCKFmmCPICMetd+KY36eSFdFKz0=;
+  b=Kx/dFeJyfp1MJ4izH8QfYZlLMoRsUck6NEH1nvuxTVQYhQVPPE56hDLL
+   UjIfVIUizO5lDxCgwTXXOm+zD49BJFDLRAywOYoJ/3Xy62pnuhe/bIBjY
+   IUq/IujT3P3pcJ354M9ELM1KCyYZg7vd2FevxG3FLMFNUujrzGx8c1etL
+   sVhNIsZalgOEE82zoeU/Uf1NhlBm09qtdqz5251gIxJWgUyP23+Bo6s6z
+   LbW3JHVs0c093EDLhdp2sKVfuDdWL6HmRVp9jN0OHpUoM3Hor8iizFyC1
+   rHfqjo4ULLJf9lzJVbjBp5gQPM0TyYz3S/Q+La0oaMcugVCQ8AOJboHRV
+   A==;
+X-CSE-ConnectionGUID: wCG+pWYMT8ezIpbY4nvbiQ==
+X-CSE-MsgGUID: +I7seUQ3TvK9epyBwqRqTw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="259473"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="259473"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:02:32 -0800
+X-CSE-ConnectionGUID: vD32sJbTQE2EgCKkf8l3Dw==
+X-CSE-MsgGUID: 1WnZ/1U0Tu6bQqKHQRI0Uw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15068697"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa005.fm.intel.com with ESMTP; 08 Dec 2026 09:02:31 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xayaD-000000000G3-1NgW;
+	Tue, 08 Dec 2026 17:02:29 +0000
+Date: Tue, 08 Dec 2026 18:02:00 +0100
+From: kernel test robot <lkp@intel.com>
+To: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [kkdwivedi:reclaim-ext 282/284] mm/bpf_reclaim.c:1319:45:
+ warning: integer overflow in expression of type 'long int' results in
+ '1410065408'
+Message-ID: <20261208175812.Uw2DvkPX-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -99,31 +80,47 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
 
-On Tue, Dec 08, 2026 at 12:52 AM kernel test robot <lkp@intel.com> wrote:
->>> kernel/bpf/arena.c:1082:13: sparse: sparse: cast removes address space '__percpu' of expression
+tree:   https://github.com/kkdwivedi/linux reclaim-ext
+head:   7b3df4b9e6e02b335d7d18fef7920dc36cec2d8a
+commit: 7247226acae18fddc886fab13df13394931d3a5d [282/284] mm: Let the join of a scan wait for its executors
+config: parisc-randconfig-2001-20261208 (https://download.01.org/0day-ci/archive/20261208/20261208175812.Uw2DvkPX-lkp@intel.com/config)
+compiler: hppa-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208175812.Uw2DvkPX-lkp@intel.com/reproduce)
 
-arena.c is fine. The cast is in cmpxchg() on riscv.
-Its 4-byte case casts the old value to long.
-sparse checks that case for 8-byte pointers too.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208175812.Uw2DvkPX-lkp@intel.com/
 
-arm64 got __force for the same kind of noise in
-commit 212dd8477653.
+All warnings (new ones prefixed by >>):
 
-riscv can do the same.
+   mm/bpf_reclaim.c: In function 'reclaim_ext_cut_join':
+>> mm/bpf_reclaim.c:1319:45: warning: integer overflow in expression of type 'long int' results in '1410065408' [-Woverflow]
+    1319 | #define RECLAIM_EXT_PIECE_WAIT_NS       (10 * NSEC_PER_SEC)
+         |                                             ^
+   mm/bpf_reclaim.c:1675:71: note: in expansion of macro 'RECLAIM_EXT_PIECE_WAIT_NS'
+    1675 |         u64 due = READ_ONCE(reclaim_ext_join_waits) ? local_clock() + RECLAIM_EXT_PIECE_WAIT_NS : 0;
+         |                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
 
-diff --git a/arch/riscv/include/asm/cmpxchg.h b/arch/riscv/include/asm/cmpxchg.h
-index 662e160..28ad963 100644
---- a/arch/riscv/include/asm/cmpxchg.h
-+++ b/arch/riscv/include/asm/cmpxchg.h
-@@ -245,7 +245,8 @@
- 		__arch_cmpxchg(".w", ".w" sc_sfx, ".w" cas_sfx,		\
- 			       sc_prepend, sc_append,			\
- 			       cas_prepend, cas_append,			\
--			       __ret, __ptr, (long)(int)(long), __old, __new);	\
-+			       __ret, __ptr, (long)(int)(__force long),	\
-+			       __old, __new);				\
- 		break;							\
- 	case 8:								\
- 		__arch_cmpxchg(".d", ".d" sc_sfx, ".d" cas_sfx,		\
+
+vim +1319 mm/bpf_reclaim.c
+
+  1307	
+  1308	/*
+  1309	 * How long a scan waits at its join for an executor that has a folio in its hands, before
+  1310	 * it sleeps. The executor is writing the folio on another CPU, and a page is compressed in
+  1311	 * less time than a task takes to sleep and wake. A start value that is not measured.
+  1312	 */
+  1313	#define RECLAIM_EXT_JOIN_SPIN_NS	(50 * NSEC_PER_USEC)
+  1314	/*
+  1315	 * How long the join of a folio's pieces waits for executors, with BPF_RECLAIM_OPS_F_WAIT,
+  1316	 * before it takes back what waits: the keep time of the lock that the pieces borrow, see
+  1317	 * mm/bpf_reclaim_graph.h.
+  1318	 */
+> 1319	#define RECLAIM_EXT_PIECE_WAIT_NS	(10 * NSEC_PER_SEC)
+  1320	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
