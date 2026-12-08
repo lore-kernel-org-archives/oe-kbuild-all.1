@@ -1,99 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765200;
-	b=d7DKunnHYsAX5ZefPC+unRLC7MbA5LSIp+Yt0PfkHz54RYGaGlm2ruZniXEn9dInnFyl
-	 s7ge5CLnetYh0hZbvoQqDN+P8ZtLob6xI5hJ4SsPXpuAgKHBaydOhS4Oy11jfN5+4E/Aa
-	 IHtbLH8NEHfYjneuImglkuuVGsKz588iQaDNOa+nkcba6HVKQ3Va13yiPX41H/8pEle+v
-	 vYr/RbGbtyZNX/J0ID+FIvnr0Byof//gXgHEEpWO8LpKCvvrJdxkEx3a/INi+pOtXT3HE
-	 a3OZ+qT21/ttKasnf1Ok8G9LIg/AhTlHz2JPE4lhlSJ/yysojrCGP8yh8KLLtDQMjWA==
+	t=1796765889;
+	b=erotaTxhXlKcH71WM+DoYCEM6c9fycTsqKSD4eLiX9AdVnTtmo4wmhL7Svl46a2yaUr2
+	 bpB5pWAZpH38xEHtuDsfgz0SiFkeXLwr1UTkD9bhTFqYGhvtj1ovfFR1DGtx9UvN43L+5
+	 q5uV7t0q7RL6WyU/mkn/YtyozljBfLjVURSbtMb8AJMyiNy6TGt8qlhEdiA2Tk6N2Xc1d
+	 kwlHCyx95ZCcj4Vdzhjge6nx6rBAGjz2BkfObzLNjgSt2h19lhr1Qv3sFrRyJ4WOhMClb
+	 6A5ncOxhfJqEOM7gHKQJoMwOZMMs0FOzHuzLkpcMa/FTfB+HGLcmceCY1bDY0trS/oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765889;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HDnd0XFKPqJt8WVm/+GpOqzKrYnNm4n6u+3Wf1GxoDA=;
-	b=o4ihsQTdw+Q+WaVj5pAbT7bOcM6kNgUTv2c9MZGd+4Zqy7ClqHBkAnJJPsrOWeEaOgQC
-	 75lrr8UUCUiPmWviZvk6THFI78GLjhiLEkXYd276eepZV42Fe93+THdWFNgUIJxf3KNIQ
-	 VstuVH6YEreCccHPH/OxXNyOPCGYlVzw3kqknFJXzMHGpi1CZqYdRb8XoYNlbEO4L840Y
-	 txKJLNKE9ONAoi6guK4zUZwaQmPMC3Ym4AHEvUGGI6FHaQXf1pKq159nbnZroVVsEnwoW
-	 aytL/zLJGUzBArZYWPSJGDKfSzOCOef0zwX3eTLrz6BwrjktxkH0J1n37uw5udHkJjg==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=IwD5guHOhPlkTwI5LmMCZm8r/+vJKov8360VIoLsphs=;
+	b=l6oaMK/EAgxfFX73Z+HEM3GFTixDmPBTXcRhrzp5wgLIKE1bI8ikwg0LPZlxS09UBPJj
+	 MyUvcLkOY9lyxTndQj8c2etNow3nLZ/ZnHsPoXFoyT5EVQbotorn68N/BYjqA4uFHeAAL
+	 AWIMwBDwnUYYeRsVRI9Thzo5zYTABUVYhQpDm4xjsJArP1rsdF9Vz5HEK3/J+YizUG3pm
+	 1C+YZFXSTZkb8Cnml1hCCwr4SAUOvHZl+f0SayhXqZ0G8alhXRZ5hrsv+sTBnrO4SL/7U
+	 5CagD3O1i/WX3VEauAlx8a9KA7nYFtoF3uA4hUQoExRChXxY4P5nCGdtDDNZrTYX5ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="e6j/3Tby";
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CSOeUb9i;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC742606A335
-	for <oe-kbuild-all@lists.linux.dev>; Tue,  8 Dec 2026 21:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC742606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0554606A32F
+	for <oe-kbuild-all@lists.linux.dev>; Tue,  8 Dec 2026 21:38:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0554606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e6j/3Tby
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CSOeUb9i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796765200; x=1828301200;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=pCxlytogc0TKDz8EaVmVOTmOYiQ5jVfkVDXjBsg/7zI=;
-  b=e6j/3TbyecWS/4YGekJga23ZcPoCes5YcwC6qQe6HcjpS04gv+KXtPv7
-   BFYnLrLRmnUgC9/xCugAulaOUFZsHXxKM1Dm4QTvl2uoMMnCieienUVli
-   b+tHvroUAjHboCFVG255/aC2oE1OedN5QUpOpAzkAKDQt9DYc3laI7zEg
-   t9RnnbsiYBASJ4M5hUKT6GxOAoqQnkRQVGhdysiKA5TZMyG5Eh7kNR1lJ
-   FNUR/9KE5bfNUF3SCHvv/U376RyzCOfijDanc3e4CYAZN565LJDJG5FSN
-   FS986LQYp2XpNhZO8Frf4U7SmorsS/TFZj5e7WvqteIfdQH23RAGr80AZ
+  t=1796765887; x=1828301887;
+  h=date:from:to:cc:subject:message-id;
+  bh=IwD5guHOhPlkTwI5LmMCZm8r/+vJKov8360VIoLsphs=;
+  b=CSOeUb9ikOO/zbhbgLV6ifUfMwu5CJd8U+Gztem2C3OnITN+ISyZTUNL
+   2jedn0LnIiGCKnT7f/k6ivnqwoEPmsQPkzdPqvR/WoMyapa0R028h1Dmy
+   WuKLKSsP/f5DVashQt+b7LcbYLrKBkKEkOnXIJY/nAjto2BXPfkNRkwHh
+   +E5c9ABCzvOKykwzWxF2eWBsbfM7OR1Oc0k3bx/A8fx58qgLM/vt9Hb2k
+   CftlJNWZxR9E4m4ZacT2pFk079XOXviLPc9L3d+FAey7K9/rb+IV7BKi/
+   hj9pI34v0W4XtXxQYut3vbHtuPHMKEwN3Lsr7UFxSkHcdoNakFx0aplb3
    A==;
-X-CSE-ConnectionGUID: kaHirr7UQAqG25IqG31S8g==
-X-CSE-MsgGUID: GDrt5QDrRGy3+fNEmW6fnA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="70054"
+X-CSE-ConnectionGUID: ivFtzUrcRYCvm9YjB5oM+g==
+X-CSE-MsgGUID: x2kLifMPS1a6h4R+nJfBsw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5637354"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="70054"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:26:39 -0800
-X-CSE-ConnectionGUID: nFyHrdQtQpqiHOimwSzWEA==
-X-CSE-MsgGUID: uYgtVOM5QreqjZhsBSUwfg==
+   d="scan'208";a="5637354"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:38:07 -0800
+X-CSE-ConnectionGUID: BXvZS33yS1iIWFio1YpStQ==
+X-CSE-MsgGUID: t3lK8TAtTsuEShqq7klXtQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15227068"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa009.fm.intel.com with ESMTP; 08 Dec 2026 13:26:32 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+   d="scan'208";a="15103043"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 08 Dec 2026 13:38:06 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xb2hh-000000001Dj-09EX;
-	Tue, 08 Dec 2026 21:26:29 +0000
-Date: Wed, 9 Dec 2026 05:25:56 +0800
+	id 1xb2ss-000000000lv-2Ele;
+	Tue, 08 Dec 2026 21:38:02 +0000
+Date: Tue, 08 Dec 2026 22:37:13 +0100
 From: kernel test robot <lkp@intel.com>
-To: Todd Freed <toddfreed@meta.com>, netdev@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Andrew Lunn <andrew+netdev@lunn.ch>,
-	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>,
-	Boris Pismenny <borisp@nvidia.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Daniel Zahka <daniel.zahka@gmail.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
-	Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Pedro Tammela <pctammela@mojatatu.com>,
-	Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
-	=?iso-8859-1?Q?Asbj=F8rn_Sloth_T=F8nnesen?= <ast@fiberby.net>,
-	Qingfang Deng <qingfang.deng@linux.dev>,
-	Toke =?iso-8859-1?Q?H=F8iland-J=F8rgensen?= <toke@redhat.com>
-Subject: Re: [PATCH net-next v4 06/13] net/sched: add act_psp for psp
- transport mode
-Message-ID: <20261209051914.2Wv6LeFY-lkp@intel.com>
-References: <20261207224731.1740952-7-toddfreed@meta.com>
+To: "Darrick J. Wong" <djwong@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Christoph Hellwig <hch@lst.de>
+Subject: hppa-linux-ld: fs/xfs/xfs_trace.o(.text+0x40308): cannot
+ reach 00001d08_trace_event_buffer_reserve+0, recompile with
+ -ffunction-sections
+Message-ID: <20261208222818.NR42coXD-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -102,117 +81,30 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207224731.1740952-7-toddfreed@meta.com>
 
-Hi Todd,
+Hi Darrick,
 
-kernel test robot noticed the following build warnings:
+FYI, the error/warning still remains.
 
-[auto build test WARNING on d61ae230f2f0abf745283676f206950e8e545bf8]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Todd-Freed/psp-get-netns-from-net_device-instead-of-sock/20261207-144714
-base:   d61ae230f2f0abf745283676f206950e8e545bf8
-patch link:    https://lore.kernel.org/r/20261207224731.1740952-7-toddfreed%40meta.com
-patch subject: [PATCH net-next v4 06/13] net/sched: add act_psp for psp transport mode
-config: i386-allyesconfig (https://download.01.org/0day-ci/archive/20261209/20261209051914.2Wv6LeFY-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209051914.2Wv6LeFY-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a881f0a88e12fc971c84ea699875540ecc3681e0
+commit: 5eb4cb18e445d09f64ef4b7c8fdc3b2296cb0702 xfs: convey metadata health events to the health monitor
+date:   11 months ago
+config: parisc-randconfig-r2103-20261208 (https://download.01.org/0day-ci/archive/20261208/20261208222818.NR42coXD-lkp@intel.com/config)
+compiler: hppa-linux-gcc (GCC) 12.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208222818.NR42coXD-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 5eb4cb18e445 ("xfs: convey metadata health events to the health monitor")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261209051914.2Wv6LeFY-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208222818.NR42coXD-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
-   net/sched/act_psp.c: In function 'tcf_psp_md_create':
-   net/sched/act_psp.c:218:24: error: return from pointer to non-enclosed address space
-     218 |                 return ERR_PTR(-ENOENT);
-         |                        ^~~~~~~~~~~~~~~~
-   net/sched/act_psp.c:218:24: note: expected 'struct metadata_dst * __seg_fs*' but pointer is of type 'void *'
-   net/sched/act_psp.c:240:16: error: return from pointer to non-enclosed address space
-     240 |         return ERR_PTR(-ENOMEM);
-         |                ^~~~~~~~~~~~~~~~
-   net/sched/act_psp.c:240:16: note: expected 'struct metadata_dst * __seg_fs*' but pointer is of type 'void *'
-   net/sched/act_psp.c: In function 'tcf_psp_init':
-   net/sched/act_psp.c:299:28: error: passing argument 1 of 'IS_ERR' from pointer to non-enclosed address space
-     299 |                 if (IS_ERR(md)) {
-         |                            ^~
-   In file included from include/linux/cleanup.h:6,
-                    from include/linux/jump_label.h:78,
-                    from include/linux/dynamic_debug.h:6,
-                    from include/linux/printk.h:620,
-                    from include/asm-generic/bug.h:31,
-                    from arch/x86/include/asm/bug.h:195,
-                    from arch/x86/include/asm/alternative.h:9,
-                    from arch/x86/include/asm/barrier.h:5,
-                    from include/asm-generic/bitops/generic-non-atomic.h:7,
-                    from include/linux/bitops.h:28,
-                    from include/linux/kernel.h:23,
-                    from include/linux/skbuff.h:13,
-                    from include/linux/ip.h:16,
-                    from net/sched/act_psp.c:14:
-   include/linux/err.h:76:69: note: expected 'const void *' but argument is of type 'struct metadata_dst * __seg_fs*'
-      76 | static __always_inline bool __must_check IS_ERR(__force const void *ptr)
-         |                                                         ~~~~~~~~~~~~^~~
-   net/sched/act_psp.c:300:39: error: passing argument 1 of 'PTR_ERR' from pointer to non-enclosed address space
-     300 |                         ret = PTR_ERR(md);
-         |                                       ^~
-   include/linux/err.h:63:70: note: expected 'const void *' but argument is of type 'struct metadata_dst * __seg_fs*'
-      63 | static __always_inline long __must_check PTR_ERR(__force const void *ptr)
-         |                                                          ~~~~~~~~~~~~^~~
-   net/sched/act_psp.c: In function 'tcf_psp_md_create':
->> net/sched/act_psp.c:241:1: warning: control reaches end of non-void function [-Wreturn-type]
-     241 | }
-         | ^
-
-
-vim +241 net/sched/act_psp.c
-
-   202	
-   203	/* One dst per CPU: the CPUs encapsulating with the action don't share the
-   204	 * dst's refcount
-   205	 */
-   206	static struct metadata_dst * __percpu *
-   207	tcf_psp_md_create(struct net *net, struct nlattr *id_attr,
-   208			  struct netlink_ext_ack *extack)
-   209	{
-   210		struct metadata_dst * __percpu *md;
-   211		struct psp_assoc *pas;
-   212		int cpu;
-   213	
-   214		pas = psp_assoc_get_by_id(net, nla_get_u32(id_attr));
-   215		if (!pas) {
-   216			NL_SET_ERR_MSG_ATTR(extack, id_attr,
-   217					    "PSP association not found");
-   218			return ERR_PTR(-ENOENT);
-   219		}
-   220	
-   221		md = alloc_percpu(struct metadata_dst *);
-   222		if (!md)
-   223			goto err;
-   224		for_each_possible_cpu(cpu) {
-   225			struct metadata_dst *md_cpu = psp_md_alloc(pas);
-   226	
-   227			if (!md_cpu) {
-   228				tcf_psp_md_free(md);
-   229				goto err;
-   230			}
-   231			*per_cpu_ptr(md, cpu) = md_cpu;
-   232		}
-   233		/* the dsts hold their own references on the association */
-   234		psp_assoc_put(pas);
-   235	
-   236		return md;
-   237	
-   238	err:
-   239		psp_assoc_put(pas);
-   240		return ERR_PTR(-ENOMEM);
- > 241	}
-   242	
+>> hppa-linux-ld: fs/xfs/xfs_trace.o(.text+0x40308): cannot reach 00001d08_trace_event_buffer_reserve+0, recompile with -ffunction-sections
+>> hppa-linux-ld: fs/xfs/xfs_trace.o(.text+0x40308): cannot handle R_PARISC_PCREL17F for trace_event_buffer_reserve
+   hppa-linux-ld: final link failed: bad value
 
 -- 
 0-DAY CI Kernel Test Service
