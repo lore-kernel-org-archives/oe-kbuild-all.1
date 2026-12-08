@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723847;
-	b=xJ4I4hrMkBjJEIkGMBqHtda73o7NLXE6lt25FPL+Pzy8wJmK5Aso0BOuq5K1s6f+gOby
-	 sQT/HTilqAx2KsgLFOBmox/XNFNjAQA7C8qTvpFW1ikegU6xxxpQ7krUc+xgqB2MV+umX
-	 9+M4nOXf2VK3D7kGLlDfjcmJQKdh84AwF+kWXxFVrxRZi0wh21E2dT2ZY6Z7xvar/L+dQ
-	 eCWcK7D5KAoM4q5IlX8x1NJuDXu2v3vhd4sm4gtukAYyYYsnsb07gxzZy0vw6Pp0LX2Ov
-	 gxYSjU+mNG1UOMBIe8psjgQX8RQZ0gkaEOlkKf5d+25ODMpN8HQMtKoc0XFIv+lr8BQ==
+	t=1796726002;
+	b=ENgPDGw0qvFVx3Vm/3ZR/lIDysisTYHBHliuIbUxyg8Xl/LiLXua9EI3bvvZSuiTqQNL
+	 Uae4/fJHnVxTOAtPa30LiPv7L0seM8nWjeRufT1l1IW+5L6gwMmaMs1PN5IED1klDh/LU
+	 PAUq+aoh0cPWszdLnX1Hc6ZH2ffyYc+3vw+6QkEUg22tb/Eege1/tqDqmTr/qux8Bv0nR
+	 3wF7i+oo3d/W+hqZi5ZekBlYmEBmFpm7IQnxNkoCc1USy6L1WjB43ElKZnaO0+ojoSZwg
+	 to0+i4Ym+admGovEtr0Vq8viscYq1vS1wooUDPDyhlRjW9sWxVZHAxCu+WcB5HJlBrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723847;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=tHSjbtj1WeUZpJ8zDhmoIm29NlmUB3LntixX5f1OllU=;
-	b=rHZyEM4MA7xUsGbXnVNV2zccHIyUlqIu6k34TtteWEAPl6E9VaPgdtoTf0ZEHHovxmr6
-	 isRlXzfllvn4lmJEbuYSaWJlF7WLctodY8l0uLA2fQKcbGgtLc0rucVJF73szc//gavlS
-	 yu4ThWN8A5AQ1+7ymwj56OOmuebEwFqxJJ10nmOuAn0l2JaaIwp3Ot0mQHpk1uwLidE+O
-	 CLcjVoOJbkUwvKaJgcsXRICfTwCYCh27OlwRd9uKlIevhbC2X2Kepjo2MHq7gznkPA6QR
-	 vgjRohHmp3P15M37HwJEPLpILRAxcatIa5B5im+kEtpD23kKsw7Kohd0KJV7c70z1hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726002;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=V+tE/AYnt0gPIo9w4oe+i/zC/IsNBhmQaiZfe78FOiA=;
+	b=YHuB6Z5M56RhZHouOg1KV8hV+5ybCm/InRvTmmG97Sfvxib3JtuT3TUkZKKXrMJG6bGJ
+	 qSg8kTywFgvZwjheIfHz2HJGXGLXap8akfa/a+w30nV2XqC7/+Xpn+SBpJEj0GZovGisr
+	 pAY3Ja7pFdk6BZnsvOlsmD9rXMhEbVrdDSEDXYymw5DiZ9HZohAFLvWryWAh218+9bwS3
+	 ibWAO3BTWbE7avQNAwjNj+dGUx6DkfDi/aU8m/6b3GVh35E4R4Q3BgV2JR51l6dX4qQ8H
+	 hV0QBbzK67sWt3FZQAlUKMVeBl+WieaDCyBkEl2cyQUKdqD6w02QR9avqx6+t3og41w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.181
-Received: from mail-vk1-f181.google.com (mail-vk1-f181.google.com [209.85.221.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QfF6mNF4;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F13F4606A686
-	for <oe-kbuild-all@lists.linux.dev>; Tue,  8 Dec 2026 09:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F13F4606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vk1-f181.google.com with SMTP id 71dfb90a1353d-5f04aa0b54fso255385e0c.3
-        for <oe-kbuild-all@lists.linux.dev>; Tue, 08 Dec 2026 01:57:26 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796723846; x=1797328646;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tHSjbtj1WeUZpJ8zDhmoIm29NlmUB3LntixX5f1OllU=;
-        b=rMxdbF1uyFnSvq86H6CYaqUVxPCgf1WM3h14nW3C+orApteQ11gO+a1o7ywi2O78l0
-         ROSYxWF8XQ839/ExsqOfuKUXGIMY56QoxIcj62zMUebSnaBfCW//RD9HudKb5QYCjpUF
-         C693Bf72TfbPxchmkS3+LkbNh4M82cfGxxZjhnGMDmR+MhyShXGZRCA6paUxYUvCML/d
-         uHGwwXlquY2/Qi7loVdHIA10He6HA+2Dz7OF5RV4UqV6FCYg2R1EdZx1mvvGpmW/dm5A
-         o9G4d7DPXbRjS6gZ4Gay9PHUPW2AubZD/cw4f9KKmFIXkWvUpvv4D833HpET9u+b7W13
-         OWzw==
-X-Forwarded-Encrypted: i=1; AL+hErG8gn8hhNZm0bGbcxH9CBoXMhQHNKFklV+TTBY4YSq4vrQ1nuFRoXCoFFSNFWxELEpCewKLoF/yrDUQElf8@lists.linux.dev
-X-Gm-Message-State: AB4q+uGiYXQChp+IYopykOfwG7PmhLCx4NpCxEXUiok5quD3cAgvb8SH
-	jpaWn1bXiemCzV4TS3N/fTuBGMu23pD55XCepz5/D8iaVYp2/XFuDRBcUamuK1Ox
-X-Gm-Gg: AZFdTZdexcKdz8qg2xaWtOrJohdcM1MAABNFZeMPe/hXOMEaadqSQEg6bL0zsif/eKy
-	4yMglmQybHROKa73ZOoeTI1nlgsLSxHqre+yPWtDR/jf9MrCaR95DgFoqiGs498QXt0HE5hRKyd
-	/d7AYQPkMaUkyRgQ/rKEcF2OJCKX/n1ZzMjO6j1deLFH9Ub0vQ7UMRDzxCxzeI0u7PzaCDJp7do
-	Tbq5dSCgaPxdBJmqXRLmVu6JAz0EYa6lcmXQuXUH1cz6pfOQIN2L3UwM05oO5KPCiiXiVDcRRvq
-	KIsUrIk6SHdHeoVMfJ0ZrPD/MMG8P/jWn3LLgbCdVnCoEUurYGow5BE0d/B/JkbZvNg8vkkzXft
-	E5DkVtbbPmdTAxop4aO9kdtTzW9echNiHTTrCBHIJMx2/86gJa/U323wbEQEUnJSO7lfxFbeYFn
-	iir7TLkCJ3iYircCbeExYDzb91hjDAJufiJL030+v8a92A10f4OOE6gNDBfm0g1c3/E5nBfPwEv
-	PMGN+ufwFKLQjCriSD9cy+I685opGVd6vMyfvLTa2uthRinhLgeAX1sQvMesYsgchsYbYe8e1WU
-	lG4hqENfR2mVoJeVq44lnSwHI057jnhtEX7hWIevyMgXVdP2DaZVCl1h+tqj753G307YCw==
-X-Received: by 2002:a05:6122:553:b0:5f0:4b06:4c5e with SMTP id 71dfb90a1353d-5f04b064e34mr1115880e0c.0.1796723845802;
-        Tue, 08 Dec 2026 01:57:25 -0800 (PST)
-Received: from mail-vk1-f180.google.com (mail-vk1-f180.google.com. [209.85.221.180])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d50987dsm7834882e0c.15.2026.12.08.01.57.25
-        for <oe-kbuild-all@lists.linux.dev>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 01:57:25 -0800 (PST)
-Received: by mail-vk1-f180.google.com with SMTP id 71dfb90a1353d-5f045ac38ebso540511e0c.1
-        for <oe-kbuild-all@lists.linux.dev>; Tue, 08 Dec 2026 01:57:25 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGpJyzjCtURfBM2WC3WiWq5BcsGbwIEmvZU6Acc/9R79twaaVC9hbsCTwcCUFdnYIcV2JEkKwYJoQonpz5A@lists.linux.dev
-X-Received: by 2002:a05:6122:1d4f:b0:5ec:4653:2431 with SMTP id
- 71dfb90a1353d-5f01d0dcc72mr12915086e0c.15.1796723845271; Tue, 08 Dec 2026
- 01:57:25 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2615606A338;
+	Tue,  8 Dec 2026 10:33:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2615606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QfF6mNF4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796726002; x=1828262002;
+  h=date:from:to:cc:subject:message-id;
+  bh=V+tE/AYnt0gPIo9w4oe+i/zC/IsNBhmQaiZfe78FOiA=;
+  b=QfF6mNF45sHTVQUrCN+YNkjagTmbnGJHgwd8Bj/nVFcyYSNvR2WHN6WE
+   /99zdfMKb7S57P92kZwjzpkoTLQX4QnZgynpO1lxNv4UhBihIQdxORUv/
+   NF5ESirh+lngu1wcy3Fxe3g83JxHkN8Tv3YwIcTOIpaxJL3KCr5VCpbme
+   cSKx6eb3AGc+OU96urYw1cY+e3s3VG/naVo6FoI+5oeyOQr9PYUPelHuK
+   GeuwSfKfls9ORCfiLA7gxIMZFYGqrl1IhzoVQIZdATgIMM+HhL7RnzW3f
+   Z2hsN9uWG05wwSh9kSf79B71HooAmIv203taDW456O7jspy5UlFYuXuMj
+   A==;
+X-CSE-ConnectionGUID: nF7fvp5ITQiAmAn8GHrMRg==
+X-CSE-MsgGUID: yXl6HejnTVueWvPEvtJVog==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5552156"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5552156"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 02:33:21 -0800
+X-CSE-ConnectionGUID: G/5aSg7ORLC7lFfgwVvxqA==
+X-CSE-MsgGUID: jrA5W+liROOLh91mLRU4SA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15070146"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa008.fm.intel.com with ESMTP; 08 Dec 2026 02:33:20 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xasVZ-000000005rE-3H4F;
+	Tue, 08 Dec 2026 10:33:17 +0000
+Date: Tue, 08 Dec 2026 11:33:12 +0100
+From: kernel test robot <lkp@intel.com>
+To: Dinh Nguyen <dinguyen@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
+Subject: [dinguyen:agilex5_edac_v5 2/3]
+ drivers/edac/altera_edac.h:423:1: error: version control conflict marker in
+ file
+Message-ID: <20261208112405.H4ULEULQ-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -79,78 +80,101 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261203094248.DcCJc6HG-lkp@intel.com>
-In-Reply-To: <20261203094248.DcCJc6HG-lkp@intel.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Tue, 8 Dec 2026 10:57:14 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdVKPxRiNJLDj31wUxDTgsTRxkXwp0nsB+cagpQ+S6G_YA@mail.gmail.com>
-X-Gm-Features: Aa3M54rxSNxFWHie2ullaON0bKrsQSffD2M0cav6m4cqTDF8I50b6w2WmEnaEe0
-Message-ID: <CAMuHMdVKPxRiNJLDj31wUxDTgsTRxkXwp0nsB+cagpQ+S6G_YA@mail.gmail.com>
-Subject: Re: sound/soc/codecs/cs35l56.c:1018:10: sparse: sparse: Initializer
- entry defined twice
-To: kernel test robot <lkp@intel.com>
-Cc: Richard Fitzgerald <rf@opensource.cirrus.com>, oe-kbuild-all@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
-	Takashi Iwai <tiwai@suse.de>, Chris Li <sparse@chrisli.org>, linux-sparse@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-CC sparse
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/dinguyen/linux.git agilex5_edac_v5
+head:   7b0e8d2ca20a5c8b5a4130661d3aabfa9cfde2f5
+commit: 7042edd390d4a135825104749745da8decff8027 [2/3] EDAC/altera: Add support for Agilex5 ECC manager
+config: arm64-randconfig-2004-20261208 (https://download.01.org/0day-ci/archive/20261208/20261208112405.H4ULEULQ-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ab706b50e254becdbaeecc3eda55d472ebc7bf39)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208112405.H4ULEULQ-lkp@intel.com/reproduce)
 
-On Thu, 3 Dec 2026 at 09:47, kernel test robot <lkp@intel.com> wrote:
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-> head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-> commit: 191a27faf53edf9e9101901e402bfee49c44073c ASoC: cs35l56: Create debugfs files for factory calibration
-> date:   1 year, 1 month ago
-> config: m68k-randconfig-r2302-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203094248.DcCJc6HG-lkp@intel.com/config)
-> compiler: m68k-linux-gcc (GCC) 10.5.0
-> sparse: v0.6.5-rc1-94-g0d159c10
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203094248.DcCJc6HG-lkp@intel.com/reproduce)
->
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Fixes: 191a27faf53e ("ASoC: cs35l56: Create debugfs files for factory calibration")
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261203094248.DcCJc6HG-lkp@intel.com/
->
-> sparse warnings: (new ones prefixed by >>)
-> >> sound/soc/codecs/cs35l56.c:1018:10: sparse: sparse: Initializer entry defined twice
->    sound/soc/codecs/cs35l56.c:1021:10: sparse:   also defined here
->
-> vim +1018 sound/soc/codecs/cs35l56.c
->
->   1013
->   1014  static const struct cs35l56_cal_debugfs_fops cs35l56_cal_debugfs_fops = {
->   1015          .calibrate = {
->   1016                  .write = cs35l56_debugfs_calibrate_write,
->   1017          },
-> > 1018          .cal_temperature = {
->   1019                  .write = cs35l56_debugfs_cal_temperature_write,
->   1020          },
->   1021          .cal_data = {
->   1022                  .read = cs35l56_debugfs_cal_data_read,
->   1023                  .write = cs35l56_debugfs_cal_data_write,
->   1024          },
->   1025  };
->   1026
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208112405.H4ULEULQ-lkp@intel.com/
 
-Recently I've seen several report of this kind. All of them look bogus
-to me.
+All errors (new ones prefixed by >>):
 
-I tried to reproduce this one, but couldn't.
-My sparse is v0.6.5-rc1 (Ubuntu 24.04LTS), while the reproducer script
-says v0.6.5-rc1-94-g0d159c10.
+   In file included from drivers/edac/altera_edac.c:30:
+>> drivers/edac/altera_edac.h:423:1: error: version control conflict marker in file
+     423 | <<<<<<< HEAD
+         | ^
+>> drivers/edac/altera_edac.c:2141:9: error: no member named 'agilex5_irqs' in 'struct altr_arria10_edac'
+    2141 |                 edac->agilex5_irqs[i] = irq;
+         |                 ~~~~  ^
+>> drivers/edac/altera_edac.c:2188:12: error: no member named 'flag' in 'struct altr_arria10_edac'
+    2188 |         if (edac->flag == SOCFPGA_AGILEX5) {
+         |             ~~~~  ^
+>> drivers/edac/altera_edac.c:2188:20: error: use of undeclared identifier 'SOCFPGA_AGILEX5'
+    2188 |         if (edac->flag == SOCFPGA_AGILEX5) {
+         |                           ^~~~~~~~~~~~~~~
+   drivers/edac/altera_edac.c:2195:24: error: no member named 'agilex5_irqs' in 'struct altr_arria10_edac'
+    2195 |                 edac->sb_irq = edac->agilex5_irqs[ALTR_AGILEX5_IRQ_GLOBAL_SBE];
+         |                                ~~~~  ^
+   drivers/edac/altera_edac.c:2236:19: error: no member named 'flag' in 'struct altr_arria10_edac'
+    2236 |         } else if (edac->flag == SOCFPGA_A10) {
+         |                    ~~~~  ^
+   drivers/edac/altera_edac.c:2243:19: error: no member named 'flag' in 'struct altr_arria10_edac'
+    2243 |         } else if (edac->flag == SOCFPGA_AGILEX5) {
+         |                    ~~~~  ^
+   drivers/edac/altera_edac.c:2243:27: error: use of undeclared identifier 'SOCFPGA_AGILEX5'
+    2243 |         } else if (edac->flag == SOCFPGA_AGILEX5) {
+         |                                  ^~~~~~~~~~~~~~~
+   drivers/edac/altera_edac.c:2244:24: error: no member named 'agilex5_irqs' in 'struct altr_arria10_edac'
+    2244 |                 edac->db_irq = edac->agilex5_irqs[ALTR_AGILEX5_IRQ_GLOBAL_DBE];
+         |                                ~~~~  ^
+   drivers/edac/altera_edac.c:2274:20: error: use of undeclared identifier 'SOCFPGA_AGILEX5'
+    2274 |           .data = (void *)SOCFPGA_AGILEX5 },
+         |                           ^~~~~~~~~~~~~~~
+>> drivers/edac/altera_edac.c:2277:1: error: definition of variable with array type needs an explicit size or an initializer
+    2277 | MODULE_DEVICE_TABLE(of, altr_edac_a10_of_match);
+         | ^
+   include/linux/module.h:256:21: note: expanded from macro 'MODULE_DEVICE_TABLE'
+     256 | static typeof(name) __mod_device_table(type, name)                      \
+         |                     ^
+   include/linux/module.h:247:2: note: expanded from macro '__mod_device_table'
+     247 |         __PASTE(__mod_device_table__,   \
+         |         ^
+   include/linux/compiler_types.h:16:23: note: expanded from macro '__PASTE'
+      16 | #define __PASTE(a, b) ___PASTE(a, b)
+         |                       ^
+   include/linux/compiler_types.h:15:24: note: expanded from macro '___PASTE'
+      15 | #define ___PASTE(a, b) a##b
+         |                        ^
+   <scratch space>:210:1: note: expanded from here
+     210 | __mod_device_table__kmod_altera_edac__of__altr_edac_a10_of_match
+         | ^
+   11 errors generated.
 
-Is this a sparse bug? Something else?
-Thanks!
 
-Gr{oetje,eeting}s,
+vim +423 drivers/edac/altera_edac.h
 
-                        Geert
+   413	
+   414	struct altr_arria10_edac {
+   415		struct device		*dev;
+   416		struct regmap		*ecc_mgr_map;
+   417		int sb_irq;
+   418		int db_irq;
+   419		struct irq_domain	*domain;
+   420		struct irq_chip		irq_chip;
+   421		struct list_head	a10_ecc_devices;
+   422		struct notifier_block	panic_notifier;
+ > 423	<<<<<<< HEAD
+   424	
+   425		enum altr_platform	platform;
+   426	=======
+   427		unsigned long		flag;
+   428	
+   429		/*
+   430		 * Agilex5 ECC manager supports up to 7 named interrupts. Entries
+   431		 * are indexed by the altr_agilex5_irq_idx enum and hold the virtual
+   432		 * IRQ number.
+   433		 */
+   434		u32			agilex5_irqs[ALTR_AGILEX5_NUM_IRQS];
+   435	>>>>>>> fa60d8e393d02 (EDAC/altera: Add support for Agilex5 ECC manager)
+   436	};
+   437	
 
 -- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
