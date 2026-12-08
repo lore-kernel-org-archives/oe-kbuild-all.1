@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722402;
-	b=f849KQU1fvBL6n/t238/JzJgdQ5fRGHtn8xAcq6KtahX6gZn272uRfcLDRxfmDb4d4Gh
-	 TOXg6cEyr2edkYSQ5hohqOl7YNcIQG0ubmpMfkW6NzGMnxLYa83ZZwChMbU/8vBjlKQRX
-	 0QpvUNMUWPZgRqbAI28Y7R3XcstjNTw7pQFkUnMiSMrxELZTfUmG8MmMlvm2cKvW0E//7
-	 2ZE0UFkMpLvns+5vlb9KEn/toVeNQvPWWDDZOBLmox+CDxT2lk6GKK3sKrtF36+yTi2mN
-	 jgWBkjt642uQxe85hoRLLEsTlGfFc/AQpUaZEOvRMLnuKuIZI4cFRb6cKHSDkLqkYhg==
+	t=1796723847;
+	b=xJ4I4hrMkBjJEIkGMBqHtda73o7NLXE6lt25FPL+Pzy8wJmK5Aso0BOuq5K1s6f+gOby
+	 sQT/HTilqAx2KsgLFOBmox/XNFNjAQA7C8qTvpFW1ikegU6xxxpQ7krUc+xgqB2MV+umX
+	 9+M4nOXf2VK3D7kGLlDfjcmJQKdh84AwF+kWXxFVrxRZi0wh21E2dT2ZY6Z7xvar/L+dQ
+	 eCWcK7D5KAoM4q5IlX8x1NJuDXu2v3vhd4sm4gtukAYyYYsnsb07gxzZy0vw6Pp0LX2Ov
+	 gxYSjU+mNG1UOMBIe8psjgQX8RQZ0gkaEOlkKf5d+25ODMpN8HQMtKoc0XFIv+lr8BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722402;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=+6hKXEcmlAq2mOcRVtPSDS73Q01hufb51PS8p9OS20Q=;
-	b=HCjkJ9v9608Uhopml0tLbJfeXqMHpEp1JXe+fNXUnHwjUVsOjCoUyKBNr/1kNh0r+njl
-	 kjeUIopKSv8K4qZz1e7/hRh01f5Wsr9gxjHAReqseKK9/bTbP8CixaGkQG5fvLamCTwv1
-	 /sBej17H8fpQDKbfIA4Y3yjeP8d+fnn1K5Mm315fHYQ69NG1Y4aDX8ylSMCYq35gbBioL
-	 TdJOD+yam7kTRsBu/4KOPmAZMCFNvKVI/+Ojgdfbefon6BGAfv2Y0KSYcpPLpwVum7sFk
-	 CMk+vX6p76RewZvsGwDiuuUoyPhPWIR36b1Y8Xb62d+6w3tDK+mAXRU/N0pi2gLhTZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723847;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=tHSjbtj1WeUZpJ8zDhmoIm29NlmUB3LntixX5f1OllU=;
+	b=rHZyEM4MA7xUsGbXnVNV2zccHIyUlqIu6k34TtteWEAPl6E9VaPgdtoTf0ZEHHovxmr6
+	 isRlXzfllvn4lmJEbuYSaWJlF7WLctodY8l0uLA2fQKcbGgtLc0rucVJF73szc//gavlS
+	 yu4ThWN8A5AQ1+7ymwj56OOmuebEwFqxJJ10nmOuAn0l2JaaIwp3Ot0mQHpk1uwLidE+O
+	 CLcjVoOJbkUwvKaJgcsXRICfTwCYCh27OlwRd9uKlIevhbC2X2Kepjo2MHq7gznkPA6QR
+	 vgjRohHmp3P15M37HwJEPLpILRAxcatIa5B5im+kEtpD23kKsw7Kohd0KJV7c70z1hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Bq2YThaT;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.181
+Received: from mail-vk1-f181.google.com (mail-vk1-f181.google.com [209.85.221.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33062606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Tue,  8 Dec 2026 09:33:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33062606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Bq2YThaT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796722402; x=1828258402;
-  h=date:from:to:cc:subject:message-id;
-  bh=+6hKXEcmlAq2mOcRVtPSDS73Q01hufb51PS8p9OS20Q=;
-  b=Bq2YThaTuhjCjygy8/so3PfkjatuxPWSa4nW/teol0htQLmbxxbAQAXb
-   ootvOTrDjx2mZCQfz1DxAOCaaSg3VJSNVf21kmCk0sI2vd9eA+xLrnZ1S
-   BuD8WumcPJk0HPbpRb48sz1CzguWr2LrYM0/xZPEr8GhHIsibXptaHsrI
-   PrdWo5xzRnBw952Ff3JNc/3wy1ANhjzQyPHl0U8qZdLH5wFIhhxkDiBGu
-   rQCesrXMoy7eXEDyR3jv92vIuESq8PN6Uu0VqPO1oNGhb+oLkbt6Tt0uD
-   Ww4LYizk4RGWavt6PIWf1DO9saMEh6PUdPctFc/nCjbjWAkZsAIu0xCoe
-   g==;
-X-CSE-ConnectionGUID: 6iyp5xYFRyeT8Zz1GcNxOQ==
-X-CSE-MsgGUID: CuPAp7U3SxankjW1qprTQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5662017"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5662017"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 01:33:21 -0800
-X-CSE-ConnectionGUID: aJeLy0pqRa2m5NnGivCIkA==
-X-CSE-MsgGUID: 5Gj53rdORE+7piMl6KkPvA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15413603"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 08 Dec 2026 01:33:18 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xarZU-000000005qE-1mis;
-	Tue, 08 Dec 2026 09:33:16 +0000
-Date: Tue, 08 Dec 2026 10:32:36 +0100
-From: kernel test robot <lkp@intel.com>
-To: Sven Peter <sven@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Janne Grunau <j@jannau.net>
-Subject: [asahilinux:bits/270-thunderbolt 17/18]
- drivers/thunderbolt/apple.c:809:22: warning: declaration of 'struct
- typec_thunderbolt_switch_data' will not be visible outside of this function
-Message-ID: <20261208102455.x4ufRy8x-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F13F4606A686
+	for <oe-kbuild-all@lists.linux.dev>; Tue,  8 Dec 2026 09:57:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F13F4606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-vk1-f181.google.com with SMTP id 71dfb90a1353d-5f04aa0b54fso255385e0c.3
+        for <oe-kbuild-all@lists.linux.dev>; Tue, 08 Dec 2026 01:57:26 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796723846; x=1797328646;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tHSjbtj1WeUZpJ8zDhmoIm29NlmUB3LntixX5f1OllU=;
+        b=rMxdbF1uyFnSvq86H6CYaqUVxPCgf1WM3h14nW3C+orApteQ11gO+a1o7ywi2O78l0
+         ROSYxWF8XQ839/ExsqOfuKUXGIMY56QoxIcj62zMUebSnaBfCW//RD9HudKb5QYCjpUF
+         C693Bf72TfbPxchmkS3+LkbNh4M82cfGxxZjhnGMDmR+MhyShXGZRCA6paUxYUvCML/d
+         uHGwwXlquY2/Qi7loVdHIA10He6HA+2Dz7OF5RV4UqV6FCYg2R1EdZx1mvvGpmW/dm5A
+         o9G4d7DPXbRjS6gZ4Gay9PHUPW2AubZD/cw4f9KKmFIXkWvUpvv4D833HpET9u+b7W13
+         OWzw==
+X-Forwarded-Encrypted: i=1; AL+hErG8gn8hhNZm0bGbcxH9CBoXMhQHNKFklV+TTBY4YSq4vrQ1nuFRoXCoFFSNFWxELEpCewKLoF/yrDUQElf8@lists.linux.dev
+X-Gm-Message-State: AB4q+uGiYXQChp+IYopykOfwG7PmhLCx4NpCxEXUiok5quD3cAgvb8SH
+	jpaWn1bXiemCzV4TS3N/fTuBGMu23pD55XCepz5/D8iaVYp2/XFuDRBcUamuK1Ox
+X-Gm-Gg: AZFdTZdexcKdz8qg2xaWtOrJohdcM1MAABNFZeMPe/hXOMEaadqSQEg6bL0zsif/eKy
+	4yMglmQybHROKa73ZOoeTI1nlgsLSxHqre+yPWtDR/jf9MrCaR95DgFoqiGs498QXt0HE5hRKyd
+	/d7AYQPkMaUkyRgQ/rKEcF2OJCKX/n1ZzMjO6j1deLFH9Ub0vQ7UMRDzxCxzeI0u7PzaCDJp7do
+	Tbq5dSCgaPxdBJmqXRLmVu6JAz0EYa6lcmXQuXUH1cz6pfOQIN2L3UwM05oO5KPCiiXiVDcRRvq
+	KIsUrIk6SHdHeoVMfJ0ZrPD/MMG8P/jWn3LLgbCdVnCoEUurYGow5BE0d/B/JkbZvNg8vkkzXft
+	E5DkVtbbPmdTAxop4aO9kdtTzW9echNiHTTrCBHIJMx2/86gJa/U323wbEQEUnJSO7lfxFbeYFn
+	iir7TLkCJ3iYircCbeExYDzb91hjDAJufiJL030+v8a92A10f4OOE6gNDBfm0g1c3/E5nBfPwEv
+	PMGN+ufwFKLQjCriSD9cy+I685opGVd6vMyfvLTa2uthRinhLgeAX1sQvMesYsgchsYbYe8e1WU
+	lG4hqENfR2mVoJeVq44lnSwHI057jnhtEX7hWIevyMgXVdP2DaZVCl1h+tqj753G307YCw==
+X-Received: by 2002:a05:6122:553:b0:5f0:4b06:4c5e with SMTP id 71dfb90a1353d-5f04b064e34mr1115880e0c.0.1796723845802;
+        Tue, 08 Dec 2026 01:57:25 -0800 (PST)
+Received: from mail-vk1-f180.google.com (mail-vk1-f180.google.com. [209.85.221.180])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d50987dsm7834882e0c.15.2026.12.08.01.57.25
+        for <oe-kbuild-all@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 01:57:25 -0800 (PST)
+Received: by mail-vk1-f180.google.com with SMTP id 71dfb90a1353d-5f045ac38ebso540511e0c.1
+        for <oe-kbuild-all@lists.linux.dev>; Tue, 08 Dec 2026 01:57:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGpJyzjCtURfBM2WC3WiWq5BcsGbwIEmvZU6Acc/9R79twaaVC9hbsCTwcCUFdnYIcV2JEkKwYJoQonpz5A@lists.linux.dev
+X-Received: by 2002:a05:6122:1d4f:b0:5ec:4653:2431 with SMTP id
+ 71dfb90a1353d-5f01d0dcc72mr12915086e0c.15.1796723845271; Tue, 08 Dec 2026
+ 01:57:25 -0800 (PST)
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,215 +79,78 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+References: <20261203094248.DcCJc6HG-lkp@intel.com>
+In-Reply-To: <20261203094248.DcCJc6HG-lkp@intel.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Tue, 8 Dec 2026 10:57:14 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdVKPxRiNJLDj31wUxDTgsTRxkXwp0nsB+cagpQ+S6G_YA@mail.gmail.com>
+X-Gm-Features: Aa3M54rxSNxFWHie2ullaON0bKrsQSffD2M0cav6m4cqTDF8I50b6w2WmEnaEe0
+Message-ID: <CAMuHMdVKPxRiNJLDj31wUxDTgsTRxkXwp0nsB+cagpQ+S6G_YA@mail.gmail.com>
+Subject: Re: sound/soc/codecs/cs35l56.c:1018:10: sparse: sparse: Initializer
+ entry defined twice
+To: kernel test robot <lkp@intel.com>
+Cc: Richard Fitzgerald <rf@opensource.cirrus.com>, oe-kbuild-all@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
+	Takashi Iwai <tiwai@suse.de>, Chris Li <sparse@chrisli.org>, linux-sparse@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-tree:   https://github.com/AsahiLinux/linux bits/270-thunderbolt
-head:   ca075c627e0fa830154fa90215f561cb783a165d
-commit: d02d44ad183351c9c8fea9f10e98bfa870b48787 [17/18] thunderbolt: Add Apple Silicon support
-config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261208/20261208102455.x4ufRy8x-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208102455.x4ufRy8x-lkp@intel.com/reproduce)
+CC sparse
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261208102455.x4ufRy8x-lkp@intel.com/
+On Thu, 3 Dec 2026 at 09:47, kernel test robot <lkp@intel.com> wrote:
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+> head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+> commit: 191a27faf53edf9e9101901e402bfee49c44073c ASoC: cs35l56: Create debugfs files for factory calibration
+> date:   1 year, 1 month ago
+> config: m68k-randconfig-r2302-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203094248.DcCJc6HG-lkp@intel.com/config)
+> compiler: m68k-linux-gcc (GCC) 10.5.0
+> sparse: v0.6.5-rc1-94-g0d159c10
+> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203094248.DcCJc6HG-lkp@intel.com/reproduce)
+>
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Fixes: 191a27faf53e ("ASoC: cs35l56: Create debugfs files for factory calibration")
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261203094248.DcCJc6HG-lkp@intel.com/
+>
+> sparse warnings: (new ones prefixed by >>)
+> >> sound/soc/codecs/cs35l56.c:1018:10: sparse: sparse: Initializer entry defined twice
+>    sound/soc/codecs/cs35l56.c:1021:10: sparse:   also defined here
+>
+> vim +1018 sound/soc/codecs/cs35l56.c
+>
+>   1013
+>   1014  static const struct cs35l56_cal_debugfs_fops cs35l56_cal_debugfs_fops = {
+>   1015          .calibrate = {
+>   1016                  .write = cs35l56_debugfs_calibrate_write,
+>   1017          },
+> > 1018          .cal_temperature = {
+>   1019                  .write = cs35l56_debugfs_cal_temperature_write,
+>   1020          },
+>   1021          .cal_data = {
+>   1022                  .read = cs35l56_debugfs_cal_data_read,
+>   1023                  .write = cs35l56_debugfs_cal_data_write,
+>   1024          },
+>   1025  };
+>   1026
 
-All warnings (new ones prefixed by >>):
+Recently I've seen several report of this kind. All of them look bogus
+to me.
 
->> drivers/thunderbolt/apple.c:809:22: warning: declaration of 'struct typec_thunderbolt_switch_data' will not be visible outside of this function [-Wvisibility]
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:811:27: error: call to undeclared function 'typec_thunderbolt_switch_get_drvdata'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     811 |         struct apple_cio *acio = typec_thunderbolt_switch_get_drvdata(sw);
-         |                                  ^
-   drivers/thunderbolt/apple.c:811:27: note: did you mean 'typec_switch_get_drvdata'?
-   include/linux/usb/typec_mux.h:41:7: note: 'typec_switch_get_drvdata' declared here
-      41 | void *typec_switch_get_drvdata(struct typec_switch_dev *sw);
-         |       ^
-   drivers/thunderbolt/apple.c:811:20: error: incompatible integer to pointer conversion initializing 'struct apple_cio *' with an expression of type 'int' [-Wint-conversion]
-     811 |         struct apple_cio *acio = typec_thunderbolt_switch_get_drvdata(sw);
-         |                           ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/thunderbolt/apple.c:815:50: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     815 |         dev_dbg(acio->dev, "set cable state: %d\n", data->state);
-         |                                                     ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:817:14: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     817 |         switch (data->state) {
-         |                 ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:818:7: error: use of undeclared identifier 'TYPEC_THUNDERBOLT_SWITCH_OFF'
-     818 |         case TYPEC_THUNDERBOLT_SWITCH_OFF:
-         |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/thunderbolt/apple.c:821:7: error: use of undeclared identifier 'TYPEC_THUNDERBOLT_SWITCH_TBT'
-     821 |         case TYPEC_THUNDERBOLT_SWITCH_TBT:
-         |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/thunderbolt/apple.c:824:11: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     824 |                 if (data->tbt.cable_mode & TBT_CABLE_ACTIVE_PASSIVE) {
-         |                     ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:826:14: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     826 |                         if (!(data->tbt.cable_mode & TBT_CABLE_LINK_TRAINING))
-         |                               ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:830:23: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     830 |                 if (TBT_ADAPTER(data->tbt.device_mode))
-         |                                 ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:830:23: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     830 |                 if (TBT_ADAPTER(data->tbt.device_mode))
-         |                                 ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:830:23: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     830 |                 if (TBT_ADAPTER(data->tbt.device_mode))
-         |                                 ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:832:27: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     832 |                 if (TBT_CABLE_SPEED(data->tbt.cable_mode) == TBT_CABLE_10_AND_20GBPS)
-         |                                     ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:832:27: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     832 |                 if (TBT_CABLE_SPEED(data->tbt.cable_mode) == TBT_CABLE_10_AND_20GBPS)
-         |                                     ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:832:27: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     832 |                 if (TBT_CABLE_SPEED(data->tbt.cable_mode) == TBT_CABLE_10_AND_20GBPS)
-         |                                     ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:834:11: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     834 |                 if (data->orientation == TYPEC_ORIENTATION_REVERSE)
-         |                     ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:838:8: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     838 |                         data->tbt.cable_mode, data->tbt.device_mode,
-         |                         ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:838:30: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     838 |                         data->tbt.cable_mode, data->tbt.device_mode,
-         |                                               ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
-     809 |                                     const struct typec_thunderbolt_switch_data *data)
-         |                                                  ^
-   drivers/thunderbolt/apple.c:839:8: error: incomplete definition of type 'const struct typec_thunderbolt_switch_data'
-     839 |                         data->tbt.enter_vdo, data->orientation,
-         |                         ~~~~^
-   drivers/thunderbolt/apple.c:809:22: note: forward declaration of 'struct typec_thunderbolt_switch_data'
+I tried to reproduce this one, but couldn't.
+My sparse is v0.6.5-rc1 (Ubuntu 24.04LTS), while the reproducer script
+says v0.6.5-rc1-94-g0d159c10.
 
+Is this a sparse bug? Something else?
+Thanks!
 
-vim +809 drivers/thunderbolt/apple.c
+Gr{oetje,eeting}s,
 
-   795	
-   796	/**
-   797	 * apple_cio_tbt_switch_set - Handle a USB4/Thunderbolt cable transition
-   798	 * @sw: USB4/Thunderbolt switch
-   799	 * @data: New cable state and negotiated cable details
-   800	 *
-   801	 * Translate the cable details into the Apple host-router representation and
-   802	 * synchronously power ACIO up or down. The Type-C PD driver must configure
-   803	 * the PHY before an active transition and must request the inactive state
-   804	 * before shutting the PHY down.
-   805	 *
-   806	 * Return: 0 on success or a negative error code on failure.
-   807	 */
-   808	static int apple_cio_tbt_switch_set(struct typec_thunderbolt_switch_dev *sw,
- > 809					    const struct typec_thunderbolt_switch_data *data)
-   810	{
-   811		struct apple_cio *acio = typec_thunderbolt_switch_get_drvdata(sw);
-   812	
-   813		guard(mutex)(&acio->lock);
-   814	
-   815		dev_dbg(acio->dev, "set cable state: %d\n", data->state);
-   816	
-   817		switch (data->state) {
-   818		case TYPEC_THUNDERBOLT_SWITCH_OFF:
-   819			acio->target_cable_info = 0;
-   820			break;
-   821		case TYPEC_THUNDERBOLT_SWITCH_TBT:
-   822			acio->target_cable_info = TB_VSE_CAP_APPLE_CABLE_INFO_PRESENT;
-   823			acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_TBT2_3;
-   824			if (data->tbt.cable_mode & TBT_CABLE_ACTIVE_PASSIVE) {
-   825				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_ACTIVE_CABLE;
-   826				if (!(data->tbt.cable_mode & TBT_CABLE_LINK_TRAINING))
-   827					acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_BIDIR_LSRX;
-   828			}
-   829			/* bit 16 of the Device Discover Mode VDO is 1 for a legacy TBT2 adapter */
-   830			if (TBT_ADAPTER(data->tbt.device_mode))
-   831				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_LEGACY_ADAPTER;
-   832			if (TBT_CABLE_SPEED(data->tbt.cable_mode) == TBT_CABLE_10_AND_20GBPS)
-   833				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_20_GBPS;
-   834			if (data->orientation == TYPEC_ORIENTATION_REVERSE)
-   835				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_ORIENTATION_REVERSE;
-   836			dev_dbg(acio->dev,
-   837				"TBT cable: cable_mode 0x%x, device_mode 0x%x, enter_vdo 0x%x, orientation %d -> cable info 0x%x\n",
-   838				data->tbt.cable_mode, data->tbt.device_mode,
-   839				data->tbt.enter_vdo, data->orientation,
-   840				acio->target_cable_info);
-   841			break;
-   842		case TYPEC_THUNDERBOLT_SWITCH_USB4:
-   843			acio->target_cable_info = TB_VSE_CAP_APPLE_CABLE_INFO_PRESENT;
-   844			if (FIELD_GET(EUDO_CABLE_TYPE_MASK, data->usb4.eudo) != EUDO_CABLE_TYPE_PASSIVE)
-   845				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_ACTIVE_CABLE;
-   846			if (FIELD_GET(EUDO_CABLE_SPEED_MASK, data->usb4.eudo) == EUDO_CABLE_SPEED_USB4_GEN3)
-   847				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_20_GBPS;
-   848			if (data->orientation == TYPEC_ORIENTATION_REVERSE)
-   849				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_ORIENTATION_REVERSE;
-   850			dev_dbg(acio->dev, "USB4 cable: eudo 0x%x, orientation %d -> cable info 0x%x\n",
-   851				data->usb4.eudo, data->orientation, acio->target_cable_info);
-   852			break;
-   853		}
-   854	
-   855		if (acio->target_cable_info == acio->current_cable_info)
-   856			return 0;
-   857	
-   858		/*
-   859		 * Transitions between different cables without a shutdown inbetween are invalid and can
-   860		 * only happen when there's a bug inside the Type-C PD driver. If we tried such a
-   861		 * transition, ACIO would crash and then trigger some watchdog that would reset the entire
-   862		 * SoC a few seconds later. Shutting down instead only makes the connected device not work
-   863		 * but we should be able to recover once the next cable is plugged in.
-   864		 */
-   865		if (acio->current_cable_info && acio->target_cable_info) {
-   866			dev_err(acio->dev,
-   867				"Invalid cable transition from 0x%x to 0x%x, shutting down instead\n",
-   868				acio->current_cable_info, acio->target_cable_info);
-   869			acio->target_cable_info = 0;
-   870		}
-   871	
-   872		/*
-   873		 * Bring up or power down the ACIO complex
-   874		 * current_cable_info will be updated in the start/stop functions
-   875		 */
-   876		if (acio->target_cable_info)
-   877			return apple_cio_start(acio);
-   878	
-   879		apple_cio_stop(acio);
-   880		return 0;
-   881	}
-   882	
+                        Geert
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
