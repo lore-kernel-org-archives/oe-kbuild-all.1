@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726002;
-	b=ENgPDGw0qvFVx3Vm/3ZR/lIDysisTYHBHliuIbUxyg8Xl/LiLXua9EI3bvvZSuiTqQNL
-	 Uae4/fJHnVxTOAtPa30LiPv7L0seM8nWjeRufT1l1IW+5L6gwMmaMs1PN5IED1klDh/LU
-	 PAUq+aoh0cPWszdLnX1Hc6ZH2ffyYc+3vw+6QkEUg22tb/Eege1/tqDqmTr/qux8Bv0nR
-	 3wF7i+oo3d/W+hqZi5ZekBlYmEBmFpm7IQnxNkoCc1USy6L1WjB43ElKZnaO0+ojoSZwg
-	 to0+i4Ym+admGovEtr0Vq8viscYq1vS1wooUDPDyhlRjW9sWxVZHAxCu+WcB5HJlBrg==
+	t=1796726003;
+	b=N1BE7huGWillzofvkL2dyQlQkfXx4KS/VW9NWafQAzbTiQhgmAeyBI3KJtrmsfqrwmrb
+	 uxA6A+XUlFDnj68zthDOOy/XYIdmZ5wTzNkckVgLKo+WdKFieD76zW1pcCKB+tmgyn5Nn
+	 gPvdszc1g+J1cy4tApbH4Lv5S72s7uhsEdM8ugnJObmDp4p38HZzUC8t9woBlZXhcTWYJ
+	 2E22WuKkTcv/V4CJmgLEd/KevVOk99Eyu2s5Eo0yRUGwR/albgqzPdWiVDh41R4FKvWf9
+	 TSXWzNC9XHvs2sSXxIcXfAeO99qEGFvwwLPbaRFbXBl4Zr5S4q1/2OiwsRCONTeq0Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726003;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=V+tE/AYnt0gPIo9w4oe+i/zC/IsNBhmQaiZfe78FOiA=;
-	b=YHuB6Z5M56RhZHouOg1KV8hV+5ybCm/InRvTmmG97Sfvxib3JtuT3TUkZKKXrMJG6bGJ
-	 qSg8kTywFgvZwjheIfHz2HJGXGLXap8akfa/a+w30nV2XqC7/+Xpn+SBpJEj0GZovGisr
-	 pAY3Ja7pFdk6BZnsvOlsmD9rXMhEbVrdDSEDXYymw5DiZ9HZohAFLvWryWAh218+9bwS3
-	 ibWAO3BTWbE7avQNAwjNj+dGUx6DkfDi/aU8m/6b3GVh35E4R4Q3BgV2JR51l6dX4qQ8H
-	 hV0QBbzK67sWt3FZQAlUKMVeBl+WieaDCyBkEl2cyQUKdqD6w02QR9avqx6+t3og41w==
+	bh=5YVup9Y+uFTNmeWOG2u1N1otBMy25nkHB46YwJgXoOE=;
+	b=C7zbltrXp0bFTt5E9LzBE4jmIB1YAHUc4en1swES3qb8nnzJSaTUSY5wcaRYc+OcRBCW
+	 fLbhWcSYbURoTKxKB8Cc9cDa13QoBkxq02bj/ekifXlQaIxr/iQFE49UnXyEHLoGBSy/j
+	 FTI13ArKtTjMGsZYVx7oP7EnM6Q0Q9O1DRbjpznKMUzdpItrEsdweI0AP5ul24oKuflIo
+	 qq4+kOI2CNUn1bVv9sNyVGwqpGZBLpqAQvde+YD5kd4TGWE1UvYK95edUWRY3Fo5bqAQM
+	 +kB6cSfPgUwk2IkXIXUtY9oU5/cdcoC2DUehONAvzE9xCWSDAi58HJshi6zLU9fg2QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QfF6mNF4;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="BeYNTX/r";
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2615606A338;
-	Tue,  8 Dec 2026 10:33:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2615606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D37606A33B
+	for <oe-kbuild-all@lists.linux.dev>; Tue,  8 Dec 2026 10:33:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47D37606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QfF6mNF4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BeYNTX/r
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796726002; x=1828262002;
+  t=1796726003; x=1828262003;
   h=date:from:to:cc:subject:message-id;
-  bh=V+tE/AYnt0gPIo9w4oe+i/zC/IsNBhmQaiZfe78FOiA=;
-  b=QfF6mNF45sHTVQUrCN+YNkjagTmbnGJHgwd8Bj/nVFcyYSNvR2WHN6WE
-   /99zdfMKb7S57P92kZwjzpkoTLQX4QnZgynpO1lxNv4UhBihIQdxORUv/
-   NF5ESirh+lngu1wcy3Fxe3g83JxHkN8Tv3YwIcTOIpaxJL3KCr5VCpbme
-   cSKx6eb3AGc+OU96urYw1cY+e3s3VG/naVo6FoI+5oeyOQr9PYUPelHuK
-   GeuwSfKfls9ORCfiLA7gxIMZFYGqrl1IhzoVQIZdATgIMM+HhL7RnzW3f
-   Z2hsN9uWG05wwSh9kSf79B71HooAmIv203taDW456O7jspy5UlFYuXuMj
-   A==;
-X-CSE-ConnectionGUID: nF7fvp5ITQiAmAn8GHrMRg==
-X-CSE-MsgGUID: yXl6HejnTVueWvPEvtJVog==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5552156"
+  bh=5YVup9Y+uFTNmeWOG2u1N1otBMy25nkHB46YwJgXoOE=;
+  b=BeYNTX/roqt8BHsd22ZN1VnPA3kOwHylWB3jx4kgicznIXhyoJT4cFWD
+   laW3KA+HyC08+cts/oOv+JLSaucs6HTIx8L7XwuMivPwL+vimYRtFT5HQ
+   bUkdbrsJ9JXqUwseT4m7v2yJKbbHlsKsOapVIJRSOlxCRSNsMW0/4hV4K
+   1sz0f9qzwTskoWFH9GrtjxcyTLV/szBV92YgHIIbbl5RmTXTVR+jfwvQM
+   S+DwGx1WXwV6sO3CEWGVx+PskE5m2LRY9zuxCK3uP+q/mjNvAZxQKXSxW
+   ltR2/6EVcueP8tOtBSAxvPAN13bMsxpK53JnGRxfCtq8JrOCSrBqY+Uqc
+   Q==;
+X-CSE-ConnectionGUID: zqpUpqo/TIak/EVLpX5NAQ==
+X-CSE-MsgGUID: bDGzz0w9QVOGpG800FgrXQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5673599"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5552156"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 02:33:21 -0800
-X-CSE-ConnectionGUID: G/5aSg7ORLC7lFfgwVvxqA==
-X-CSE-MsgGUID: jrA5W+liROOLh91mLRU4SA==
+   d="scan'208";a="5673599"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 02:33:22 -0800
+X-CSE-ConnectionGUID: gwm7yXmURwiOqXkCQH7yfw==
+X-CSE-MsgGUID: eMhgyXLpTzSNtFc3KuKpYw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15070146"
+   d="scan'208";a="16910159"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 08 Dec 2026 02:33:20 -0800
+  by fmviesa013.fm.intel.com with ESMTP; 08 Dec 2026 02:33:20 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xasVZ-000000005rE-3H4F;
+	id 1xasVZ-000000005rC-35vv;
 	Tue, 08 Dec 2026 10:33:17 +0000
-Date: Tue, 08 Dec 2026 11:33:12 +0100
+Date: Tue, 08 Dec 2026 11:33:14 +0100
 From: kernel test robot <lkp@intel.com>
-To: Dinh Nguyen <dinguyen@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
-Subject: [dinguyen:agilex5_edac_v5 2/3]
- drivers/edac/altera_edac.h:423:1: error: version control conflict marker in
- file
-Message-ID: <20261208112405.H4ULEULQ-lkp@intel.com>
+To: Sven Peter <sven@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Janne Grunau <j@jannau.net>
+Subject: [asahilinux:bits/270-thunderbolt 17/18]
+ drivers/thunderbolt/apple.c:809:50: warning: 'struct
+ typec_thunderbolt_switch_data' declared inside parameter list will not be
+ visible outside of this definition or declaration
+Message-ID: <20261208113205.Ogjl2HAg-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,99 +82,422 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/dinguyen/linux.git agilex5_edac_v5
-head:   7b0e8d2ca20a5c8b5a4130661d3aabfa9cfde2f5
-commit: 7042edd390d4a135825104749745da8decff8027 [2/3] EDAC/altera: Add support for Agilex5 ECC manager
-config: arm64-randconfig-2004-20261208 (https://download.01.org/0day-ci/archive/20261208/20261208112405.H4ULEULQ-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ab706b50e254becdbaeecc3eda55d472ebc7bf39)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208112405.H4ULEULQ-lkp@intel.com/reproduce)
+tree:   https://github.com/AsahiLinux/linux bits/270-thunderbolt
+head:   ca075c627e0fa830154fa90215f561cb783a165d
+commit: d02d44ad183351c9c8fea9f10e98bfa870b48787 [17/18] thunderbolt: Add Apple Silicon support
+config: sparc-allyesconfig (https://download.01.org/0day-ci/archive/20261208/20261208113205.Ogjl2HAg-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208113205.Ogjl2HAg-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261208112405.H4ULEULQ-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208113205.Ogjl2HAg-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
-   In file included from drivers/edac/altera_edac.c:30:
->> drivers/edac/altera_edac.h:423:1: error: version control conflict marker in file
-     423 | <<<<<<< HEAD
-         | ^
->> drivers/edac/altera_edac.c:2141:9: error: no member named 'agilex5_irqs' in 'struct altr_arria10_edac'
-    2141 |                 edac->agilex5_irqs[i] = irq;
-         |                 ~~~~  ^
->> drivers/edac/altera_edac.c:2188:12: error: no member named 'flag' in 'struct altr_arria10_edac'
-    2188 |         if (edac->flag == SOCFPGA_AGILEX5) {
-         |             ~~~~  ^
->> drivers/edac/altera_edac.c:2188:20: error: use of undeclared identifier 'SOCFPGA_AGILEX5'
-    2188 |         if (edac->flag == SOCFPGA_AGILEX5) {
-         |                           ^~~~~~~~~~~~~~~
-   drivers/edac/altera_edac.c:2195:24: error: no member named 'agilex5_irqs' in 'struct altr_arria10_edac'
-    2195 |                 edac->sb_irq = edac->agilex5_irqs[ALTR_AGILEX5_IRQ_GLOBAL_SBE];
-         |                                ~~~~  ^
-   drivers/edac/altera_edac.c:2236:19: error: no member named 'flag' in 'struct altr_arria10_edac'
-    2236 |         } else if (edac->flag == SOCFPGA_A10) {
-         |                    ~~~~  ^
-   drivers/edac/altera_edac.c:2243:19: error: no member named 'flag' in 'struct altr_arria10_edac'
-    2243 |         } else if (edac->flag == SOCFPGA_AGILEX5) {
-         |                    ~~~~  ^
-   drivers/edac/altera_edac.c:2243:27: error: use of undeclared identifier 'SOCFPGA_AGILEX5'
-    2243 |         } else if (edac->flag == SOCFPGA_AGILEX5) {
-         |                                  ^~~~~~~~~~~~~~~
-   drivers/edac/altera_edac.c:2244:24: error: no member named 'agilex5_irqs' in 'struct altr_arria10_edac'
-    2244 |                 edac->db_irq = edac->agilex5_irqs[ALTR_AGILEX5_IRQ_GLOBAL_DBE];
-         |                                ~~~~  ^
-   drivers/edac/altera_edac.c:2274:20: error: use of undeclared identifier 'SOCFPGA_AGILEX5'
-    2274 |           .data = (void *)SOCFPGA_AGILEX5 },
-         |                           ^~~~~~~~~~~~~~~
->> drivers/edac/altera_edac.c:2277:1: error: definition of variable with array type needs an explicit size or an initializer
-    2277 | MODULE_DEVICE_TABLE(of, altr_edac_a10_of_match);
-         | ^
-   include/linux/module.h:256:21: note: expanded from macro 'MODULE_DEVICE_TABLE'
-     256 | static typeof(name) __mod_device_table(type, name)                      \
-         |                     ^
-   include/linux/module.h:247:2: note: expanded from macro '__mod_device_table'
-     247 |         __PASTE(__mod_device_table__,   \
-         |         ^
-   include/linux/compiler_types.h:16:23: note: expanded from macro '__PASTE'
-      16 | #define __PASTE(a, b) ___PASTE(a, b)
-         |                       ^
-   include/linux/compiler_types.h:15:24: note: expanded from macro '___PASTE'
-      15 | #define ___PASTE(a, b) a##b
-         |                        ^
-   <scratch space>:210:1: note: expanded from here
-     210 | __mod_device_table__kmod_altera_edac__of__altr_edac_a10_of_match
-         | ^
-   11 errors generated.
+>> drivers/thunderbolt/apple.c:809:50: warning: 'struct typec_thunderbolt_switch_data' declared inside parameter list will not be visible outside of this definition or declaration
+     809 |                                     const struct typec_thunderbolt_switch_data *data)
+         |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/thunderbolt/apple.c: In function 'apple_cio_tbt_switch_set':
+   drivers/thunderbolt/apple.c:811:34: error: implicit declaration of function 'typec_thunderbolt_switch_get_drvdata'; did you mean 'typec_switch_get_drvdata'? [-Wimplicit-function-declaration]
+     811 |         struct apple_cio *acio = typec_thunderbolt_switch_get_drvdata(sw);
+         |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         |                                  typec_switch_get_drvdata
+   drivers/thunderbolt/apple.c:811:34: error: initialization of 'struct apple_cio *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+   In file included from include/linux/printk.h:620,
+                    from include/asm-generic/bug.h:31,
+                    from arch/sparc/include/asm/bug.h:25,
+                    from include/linux/bug.h:5,
+                    from include/linux/thread_info.h:13,
+                    from include/asm-generic/preempt.h:5,
+                    from ./arch/sparc/include/generated/asm/preempt.h:1,
+                    from include/linux/preempt.h:107,
+                    from include/linux/spinlock.h:56,
+                    from include/linux/swait.h:7,
+                    from include/linux/completion.h:12,
+                    from drivers/thunderbolt/apple.c:81:
+   drivers/thunderbolt/apple.c:815:57: error: invalid use of undefined type 'const struct typec_thunderbolt_switch_data'
+     815 |         dev_dbg(acio->dev, "set cable state: %d\n", data->state);
+         |                                                         ^~
+   include/linux/dynamic_debug.h:231:29: note: in definition of macro '__dynamic_func_call_cls'
+     231 |                 func(&id, ##__VA_ARGS__);                       \
+         |                             ^~~~~~~~~~~
+   include/linux/dynamic_debug.h:261:9: note: in expansion of macro '_dynamic_func_call_cls'
+     261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+         |         ^~~~~~~~~~~~~~~~~~~~~~
+   include/linux/dynamic_debug.h:284:9: note: in expansion of macro '_dynamic_func_call'
+     284 |         _dynamic_func_call(fmt, __dynamic_dev_dbg,              \
+         |         ^~~~~~~~~~~~~~~~~~
+   include/linux/dev_printk.h:165:9: note: in expansion of macro 'dynamic_dev_dbg'
+     165 |         dynamic_dev_dbg(dev, dev_fmt(fmt), ##__VA_ARGS__)
+         |         ^~~~~~~~~~~~~~~
+   drivers/thunderbolt/apple.c:815:9: note: in expansion of macro 'dev_dbg'
+     815 |         dev_dbg(acio->dev, "set cable state: %d\n", data->state);
+         |         ^~~~~~~
+   drivers/thunderbolt/apple.c:817:21: error: invalid use of undefined type 'const struct typec_thunderbolt_switch_data'
+     817 |         switch (data->state) {
+         |                     ^~
+   drivers/thunderbolt/apple.c:818:14: error: 'TYPEC_THUNDERBOLT_SWITCH_OFF' undeclared (first use in this function)
+     818 |         case TYPEC_THUNDERBOLT_SWITCH_OFF:
+         |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/thunderbolt/apple.c:818:14: note: each undeclared identifier is reported only once for each function it appears in
+   drivers/thunderbolt/apple.c:821:14: error: 'TYPEC_THUNDERBOLT_SWITCH_TBT' undeclared (first use in this function)
+     821 |         case TYPEC_THUNDERBOLT_SWITCH_TBT:
+         |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/thunderbolt/apple.c:824:25: error: invalid use of undefined type 'const struct typec_thunderbolt_switch_data'
+     824 |                 if (data->tbt.cable_mode & TBT_CABLE_ACTIVE_PASSIVE) {
+         |                         ^~
+   drivers/thunderbolt/apple.c:826:35: error: invalid use of undefined type 'const struct typec_thunderbolt_switch_data'
+     826 |                         if (!(data->tbt.cable_mode & TBT_CABLE_LINK_TRAINING))
+         |                                   ^~
+   In file included from <command-line>:
+   drivers/thunderbolt/apple.c:830:37: error: invalid use of undefined type 'const struct typec_thunderbolt_switch_data'
+     830 |                 if (TBT_ADAPTER(data->tbt.device_mode))
+         |                                     ^~
+   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
+     682 |                 if (!(condition))                                       \
+         |                       ^~~~~~~~~
+   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+         |         ^~~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+         |                                     ^~~~~~~~~~~~~~~~~~
+   include/linux/bitfield.h:79:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
+      79 |         BUILD_BUG_ON_MSG(__bf_cast_unsigned(mask, mask) >               \
+         |         ^~~~~~~~~~~~~~~~
+   include/linux/bitfield.h:63:43: note: in expansion of macro '__unsigned_scalar_typeof'
+      63 | #define __bf_cast_unsigned(type, x)     ((__unsigned_scalar_typeof(type))(x))
+         |                                           ^~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/bitfield.h:80:26: note: in expansion of macro '__bf_cast_unsigned'
+      80 |                          __bf_cast_unsigned(reg, ~0ull),                \
+         |                          ^~~~~~~~~~~~~~~~~~
+   include/linux/bitfield.h:177:17: note: in expansion of macro '__BF_FIELD_CHECK_REG'
+     177 |                 __BF_FIELD_CHECK_REG(_mask, _reg, "FIELD_GET: ");       \
+         |                 ^~~~~~~~~~~~~~~~~~~~
+   include/linux/usb/typec_tbt.h:29:41: note: in expansion of macro 'FIELD_GET'
+      29 | #define TBT_ADAPTER(_vdo_)              FIELD_GET(BIT(16), _vdo_)
+         |                                         ^~~~~~~~~
+   drivers/thunderbolt/apple.c:830:21: note: in expansion of macro 'TBT_ADAPTER'
+     830 |                 if (TBT_ADAPTER(data->tbt.device_mode))
+         |                     ^~~~~~~~~~~
+   In file included from drivers/thunderbolt/apple.c:80:
+   drivers/thunderbolt/apple.c:830:37: error: invalid use of undefined type 'const struct typec_thunderbolt_switch_data'
+     830 |                 if (TBT_ADAPTER(data->tbt.device_mode))
+         |                                     ^~
+   include/linux/bitfield.h:98:34: note: in definition of macro '__FIELD_GET'
+      98 |                 (typeof(mask))(((reg) & (mask)) >> __bf_shf(mask));     \
+         |                                  ^~~
+   include/linux/usb/typec_tbt.h:29:41: note: in expansion of macro 'FIELD_GET'
+      29 | #define TBT_ADAPTER(_vdo_)              FIELD_GET(BIT(16), _vdo_)
+         |                                         ^~~~~~~~~
+   drivers/thunderbolt/apple.c:830:21: note: in expansion of macro 'TBT_ADAPTER'
+     830 |                 if (TBT_ADAPTER(data->tbt.device_mode))
+         |                     ^~~~~~~~~~~
+   drivers/thunderbolt/apple.c:832:41: error: invalid use of undefined type 'const struct typec_thunderbolt_switch_data'
+     832 |                 if (TBT_CABLE_SPEED(data->tbt.cable_mode) == TBT_CABLE_10_AND_20GBPS)
+--
+   include/linux/bitfield.h:80:26: note: in expansion of macro '__bf_cast_unsigned'
+      80 |                          __bf_cast_unsigned(reg, ~0ull),                \
+         |                          ^~~~~~~~~~~~~~~~~~
+   include/linux/bitfield.h:177:17: note: in expansion of macro '__BF_FIELD_CHECK_REG'
+     177 |                 __BF_FIELD_CHECK_REG(_mask, _reg, "FIELD_GET: ");       \
+         |                 ^~~~~~~~~~~~~~~~~~~~
+   drivers/thunderbolt/apple.c:844:21: note: in expansion of macro 'FIELD_GET'
+     844 |                 if (FIELD_GET(EUDO_CABLE_TYPE_MASK, data->usb4.eudo) != EUDO_CABLE_TYPE_PASSIVE)
+         |                     ^~~~~~~~~
+   drivers/thunderbolt/apple.c:844:57: error: invalid use of undefined type 'const struct typec_thunderbolt_switch_data'
+     844 |                 if (FIELD_GET(EUDO_CABLE_TYPE_MASK, data->usb4.eudo) != EUDO_CABLE_TYPE_PASSIVE)
+         |                                                         ^~
+   include/linux/bitfield.h:98:34: note: in definition of macro '__FIELD_GET'
+      98 |                 (typeof(mask))(((reg) & (mask)) >> __bf_shf(mask));     \
+         |                                  ^~~
+   drivers/thunderbolt/apple.c:844:21: note: in expansion of macro 'FIELD_GET'
+     844 |                 if (FIELD_GET(EUDO_CABLE_TYPE_MASK, data->usb4.eudo) != EUDO_CABLE_TYPE_PASSIVE)
+         |                     ^~~~~~~~~
+   drivers/thunderbolt/apple.c:846:58: error: invalid use of undefined type 'const struct typec_thunderbolt_switch_data'
+     846 |                 if (FIELD_GET(EUDO_CABLE_SPEED_MASK, data->usb4.eudo) == EUDO_CABLE_SPEED_USB4_GEN3)
+         |                                                          ^~
+   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
+     682 |                 if (!(condition))                                       \
+         |                       ^~~~~~~~~
+   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+         |         ^~~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
+      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+         |                                     ^~~~~~~~~~~~~~~~~~
+   include/linux/bitfield.h:79:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
+      79 |         BUILD_BUG_ON_MSG(__bf_cast_unsigned(mask, mask) >               \
+         |         ^~~~~~~~~~~~~~~~
+   include/linux/bitfield.h:63:43: note: in expansion of macro '__unsigned_scalar_typeof'
+      63 | #define __bf_cast_unsigned(type, x)     ((__unsigned_scalar_typeof(type))(x))
+         |                                           ^~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/bitfield.h:80:26: note: in expansion of macro '__bf_cast_unsigned'
+      80 |                          __bf_cast_unsigned(reg, ~0ull),                \
+         |                          ^~~~~~~~~~~~~~~~~~
+   include/linux/bitfield.h:177:17: note: in expansion of macro '__BF_FIELD_CHECK_REG'
+     177 |                 __BF_FIELD_CHECK_REG(_mask, _reg, "FIELD_GET: ");       \
+         |                 ^~~~~~~~~~~~~~~~~~~~
+   drivers/thunderbolt/apple.c:846:21: note: in expansion of macro 'FIELD_GET'
+     846 |                 if (FIELD_GET(EUDO_CABLE_SPEED_MASK, data->usb4.eudo) == EUDO_CABLE_SPEED_USB4_GEN3)
+         |                     ^~~~~~~~~
+   drivers/thunderbolt/apple.c:846:58: error: invalid use of undefined type 'const struct typec_thunderbolt_switch_data'
+     846 |                 if (FIELD_GET(EUDO_CABLE_SPEED_MASK, data->usb4.eudo) == EUDO_CABLE_SPEED_USB4_GEN3)
+         |                                                          ^~
+   include/linux/bitfield.h:98:34: note: in definition of macro '__FIELD_GET'
+      98 |                 (typeof(mask))(((reg) & (mask)) >> __bf_shf(mask));     \
+         |                                  ^~~
+   drivers/thunderbolt/apple.c:846:21: note: in expansion of macro 'FIELD_GET'
+     846 |                 if (FIELD_GET(EUDO_CABLE_SPEED_MASK, data->usb4.eudo) == EUDO_CABLE_SPEED_USB4_GEN3)
+         |                     ^~~~~~~~~
+   drivers/thunderbolt/apple.c:848:25: error: invalid use of undefined type 'const struct typec_thunderbolt_switch_data'
+     848 |                 if (data->orientation == TYPEC_ORIENTATION_REVERSE)
+         |                         ^~
+   drivers/thunderbolt/apple.c:851:29: error: invalid use of undefined type 'const struct typec_thunderbolt_switch_data'
+     851 |                         data->usb4.eudo, data->orientation, acio->target_cable_info);
+         |                             ^~
+   include/linux/dynamic_debug.h:231:29: note: in definition of macro '__dynamic_func_call_cls'
+     231 |                 func(&id, ##__VA_ARGS__);                       \
+         |                             ^~~~~~~~~~~
+   include/linux/dynamic_debug.h:261:9: note: in expansion of macro '_dynamic_func_call_cls'
+     261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+         |         ^~~~~~~~~~~~~~~~~~~~~~
+   include/linux/dynamic_debug.h:284:9: note: in expansion of macro '_dynamic_func_call'
+     284 |         _dynamic_func_call(fmt, __dynamic_dev_dbg,              \
+         |         ^~~~~~~~~~~~~~~~~~
+   include/linux/dev_printk.h:165:9: note: in expansion of macro 'dynamic_dev_dbg'
+     165 |         dynamic_dev_dbg(dev, dev_fmt(fmt), ##__VA_ARGS__)
+         |         ^~~~~~~~~~~~~~~
+   drivers/thunderbolt/apple.c:850:17: note: in expansion of macro 'dev_dbg'
+     850 |                 dev_dbg(acio->dev, "USB4 cable: eudo 0x%x, orientation %d -> cable info 0x%x\n",
+         |                 ^~~~~~~
+   drivers/thunderbolt/apple.c:851:46: error: invalid use of undefined type 'const struct typec_thunderbolt_switch_data'
+     851 |                         data->usb4.eudo, data->orientation, acio->target_cable_info);
+         |                                              ^~
+   include/linux/dynamic_debug.h:231:29: note: in definition of macro '__dynamic_func_call_cls'
+     231 |                 func(&id, ##__VA_ARGS__);                       \
+         |                             ^~~~~~~~~~~
+   include/linux/dynamic_debug.h:261:9: note: in expansion of macro '_dynamic_func_call_cls'
+     261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+         |         ^~~~~~~~~~~~~~~~~~~~~~
+   include/linux/dynamic_debug.h:284:9: note: in expansion of macro '_dynamic_func_call'
+     284 |         _dynamic_func_call(fmt, __dynamic_dev_dbg,              \
+         |         ^~~~~~~~~~~~~~~~~~
+   include/linux/dev_printk.h:165:9: note: in expansion of macro 'dynamic_dev_dbg'
+     165 |         dynamic_dev_dbg(dev, dev_fmt(fmt), ##__VA_ARGS__)
+         |         ^~~~~~~~~~~~~~~
+   drivers/thunderbolt/apple.c:850:17: note: in expansion of macro 'dev_dbg'
+     850 |                 dev_dbg(acio->dev, "USB4 cable: eudo 0x%x, orientation %d -> cable info 0x%x\n",
+         |                 ^~~~~~~
+   drivers/thunderbolt/apple.c: In function 'apple_cio_probe':
+   drivers/thunderbolt/apple.c:946:16: error: variable 'desc' has initializer but incomplete type
+     946 |         struct typec_thunderbolt_switch_desc desc = {
+         |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/thunderbolt/apple.c:947:18: error: 'struct typec_thunderbolt_switch_desc' has no member named 'fwnode'
+     947 |                 .fwnode = pdev->dev.fwnode,
+         |                  ^~~~~~
+>> drivers/thunderbolt/apple.c:947:27: warning: excess elements in struct initializer
+     947 |                 .fwnode = pdev->dev.fwnode,
+         |                           ^~~~
+   drivers/thunderbolt/apple.c:947:27: note: (near initialization for 'desc')
+   drivers/thunderbolt/apple.c:948:18: error: 'struct typec_thunderbolt_switch_desc' has no member named 'set'
+     948 |                 .set = apple_cio_tbt_switch_set,
+         |                  ^~~
+   drivers/thunderbolt/apple.c:948:24: warning: excess elements in struct initializer
+     948 |                 .set = apple_cio_tbt_switch_set,
+         |                        ^~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/thunderbolt/apple.c:948:24: note: (near initialization for 'desc')
+   drivers/thunderbolt/apple.c:949:18: error: 'struct typec_thunderbolt_switch_desc' has no member named 'drvdata'
+     949 |                 .drvdata = acio,
+         |                  ^~~~~~~
+   drivers/thunderbolt/apple.c:949:28: warning: excess elements in struct initializer
+     949 |                 .drvdata = acio,
+         |                            ^~~~
+   drivers/thunderbolt/apple.c:949:28: note: (near initialization for 'desc')
+   drivers/thunderbolt/apple.c:946:46: error: storage size of 'desc' isn't known
+     946 |         struct typec_thunderbolt_switch_desc desc = {
+         |                                              ^~~~
+   drivers/thunderbolt/apple.c:951:28: error: implicit declaration of function 'typec_thunderbolt_switch_register' [-Wimplicit-function-declaration]
+     951 |         acio->tbt_switch = typec_thunderbolt_switch_register(dev, &desc);
+         |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>> drivers/thunderbolt/apple.c:946:46: warning: unused variable 'desc' [-Wunused-variable]
+     946 |         struct typec_thunderbolt_switch_desc desc = {
+         |                                              ^~~~
+   drivers/thunderbolt/apple.c: In function 'apple_cio_remove':
+   drivers/thunderbolt/apple.c:963:9: error: implicit declaration of function 'typec_thunderbolt_switch_unregister'; did you mean 'typec_switch_unregister'? [-Wimplicit-function-declaration]
+     963 |         typec_thunderbolt_switch_unregister(acio->tbt_switch);
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         |         typec_switch_unregister
 
 
-vim +423 drivers/edac/altera_edac.h
+vim +809 drivers/thunderbolt/apple.c
 
-   413	
-   414	struct altr_arria10_edac {
-   415		struct device		*dev;
-   416		struct regmap		*ecc_mgr_map;
-   417		int sb_irq;
-   418		int db_irq;
-   419		struct irq_domain	*domain;
-   420		struct irq_chip		irq_chip;
-   421		struct list_head	a10_ecc_devices;
-   422		struct notifier_block	panic_notifier;
- > 423	<<<<<<< HEAD
-   424	
-   425		enum altr_platform	platform;
-   426	=======
-   427		unsigned long		flag;
-   428	
-   429		/*
-   430		 * Agilex5 ECC manager supports up to 7 named interrupts. Entries
-   431		 * are indexed by the altr_agilex5_irq_idx enum and hold the virtual
-   432		 * IRQ number.
-   433		 */
-   434		u32			agilex5_irqs[ALTR_AGILEX5_NUM_IRQS];
-   435	>>>>>>> fa60d8e393d02 (EDAC/altera: Add support for Agilex5 ECC manager)
-   436	};
-   437	
+   795	
+   796	/**
+   797	 * apple_cio_tbt_switch_set - Handle a USB4/Thunderbolt cable transition
+   798	 * @sw: USB4/Thunderbolt switch
+   799	 * @data: New cable state and negotiated cable details
+   800	 *
+   801	 * Translate the cable details into the Apple host-router representation and
+   802	 * synchronously power ACIO up or down. The Type-C PD driver must configure
+   803	 * the PHY before an active transition and must request the inactive state
+   804	 * before shutting the PHY down.
+   805	 *
+   806	 * Return: 0 on success or a negative error code on failure.
+   807	 */
+   808	static int apple_cio_tbt_switch_set(struct typec_thunderbolt_switch_dev *sw,
+ > 809					    const struct typec_thunderbolt_switch_data *data)
+   810	{
+   811		struct apple_cio *acio = typec_thunderbolt_switch_get_drvdata(sw);
+   812	
+   813		guard(mutex)(&acio->lock);
+   814	
+   815		dev_dbg(acio->dev, "set cable state: %d\n", data->state);
+   816	
+   817		switch (data->state) {
+   818		case TYPEC_THUNDERBOLT_SWITCH_OFF:
+   819			acio->target_cable_info = 0;
+   820			break;
+   821		case TYPEC_THUNDERBOLT_SWITCH_TBT:
+   822			acio->target_cable_info = TB_VSE_CAP_APPLE_CABLE_INFO_PRESENT;
+   823			acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_TBT2_3;
+   824			if (data->tbt.cable_mode & TBT_CABLE_ACTIVE_PASSIVE) {
+   825				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_ACTIVE_CABLE;
+   826				if (!(data->tbt.cable_mode & TBT_CABLE_LINK_TRAINING))
+   827					acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_BIDIR_LSRX;
+   828			}
+   829			/* bit 16 of the Device Discover Mode VDO is 1 for a legacy TBT2 adapter */
+   830			if (TBT_ADAPTER(data->tbt.device_mode))
+   831				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_LEGACY_ADAPTER;
+   832			if (TBT_CABLE_SPEED(data->tbt.cable_mode) == TBT_CABLE_10_AND_20GBPS)
+   833				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_20_GBPS;
+   834			if (data->orientation == TYPEC_ORIENTATION_REVERSE)
+   835				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_ORIENTATION_REVERSE;
+   836			dev_dbg(acio->dev,
+   837				"TBT cable: cable_mode 0x%x, device_mode 0x%x, enter_vdo 0x%x, orientation %d -> cable info 0x%x\n",
+   838				data->tbt.cable_mode, data->tbt.device_mode,
+   839				data->tbt.enter_vdo, data->orientation,
+   840				acio->target_cable_info);
+   841			break;
+   842		case TYPEC_THUNDERBOLT_SWITCH_USB4:
+   843			acio->target_cable_info = TB_VSE_CAP_APPLE_CABLE_INFO_PRESENT;
+   844			if (FIELD_GET(EUDO_CABLE_TYPE_MASK, data->usb4.eudo) != EUDO_CABLE_TYPE_PASSIVE)
+   845				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_ACTIVE_CABLE;
+   846			if (FIELD_GET(EUDO_CABLE_SPEED_MASK, data->usb4.eudo) == EUDO_CABLE_SPEED_USB4_GEN3)
+   847				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_20_GBPS;
+   848			if (data->orientation == TYPEC_ORIENTATION_REVERSE)
+   849				acio->target_cable_info |= TB_VSE_CAP_APPLE_CABLE_INFO_ORIENTATION_REVERSE;
+   850			dev_dbg(acio->dev, "USB4 cable: eudo 0x%x, orientation %d -> cable info 0x%x\n",
+   851				data->usb4.eudo, data->orientation, acio->target_cable_info);
+   852			break;
+   853		}
+   854	
+   855		if (acio->target_cable_info == acio->current_cable_info)
+   856			return 0;
+   857	
+   858		/*
+   859		 * Transitions between different cables without a shutdown inbetween are invalid and can
+   860		 * only happen when there's a bug inside the Type-C PD driver. If we tried such a
+   861		 * transition, ACIO would crash and then trigger some watchdog that would reset the entire
+   862		 * SoC a few seconds later. Shutting down instead only makes the connected device not work
+   863		 * but we should be able to recover once the next cable is plugged in.
+   864		 */
+   865		if (acio->current_cable_info && acio->target_cable_info) {
+   866			dev_err(acio->dev,
+   867				"Invalid cable transition from 0x%x to 0x%x, shutting down instead\n",
+   868				acio->current_cable_info, acio->target_cable_info);
+   869			acio->target_cable_info = 0;
+   870		}
+   871	
+   872		/*
+   873		 * Bring up or power down the ACIO complex
+   874		 * current_cable_info will be updated in the start/stop functions
+   875		 */
+   876		if (acio->target_cable_info)
+   877			return apple_cio_start(acio);
+   878	
+   879		apple_cio_stop(acio);
+   880		return 0;
+   881	}
+   882	
+   883	static int apple_cio_probe(struct platform_device *pdev)
+   884	{
+   885		struct device *dev = &pdev->dev;
+   886		struct apple_cio *acio;
+   887		int ret;
+   888	
+   889		acio = devm_kzalloc(dev, sizeof(*acio), GFP_KERNEL);
+   890		if (!acio)
+   891			return -ENOMEM;
+   892		platform_set_drvdata(pdev, acio);
+   893	
+   894		ret = devm_mutex_init(dev, &acio->lock);
+   895		if (ret)
+   896			return ret;
+   897		init_completion(&acio->nhi_boot_completion);
+   898		acio->dev = &pdev->dev;
+   899		acio->np = dev->of_node;
+   900	
+   901		acio->sram_res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "sram");
+   902		if (!acio->sram_res)
+   903			return dev_err_probe(dev, -EIO, "Failed to get SRAM resource\n");
+   904		acio->sram_base = devm_ioremap_resource(dev, acio->sram_res);
+   905		if (IS_ERR(acio->sram_base))
+   906			return dev_err_probe(dev, PTR_ERR(acio->sram_base), "Failed to map SRAM\n");
+   907	
+   908		acio->rc_res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "rc");
+   909		acio->rc_base = devm_ioremap_resource(&pdev->dev, acio->rc_res);
+   910		if (IS_ERR(acio->rc_base))
+   911			return dev_err_probe(dev, PTR_ERR(acio->rc_base), "Unable to map rc regs\n");
+   912		acio->rc_tunable =
+   913			devm_apple_tunable_parse(dev, acio->np, "apple,tunable-rc", acio->rc_res);
+   914		if (IS_ERR(acio->rc_tunable))
+   915			return dev_err_probe(dev, PTR_ERR(acio->rc_tunable), "Unable to load rc tunable\n");
+   916	
+   917		acio->reset = devm_reset_control_get_exclusive(dev, NULL);
+   918		if (IS_ERR(acio->reset))
+   919			return dev_err_probe(dev, PTR_ERR(acio->reset), "Unable to get CIO reset\n");
+   920	
+   921		/*
+   922		 * If there is only a single domain listed in the device tree the platform driver
+   923		 * framework will already attach it. Thus, if we find an already attached domain
+   924		 * here something's wrong in the device tree because we expect at least three separate
+   925		 * domains that we have to control manually.
+   926		 */
+   927		if (dev->pm_domain) {
+   928			dev_err(dev, "PM domain already attached, check if the DT lists three domains\n");
+   929			return -EINVAL;
+   930		}
+   931	
+   932		/*
+   933		 * Find and attach the PM domains but don't power them on yet since we must only
+   934		 * do that after the PHY has already been configured into USB4/Thunderbolt mode.
+   935		 */
+   936		struct dev_pm_domain_attach_data pd_data = {
+   937			.pd_flags = PD_FLAG_NO_DEV_LINK,
+   938		};
+   939		ret = devm_pm_domain_attach_list(dev, &pd_data, &acio->pd_list);
+   940		if (ret < 0)
+   941			return dev_err_probe(dev, ret, "Unable to attach PM domains\n");
+   942		else if (ret < 3)
+   943			return dev_err_probe(dev, -EINVAL, "Not enough PM domains\n");
+   944	
+   945		/* And finally register the OOB notification for Thunderbolt/USB4 cables */
+ > 946		struct typec_thunderbolt_switch_desc desc = {
+ > 947			.fwnode = pdev->dev.fwnode,
+   948			.set = apple_cio_tbt_switch_set,
+ > 949			.drvdata = acio,
+   950		};
+   951		acio->tbt_switch = typec_thunderbolt_switch_register(dev, &desc);
+   952		if (IS_ERR(acio->tbt_switch))
+   953			return dev_err_probe(dev, PTR_ERR(acio->tbt_switch),
+   954					     "Unable to register thunderbolt switch\n");
+   955	
+   956		return 0;
+   957	}
+   958	
 
 -- 
 0-DAY CI Kernel Test Service
