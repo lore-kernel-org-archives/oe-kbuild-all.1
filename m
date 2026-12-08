@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684824;
-	b=i+bDetpv2xpJXIXNlHyoqTpF0gTjeZxHp85df74D91vMby8235MohVEe6tUxXJIubYUI
-	 fNfW5z301Rw8DjonhNqrJE2YPvlrfR4zcubuPetP8K88Bz76s1h9g9tw+7bHFXjKc7/sC
-	 yjuchzSfO01pFp1wfwPDRkAeinXu6tWADO+izJlhgYaiKqXUWNZhEx7PUm5tVLsxmSSO0
-	 I1ZBFGmk4AbqrZ3gJeRg82htdXfdThy/wWWtffJ8hA6e69SG8c6NxJcWmW7wE1YOFv89F
-	 AhBNDculqxX6DCk9YuKu0l/mqaUzf7MbqVF6NTL2Cpn9xSNSMEohI9jC1QfOrbe5CwQ==
+	t=1796689085;
+	b=MVnOB3klriDb/+EOL04KZ/3bfGcqETwyOFXb2pC5aZNiyrwyMgvUuB/05UgZvqXAwK8l
+	 EOv6/ngJivlTdTE9Xp6RKj/7Ay3WzNJT5Swovs5mfuze0G9HhDregEwCyIfvHKDKDIDZN
+	 oinjb4qZuR1Y11s/ky2uAu4Zsfv+I4RhDBQ2vFLvtywV73ZMZqB8Ubdg75JsceAZmermd
+	 Uu3irlFIubLYWsY5U+9d/LYO9yqAhNzrWOC48IX4Bbqcc6VcYK1OQCNeCg0D/kMiNr+gV
+	 vB43zQeLQMNlAyG7Fj0bqVU9FodMutf9XVnvf12ka73DKabhhcEY4ITXsK/0q3FvckQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689085;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=eAlF5en/KbS9h0Nfyw97DvEEOi3XCGsH0wXe6kgFZ+A=;
-	b=cFf6r5+T71jvTsSUFbAg283+3DkmDQPnfKAMhRTW26oPXUw6kr0zFXq7Cw1Z7frnMJO0
-	 Qgrru9YrBYcLtUvKKkPOJrzK5u76V4hfNc4NTr065Kl/NJOHkj7jnUV4h+WJPO3KIDfk4
-	 56Qk9yPza0j9aFqfmAuxPDT2AOhCQalse0IdLg544kZHtATDoN9ZHx+TCyYCUchiinMdN
-	 jiGuxxsk9kncOBTvWozNV4GrHQoEzSKn9wNPqsl4uVNGs/l/Z5apcnA5zc4Ffp2/YS4xB
-	 V/ZmpWVPzwdNy/H2GR4LyfOfgEZrS4GDS3iWkgj/hQdPixdY1zafUmblH2fD2Wm00hw==
+	bh=PegGUv3+QNiRJdHdL2+3horSe5J88ujy1Z59kSui+I4=;
+	b=grjYThofGQf6/oltrH3+tuKAuGDHU1N42AtZXBIwiQ7omGG17ayt8rELhfYqFVdXTsi+
+	 uaoglN7PMekZWs0A4tDxqaoPAgiLfzeDBLVEaIKHmtxr8py1eCU/fRaptcpbOKqCUt1iU
+	 RuirW9yf6oKXmWsuxHm0JTmggjM6HgAERs7DZSlj5I3nRf8H15oNjo+QS6bRlTELHOjPb
+	 p4TlCaBYiYZWwVhMTegDFoOCGXevvouqMTT9GZi3gKy+DG73hnRKc9NAfKb8a/lmK5ttS
+	 6oQGSADEJYK/qyqN7VwdePNUswjuJf16zwjN/sXsdRKW7uZRlXkzGDCM2brRxv/UEug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BimoLOrT;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dPfx5qD3;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAFDA606A32D
-	for <oe-kbuild-all@lists.linux.dev>; Mon,  7 Dec 2026 23:07:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAFDA606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF76606A31D;
+	Tue,  8 Dec 2026 00:18:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF76606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BimoLOrT
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dPfx5qD3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796684821; x=1828220821;
+  t=1796689084; x=1828225084;
   h=date:from:to:cc:subject:message-id;
-  bh=eAlF5en/KbS9h0Nfyw97DvEEOi3XCGsH0wXe6kgFZ+A=;
-  b=BimoLOrTClHPKwK2PYTtxfvuusINwdDMCU/pbzqWNLpwV2sY/FLcWg+k
-   CNo8HHP8PdOSG1X9xQqRClZoaTaAtM1pXymJh9NYhrC0ezF8aP3wM1cka
-   UlUgTcWDWAAzf7uPr0jbMh0BLguPqShFA1pOap4CA0lXyw2mmC3N5wUMN
-   JEQoO7LUQf/2w2DCMbTPd30Jtvq8QfcTIi1ca65OTVSsGS+AFJrFxulga
-   y7X9dz0PtKOyN1w/J+TfAcBRLjt/uzpBmhU/8ASEgUp/oUrMn+MYMzePy
-   wBFgY6qaxe2d1T5YLIDVQPYPHUL0pklyVI7Ut2G5fytG7TXJHAHtkuAp0
-   g==;
-X-CSE-ConnectionGUID: mPv6Tyy4RzGSIEvdX/thbg==
-X-CSE-MsgGUID: xPHBUELyQbCCANvyhh0hVw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5592364"
+  bh=PegGUv3+QNiRJdHdL2+3horSe5J88ujy1Z59kSui+I4=;
+  b=dPfx5qD3QY+5TWOiDTFuvc6ijqWt9FY6k57msmUiMWTi/kBhHvgQF6j6
+   vUKvv66oYORca/KyMieFO+6lgEowCVZl+hYl/+Og3zP/LJSVFOmsjYZdT
+   AZzwe64Z0YWra7G3xHZA1SH7l6kO0i5IQqVDC5OAwSpCEftl8UREboGKQ
+   XfSf785sizKdYi79o7rTYG2kKSsLvIbEehmvliewVWVB590rjMcyNhupB
+   ZH6UTQ6/TuFKjmsk994HyRh6EeVoC6lAHlHHHulND6FwFF4a/CQfVEW5R
+   xGsWXQboUzui3JqtSRX/op17cHboXAXrTZJnmtjwxbJXmO+oDGz3thb1y
+   Q==;
+X-CSE-ConnectionGUID: EWH8drUnT/+0rAhQyxpi5g==
+X-CSE-MsgGUID: a/mtI+LyRn2wprFdzd2J3Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5533591"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5592364"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:07:00 -0800
-X-CSE-ConnectionGUID: xkf+tebwSZKFf7C22QoJkw==
-X-CSE-MsgGUID: l2vVU6xSSO2vfYx3c+HDQw==
+   d="scan'208";a="5533591"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:18:04 -0800
+X-CSE-ConnectionGUID: Y8GsdYMUSxidqErlIgtBUA==
+X-CSE-MsgGUID: L7HxGgU2TXyfPQEKqOe6Ow==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14837108"
+   d="scan'208";a="14710971"
 Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 07 Dec 2026 15:06:59 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 07 Dec 2026 16:18:02 -0800
 Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xahnM-000000005fm-39Xr;
-	Mon, 07 Dec 2026 23:06:56 +0000
-Date: Tue, 08 Dec 2026 00:06:40 +0100
+	id 1xaiu8-000000005iO-0Pjz;
+	Tue, 08 Dec 2026 00:18:00 +0000
+Date: Tue, 08 Dec 2026 01:17:20 +0100
 From: kernel test robot <lkp@intel.com>
-To: Raju Rangoju <Raju.Rangoju@amd.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jakub Kicinski <kuba@kernel.org>
-Subject: arch/powerpc/boot/decompress.c:132: undefined reference to
- `__decompress'
-Message-ID: <20261208000119.QP9k1EBf-lkp@intel.com>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>
+Subject: ld.lld: error: undefined symbol: sysfb_primary_display
+Message-ID: <20261208010823.4MPa9ACr-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,75 +80,37 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-Hi Raju,
+Hi Thomas,
 
-First bad commit (maybe != root cause):
+FYI, the error/warning still remains.
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   36727e33dc6a7655d52370afb22696a0b418d70c
-commit: ee9241524b4682a34ed4b66d8c68c33304810b93 amd-xgbe: do not select NET_SELFTESTS when INET is disabled
-date:   10 months ago
-config: powerpc-randconfig-r2302-20261206 (https://download.01.org/0day-ci/archive/20261208/20261208000119.QP9k1EBf-lkp@intel.com/config)
-compiler: powerpc-linux-gcc (GCC) 8.5.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208000119.QP9k1EBf-lkp@intel.com/reproduce)
+commit: c5a8f13f1e476c90f4bc184a58751d3e7ff88f2b efi: Support EDID information
+date:   12 months ago
+config: loongarch-randconfig-2000-20261207 (https://download.01.org/0day-ci/archive/20261208/20261208010823.4MPa9ACr-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 41615e87e7aabd6a85e3cb2f1bbfaced36e0f9fb)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208010823.4MPa9ACr-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: ee9241524b46 ("amd-xgbe: do not select NET_SELFTESTS when INET is disabled")
+| Fixes: c5a8f13f1e47 ("efi: Support EDID information")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261208000119.QP9k1EBf-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208010823.4MPa9ACr-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   powerpc-linux-ld: arch/powerpc/boot/wrapper.a(decompress.o): in function `partial_decompress':
->> arch/powerpc/boot/decompress.c:132: undefined reference to `__decompress'
+>> ld.lld: error: undefined symbol: sysfb_primary_display
+   >>> referenced by fbmon.c:1508 (drivers/video/fbdev/core/fbmon.c:1508)
+   >>>               drivers/video/fbdev/core/fbmon.o:(fb_firmware_edid) in archive vmlinux.a
+   >>> referenced by fbmon.c:1508 (drivers/video/fbdev/core/fbmon.c:1508)
+   >>>               drivers/video/fbdev/core/fbmon.o:(fb_firmware_edid) in archive vmlinux.a
 
-
-vim +132 arch/powerpc/boot/decompress.c
-
-1b7898ee276b39 Oliver O'Halloran 2016-09-22   97  
-1b7898ee276b39 Oliver O'Halloran 2016-09-22   98  /**
-1b7898ee276b39 Oliver O'Halloran 2016-09-22   99   * partial_decompress - decompresses part or all of a compressed buffer
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  100   * @inbuf:       input buffer
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  101   * @input_size:  length of the input buffer
-930a77c3ad79c3 Zhang Jianhua     2021-05-10  102   * @outbuf:      output buffer
-930a77c3ad79c3 Zhang Jianhua     2021-05-10  103   * @output_size: length of the output buffer
-6efc2f1a64ef62 Yang Li           2024-04-08  104   * @_skip:       number of output bytes to ignore
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  105   *
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  106   * This function takes compressed data from inbuf, decompresses and write it to
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  107   * outbuf. Once output_size bytes are written to the output buffer, or the
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  108   * stream is exhausted the function will return the number of bytes that were
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  109   * decompressed. Otherwise it will return whatever error code the decompressor
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  110   * reported (NB: This is specific to each decompressor type).
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  111   *
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  112   * The skip functionality is mainly there so the program and discover
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  113   * the size of the compressed image so that it can ask firmware (if present)
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  114   * for an appropriately sized buffer.
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  115   */
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  116  long partial_decompress(void *inbuf, unsigned long input_size,
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  117  	void *outbuf, unsigned long output_size, unsigned long _skip)
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  118  {
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  119  	int ret;
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  120  
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  121  	/*
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  122  	 * The skipped bytes needs to be included in the size of data we want
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  123  	 * to decompress.
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  124  	 */
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  125  	output_size += _skip;
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  126  
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  127  	decompressed_bytes = 0;
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  128  	output_buffer = outbuf;
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  129  	limit = output_size;
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  130  	skip = _skip;
-1b7898ee276b39 Oliver O'Halloran 2016-09-22  131  
-1b7898ee276b39 Oliver O'Halloran 2016-09-22 @132  	ret = __decompress(inbuf, input_size, NULL, flush, outbuf,
-
-:::::: The code at line 132 was first introduced by commit
-:::::: 1b7898ee276b39e54d870dc4ef3374f663d0b426 powerpc/boot: Use the pre-boot decompression API
-
-:::::: TO: Oliver O'Halloran <oohall@gmail.com>
-:::::: CC: Michael Ellerman <mpe@ellerman.id.au>
+Kconfig warnings: (for reference only)
+   WARNING: unmet direct dependencies detected for CAN_DEV
+   Depends on [n]: NETDEVICES [=n] && CAN [=y]
+   Selected by [y]:
+   - CAN [=y] && NET [=y]
 
 -- 
 0-DAY CI Kernel Test Service
