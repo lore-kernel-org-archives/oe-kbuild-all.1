@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735594;
-	b=giOG7eHIH/cbEUbIAmvX0iH82+uSMlLb48wW6cREdg7TcutMhJcXgd3MG8Lzok1ovyVw
-	 sKdZ+txy9odfFbj+7EzuzMd4+MMeRvgTqbFfUoK6x+YtsK8DiHfMj8WPvNBkfD/+OKAy0
-	 TdQuA/w2b3RKFzjv8IGoGL7kC3bRGrJbESWRhJQZt8GF0NwXmRMX4SzoqxraGFeHPC5T0
-	 /3UiS/pgkf0iXi/0JLRwd08c2cba82n7FHsAFEOC6kqtJ3Xb0WFPQClVYHsN+Q7rng+QA
-	 L9malWekLMAH+Efw+XCXc5/dqUZ1xIqqnRBn+lFSdj2Y2c73EBazD37roetiQMGMQPg==
+	t=1796735778;
+	b=M6Cu0Kr4INRnPrQPo16zAc0inyyeDtFzMMQp4lNjEltxbsKwJ/x31QWtTMTFWYkLg6Z6
+	 za0Czn4I6/zWdt7P6wrYN2YO02Ug7HRxzV1USYFuASpoV/xdfsxXGU/vPmYljDhgB7iUt
+	 gaJ/EKED7vjED0reX4Qu1+Gd5gYN4Rt4YIvA6IGSpdBHNy8wxC9RSuY8etqzA2u12BTmE
+	 PPwfNvmVxdoCCIQ+LZAmGnPK+WxDzAXUL2BaZqutOId3kQ7Ookl835M38s391OZkBGlVH
+	 dY/gl4GlcdVrpJ4ZLxrDwAq2GerryOwheyQ99CO0pWPBSBeytRPtA2yCTxlrTe3KUdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735778;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=XgOJoHTDiAQvIgTLnKZrM3mcQr4E9J8eHFPHmD9pWSQ=;
-	b=Fyb6Ze9WnyOwBODFQA28j3F7obQLPiZEuAe2cv26HAreX5fpBj+5z//UCf+iiuziaHXS
-	 BVr/XA4N4Z5QfCZRDX8n+4sjsvsBSkQKDiGkO5l69yz1MUT5nHVhpDejMoDSyJslChM3a
-	 6Y+QWOBxrK6X9NCBXxhtdek79D+Eq1OsMdbFQe+B3s7rqDSXCYiwtJpOMZI7EZu+6mYrJ
-	 w93cqOh6JFfi7EpSAdkUh6uJNRPOpXCkuM41uALJOH+KsGDx6aleLisJvBod4BJBmppIg
-	 NBvJ7zbl7NY/elNSkQgUa0NPN1nBR/C8Rg2hVN2jVeJ4mHknPFW5YDPauBl5o/5xosQ==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=uXn5XUZn/8wQBZMUln0insADJjG4V97wGae22CqqTJ4=;
+	b=lFlvVRqzLkMhjWfFvF1n8ZQsJ01LLNKMF+e1IwbeQGQu1PIJ5gJcFA1UJr9Po3RoZlVL
+	 E/12FUi4h8An3N3xre7dwbG2BkInXquk7nRqchZBTKezrOG8dNWLotFQknZt92aiq+8nO
+	 YDDy9v0zaJxXkTiJ/8OKnJS1G/6NB5R92kmEo50O0OPv81ZKq32V77IjALhvlGRZTQkKe
+	 XUcNOEOLVvS/go/nWs9aqhX3rOWHFEwKU+rrMxRRSSAj/uFQk7+33rmc4oJ8g9zW9pcfh
+	 EV4HB9LhwglIbdD6Eha4/+HC1EixfzDCtrhBnpgHYvlkHgpXiO+TwgCdN2EQNx3epdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="lyENIFQ/";
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KHdN0LPq;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED72C606A33A
-	for <oe-kbuild-all@lists.linux.dev>; Tue,  8 Dec 2026 13:13:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED72C606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415EB606A31D
+	for <oe-kbuild-all@lists.linux.dev>; Tue,  8 Dec 2026 13:16:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 415EB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lyENIFQ/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KHdN0LPq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796735593; x=1828271593;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=XgOJoHTDiAQvIgTLnKZrM3mcQr4E9J8eHFPHmD9pWSQ=;
-  b=lyENIFQ/KjAdb0mjhm03CPb9S8TAMOGjqpEk/pQ+E+9d7EdPOpq6F+fu
-   UQDYZB9kICLO/HP1flFL0dQ2qWhcwrLtACBjEjh+rvq43khWA+qa+7uK2
-   vTH8/JyG+1OKSVh0qmFh60pDiZhbgavK5SCAuijXSD+UiirwY2gR/axRJ
-   symt0GNKGEN+M1t7HNriXDDgMTjw7Pmpj0IT87RoNXz+DMNOgJdqNH4VU
-   rSo6RVZVn984zHCkU27s97c7cyFZiU7UDXJpw0qKndgKIes3ee41H7FAU
-   N+cqc5cU71FZR4u45oBiAfgBjQVabuzTSNkRw7quspHv7SiW4zVj+qWiw
-   w==;
-X-CSE-ConnectionGUID: NAlWvSlaTI2eP+XlsackKQ==
-X-CSE-MsgGUID: OK8UNRt9STK381LemYW9NA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5785898"
+  t=1796735779; x=1828271779;
+  h=date:from:to:cc:subject:message-id;
+  bh=uXn5XUZn/8wQBZMUln0insADJjG4V97wGae22CqqTJ4=;
+  b=KHdN0LPqwdGtB/plU3tVpQXGkDXbxfNLjuUpHVMBrJcpIxJRBRgaI1GB
+   4ZMgs6TEsoTiyhi8phY/VRPrH+RqC4whNZBw8Za0ASn7NCPBqDXZteL2L
+   zn7BYHBMTnMT4repmVdzuvlriM6mXgtBDnnc1TW30cObLeFJapAztzUng
+   MfxwFGCqiUznTggzAFbTmRvbORKmplxkUWUK8iDza0OljRqPAxe6U4zCH
+   TyudHpxObHcc+KU3CTNw2i0W6agba5FxKI5rGMNtruPtB4RV8XTA9mMVP
+   yijDqUH4iaxdclqtL0kYc1lXUWzzzM2mscncZtviIwjCMPzZP2qbdvzHM
+   A==;
+X-CSE-ConnectionGUID: 8QKIIbvRRce2ChDHzpAobA==
+X-CSE-MsgGUID: ehM3AE40Q8izPMPgzeQYTQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5755333"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5785898"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 05:13:12 -0800
-X-CSE-ConnectionGUID: U6IKOLnZRXebKG8XJQ33Aw==
-X-CSE-MsgGUID: GBgJLOWfS8OVPLc+OYk4pA==
+   d="scan'208";a="5755333"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 05:16:18 -0800
+X-CSE-ConnectionGUID: r14GmThnRsStsiR2jwKQIQ==
+X-CSE-MsgGUID: gGoWOnF6RhG6QrR+L1FVrA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14922492"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa006.jf.intel.com with ESMTP; 08 Dec 2026 05:13:07 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+   d="scan'208";a="16945840"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa013.fm.intel.com with ESMTP; 08 Dec 2026 05:16:16 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xav0B-000000000E1-2Wds;
-	Tue, 08 Dec 2026 13:13:03 +0000
-Date: Tue, 8 Dec 2026 21:12:37 +0800
+	id 1xav3F-0000000002B-3b1U;
+	Tue, 08 Dec 2026 13:16:13 +0000
+Date: Tue, 08 Dec 2026 14:15:29 +0100
 From: kernel test robot <lkp@intel.com>
-To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Sandy Huang <hjc@rock-chips.com>,
-	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>, Alexandre Marquet <tb@a-marquet.fr>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	lvc-project@linuxtesting.org,
-	Nikita Zhandarovich <n.zhandarovich@fintech.ru>
-Subject: Re: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform
- power_off callback return void
-Message-ID: <20261208210308.jj2wRjgL-lkp@intel.com>
-References: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android16-6.12-p3s 1/1]
+ sound/soc/codecs/nau8325.c:425 nau8325_clksrc_choose() warn: inconsistent
+ indenting
+Message-ID: <20261208140759.Y9hqP82o-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -103,90 +80,104 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
 
-Hi Nikita,
+Hi Jaroslav,
 
-kernel test robot noticed the following build errors:
+First bad commit (maybe != root cause):
 
-[auto build test ERROR on linus/master]
-[also build test ERROR on v7.4-rc6]
-[cannot apply to drm-misc/drm-misc-next drm/drm-next next-20261204]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Nikita-Zhandarovich/drm-bridge-analogix_dp-Check-runtime-resume-before-accessing-hardware/20261207-184221
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261207154227.574409-4-n.zhandarovich%40fintech.ru
-patch subject: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform power_off callback return void
-config: arc-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208210308.jj2wRjgL-lkp@intel.com/config)
-compiler: arc-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208210308.jj2wRjgL-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android16-6.12-p3s
+head:   d506e31e760efe8780e50fb15095bee6ab28df0e
+commit: ceb8ee5ed4507c9de966b4ce8c76450c0051230a [1/1] ASoC: nau8325: add missing build config
+config: x86_64-randconfig-2200-20261208 (https://download.01.org/0day-ci/archive/20261208/20261208140759.Y9hqP82o-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261208210308.jj2wRjgL-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208140759.Y9hqP82o-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+smatch warnings:
+sound/soc/codecs/nau8325.c:425 nau8325_clksrc_choose() warn: inconsistent indenting
 
-   drivers/gpu/drm/exynos/exynos_dp.c: In function 'exynos_dp_probe':
->> drivers/gpu/drm/exynos/exynos_dp.c:174:33: error: assignment to 'void (*)(struct analogix_dp_plat_data *)' from incompatible pointer type 'int (*)(struct analogix_dp_plat_data *)' [-Wincompatible-pointer-types]
-     174 |         dp->plat_data.power_off = exynos_dp_poweroff;
-         |                                 ^
-   drivers/gpu/drm/exynos/exynos_dp.c:65:12: note: 'exynos_dp_poweroff' declared here
-      65 | static int exynos_dp_poweroff(struct analogix_dp_plat_data *plat_data)
-         |            ^~~~~~~~~~~~~~~~~~
+vim +425 sound/soc/codecs/nau8325.c
 
+c0a3873b9938bf Seven Lee 2024-03-27  384  
+c0a3873b9938bf Seven Lee 2024-03-27  385  static int nau8325_clksrc_choose(struct nau8325 *nau8325,
+c0a3873b9938bf Seven Lee 2024-03-27  386  				 const struct nau8325_srate_attr **srate_table,
+c0a3873b9938bf Seven Lee 2024-03-27  387  				 int *n1_sel, int *mult_sel, int *n2_sel)
+c0a3873b9938bf Seven Lee 2024-03-27  388  {
+c0a3873b9938bf Seven Lee 2024-03-27  389  	int i, j, mclk, mclk_max, ratio, ratio_sel, n2_max;
+c0a3873b9938bf Seven Lee 2024-03-27  390  
+c0a3873b9938bf Seven Lee 2024-03-27  391  	if (!nau8325->mclk || !nau8325->fs)
+c0a3873b9938bf Seven Lee 2024-03-27  392  		goto proc_err;
+c0a3873b9938bf Seven Lee 2024-03-27  393  
+c0a3873b9938bf Seven Lee 2024-03-27  394  	/* select sampling rate and MCLK_SRC */
+c0a3873b9938bf Seven Lee 2024-03-27  395  	*srate_table = target_srate_attribute(nau8325->fs);
+c0a3873b9938bf Seven Lee 2024-03-27  396  	if (!*srate_table)
+c0a3873b9938bf Seven Lee 2024-03-27  397  		goto proc_err;
+c0a3873b9938bf Seven Lee 2024-03-27  398  
+c0a3873b9938bf Seven Lee 2024-03-27  399  	/* First check clock from MCLK directly, decide N2 for MCLK_SRC.
+c0a3873b9938bf Seven Lee 2024-03-27  400  	 * If not good, consider 1/N1 and Multiplier.
+c0a3873b9938bf Seven Lee 2024-03-27  401  	 */
+c0a3873b9938bf Seven Lee 2024-03-27  402  	ratio = nau8325_clksrc_n2(nau8325, *srate_table, nau8325->mclk, n2_sel);
+c0a3873b9938bf Seven Lee 2024-03-27  403  	if (ratio != NAU8325_MCLK_FS_RATIO_NUM) {
+c0a3873b9938bf Seven Lee 2024-03-27  404  		*n1_sel = 0;
+c0a3873b9938bf Seven Lee 2024-03-27  405  		*mult_sel = CLK_PROC_BYPASS;
+c0a3873b9938bf Seven Lee 2024-03-27  406  		*n2_sel = MCLK_SRC;
+c0a3873b9938bf Seven Lee 2024-03-27  407  		goto proc_done;
+c0a3873b9938bf Seven Lee 2024-03-27  408  	}
+c0a3873b9938bf Seven Lee 2024-03-27  409  
+c0a3873b9938bf Seven Lee 2024-03-27  410  	/* Get MCLK_SRC through 1/N, Multiplier, and then 1/N2. */
+c0a3873b9938bf Seven Lee 2024-03-27  411  	mclk_max = 0;
+c0a3873b9938bf Seven Lee 2024-03-27  412  	for (i = 0; i < ARRAY_SIZE(mclk_n1_div); i++) {
+c0a3873b9938bf Seven Lee 2024-03-27  413  		for (j = 0; j < ARRAY_SIZE(mclk_n3_mult); j++) {
+c0a3873b9938bf Seven Lee 2024-03-27  414  			mclk = nau8325->mclk << mclk_n3_mult[j].param;
+c0a3873b9938bf Seven Lee 2024-03-27  415  			mclk = mclk / mclk_n1_div[i].param;
+c0a3873b9938bf Seven Lee 2024-03-27  416  			ratio = nau8325_clksrc_n2(nau8325,
+c0a3873b9938bf Seven Lee 2024-03-27  417  						  *srate_table, mclk, n2_sel);
+c0a3873b9938bf Seven Lee 2024-03-27  418  			if (ratio != NAU8325_MCLK_FS_RATIO_NUM &&
+c0a3873b9938bf Seven Lee 2024-03-27  419  			    (mclk_max < mclk || i > *n1_sel)) {
+c0a3873b9938bf Seven Lee 2024-03-27  420  				mclk_max = mclk;
+c0a3873b9938bf Seven Lee 2024-03-27  421  				n2_max = *n2_sel;
+c0a3873b9938bf Seven Lee 2024-03-27  422  				*n1_sel = i;
+c0a3873b9938bf Seven Lee 2024-03-27  423  				*mult_sel = j;
+c0a3873b9938bf Seven Lee 2024-03-27  424  				ratio_sel = ratio;
+c0a3873b9938bf Seven Lee 2024-03-27 @425  					goto proc_done;
+c0a3873b9938bf Seven Lee 2024-03-27  426  			}
+c0a3873b9938bf Seven Lee 2024-03-27  427  		}
+c0a3873b9938bf Seven Lee 2024-03-27  428  	}
+c0a3873b9938bf Seven Lee 2024-03-27  429  	if (mclk_max) {
+c0a3873b9938bf Seven Lee 2024-03-27  430  		*n2_sel = n2_max;
+c0a3873b9938bf Seven Lee 2024-03-27  431  		ratio = ratio_sel;
+c0a3873b9938bf Seven Lee 2024-03-27  432  		goto proc_done;
+c0a3873b9938bf Seven Lee 2024-03-27  433  	}
+c0a3873b9938bf Seven Lee 2024-03-27  434  
+c0a3873b9938bf Seven Lee 2024-03-27  435  proc_err:
+c0a3873b9938bf Seven Lee 2024-03-27  436  	dev_dbg(nau8325->dev, "The MCLK %d is invalid. It can't get MCLK_SRC of 256/400/500 FS (%d)",
+c0a3873b9938bf Seven Lee 2024-03-27  437  		nau8325->mclk, nau8325->fs);
+c0a3873b9938bf Seven Lee 2024-03-27  438  	return -EINVAL;
+c0a3873b9938bf Seven Lee 2024-03-27  439  proc_done:
+c0a3873b9938bf Seven Lee 2024-03-27  440  	dev_dbg(nau8325->dev, "nau8325->fs=%d,range=0x%x, %s, (n1,mu,n2,dmu):(%d,%d,%d), MCLK_SRC=%uHz (%d)",
+c0a3873b9938bf Seven Lee 2024-03-27  441  		nau8325->fs, (*srate_table)->range,
+c0a3873b9938bf Seven Lee 2024-03-27  442  		(*srate_table)->max ? "MAX" : "MIN",
+c0a3873b9938bf Seven Lee 2024-03-27  443  		*n1_sel == CLK_PROC_BYPASS ?
+c0a3873b9938bf Seven Lee 2024-03-27  444  		CLK_PROC_BYPASS : mclk_n1_div[*n1_sel].param,
+c0a3873b9938bf Seven Lee 2024-03-27  445  		*mult_sel == CLK_PROC_BYPASS ?
+c0a3873b9938bf Seven Lee 2024-03-27  446  		CLK_PROC_BYPASS : 1 << mclk_n3_mult[*mult_sel].param,
+c0a3873b9938bf Seven Lee 2024-03-27  447  		1 << mclk_n2_div[*n2_sel].param,
+c0a3873b9938bf Seven Lee 2024-03-27  448  		(*srate_table)->mclk_src[ratio],
+c0a3873b9938bf Seven Lee 2024-03-27  449  		(*srate_table)->mclk_src[ratio] / nau8325->fs);
+c0a3873b9938bf Seven Lee 2024-03-27  450  
+c0a3873b9938bf Seven Lee 2024-03-27  451  	return 0;
+c0a3873b9938bf Seven Lee 2024-03-27  452  }
+c0a3873b9938bf Seven Lee 2024-03-27  453  
 
-vim +174 drivers/gpu/drm/exynos/exynos_dp.c
+:::::: The code at line 425 was first introduced by commit
+:::::: c0a3873b9938bfaa77bd337cad33266a50a6583f ASoC: nau8325: new driver
 
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  145  
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  146  static int exynos_dp_probe(struct platform_device *pdev)
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  147  {
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  148  	struct device *dev = &pdev->dev;
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  149  	struct exynos_dp_device *dp;
-df5225bc9a87f15 drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-29  150  
-4dd10fbbeb9c337 drivers/gpu/drm/exynos/exynos_dp.c      Kees Cook                2026-10-28  151  	dp = devm_kzalloc_obj(&pdev->dev, struct exynos_dp_device);
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  152  	if (!dp)
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  153  		return -ENOMEM;
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  154  
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  155  	dp->dev = dev;
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  156  	/*
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  157  	 * We just use the drvdata until driver run into component
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  158  	 * add function, and then we would set drvdata to null, so
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  159  	 * that analogix dp driver would take charge of the drvdata.
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  160  	 */
-1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  161  	platform_set_drvdata(pdev, dp);
-1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  162  
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  163  	if (of_get_display_timings(dev->of_node)) {
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  164  		dp->plat_data.next_bridge = devm_drm_of_display_mode_bridge(dp->dev,
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  165  									dp->dev->of_node,
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  166  									DRM_MODE_CONNECTOR_eDP);
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  167  		if (IS_ERR(dp->plat_data.next_bridge))
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  168  			return PTR_ERR(dp->plat_data.next_bridge);
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  169  	}
-ebc9446135671b8 drivers/gpu/drm/exynos/exynos_dp.c      Rob Herring              2017-03-29  170  
-37e110625eeeaba drivers/gpu/drm/exynos/exynos_dp_core.c Javier Martinez Canillas 2016-01-29  171  	/* The remote port can be either a panel or a bridge */
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  172  	dp->plat_data.dev_type = EXYNOS_DP;
-6d4618ad04e1a14 drivers/gpu/drm/exynos/exynos_dp.c      Lucas Stach              2024-06-19  173  	dp->plat_data.power_on = exynos_dp_poweron;
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10 @174  	dp->plat_data.power_off = exynos_dp_poweroff;
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  175  	dp->plat_data.ops = &exynos_dp_ops;
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  176  
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  177  	dp->adp = analogix_dp_probe(dev, &dp->plat_data);
-90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  178  	if (IS_ERR(dp->adp))
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  179  		return PTR_ERR(dp->adp);
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  180  
-90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  181  	if (dp->plat_data.next_bridge)
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  182  		return component_add(&pdev->dev, &exynos_dp_ops);
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  183  	else
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  184  		return analogix_dp_finish_probe(dp->adp);
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  185  }
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  186  
+:::::: TO: Seven Lee <wtli@nuvoton.com>
+:::::: CC: Mark Brown <broonie@kernel.org>
 
 -- 
 0-DAY CI Kernel Test Service
