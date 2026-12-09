@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796859429;
-	b=TJG5J0TeJChkiWEiFVBrU/vrA8UMLE9Joex4Jc5QPurW3Fe+2RAHg+/zsg/K7eUmiF5D
-	 sOv37bbztXth353dKw+hPYD+iKUrNBWOxJz8E1ean2oyo3vvoTwUvQiNgQrbM+5huLaWW
-	 ZHwh/s8r5pEb+RyGMyBo/NTJBx0+FtLOc8j2RkyIjHvRoI4hjGdIWOaD4cDRaDX+DfYmm
-	 BwfjZXaoHwmKYQwsVVKKx/d7tiFktuSm3C+xXWG26RLV3peHmhIpgyojpC7ZNvbUygiCQ
-	 tSCq0I6bC2MV10q74Vewr9TR6OSeT3I6kDbDfnJ/rqGhdzvgr8o6MU48LwRdzAW9R8w==
+	b=U0VyCIngf4r/4BBqihJ+mKXl3WfV1WKK1bPv8sTKra+JldJjIjGcbrkVEkoF1xFFhr95
+	 BUQu39l5TXqA2VhCFFiD5UP31E1gMwUvuHpETMeRPC5wsDxwpVKXTryYiOJnx6zwgXbv3
+	 tQj7zfbiu0TuqXEA51saUOW6woHbs6auN4q0Hm8IqOa9IkJv1WezGNJssC/h0r15VfE4u
+	 VogHI9uu25MWkHFUm+bADVexLG+6cc5cQQDhJAlIFH6qJcp7UtIlaT5vbOKk8FQdDfkTU
+	 HuqUSxjF8OXxH/vBZ0ZJpyZG1j+tmfWbTIZ1XCPKXu3Rs6SQGEod5PoVoPeZTClcsWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796859429;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=6LO2gzXmPVjKn10fhS2fO8EyJVmWE5HY+7H6mEia8nY=;
-	b=otv5poygDGjfK858zSkK0L5jLggj5tUNTkCBegXi7ZCUUsam7OHDxBLhDdFQ0Z9ZYPMH
-	 UYRLUwKX8iA/srsUvmwkzdI2+kL8uiabsnIhiYoOxSALTnAYKkhWBiueyUUGW5OiKY1jI
-	 M7XaWDz+4LH33GiUlFx1WgVupRm6w2uffH6XqU2q9SbhLmS1WCtzC7uAMRkb0AZPN5vSx
-	 EP3p6v9pZ24/Z1zv/ulx+13Yg+5N/H0A5+J0M36TEj25rPhvKtNIKaiKDC6hvi1PKVG+9
-	 FLHp50Rdj7WQGBamH+EHerylvR+Wk/811sYKjOKkVqG9yZTBcubsg+a8/2b6prqRREg==
+	bh=M8V2QnAC1P7ot7UGCScyG29UaDuFiI7AHrii+RBN81s=;
+	b=pIzjrA7mCVAaVrKsjt4yCXlfpkr8y6IQEE/lBKitLulDfT0yrhFiRz1IJqXyZOl2WgRF
+	 XLXZfQ/je1dvHf55nYXeUfvbKwyeZDIWhZAbfAxqMJWNZ8gPLWjiq84tSEY+fANQ9Fyqt
+	 N5sNWxO0k5j252wbwHN93/b+3D8yJkKXXGM3mVQulxlfXq+1Hprlej0amdCr2/U4znksj
+	 SjpHhdfcgLU/TkydPS5do0JvGWBn3cOlwKUaCoH17t5br349kI3v2uYtJkxKE0IynNGG9
+	 PXro+Jxp9WrOavx4Bs51r0m2zL30ao1hXfoUIwOhURF/JPSTb4mPbPugOtM+e1bo8iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LgxHB3E4;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P+dgg1Pc;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB4E606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Wed,  9 Dec 2026 23:37:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BB4E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA1B606A31D
+	for <oe-kbuild-all@lists.linux.dev>; Wed,  9 Dec 2026 23:37:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DA1B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LgxHB3E4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P+dgg1Pc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796859426; x=1828395426;
+  t=1796859428; x=1828395428;
   h=date:from:to:cc:subject:message-id;
-  bh=6LO2gzXmPVjKn10fhS2fO8EyJVmWE5HY+7H6mEia8nY=;
-  b=LgxHB3E4crXkkJXHyXW8wIXMuqxsN+NyYUrAXLkSh7WwYtzIJqp+sjgX
-   KLdChngiCqGGsfX6v9/cEIftVeJac8FyCC9j/cdwcV3qWenurQymf/2Ie
-   kXdP8OPlWXtBV4RpxP4gslhuWfO6CkrvxnmPdIMjvY/LffII7xEMuujiG
-   8XByYrz23UwoUUqLfYEAOt2DVnj6nFPglfpPzLqJXHfV8EWUTFb2kygt5
-   4XIt3MICbcXDD6TxHDpUzLkdktseXfO2xTngzE0qS9AdWFZfgYvLaj39v
-   UwMk5dS4FvV+hZIW8/kAXc5iK2lw3ldkZT3c5m+l/T6vcEEq2vkBfVgSn
-   A==;
-X-CSE-ConnectionGUID: NJ566oW5T3SSk+PNoNRJnw==
-X-CSE-MsgGUID: xt7SPF4cStmX9yMEZxAb4A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5891946"
+  bh=M8V2QnAC1P7ot7UGCScyG29UaDuFiI7AHrii+RBN81s=;
+  b=P+dgg1PcfBhbfPUueNfrxmIljeqRSIFk44pvTmIsEb8GyFYCEeelCfK0
+   tJMTJf+DFndjXyd3uVJkGRmXFH23c8WxOwkFVipK01AyOgeBhp2GfR4r4
+   wVTqraoQm+Y2Yh7B5yk93XgWc5bQ1wi7GZUROt40ZwMIfAeqObdyqybNB
+   ek35tY2qX6zH7PnIThpjDO6kxNqJwu+BzXNu2xJJRzrolNQ6/gKaWYBD0
+   hwSED4LN3dMhuClxw6YrOBvDVURtJvH4LD9DYD9h/esvimN+F0uy9cIGG
+   3O0hyS5BfjD+2yQj64gl+hOrSPBpDppcFKgDxPKXCkEoz+21K1Q+XIsaf
+   Q==;
+X-CSE-ConnectionGUID: vspyS4SkQeWJNBWwPWYRPg==
+X-CSE-MsgGUID: XvjIjZHwQsCZ4LC0fBlA2w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5861526"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5891946"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 15:37:05 -0800
-X-CSE-ConnectionGUID: R0Me7K3yRfext7tbCOC6Ug==
-X-CSE-MsgGUID: NgLGUxzyQV67ljXtJV9dtQ==
+   d="scan'208";a="5861526"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 15:37:06 -0800
+X-CSE-ConnectionGUID: mGH09i4eRJScZ5TkqvsGPA==
+X-CSE-MsgGUID: BwUQ3pFxQ56NLJk2/C/95A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15321529"
+   d="scan'208";a="15227230"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 09 Dec 2026 15:37:04 -0800
+  by orviesa004.jf.intel.com with ESMTP; 09 Dec 2026 15:37:04 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbRDa-000000001NX-1dBt;
+	id 1xbRDa-000000001NZ-1q62;
 	Wed, 09 Dec 2026 23:37:02 +0000
-Date: Thu, 10 Dec 2026 00:36:58 +0100
+Date: Thu, 10 Dec 2026 00:37:00 +0100
 From: kernel test robot <lkp@intel.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: oe-kbuild-all@lists.linux.dev
 Subject: [broonie-ci:i2c-agi 4/5]
- drivers/i2c/busses/i2c-dwc-adv.c:1299:34: error: passing argument 1 of
- '_dev_warn' from incompatible pointer type
-Message-ID: <20261210002828.uMqUseRJ-lkp@intel.com>
+ drivers/i2c/busses/i2c-dwc-adv.c:1300:44: warning: passing argument 2 of
+ '_dev_warn' makes pointer from integer without a cast
+Message-ID: <20261210002944.0jQ7l87M-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -84,53 +84,23 @@ Precedence: list
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/ci.git i2c-agi
 head:   5e999178f7b09d07e75499bef82be65c7c4a74c9
 commit: b600d117e9c288b5b0e4bac318179bcf7165d586 [4/5] i2c: dwc-adv: Allow clock rate to be specified in match data
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261210/20261210002828.uMqUseRJ-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210002828.uMqUseRJ-lkp@intel.com/reproduce)
+config: microblaze-randconfig-r2107-20261209 (https://download.01.org/0day-ci/archive/20261210/20261210002944.0jQ7l87M-lkp@intel.com/config)
+compiler: microblaze-linux-gcc (GCC) 12.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210002944.0jQ7l87M-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261210002828.uMqUseRJ-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261210002944.0jQ7l87M-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
-   In file included from include/asm-generic/bug.h:31,
-                    from arch/sh/include/asm/bug.h:112,
-                    from include/linux/bug.h:5,
-                    from include/linux/instrumented.h:10,
-                    from include/linux/atomic/atomic-instrumented.h:17,
-                    from include/linux/atomic.h:82,
-                    from include/asm-generic/bitops/atomic.h:5,
-                    from arch/sh/include/asm/bitops.h:23,
-                    from include/linux/bitops.h:67,
-                    from include/linux/kernel.h:23,
-                    from include/linux/clk.h:13,
-                    from drivers/i2c/busses/i2c-dwc-adv.c:17:
-   drivers/i2c/busses/i2c-dwc-adv.c: In function 'dwc_adv_i2c_probe':
->> include/linux/printk.h:444:76: error: pointer/integer type mismatch in conditional expression [-Wint-conversion]
-     444 |                                 .fmt = __builtin_constant_p(_fmt) ? (_fmt) : NULL, \
-         |                                                                            ^
-   include/linux/printk.h:478:9: note: in expansion of macro '__printk_index_emit'
-     478 |         __printk_index_emit(fmt, level, subsys_fmt_prefix)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/linux/dev_printk.h:105:9: note: in expansion of macro 'printk_index_subsys_emit'
-     105 |         printk_index_subsys_emit("%s %s: ", level, fmt)
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/dev_printk.h:109:17: note: in expansion of macro 'dev_printk_index_emit'
-     109 |                 dev_printk_index_emit(level, fmt);                      \
-         |                 ^~~~~~~~~~~~~~~~~~~~~
-   include/linux/dev_printk.h:156:9: note: in expansion of macro 'dev_printk_index_wrap'
-     156 |         dev_printk_index_wrap(_dev_warn, KERN_WARNING, dev, dev_fmt(fmt), ##__VA_ARGS__)
-         |         ^~~~~~~~~~~~~~~~~~~~~
-   drivers/i2c/busses/i2c-dwc-adv.c:1299:25: note: in expansion of macro 'dev_warn'
-    1299 |                         dev_warn("Failed to set clock to %ukHz: %d\n",
-         |                         ^~~~~~~~
    In file included from include/linux/device.h:15,
                     from include/linux/acpi.h:15,
                     from include/linux/i2c.h:13,
                     from drivers/i2c/busses/i2c-dwc-adv.c:22:
->> drivers/i2c/busses/i2c-dwc-adv.c:1299:34: error: passing argument 1 of '_dev_warn' from incompatible pointer type [-Wincompatible-pointer-types]
+   drivers/i2c/busses/i2c-dwc-adv.c: In function 'dwc_adv_i2c_probe':
+   drivers/i2c/busses/i2c-dwc-adv.c:1299:34: error: passing argument 1 of '_dev_warn' from incompatible pointer type [-Werror=incompatible-pointer-types]
     1299 |                         dev_warn("Failed to set clock to %ukHz: %d\n",
          |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
          |                                  |
@@ -144,7 +114,7 @@ All errors (new ones prefixed by >>):
    include/linux/dev_printk.h:52:37: note: expected 'const struct device *' but argument is of type 'char *'
       52 | void _dev_warn(const struct device *dev, const char *fmt, ...);
          |                ~~~~~~~~~~~~~~~~~~~~~^~~
->> drivers/i2c/busses/i2c-dwc-adv.c:1300:44: error: passing argument 2 of '_dev_warn' makes pointer from integer without a cast [-Wint-conversion]
+>> drivers/i2c/busses/i2c-dwc-adv.c:1300:44: warning: passing argument 2 of '_dev_warn' makes pointer from integer without a cast [-Wint-conversion]
     1300 |                                  match_data->clk_khz, ret);
          |                                  ~~~~~~~~~~^~~~~~~~~
          |                                            |
@@ -161,76 +131,10 @@ All errors (new ones prefixed by >>):
    include/linux/dev_printk.h:52:54: note: expected 'const char *' but argument is of type 'u32' {aka 'unsigned int'}
       52 | void _dev_warn(const struct device *dev, const char *fmt, ...);
          |                                          ~~~~~~~~~~~~^~~
---
-   In file included from include/asm-generic/bug.h:31,
-                    from arch/sh/include/asm/bug.h:112,
-                    from include/linux/bug.h:5,
-                    from include/linux/instrumented.h:10,
-                    from include/linux/atomic/atomic-instrumented.h:17,
-                    from include/linux/atomic.h:82,
-                    from include/asm-generic/bitops/atomic.h:5,
-                    from arch/sh/include/asm/bitops.h:23,
-                    from include/linux/bitops.h:67,
-                    from include/linux/kernel.h:23,
-                    from include/linux/clk.h:13,
-                    from i2c-dwc-adv.c:17:
-   i2c-dwc-adv.c: In function 'dwc_adv_i2c_probe':
->> include/linux/printk.h:444:76: error: pointer/integer type mismatch in conditional expression [-Wint-conversion]
-     444 |                                 .fmt = __builtin_constant_p(_fmt) ? (_fmt) : NULL, \
-         |                                                                            ^
-   include/linux/printk.h:478:9: note: in expansion of macro '__printk_index_emit'
-     478 |         __printk_index_emit(fmt, level, subsys_fmt_prefix)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/linux/dev_printk.h:105:9: note: in expansion of macro 'printk_index_subsys_emit'
-     105 |         printk_index_subsys_emit("%s %s: ", level, fmt)
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/dev_printk.h:109:17: note: in expansion of macro 'dev_printk_index_emit'
-     109 |                 dev_printk_index_emit(level, fmt);                      \
-         |                 ^~~~~~~~~~~~~~~~~~~~~
-   include/linux/dev_printk.h:156:9: note: in expansion of macro 'dev_printk_index_wrap'
-     156 |         dev_printk_index_wrap(_dev_warn, KERN_WARNING, dev, dev_fmt(fmt), ##__VA_ARGS__)
-         |         ^~~~~~~~~~~~~~~~~~~~~
-   i2c-dwc-adv.c:1299:25: note: in expansion of macro 'dev_warn'
-    1299 |                         dev_warn("Failed to set clock to %ukHz: %d\n",
-         |                         ^~~~~~~~
-   In file included from include/linux/device.h:15,
-                    from include/linux/acpi.h:15,
-                    from include/linux/i2c.h:13,
-                    from i2c-dwc-adv.c:22:
-   i2c-dwc-adv.c:1299:34: error: passing argument 1 of '_dev_warn' from incompatible pointer type [-Wincompatible-pointer-types]
-    1299 |                         dev_warn("Failed to set clock to %ukHz: %d\n",
-         |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-         |                                  |
-         |                                  char *
-   include/linux/dev_printk.h:110:25: note: in definition of macro 'dev_printk_index_wrap'
-     110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
-         |                         ^~~
-   i2c-dwc-adv.c:1299:25: note: in expansion of macro 'dev_warn'
-    1299 |                         dev_warn("Failed to set clock to %ukHz: %d\n",
-         |                         ^~~~~~~~
-   include/linux/dev_printk.h:52:37: note: expected 'const struct device *' but argument is of type 'char *'
-      52 | void _dev_warn(const struct device *dev, const char *fmt, ...);
-         |                ~~~~~~~~~~~~~~~~~~~~~^~~
-   i2c-dwc-adv.c:1300:44: error: passing argument 2 of '_dev_warn' makes pointer from integer without a cast [-Wint-conversion]
-    1300 |                                  match_data->clk_khz, ret);
-         |                                  ~~~~~~~~~~^~~~~~~~~
-         |                                            |
-         |                                            u32 {aka unsigned int}
-   include/linux/dev_printk.h:110:30: note: in definition of macro 'dev_printk_index_wrap'
-     110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
-         |                              ^~~
-   include/linux/dev_printk.h:156:61: note: in expansion of macro 'dev_fmt'
-     156 |         dev_printk_index_wrap(_dev_warn, KERN_WARNING, dev, dev_fmt(fmt), ##__VA_ARGS__)
-         |                                                             ^~~~~~~
-   i2c-dwc-adv.c:1299:25: note: in expansion of macro 'dev_warn'
-    1299 |                         dev_warn("Failed to set clock to %ukHz: %d\n",
-         |                         ^~~~~~~~
-   include/linux/dev_printk.h:52:54: note: expected 'const char *' but argument is of type 'u32' {aka 'unsigned int'}
-      52 | void _dev_warn(const struct device *dev, const char *fmt, ...);
-         |                                          ~~~~~~~~~~~~^~~
+   cc1: some warnings being treated as errors
 
 
-vim +/_dev_warn +1299 drivers/i2c/busses/i2c-dwc-adv.c
+vim +/_dev_warn +1300 drivers/i2c/busses/i2c-dwc-adv.c
 
   1242	
   1243	static int dwc_adv_i2c_probe(struct platform_device *pdev)
@@ -289,7 +193,7 @@ vim +/_dev_warn +1299 drivers/i2c/busses/i2c-dwc-adv.c
   1296		if (dev->clk && match_data->clk_khz) {
   1297			ret = clk_set_rate(dev->clk, match_data->clk_khz * 1000);
   1298			if (ret != 0)
-> 1299				dev_warn("Failed to set clock to %ukHz: %d\n",
+  1299				dev_warn("Failed to set clock to %ukHz: %d\n",
 > 1300					 match_data->clk_khz, ret);
   1301		}
   1302	
