@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798379;
-	b=VljYay9bMGhDuOd7R6+4GuqfLxgrLm1thKEJidVJC6g00oh4rcXBejIonA9zhRdSc6Cv
-	 4TJ3IoDpdYGp4bCyvR3EvUc/5GiLbZslZSQp1MYCFzBMmJo1laV2ZgYDen8K/6IdYfXnM
-	 ByL0D1tUyJKVQjD4o29bPvh3ZhdT41syKWCjt8zI5K4yWb+2wm1m9Ds/T3VWEN9BOYTZP
-	 IFsc0Frc+5izT6IIAHm80AtFh51QrkRXlXbn98zWsleYpWF4XjzCJ+ykdV4Ji6sHpwEDN
-	 w+9VqfaF0ay0a/LbJPnyd5mx5lGlW4fSI/SxbTr79AZLPNRS5Ey/l0KskOPaOKTFBBA==
+	t=1796812371;
+	b=mFg8IEy7SDBnh9aqMKoWl6le2yPAB4+7WBtj5w7MoGvbUYkOTnYho16Gzh+oUyF+dF2u
+	 bWT5L75lBVT8mCH9eDEXPOggI84b/N3U53LjhdIhcXNOMXZa4J9Ug+AOUPtgslAqVA7wX
+	 D/Zkd0WXw7fyJB/Kj/SCAG8VjhsbtmVi6WWxsdh4t8ka9KVhLMwJHJNjnXfx1vn2/ywXz
+	 aMs/dZBhool5WVKd43MD0h71/76GBDA5pnWnzn7yk1qn2hevXZEhhz2fJZzizTx4OEIkl
+	 Mo9yVEuWzNJ/X4WDq5q31JiscGMuPtwCtHlQp9TMdOTw0udVgg1VqN3ojp3g3XNbSaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812371;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=gQenu0rrwgfgBGiX2OfZqNbUemYRhqWti57Cx7vUp4M=;
-	b=07hi4kNub9JxCo/vzZy6rkuij1oN9dJaSoNEsFlGeaD0Z5QCnSSyWVQ6GG/CuBQXM2qO
-	 bF2l2r2ktcEK4MeoKvlZAAFztN2UQUSIfPPMnTJKvrgUIEtLT3OmhNYwsmxy0Y5d+SJyb
-	 UqC9li5QHy9rB+KXtBDRdSSJny83Pyoo5M7i7bZ2uaQhjZvvX37ykKtn0ylhAz9kgIzdJ
-	 0bNo/gfvHCwHEfW3R5OyJ9CO/Lwi5xASK3k+8oBuyt/oBwwhrW76g9qtHjhWQ4zYXQpOs
-	 HF575jFSRUwDNt7EbxaHnK8kj1QiZoaQ07hzkFVJD8QER0h+7/seq2kTt2IWM6NsXxg==
+	bh=6RWvB2FVub6wi6MAmkTaGCdMWvNH7RmU1QZgmsHUJ9Y=;
+	b=I9TGUP1p0pOkrzzmL84qwKDv0zO6fT5q73f4Q9Wr0y2zvWuXt/i5zAeksuLNVEe03SVy
+	 tHKwSrF1PCKRNqIP92EghB9rOt/IpjoIxRtzV0ahNUCqZq6zFkmkD3yxmCOPxwqycMn/e
+	 +Q7fL060XfO936P3TVyZfSkgm2HWAKYdD5kWxwqFBGR4+b6bhsnM1CuK38Xp/mOGlB8tL
+	 s/qtCcEaDYiGVMcWf5Svy8Uw5+ht1+MnACOziBiexg6170FCZIheeBZkrJweMTsc7/Py9
+	 7lhboI2Gm4mKFLMm9E6BaWJztIB/TRXO+2f7OprO4+oxmHItQ5SteCY3IPExflm939A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jsIiGkCH;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B90IkOpJ;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1158606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Wed,  9 Dec 2026 06:39:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1158606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B45B606A686
+	for <oe-kbuild-all@lists.linux.dev>; Wed,  9 Dec 2026 10:32:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B45B606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jsIiGkCH
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B90IkOpJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796798380; x=1828334380;
+  t=1796812370; x=1828348370;
   h=date:from:to:cc:subject:message-id;
-  bh=gQenu0rrwgfgBGiX2OfZqNbUemYRhqWti57Cx7vUp4M=;
-  b=jsIiGkCHFrN5n2In3UuDDUO7AhArJVErNdr9hRzb9RtKX38VZAEKr700
-   9c/IMspcNQJQ7PAYOOfteRl6xl76l2U7KhEYSJzVFYuFeIFsviSxX9aFd
-   TAOkYDwUgrWjEQbk0mXqmKZo5lxw8e3wyL5tWqr0pFhX4vvLKF0csIv+N
-   wlWcpCY1JkfMiw0ZocVGtJoL9PtRtgbww1U3c6j1d+7WaTFcx2BlpPfko
-   MYyey+f4PDp8mSIR4/wF78ByRLWIUxigzzajHHE5HIug3w/hni1+iNYtw
-   D+XiWZ4SPmWZ1Ci2pO5WIjZ47b/NQmvmhLsIVDsvcCrk+9HaG4s1oEAlF
-   Q==;
-X-CSE-ConnectionGUID: vp6+DHZ9Qfe6wuHd0oQf9Q==
-X-CSE-MsgGUID: xLf19evFR7eZ+WTrtKcGug==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5660377"
+  bh=6RWvB2FVub6wi6MAmkTaGCdMWvNH7RmU1QZgmsHUJ9Y=;
+  b=B90IkOpJ9mOBshztxAeEp7UBpadVUf4DJTmApq7wdFnIVfwGA7dyRoPy
+   UWvT3VTPaFfE86CmW0rjMF7PiVQhge5L20EBSCUobz+JqDz0EWHIguj+5
+   CZjB8k1kglerxe7wskqJogCe8f8bBYv4I+7IC7VfqU/u27FaaW4v7uKwr
+   W55kYNZG6gPWYfhUv2Uv3mSib1QJWPzK/tb/efN9HpJCRTRrsI5J/eACS
+   EhLAIHW+kij+liqNRZLS21aZ4dHa9FsGqCOWr7Z8ZxhvIIZuROgVcnHn0
+   nXD0KJE4FpxZ2Ui5nuZ8hmVA50vNU6zJFM2QE6XGY9GSk72Sse4oZMvOw
+   g==;
+X-CSE-ConnectionGUID: 5rwoVckBQP26MABj1IrJ6A==
+X-CSE-MsgGUID: GCHVK7TSS0W0aGHjOXhLUw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5884625"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5660377"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:39:39 -0800
-X-CSE-ConnectionGUID: sUdI/fowSIyX6lz6pQApBg==
-X-CSE-MsgGUID: Rd+9izyiRj2XYVuqVch1Yw==
+   d="scan'208";a="5884625"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 02:32:49 -0800
+X-CSE-ConnectionGUID: 7ki6qTnhRi6S89xWZhkfEA==
+X-CSE-MsgGUID: gfHgOrM6TkSmdAOpWIlFQQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="17150783"
+   d="scan'208";a="15642699"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 08 Dec 2026 22:39:37 -0800
+  by fmviesa006.fm.intel.com with ESMTP; 09 Dec 2026 02:32:48 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbBKw-000000001Cl-2Z2e;
-	Wed, 09 Dec 2026 06:39:34 +0000
-Date: Wed, 09 Dec 2026 07:39:21 +0100
+	id 1xbEyc-000000001F5-0hrq;
+	Wed, 09 Dec 2026 10:32:46 +0000
+Date: Wed, 09 Dec 2026 11:32:26 +0100
 From: kernel test robot <lkp@intel.com>
-To: Udaya Kiran Challa <challauday369@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev,
- Gregory CLEMENT <gregory.clement@bootlin.com>
-Subject: [linux-next:master 10734/18515]
- arch/arm/boot/dts/marvell/kirkwood-net5big.dtb: regulators (simple-bus):
- leds: 'ranges' is a required property
-Message-ID: <20261209073750.NOyB33XQ-lkp@intel.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android15-6.6-2026-10 2/2]
+ drivers/virt/gunyah/vm_mgr.c:887:5: warning: no previous prototype for
+ 'gunyah_gup_reclaim_parcel'
+Message-ID: <20261209112714.4VsrRF5M-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -82,45 +81,162 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-Hi Udaya,
+Hi Sreenad,
 
-FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
+FYI, the error/warning still remains.
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   9506959bd8b31926e29de94eb4edadf4ff2b1653
-commit: 276cef61eb25ac1a141a751b915049c784ab9764 [10734/18515] ARM: dts: kirkwood: Rename netxbig LED child nodes to led-*
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261209/20261209073750.NOyB33XQ-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-dtschema: 2026.10.dev9+g7453fd0b0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209073750.NOyB33XQ-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android15-6.6-2026-10
+head:   5e5160e62998c03b78ac051501f3a7b0c34584d6
+commit: 296cceed084451decfd348415b1db9c833443713 [2/2] ANDROID: virt: gunyah: Add gup based demand paging support
+config: arm64-randconfig-2000-20261209 (https://download.01.org/0day-ci/archive/20261209/20261209112714.4VsrRF5M-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 9.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209112714.4VsrRF5M-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261209073750.NOyB33XQ-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261209112714.4VsrRF5M-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   arch/arm/boot/dts/marvell/kirkwood-net5big.dtb: /ocp@f1000000/audio-controller@a0000: failed to match any schema with compatible: ['marvell,kirkwood-audio']
-   arch/arm/boot/dts/marvell/kirkwood-net5big.dtb: rtc@10300 (marvell,kirkwood-rtc): 'clocks' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/rtc/trivial-rtc.yaml
-   arch/arm/boot/dts/marvell/kirkwood-net5big.dtb: rtc@10300 (marvell,kirkwood-rtc): compatible:0: 'marvell,kirkwood-rtc' is not one of ['abracon,abb5zes3', 'abracon,abeoz9', 'aspeed,ast2400-rtc', 'aspeed,ast2500-rtc', 'aspeed,ast2600-rtc', 'aspeed,ast2700-rtc', 'cnxt,cx92755-rtc', 'dallas,ds1374', 'dallas,ds1672', 'dallas,ds3232', 'dallas,m41t00', 'dfrobot,sd2405al', 'emmicro,em3027', 'epson,rx8010', 'epson,rx8035', 'epson,rx8111', 'epson,rx8571', 'epson,rx8581', 'google,goldfish-rtc', 'marvell,orion-rtc', 'maxim,ds1742', 'maxim,mcp795', 'microcrystal,rv3029', 'microcrystal,rv8523', 'olpc,xo1-rtc', 'ricoh,r2025sd', 'ricoh,r2221tl', 'ricoh,rs5c372a', 'ricoh,rs5c372b', 'ricoh,rv5c386', 'ricoh,rv5c387a', 'st,spear600-rtc', 'via,vt8500-rtc', 'whwave,sd3078', 'xicor,x1205']
-   	from schema $id: http://devicetree.org/schemas/rtc/trivial-rtc.yaml
-   arch/arm/boot/dts/marvell/kirkwood-net5big.dtb: rtc@10300 (marvell,kirkwood-rtc): compatible: ['marvell,kirkwood-rtc', 'marvell,orion-rtc'] is too long
-   	from schema $id: http://devicetree.org/schemas/rtc/trivial-rtc.yaml
-   arch/arm/boot/dts/marvell/kirkwood-net5big.dtb: /ocp@f1000000/rtc@10300: failed to match any schema with compatible: ['marvell,kirkwood-rtc', 'marvell,orion-rtc']
-   arch/arm/boot/dts/marvell/kirkwood-net5big.dtb: mvsdio@90000 (marvell,orion-sdio): $nodename:0: 'mvsdio@90000' does not match '^mmc(@.*)?$'
-   	from schema $id: http://devicetree.org/schemas/mmc/marvell,orion-sdio.yaml
->> arch/arm/boot/dts/marvell/kirkwood-net5big.dtb: regulators (simple-bus): leds: 'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm/boot/dts/marvell/kirkwood-net5big.dtb: regulators (simple-bus): clocks: 'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm/boot/dts/marvell/kirkwood-net5big.dtb: regulators (simple-bus): regulator@1:reg:0: [1] is too short
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm/boot/dts/marvell/kirkwood-net5big.dtb: regulators (simple-bus): regulator@2:reg:0: [2] is too short
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm/boot/dts/marvell/kirkwood-net5big.dtb: regulators (simple-bus): regulator@3:reg:0: [3] is too short
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm/boot/dts/marvell/kirkwood-net5big.dtb: regulators (simple-bus): regulator@4:reg:0: [4] is too short
+All warnings (new ones prefixed by >>):
+
+   In file included from arch/arm64/include/asm/bug.h:26,
+                    from include/linux/bug.h:5,
+                    from arch/arm64/include/asm/cpufeature.h:23,
+                    from arch/arm64/include/asm/hwcap.h:9,
+                    from arch/arm64/include/asm/arch_timer.h:12,
+                    from arch/arm64/include/asm/timex.h:8,
+                    from include/linux/timex.h:67,
+                    from include/linux/time32.h:13,
+                    from include/linux/time.h:60,
+                    from include/linux/compat.h:10,
+                    from drivers/virt/gunyah/vm_mgr.c:9:
+   drivers/virt/gunyah/vm_mgr.c: In function 'gunyah_vm_function_unregister':
+   drivers/virt/gunyah/vm_mgr.c:183:21: error: implicit declaration of function 'module_refcount' [-Werror=implicit-function-declaration]
+     183 |  WARN_ON(fn->mod && module_refcount(fn->mod));
+         |                     ^~~~~~~~~~~~~~~
+   include/asm-generic/bug.h:123:25: note: in definition of macro 'WARN_ON'
+     123 |  int __ret_warn_on = !!(condition);    \
+         |                         ^~~~~~~~~
+   drivers/virt/gunyah/vm_mgr.c: At top level:
+>> drivers/virt/gunyah/vm_mgr.c:887:5: warning: no previous prototype for 'gunyah_gup_reclaim_parcel' [-Wmissing-prototypes]
+     887 | int gunyah_gup_reclaim_parcel(struct gunyah_vm *ghvm,
+         |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+   cc1: some warnings being treated as errors
+
+Kconfig warnings: (for reference only)
+   WARNING: unmet direct dependencies detected for PHYLINK
+   Depends on [n]: NETDEVICES [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_ETHERNET_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_PCM_ELD
+   Depends on [n]: SOUND [=n] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for HVC_DRIVER
+   Depends on [n]: TTY [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_VIRTUAL_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for WEXT_PROC
+   Depends on [n]: NET [=n] && WIRELESS [=n] && PROC_FS [=y] && WEXT_CORE [=y]
+   Selected by [y]:
+   - GKI_LEGACY_WEXT_ALLCONFIG [=y]
+   WARNING: unmet direct dependencies detected for PAGE_POOL
+   Depends on [n]: NET [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_NET_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_INTEL_NHLT
+   Depends on [n]: SOUND [=n] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y] && ACPI [=y]
+   WARNING: unmet direct dependencies detected for WEXT_PRIV
+   Depends on [n]: NET [=n] && WIRELESS [=n]
+   Selected by [y]:
+   - GKI_LEGACY_WEXT_ALLCONFIG [=y]
+   WARNING: unmet direct dependencies detected for NET_DEVLINK
+   Depends on [n]: NET [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_NET_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for WEXT_SPY
+   Depends on [n]: NET [=n] && WIRELESS [=n]
+   Selected by [y]:
+   - GKI_LEGACY_WEXT_ALLCONFIG [=y]
+   WARNING: unmet direct dependencies detected for WIRELESS_EXT
+   Depends on [n]: NET [=n] && WIRELESS [=n]
+   Selected by [y]:
+   - GKI_LEGACY_WEXT_ALLCONFIG [=y]
+   WARNING: unmet direct dependencies detected for WEXT_CORE
+   Depends on [n]: NET [=n] && WIRELESS [=n] && (CFG80211_WEXT [=n] || WIRELESS_EXT [=y])
+   Selected by [y]:
+   - GKI_LEGACY_WEXT_ALLCONFIG [=y]
+   WARNING: unmet direct dependencies detected for NET_PTP_CLASSIFY
+   Depends on [n]: NET [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_NET_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_JACK
+   Depends on [n]: SOUND [=n] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_VMASTER
+   Depends on [n]: SOUND [=n] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for CAN_RX_OFFLOAD
+   Depends on [n]: NETDEVICES [=n] && CAN_DEV [=n] && CAN_NETLINK [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_MCP251XFD_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_PCM_IEC958
+   Depends on [n]: SOUND [=n] && SND [=n]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_SOC_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for SND_JACK_INPUT_DEV
+   Depends on [n]: SOUND [=n] && SND [=n] && SND_JACK [=y]
+   Selected by [y]:
+   - GKI_HIDDEN_SND_CONFIGS [=y]
+
+
+vim +/gunyah_gup_reclaim_parcel +887 drivers/virt/gunyah/vm_mgr.c
+
+   886	
+ > 887	int gunyah_gup_reclaim_parcel(struct gunyah_vm *ghvm,
+   888				       struct gunyah_rm_mem_parcel *parcel, u64 gfn,
+   889				       u64 nr)
+   890	{
+   891		struct gunyah_rm_mem_entry *entry;
+   892		struct folio *folio;
+   893		pgoff_t i;
+   894		int ret;
+   895	
+   896		if (parcel->mem_handle != GUNYAH_MEM_HANDLE_INVAL) {
+   897			ret = gunyah_rm_mem_reclaim(ghvm->rm, parcel);
+   898			if (ret) {
+   899				dev_err(ghvm->parent, "Failed to reclaim parcel: %d\n",
+   900					ret);
+   901				/* We can't reclaim the pages -- hold onto the pages
+   902				 * forever because we don't know what state the memory
+   903				 * is in
+   904				 */
+   905				return ret;
+   906			}
+   907			parcel->mem_handle = GUNYAH_MEM_HANDLE_INVAL;
+   908	
+   909			for (i = 0; i < parcel->n_mem_entries; i++) {
+   910				entry = &parcel->mem_entries[i];
+   911	
+   912				folio = pfn_folio(PHYS_PFN(le64_to_cpu(entry->phys_addr)));
+   913	
+   914				if (folio_test_private(folio))
+   915					gunyah_folio_host_reclaim(folio);
+   916	
+   917				folio_put(folio);
+   918			}
+   919	
+   920			kfree(parcel->mem_entries);
+   921			kfree(parcel->acl_entries);
+   922		}
+   923	
+   924		return 0;
+   925	}
+   926	
 
 -- 
 0-DAY CI Kernel Test Service
