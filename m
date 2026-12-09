@@ -1,80 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796813031;
-	b=WEMgd6bT2ZeSQUwjf4RPFTTzcvj6W1X8UlEhNxcR5tZBreJsdpaRWAUFmoMJS73AiGci
-	 q5apTMXhvxuJH4GpboJz1wCcYMMKkHvDPpVaqeCt/g3eH8QPCuimLEBVGwVVuGzsF14L8
-	 pqsXZwubpjWcaazq2BOIj0WD4zcOaaQRJMczL3J61L5fsuB4ApLdEQCC2MM2+CXn/P63k
-	 Y3qRnVTDbnD+s/7sgLkisLLabSEDX7gHA0dhiXQfUDsjcR1uKc80CtfUkPQFBwOmf1aPx
-	 X+G0AzwtLPHvoWUiLFYUwL0yQ/973TjX/41lCSa2OV2La/AWMmNVcYiiMXMPz/8iorA==
+	t=1796813383;
+	b=IpIvYFo4gXFP32N6y4o9DVbaPwhOs9g5bwrtbIK3raPEDEDT4Z9fOaa/596g6U5MWzJQ
+	 QYKnc80N8YNWIs7EOKbajjgoJDrNpYKTRQ5MYrLmLXbG6I5LrvCnXeVKzaTPRadt0c7Hg
+	 5PReJiE8YWy+zWM7eqANJBZD5Lvawiw6ikuTu9yT9+VlhAk3TELMW1P9d1k3x3Eg7MLL7
+	 X4mUvcV4JEvUxr1VyIedcIRv0wP2qrbZ4iZUvHOqUSqiRpAAYTb/TbG28Vxyq0hzW1DqM
+	 MrDV+T4ogRVmETvtrl80PySL94ftX+EI2m1CoA95jZZxJegllRk5+1FKIOPhsjV4wLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813031;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=OrKx5JmOimU19hAEXTVx9xeDWIEr+PAKWvxR7ujQVmI=;
-	b=hDlW9GRhStyRUXA9xhbtVVjhpGHxLH7SZbElOIhjIeIQjdhbQLHWYGE55sohwuadDtVd
-	 lLAG8R2A+wfqiaMq4OHfaAjilq2qHUKyukY62fKwWovD6tYtcg4+Em73wIlLDItOgMyJC
-	 X3XjkU71eeCGSG+yz5bcpsQkD8tNlbQZxtRS19mHuKxdzLsDZrB2U27B2z2J/wkL+CF9D
-	 fOUgV6E0HUTARGfhEAHoyyAnxs/3PD10dxW2jzBpwg/6aYeNwM47aNe1G6GPWkE3OLE4l
-	 dE3pMJtAZTceCDp/cB5HHtnuQTXsAWIZsdROJZCU9rQxeTvhalF0/eimUWsZ0D/0p+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813383;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=Gcr5Q5J3yedt/iorz2UaYt6hhsvqQtu8vq1RBOag9/Q=;
+	b=jqR2uyZOqh4zBVdzBfnrT5EaMn/HY6gYqtqQ0KEzTRXi+T49S1XbuZ0DPH4T6dUwVmLu
+	 FIdx0b4OIIlK+Ve75KbhulkLun2v6aijo1m5J1Kh1a++wE+GI313PUWR8Niy2zyUdo6kO
+	 6ugf5hs+/Vo046SbEu3mnpzt2brtZj7FRPJXmVzThWPiIkG7S+wWt1vXPkd4LQVDLwyYD
+	 SAgLriCG2g18pZ9ViI93Q06equ0HkVDK2je5NAH8RMgCqy5rlyQR/WcgUKH6DcbBJ+DKu
+	 ZN2DFQBNzxZRkIyAqzT9qKDD8YZvpOswmNWub/MReAEThrilWtXxUUcKDbWtvKFxVoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NxT9eLXH;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g+TbsDrr;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA86606A335
-	for <oe-kbuild-all@lists.linux.dev>; Wed,  9 Dec 2026 10:43:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AA86606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F82F606A31D
+	for <oe-kbuild-all@lists.linux.dev>; Wed,  9 Dec 2026 10:49:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F82F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NxT9eLXH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796813031; x=1828349031;
-  h=date:from:to:cc:subject:message-id;
-  bh=OrKx5JmOimU19hAEXTVx9xeDWIEr+PAKWvxR7ujQVmI=;
-  b=NxT9eLXHndcWyoLFclSw9gp7tW3UeldoT0YZtLsafc86NviYQWxqrIui
-   0BjYqAYB+tX0Fi7jyD8q2wKwVBqBmmDY1kAk1wcVfyA3+K/ZgHenn6JxJ
-   7mHfYM4X51GHT3RjT6wuXkX5QyhVEXevKvEQtsm1cK6nTrZIMTrdmCNuh
-   D6/HzsbmMH3dJqmSjEWtjG7ViZoeLxAkfBQUb//INpIRVaNQrqnxbrlnb
-   2sOFJx8AdYu4jej0qADu5zgviHb8oL4jMeCovW3IrkXAVJFmXrLQl6hi1
-   K77ahHj2XM9cmf4o2rfolpxks91tYckYO4V1dKs5/6JFnB3WYCVZbI2Fv
-   w==;
-X-CSE-ConnectionGUID: 1FTObJXMS1Cb8fvGcYyULQ==
-X-CSE-MsgGUID: UadU/ecOS86PWd4B7Tq8LQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5645833"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5645833"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 02:43:50 -0800
-X-CSE-ConnectionGUID: Cj2QxnV6RFyzu2rnpj0Yaw==
-X-CSE-MsgGUID: JgoGdeL9R2afnxxKu5rVhQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="16977009"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 09 Dec 2026 02:43:48 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbF9G-000000001FD-1BsI;
-	Wed, 09 Dec 2026 10:43:46 +0000
-Date: Wed, 09 Dec 2026 11:43:19 +0100
-From: kernel test robot <lkp@intel.com>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, David Hildenbrand <david@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Linux Memory Management List <linux-mm@kvack.org>,
- mm-commits@vger.kernel.org
-Subject: [akpm-mm:mm-nonmm-unstable 225/236]
- security/integrity/digsig_v1.c:240:47: sparse: sparse: incorrect type in
- argument 1 (different base types)
-Message-ID: <20261209113812.La1lBrcx-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g+TbsDrr
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 81A6E4E41925;
+	Wed,  9 Dec 2026 10:49:41 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 50AEE601DE;
+	Wed,  9 Dec 2026 10:49:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9665011ED0930;
+	Wed, 09 Dec 2026 11:49:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796813380; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Gcr5Q5J3yedt/iorz2UaYt6hhsvqQtu8vq1RBOag9/Q=;
+	b=g+TbsDrrig58ilbYTFqdTkYZl1Xjvh1Qrpw5TS0dk2sepo5VtwpV0KDlE7BhgBXrxJ1UkH
+	uGWTxOcjKtIesz7PoPCU661PBpH/y/5d77DoeBOzowf37lvsuP4CWhn7CyDzbcG21aCBSm
+	eGr3ImPar/NPeXoA85tYLicnaVkedYlBS8QyyO6wdjpSF7FmAPTPGECQCu4+UbY3YHhUJs
+	WC+X7InKA7FvXgg9/wIA27XzD2bnPJfNQvrB+9u6Q1oSyL2UCFEvyqGq2d3GTnaagrTF8J
+	YxCIBmwEtQednq26FqnnxydPGa/xoQ17eR2t3PAgFTvM+i/VbApCVfz1GtlAoQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: richard@nod.at, vigneshr@ti.com, Orgad Shaneh <orgads@gmail.com>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ lkp@intel.com, oe-kbuild-all@lists.linux.dev
+In-Reply-To: <20261207192032.1839464-1-orgads@gmail.com>
+References: <20261207081122.1626801-1-orgads@gmail.com>
+ <20261207192032.1839464-1-orgads@gmail.com>
+Subject: Re: [PATCH v2] mtd: cfi_cmdset_0002: point() only through
+ map->cached
+Message-Id: <179681337719.2394714.10900429171974972380.b4-ty@bootlin.com>
+Date: Wed, 09 Dec 2026 11:49:37 +0100
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -83,67 +70,34 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-nonmm-unstable
-head:   1396601ad86117ac364bb191a24bc6c5d3ac7631
-commit: 81ad9c1a8311040318ddf1f2609c23ffbb28cebf [225/236] lib, integrity: move digsig.c into security/integrity/
-config: openrisc-randconfig-r2306-20261209 (https://download.01.org/0day-ci/archive/20261209/20261209113812.La1lBrcx-lkp@intel.com/config)
-compiler: or1k-linux-gcc (GCC) 15.3.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209113812.La1lBrcx-lkp@intel.com/reproduce)
+On Mon, 07 Dec 2026 19:20:32 +0000, Orgad Shaneh wrote:
+> cfi_amdstd_point() hands out map->virt, an __iomem mapping, as a plain
+> pointer, and sparse warns about the address space. The warning is
+> right: the caller reads the pointer as memory, and a linear map with
+> the simple accessors does not make that safe. Those accessors read
+> map->virt with memcpy_fromio(); only map->cached is read with
+> memcpy(). On arm64, physmap maps the flash as device memory, where the
+> unaligned loads of a plain memcpy() fault; on sparc64, sun_uflash's
+> of_ioremap() returns a physical address. Both pass the current test
+> and probe AMD-style chips, so a jffs2 mount there now faults where it
+> used to read through mtd_read().
+> 
+> [...]
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261209113812.La1lBrcx-lkp@intel.com/
+Applied to mtd/next, thanks!
 
-sparse warnings: (new ones prefixed by >>)
->> security/integrity/digsig_v1.c:240:47: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected restricted __be64 const [usertype] *p @@     got unsigned long long [usertype] * @@
-   security/integrity/digsig_v1.c:240:47: sparse:     expected restricted __be64 const [usertype] *p
-   security/integrity/digsig_v1.c:240:47: sparse:     got unsigned long long [usertype] *
+[1/1] mtd: cfi_cmdset_0002: point() only through map->cached
+      commit: 630e1e5cf3bade3432d839c464b0b26997e98d3f
 
-vim +240 security/integrity/digsig_v1.c
+Patche(s) should be available on mtd/linux.git and will be
+part of the next PR (provided that no robot complains by then).
 
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  208  
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  209  /**
-81ad9c1a83110403 security/integrity/digsig_v1.c Eric Biggers     2026-12-08  210   * integrity_digsig_v1_verify() - digital signature verification with public key
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  211   * @keyring:	keyring to search key in
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  212   * @sig:	digital signature
-54b14f40c5b13aeb lib/digsig.c                   Fabian Frederick 2014-06-04  213   * @siglen:	length of the signature
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  214   * @data:	data
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  215   * @datalen:	length of the data
-54b14f40c5b13aeb lib/digsig.c                   Fabian Frederick 2014-06-04  216   *
-54b14f40c5b13aeb lib/digsig.c                   Fabian Frederick 2014-06-04  217   * Returns 0 on success, -EINVAL otherwise
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  218   *
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  219   * Verifies data integrity against digital signature.
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  220   * Currently only RSA is supported.
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  221   * Normally hash of the content is used as a data for this function.
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  222   *
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  223   */
-81ad9c1a83110403 security/integrity/digsig_v1.c Eric Biggers     2026-12-08  224  int integrity_digsig_v1_verify(struct key *keyring, const char *sig, int siglen,
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  225  			       const char *data, int datalen)
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  226  {
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  227  	struct signature_hdr *sh = (struct signature_hdr *)sig;
-191cac349c8eeeb6 lib/digsig.c                   Eric Biggers     2025-08-14  228  	struct sha1_ctx ctx;
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  229  	unsigned char hash[SHA1_DIGEST_SIZE];
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  230  	struct key *key;
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  231  	char name[20];
-191cac349c8eeeb6 lib/digsig.c                   Eric Biggers     2025-08-14  232  	int err;
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  233  
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  234  	if (siglen < sizeof(*sh) + 2)
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  235  		return -EINVAL;
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  236  
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  237  	if (sh->algo != PUBKEY_ALGO_RSA)
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  238  		return -ENOTSUPP;
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14  239  
-051dbb918c7fb7da lib/digsig.c                   Dmitry Kasatkin  2011-10-14 @240  	sprintf(name, "%llX", __be64_to_cpup((uint64_t *)sh->keyid));
+Kind regards,
+Miquèl
 
-:::::: The code at line 240 was first introduced by commit
-:::::: 051dbb918c7fb7da8e64a2cd0d804ba73399709f crypto: digital signature verification support
-
-:::::: TO: Dmitry Kasatkin <dmitry.kasatkin@intel.com>
-:::::: CC: Dmitry Kasatkin <dmitry.kasatkin@intel.com>
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
