@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838716;
-	b=xIT7U7b9VWrj7lntY3k23eumGP9nKof5J0G4hOby+hgaylN6PtpUAVcMrQS7DQtAl5Ff
-	 ovpFxV8xH+nxZZJ3hhb3nEo+M0D5jWQ2lOjymbGGyIuXFCi53vQ4bHhBHFlPA7Sinxuj/
-	 YyMyHcC0j0wRyJV2PseK7SxuQVuiaiUTKLQK0J4E0MmjMYTsMvGrui8rn3OaXPVzuA2df
-	 xcsGuvaIdYXVCkSCkwI/d8nHGD+kVNEm6ocSLoPevFaLyatxKr33XKq7fjdsecC25ju1H
-	 +A9kSa+5GjtkkINHfiVuCOQ0hUS3T8v2KnMIqZZtknzG/fBI5himESajpe9T3kWetAg==
+	t=1796841718;
+	b=lm1sVWScdOlCglOQDeX1F6arONCV2tWuA2qh83KfbcNHB/ueh6X3/3TVnE/qXBH8qnQJ
+	 49W3Q3Hl+7ulkg8aKr9I+V/jH+CUtGPRcB7IhBrMfUfdTqnljLmFGf7WfOvWLzgHm6ScF
+	 IKmVlHNPPNwsMSCqK+eanayd95Zu5ClQlcWpzpiSg+9EcU40BWWLDL7kvri4VcqmHb9LN
+	 7e3KsmCwVmlAnoVg7QsEP1nRMlnGDbhMSTYtCo8c4A0IxMKVJYpgKxNaVKtCo9Z4jSz6S
+	 VOhjV6f1sc3Yubn3f0RbPT4ho1j/PQC5/w2V+cmbJGzBYVINWhoY1KVk+ZAEQgGKrNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841718;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=4zaGyCxf7rJ8PZIk2hzgWm3V+xc/jZXhUrGPRq4sXg4=;
-	b=5MR8nyoCoh5Adcf8kpGy27xMa1h55WzBnbwB0Jh3IvOdtEv3bVS3C/lPeN7SPOUAU1bs
-	 ZO5vwHLzDF77FEQ9fCRrdbHG/NuXeQ1E4qL63YpyQKFkTaIe/1W8kqOSf0lMzNfPwR5HJ
-	 bqbCILmM9FUQAH+1swI+lOgsmpLpt8PmV1fu2yvfeIuXVegxUSFADJv9vX/s2j+XSYW/A
-	 e3VzecdTX0VFqmwgzWBctXnj4F0zEEXaBstZeolq8fsHwVee6T9qA5ROFa3B2YrZO5vqj
-	 Q5mOB6ygTbk7dC+qr52S1/SodWbAHYlEEBsLB1JnMhiNyOSDAWe4eX7GptaZMVuiEWw==
+	bh=GXxdqkb69MZL0aL06zsU1hCHXG0G3EYz9VKguv+KDx8=;
+	b=4ueFiweS1KiuZ7cAcg8ZFJX3JRr8FbfFjZFuYdl1TnbJQa9ZATVC9Kh0Mz5kFaMQyeIa
+	 O8fD20o2j06MuZFGUjiVC3W4VSnR3gi1ZUhSNC7WOlBzwnuAFD6bMPixM5sV41FHBIQBP
+	 QDV03eR82x/32MCRnjp670KEMPwd/dmu+vsN8jkEZwADSvhveEmk7qWtDRv/nyW6H/8f0
+	 wFavVpe/Akba6h52A+6dU6emDuEHtn/dpjrZ3KmnzQxEVV5gMyKSKdcKIB1332fgXfu+/
+	 A5qKT8ZYos1wtqVjcB53ERgUDe1APrnITfzZuSTMMiXmkmoPcD9AfbmW6iHyHteJm1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HWwHkgPr;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a0OHF01o;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 375E0606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Wed,  9 Dec 2026 17:51:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 375E0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2220B606A32F
+	for <oe-kbuild-all@lists.linux.dev>; Wed,  9 Dec 2026 18:41:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2220B606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HWwHkgPr
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a0OHF01o
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796838716; x=1828374716;
+  t=1796841717; x=1828377717;
   h=date:from:to:cc:subject:message-id;
-  bh=4zaGyCxf7rJ8PZIk2hzgWm3V+xc/jZXhUrGPRq4sXg4=;
-  b=HWwHkgPrvFL10+gyqJ54sbsJ+QrRlb/xNAUAvt7Y3n6RQfVdscltb2zN
-   JJKZtbBC+c2kmksCB/TsTTvXkwQr9d0mor/kZyMr/OravgtpGooTBQwdk
-   dL2uG4AVaLmJE34qSMZsE02b8wUdUYr9CYiRpA4cIJI2F0GZo0zkRQUQZ
-   AUD0QjXQlsC45eunzESdofk6ryFlByLpDq3g292JwAa0l9qQ8sQO7jPZD
-   JZWoh1pi8Npo7ljbuE1LsOccRVyW5MaA2ujBjgZ9kdeQBFZOkSm7Cayj7
-   hAixkp5i3ycLeWW9jKk+3NDvlSevB7FugrgOqpJPfB7HSACEPVAtb0qw5
-   Q==;
-X-CSE-ConnectionGUID: rBUzpeSdTb2+P2DeMl4W2w==
-X-CSE-MsgGUID: 4nOL27S2RMSJ4i6UDaVCkQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5712683"
+  bh=GXxdqkb69MZL0aL06zsU1hCHXG0G3EYz9VKguv+KDx8=;
+  b=a0OHF01oFgMC+ZOmCvs2jOIyZ+gVaMWay5lrVtdO8iezCQ5PZtM/Nvdn
+   vITli8+xX0a4mIgrzVI/LM/32D+MCdYQ423/B8EpwBnKvyFasXc+4225e
+   9cz9McbsddwaJ+Uh2MZ6yPBImLZh4fAiwuCpvb854vYWmdoyx+uH3/rN9
+   5bmu674fFax7ELK7587ktGQBdcBqplzJULHCo03PjFguhziE7eEJnhVVR
+   dmAKBmUdpkiJadsGYln+gpaK7Z3hAxUkYhfxY5FB3VWFZ7N4w2G7x8TTM
+   KnArq8oSomlQXkSI08SjG+/dayQy2Xp3yE85LidXjKotr5JAXRmrB90w8
+   A==;
+X-CSE-ConnectionGUID: 14wVN2HgSyy9jgkuh9gAWw==
+X-CSE-MsgGUID: PDLWf+RmRrOd3A/OMZ2jxg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5869264"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5712683"
+   d="scan'208";a="5869264"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 09:51:56 -0800
-X-CSE-ConnectionGUID: k0g9lp45T/epcuYAcnXv1Q==
-X-CSE-MsgGUID: +POv7NR+R9uMZeZIrp5Q1A==
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 10:41:56 -0800
+X-CSE-ConnectionGUID: crGvcWUGSNumb2ahNEPmlA==
+X-CSE-MsgGUID: ewW46BrMRbmx4oYlibI/ow==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15233018"
+   d="scan'208";a="15254255"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 09 Dec 2026 09:51:55 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 09 Dec 2026 10:41:55 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbLpY-000000001It-2GUo;
-	Wed, 09 Dec 2026 17:51:52 +0000
-Date: Wed, 09 Dec 2026 18:50:56 +0100
+	id 1xbMbx-000000001JX-1Yn9;
+	Wed, 09 Dec 2026 18:41:53 +0000
+Date: Wed, 09 Dec 2026 19:41:50 +0100
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
+To: Mark Brown <broonie@kernel.org>
 Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android18-7.3 1/1] Warning:
- arch/arm64/gunyah/timer.c:24 static struct { u32 mult; u32 shift; }
- gunyah_timer_scale; error: Cannot parse struct or union!
-Message-ID: <20261209184454.bCB2H55T-lkp@intel.com>
+Subject: [jirislaby:next_master 98/240] mm/alloc_tag.c:548:72:
+ sparse: sparse: incorrect type in argument 2 (different address spaces)
+Message-ID: <20261209193734.4glD9Kfo-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,99 +80,62 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://android.googlesource.com/kernel/common android18-7.3
-head:   18c1286ff8d883a9ea654489bbae583bbf7fb347
-commit: 5ff83cba75f0887ebdcab6fef427b317dc681c4f [1/1] ANDROID: gunyah: vcpu: handle EXPECTS_WAKEUP_OR_TIMEOUT vcpu_run state
-config: arm64-randconfig-2000-20261209 (https://download.01.org/0day-ci/archive/20261209/20261209184454.bCB2H55T-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 9.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209184454.bCB2H55T-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/jirislaby/linux.git next_master
+head:   065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+commit: cab936f1335402714faa028c40254983798302dc [98/240] Merge branch 'fs-next' of linux-next
+config: m68k-randconfig-r2307-20261209 (https://download.01.org/0day-ci/archive/20261209/20261209193734.4glD9Kfo-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 8.5.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209193734.4glD9Kfo-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261209184454.bCB2H55T-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261209193734.4glD9Kfo-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+>> mm/alloc_tag.c:548:72: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void [noderef] __user *arg @@     got void *arg @@
+   mm/alloc_tag.c:548:72: sparse:     expected void [noderef] __user *arg
+   mm/alloc_tag.c:548:72: sparse:     got void *arg
 
->> Warning: arch/arm64/gunyah/timer.c:24 static struct { u32 mult; u32 shift; } gunyah_timer_scale; error: Cannot parse struct or union!
+vim +548 mm/alloc_tag.c
 
-Kconfig warnings: (for reference only)
-   WARNING: unmet direct dependencies detected for XFRM_OFFLOAD
-   Depends on [n]: NET [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_XFRM_OFFLOAD_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for CAN_RX_OFFLOAD
-   Depends on [n]: NETDEVICES [=n] && CAN_DEV [=n] && CAN_NETLINK [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_MCP251XFD_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_JACK_INPUT_DEV
-   Depends on [n]: SOUND [=n] && SND [=n] && SND_JACK [=y]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_INTEL_NHLT
-   Depends on [n]: SOUND [=n] && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y] && ACPI [=y]
-   WARNING: unmet direct dependencies detected for NET_DEVLINK
-   Depends on [n]: NET [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_NET_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for WEXT_PROC
-   Depends on [n]: NET [=n] && WIRELESS [=n] && PROC_FS [=y] && WEXT_CORE [=y]
-   Selected by [y]:
-   - GKI_LEGACY_WEXT_ALLCONFIG [=y]
-   WARNING: unmet direct dependencies detected for DIMLIB
-   Depends on [n]: NET [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_VIRTUAL_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_PCM_ELD
-   Depends on [n]: SOUND [=n] && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for WEXT_PRIV
-   Depends on [n]: NET [=n] && WIRELESS [=n]
-   Selected by [y]:
-   - GKI_LEGACY_WEXT_ALLCONFIG [=y]
-   WARNING: unmet direct dependencies detected for NET_PTP_CLASSIFY
-   Depends on [n]: NET [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_NET_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for HVC_DRIVER
-   Depends on [n]: TTY [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_VIRTUAL_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for PHYLINK
-   Depends on [n]: NETDEVICES [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_ETHERNET_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_PCM_IEC958
-   Depends on [n]: SOUND [=n] && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_SOC_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for WIRELESS_EXT
-   Depends on [n]: NET [=n] && WIRELESS [=n]
-   Selected by [y]:
-   - GKI_LEGACY_WEXT_ALLCONFIG [=y]
-   WARNING: unmet direct dependencies detected for WEXT_CORE
-   Depends on [n]: NET [=n] && WIRELESS [=n] && (CFG80211_WEXT [=n] || WIRELESS_EXT [=y])
-   Selected by [y]:
-   - GKI_LEGACY_WEXT_ALLCONFIG [=y]
-   WARNING: unmet direct dependencies detected for SND_COMPRESS_ACCEL
-   Depends on [n]: SOUND [=n] && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_JACK
-   Depends on [n]: SOUND [=n] && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for PAGE_POOL
-   Depends on [n]: NET [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_NET_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_VMASTER
-   Depends on [n]: SOUND [=n] && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
+dafe4808839320 Abhishek Bapat     2026-11-04  528  
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  529  /*
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  530   * Entry point ioctl function for /proc/allocinfo routing requests to fetch the
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  531   * layout content ID, seek to a specific tag, or read sequential tags.
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  532   */
+d7c2fa638f9625 Christian Brauner  2026-10-30  533  static long allocinfo_ioctl(struct file *file, unsigned int cmd, void *arg)
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  534  {
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  535  	int ret;
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  536  
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  537  	switch (cmd) {
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  538  	case ALLOCINFO_IOC_CONTENT_ID:
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  539  		ret = allocinfo_ioctl_get_content_id(file->private_data, arg);
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  540  		break;
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  541  	case ALLOCINFO_IOC_GET_AT:
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  542  		ret = allocinfo_ioctl_get_at(file->private_data, arg);
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  543  		break;
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  544  	case ALLOCINFO_IOC_GET_NEXT:
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  545  		ret = allocinfo_ioctl_get_next(file->private_data, arg);
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  546  		break;
+dafe4808839320 Abhishek Bapat     2026-11-04  547  	case ALLOCINFO_IOC_TOGGLE_TRACE:
+dafe4808839320 Abhishek Bapat     2026-11-04 @548  		ret = allocinfo_ioctl_toggle_trace(file->private_data, arg);
+dafe4808839320 Abhishek Bapat     2026-11-04  549  		break;
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  550  	default:
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  551  		ret = -ENOIOCTLCMD;
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  552  		break;
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  553  	}
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  554  
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  555  	return ret;
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  556  }
+1d581ab2348cdb Suren Baghdasaryan 2026-07-08  557  
+
+:::::: The code at line 548 was first introduced by commit
+:::::: dafe4808839320a70ad73b81a1dc7f166bc882e6 alloc_tag: introduce IOCTLs to toggle allocation tracepoints
+
+:::::: TO: Abhishek Bapat <abhishekbapat@google.com>
+:::::: CC: Andrew Morton <akpm@linux-foundation.org>
 
 -- 
 0-DAY CI Kernel Test Service
