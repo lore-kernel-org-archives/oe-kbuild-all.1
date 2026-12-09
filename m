@@ -1,82 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846948;
-	b=orbG0oWCAPpAX4p/sI0eCZLwjph6omwJJ6YlpJm1Q/oEMJg6GNVO8QPYLrdl16VKGAG3
-	 q+ibgzKhSW4f4egOSzkPLvb8G/bGGuEueExGZ2kpTi6deyFhuaiqYZuuf8TigngzNAhkq
-	 4874XUAjyeo4n1tcnGFHgUoJsCDZGnQiIwdOuqKTqbJu3arBk70kGdnnZxJLTPK8b8GAe
-	 FIJOgaKQ/x1APZW9cozsbZd6trQ0Z9nD/nbjz/vQKEpe9DQYxZp8XvMyJUmndXE0dUaua
-	 HJwfWRt659CPBK4NuwwAWA4LPh8do1Spi6NRxgB1eE7cbP0BY9554B3tEW4xCkfwc7w==
+	t=1796855765;
+	b=OqA4WljW2zPNsL8Mj0Ve/J80Q2MmMnyaJkBXs262knudN16JtAJNOzl4w6DecSvLkuKl
+	 s8GAzFHpeIRP2xCrIZ6z1y9YMPvpwCdCrY2BS+QK8jo31dkIk0Ow8LlwcQHs5wRY7wz+T
+	 Ug6LIdwYLnTgmjBe2W5iMWHcOQ5tO/EDD/Dr3Ye0VxpV7Qc6ajIO6kqccqBQA+3KT6c1z
+	 h9NqI5Wt+6WotDaM834YkVz0nfl6FHJWNrwRsV1rg28ocF8JP1HSS0m5dz5ckiEXh78uQ
+	 5x/f0HqmpP/pWdxGq0V+FkByQ4lAXuwm5WFfAUZr59TDQ6mkzbBd7rJJK43tU8iG40g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855765;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=EG86S03IQ+qnLy9SnPOf5bkyNnDGCrQinyNci+wWPPc=;
-	b=MmkaFTufW+J4KlNL2F0G5eC66ZOFZLOHHjqaggtO9BcHd8ZQj5XSjZRqtUHLw5gctZ61
-	 Qj85+KAagK1Ia/7wxa+k6f5NWkZpkzq/0Oscuuvv3T7VklgOnbfaq5/7dkW0z6AqVFMxN
-	 5baequGbt2f7qvqo4BByvIbI5fExY+e66d/4+1eSHGm8M7T/q2EpKa/xOcQDLXe6kofoL
-	 nWbNT3aizOAjvDXWJYTNnu4IIQ9XC8hCHCsmF4qibuopLvluend0quDwEM+AB8W2VJuR0
-	 OvTHQiHh356moR0ZzW4200sbwRR38uFe6GBTR/nA/zYtgieIaGgNjRUBJOTBV7qhEFw==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=bJZOFIMSE695EJ7CcRs7bKcv/A5YBL6Sx3jnAll1O3A=;
+	b=MiRkzEwvhJBTrpWjNLpPCPoRiEmK967RFTCp5amGSL9ONtKqJOVrCbnVZcltsuQWBjaH
+	 QHf32/Gr5i4iJHpXLQuiFABuMIzhTaMWgoJ0dq3wdzwBEAtRumyxyrrMwUMDC6uZNMvz0
+	 8YM4AK77WQLJtrUqI8D8fdmozTW8Gf4zJdkJVCvIxoY4JmClYMu/Thd3kZOWHZlKeJURm
+	 Kjk92LG+2T4zL/sRAUcpJp4CuaNMSz+A7AJ6n+jK/xw+ySTPg5CuEbz6LQjuHpf/rkL4C
+	 rC+JPb//toUQzKMycBs7Z5JviMiezb5i+qu0TfWnpjSi1eZJmHhjSshkFFnbTBbIP2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e3lA3jVV;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=adfRVqtp;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25698606A31A;
-	Wed,  9 Dec 2026 20:09:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25698606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3046606A323
+	for <oe-kbuild-all@lists.linux.dev>; Wed,  9 Dec 2026 22:36:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3046606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e3lA3jVV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=adfRVqtp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796846947; x=1828382947;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=RNCeosZmfaEgP9L33wbYotjdGQ3C/FzVMz+aC+DOIqY=;
-  b=e3lA3jVVSqqwRQA+lrnes/892ay/e4dc0Iq9z6RB+YxSJ/o9InOtO3sm
-   6AfeXzxNNJu8LiWvookY/fymBSHfAEujWEpyP1BU6xwK4OMyjdSsPxtbH
-   62eM3yynona/8ttILRz+ucxPmt6//TzMmhnugRteVhtVFrpa9NaPUlMAH
-   Qlq8hEFzwZAg/AizTG/jz+dcYwOTF+ZQEzBVD7D+rwRkUq1oB+aC2qwPm
-   aZcaQZATPnses6x6BA38t4sRx1nyYCpUbeJIEkeuwlHGg/IQIznV3WfQP
-   GzRXCMqQWbQitXT4W2pGTs83+mcDxegGnq706+CzMYlPxDiQE34XRA+qZ
-   A==;
-X-CSE-ConnectionGUID: 9sqFlYJzTtiyCBIcSKlr6A==
-X-CSE-MsgGUID: rOt/7HE8RsiQehAGpj5NHg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="85293"
+  t=1796855765; x=1828391765;
+  h=date:from:to:cc:subject:message-id;
+  bh=bJZOFIMSE695EJ7CcRs7bKcv/A5YBL6Sx3jnAll1O3A=;
+  b=adfRVqtptrm4rA8yY+QUK+3GgQ/IxbZhs8XEQ4OS1MPNMkxuLx1BUZIg
+   VjM9EICuKE8lhQeeHa3TqcTASHaD9qGw6ba4xLyXUBvnFhJtPHppQ6JUI
+   iU/G0GFi4yvbBCCuf7kzMdDjJGP8OnsdyR6rAVsPVaDqx+7+0iF4AVftr
+   EBcyx+mLN//YOx6Y2BcxQd0yuwiqmxY+Zc+b2kGq3EQJza6po+NhEgs28
+   sBjN7XMhYFLB9njoCXz2fbQJB2F3UT5uOR0m1peHXIWRc6mBHBLRwBgDb
+   AZFKRugJhEHVcP9erjCI1wam9jcisVn+0A1NRIjTi8Akie8OiaMlAnjLU
+   w==;
+X-CSE-ConnectionGUID: Q5FL43PjR7KOFaGJg+FnVQ==
+X-CSE-MsgGUID: eM3nE3IfTPeBeyVB85ntkw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5829939"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="85293"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 12:09:06 -0800
-X-CSE-ConnectionGUID: xW7/abz7QVqkxmDckhUi9w==
-X-CSE-MsgGUID: 5AXfSVc2SHesOhHWfY5G3w==
+   d="scan'208";a="5829939"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 14:36:03 -0800
+X-CSE-ConnectionGUID: LPDIDbhcQaaY+NlxlBtcSQ==
+X-CSE-MsgGUID: PlMxh1HHTSOITRtA+gap2A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="17329774"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa013.fm.intel.com with ESMTP; 09 Dec 2026 12:09:04 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+   d="scan'208";a="15826523"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa006.fm.intel.com with ESMTP; 09 Dec 2026 14:36:02 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbNyH-000000003rj-10bH;
-	Wed, 09 Dec 2026 20:09:01 +0000
-Date: Thu, 10 Dec 2026 04:08:47 +0800
+	id 1xbQGV-000000001LH-1piM;
+	Wed, 09 Dec 2026 22:35:59 +0000
+Date: Wed, 09 Dec 2026 23:35:46 +0100
 From: kernel test robot <lkp@intel.com>
-To: Chunsheng Luo <luochunsheng@ustc.edu>, Hugh Dickins <hughd@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	linux-kernel@vger.kernel.org, Chunsheng Luo <luffyluo@tencent.com>
-Subject: Re: [PATCH] shmem: avoid materializing holes in private shmem
- mappings
-Message-ID: <20261210040534.A54qPzvL-lkp@intel.com>
-References: <20261209081555.763924-1-luochunsheng@ustc.edu>
+To: Srirangan Madhavan <smadhavan@nvidia.com>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [djiang:cxl-reset-v18-repro 7/24] checkpatch:
+ WARNING:BLOCK_COMMENT_STYLE: Block comments should align the * on each line
+Message-ID: <20261209233014.53NILElj-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -85,145 +79,18 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209081555.763924-1-luochunsheng@ustc.edu>
 
-Hi Chunsheng,
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/djiang/linux.git cxl-reset-v18-repro
+head:   3f0be7f1cbe2eaada072eaa41ebb8ba1afec2005
+commit: b878613e89bfd612beb192c54ae6600d78d30bf4 [7/24] cxl: Move decoder declarations to shared header
+reproduce: (https://download.01.org/0day-ci/archive/20261209/20261209233014.53NILElj-lkp@intel.com/reproduce)
 
-kernel test robot noticed the following build errors:
+# many are suggestions rather than must-fix
 
-[auto build test ERROR on mm-core/for-next]
-[also build test ERROR on akpm-mm/mm-everything linus/master v7.4-rc6 next-20261209]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Chunsheng-Luo/shmem-avoid-materializing-holes-in-private-shmem-mappings/20261209-161555
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next
-patch link:    https://lore.kernel.org/r/20261209081555.763924-1-luochunsheng%40ustc.edu
-patch subject: [PATCH] shmem: avoid materializing holes in private shmem mappings
-config: x86_64-allnoconfig (https://download.01.org/0day-ci/archive/20261210/20261210040534.A54qPzvL-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210040534.A54qPzvL-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261210040534.A54qPzvL-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   mm/shmem.c:3082:32: error: call to undeclared function 'my_zero_pfn'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    3082 |         entry = pte_mkspecial(pfn_pte(my_zero_pfn(addr), vma->vm_page_prot));
-         |                                       ^
-   mm/shmem.c:3082:32: note: did you mean 'is_zero_pfn'?
-   include/linux/pgtable.h:2080:19: note: 'is_zero_pfn' declared here
-    2080 | static inline int is_zero_pfn(unsigned long pfn)
-         |                   ^
-   mm/shmem.c:3095:38: error: incompatible pointer types passing 'mm_flags_t *' to parameter of type 'const volatile unsigned long *' [-Wincompatible-pointer-types]
-    3095 |         if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
-         |                                             ^~~~~~~~~~
-   include/linux/bitops.h:60:50: note: expanded from macro 'test_bit'
-      60 | #define test_bit(nr, addr)              bitop(_test_bit, nr, addr)
-         |                                                              ^~~~
-   include/linux/bitops.h:47:17: note: expanded from macro 'bitop'
-      47 |          const##op(nr, addr) : op(nr, addr))
-         |                        ^~~~
-   include/linux/compiler.h:77:42: note: expanded from macro 'unlikely'
-      77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
-         |                                             ^
-   include/asm-generic/bitops/generic-non-atomic.h:166:64: note: passing argument to parameter 'addr' here
-     166 | const_test_bit(unsigned long nr, const volatile unsigned long *addr)
-         |                                                                ^
-   mm/shmem.c:3095:38: error: incompatible pointer types passing 'mm_flags_t *' to parameter of type 'const volatile unsigned long *' [-Wincompatible-pointer-types]
-    3095 |         if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
-         |                                             ^~~~~~~~~~
-   include/linux/bitops.h:60:50: note: expanded from macro 'test_bit'
-      60 | #define test_bit(nr, addr)              bitop(_test_bit, nr, addr)
-         |                                                              ^~~~
-   include/linux/bitops.h:47:32: note: expanded from macro 'bitop'
-      47 |          const##op(nr, addr) : op(nr, addr))
-         |                                       ^~~~
-   include/linux/compiler.h:77:42: note: expanded from macro 'unlikely'
-      77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
-         |                                             ^
-   include/asm-generic/bitops/instrumented-non-atomic.h:139:59: note: passing argument to parameter 'addr' here
-     139 | _test_bit(unsigned long nr, const volatile unsigned long *addr)
-         |                                                           ^
-   mm/shmem.c:3107:6: error: call to undeclared function 'pte_marker_uffd_wp'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    3107 |             pte_marker_uffd_wp(vmf->orig_pte))
-         |             ^
-   mm/shmem.c:3108:11: error: call to undeclared function 'pte_mkuffd_wp'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    3108 |                 entry = pte_mkuffd_wp(entry);
-         |                         ^
-   mm/shmem.c:3108:11: note: did you mean 'pte_mkuffd'?
-   include/asm-generic/pgtable_uffd.h:32:30: note: 'pte_mkuffd' declared here
-      32 | static __always_inline pte_t pte_mkuffd(pte_t pte)
-         |                              ^
->> mm/shmem.c:3108:9: error: assigning to 'pte_t' from incompatible type 'int'
-    3108 |                 entry = pte_mkuffd_wp(entry);
-         |                       ^ ~~~~~~~~~~~~~~~~~~~~
-   6 errors generated.
-
-
-vim +3108 mm/shmem.c
-
-  3064	
-  3065	/*
-  3066	 * Map the shared zero page read-only for a private read fault on a hole.
-  3067	 * This mirrors the zero-page path in do_anonymous_page(): a hole in a
-  3068	 * private mapping is logically all-zeroes and must not be materialized
-  3069	 * into the page cache.
-  3070	 */
-  3071	static vm_fault_t shmem_fault_zeropage(struct vm_fault *vmf)
-  3072	{
-  3073		struct vm_area_struct *vma = vmf->vma;
-  3074		struct mm_struct *mm = vma->vm_mm;
-  3075		unsigned long addr = vmf->address;
-  3076		pte_t entry;
-  3077		vm_fault_t ret = 0;
-  3078	
-  3079		if (pte_alloc(mm, vmf->pmd))
-  3080			return VM_FAULT_OOM;
-  3081	
-  3082		entry = pte_mkspecial(pfn_pte(my_zero_pfn(addr), vma->vm_page_prot));
-  3083	
-  3084		vmf->pte = pte_offset_map_lock(mm, vmf->pmd, addr, &vmf->ptl);
-  3085		if (!vmf->pte)
-  3086			return VM_FAULT_NOPAGE;
-  3087	
-  3088		if ((vmf->flags & FAULT_FLAG_ORIG_PTE_VALID) ?
-  3089		    !pte_same(ptep_get(vmf->pte), vmf->orig_pte) :
-  3090		    !pte_none(ptep_get(vmf->pte))) {
-  3091			update_mmu_tlb(vma, addr, vmf->pte);
-  3092			goto unlock;
-  3093		}
-  3094	
-  3095		if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
-  3096			ret = VM_FAULT_SIGBUS;
-  3097		if (ret)
-  3098			goto unlock;
-  3099	
-  3100		if (userfaultfd_missing(vma)) {
-  3101			pte_unmap_unlock(vmf->pte, vmf->ptl);
-  3102			return handle_userfault(vmf, VM_UFFD_MISSING);
-  3103		}
-  3104	
-  3105		if (userfaultfd_wp(vma) &&
-  3106		    (vmf->flags & FAULT_FLAG_ORIG_PTE_VALID) &&
-  3107		    pte_marker_uffd_wp(vmf->orig_pte))
-> 3108			entry = pte_mkuffd_wp(entry);
-  3109	
-  3110		set_ptes(mm, addr, vmf->pte, entry, 1);
-  3111		update_mmu_cache_range(vmf, vma, addr, vmf->pte, 1);
-  3112		ret = VM_FAULT_NOPAGE;
-  3113	unlock:
-  3114		pte_unmap_unlock(vmf->pte, vmf->ptl);
-  3115		return ret;
-  3116	}
-  3117	
+WARNING:BLOCK_COMMENT_STYLE: Block comments should align the * on each line
+#115: FILE: include/cxl/cxl.h:53:
++ * @reset: device/decoder-type specific callback to reset hw settings
++*/
 
 -- 
 0-DAY CI Kernel Test Service
