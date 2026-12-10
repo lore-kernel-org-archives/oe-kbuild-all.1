@@ -1,87 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903152;
-	b=Y9nn2zVge5ZtHlbP1qL24+Od44iXNqpCBOh7mL/sLoPUONEgb0sOXwXkX1u/wSr0kX1C
-	 WoOgxibkWGV4xZckUjKODeawSHSLkug7WOWK+ZkOY8ijFlnggmD3bc7zsRCSrFvhANYvY
-	 1WPEubJFE0io8DKaZ1b0GHSlIdGvorN5GUjunTdoSrq8qXq1fxBTdTOsKOTaAuutw7b+D
-	 iG9JjIvfxCVMrwWW6q0k68JoblnKU2TAlI/byQfSRLzorS9mfziJ2addWBZTHbECPdPtx
-	 bvTa+pIPxFFSmZp+1YhI+fQnXFHlu8baHNzFbf7YwAQaW8WygyeZbweP05B//6Khe3Q==
+	t=1796905615;
+	b=SpIR7Cs0OZ1PcWvKgKlzx/ceKjje2g90iQJccGC49gvmoS/2ZhoKT8wLat+ACGF8Mx2P
+	 dv2c8bT5zyau3wXnjuAKYNFwOkTp+R6Llc88RHj17GKBvh0g656riqnwNFLjsOjOOubnd
+	 86ICiTm76ubZ1YbjahjhCDxbKhbfRe93MXzemfek3IP6N/oXXBhcpgKeAuGo3aoZXEevT
+	 OMrsHan3kKY6BsQy+Ggxpjt8//uIn0VPIsYhPWxWV1YPhrVqoHmlv1xieQKPzqR9LVobo
+	 K59zNa0eMzfnzIvhfC7NrSlKxX5XIKF/HM/jJwK17LtD5cgyZ4/kzGKPcn30m+u5zLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905615;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=/Mtw8xbMaX0Nt3X/PVfEFb6xcuVWy06cn3/zgykACzA=;
-	b=iIv4Lt8HWPzMrLLcS18sF1wNEv8C6j3Ofb7E3Ruf3X9iohQZV+Lui4xp5kYCPh4QWOt6
-	 yStiILplzkxD49eFjWaPyTfCVGK8KvI6qNK3GbiudDWwuDegoFs7JvQ90e28V/bG+tqpU
-	 sEVvV0N4LU+2jnVBAzMpj3k1ej3epm5L6eBrAbKNmdFvEAsaS+omD+o86dutfwVuM48Dw
-	 GRvNXHjMzxy6efSOYbHk/ioIUlwaC2vxTRxRckPjL+fcHS6jhW5qBvO8Wscm2Jf+0VJZj
-	 IYgVDaxqc8sgP7O8lJ8z+j81E3y1Nq6WRY3e6JXu5w8Jk6Ufnq+O9AEZQnSmkCAEkNA==
+	bh=ksYPqMiZVlEwSh1sDNWAk2HMsBV1SpkGVkLBbKzpnCw=;
+	b=ECy0f/Dqta2QQ7w74EPro6D3AP1RtvqO9TiewyTx6Wsleqok/2t4SWGPTjUh0pyu5NkA
+	 Jah0FdprpH8Fb2Zczs1GPYY71BskuGQdELwqPVZtbUR6/sqOCQKX6Z8vkuR0FZkhBvPp5
+	 rPmB406gHj4AVVFx03PKFFWLv0eWe/RH8if1LXhlnN3qienYypo4nl1u1a8Fun5ac67/G
+	 GEvzdu7apNI2WXjOZUrLmpfHJGJrtpeLnTvi3bQYV+y0hdb+RC9RpnN+uJvF2BRgyenhS
+	 LE4J83CQOFzwZ2yjp0nxpxat+3PVHKelFR6jBiPKj7FSRkyDOfm9+L+3S6BDTGwieaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M1+9CnvR;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VzTlbUbj;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC26B606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 10 Dec 2026 11:45:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC26B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B1E606A31D
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 10 Dec 2026 12:26:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B1E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M1+9CnvR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VzTlbUbj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796903151; x=1828439151;
+  t=1796905615; x=1828441615;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=/Mtw8xbMaX0Nt3X/PVfEFb6xcuVWy06cn3/zgykACzA=;
-  b=M1+9CnvRKNPComc3uLAXcVze4zKdV44dMBepw2TfmuyQeh05jPWUhHTj
-   pp6eL1SXitbqS8WnDNldQM4UPq1247VipiptuzLUW1hI92GVXdH8ml/Ij
-   oF8k5DdOeiKD2Jzfx+Cn65cJZ3z20cicRyqkqwbCT7SMY6ZD7igi+a5D2
-   VnPPFw5LQHVaBw362xNzOtOBWI8AGM0l97GH9hZz0oy10Q9pPSxPBA4p/
-   s8y6G6mhQvmmtbrG4LCjYGPbC4dGtE88n9dWNHq6YJgC4B7eFv8tL9Oyi
-   LoPGUfPY56LuQPJuPZNtqFsQVV9ISZ0iNUxFhVctJjx2kZIh/746v/CHG
-   A==;
-X-CSE-ConnectionGUID: LuSLYl0mSrGaRVqMFa1omg==
-X-CSE-MsgGUID: RAfe3DnXQi2rxMRYh8XSCg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5816651"
+  bh=ksYPqMiZVlEwSh1sDNWAk2HMsBV1SpkGVkLBbKzpnCw=;
+  b=VzTlbUbjLqMpbW/zuyc6sV1O1JxYiMj+FQFECSzo7WlLBxNnhcdm/yPT
+   rtw5pabaxJ34aTP3wVf3uyFQz6CWEhMkAvX3Ps6GxN6L+ruwXkHgiiJGy
+   oYUOhC0ktyVOzz4fmZBefFwsjwhH+j/I+0YLdfZEY1TIeC72v80WM8nJy
+   81GfxP9gW2gprSAjZxGvyVaKAokN7bfDWC9eYe0X6B59YwUHMIPwkgDRj
+   /JPGlFmesYBpnyXoxZNHaYdShsbYa32JQhTO7ci+HTb7RaxfmpWGXz8KB
+   hy6BGn5OT2NY8h+bh/3oUf1NPQCE2va5cuhG+NkM0ovSMPqEomRWH81Va
+   Q==;
+X-CSE-ConnectionGUID: gD69h7/hRBSifdMyMq/Ulw==
+X-CSE-MsgGUID: Isr9R64LRKa58eMNFIqMRw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5805201"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5816651"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:45:50 -0800
-X-CSE-ConnectionGUID: QL4BscOsQ0yw8zC/vUhm6Q==
-X-CSE-MsgGUID: lkbCUoGyQJ2rdMhRJkQ+GQ==
+   d="scan'208";a="5805201"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:26:55 -0800
+X-CSE-ConnectionGUID: gRUkG3WWR02pnAls2qG5EA==
+X-CSE-MsgGUID: S2/PBOsVQY2uGLBD5F2xEg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="16173062"
+   d="scan'208";a="15592810"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa010.fm.intel.com with ESMTP; 10 Dec 2026 03:45:46 -0800
+  by orviesa002.jf.intel.com with ESMTP; 10 Dec 2026 04:26:53 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbcal-000000005ux-0Txy;
-	Thu, 10 Dec 2026 11:45:43 +0000
-Date: Thu, 10 Dec 2026 19:45:16 +0800
+	id 1xbdEY-0000000061X-3SkV;
+	Thu, 10 Dec 2026 12:26:50 +0000
+Date: Thu, 10 Dec 2026 20:26:43 +0800
 From: kernel test robot <lkp@intel.com>
-To: Rosen Penev <rosenp@gmail.com>, Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Stanislaw Gruszka <sgruszka@redhat.com>
-Cc: oe-kbuild-all@lists.linux.dev, Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB
- register access after bus hang
-Message-ID: <20261210193936.i8gcNiK1-lkp@intel.com>
-References: <20261210001619.110708-5-rosenp@gmail.com>
+To: Dmitry Baryshkov <lumag@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] regulator: qcom-rpmh: don't read back XOB resources
+Message-ID: <20261210201619.1tlW7XZ5-lkp@intel.com>
+References: <20261209-fix-sm8150-rpmh-v1-1-181f292c1ce4@oss.qualcomm.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -93,67 +89,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210001619.110708-5-rosenp@gmail.com>
+In-Reply-To: <20261209-fix-sm8150-rpmh-v1-1-181f292c1ce4@oss.qualcomm.com>
 
-Hi Rosen,
+Hi Dmitry,
 
-kernel test robot noticed the following build errors:
+kernel test robot noticed the following build warnings:
 
-[auto build test ERROR on wireless/main]
-[also build test ERROR on linus/master v7.4-rc6]
-[cannot apply to wireless-next/main next-20261209]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+[auto build test WARNING on d14d00a5fea1ee2540be6a2238314b7ba1e41f86]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Rosen-Penev/wifi-mt76-mt76x02-keep-frames-with-a-bad-FCS-away-from-the-station/20261209-161611
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git main
-patch link:    https://lore.kernel.org/r/20261210001619.110708-5-rosenp%40gmail.com
-patch subject: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB register access after bus hang
-config: x86_64-rhel-9.4-bpf (https://download.01.org/0day-ci/archive/20261210/20261210193936.i8gcNiK1-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210193936.i8gcNiK1-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Dmitry-Baryshkov/regulator-qcom-rpmh-don-t-read-back-XOB-resources/20261209-153923
+base:   d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+patch link:    https://lore.kernel.org/r/20261209-fix-sm8150-rpmh-v1-1-181f292c1ce4%40oss.qualcomm.com
+patch subject: [PATCH] regulator: qcom-rpmh: don't read back XOB resources
+config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261210/20261210201619.1tlW7XZ5-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210201619.1tlW7XZ5-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261210193936.i8gcNiK1-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261210201619.1tlW7XZ5-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
-   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c: In function 'mt76x2u_resume':
->> drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:9: error: 'mdev' undeclared (first use in this function); did you mean 'dev'?
-     126 |         mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
-         |         ^~~~
-         |         dev
-   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:9: note: each undeclared identifier is reported only once for each function it appears in
-
-
-vim +126 drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
-
-   112	
-   113	static int __maybe_unused mt76x2u_resume(struct usb_interface *intf)
-   114	{
-   115		struct mt76x02_dev *dev = usb_get_intfdata(intf);
-   116		int err;
-   117	
-   118		err = mt76u_resume_rx(&dev->mt76);
-   119		if (err < 0)
-   120			goto err;
-   121	
-   122		err = mt76x2u_init_hardware(dev);
-   123		if (err < 0)
-   124			goto err;
-   125	
- > 126		mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
-   127	
-   128		return 0;
-   129	
-   130	err:
-   131		mt76x2u_cleanup(dev);
-   132		return err;
-   133	}
-   134	
+>> Warning: drivers/regulator/qcom-rpmh-regulator.c:508 function parameter 'rsc_name' not described in 'rpmh_regulator_is_xob_resource'
+>> Warning: drivers/regulator/qcom-rpmh-regulator.c:508 expecting prototype for rpmh_regulator_init_vreg(). Prototype was for rpmh_regulator_is_xob_resource() instead
 
 -- 
 0-DAY CI Kernel Test Service
