@@ -1,91 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937331;
-	b=NE+UQvAy293JMbn0vL9Rp9idYIImZ5Krv5wM3c3QZC9Hda+CBES2mwXqnyuVe/duC/DH
-	 MNR6HPj+kcLVoh4b/26nO0DtqnCRKnzAOcv4NJUkyJ7i564FCu/2YzSiOvjQsqXym/dW6
-	 m/YUWktyfgaTAt3IVbAqGbQi7E6S23q7KkfnmzzIAC9QjhGOM9b/7FVoWVdcUYXuZoNrU
-	 xqF+K2RC1u00+XCJGUckTojUButkQGvSG3555FdkdL/UUz9524/pVGeGWebB/yVH+sbOx
-	 1FJAW47XUsDnLlZ34JpSQ7Gwei5b2q2VowUxIpB4XD13J2gfGDHWkelYDNqW+3jKR9w==
+	t=1796943779;
+	b=RxCB2v4ukt/xfx35pPw7zni8K037HfVmh1uqzUuGkadQY/QCav/aCF0hsy31DjdBUu46
+	 xi4Z+FhZdGjJNmOMhspR7Jx6NGnMnpBMv3KW3PFUqdbigq/s8oxEo/80z8FipXWy2QWaH
+	 YfMAi4gLVHJ+n7EMkLHw+mgxKtovuYN6M7pAQsfRhCv//zDaf4lvOR9bSmJlUIgXeg+LZ
+	 MXGwazJGmHL4NYbwVOhhcKZu0y79zjGVFNgLngoZBz00ud2/7Fn9oJVPtY/YOCYiqMeeC
+	 X/NV+B6/lbYuLjMj8lx4ujeabNqc+Gurfwe62AJssKcWUqGcjxry3eFBKnZQi/CSa6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937331;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943779;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=rGJ8R4mxhYhcm1QvWBGHHvTtgCLZfkqX9BN2CXDFYD0=;
-	b=oRHb8Nmn+AjX6n9g9wZRLT9BTrh6ENVRGlHzW5nQXienQAzhR0qG7ks170E0zBsxpQV/
-	 YoRrfkHGuM+9BxGEwcxGSk8+aJuwMUnCT0xfTEULn2fLwleVd1cZPiMmBgR49yy+CR6vz
-	 uJZpvL+VxgmDyz6zhckxd/BtNUtu9PA1TPHxJ0Hll1KvHefXq1iJ25XI/AhL8E/IlNtBB
-	 SWwYv0mb4v07nDIwPk41r1Y4ml+mHo4aWz26pwR9ZeILl8OBoZBoGQh/qotJlWoVG2cL8
-	 8QKBxM9xgABgtbHRE9yU6HbutXkR+4Ncg49oJBIHnTbL04ugGDeiLQUf6S20wsi4Ntw==
+	bh=GDuRqrFRaeaazM3+uUAKqVuInrXaDAaVP5vexHYNKks=;
+	b=NYzZyH8TO8mCNIHJLVVJ+qNKgUjLxqzJbsQ8q73hB2htBs+W1HqRw2eJJlh1z2GR+x7g
+	 kmQqPRz1Ou7KLkdP57If2yByiYWySwozJ8XzMI9H1eW7/gWzuiRFpr10DrKtMLcJnqDpD
+	 MLsoQv6V6yoFP7we15isSK7h8xgTPo+oRrJPygfJWDaIS1ZBwttoXTurdNEzGC6cGegvf
+	 b1FweaxIpQFz4WR4ZP5OrPGlnIPR6rHkLIIoI8I1hNI0JNqSEz/v6gENR07lO0at4/Pm6
+	 T1DJNmsk+7ORV7Ce99DM6p06JDaN6A9WQv9fpLyrhO5+TsJ7M4VsRBLgCVz1e0LBd6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mktRuqMt;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UP8K7m3R;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E9C606A325;
-	Thu, 10 Dec 2026 21:15:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E9C606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED911606A31A;
+	Thu, 10 Dec 2026 23:02:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED911606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mktRuqMt
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UP8K7m3R
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796937332; x=1828473332;
+  t=1796943775; x=1828479775;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=rGJ8R4mxhYhcm1QvWBGHHvTtgCLZfkqX9BN2CXDFYD0=;
-  b=mktRuqMtSfgST7rw5+wVKoXiQfwwo/ro4IE3u0TdV1ZBNnIrFksDUJDU
-   vaboopM6wodESnZtwwx0/vhVdSu5/PfFXvwxXImz94N2RKhPRocYIQsJC
-   nu/sU61uQEBNCcrPWvXmpiMulznNOTVIgAQvhRhuFuJjQVtoIOzzTyR13
-   BtEab++WtStvmKkHgTxUrOqxlBxcIK9l4lLQTy7Yewuic4C2KxoSfUlvA
-   NyD3JwaJeuuAyTeRhWzT+GTAtTIsitAvzOj2Ca6IjHgqZ+LBed4Fc1Ztx
-   emoc6zm3LDtXTxkPU8gaD9OnwkbMFyZ4Ds/otJBBWFeMHxfH5VqQvogrT
-   Q==;
-X-CSE-ConnectionGUID: WA/m6OTXRLqD68+vluTGew==
-X-CSE-MsgGUID: iQWmrLrWSVqEX2ftmewXAg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5829455"
+  bh=GDuRqrFRaeaazM3+uUAKqVuInrXaDAaVP5vexHYNKks=;
+  b=UP8K7m3Rc2hw2hvDGheG9ZACmiOJm1lXHxeFZzXeNxnvOoGv4CCrBO9j
+   VguNjyk5mAHAxkXovi+eefZ140Uaexqa9ToUf4xY0DrKxOcMn/B9bUiTr
+   LOHs+1GebgkKZukcmfPVK6npfPH6Lku5pkDNbelesiQ5A+glJU5EDgdpj
+   IurPNs9a7jdht2LAZvN0XZsBYAItPWkyXghdPxx58ckCzJjj8A6M9zC4Y
+   5Xi3uWzOjmCYz9ryt8Z+5fw/MPeD3ypl7CrNIipSG2npVBMIyowwYeUmg
+   W625c7jQM/33qbjs+yQiqklbBjx3xXdJbRnRf24fCZN/g5PVif4C/AQle
+   w==;
+X-CSE-ConnectionGUID: Ljs2ZKHFQ06lgIoGvcI8eg==
+X-CSE-MsgGUID: dR7/gBtGS7+/rfDRzJ/LaA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5947888"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5829455"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 13:15:31 -0800
-X-CSE-ConnectionGUID: II9vtFTpTvOCeYrzF5fG3A==
-X-CSE-MsgGUID: 3Jnndw7vS++3Vb+UAxFx4Q==
+   d="scan'208";a="5947888"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 15:02:53 -0800
+X-CSE-ConnectionGUID: WYgi0tLgTH+Ht4sERc6ywQ==
+X-CSE-MsgGUID: wp8fialRR3aBANemao08AQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15851490"
+   d="scan'208";a="15589295"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa009.fm.intel.com with ESMTP; 10 Dec 2026 13:15:26 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 10 Dec 2026 15:02:52 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xblU3-000000007Il-3RdN;
-	Thu, 10 Dec 2026 21:15:23 +0000
-Date: Fri, 11 Dec 2026 05:15:13 +0800
+	id 1xbnA1-000000007dL-0ZUQ;
+	Thu, 10 Dec 2026 23:02:49 +0000
+Date: Fri, 11 Dec 2026 07:02:38 +0800
 From: kernel test robot <lkp@intel.com>
-To: pip-izony <eeodqql09@gmail.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Yu Kuai <yukuai@kernel.org>, Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>
 Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Andrei Kuchynski <akuchynski@chromium.org>,
-	Benson Leung <bleung@chromium.org>,
-	Jameson Thies <jthies@google.com>,
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
-	Johan Hovold <johan@kernel.org>,
-	Hsin-Te Yuan <yuanhsinte@chromium.org>, Jacob Riff <jacob@riff.dk>,
-	Prashant Malani <pmalani@chromium.org>,
-	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Kyungtae Kim <Kyungtae.Kim@dartmouth.edu>,
-	Seungjin Bae <eeodqql09@gmail.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] usb: typec: ucsi: Use the Swap to DFP/UFP bits for the
- data role capability
-Message-ID: <20261211050429.LCFLVIm2-lkp@intel.com>
-References: <20261210080721.219855-3-eeodqql09@gmail.com>
+	linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] md/raid10: use core discard handling for near layouts
+Message-ID: <20261211065435.973WZPy8-lkp@intel.com>
+References: <20261210085356.413116-22-yukuai@kernel.org>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -97,236 +86,247 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210080721.219855-3-eeodqql09@gmail.com>
+In-Reply-To: <20261210085356.413116-22-yukuai@kernel.org>
 
-Hi pip-izony,
+Hi Yu,
 
 kernel test robot noticed the following build errors:
 
-[auto build test ERROR on usb/usb-testing]
-[also build test ERROR on usb/usb-next usb/usb-linus linus/master v7.4-rc6 next-20261210]
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc6 next-20261210]
+[cannot apply to song-md/md-next]
 [If your patch is applied to the wrong git tree, kindly drop us a note.
 And when submitting patch, we suggest to use '--base' as documented in
 https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/pip-izony/usb-typec-ucsi-Use-the-Swap-to-DFP-UFP-bits-for-the-data-role-capability/20261210-030723
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git usb-testing
-patch link:    https://lore.kernel.org/r/20261210080721.219855-3-eeodqql09%40gmail.com
-patch subject: [PATCH] usb: typec: ucsi: Use the Swap to DFP/UFP bits for the data role capability
-config: x86_64-buildonly-randconfig-1003-20261210 (https://download.01.org/0day-ci/archive/20261211/20261211050429.LCFLVIm2-lkp@intel.com/config)
+url:    https://github.com/intel-lab-lkp/linux/commits/Yu-Kuai/md-raid10-use-core-discard-handling-for-near-layouts/20261210-165352
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261210085356.413116-22-yukuai%40kernel.org
+patch subject: [PATCH] md/raid10: use core discard handling for near layouts
+config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261211/20261211065435.973WZPy8-lkp@intel.com/config)
 compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211050429.LCFLVIm2-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211065435.973WZPy8-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211050429.LCFLVIm2-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211065435.973WZPy8-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
->> drivers/usb/typec/ucsi/ucsi.c:1874:15: error: use of undeclared identifier 'UCSI_CONCAP_SWAP_TO_UFP'
-    1874 |                 cap->data = UCSI_CONCAP(con, SWAP_TO_UFP) ?
-         |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/usb/typec/ucsi/ucsi.h:455:35: note: expanded from macro 'UCSI_CONCAP'
-     455 |         ucsi_bitfield_read((_con_)->cap, UCSI_CONCAP_##_field_, (_con_)->ucsi->version)
-         |                                          ^~~~~~~~~~~~~~~~~~~~~
-   <scratch space>:127:1: note: expanded from here
-     127 | UCSI_CONCAP_SWAP_TO_UFP
-         | ^~~~~~~~~~~~~~~~~~~~~~~
->> drivers/usb/typec/ucsi/ucsi.c:1877:15: error: use of undeclared identifier 'UCSI_CONCAP_SWAP_TO_DFP'
-    1877 |                 cap->data = UCSI_CONCAP(con, SWAP_TO_DFP) ?
-         |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/usb/typec/ucsi/ucsi.h:455:35: note: expanded from macro 'UCSI_CONCAP'
-     455 |         ucsi_bitfield_read((_con_)->cap, UCSI_CONCAP_##_field_, (_con_)->ucsi->version)
-         |                                          ^~~~~~~~~~~~~~~~~~~~~
-   <scratch space>:149:1: note: expanded from here
-     149 | UCSI_CONCAP_SWAP_TO_DFP
-         | ^~~~~~~~~~~~~~~~~~~~~~~
-   2 errors generated.
+>> drivers/md/raid10.c:4047:13: error: use of undeclared identifier 'MD_FAST_DISCARD'; did you mean 'STAT_DISCARD'?
+    4047 |         assign_bit(MD_FAST_DISCARD, &mddev->flags,
+         |                    ^~~~~~~~~~~~~~~
+         |                    STAT_DISCARD
+   include/linux/bitops.h:307:22: note: expanded from macro 'assign_bit'
+     307 |         ((value) ? set_bit((nr), (addr)) : clear_bit((nr), (addr)))
+         |                             ^~
+   include/linux/blk_types.h:457:2: note: 'STAT_DISCARD' declared here
+     457 |         STAT_DISCARD,
+         |         ^
+>> drivers/md/raid10.c:4047:13: error: use of undeclared identifier 'MD_FAST_DISCARD'; did you mean 'STAT_DISCARD'?
+    4047 |         assign_bit(MD_FAST_DISCARD, &mddev->flags,
+         |                    ^~~~~~~~~~~~~~~
+         |                    STAT_DISCARD
+   include/linux/bitops.h:307:48: note: expanded from macro 'assign_bit'
+     307 |         ((value) ? set_bit((nr), (addr)) : clear_bit((nr), (addr)))
+         |                                                       ^~
+   include/linux/blk_types.h:457:2: note: 'STAT_DISCARD' declared here
+     457 |         STAT_DISCARD,
+         |         ^
+   drivers/md/raid10.c:5092:3: error: field designator 'map_sector' does not refer to any field in type 'struct md_personality'; did you mean 'bitmap_sector'?
+    5092 |         .map_sector     = raid10_map_sector,
+         |          ^~~~~~~~~~
+         |          bitmap_sector
+   drivers/md/md.h:798:9: note: 'bitmap_sector' declared here
+     798 |         void (*bitmap_sector)(struct mddev *mddev, sector_t *offset,
+         |                ^
+   drivers/md/raid10.c:5092:16: error: incompatible function pointer types initializing 'void (*)(struct mddev *, sector_t *, unsigned long *)' (aka 'void (*)(struct mddev *, unsigned long long *, unsigned long *)') with an expression of type 'sector_t (struct mddev *, struct md_rdev *, sector_t)' (aka 'unsigned long long (struct mddev *, struct md_rdev *, unsigned long long)') [-Wincompatible-function-pointer-types]
+    5092 |         .map_sector     = raid10_map_sector,
+         |                           ^~~~~~~~~~~~~~~~~
+   4 errors generated.
 
 
-vim +/UCSI_CONCAP_SWAP_TO_UFP +1874 drivers/usb/typec/ucsi/ucsi.c
+vim +4047 drivers/md/raid10.c
 
-  1829	
-  1830	static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
-  1831	{
-  1832		struct typec_capability *cap = &con->typec_cap;
-  1833		enum typec_accessory *accessory = cap->accessory;
-  1834		enum usb_role u_role = USB_ROLE_NONE;
-  1835		u64 command;
-  1836		char *name;
-  1837		int ret;
-  1838	
-  1839		name = kasprintf(GFP_KERNEL, "%s-con%d", dev_name(ucsi->dev), con->num);
-  1840		if (!name)
-  1841			return -ENOMEM;
-  1842	
-  1843		con->wq = create_singlethread_workqueue(name);
-  1844		kfree(name);
-  1845		if (!con->wq)
-  1846			return -ENOMEM;
-  1847	
-  1848		INIT_WORK(&con->work, ucsi_handle_connector_change);
-  1849		init_completion(&con->complete);
-  1850		mutex_init(&con->lock);
-  1851		lockdep_set_class(&con->lock, &con->lock_key);
-  1852		INIT_LIST_HEAD(&con->partner_tasks);
-  1853		con->ucsi = ucsi;
-  1854	
-  1855		cap->fwnode = ucsi_find_fwnode(con);
-  1856		con->usb_role_sw = fwnode_usb_role_switch_get(cap->fwnode);
-  1857		if (IS_ERR(con->usb_role_sw))
-  1858			return dev_err_probe(ucsi->dev, PTR_ERR(con->usb_role_sw),
-  1859				"con%d: failed to get usb role switch\n", con->num);
-  1860	
-  1861		/* Delay other interactions with the con until registration is complete */
-  1862		mutex_lock(&con->lock);
-  1863	
-  1864		/* Get connector capability */
-  1865		command = UCSI_GET_CONNECTOR_CAPABILITY;
-  1866		command |= UCSI_CONNECTOR_NUMBER(con->num);
-  1867		ret = ucsi_send_command(ucsi, command, &con->cap, sizeof(con->cap));
-  1868		if (ret < 0)
-  1869			goto out_unlock;
-  1870	
-  1871		if (UCSI_CONCAP(con, OPMODE_DRP))
-  1872			cap->data = TYPEC_PORT_DRD;
-  1873		else if (UCSI_CONCAP(con, OPMODE_DFP))
-> 1874			cap->data = UCSI_CONCAP(con, SWAP_TO_UFP) ?
-  1875				    TYPEC_PORT_DRD : TYPEC_PORT_DFP;
-  1876		else if (UCSI_CONCAP(con, OPMODE_UFP))
-> 1877			cap->data = UCSI_CONCAP(con, SWAP_TO_DFP) ?
-  1878				    TYPEC_PORT_DRD : TYPEC_PORT_UFP;
-  1879	
-  1880		if (UCSI_CONCAP(con, PROVIDER) && UCSI_CONCAP(con, CONSUMER))
-  1881			cap->type = TYPEC_PORT_DRP;
-  1882		else if (UCSI_CONCAP(con, PROVIDER))
-  1883			cap->type = TYPEC_PORT_SRC;
-  1884		else if (UCSI_CONCAP(con, CONSUMER))
-  1885			cap->type = TYPEC_PORT_SNK;
-  1886	
-  1887		cap->revision = ucsi->cap.typec_version;
-  1888		cap->pd_revision = ucsi->cap.pd_version;
-  1889		cap->svdm_version = SVDM_VER_2_0;
-  1890		cap->prefer_role = TYPEC_NO_PREFERRED_ROLE;
-  1891	
-  1892		if (UCSI_CONCAP(con, OPMODE_AUDIO_ACCESSORY))
-  1893			*accessory++ = TYPEC_ACCESSORY_AUDIO;
-  1894		if (UCSI_CONCAP(con, OPMODE_DEBUG_ACCESSORY))
-  1895			*accessory = TYPEC_ACCESSORY_DEBUG;
-  1896	
-  1897		if (UCSI_CONCAP_USB2_SUPPORT(con))
-  1898			cap->usb_capability |= USB_CAPABILITY_USB2;
-  1899		if (UCSI_CONCAP_USB3_SUPPORT(con))
-  1900			cap->usb_capability |= USB_CAPABILITY_USB3;
-  1901		if (UCSI_CONCAP_USB4_SUPPORT(con))
-  1902			cap->usb_capability |= USB_CAPABILITY_USB4;
-  1903	
-  1904		cap->driver_data = con;
-  1905		cap->ops = &ucsi_ops;
-  1906		cap->no_mode_control = !(con->ucsi->cap.features & UCSI_CAP_ALT_MODE_OVERRIDE);
-  1907	
-  1908		if (ucsi->version >= UCSI_VERSION_2_0)
-  1909			con->typec_cap.orientation_aware = true;
-  1910	
-  1911		if (ucsi->ops->update_connector)
-  1912			ucsi->ops->update_connector(con);
-  1913	
-  1914		ret = ucsi_register_port_psy(con);
-  1915		if (ret)
-  1916			goto out;
-  1917	
-  1918		/* Register the connector */
-  1919		con->port = typec_register_port(ucsi->dev, cap);
-  1920		if (IS_ERR(con->port)) {
-  1921			ret = PTR_ERR(con->port);
-  1922			goto out;
-  1923		}
-  1924	
-  1925		if (!(ucsi->quirks & UCSI_DELAY_DEVICE_PDOS))
-  1926			ucsi_register_device_pdos(con);
-  1927	
-  1928		/* Alternate modes */
-  1929		ret = ucsi_register_altmodes(con, UCSI_RECIPIENT_CON);
-  1930		if (ret) {
-  1931			dev_err(ucsi->dev, "con%d: failed to register alt modes\n",
-  1932				con->num);
-  1933			goto out;
-  1934		}
-  1935	
-  1936		/* Get the status */
-  1937		ret = ucsi_get_connector_status(con, false);
-  1938		if (ret) {
-  1939			dev_err(ucsi->dev, "con%d: failed to get status\n", con->num);
-  1940			goto out;
-  1941		}
-  1942	
-  1943		if (ucsi->ops->connector_status)
-  1944			ucsi->ops->connector_status(con);
-  1945	
-  1946		switch (UCSI_CONSTAT(con, PARTNER_TYPE)) {
-  1947		case UCSI_CONSTAT_PARTNER_TYPE_UFP:
-  1948		case UCSI_CONSTAT_PARTNER_TYPE_CABLE_AND_UFP:
-  1949			u_role = USB_ROLE_HOST;
-  1950			fallthrough;
-  1951		case UCSI_CONSTAT_PARTNER_TYPE_CABLE:
-  1952			typec_set_data_role(con->port, TYPEC_HOST);
-  1953			break;
-  1954		case UCSI_CONSTAT_PARTNER_TYPE_DFP:
-  1955			u_role = USB_ROLE_DEVICE;
-  1956			typec_set_data_role(con->port, TYPEC_DEVICE);
-  1957			break;
-  1958		default:
-  1959			break;
-  1960		}
-  1961	
-  1962		/* Check if there is already something connected */
-  1963		if (UCSI_CONSTAT(con, CONNECTED)) {
-  1964			typec_set_pwr_role(con->port, UCSI_CONSTAT(con, PWR_DIR));
-  1965			ucsi_register_partner(con);
-  1966			ucsi_pwr_opmode_change(con);
-  1967			ucsi_orientation(con);
-  1968			ucsi_port_psy_changed(con);
-  1969			if (con->ucsi->cap.features & UCSI_CAP_GET_PD_MESSAGE)
-  1970				ucsi_get_partner_identity(con);
-  1971			if (con->ucsi->cap.features & UCSI_CAP_CABLE_DETAILS)
-  1972				ucsi_check_cable(con);
-  1973		}
-  1974	
-  1975		/* Only notify USB controller if partner supports USB data */
-  1976		if (!(UCSI_CONSTAT(con, PARTNER_FLAG_USB)))
-  1977			u_role = USB_ROLE_NONE;
-  1978	
-  1979		ret = usb_role_switch_set_role(con->usb_role_sw, u_role);
-  1980		if (ret) {
-  1981			dev_err(ucsi->dev, "con:%d: failed to set usb role:%d\n",
-  1982				con->num, u_role);
-  1983			ret = 0;
-  1984		}
-  1985	
-  1986		if (con->partner && UCSI_CONSTAT(con, PWR_OPMODE) == UCSI_CONSTAT_PWR_OPMODE_PD) {
-  1987			ucsi_register_device_pdos(con);
-  1988			ucsi_get_src_pdos(con);
-  1989			ucsi_check_altmodes(con);
-  1990			ucsi_check_connector_capability(con);
-  1991		}
-  1992	
-  1993		trace_ucsi_register_port(con->num, con);
-  1994	
-  1995	out:
-  1996		fwnode_handle_put(cap->fwnode);
-  1997	out_unlock:
-  1998		mutex_unlock(&con->lock);
-  1999	
-  2000		if (ret && con->wq) {
-  2001			destroy_workqueue(con->wq);
-  2002			con->wq = NULL;
-  2003		}
-  2004	
-  2005		return ret;
-  2006	}
-  2007	
+  3907	
+  3908	static int raid10_run(struct mddev *mddev)
+  3909	{
+  3910		struct r10conf *conf;
+  3911		int i, disk_idx;
+  3912		struct raid10_info *disk;
+  3913		struct md_rdev *rdev;
+  3914		sector_t size;
+  3915		sector_t min_offset_diff = 0;
+  3916		int first = 1;
+  3917		int ret = -EIO;
+  3918	
+  3919		if (mddev->private == NULL) {
+  3920			conf = setup_conf(mddev);
+  3921			if (IS_ERR(conf))
+  3922				return PTR_ERR(conf);
+  3923			mddev->private = conf;
+  3924		}
+  3925		conf = mddev->private;
+  3926		if (!conf)
+  3927			goto out;
+  3928	
+  3929		rcu_assign_pointer(mddev->thread, conf->thread);
+  3930		rcu_assign_pointer(conf->thread, NULL);
+  3931	
+  3932		if (mddev_is_clustered(conf->mddev)) {
+  3933			int fc, fo;
+  3934	
+  3935			fc = (mddev->layout >> 8) & 255;
+  3936			fo = mddev->layout & (1<<16);
+  3937			if (fc > 1 || fo > 0) {
+  3938				pr_err("only near layout is supported by clustered"
+  3939					" raid10\n");
+  3940				goto out_free_conf;
+  3941			}
+  3942		}
+  3943	
+  3944		rdev_for_each(rdev, mddev) {
+  3945			long long diff;
+  3946	
+  3947			disk_idx = rdev->raid_disk;
+  3948			if (disk_idx < 0)
+  3949				continue;
+  3950			if (disk_idx >= conf->geo.raid_disks &&
+  3951			    disk_idx >= conf->prev.raid_disks)
+  3952				continue;
+  3953			disk = conf->mirrors + disk_idx;
+  3954	
+  3955			if (test_bit(Replacement, &rdev->flags)) {
+  3956				if (disk->replacement)
+  3957					goto out_free_conf;
+  3958				disk->replacement = rdev;
+  3959			} else {
+  3960				if (disk->rdev)
+  3961					goto out_free_conf;
+  3962				disk->rdev = rdev;
+  3963			}
+  3964			diff = (rdev->new_data_offset - rdev->data_offset);
+  3965			if (!mddev->reshape_backwards)
+  3966				diff = -diff;
+  3967			if (diff < 0)
+  3968				diff = 0;
+  3969			if (first || diff < min_offset_diff)
+  3970				min_offset_diff = diff;
+  3971	
+  3972			disk->head_position = 0;
+  3973			first = 0;
+  3974		}
+  3975	
+  3976		if (!mddev_is_dm(conf->mddev)) {
+  3977			int err = raid10_set_queue_limits(mddev);
+  3978	
+  3979			if (err) {
+  3980				ret = err;
+  3981				goto out_free_conf;
+  3982			}
+  3983		}
+  3984	
+  3985		/* need to check that every block has at least one working mirror */
+  3986		if (!enough(conf, -1)) {
+  3987			pr_err("md/raid10:%s: not enough operational mirrors.\n",
+  3988			       mdname(mddev));
+  3989			goto out_free_conf;
+  3990		}
+  3991	
+  3992		if (conf->reshape_progress != MaxSector) {
+  3993			/* must ensure that shape change is supported */
+  3994			if (conf->geo.far_copies != 1 &&
+  3995			    conf->geo.far_offset == 0)
+  3996				goto out_free_conf;
+  3997			if (conf->prev.far_copies != 1 &&
+  3998			    conf->prev.far_offset == 0)
+  3999				goto out_free_conf;
+  4000		}
+  4001	
+  4002		mddev->degraded = 0;
+  4003		for (i = 0;
+  4004		     i < conf->geo.raid_disks
+  4005			     || i < conf->prev.raid_disks;
+  4006		     i++) {
+  4007	
+  4008			disk = conf->mirrors + i;
+  4009	
+  4010			if (!disk->rdev && disk->replacement) {
+  4011				/* The replacement is all we have - use it */
+  4012				disk->rdev = disk->replacement;
+  4013				disk->replacement = NULL;
+  4014				clear_bit(Replacement, &disk->rdev->flags);
+  4015			}
+  4016	
+  4017			if (!disk->rdev ||
+  4018			    !test_bit(In_sync, &disk->rdev->flags)) {
+  4019				disk->head_position = 0;
+  4020				mddev->degraded++;
+  4021				if (disk->rdev &&
+  4022				    disk->rdev->saved_raid_disk < 0)
+  4023					conf->fullsync = 1;
+  4024			}
+  4025	
+  4026			if (disk->replacement &&
+  4027			    !test_bit(In_sync, &disk->replacement->flags) &&
+  4028			    disk->replacement->saved_raid_disk < 0) {
+  4029				conf->fullsync = 1;
+  4030			}
+  4031		}
+  4032	
+  4033		if (mddev->resync_offset != MaxSector)
+  4034			pr_notice("md/raid10:%s: not clean -- starting background reconstruction\n",
+  4035				  mdname(mddev));
+  4036		pr_info("md/raid10:%s: active with %d out of %d devices\n",
+  4037			mdname(mddev), conf->geo.raid_disks - mddev->degraded,
+  4038			conf->geo.raid_disks);
+  4039		/*
+  4040		 * Ok, everything is just fine now
+  4041		 */
+  4042		mddev->dev_sectors = conf->dev_sectors;
+  4043		size = raid10_size(mddev, 0, 0);
+  4044		md_set_array_sectors(mddev, size);
+  4045		mddev->resync_max_sectors = size;
+  4046		set_bit(MD_FAILFAST_SUPPORTED, &mddev->flags);
+> 4047		assign_bit(MD_FAST_DISCARD, &mddev->flags,
+  4048			   !mddev_is_clustered(mddev) &&
+  4049			   conf->geo.far_copies == 1 && !conf->geo.far_offset);
+  4050	
+  4051		if (md_integrity_register(mddev))
+  4052			goto out_free_conf;
+  4053	
+  4054		if (conf->reshape_progress != MaxSector) {
+  4055			unsigned long before_length, after_length;
+  4056	
+  4057			before_length = ((1 << conf->prev.chunk_shift) *
+  4058					 conf->prev.far_copies);
+  4059			after_length = ((1 << conf->geo.chunk_shift) *
+  4060					conf->geo.far_copies);
+  4061	
+  4062			if (max(before_length, after_length) > min_offset_diff) {
+  4063				/* This cannot work */
+  4064				pr_warn("md/raid10: offset difference not enough to continue reshape\n");
+  4065				goto out_free_conf;
+  4066			}
+  4067			conf->offset_diff = min_offset_diff;
+  4068	
+  4069			clear_bit(MD_RECOVERY_SYNC, &mddev->recovery);
+  4070			clear_bit(MD_RECOVERY_CHECK, &mddev->recovery);
+  4071			set_bit(MD_RECOVERY_RESHAPE, &mddev->recovery);
+  4072			set_bit(MD_RECOVERY_NEEDED, &mddev->recovery);
+  4073		}
+  4074	
+  4075		return 0;
+  4076	
+  4077	out_free_conf:
+  4078		md_unregister_thread(mddev, &mddev->thread);
+  4079		raid10_free_conf(conf);
+  4080		mddev->private = NULL;
+  4081	out:
+  4082		return ret;
+  4083	}
+  4084	
 
 -- 
 0-DAY CI Kernel Test Service
