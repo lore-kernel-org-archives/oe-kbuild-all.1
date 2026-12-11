@@ -1,77 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981722;
-	b=YIaYyUsC+5X2KhKE0Z/ssTTLIGmzXiOJyR1SHqfhCy0k59Q0thUl3bcKQmK+focV3COP
-	 VnCcLvxjPIWLMQ30Ohw1GzUYsR+8hVcgbsuRpRapBlmuZ4nZtvTTBHPYnMUHGf6N2+yek
-	 MvmiEeLcTqpnVcR5v9JVDIf8kETQX0jiNKAVdIU7M9CWtoqzx6aBg3NcJ7oFoqsuxocA2
-	 ptEh1HA3a8tctW8kHssdsFU7YB/Y9IWSHrLThyQGPjDGMeuB7dVgu37r1nHJ0SMaRHlVA
-	 MUSfynexuM33FysOkBURibcd9NHpkNLLyQxWQoalU1bkGKvTieqvQ8A2f1ZkmfqBWJA==
+	t=1796984531;
+	b=xKCMz2yLyd/bCHXTOrCtCAWHAzj8Icfy56FQkI9wZA7JziWm0QCsowfuyBw9klOlfDZv
+	 wL986Sto7jmpaZFxfBSeZatOquTVsHL5s8q+fcckgskyOauw+wVci1GOiRBsK64yM9AuY
+	 CSo5Bg2zISGFdDMt+7akMfQEc1URL4J0585adOsdwEdPMfRTYLod8xGaZP97k9HD5Q7tz
+	 svmZYWmrGPAcCcTsZ2M8wWTvS6/ZOe9tNhcum6m2MKcxNverpqbKDyzvnpKe9mil/+Oa5
+	 RreoxKwpHnH1nFFD+c7NGmvfntyqju7hrcN5Vq99zFwQ49m5wveTlEDPGVR2G17eN6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984531;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=KGJL4by31qjhtFOXdz+mC7RxkuJGHOgmQu6UEuZVq/M=;
-	b=eA+HQevU1+2W5Rj7jDGzG43yoXNhjnaTifTRAhAx5vy96tBPb1b7dCd2sGwNyCRIjy5N
-	 N2fYEMiUykII5ANTMvJ4Ke1E94IKCkcYhdsXJw56TyadhZBixUtz/7R3n4uN5xpU7TUkW
-	 hfXtM+/CZC8foUxXGHETmTEL0wpa9ZnEXp/sKeyYhk9lp7gsXN7kSfoD65xFWHSPLHgYn
-	 zuX1cxRjC/ixLvbGQ/lhMqzpAhCZuH6MWC5xovi85WsvqobCmVvyi/TRgHQbTUMbjhRK+
-	 vLalscAnKMdFZ60eqkLvOkbst2r+hF1aQM0uUH4QdmGCcnPMV7sfLvmA4d4hzbXOMwg==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=3rX1NCeWdLEtpaXs0SiOvzCTu2DybkSfc9DfJcytthY=;
+	b=nHGQi8aH8tOAmeuNvamuyyjSVcHikBl4kyIdqGk+RVx2hdXB4Zb+43HhoCfvVdWdc9uO
+	 HywTZkdnCaT/4FSMFmDXIJ4APDQ5J4zCAGFvuJObFjdC/HsDpSI3scjlgRdnjFbcybIfs
+	 F+g7Q4O/ix+btUHHjv01YZalS/DWRBieY/GdxVuF9r6JtYprfhn+eFE0XCgSjKmqL8SKJ
+	 B5YfRmgsYUbL38ssOpn4ALMSLHVqfptgeLQU4l+VAwEFSXSuOxUubsa5FqZG6+qHhDVW9
+	 B5nKG2vazZLuzM96ZIFampofbjfxG6lSSLyYHU1/zL2WIO3e1TRdB9/D9NypIMUfOnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="nr/NuQRh";
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cr91Ui75;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B031606A33B
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 11 Dec 2026 09:35:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B031606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E262B606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 11 Dec 2026 10:22:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E262B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nr/NuQRh
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cr91Ui75
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796981713; x=1828517713;
-  h=date:from:to:cc:subject:message-id;
-  bh=KGJL4by31qjhtFOXdz+mC7RxkuJGHOgmQu6UEuZVq/M=;
-  b=nr/NuQRhLQr1L/7YJi0VVRc0i6vhifDQiXBQ6cd+KFovlzVN00g05d3R
-   6S/hizaCef10g/pmaAKXgprjdLWKyiqR7nKa+1x7K0BiDLrJI3Vs4X1bi
-   QTzUqZWUHWI9lx+rAi+NO5Knpjf+hPNHb39xR5BOOnjTKJSQbDTw9TDe0
-   NbqnXvJ6XLOlJyE0OEX1a12m+3hold42mVGICtPnXAL8rmgCkG4h5C8w8
-   zE1de8uGHqmF6d2WeSjF4q1ZWudJUz1I49x2BtKiJrRkMJd61m0hkmzRV
-   UYaWUmPcMRM7zG1j4PLcuEwH/RAyJ5cdpYhDy9HG4HbfrTpRVN1t8+EAw
-   A==;
-X-CSE-ConnectionGUID: JgOtigFPSyW3QfnaS6GV4Q==
-X-CSE-MsgGUID: NahN3XWNQ62W9lG7xaC8Sg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6072663"
+  t=1796984531; x=1828520531;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=3rX1NCeWdLEtpaXs0SiOvzCTu2DybkSfc9DfJcytthY=;
+  b=cr91Ui75qe6+XudnVOUeDLjSIbhszEeawsEmq+ku3GUaa2TfVFoaw9XJ
+   TBW4vPWaruvB7e4jPrdnp9J7K2bCFxESGL4WOYToY3lqQGHs5brQ6HL4J
+   qnyMlI7C4o2Vn19gPJouUZBBFSJBLYfpa/Lx8Uq6oOdzvpqIr1w/HSnbl
+   G5eZb4gxI0wfoDTQXUetZPkgFIIgChF4BGXUbT3rDkVT0usx5YVUYKSxg
+   8o2DKq/6CsxdDZKOdWhUS+Y13kPHuBfwGmA4bNkbT1yoi5XvCFlZkiom0
+   BXYKRRvpRfrTT/xJzQcloE9RWYV3BNDKe2ksVkk9mvp/wuUhUysPL1bi8
+   w==;
+X-CSE-ConnectionGUID: WfJHM6H6RDWtNzjBIFooRw==
+X-CSE-MsgGUID: XyOtDtkOR5mKF30KRmOTog==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5892267"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="6072663"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 01:35:12 -0800
-X-CSE-ConnectionGUID: ssmcfzArScKJSbJMjosUNw==
-X-CSE-MsgGUID: zVAwzVPaTxGdRyS2sovSYA==
+   d="scan'208";a="5892267"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 02:22:08 -0800
+X-CSE-ConnectionGUID: gqOZ0UtjQaS9oKaoqrTAug==
+X-CSE-MsgGUID: gvaKb7FsS/GfxBuKTPO5BQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="17524287"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 11 Dec 2026 01:35:11 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+   d="scan'208";a="15839938"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa002.jf.intel.com with ESMTP; 11 Dec 2026 02:22:03 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbx1x-000000001pn-1iko;
-	Fri, 11 Dec 2026 09:35:09 +0000
-Date: Fri, 11 Dec 2026 10:34:31 +0100
+	id 1xbxlI-0000000090Z-3Y9S;
+	Fri, 11 Dec 2026 10:22:00 +0000
+Date: Fri, 11 Dec 2026 18:21:30 +0800
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android18-7.3 37/37]
- drivers/remoteproc/xlnx_r5_remoteproc.c:837:49: sparse: sparse: incorrect
- type in initializer (different address spaces)
-Message-ID: <20261211102809.PvNgE1tg-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Justin Yeh <justin.yeh@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
+	Fish Wu <fish.wu@mediatek.com>, Bo Kong <bo.kong@mediatek.com>,
+	Project_Global_Chrome_Upstream_Group@mediatek.com,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
+Subject: Re: [PATCH v7 4/5] media: platform: mediatek: Add MT8188 AIE facial
+ landmark support
+Message-ID: <20261211180548.flcRjBK0-lkp@intel.com>
+References: <20261209130227.1089985-5-justin.yeh@mediatek.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,53 +92,75 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209130227.1089985-5-justin.yeh@mediatek.com>
 
-tree:   https://android.googlesource.com/kernel/common android18-7.3
-head:   7a1428528b6a5471780337618673a40750034686
-commit: 5ae3dc078874693a0a7fd1cf32660bd473fe544d [37/37] remoteproc: xlnx: Add crash detection mechanism
-config: arm64-randconfig-r2306-20261211 (https://download.01.org/0day-ci/archive/20261211/20261211102809.PvNgE1tg-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 46df0d77dc500b16a9688600632595f2523acea4)
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211102809.PvNgE1tg-lkp@intel.com/reproduce)
+Hi Justin,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261209-210203
+base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
+patch link:    https://lore.kernel.org/r/20261209130227.1089985-5-justin.yeh%40mediatek.com
+patch subject: [PATCH v7 4/5] media: platform: mediatek: Add MT8188 AIE facial landmark support
+config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261211/20261211180548.flcRjBK0-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211180548.flcRjBK0-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 5ae3dc078874 ("remoteproc: xlnx: Add crash detection mechanism")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211102809.PvNgE1tg-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211180548.flcRjBK0-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
-   drivers/remoteproc/xlnx_r5_remoteproc.c:571:20: sparse: sparse: cast removes address space '__iomem' of expression
-   drivers/remoteproc/xlnx_r5_remoteproc.c:749:17: sparse: sparse: cast removes address space '__iomem' of expression
-   drivers/remoteproc/xlnx_r5_remoteproc.c:773:24: sparse: sparse: cast removes address space '__iomem' of expression
-   drivers/remoteproc/xlnx_r5_remoteproc.c:797:25: sparse: sparse: cast removes address space '__iomem' of expression
->> drivers/remoteproc/xlnx_r5_remoteproc.c:837:49: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected void *rsc_offset @@     got void [noderef] __iomem * @@
-   drivers/remoteproc/xlnx_r5_remoteproc.c:837:49: sparse:     expected void *rsc_offset
-   drivers/remoteproc/xlnx_r5_remoteproc.c:837:49: sparse:     got void [noderef] __iomem *
-   drivers/remoteproc/xlnx_r5_remoteproc.c:1564:9: sparse: sparse: Initializer entry defined twice
-   drivers/remoteproc/xlnx_r5_remoteproc.c:1565:9: sparse:   also defined here
+All warnings (new ones prefixed by >>):
 
-vim +837 drivers/remoteproc/xlnx_r5_remoteproc.c
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c: In function 'aie_get_fld_result':
+>> drivers/media/platform/mediatek/aie/mtk_aie_drv.c:3581:1: warning: the frame size of 1692 bytes is larger than 1280 bytes [-Wframe-larger-than=]
+    3581 | }
+         | ^
 
-   832	
-   833	static int zynqmp_r5_handle_rsc(struct rproc *rproc, u32 rsc_type, void *rsc,
-   834					int offset, int avail)
-   835	{
-   836		struct zynqmp_r5_core *r5_core = rproc->priv;
- > 837		void *rsc_offset = (r5_core->rsc_tbl_va + offset);
-   838	
-   839		if (rsc_type != XLNX_RPROC_FW_CRASH_REPORT)
-   840			return RSC_IGNORED;
-   841	
-   842		r5_core->crash_report = rsc_offset;
-   843		/* reset all values */
-   844		r5_core->crash_report->crashed = false;
-   845		r5_core->crash_report->crash_reason = 0;
-   846		r5_core->crash_report->crash_reason_str[0] = '\0';
-   847	
-   848		return RSC_HANDLED;
-   849	}
-   850	
+
+vim +3581 drivers/media/platform/mediatek/aie/mtk_aie_drv.c
+
+  3547	
+  3548	void aie_get_fld_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg,
+  3549				struct v4l2_mtk_aie_result *res)
+  3550	{
+  3551		int i = 0, j = 0;
+  3552		u16 *out_parsing = NULL;
+  3553		u8 fld_rlt[FLD_MAX_FRAME][FLD_OUTPUT_SIZE];
+  3554	
+  3555		memcpy(fld_rlt, fd->fld_para->fld_output_va, sizeof(fld_rlt));
+  3556	
+  3557		for (j = 0; j < aie_cfg->fld_face_num; j++) {
+  3558			out_parsing = (unsigned short *)&fld_rlt[j][0];
+  3559			for (i = 0; i < FLD_CUR_LANDMARK; i++) {
+  3560				res->fld[j].landmark[i].x = *out_parsing;
+  3561				res->fld[j].landmark[i].y =
+  3562					*(out_parsing + 1);
+  3563	
+  3564				if (i % 2)
+  3565					out_parsing = out_parsing + 6;
+  3566				else
+  3567					out_parsing = out_parsing + 2;
+  3568			}
+  3569			out_parsing = (unsigned short *)&fld_rlt[j][0];
+  3570			if (FLD_CUR_LANDMARK % 2)
+  3571				out_parsing =
+  3572					out_parsing + ((FLD_CUR_LANDMARK + 1) / 2) * 8;
+  3573			else
+  3574				out_parsing = out_parsing + (FLD_CUR_LANDMARK / 2) * 8;
+  3575	
+  3576			res->fld[j].rop = *out_parsing;
+  3577			res->fld[j].rip = *(out_parsing + 1);
+  3578			res->fld[j].confidence = *(out_parsing + 2);
+  3579			res->fld[j].blink_score = *(out_parsing + 3);
+  3580		}
+> 3581	}
 
 -- 
 0-DAY CI Kernel Test Service
