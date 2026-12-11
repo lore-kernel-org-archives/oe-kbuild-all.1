@@ -1,75 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996959;
-	b=yQIHy4HvfzXf6PVDMacnNjn0hhp/r0B67jQgHZ5YRaX6oez3oQ/ivicRLCxrzq+3NxZ8
-	 PlO54YYo7Fxzgmn6btVejs8UqMjXK3YDWaJvicHI06mxuCeVSSms3TpwjNxtet7luhn/0
-	 /XZOoPwvkhgiPXIh4VeWNMfRoP+h/jSsbnDEK4P+FPcUVqLRrJrXMbD9QJC5tknf0b7sO
-	 AD+Tm9Lfx4QYEpUVXKpPq2UENXJvInFAVCG+4E5A9xT7k29+ndRRipqcp8RY28ckegbyc
-	 v5SG3IDYdzAYVkYjzgWMq/BxMcU4BIhcdYKKINkR3Cl/2b5WpzCc9botWRvcwNg33yQ==
+	t=1796996960;
+	b=LLizkWGUjk5MODkAg5UjumoVFhukstUWguPmJonM6tlRz8RNZFyPDdH7X2k34d1ZPptb
+	 Nuwz5KVNtA0BYF1erEq6d6xLP0Rw9NmD0YZrzmrciR8UFLoM1dO6zOpvsfVY7mjcr/7L3
+	 LKxj5D3v8pumsQroNXhEX9N+OWT3D9kDolUyQ/MMOrBsNg66FDE4mwCOZS6oIDzi5Ji93
+	 rmKxpN7jpmMSxO1JyR4V+WpeWGiJwdcJZJJHjiZ1DgBQCgcR8EmlPqftir1eqySLY8OFC
+	 6GTKsOJFRFwaykVS6s2aPNFIYD5g5Ej3Mpzc2aVtd+DZym6TI9Qlyj3MTbWLTDmI3iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996960;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=xrk+v9c9S7ztUZqML9K6ACEDF6yIFzR8gAuDWqV9MWI=;
-	b=0h0rHabZbosy+piAYDKOkJq1hC11mxwG4sDcqxWFbNyHNEGCKp/3X7jm/fPiV6De4SBv
-	 kIlCctvlfNLvzURLbOEI4QRqu0N0w4873OQnd4mSe0uleqbbzXlAqS8Mg6G7W3YnB544Z
-	 Ar5DzARqh3gg6zl03XdjVjdiDRnmwa8MwreNbpNq/51a9j7wPogEFXuq7IrvCvzIUHXKi
-	 3fex5RxnKqY19VawwsaQQ8ErQ3F4bFjFU1Y1aYm+AB7a12cQw7dkTjApLNzzwqc4UvCsQ
-	 J+c8IaP/U5p9PO2ptCIhMYGJ/gnrqvFc/gtVtTVTBOporYwg71egf1Hszn+d3YnGCRw==
+	bh=xR+39GdugT+FJ0qzrRxJChw2mkCzvPCSQ0hFp0lke4s=;
+	b=rjmHhRtG9C0/7BChhco9dVE1/C36i7/+G1EaGuEPKItd9fc8iS+8Chp9kINnTE7TGwml
+	 XMviqZgMU1LVA+5pOyF+wz77mmw032rpA3efx9dM0wEcwxsrupvxUtSuOjOOIO6dQDMh4
+	 er8jogxYQfN+GBh5nddsjyJivCD046+Q3btxpxvfHoaDRRGpuytRgzhaU1ge3Do+4DTwQ
+	 qt0F/Yy4SpR9VJk3ivWTDPjkAnGg9KIvpkrUFedWighYbLrRvR30fTNiphhuLW0Wbj7Ih
+	 msXLtSf7QgmVET1ZAPp9gNxFvQTwAipumt5CetYsvJROZLJG8hoyqnPsFTNT387crPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iK3BEjOJ;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OkAugSzj;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90445606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88074606A32E
 	for <oe-kbuild-all@lists.linux.dev>; Fri, 11 Dec 2026 13:49:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90445606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88074606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iK3BEjOJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OkAugSzj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796996959; x=1828532959;
   h=date:from:to:cc:subject:message-id;
-  bh=xrk+v9c9S7ztUZqML9K6ACEDF6yIFzR8gAuDWqV9MWI=;
-  b=iK3BEjOJBeV5BgVYPLGLHF/oFxzq/zPK5CQFK63emjGZ1R+5wUsE3F01
-   YCWvUUpmi4v3pGb7x0Nf0aM8CA8mKwSRrUrKVMgoXIgJr3vSOwAkeQbpr
-   AB4UEOMF6ZyB+H9RslB06TxH9r8bdsWLIfLjQ2w4th0tdPsVPX6WosRdV
-   IqcFacHImFgHHaCk2GB/rGWpf4BEw2Ji7pvDyW/wXjeY7bH7+7p3zJWwO
-   /xvsjYsll0pDatD4Z/jixPOJLFkYJflY82u1/mjj1yFne06rozEK7P1JM
-   Re3FEHirdiYs6fP/r5CPKM+jg03PpV8C9dPzBAbJ/MPmiDWkaYqVym366
-   g==;
-X-CSE-ConnectionGUID: PgKGGggNSD6XO35oulh+jQ==
-X-CSE-MsgGUID: Ai/1CoRBTLSvHjtdh3JfsQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6034332"
+  bh=xR+39GdugT+FJ0qzrRxJChw2mkCzvPCSQ0hFp0lke4s=;
+  b=OkAugSzjNl1pcNkQbeWhwJ2tTnTIx3fb/icR+C2pNQ6+fhvcGCDXeidT
+   cAAMpUwKBzS7YWOxENU8hTIvmBW2hlt+09TiknnjGzEzyVOEASAgRSlmj
+   yqBONJoDV1/NsvxSYslsmZ8QGoXmeQML253S6ddTFFNsjATqk8mWSsROM
+   1O5h+MYj8nx9KnWP2PqgoBnJ/qv3SWRxewK7+dufYsGLtDE9mHy27qjDe
+   9znaG7sK52WuYpDMAJkp+gKbigfueQa7Z8xuy58hnl4mN9h3CVHjW8JjA
+   dUvl4qs3ZSk1ncazpnFbkZcrst2DOGu37YXUFL20JjmHrK3q1kWjFUQB/
+   Q==;
+X-CSE-ConnectionGUID: XMEvJdiYRnuNnKDYPRjp5A==
+X-CSE-MsgGUID: DYY9vTOrRpWnGVZ9St8Nuw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5966631"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6034332"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 05:49:18 -0800
-X-CSE-ConnectionGUID: Mti1mDQsR0q20tEJobAEUw==
-X-CSE-MsgGUID: KLDvuUqHTdiztIiUbCqfsg==
+   d="scan'208";a="5966631"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 05:49:18 -0800
+X-CSE-ConnectionGUID: zqDR2yArS5ykjs2vNQWzEQ==
+X-CSE-MsgGUID: BbJzW+SISUacVjGVE3YuVQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15990672"
+   d="scan'208";a="7366047"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa007.fm.intel.com with ESMTP; 11 Dec 2026 05:49:17 -0800
+  by orviesa010.jf.intel.com with ESMTP; 11 Dec 2026 05:49:17 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xc0zq-000000001ut-2S13;
+	id 1xc0zq-000000001uv-2e6u;
 	Fri, 11 Dec 2026 13:49:14 +0000
-Date: Fri, 11 Dec 2026 14:49:09 +0100
+Date: Fri, 11 Dec 2026 14:49:11 +0100
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android18-7.3 37/37] WARNING: modpost:
- net/wireless/cfg80211.ko: symbol 'inet_csk_get_port' has no CRC!
-Message-ID: <20261211143904.FRMq5pbu-lkp@intel.com>
+To: Jacky Huang <jackyhuang@nvidia.com>
+Cc: oe-kbuild-all@lists.linux.dev,
+ Andrew Jeffery <andrew@codeconstruct.com.au>
+Subject: [linux-next:master 15683/19707]
+ arch/arm/boot/dts/aspeed/aspeed-bmc-nvidia-vr-c2-bmc.dtb:
+ /ahb/apb/lpc@1e789000/lhc@a0: failed to match any schema with compatible:
+ ['aspeed,ast2600-lhc']
+Message-ID: <20261211144605.vsWHDX49-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -80,23 +83,23 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://android.googlesource.com/kernel/common android18-7.3
-head:   f9252fc3fb20efe886544e8048bdcca48dbe16cf
-commit: 7c4839e2a53ad0877392babdd862bea8a4f5e89a [37/37] ANDROID: GKI: net: add a vendor hook for INET child socket initialization
-config: i386-randconfig-2011-20261211 (https://download.01.org/0day-ci/archive/20261211/20261211143904.FRMq5pbu-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211143904.FRMq5pbu-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+head:   0caf783ff13f7742f816097f9beab830026a5983
+commit: 5c1bd2210d9b1f1f736fe7a5aa3d0dc408a78883 [15683/19707] ARM: dts: aspeed: Add NVIDIA MGX Vera C2 BMC
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261211/20261211144605.vsWHDX49-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+dtschema: 2026.10.dev9+g7453fd0b0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211144605.vsWHDX49-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211143904.FRMq5pbu-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211144605.vsWHDX49-lkp@intel.com/
 
-All warnings (new ones prefixed by >>, old ones prefixed by <<):
-
-WARNING: modpost: vmlinux: EXPORT symbol 'inet_csk_get_port' version generation failed, symbol will not be versioned.
-Is 'inet_csk_get_port' prototyped in <asm/asm-prototypes.h>?
->> WARNING: modpost: net/wireless/cfg80211.ko: symbol 'inet_csk_get_port' has no CRC!
+dtcheck warnings: (new ones prefixed by >>)
+   arch/arm/boot/dts/aspeed/aspeed-g6.dtsi:640.36-644.7: Warning (unique_unit_address_if_enabled): /ahb/apb/lpc@1e789000/reset-controller@98: duplicate unit-address (also used in node /ahb/apb/lpc@1e789000/uart-routing@98)
+>> arch/arm/boot/dts/aspeed/aspeed-bmc-nvidia-vr-c2-bmc.dtb: /ahb/apb/lpc@1e789000/lhc@a0: failed to match any schema with compatible: ['aspeed,ast2600-lhc']
+>> arch/arm/boot/dts/aspeed/aspeed-bmc-nvidia-vr-c2-bmc.dtb: /ahb/apb/bus@1e7a0000/syscon@0: failed to match any schema with compatible: ['aspeed,ast2600-i3c-global', 'syscon']
 
 -- 
 0-DAY CI Kernel Test Service
