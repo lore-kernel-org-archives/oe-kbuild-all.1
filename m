@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797022643;
-	b=PmOu6F5zJQwjizIgGqysS0E3iZ+TGkfGezkbO7RXlMv7OKNHk+PkBAXOnPRG/w1/u73H
-	 HWfrT+/nCjNjxAs3xyx8pLmGXkAvgS8sX/q7sOevTo91VLtZgLd2INS4WMq830mwRl2TJ
-	 1sQdPKDPzRs0Lw7/aNyeDYAbdDGHJ9GHC4VW1ozRliaDG3O1qZ6ZsQnuY8+RyGKcmqVU0
-	 FtkQi2OK8xxGdTibcz48OFmFn05REmpNEOA6iEHZ+Ve1Po3lsFi19bpw113oAXddzUanT
-	 iYfD+K/fdO8Ka4SyCa8EONgG9tEdFGVNsHJNUYmgxOeOhg17NqVMwBEIlj+p9IE+Wgw==
+	t=1797024608;
+	b=aVMBwfCjHlNaJjH9Q+Bd6kgDV3QJkBFQ2fCJu3/VmmxSVe/gH8OeWSNR5wqWSOdplsAk
+	 BgvT4kBn2Nej0AXvxF0HWOZDotXBf2rK44OwWkb9vy8Kx9VCun1J6ggA1kfWxzPFJ6vsA
+	 ukTCC7JlUz98pgZyJWtxtjNGnWnGGG/FTA3FGCnME9VG9hpaj2Qe9vGii3B4gdvUBS031
+	 bsdrze4UlUQz3aEJtBGxwPkdWriItSrIunYyDcYdqZ6lW7wOAl8sDU//HmkZdVKJDtD5M
+	 CeALi89J5VNI6AW4hft4Fo0IjGhfvraNT5doYvK+3RitX83C/sQJAF2Sbpjs17ZI3Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797022643;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=IEBOkIu//x2FkYa5Jff4dWDaMa+sybVwOOhkt6OozCk=;
-	b=3+aupESP0ArNR03IEcsLIXq2zK43tqVcXnwXsQZbVVyII2SFlzNUtJ5zJ7Mt7/OPe1RH
-	 StIr5y+/NqcWA4SJ5Aw6vjYYYdhQ+wP0jYuVQMCJW5Pv3gY+eTlVdo89m2g1YJ/F4tA03
-	 xBeQkMfkIgLOE8yAyO0P4g0E4JYuvlf83CZxNHxveQN8xj7ZImw9AfxN6OO6+oJ/TUwsA
-	 cTQt18CTSF4/bs8Ohr3qdJeXC4G68T/++JCd5N10I6XDjaiDpoiDMCQX9kggJBe3K7iW5
-	 ryA2Ggl7c6QUwUR5RKKLUMVjFAHplPAoklSJ657srLie5wZnjQfnvsRAO/ft4Qq1Wzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024608;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=i/GOKNBONiMvceng/Aj/WBLtLSlWMUAFQEtzlfsPp6U=;
+	b=vT0V6aGzKtwK54NHFWc/D0ceXMEr8rA+KrB8BIdI4cBSHpWgOv4R9rbBQwqjeCUnqNIS
+	 wAsj9moms6TKckQEngBEne0pAPMuVp4sDnIKCy/KJyu8m406GffgCs/aNarzbi6Tf3PgU
+	 IQ8OulSAl/g9kjz7cOZdcLcHwDW2pf8v/rrfzAW+0eZBKPNbmjEizGcUPk4neoNGuXXP0
+	 aMXGi4r7MJgsdCK/t7rWV+X7Ya102HFDHN7XrCWOtztm5KzowRSzyCwxGLrLTb1QHw6Wd
+	 z4+Z9oeGIC6CBoaPNTUCkL58dSaZOBtkHboKfUgpBYUE6X6xEhTrrIihGWZD7Hkse/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eplEblh3;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l7EYYruL;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B63D606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 11 Dec 2026 20:57:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B63D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60ADB606A329;
+	Fri, 11 Dec 2026 21:30:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60ADB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eplEblh3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797022643; x=1828558643;
-  h=date:from:to:cc:subject:message-id;
-  bh=IEBOkIu//x2FkYa5Jff4dWDaMa+sybVwOOhkt6OozCk=;
-  b=eplEblh30A7AQudY22ljsM+8m48VUBxMS046pccL6K7auvPgTLrl+tbU
-   FL7TebOiwkUFudW9L/yWinga3/TQO3z8k6diFQIc/dtBJqPeUnixJfA+e
-   IZBow0HP1Vp07WzPlie08oyLLLY8QThDijwRr2OP//uagRASjfJ2UiEE1
-   9FQ+60cuJOpWcRVI0M6hdpX2v84ESWU8t2eCJYpIHAT8IW626zb/g8eua
-   yFSdc+7COfty30XxJO1R2D+pArKteFoVoqLJ+EdXUQIyNW//O2q0KPZ4W
-   ZLBeYmRXMnhsZBcW15xscJmlI+Omo3Am8KKXsUXFTDv+KBTVI4mVr+btU
-   w==;
-X-CSE-ConnectionGUID: 0BiZ3Ei8Sk+8nKHt2Sg6Rg==
-X-CSE-MsgGUID: qxDpu4wHQ5WYIzZmQWcD+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6128493"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6128493"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 12:57:23 -0800
-X-CSE-ConnectionGUID: OW5H4/djQJa9R+Qd8mNgjA==
-X-CSE-MsgGUID: IJTL+sgoTsqCC4CGFn3uOA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15925623"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 11 Dec 2026 12:57:22 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xc7g7-000000001zf-1AXt;
-	Fri, 11 Dec 2026 20:57:19 +0000
-Date: Fri, 11 Dec 2026 21:56:56 +0100
-From: kernel test robot <lkp@intel.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [peterz-queue:sched/proxy 6/10]
- kernel/sched/sched.h:2599:40: sparse: sparse: dereference of noderef
- expression
-Message-ID: <20261211215137.3Fld5m8o-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l7EYYruL
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=i/GOKNBONiMvceng/Aj/WBLtLSlWMUAFQEtzlfsPp6U=; b=l7EYYruLQZPQWzLDYTIZ3KRYZX
+	zA2grBkII2p1PglOKu1ld1KWEI7z07jT/1zuHtp16J1A6hIzyg8edihkUGzDdsy4rlzXqvLDzhXLA
+	dti8CeMF/VfEfCIeq1TW5oivopMl764+RiWNv2HZXiylr+uHqw1cnbfyXkPaaOyegD+FpRtt5f+hS
+	3kDoug5ZVVTih8VBanq48v9aspp9blLz82aBAX7J1naQtaNWt10Oh0511jLvZ3421BlrXvYyoC/CX
+	dAEjRzsOHN1gOFes2QW/3lcEnCQ6R1MhiX2kXpxW6JCDD6IMe93OYAf1SYxUFpiBVHN8GcifCPVH+
+	M/nqPVzA==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc8Br-000000020g6-08FM;
+	Fri, 11 Dec 2026 21:30:07 +0000
+Message-ID: <0f2e1843-d0aa-4cb2-b85a-7c5241f0af2a@infradead.org>
+Date: Fri, 11 Dec 2026 13:30:06 -0800
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,146 +57,79 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: WARNING: modpost: vmlinux: section mismatch in reference: 0x711c
+ (section: .init.literal) -> ikheaders_cleanup (section: .exit.text)
+To: Christoph Hellwig <hch@lst.de>, kernel test robot <lkp@intel.com>
+Cc: Scott Mayhew <smayhew@redhat.com>, oe-kbuild-all@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Anna Schumaker
+ <anna.schumaker@hammerspace.com>, linux-kbuild@vger.kernel.org,
+ Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>
+References: <20261207171941.O8nx8vgR-lkp@intel.com>
+ <20261211161348.GA26527@lst.de>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <20261211161348.GA26527@lst.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/peterz/queue.git sched/proxy
-head:   0aabd2a8cd2f806c3836ed64780e9d7bd37eef7b
-commit: 5b407546898c65af71f7bd912fbd297893925257 [6/10] sched/proxy: Fix set_cpus_allowed_ptr() vs proxy
-config: m68k-randconfig-r2305-20261211 (https://download.01.org/0day-ci/archive/20261211/20261211215137.3Fld5m8o-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 11.5.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211215137.3Fld5m8o-lkp@intel.com/reproduce)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211215137.3Fld5m8o-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
-   kernel/sched/core.c:1225:38: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *curr @@     got struct task_struct [noderef] __rcu *curr @@
-   kernel/sched/core.c:1225:38: sparse:     expected struct task_struct *curr
-   kernel/sched/core.c:1225:38: sparse:     got struct task_struct [noderef] __rcu *curr
-   kernel/sched/core.c:1339:9: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct sched_domain *[assigned] sd @@     got struct sched_domain [noderef] __rcu *parent @@
-   kernel/sched/core.c:1339:9: sparse:     expected struct sched_domain *[assigned] sd
-   kernel/sched/core.c:1339:9: sparse:     got struct sched_domain [noderef] __rcu *parent
-   kernel/sched/core.c:2333:39: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *donor @@     got struct task_struct [noderef] __rcu *donor @@
-   kernel/sched/core.c:2333:39: sparse:     expected struct task_struct *donor
-   kernel/sched/core.c:2333:39: sparse:     got struct task_struct [noderef] __rcu *donor
-   kernel/sched/core.c:2348:65: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *tsk @@     got struct task_struct [noderef] __rcu *curr @@
-   kernel/sched/core.c:2348:65: sparse:     expected struct task_struct *tsk
-   kernel/sched/core.c:2348:65: sparse:     got struct task_struct [noderef] __rcu *curr
-   kernel/sched/core.c:3788:17: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct sched_domain *[assigned] sd @@     got struct sched_domain [noderef] __rcu *parent @@
-   kernel/sched/core.c:3788:17: sparse:     expected struct sched_domain *[assigned] sd
-   kernel/sched/core.c:3788:17: sparse:     got struct sched_domain [noderef] __rcu *parent
-   kernel/sched/core.c:4092:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct const *p @@     got struct task_struct [noderef] __rcu *curr @@
-   kernel/sched/core.c:4092:36: sparse:     expected struct task_struct const *p
-   kernel/sched/core.c:4092:36: sparse:     got struct task_struct [noderef] __rcu *curr
-   kernel/sched/core.c:5896:14: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct task_struct *curr @@     got struct task_struct [noderef] __rcu *curr @@
-   kernel/sched/core.c:5896:14: sparse:     expected struct task_struct *curr
-   kernel/sched/core.c:5896:14: sparse:     got struct task_struct [noderef] __rcu *curr
-   kernel/sched/core.c:5897:15: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct task_struct *donor @@     got struct task_struct [noderef] __rcu *donor @@
-   kernel/sched/core.c:5897:15: sparse:     expected struct task_struct *donor
-   kernel/sched/core.c:5897:15: sparse:     got struct task_struct [noderef] __rcu *donor
-   kernel/sched/core.c:7062:17: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/core.c:7062:17: sparse:    struct task_struct *
-   kernel/sched/core.c:7062:17: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/core.c:7326:14: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct task_struct *prev @@     got struct task_struct [noderef] __rcu *curr @@
-   kernel/sched/core.c:7326:14: sparse:     expected struct task_struct *prev
-   kernel/sched/core.c:7326:14: sparse:     got struct task_struct [noderef] __rcu *curr
-   kernel/sched/core.c:7401:52: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct task_struct *prev_donor @@     got struct task_struct [noderef] __rcu *donor @@
-   kernel/sched/core.c:7401:52: sparse:     expected struct task_struct *prev_donor
-   kernel/sched/core.c:7401:52: sparse:     got struct task_struct [noderef] __rcu *donor
-   kernel/sched/core.c:7417:31: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/core.c:7417:31: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/core.c:7417:31: sparse:    struct task_struct *
-   kernel/sched/core.c:7903:17: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/core.c:7903:17: sparse:    struct task_struct *
-   kernel/sched/core.c:7903:17: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/core.c:10711:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu *curr @@
-   kernel/sched/core.c:10711:25: sparse:     expected struct task_struct *p
-   kernel/sched/core.c:10711:25: sparse:     got struct task_struct [noderef] __rcu *curr
-   kernel/sched/core.c: note: in included file:
-   kernel/sched/pelt.h:109:13: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct const *p @@     got struct task_struct [noderef] __rcu *curr @@
-   kernel/sched/pelt.h:109:13: sparse:     expected struct task_struct const *p
-   kernel/sched/pelt.h:109:13: sparse:     got struct task_struct [noderef] __rcu *curr
-   kernel/sched/core.c: note: in included file:
->> kernel/sched/sched.h:2599:40: sparse: sparse: dereference of noderef expression
-   kernel/sched/core.c:2328:38: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/core.c:2328:38: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/core.c:2328:38: sparse:    struct task_struct const *
->> kernel/sched/sched.h:2599:40: sparse: sparse: dereference of noderef expression
-   kernel/sched/sched.h:2577:25: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2577:25: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2577:25: sparse:    struct task_struct *
-   kernel/sched/sched.h:2588:26: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2588:26: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2588:26: sparse:    struct task_struct *
-   kernel/sched/sched.h:2924:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct *
-   kernel/sched/sched.h:2588:26: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2588:26: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2588:26: sparse:    struct task_struct *
-   kernel/sched/sched.h:2924:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct *
-   kernel/sched/sched.h:2924:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct *
-   kernel/sched/sched.h:2924:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct *
-   kernel/sched/sched.h:2588:26: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2588:26: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2588:26: sparse:    struct task_struct *
-   kernel/sched/sched.h:2924:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct *
-   kernel/sched/sched.h:2924:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct *
-   kernel/sched/sched.h:2577:25: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2577:25: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2577:25: sparse:    struct task_struct *
-   kernel/sched/sched.h:2577:25: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2577:25: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2577:25: sparse:    struct task_struct *
-   kernel/sched/sched.h:2577:25: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2577:25: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2577:25: sparse:    struct task_struct *
-   kernel/sched/sched.h:2924:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct *
-   kernel/sched/sched.h:2924:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2924:9: sparse:    struct task_struct *
-   kernel/sched/sched.h:2588:26: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2588:26: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2588:26: sparse:    struct task_struct *
-   kernel/sched/sched.h:2901:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
-   kernel/sched/sched.h:2901:9: sparse:    struct task_struct [noderef] __rcu *
-   kernel/sched/sched.h:2901:9: sparse:    struct task_struct *
+On 12/11/26 8:13 AM, Christoph Hellwig wrote:
+> I have no idea what this even means.  Adding the kbuild list and the
+> xtensa maintainers to see if someone understand the warning.
+> 
+> On Mon, Dec 07, 2026 at 05:23:08PM +0100, kernel test robot wrote:
+>> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+>> head:   292ac9b693fa0ccb541abb54c60a8507507ce364
+>> commit: 65a83a613c4630232fb3e382229719df8558f7ae nfs: split up block layout and SCSI layout support
+>> date:   9 weeks ago
+>> config: xtensa-randconfig-r2302-20261205 (https://download.01.org/0day-ci/archive/20261207/20261207171941.O8nx8vgR-lkp@intel.com/config)
+>> compiler: xtensa-linux-gcc (GCC) 15.3.0
+>> sparse: v0.6.5-rc1-94-g0d159c10
+>> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207171941.O8nx8vgR-lkp@intel.com/reproduce)
+>>
+>> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+>> the same patch/commit), kindly add following tags
+>> | Fixes: 65a83a613c46 ("nfs: split up block layout and SCSI layout support")
+>> | Reported-by: kernel test robot <lkp@intel.com>
+>> | Closes: https://lore.kernel.org/oe-kbuild-all/20261207171941.O8nx8vgR-lkp@intel.com/
+>>
+>> All warnings (new ones prefixed by >>, old ones prefixed by <<):
+>>
+>>>> WARNING: modpost: vmlinux: section mismatch in reference: 0x711c (section: .init.literal) -> ikheaders_cleanup (section: .exit.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: trace_define_generic_fields+0xf4 (section: .text.unlikely) -> initcall_level_names (section: .init.data)
+>> WARNING: modpost: vmlinux: section mismatch in reference: nfs4blocklayout_init+0x3c (section: .init.text) -> pnfs_unregister_blocklayout (section: .exit.text)
 
-vim +2599 kernel/sched/sched.h
+I can reproduce these section mismatch warnings.
 
-  2590	
-  2591	static inline bool task_in_donor_chain(struct rq *rq, struct task_struct *p)
-  2592	{
-  2593		lockdep_assert_rq_held(rq);
-  2594	
-  2595	#ifdef CONFIG_SCHED_PROXY_EXEC
-  2596		if (!sched_proxy_exec())
-  2597			return false;
-  2598	
-> 2599		for (struct task_struct *d = rq->curr->blocked_donor;
-  2600		     d; d = d->blocked_donor) {
-  2601			if (d == p)
-  2602				return true;
-  2603		}
-  2604	#endif
-  2605		return false;
-  2606	}
-  2607	
+I'm looking into the first (weird) one.
+The second one (concerning trace) has been around for a long time.
+
+For the third one:
+pnfs_unregister_blocklayout() should not be marked __exit.
+
+
+Also, the stubs for
+static int __init pnfs_register_blocklayout(void)
+{
+	return 0;
+}
+
+static void pnfs_unregister_blocklayout(void)
+{}
+static int __init pnfs_register_scsilayout(void)
+{
+	return 0;
+}
+
+static void __exit pnfs_unregister_scsilayout(void)
+{}
+
+could be static inline functions... optional.
+
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+~Randy
+
