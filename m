@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024608;
-	b=aVMBwfCjHlNaJjH9Q+Bd6kgDV3QJkBFQ2fCJu3/VmmxSVe/gH8OeWSNR5wqWSOdplsAk
-	 BgvT4kBn2Nej0AXvxF0HWOZDotXBf2rK44OwWkb9vy8Kx9VCun1J6ggA1kfWxzPFJ6vsA
-	 ukTCC7JlUz98pgZyJWtxtjNGnWnGGG/FTA3FGCnME9VG9hpaj2Qe9vGii3B4gdvUBS031
-	 bsdrze4UlUQz3aEJtBGxwPkdWriItSrIunYyDcYdqZ6lW7wOAl8sDU//HmkZdVKJDtD5M
-	 CeALi89J5VNI6AW4hft4Fo0IjGhfvraNT5doYvK+3RitX83C/sQJAF2Sbpjs17ZI3Ag==
+	t=1797025807;
+	b=EGOjqeTsYWE8/FdjvxM5ko0fBEYIzO+mTq3Gm7m474S2kyySlzQlCvxKD06nnd+CTmeE
+	 XyTZWHs5WrftZaD7EJEICcMK44N3E1BUON9FYF3Ppqqa19JAOvVpE1YHneNx1vjrFcqyw
+	 tOTBLtNi5hpzanIWq2YArOVWN05ZBHqj1EcGItAeuXijIZedWvrYZIpTpaG82x/g/C4vx
+	 2s1LF4a5HtfKrPg7s7/UTyYMeUJ/01X76kTwDC8owJ6lEEibs/TXGyEWriHNy6jv+BZPa
+	 D4hdcpXp5CW5nYTM6clkQB3s/tY9ZKQGQe2SijiQSZhOj2Z5Zeh6uXMC6VI1XLFcuPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024608;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=i/GOKNBONiMvceng/Aj/WBLtLSlWMUAFQEtzlfsPp6U=;
-	b=vT0V6aGzKtwK54NHFWc/D0ceXMEr8rA+KrB8BIdI4cBSHpWgOv4R9rbBQwqjeCUnqNIS
-	 wAsj9moms6TKckQEngBEne0pAPMuVp4sDnIKCy/KJyu8m406GffgCs/aNarzbi6Tf3PgU
-	 IQ8OulSAl/g9kjz7cOZdcLcHwDW2pf8v/rrfzAW+0eZBKPNbmjEizGcUPk4neoNGuXXP0
-	 aMXGi4r7MJgsdCK/t7rWV+X7Ya102HFDHN7XrCWOtztm5KzowRSzyCwxGLrLTb1QHw6Wd
-	 z4+Z9oeGIC6CBoaPNTUCkL58dSaZOBtkHboKfUgpBYUE6X6xEhTrrIihGWZD7Hkse/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025807;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ZsWzXSauuFDV4ObWRs3ZmJ8AsTJ8hWdp6o8OQxxvtds=;
+	b=1gx85lrN7fFZC1lowqMFUl8YQeywzwngah8rWgg5Q7TJ9j436H1B503pQGoCMIY+JT7u
+	 tyg8+R7HCkXV+TJpBtgDiODTfdWShB022/JtNwwFet+56YUVrYTW17mMrH3+2mQxKcXbb
+	 9hcg0Qd7tAsMELyFWRw+GhDdLHYcvZ94XoSWABueoldlWGhz0O05v/fF0DOi2my2TQoR4
+	 MTnYjCsQilBZvIGQQQGsRL9K/73zJdMaF2qaafop9GD9SPKfT5IsD/AgqdXFK4O6lCBkB
+	 p+WgEafy0As9Df1ziXqddb20xU5Guwxk4Yqiis32N4AZ+UW3jUFqXLwgEaURL5eNAQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l7EYYruL;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KdRi6xou;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60ADB606A329;
-	Fri, 11 Dec 2026 21:30:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60ADB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7563A606A31D;
+	Fri, 11 Dec 2026 21:50:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7563A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l7EYYruL
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=i/GOKNBONiMvceng/Aj/WBLtLSlWMUAFQEtzlfsPp6U=; b=l7EYYruLQZPQWzLDYTIZ3KRYZX
-	zA2grBkII2p1PglOKu1ld1KWEI7z07jT/1zuHtp16J1A6hIzyg8edihkUGzDdsy4rlzXqvLDzhXLA
-	dti8CeMF/VfEfCIeq1TW5oivopMl764+RiWNv2HZXiylr+uHqw1cnbfyXkPaaOyegD+FpRtt5f+hS
-	3kDoug5ZVVTih8VBanq48v9aspp9blLz82aBAX7J1naQtaNWt10Oh0511jLvZ3421BlrXvYyoC/CX
-	dAEjRzsOHN1gOFes2QW/3lcEnCQ6R1MhiX2kXpxW6JCDD6IMe93OYAf1SYxUFpiBVHN8GcifCPVH+
-	M/nqPVzA==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc8Br-000000020g6-08FM;
-	Fri, 11 Dec 2026 21:30:07 +0000
-Message-ID: <0f2e1843-d0aa-4cb2-b85a-7c5241f0af2a@infradead.org>
-Date: Fri, 11 Dec 2026 13:30:06 -0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KdRi6xou
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797025808; x=1828561808;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ZsWzXSauuFDV4ObWRs3ZmJ8AsTJ8hWdp6o8OQxxvtds=;
+  b=KdRi6xouevheq+4ZI0RIbBeb8DRfYy4X/bunIeQKZxmIRRD1nblbSFZE
+   j/ZDH3ofl0sVD1+dxigwCF/4kNDtVCvnMB6Xkma9xMgZmsdjIhdYC8kRe
+   KvMY4AqsukQQOuFiRLjAOIA0pKVVw8GXLdgKl1Bq0Bz5WT05WS54DRBRD
+   wC7LFWcDvj2wE+ALoaTFvO3obCpxNbC6MKhkSshPnIQJU5bYWIdeVsg5i
+   z/mM/hN/MGZG0lDz2/lx8l1I0xY6czeG0MB78jhGPxbGxNCMoqYI9DIwU
+   PMzbpirGkXM/Je9vEsYXwQBs17PJX1RDa4gkydHEkGY344/eUMJ8RKv/7
+   A==;
+X-CSE-ConnectionGUID: OQTR4jSKS2+F3vUgi09QLw==
+X-CSE-MsgGUID: TOstFQFzT1e3+wwLggz2gg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5979985"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="5979985"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:50:07 -0800
+X-CSE-ConnectionGUID: 9n/cP+OzS5WOGDdops6W8A==
+X-CSE-MsgGUID: WMCJ5lkhQaKv9aeI5YaXMA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="15775519"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa004.jf.intel.com with ESMTP; 11 Dec 2026 13:50:06 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xc8V9-00000000BHn-1foJ;
+	Fri, 11 Dec 2026 21:50:03 +0000
+Date: Sat, 12 Dec 2026 05:49:05 +0800
+From: kernel test robot <lkp@intel.com>
+To: Forest Huang <foresthhys@163.com>, Jens Axboe <axboe@kernel.dk>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Christoph Hellwig <hch@infradead.org>, linux-block@vger.kernel.org
+Subject: Re: [PATCH v2] block: validate discard_max_bytes in
+ blk_validate_limits
+Message-ID: <20261212054058.nNAdwtGV-lkp@intel.com>
+References: <179700275471.1310084.7313570491056635418@163.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -58,78 +83,44 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: WARNING: modpost: vmlinux: section mismatch in reference: 0x711c
- (section: .init.literal) -> ikheaders_cleanup (section: .exit.text)
-To: Christoph Hellwig <hch@lst.de>, kernel test robot <lkp@intel.com>
-Cc: Scott Mayhew <smayhew@redhat.com>, oe-kbuild-all@lists.linux.dev,
- linux-kernel@vger.kernel.org, Anna Schumaker
- <anna.schumaker@hammerspace.com>, linux-kbuild@vger.kernel.org,
- Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>
-References: <20261207171941.O8nx8vgR-lkp@intel.com>
- <20261211161348.GA26527@lst.de>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261211161348.GA26527@lst.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179700275471.1310084.7313570491056635418@163.com>
 
+Hi Forest,
 
+kernel test robot noticed the following build errors:
 
-On 12/11/26 8:13 AM, Christoph Hellwig wrote:
-> I have no idea what this even means.  Adding the kbuild list and the
-> xtensa maintainers to see if someone understand the warning.
-> 
-> On Mon, Dec 07, 2026 at 05:23:08PM +0100, kernel test robot wrote:
->> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
->> head:   292ac9b693fa0ccb541abb54c60a8507507ce364
->> commit: 65a83a613c4630232fb3e382229719df8558f7ae nfs: split up block layout and SCSI layout support
->> date:   9 weeks ago
->> config: xtensa-randconfig-r2302-20261205 (https://download.01.org/0day-ci/archive/20261207/20261207171941.O8nx8vgR-lkp@intel.com/config)
->> compiler: xtensa-linux-gcc (GCC) 15.3.0
->> sparse: v0.6.5-rc1-94-g0d159c10
->> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207171941.O8nx8vgR-lkp@intel.com/reproduce)
->>
->> If you fix the issue in a separate patch/commit (i.e. not just a new version of
->> the same patch/commit), kindly add following tags
->> | Fixes: 65a83a613c46 ("nfs: split up block layout and SCSI layout support")
->> | Reported-by: kernel test robot <lkp@intel.com>
->> | Closes: https://lore.kernel.org/oe-kbuild-all/20261207171941.O8nx8vgR-lkp@intel.com/
->>
->> All warnings (new ones prefixed by >>, old ones prefixed by <<):
->>
->>>> WARNING: modpost: vmlinux: section mismatch in reference: 0x711c (section: .init.literal) -> ikheaders_cleanup (section: .exit.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: trace_define_generic_fields+0xf4 (section: .text.unlikely) -> initcall_level_names (section: .init.data)
->> WARNING: modpost: vmlinux: section mismatch in reference: nfs4blocklayout_init+0x3c (section: .init.text) -> pnfs_unregister_blocklayout (section: .exit.text)
+[auto build test ERROR on axboe/for-next]
+[also build test ERROR on linus/master v7.4-rc6 next-20261211]
+[cannot apply to hch-configfs/for-next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-I can reproduce these section mismatch warnings.
+url:    https://github.com/intel-lab-lkp/linux/commits/Forest-Huang/block-validate-discard_max_bytes-in-blk_validate_limits/20261211-232554
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git for-next
+patch link:    https://lore.kernel.org/r/179700275471.1310084.7313570491056635418%40163.com
+patch subject: [PATCH v2] block: validate discard_max_bytes in blk_validate_limits
+config: hexagon-allnoconfig (https://download.01.org/0day-ci/archive/20261212/20261212054058.nNAdwtGV-lkp@intel.com/config)
+compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212054058.nNAdwtGV-lkp@intel.com/reproduce)
 
-I'm looking into the first (weird) one.
-The second one (concerning trace) has been around for a long time.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261212054058.nNAdwtGV-lkp@intel.com/
 
-For the third one:
-pnfs_unregister_blocklayout() should not be marked __exit.
+All errors (new ones prefixed by >>):
 
-
-Also, the stubs for
-static int __init pnfs_register_blocklayout(void)
-{
-	return 0;
-}
-
-static void pnfs_unregister_blocklayout(void)
-{}
-static int __init pnfs_register_scsilayout(void)
-{
-	return 0;
-}
-
-static void __exit pnfs_unregister_scsilayout(void)
-{}
-
-could be static inline functions... optional.
-
+>> ld.lld: error: undefined symbol: __hexagon_umoddi3
+   >>> referenced by blk-settings.c
+   >>>               block/blk-settings.o:(blk_validate_limits) in archive vmlinux.a
+   >>> referenced by blk-settings.c
+   >>>               block/blk-settings.o:(blk_validate_limits) in archive vmlinux.a
+   >>> did you mean: __hexagon_umodsi3
+   >>> defined in: vmlinux.a(arch/hexagon/lib/umodsi3.o)
 
 -- 
-~Randy
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
