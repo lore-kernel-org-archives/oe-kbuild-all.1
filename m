@@ -1,78 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797056629;
-	b=1+uXXoxsuqaJgoyb0JQkveSviz+KxKvbFzE3TZWvNhXe/0J4vdOuipU6548vsTKXgAoY
-	 lzj8MI7seUc3r4Tx+WGZU65ddX/EIAoYfjb1iX+H+fuDt4X+UiOfC62j+krqMg4HvSPKw
-	 4s5n9AO6QsAZP7kFA4rRDSlPgnZgLv9GLtjDd5267l4WNCrXQ7GFha/6DBQuUZf65AUVo
-	 HHjsPwv3UIpT2EV/NkMZ13KDiCwuRmhUlEIXRZkb+vQ4aqErHzCmetQ+CyVBpXVHiFWso
-	 D8M2dQA+QBQnT0VSelaYH8JalTcUnK8qVq1yHbY5H12EGA1y8qARjNGc5JLCF4JD86A==
+	t=1797057043;
+	b=QQbkrsUjCZ8W/VcswhXaTxu2FMmDnMMEBkyM1BCyMNfwOY4iTTcpPeyxAOgPnvwajq3Z
+	 tX4TSBGq5IS8fgnXKdHdpviZ5Q7fI6NTeNUHxsupRKdgOody5p5VRQDY/25HkPfKGDuZi
+	 UpeuM2JQQcGb6vSXS/z/HwxbRofl2seXEG8fjpoVb0PXWWcBxV7fPEkyREhVSI3WMLE/J
+	 USZcLdtoSBDWDqiFVmFoLlZJmqtTC2YIYtLPqI2rWkRxti+WhkHimbRSxVAYxWMmA1Qmq
+	 1jUxha4TGWR5I8Hnx/eAzbA6QWE1Rt8G5/hWNC5xx6q59wTUUfPAjBSFvlW9h2oZ1Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797056629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797057043;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=v8GNbpf8sSepLJ+CVpsM5izJfYUZygaDXI62dKtCezg=;
-	b=tD3K2owbFnPEL36k1joaOWXgjuymvZvu1owg8C25L6fdxn7+8Ksy16cK97x5RcfGZCEg
-	 aUkvi/8Gd4B8eDG+V0GBLjYEgIpvB5LJDRDpjkzICxSjf+DorQ7Ks4ymCJYDWozhkSZZx
-	 CasSOccGhOuOb3A9W9q2Uorc01vlYfVfDi9QKpsIWn/EGE4Tb1x2JxqQ7umNsWkZQye5/
-	 WDICJp6kkXOvzII8DUysDC7opAzAw8+D3Oy4dJSDpMdgC7d5FLki87Tf/k2aseBcHJK4l
-	 BJBr109jmifDBppvEBYXyIChlQtjzVHr6JJcmHwYWzv1IY9RBejr2SV5TFDsSMXVR6g==
+	bh=oAIasljNcQQ4cTJPf1BADMC1cKCRmHp1gaiKfnoFwFI=;
+	b=ccgaMVwVAFhaha7KTWE2yx24e1JA0St5NzH6A17e2H/FzK1kOxM/2XT9WIUIV+9YxS4Q
+	 Ck9lUupbFXESKEA18mgQMYoajHsqwLGcx7/oQPqB1tmP+741jfMirsrU85gGufTNN1N7L
+	 TB88lpvcV8gAjHLZDc9NiXsV5+tFx52aCZZbvM97s0x/5tbrHX7gTr4Q/nEGA9dSwdi8f
+	 srG8QLs4nM/q8rQsnTZ8paZR3qORgRDNZiwmpfSW8tJSohtM17p/8+laJpKrq8qMasaNL
+	 YOjKypV3l0cmRKaP6eGxRxW7yu1ii9W34devlD8AuhR58/9YJKN5tHV3sI3zbmbXdsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kBBkXcaG;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jHLsJOL2;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B065606A31A;
-	Sat, 12 Dec 2026 06:23:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B065606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F2A7606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 06:30:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F2A7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kBBkXcaG
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jHLsJOL2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797056628; x=1828592628;
+  t=1797057043; x=1828593043;
   h=date:from:to:cc:subject:message-id;
-  bh=v8GNbpf8sSepLJ+CVpsM5izJfYUZygaDXI62dKtCezg=;
-  b=kBBkXcaGGcOhBbcH7s8Zq9M+7bDCVL91cBMr36GkaaH3AqoOIKMo+Ofl
-   wNVoaB12ob/ovrMnDDQen6YmE7/Xc8Yrk7u9AD6mzUVWmkEpak6W5LH2S
-   i3DWxW8AKLDG6OAo4pQoL/IyWKpoRGGywJU2FzWq3ur8XdRmX2Zo+L4Wt
-   P21tHhY4kMrh80sDQcg/XfjybF8uQGn0BoH+9y1351jHdVcJXdtmoxtSC
-   CQE4ZsyOmd0fzxk/x1CXVXrYRKyEKxkNz7S8KdUMACugovS7v5Pza7doL
-   IE0Yn+7nt44zFUqMO1yk67z4E1kKZA2oDZcoF36nlwI2WrPRpfR17llI8
-   w==;
-X-CSE-ConnectionGUID: Nz8rKbCRROaMQiUCHvdFYw==
-X-CSE-MsgGUID: 3K0/m70dSuy8/MRK44asow==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6023692"
+  bh=oAIasljNcQQ4cTJPf1BADMC1cKCRmHp1gaiKfnoFwFI=;
+  b=jHLsJOL2K/Al9JEW4ANWCRcts4oCvcHP1TyFPINd0+fwRLSgOp580yST
+   SHTSi6KzwnpIUDI3sVLKtyhpC/bP8QaJOnC12G8VKMc+0wrj0EWUZvLLx
+   kOnXJwLZrntF4TfmUkZ66KAUdHUZC4iKRE1z+ualpteOoliUu5PFsnskD
+   nhfo7cdqpr079k7328OiOHw0AevCu8Iki8EK4cg48iwJ9bb0MEErbDZ5Q
+   oxMEPMNf7/wHCm82NoLJihN67hYxXm/adkR0jKQ7AgdRArZM64oqKN+Tj
+   +uNc2mLWZXpGMwreHhhCkvBN3gjLBPRlTTF1twKOuQ3F4f1oo/Z5Kx16r
+   g==;
+X-CSE-ConnectionGUID: /4awIp0aSdGWdygL8Ja8nw==
+X-CSE-MsgGUID: F2uA3AlEQDu4V009IGTwQw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6002836"
 X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="6023692"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 22:23:48 -0800
-X-CSE-ConnectionGUID: Rc2o751BSYelrxOBQMHg8g==
-X-CSE-MsgGUID: pZ3IrIORQvWIKX/+fEKN0Q==
+   d="scan'208";a="6002836"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 22:30:42 -0800
+X-CSE-ConnectionGUID: UfvDa5DxRBOWBbJmXx1/ag==
+X-CSE-MsgGUID: M2e25KhyQCOnHMwCOVdawQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="17698562"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa012.fm.intel.com with ESMTP; 11 Dec 2026 22:23:46 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+   d="scan'208";a="16063548"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 11 Dec 2026 22:30:42 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcGWF-00000000CEZ-1dme;
-	Sat, 12 Dec 2026 06:23:43 +0000
-Date: Sat, 12 Dec 2026 14:23:27 +0800
+	id 1xcGcx-00000000275-0FEn;
+	Sat, 12 Dec 2026 06:30:39 +0000
+Date: Sat, 12 Dec 2026 07:30:09 +0100
 From: kernel test robot <lkp@intel.com>
-To: Joerg Roedel <joerg.roedel@amd.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
- David Woodhouse <dwmw@amazon.co.uk>
-Subject: [dwmw2:vsm-v3 14/174] arch/riscv/kvm/vcpu_vector.c:102:19:
- error: incompatible pointer types initializing 'struct kvm_vcpu *' with an
- expression of type 'typeof_unqual (*(kvm_get_running_vcpus()))' (aka 'struct
- kvm_vcpu_common *')
-Message-ID: <20261212141048.jWvbwjR5-lkp@intel.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android16-6.12-2026-12 1/1]
+ fs/smb/server/connection.c:73: warning: Function parameter or struct member
+ 'conn' not described in 'ksmbd_conn_get'
+Message-ID: <20261212072613.4pzQfSiS-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -83,52 +81,66 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   git://git.infradead.org/users/dwmw2/linux vsm-v3
-head:   7ddd017d82f9dea43f955b2dd2c1be423149d099
-commit: f5adc6c09a4cfc6a2b1b1cd4f2597e5c9b8a6e2c [14/174] kvm: Make kvm_running_vcpus point to struct kvm_vcpu_common
-config: riscv-allyesconfig (https://download.01.org/0day-ci/archive/20261212/20261212141048.jWvbwjR5-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 1058f33daddaa906d7b2bc7de985b161428b1190)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212141048.jWvbwjR5-lkp@intel.com/reproduce)
+Hi DaeMyung,
+
+FYI, the error/warning still remains.
+
+tree:   https://android.googlesource.com/kernel/common android16-6.12-2026-12
+head:   68cbc68b62af9c860af77ffcf78dc08a3853e706
+commit: 2248b30546bd8b671f73c6060a71b2d6ff0e3354 [1/1] ksmbd: centralize ksmbd_conn final release to plug transport leak
+config: arm64-randconfig-r2111-20261212 (https://download.01.org/0day-ci/archive/20261212/20261212072613.4pzQfSiS-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 10.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212072613.4pzQfSiS-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261212141048.jWvbwjR5-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261212072613.4pzQfSiS-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
->> arch/riscv/kvm/vcpu_vector.c:102:19: error: incompatible pointer types initializing 'struct kvm_vcpu *' with an expression of type 'typeof_unqual (*(kvm_get_running_vcpus()))' (aka 'struct kvm_vcpu_common *') [-Wincompatible-pointer-types]
-     102 |         struct kvm_vcpu *vcpu = *this_cpu_ptr(kvm_get_running_vcpus());
-         |                          ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   1 error generated.
+>> fs/smb/server/connection.c:73: warning: Function parameter or struct member 'conn' not described in 'ksmbd_conn_get'
+>> fs/smb/server/connection.c:92: warning: Function parameter or struct member 'conn' not described in 'ksmbd_conn_put'
 
 
-vim +102 arch/riscv/kvm/vcpu_vector.c
+vim +73 fs/smb/server/connection.c
 
-b5060a4aa33d7d7 Andy Chiu 2026-08-03   99  
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  100  void kvm_riscv_vcpu_flush_vector(void)
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  101  {
-b5060a4aa33d7d7 Andy Chiu 2026-08-03 @102  	struct kvm_vcpu *vcpu = *this_cpu_ptr(kvm_get_running_vcpus());
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  103  
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  104  	/*
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  105  	 * Only reached from __riscv_flush_vector_context() when RISCV_V_VCPU_CTX is set, which
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  106  	 * always have kvm_get_running_vcpus non-NULL.
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  107  	 */
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  108  	if (WARN_ON_ONCE(!vcpu))
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  109  		return;
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  110  
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  111  	kvm_riscv_vcpu_guest_vector_save(&vcpu->arch.guest_context, vcpu->arch.isa);
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  112  
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  113  	if ((vcpu->arch.guest_context.sstatus & SR_VS) != SR_VS_OFF)
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  114  		riscv_v_flags_set(riscv_v_flags() | RISCV_V_VCPU_NEED_RESTORE);
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  115  }
-b5060a4aa33d7d7 Andy Chiu 2026-08-03  116  
-
-:::::: The code at line 102 was first introduced by commit
-:::::: b5060a4aa33d7d78a8c1837ab08ef0c81ea96650 RISC-V: KVM: fix vcpu vector context handling for kernel-mode vector
-
-:::::: TO: Andy Chiu <tchiu@tenstorrent.com>
-:::::: CC: Anup Patel <anup@brainfault.org>
+    64	
+    65	/**
+    66	 * ksmbd_conn_get() - take a reference on @conn and return it.
+    67	 *
+    68	 * Returns @conn unchanged so callers can write
+    69	 * "fp->conn = ksmbd_conn_get(work->conn);" in one expression.  Returns NULL
+    70	 * if @conn is NULL.
+    71	 */
+    72	struct ksmbd_conn *ksmbd_conn_get(struct ksmbd_conn *conn)
+  > 73	{
+    74		if (!conn)
+    75			return NULL;
+    76	
+    77		atomic_inc(&conn->refcnt);
+    78		return conn;
+    79	}
+    80	
+    81	/**
+    82	 * ksmbd_conn_put() - drop a reference and, if it was the last, queue the
+    83	 * release onto ksmbd_conn_wq so it runs from process context.
+    84	 *
+    85	 * Callable from any context including RCU softirq callbacks and non-sleeping
+    86	 * locks; the actual release is deferred to the workqueue.  ksmbd_conn_wq is
+    87	 * created in ksmbd_server_init() before any conn can be allocated and is
+    88	 * destroyed in ksmbd_server_exit() after rcu_barrier(), so it is always
+    89	 * non-NULL while a conn reference is held.
+    90	 */
+    91	void ksmbd_conn_put(struct ksmbd_conn *conn)
+  > 92	{
+    93		if (!conn)
+    94			return;
+    95	
+    96		if (atomic_dec_and_test(&conn->refcnt))
+    97			queue_work(ksmbd_conn_wq, &conn->release_work);
+    98	}
+    99	
 
 -- 
 0-DAY CI Kernel Test Service
