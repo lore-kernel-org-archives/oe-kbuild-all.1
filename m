@@ -1,90 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797041493;
-	b=NF7QGqHk7XeOQNBIxafdDi1WD4WanVDsUlsoGs29/Mkh9jkBFAqGzDG4mS9DmuO2u+Nl
-	 brXxuNs6RbrEZhXBqzJu2H9zYjlsGQfWPfyEwYQptgjQ8MmWhZ9y6UB6eSizN1RVMZNrQ
-	 F2PuX8Vd5KPvTr9thLqR4iyOiWhMhanS5vk6242rGf+w/uxD2ONllf/wHg6tbPWp915bp
-	 wf2hmuzz8/Z9tfRi+RtYsHv0sYSvss+wLkXojD7V1hmnM8i6iQj/DunZ1NJjn2MCPRZOC
-	 LDNQxlr3ICvLYtVcRR822A2CDGOVMUBi8zlxdJCmmDikNN07OJ2zYCVflqNTHHngsOg==
+	t=1797044680;
+	b=sUgkWUgtXsKjKrVYkLC00Zhq/s5vnlHydf/WTNj6hqJwhhzsEp/t1CVr7LxPvhhhRCDo
+	 Q+FtAnaYR9nVm0QzA676hmG2jWDEut1i8MNQuB1yZ6/BNGhVUZPPkNS0tF2BDSItY5j6A
+	 y5VdRXSXKSSYqcWfD0W1ZLMDuVv0ql21lgP3/gTqi8oEdtunBdWtSUrhCRMLpAqER/bW/
+	 t2xSRx7BRVKvX77XoBSfIDnj2tJmIng0u9NcIO+GD7eMI/d+RlfFtR+ihKvrR1Muh9wF4
+	 4J36/MpxcKIjxaJVWQahz3bWHq/ODAul2VSD84oVvEv3VjbJ5m8sLvFeFmMV8aeW5vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797041493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797044680;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HXMIhVkNcvd9oson15XdcXL8xb6y3UeKl2rXrppLXGk=;
-	b=5oZLyzzly1C1FEipPH3uFHWvtnXSF/OK0qqgVx1vnZVwk3h1lmS7aDJ5sy8+O2ywMvys
-	 JF7LPPHeCgC0CsX6HpE84hERyjbW0eaVwFX6UvtN0LHkaSFevz4uG470O6Fu2oGf3c6zQ
-	 LY+4hEOUWdizMyDGoeuhOn5XJxRIZGe0Yeo373iUpHkxE1nUNLW9V938bl+vRGFtnNfKv
-	 DM73RVWq0u7bxxoJBl+KTCweewoqlaOgNnF7542rQD+6IpjgwUzEeSpaVhyWbcCz6ZSwr
-	 VwVFPQYi8pXFRIAS1rBxC/3gDOYv5E7Hd2yeWAlL6u8hDgC5dC0DxuWdh4+JwQ1ZLpQ==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=PtnJJNBf3BReV1cA7hxRM6wcfbGoRwZ4j8kdyAFyf4M=;
+	b=QB+2s9McwTCh29dYJh5m/8SeubkDizUBf+UR1TCi8RUPT8xbRTKH0hAgmNj2NKqInJMG
+	 Dk40TmBXymqtAjBLY971LZFtUimIXZJQuHQAtFxAwn3LAPSSKcLNIxzBov6X97ukAo5qY
+	 DPsQMR6GU8UzS6z0j9wXvZ+n8/kFQhqCh40PbtqnWz7CPKRU/cdd/k2e/ogcdKvYBmc/V
+	 orDflv9P2AYH09S9HXU0DZy7XQPU4roGP1KGWgdXpGH2/ic8Qmdd2VmVBsCwebWpR9VC3
+	 n8gOCzPwmvo149XyiDBSUicx28Pqz6wG98HH5GGpqcO3mqGJ0rXMC9rJx4eqjxac1LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XmzRAK2G;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="OCe9Kw7/";
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E4A606A329;
-	Sat, 12 Dec 2026 02:11:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E4A606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0AB606A330
+	for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 03:04:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED0AB606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XmzRAK2G
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OCe9Kw7/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797041492; x=1828577492;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=HXMIhVkNcvd9oson15XdcXL8xb6y3UeKl2rXrppLXGk=;
-  b=XmzRAK2GvWjuvtWv6ujh4ThHT6NJSEkCxpQMvuFROGN8ekoIEcTtOron
-   4RpKylH4jY5JKYCr4kxEVv0R9zkaIl4+zBGUh5Gsy7WRO1Ci3/zsxFUPc
-   IU5YWyCBlzR9x6qhEU6CXfWBtglJh5gXFpF89z8YfWBNJpm4QiHhM6k1A
-   zxu454ghiFx49CaquSf9uBmmMdGhItSu4bqKDPBEG6DpQ5OjhOi8ykba7
-   LK+Z3bjLA7y1KawK0egdLG7JAa0kcOdGw9m1MrhO4IIado6KXvYhc5jSx
-   F6yzyn7kBAtvFI2pTidQoi9v7AHw48xgRr205uQXAwGNCylWtiLFoeZVE
-   Q==;
-X-CSE-ConnectionGUID: fC/g/4DuQ+OYVuPNs9PZmg==
-X-CSE-MsgGUID: rowkU+6NQvSsooQJdwLl2w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5987441"
+  t=1797044679; x=1828580679;
+  h=date:from:to:cc:subject:message-id;
+  bh=PtnJJNBf3BReV1cA7hxRM6wcfbGoRwZ4j8kdyAFyf4M=;
+  b=OCe9Kw7/Nm7NzEJq5vxscw4mA0lk09MSEhDjnTm2fsB30cEg2KjNgFSS
+   IkUpLAAuyBiXRjfIcmvzNdnRV25Hj3sOXTsOuztSKi9uQ4DlyzuxJKLsM
+   9MJXJfn+X4M7pP5ekK20kq1SL6DqkZYi7D1SL91ldmnXxq8lkjC73fg9u
+   U9KVIcM9CF+fZrZG28TcWzCrrt7oBpqeZ6tsf8DFQV+jvA5FY8lNsfSyM
+   SL5pu8gZt+knES9XoPRcuqt8fV8fv6ANNhvg7wOG5CJ9EmPe+kA53G5Fr
+   H5P32ZroXQXA7CHquVyyuXDDQ0JptJAWl0LwMyzoQKbTWbC+QyvQZ7v/t
+   A==;
+X-CSE-ConnectionGUID: GsKIxO1xQ9eVL8eQydMvVA==
+X-CSE-MsgGUID: VaOYWFzWQ3uw8qivQ/jWdQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5945148"
 X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="5987441"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 18:11:31 -0800
-X-CSE-ConnectionGUID: lVEienZ6RsahCEB3OKFLag==
-X-CSE-MsgGUID: t5swMWIWQe2W8DyZ0Anuhw==
+   d="scan'208";a="5945148"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 19:04:38 -0800
+X-CSE-ConnectionGUID: TO3ancKvQsWtFHGeUQkmUA==
+X-CSE-MsgGUID: tZEg8RoYQ3+J4LPuWKYkmA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="17732314"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 11 Dec 2026 18:11:26 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+   d="scan'208";a="16579919"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa009.jf.intel.com with ESMTP; 11 Dec 2026 19:04:37 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcCa2-00000000Bfz-1D95;
-	Sat, 12 Dec 2026 02:11:22 +0000
-Date: Sat, 12 Dec 2026 10:10:09 +0800
+	id 1xcDPW-0000000025n-3m9x;
+	Sat, 12 Dec 2026 03:04:34 +0000
+Date: Sat, 12 Dec 2026 04:04:15 +0100
 From: kernel test robot <lkp@intel.com>
-To: Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com,
-	peterz@infradead.org, juri.lelli@redhat.com,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com,
-	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org,
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
-	sched-ext@lists.linux.dev
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	qyousef@layalina.io, christian.loehle@arm.com,
-	pierre.gondois@arm.com, sshegde@linux.ibm.com,
-	kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
-	elif.topuz@arm.com, qiliang.yuan@linux.dev,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Subject: Re: [PATCH 15/20 v4] sched/fair: Add force push task mechanism for
- fair
-Message-ID: <20261212095506.AgbhNDEB-lkp@intel.com>
-References: <20261211141119.1442608-16-vincent.guittot@linaro.org>
+To: Dawid Glazik <dawid.glazik@linux.intel.com>
+Cc: oe-kbuild-all@lists.linux.dev,
+ Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Andrew Lunn <andrew@lunn.ch>
+Subject: [linux-next:master 15689/20321]
+ arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dtb:
+ /ahb/apb/lpc@1e789000/lhc@a0: failed to match any schema with compatible:
+ ['aspeed,ast2600-lhc']
+Message-ID: <20261212040010.oqlqSMUk-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -93,97 +83,24 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211141119.1442608-16-vincent.guittot@linaro.org>
 
-Hi Vincent,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on tip/sched/core]
-[also build test WARNING on peterz-queue/sched/core next-20261211]
-[cannot apply to amd-pstate/linux-next amd-pstate/bleeding-edge linus/master v7.4-rc6]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Vincent-Guittot/sched-fair-Always-clear-se-exec_start-when-migrated/20261211-151059
-base:   tip/sched/core
-patch link:    https://lore.kernel.org/r/20261211141119.1442608-16-vincent.guittot%40linaro.org
-patch subject: [PATCH 15/20 v4] sched/fair: Add force push task mechanism for fair
-config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261212/20261212095506.AgbhNDEB-lkp@intel.com/config)
-compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212095506.AgbhNDEB-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+head:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
+commit: ce5f31b375c1471070a046b8c90ed702da6aa2e0 [15689/20321] ARM: dts: aspeed: Add Intel JNCRP BMC
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261212/20261212040010.oqlqSMUk-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+dtschema: 2026.10.dev9+g7453fd0b0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212040010.oqlqSMUk-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261212095506.AgbhNDEB-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261212040010.oqlqSMUk-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
-
-   kernel/sched/fair.c:10273:3: warning: calling function 'fair_push_task' requires holding raw_spinlock 'rq_lockp(rq)' exclusively [-Wthread-safety-analysis]
-    10273 |                 fair_push_task(rq, p);
-          |                 ^
->> kernel/sched/fair.c:15838:7: warning: calling function 'tick_push_task' requires holding raw_spinlock 'rq_lockp(rq)' exclusively [-Wthread-safety-analysis]
-    15838 |         if (!tick_push_task(curr, rq, rf)) {
-          |              ^
-   2 warnings generated.
-
-
-vim +15838 kernel/sched/fair.c
-
- 15795	
- 15796	/*
- 15797	 * scheduler tick hitting a task of our scheduling class.
- 15798	 *
- 15799	 * NOTE: This function can be called remotely by the tick offload that
- 15800	 * goes along full dynticks. Therefore no local assumption can be made
- 15801	 * and everything must be accessed through the @rq and @curr passed in
- 15802	 * parameters.
- 15803	 */
- 15804	static void task_tick_fair(struct rq *rq, struct task_struct *curr, struct rq_flags *rf, int hrtick)
- 15805	{
- 15806		struct sched_entity *se = &curr->se;
- 15807	
- 15808		if (se->on_rq) {
- 15809			unsigned long weight = NICE_0_LOAD;
- 15810			struct cfs_rq *cfs_rq;
- 15811	
- 15812			for_each_sched_entity(se, cfs_rq) {
- 15813				entity_tick(cfs_rq, se, hrtick);
- 15814				weight = __calc_prop_weight(cfs_rq, se, weight);
- 15815			}
- 15816	
- 15817			se = &curr->se;
- 15818			reweight_eevdf(cfs_rq, se, weight, se->on_rq);
- 15819	
- 15820			if (!hrtick) {
- 15821				for_each_sched_entity_bl(se, cfs_rq)
- 15822					update_cfs_rq_h_load(group_cfs_rq(se), se, cfs_rq);
- 15823			}
- 15824		}
- 15825	
- 15826		if (hrtick)
- 15827			return;
- 15828	
- 15829		task_tick_core(rq, curr);
- 15830	
- 15831		 /* If there is no SD; there is no balancing, and none of this matters */
- 15832		if (!rcu_dereference_sched_domain(rq->sd))
- 15833			return;
- 15834	
- 15835		task_tick_numa(rq, curr);
- 15836		task_tick_cache(rq, curr);
- 15837	
- 15838		if (!tick_push_task(curr, rq, rf)) {
- 15839			update_misfit_status(curr, rq);
- 15840			check_update_overutilized_status(task_rq(curr));
- 15841		}
- 15842	}
- 15843	
+dtcheck warnings: (new ones prefixed by >>)
+   arch/arm/boot/dts/aspeed/aspeed-g6.dtsi:640.36-644.7: Warning (unique_unit_address_if_enabled): /ahb/apb/lpc@1e789000/reset-controller@98: duplicate unit-address (also used in node /ahb/apb/lpc@1e789000/uart-routing@98)
+>> arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dtb: /ahb/apb/lpc@1e789000/lhc@a0: failed to match any schema with compatible: ['aspeed,ast2600-lhc']
+>> arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dtb: /ahb/apb/bus@1e7a0000/syscon@0: failed to match any schema with compatible: ['aspeed,ast2600-i3c-global', 'syscon']
 
 -- 
 0-DAY CI Kernel Test Service
