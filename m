@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797112809;
-	b=kEfYhN3J8h49d0/g092HxpQrvlAluBCccX2Je78t14TlDuEZx//MQdXM8lmg1LmClJXd
-	 A3h+4v1WY6Je1uyYCYlx/hcbaxOxsKD/0WJoQnAyo3KUK7wJ1qkCN8Pq1NBGhgWXh3L7a
-	 l257LONMN0S+ow2UOdlHU3u2s1EBlgkDAPDCToAHImznfnFKTeb2at6j1FoMIYkm6a9+6
-	 BGJqt/vMK9eYP99ptaAjsbS78xJVpnIkNgqo2a8dJCss33i+bvD0DgaWSvYhkGXsQ/Ktb
-	 rgOXBSE5ZdqiSxnMshy3YJ5D6Uk6jeHsVmhNNIFRo+lkogdcAwWLZtkc2lB91TEq7EQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797112809;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=Oa0LOuXbginDqihz3gV4vTI1d03Oij9tU5n413D3JT8=;
-	b=wSMwT+B6ZEUKyqQN+rYCfpbCHjf7xVzH2lwowdGES5z37zIMgq5Y+HdNczk3ZPH5Hq2/
-	 iq/vO/D4IBrLYFF9MNVeqWAgU+tu+gUY553b6rejjA4D4K4GbHw7w07nSDNRPPdAzySKw
-	 jsIAEUzG14tLUgu6Om9qYa87RbntWEUVwGX09Hqfa3vu6bFks4rJvEsa5RZ2pBIQa1Fzo
-	 kpOH3usfWkpttJMk2RBEDDlm/oSucbuQsw+C3k4OnDXYHT/skX/fENETM7+OufdHzR5BW
-	 us0f0UT7ylVUsFpuzOLXEDtuZS0iyhLgO2PHvDg3FSFz5FpMe6AdBGBMOmUldudUMVQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DU1aR2Le;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797114172;
+	b=d9OCGraltt60UBqsQwqwtajankOprE0K+Zwe7tBvkfbvEP3U7DiY71f+3spj4kh7a9jO
+	 i1BhY4u3d137O7ts0RHi+gKCFQXMwQ+AMzOUXTdVpBMfe4giHjPLgo1VzJ+Qd8eMxBWs0
+	 XHxiwFen66aEy3zoCtTbgoYzWQonn4EP5hh5vRGSaBGv0xbH5wrQfTix2UOS8clE0LY4A
+	 0guhuIPuTrYk+JHyS5iFWA86V9lL/pfy/fmqQXALL41lGl9MoIUhvJ2XtWvrDzikHWVPW
+	 g66/p32tGrTBVCX660TKpZyQB7UpGNe2DpHqFigvz7rMROCB4Iyqh5Y+IlXmIAex3jA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797114172;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cHHCJPk6HpExwrnGf4XoW80BPxrUG176+QNaLY/1nSI=;
+	b=c2QDvlfMBPfcfAjv5/7jlu3m5SDZ/rz4wprLmn27RKHGQXpOAAYjDNVmDW5YSbR7Yajy
+	 kSxl+3cB/XemfvumYPwFEdMjLpiAGdOk/pQyrnyuTNK9NPLAIRSNEOFKipWv23UmLoH+P
+	 pZsOaItux3aqtb6u3OM5w1qkRBW/1Yz1OX//8j9t4aCfddlqEua5FyQmaHuZC5u6i+Kqb
+	 oJmPUSdb9Lph4LvZMv6wcI2EzbXVbscDYyohwulOUdp8lrapY0VvK9ET+LkebURA22QJ0
+	 FWxwDxwo1Ob+I0cZmtIMh1cHKn3n3pjMejIm2Gqvh3hZlizamXk/wXGUvZgLr1vNuPA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=openresty.com;
+	spf=pass smtp.mailfrom=openresty.com;
+	dkim=pass header.d=openresty.com header.i=@openresty.com header.a=rsa-sha256 header.s=google header.b=JdFBESK8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 763C8606A32C
-	for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 22:00:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 763C8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D97606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 22:22:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93D97606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=openresty.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openresty.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DU1aR2Le
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797112809; x=1828648809;
-  h=date:from:to:cc:subject:message-id;
-  bh=p/O3QO9OmMdElX5MewjvQar+MJ6ABQXKC6KVXIFmkVY=;
-  b=DU1aR2Le3bV0mpdKT0eYuVWQX/YUnWegY5/rpNbMIXa2LB8kB5pbOYkW
-   vOrP+jYOp1GGoXDRZcFwQ4N+e/awN6X/n6FiEa9IsLXPq4cy6K3YmLDQ7
-   EkmlLs8b3QB3Ljk/Cd6CoF0tUjWC32+ZcytdDWzJ29A8ZhhBsLCKdVhyw
-   k0cgEbX4Hsu8hu6RxUdTpbwxOpzCcuxC5zcXdXzHA7Mu2a5UKWc+mEaBf
-   j8qjparzyaqpFsPYa81mOxNZtTkN31CR8655k2yCV/U2pYcj/NxWaWQjh
-   BRQe2jTxqKHoREeTbpmRf8JbEU29EasxfXN064ZS+VBw1UnuwNihBxf9f
-   A==;
-X-CSE-ConnectionGUID: QzFNOuV6RM+RpfCT00HQfg==
-X-CSE-MsgGUID: I2GJwVszRhmWcGqKrJGVnw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="920966"
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="920966"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 14:00:06 -0800
-X-CSE-ConnectionGUID: sa+38J/JQ8K10M9nbQOtUA==
-X-CSE-MsgGUID: BtI5L4PPRr6jEn799CGmzg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="16235574"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 12 Dec 2026 14:00:04 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcV8M-000000002Ex-1InK;
-	Sat, 12 Dec 2026 22:00:02 +0000
-Date: Sat, 12 Dec 2026 22:59:49 +0100
-From: kernel test robot <lkp@intel.com>
-To: Ammar Faizi <ammarfaizi2@openresty.com>
-Cc: oe-kbuild-all@lists.linux.dev, Ammar Faizi <ammarfaizi2@gnuweeb.org>,
- "GNU/Weeb Mailing List" <gwml@vger.gnuweeb.org>
-Subject: [ammarfaizi2-block:testing/af/io_uring-7.4 50/60]
- io_uring/advise.c:75:39: sparse: sparse: incorrect type in argument 1
- (different address spaces)
-Message-ID: <20261212225248.lzfvXwk8-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=openresty.com header.i=@openresty.com header.a=rsa-sha256 header.s=google header.b=JdFBESK8
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so1318237a91.3
+        for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 14:22:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797114171; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BCS92IPXCBiOMRflHL505DzEcGCfWCcLykX0TQMyXIR8/f8BHD7EXEBWgdYYH5sM19
+         /Cgd8LSQ474TJyNPcH0uHFmDsNL7ZJhzLQPhqrqbmmADCuFNXaYbuaWCmUI8cyDE8oTR
+         ESMFilP0bLfS8iJpEoitVT28HHuDhnxeaqMOuRVnnPPRURk3WpovlnY0MOuLq3vU8wRZ
+         i7qK9TCe0PnqDqmlB+l0NDjW20JNd8SM1zY57tudP5rheJiqCmI4X3PW9urgAaX4Ts88
+         8o4PHOBKJ5zQL7yW2bR1V+46j16ZgDSLD/ycKl6q/ugRGGQ+Y1mG34FUzuVii+C1oCgh
+         PE6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cHHCJPk6HpExwrnGf4XoW80BPxrUG176+QNaLY/1nSI=;
+        fh=6Y8KuHmXpmthcp5Kio/xfQ36XPjS9KLsT5TEJLYqPZY=;
+        b=Z0HKgQhnracBsPl74VEjhq1riyC7mLEnujfb+XcUSs59a3Ay/lB2Im4j81/21r0pct
+         wr7FSXGrtkmZXvfDqTe1xZ9ZsVktP3lxZhwev0WAXyDSfsbVyIXmoSLSbn91ZJuSoX29
+         Yn7v8yztGpyF4kDBM25TsGHOhNDQaOcIF4DQlUnNmFTO05DuvHxD/ohbzgtjvOFuUSw/
+         wXU38wvZJM8JPu4uukEeNkqKJEYUM2MHn6WqAuEaIHNdL4559KwoqLHtvRLW+EQJFo7R
+         WOFEGr8ReC5eevvTagP6nKSy3l9tq9TUad/vnBEYIKFUXvHGqkLUFbYHHBSac+AlfGVJ
+         bKqw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=openresty.com; s=google; t=1797114171; x=1797718971; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cHHCJPk6HpExwrnGf4XoW80BPxrUG176+QNaLY/1nSI=;
+        b=JdFBESK8Fxqsan/k00yDIXXqw6/wsY6rh+8Bf8TxTQeYAWMqKsCCFM/iKuiwcHWSD0
+         BOw2BfxqB3z/tYnsuSjW1SFMqeZh4AA39CRasYJPfsrAvWrgdDLXlK9rPYbW5avICuqX
+         wyC/0Ri5RCVXHwqokik/cLPLBt9RiHCSpmAP03iCfje9PONzcJ7jHrPAHvn2E/skQd2y
+         GvHWWKHG8UOgGCGGOlltMhS7SSgADzn8HFM/1EKqFNxne9hUdw+RvW4mGnBAGfHgFXu3
+         BHabsA9mqXXS252HVw2rmHkzfnOfvnNFBwnv2LBANsN8jA3lKiQbsbu0qP7h6V89haCF
+         XQTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797114171; x=1797718971;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cHHCJPk6HpExwrnGf4XoW80BPxrUG176+QNaLY/1nSI=;
+        b=xm2bHKnBnA1jzK6HCif1PS6ZK0UIiAseqS1e+QXYUtGOYuoKZ80QKwO3za3SLYnu/R
+         0ScIQRe6Ggd5BTpuDtP+PQxpLuG0WWdOHatr9BZeZ0zemOzo8niHmufquk08Ic6S9iDJ
+         aFg/YbhRUpEbaXuq1YxAVxG54BZdc8M3YghJjC882VhWeUqzHklPik4ReqZkbu7HPSH5
+         E5CpA2bD/L0qXs/dTmNpYj5udKfieGd1EfuKpCVLoJIeLWOsawvmlIHVwk2yztSfsAh4
+         cH5NFXAP7DTJjhgaK3gd55fdIEtUOKzy/d2Zrh1CKWwS8yAyvv0HsrpXYj9DGgoHQaCp
+         3MnQ==
+X-Gm-Message-State: AB4q+uGPbRS9GtzN30M2SN5GWtl9/w791qq2aXaAVXO39eetdK4S8g5v
+	iYP1TOJnz/NmbV+WENG/EWMAIn6Ic2Y+ViKNCS+pdBsS7Iyu1sWmDPtAtoulu34AkflzsNvQGTI
+	sg2izu/Z6PmmPCzIHdwUmAAL0JY5fd++gfWNo9Kgrlw==
+X-Gm-Gg: AZFdTZfi0hzISkaxw3D1b0safKAqgxUQN1J6zPegiDWOCncknlved51Ishumol/vUHh
+	+xIREyu0vpJ8KP+CaTvVGyPxCspC7XwnStRtn7yKUQJnttXdOu8ewhBntr28LAN9sGGnwoGFHhJ
+	TkfmCHwmJ4qFL8bo9R/g/fX+MAiFN4LHZp1YtzWdqPgPHwrcb4idC7H1V1/9/gePEm30jzTRDUb
+	GV9OUhmHXETNQ8pylgIuYdPwqpghTMVP1Z/1vZIIQWBJ/K9evT8OiVBy65259iolOAuMZc2JcpL
+	t5D+XD0NnRFVamWryLGNrlR+lQlkpAOFBnyDDC4Il4AtwuzpZeTt62thgfcgz12pjOKYMCUfPRj
+	5YAceKI2v6SUCMACSGvK8x1trheZWFBGy76jebLmDR625neiEQfNvBSek9UcGrnCvxmVUEw==
+X-Received: by 2002:a17:90b:1f8b:b0:3a0:9c9d:eb18 with SMTP id
+ 98e67ed59e1d1-3b8ea0283a5mr1374839a91.54.1797114170812; Sat, 12 Dec 2026
+ 14:22:50 -0800 (PST)
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -81,66 +102,50 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+References: <20261212225248.lzfvXwk8-lkp@intel.com>
+In-Reply-To: <20261212225248.lzfvXwk8-lkp@intel.com>
+From: Ammar Faizi <ammarfaizi2@openresty.com>
+Date: Sun, 13 Dec 2026 05:22:39 +0700
+X-Gm-Features: Aa3M54o0Ud5AdcbKhCUcjnM_x5B2lMb61npOm_p1WzRSvm1gzqAuYMoNmzbjXgc
+Message-ID: <CA+KFgX73ZNLrZYwV1Yzv2vUKskAnp9ofUJiWDDL--w6Xj7WQNw@mail.gmail.com>
+Subject: Re: [ammarfaizi2-block:testing/af/io_uring-7.4 50/60]
+ io_uring/advise.c:75:39: sparse: sparse: incorrect type in argument 1
+ (different address spaces)
+To: kernel test robot <lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, Ammar Faizi <ammarfaizi2@gnuweeb.org>, 
+	"GNU/Weeb Mailing List" <gwml@vger.gnuweeb.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-tree:   https://github.com/ammarfaizi2/linux-block testing/af/io_uring-7.4
-head:   3ade5acf1f435cdf6b0fcc41e2c92b10f70ff154
-commit: 34e1836661da8548c198c04358a7dc7740bd699d [50/60] io_uring/advise: retry a madvise that asks for a syscall restart
-config: arm-randconfig-r2306-20261212 (https://download.01.org/0day-ci/archive/20261212/20261212225248.lzfvXwk8-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 058dc3571cffcca8bf8b60847ae74b09a2070f3d)
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212225248.lzfvXwk8-lkp@intel.com/reproduce)
+On Sun, Dec 13, 2026 at 5:00=E2=80=AFAM kernel test robot <lkp@intel.com> w=
+rote:
+> sparse warnings: (new ones prefixed by >>)
+> >> io_uring/advise.c:75:39: sparse: sparse: incorrect type in argument 1 =
+(different address spaces) @@     expected struct spinlock [usertype] *lock=
+ @@     got struct spinlock [noderef] __rcu * @@
+>    io_uring/advise.c:75:39: sparse:     expected struct spinlock [usertyp=
+e] *lock
+>    io_uring/advise.c:75:39: sparse:     got struct spinlock [noderef] __r=
+cu *
+>    io_uring/advise.c:77:41: sparse: sparse: incorrect type in argument 1 =
+(different address spaces) @@     expected struct spinlock [usertype] *lock=
+ @@     got struct spinlock [noderef] __rcu * @@
+>    io_uring/advise.c:77:41: sparse:     expected struct spinlock [usertyp=
+e] *lock
+>    io_uring/advise.c:77:41: sparse:     got struct spinlock [noderef] __r=
+cu *
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261212225248.lzfvXwk8-lkp@intel.com/
+This seems to be sparse noise only, not a runtime bug:
+current->sighand cannot change while its siglock is held, so the old
+code locked and unlocked the same lock as the new one. Only the way
+the pointer is read has changed.
 
-sparse warnings: (new ones prefixed by >>)
->> io_uring/advise.c:75:39: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct spinlock [usertype] *lock @@     got struct spinlock [noderef] __rcu * @@
-   io_uring/advise.c:75:39: sparse:     expected struct spinlock [usertype] *lock
-   io_uring/advise.c:75:39: sparse:     got struct spinlock [noderef] __rcu *
-   io_uring/advise.c:77:41: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct spinlock [usertype] *lock @@     got struct spinlock [noderef] __rcu * @@
-   io_uring/advise.c:77:41: sparse:     expected struct spinlock [usertype] *lock
-   io_uring/advise.c:77:41: sparse:     got struct spinlock [noderef] __rcu *
+The same warning already shows up wherever ->sighand->siglock is taken
+this way. With the same sparse version on this tree, kernel/signal.c,
+kernel/fork.c, fs/coda/upcall.c and fs/autofs/waitq.c all get it, and
+so does every caller of unlock_task_sighand(), from
+include/linux/sched/signal.h:787 (for example fs/proc/array.c).
 
-vim +75 io_uring/advise.c
-
-    51	
-    52	int io_madvise(struct io_kiocb *req, unsigned int issue_flags)
-    53	{
-    54	#if defined(CONFIG_ADVISE_SYSCALLS) && defined(CONFIG_MMU)
-    55		struct io_madvise *ma = io_kiocb_to_cmd(req, struct io_madvise);
-    56		int ret;
-    57	
-    58		WARN_ON_ONCE(issue_flags & IO_URING_F_NONBLOCK);
-    59	
-    60		ret = do_madvise(current->mm, ma->addr, ma->len, ma->advice);
-    61		/*
-    62		 * MADV_GUARD_INSTALL may ask for a syscall restart through
-    63		 * restart_syscall(), which nothing does for us here. Retry like
-    64		 * process_madvise() does, and drop the TIF_SIGPENDING it set so the
-    65		 * next work on this worker doesn't see a signal that isn't there.
-    66		 */
-    67		if (unlikely(ret == -ERESTARTNOINTR)) {
-    68			do {
-    69				cond_resched();
-    70				ret = do_madvise(current->mm, ma->addr, ma->len,
-    71						 ma->advice);
-    72			} while (ret == -ERESTARTNOINTR &&
-    73				 !fatal_signal_pending(current));
-    74	
-  > 75			spin_lock_irq(&current->sighand->siglock);
-    76			recalc_sigpending();
-    77			spin_unlock_irq(&current->sighand->siglock);
-    78		}
-    79		io_req_set_res(req, ret, 0);
-    80		return IOU_COMPLETE;
-    81	#else
-    82		return -EOPNOTSUPP;
-    83	#endif
-    84	}
-    85	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+--=20
+Ammar Faizi
