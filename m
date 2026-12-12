@@ -1,76 +1,100 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797076071;
-	b=zyJrb5PkN8a4SKejJzSqA96tPWXvIY+AZsyuks7WdBde9ISxsqz+0xk+aNOzVDzc4zYK
-	 vqSWLwz68HuCY8TtQEx+u0ymT7QGORTUficms38xb79g/O7wj6uQVwmLI7PPhovvUcDg0
-	 1thq0XyuzWHVok/AwA+7kTfgIzw7ydgmElD/pTZqw4sJus05croqfvILrOmgbya0c0p9A
-	 CR9eJedxPddolFLppoZsnV/7OU9/39AV/UcVgT4zjJ4mLXUbZmayIwjrm6XnVGj558G9J
-	 uSeFlHhrMZVojW2wgwD+zb6kjFB35gtuPtvDIaLCkNn7kKtkjC9/XqS0nO0nFZKMzOw==
+	t=1797077947;
+	b=CvlpwIVSfhrc3wJI/xYYXBp0bl6AxiMU9dQfwtfxDuEABjDRJqsHWEoGEUfVlTHAJmrO
+	 wBhKLzaM+We43VBdE/WgdNGG07tbzOQac9wA+blaK1yjwEWIxuzl+BQVZRP9FR6/nY6ok
+	 KBybkyyO8IxO8WrnKb6GIORuqEYRhdRBSQvy7qpJM51LIlEHUL8FZDo3im9MzRSlOwCKG
+	 FBWsTfPUZNZJlcCM6Ao0uP8oUP+6lKEOHkqPJ1c3PyRG65fckWExIXUW09OJ8O52B4an9
+	 5uj+sCZKw7XjG1wtghQZJjObKgjB+nVDa9qZm+lP+OuEVuh8oaUKz8ThP4zXWo9UOOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797076071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797077947;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=8Lzqt5RAVPjMdE45pCE4qLSW2raO+vhhAzQAEf+RxoE=;
-	b=zX3QViR4LEQjuUbAlnXFNnhU7g1xEbPO5LDT6xJXMVZdxPApcp1eP4zhAIwia1Uh8jY5
-	 hUsY55UOqzTRIny9cz4+5KwtzG75okitRjTciZwTvWM3JGUGufI11rMhTIUl+jOKxIDUs
-	 y8WJHAACFYiYXieM6yUlhlNqW7G4SVhN9tmXdLUNK6T1Os8k1xWJjZl5c+odMVgGHHSLX
-	 p8KgojyH+fOUK+yDwU8t6yR10i7WpWqOfRJgECBN/RtT6JhkYfNQEP8msdffIZXdvWw+0
-	 QKPr4tcVB+vAXDmJyt84wnmgyLrdSSF0TW04qlLzEqQC4AaRe156LBOln5tOdbAwMwg==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=tFMmAYMjPgywNy3z/5Vtc0xlH3FdnWU575TfmQHtUdU=;
+	b=qzZ9JNEzqgqnR1leaeagjelaUi8sjvdYrDN+Hcu+WkKUMqdRTxNTlRPpOqPlrP0phonD
+	 LWlV6zKCmIPdymffLShLgcHQR5VveOtLYeSbLDBYOtFplp/J5uApRsLx7tlluEfP6EdaR
+	 4ytG+p+xMrCvbK9g9PzwVo7FZnIeKWk3CFPPE3SJV9RE8Qm9/ByP/91UaWB2l41U6L+yV
+	 yxGjd2a4QZlR/h8rkcXTErkrYkwRN9tVyv6GFjse37khN26R1H3KZ6AMwzxJj6l/jE08r
+	 G/gqQwS8Kx9eQMmHNoLoUo6/wroW5q59jv/nC32y2nhILDUlxrI12RkqWAS4xfP3caw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R4ki8e7j;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OLYTYTcR;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B2BD606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 11:47:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B2BD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B78606A325
+	for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 12:19:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05B78606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R4ki8e7j
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OLYTYTcR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797076071; x=1828612071;
-  h=date:from:to:cc:subject:message-id;
-  bh=8Lzqt5RAVPjMdE45pCE4qLSW2raO+vhhAzQAEf+RxoE=;
-  b=R4ki8e7jhjo6Tg5KFhpgmfVEMw8JHuSFSBjTm1MlKCWByCgbG9bZrDvz
-   qtOcTXA0juTK4+IoKJqVFBhtdww9SVv7xpAEotSqQMwNwe/IeoEG74YAO
-   YPthNt7mmTaUSNfOPYoMc59DDQ8RHPm7TXkVOiUGNWwBzSA+57snAuq4p
-   KaAQ97Ho2dzKRDZyO3tNnFjiJz9XZTVM2iU9dXLlk4H2oXQ7QygNJUmpg
-   0Pl8tGVYXSGYm9FmGeDquFZPYvZ2aPLj8UOkox4k/oYF4r640VIgXk16W
-   g8JtMhPZSvk+CWzMmZokA+KLI6b6PEWeXlZZszd1ig76fXdqsBSm33WHP
-   Q==;
-X-CSE-ConnectionGUID: W1F6Ms5fTJqA0AOurxl7kg==
-X-CSE-MsgGUID: GvpnqnitR8aYlMuYny/xWw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6080746"
+  t=1797077946; x=1828613946;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=tFMmAYMjPgywNy3z/5Vtc0xlH3FdnWU575TfmQHtUdU=;
+  b=OLYTYTcRtEzZwgwxhLRSN5YQJGESMkPrp3CJJD6mMWYrGdDNp+C/e0gL
+   nRZVsa+VKRyWx9Uai6EzaS9FCwPx41ZRoq7u8wftknACuVZ/iaXgQXq/e
+   b7Tw0y64N7hgANgGq5q39HujR3IGsBzguMxRZiyv7sp7KsHML0vhLpK5P
+   Nko7fym8QKY6oFVyDqrLuoGLVCfgMXGQH7eOHMcmFXNNaVSYEk5yq2kY2
+   cyPtHe29JIHgToQKr6ck51x9CL9ewxGxpSUFwhMCyzhzhi5zIqjhWWHHr
+   4yNXJ1JiCPbzYwUSK6OGZpxJeIIvcz8U6Lj+YrGt9/DfeqfuMbHeVXrTY
+   g==;
+X-CSE-ConnectionGUID: JoZ7I6kgQ+ipIRSuPOqgLw==
+X-CSE-MsgGUID: RyidxKF9Rum9q6jmpjJVYw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6081481"
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6080746"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 03:47:50 -0800
-X-CSE-ConnectionGUID: w1h5ZikRRdW3PXw0sUjmbg==
-X-CSE-MsgGUID: ojzHMO6bTMmbHWLi47AZyQ==
+   d="scan'208";a="6081481"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 04:19:05 -0800
+X-CSE-ConnectionGUID: x+Z5emftRWi/F7MqabxYoQ==
+X-CSE-MsgGUID: Fe0mF66FT2Kmry9NY9PE1w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="7609144"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 12 Dec 2026 03:47:49 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+   d="scan'208";a="15897501"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa004.jf.intel.com with ESMTP; 12 Dec 2026 04:18:59 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcLZq-0000000029z-0cet;
-	Sat, 12 Dec 2026 11:47:46 +0000
-Date: Sat, 12 Dec 2026 12:46:55 +0100
+	id 1xcM40-00000000Ci7-25ER;
+	Sat, 12 Dec 2026 12:18:56 +0000
+Date: Sat, 12 Dec 2026 20:18:19 +0800
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android-mainline 117/117] Diff in
- rust/kernel/miscdevice.rs:9:
-Message-ID: <20261212123937.xFRkSnUw-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Viktor Malik <vmalik@redhat.com>, bpf@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Thomas Gleixner <tglx@kernel.org>, Borislav Petkov <bp@alien8.de>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Josh Poimboeuf <jpoimboe@kernel.org>,
+	Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Tomas Glozar <tglozar@redhat.com>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Viktor Malik <vmalik@redhat.com>
+Subject: Re: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before
+ classic progs on nohz_full CPUs
+Message-ID: <20261212200841.Uy58Fa8V-lkp@intel.com>
+References: <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -79,55 +103,41 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
 
-tree:   https://android.googlesource.com/kernel/common android-mainline
-head:   7167ec4a7600c2750898088d4220c62bf453cbba
-commit: 343384e877532321aea5c2d4b9317d87873b60d9 [117/117] BACKPORT: rust: miscdevice: add registration data to MiscDevice
-config: x86_64-rhel-9.4-rust (https://download.01.org/0day-ci/archive/20261212/20261212123937.xFRkSnUw-lkp@intel.com/config)
-compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212123937.xFRkSnUw-lkp@intel.com/reproduce)
+Hi Viktor,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on bpf-next/master]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Viktor-Malik/bpf-Track-unprivileged-classic-BPF-programs/20261211-154253
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
+patch link:    https://lore.kernel.org/r/32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik%40redhat.com
+patch subject: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before classic progs on nohz_full CPUs
+config: arc-defconfig (https://download.01.org/0day-ci/archive/20261212/20261212200841.Uy58Fa8V-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212200841.Uy58Fa8V-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261212123937.xFRkSnUw-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261212200841.Uy58Fa8V-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   PATH=/opt/cross/clang-23/bin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-   INFO PATH=/opt/cross/rustc-1.96.0-bindgen-0.72.1/cargo/bin:/opt/cross/clang-23/bin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-   /usr/bin/timeout -k 100 12h /usr/bin/make KCFLAGS=\ -fno-crash-diagnostics\ -Wno-error=return-type\ -Wreturn-type\ -funsigned-char\ -Wundef\ -falign-functions=64 W=1 --keep-going LLVM=1 -j32 -C source O=/kbuild/obj/consumer/x86_64-rhel-9.4-rust ARCH=x86_64 SHELL=/bin/bash rustfmtcheck 
-   make: Entering directory '/kbuild/src'
-   make[1]: Entering directory '/kbuild/obj/consumer/x86_64-rhel-9.4-rust'
->> Diff in rust/kernel/miscdevice.rs:9:
-    //! Reference: <https://www.kernel.org/doc/html/latest/driver-api/misc_devices.html>
-    
-    use crate::{
-   -    bindings, container_of,
-   +    bindings,
-   +    container_of,
-        device::Device,
-        error::to_result,
-        fs::{
->> Diff in rust/kernel/miscdevice.rs:9:
-    //! Reference: <https://www.kernel.org/doc/html/latest/driver-api/misc_devices.html>
-    
-    use crate::{
-   -    bindings, container_of,
-   +    bindings,
-   +    container_of,
-        device::Device,
-        error::to_result,
-        fs::{
-   make[2]: *** [Makefile:2096: rustfmt] Error 123
-   make[1]: Leaving directory '/kbuild/obj/consumer/x86_64-rhel-9.4-rust'
-   make[1]: *** [Makefile:261: __sub-make] Error 2
-   make[2]: Target 'rustfmtcheck' not remade because of errors.
-   make[1]: Target 'rustfmtcheck' not remade because of errors.
-   make: *** [Makefile:261: __sub-make] Error 2
-   make: Target 'rustfmtcheck' not remade because of errors.
-   make: Leaving directory '/kbuild/src'
+   arc-linux-ld: net/core/flow_dissector.o: in function `bpf_flow_dissect':
+>> flow_dissector.c:(.text+0xc8a): undefined reference to `bpf_flush_pred_local'
+>> arc-linux-ld: flow_dissector.c:(.text+0xc8a): undefined reference to `bpf_flush_pred_local'
+   arc-linux-ld: net/core/dev.o: in function `bpf_prog_run_generic_xdp':
+>> dev.c:(.text+0xdd20): undefined reference to `bpf_flush_pred_local'
+>> arc-linux-ld: dev.c:(.text+0xdd20): undefined reference to `bpf_flush_pred_local'
+   arc-linux-ld: net/core/filter.o: in function `__bpf_prog_run_save_cb':
+>> filter.c:(.text+0x4a32): undefined reference to `bpf_flush_pred_local'
+   arc-linux-ld: net/core/filter.o:filter.c:(.text+0x4a32): more undefined references to `bpf_flush_pred_local' follow
 
 -- 
 0-DAY CI Kernel Test Service
