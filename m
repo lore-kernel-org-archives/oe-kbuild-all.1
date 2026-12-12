@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797062398;
-	b=RvOdTW9n9B6HcrnDelcnWkjPPse9zpp/aJrExJfkFbkhtk72ZcOMoQEpJHhjMrnNHEEv
-	 O/KUD+zgjMtL6R8M5PvNSqKfqO7AYohuxLd88ie5lTz3mDYN7EOExuXp+EpV1czD0J0Wz
-	 JaHRhq5xHG8qymywMtlv85vnHP/Q1aI5CtV4SIpm2i2Sux8UNL3Cbu04W46LLWG7qFmxm
-	 1mcYqzK6zsMcHg9zaalb0sprEPWjrQ2yhkLLfyYWQFnoC2QKgTO7jKWP2qsRgI5AoAI6q
-	 aDoHoutaVaPUpsxNAwxbjkucm6uDmGe7epjc9oajQpL2vM79kFleCJ9i9Rx7elQtS5A==
+	t=1797072289;
+	b=UDEX+H1w17D4ODbwmzBQ12L6xO5B6RfT08NAf31w8E1ezLBr0SL0vqY9NJNHtlJLIE3Q
+	 WSowhM+NycwuArE3phEuOBhoNRLXC0I5lAsVOrMMzM6XinxxENdPHIZKHuDg+NlQqiUp/
+	 4/+QS6gWIWwuB0Tp/hpS16HmvnI5H5C8jSM7UB2BV+nxtd82YV0MFMv/5OGEwzRuAQlNQ
+	 9QTvdJ3RGSBtpAG2wSlF3uw64jCqx8u2jSQL+rcpV67HQjLlfteI4hrpAfX8fixT9DHSj
+	 B6lAnVVpSiNOOzHbJVAikdfnEQXmsM9y1NLpSjKmgr0AxZWCpf0wIMSSdcXDLuI49yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797062398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072289;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Tx385VVoCHKUis0LJseeZ0Kxislw7ttdHmxNSMr3RBM=;
-	b=0XXLi/l/xzQcOoMD0KuXainucGuYXom+gJNE5G8RStGZYg2JewI5L03NFiSozgpcUcbV
-	 F1WK71eWXkeN+EytJqc6CP87mioqMXLDz12KkQXreegMmQh/yIztpAtvcdIIeJtaVYP7r
-	 VMegMbhqAXdQ3sPIhcWZnx5MoH3OahsCeIwcst9QNPMKdQAST/jGBNRYhPfDt9+NcRhe6
-	 L1B4Rg5EftORSDQtl/NLdnRKx4Em6G0ycnlxuOA1Ab2TAQsH4FL/GMuiOsaJ+emwnVXL5
-	 n4e7lmQLAHkcrGHaZFf3a7ueNY37AH1ceSnaa0iwbjPWEFWMaTElx+5vevVmwoE27RA==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=+S3bwLWdjihXW1OlpGN7QAqXtfvjbNsquiqspJWC1LM=;
+	b=lbwlBOzwtUcqJgoNiFj2X1vxsD1Bl7CBhne1MbJDF3H7WGNl6OetSq0blI8iz2dFStkA
+	 /tb7+VoSm7zQ2lV5MsZ/5CnZAtIB2xlrQpdhGf7/6LP+4N91pfPBbS8P8M21ZJH3hwT/Q
+	 x/rkgEwLoJx6n4sWHMx6IWUwkp1tSJ8clS3lqi+q/qZBYRX+hbSoVBXagleSf4DZWefLY
+	 A/Ie0oY+O8J7Tf6s20KRVTu3nVMB01QBnQAtYnc7fub3QnKA/fz3+qLy1OZUo7/qP4jDy
+	 Sbh4tG0mDUK84zSs3UAUeLnc8cn4Yi4A/Py5zC+n436izNJYaRRYH5r6xUXgEB3VgCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nMpdTl3p;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sa00Ukya;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A8E606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 07:59:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A8E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9865F606A325
+	for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 10:44:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9865F606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nMpdTl3p
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sa00Ukya
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797062397; x=1828598397;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Tx385VVoCHKUis0LJseeZ0Kxislw7ttdHmxNSMr3RBM=;
-  b=nMpdTl3pwGBFkXoGIt4KO+CNeZaDpSKwP0BSnDAwG4cXPSWRsDRmHOPy
-   CKBbDhM3skYqaIccDy19tEmYdLnskHKw8Qy4nH7biMryqzdFTcWQFvYPm
-   pHlimHPuOiz6GCH5Y7hNllKB9B7l9gkNDYBw3I7/3M0Uu2mY3Gza9mQuy
-   SMBymjSZ7WdaQPeduJRjSZU5tuRF71Ah8l1V+Kd0JVSdXz0Yx14bY2l8Q
-   CkNwQMcOzDxpi7h5AQnBXvPFbW544RpBQ6ts996f8uvdYR8V84SsFsAYo
-   B+FA9r1rZYMqpA0eO9HZvn0yZ5HeO7m6a9fh+Uf+zgf883ZrbOn9SSChe
+  t=1797072289; x=1828608289;
+  h=date:from:to:cc:subject:message-id;
+  bh=+S3bwLWdjihXW1OlpGN7QAqXtfvjbNsquiqspJWC1LM=;
+  b=Sa00UkyaBTX/qHsLVabdoVLlWCwRtEriNDxwp212Yuqoxiqspw4rP1Qf
+   R4raHCVYMasi0wv7LQwTF0hyLfzHGNkFplnK0QLyhPvwGf/aDqTcpl0yV
+   eXGT3gWxbzlVLZOe/5g4kUt1jXCrm8Mu82djWtCTfzVhfqsgq3S6dsN2s
+   BIuvA78SlSSrLoCXTpPYX3SdZzNZlTRTVVBtDUp2Azyxz1VMTrr5lJREx
+   WQDZhMSUNwfugGv4czSaLPPZoELos4BWnuhEpbOBjhzGlC7rNzQmUE6zb
+   2AIVtc1KpTuEUMiKabSqrBfbchXQKc5Uw1NqmdQrAJF4OCixHbF6NS/WS
    w==;
-X-CSE-ConnectionGUID: wsmqtfHtTEabRSJvxBuimQ==
-X-CSE-MsgGUID: +RjKZ6iMSIedPn4WINkiCw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6005313"
+X-CSE-ConnectionGUID: J5/UQ7L8ScO1qkMkxr54wA==
+X-CSE-MsgGUID: rvRMQB++ROugH78u+z2B9Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6000140"
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6005313"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 23:59:56 -0800
-X-CSE-ConnectionGUID: FwhTCtzsQuS7dNsj5qPOew==
-X-CSE-MsgGUID: FaMExKWvSnyTLF1EF9aUwQ==
+   d="scan'208";a="6000140"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 02:44:48 -0800
+X-CSE-ConnectionGUID: KgwmlyueR8+xjvHSYcviPg==
+X-CSE-MsgGUID: txsnY/dNS3ycrDSBd6VIFQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="16261217"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa001.jf.intel.com with ESMTP; 11 Dec 2026 23:59:50 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+   d="scan'208";a="15887111"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa004.jf.intel.com with ESMTP; 12 Dec 2026 02:44:47 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcI1D-00000000CLP-27nm;
-	Sat, 12 Dec 2026 07:59:47 +0000
-Date: Sat, 12 Dec 2026 15:59:23 +0800
+	id 1xcKaq-0000000029L-3h73;
+	Sat, 12 Dec 2026 10:44:44 +0000
+Date: Sat, 12 Dec 2026 11:44:38 +0100
 From: kernel test robot <lkp@intel.com>
-To: Viktor Malik <vmalik@redhat.com>, bpf@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Thomas Gleixner <tglx@kernel.org>, Borislav Petkov <bp@alien8.de>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Tomas Glozar <tglozar@redhat.com>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Viktor Malik <vmalik@redhat.com>
-Subject: Re: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before
- classic progs on nohz_full CPUs
-Message-ID: <20261212154706.5pmg9CWT-lkp@intel.com>
-References: <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
+To: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [kkdwivedi:typed-arena 11/16] kernel/bpf/log.c:435:59:
+ warning: '%s' directive output may be truncated writing up to 12 bytes into a
+ region of size between 3 and 64
+Message-ID: <20261212113647.1ho7zmxA-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -103,74 +80,111 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
 
-Hi Viktor,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on bpf-next/master]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Viktor-Malik/bpf-Track-unprivileged-classic-BPF-programs/20261211-154253
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
-patch link:    https://lore.kernel.org/r/32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik%40redhat.com
-patch subject: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before classic progs on nohz_full CPUs
-config: alpha-defconfig (https://download.01.org/0day-ci/archive/20261212/20261212154706.5pmg9CWT-lkp@intel.com/config)
-compiler: alpha-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212154706.5pmg9CWT-lkp@intel.com/reproduce)
+tree:   https://github.com/kkdwivedi/linux typed-arena
+head:   a7aca1075e97822abd27306b04bfbfe716aa85be
+commit: b4b8823131732de44fa5a0f60431dfefe525e9a6 [11/16] bpf: Check typed pointer fields and sanitize pointers on use
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261212/20261212113647.1ho7zmxA-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212113647.1ho7zmxA-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261212154706.5pmg9CWT-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261212113647.1ho7zmxA-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
-   alpha-linux-ld: net/core/dev.o: in function `__bpf_prog_run':
->> include/linux/filter.h:971:(.text+0x12f68): undefined reference to `bpf_flush_pred_local'
->> alpha-linux-ld: include/linux/filter.h:971:(.text+0x12f6c): undefined reference to `bpf_flush_pred_local'
-   alpha-linux-ld: kernel/seccomp.o: in function `__bpf_prog_run':
-   include/linux/filter.h:971:(.text+0x18ec): undefined reference to `bpf_flush_pred_local'
-   alpha-linux-ld: include/linux/filter.h:971:(.text+0x18f0): undefined reference to `bpf_flush_pred_local'
-   alpha-linux-ld: include/linux/filter.h:971:(.text+0x194c): undefined reference to `bpf_flush_pred_local'
-   alpha-linux-ld: kernel/seccomp.o:include/linux/filter.h:971: more undefined references to `bpf_flush_pred_local' follow
+   kernel/bpf/log.c: In function 'reg_type_str':
+>> kernel/bpf/log.c:435:59: warning: '%s' directive output may be truncated writing up to 12 bytes into a region of size between 3 and 64 [-Wformat-truncation=]
+     435 |         snprintf(prefix, sizeof(prefix), "%s%s%s%s%s%s%s%s%s",
+         |                                                           ^~
+   kernel/bpf/log.c:435:9: note: 'snprintf' output between 1 and 74 bytes into a destination of size 64
+     435 |         snprintf(prefix, sizeof(prefix), "%s%s%s%s%s%s%s%s%s",
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     436 |                  type & MEM_RDONLY ? "rdonly_" : "",
+         |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     437 |                  type & MEM_RINGBUF ? "ringbuf_" : "",
+         |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     438 |                  type & MEM_USER ? "user_" : "",
+         |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     439 |                  type & MEM_PERCPU ? "percpu_" : "",
+         |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     440 |                  type & MEM_RCU ? "rcu_" : "",
+         |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     441 |                  type & PTR_UNTRUSTED ? "untrusted_" : "",
+         |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     442 |                  type & PTR_TRUSTED ? "trusted_" : "",
+         |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     443 |                  type & PTR_UNSANITIZED ? "unsanitized_" : "",
+         |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     444 |                  type & MEM_ARENA ? "typed_arena_" : ""
+         |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     445 |         );
+         |         ~
 
 
-vim +971 include/linux/filter.h
+vim +435 kernel/bpf/log.c
 
-   963	
-   964	static __always_inline u32 __bpf_prog_run(const struct bpf_prog *prog,
-   965						  const void *ctx,
-   966						  bpf_dispatcher_fn dfunc)
-   967	{
-   968		u32 ret;
-   969	
-   970		cant_migrate();
- > 971		bpf_flush_pred_local(prog);
-   972		if (static_branch_unlikely(&bpf_stats_enabled_key)) {
-   973			struct bpf_prog_stats *stats;
-   974			u64 duration, start = sched_clock();
-   975			unsigned long flags;
-   976	
-   977			ret = dfunc(ctx, prog->insnsi, prog->bpf_func);
-   978	
-   979			duration = sched_clock() - start;
-   980			if (likely(prog->stats)) {
-   981				stats = this_cpu_ptr(prog->stats);
-   982				flags = u64_stats_update_begin_irqsave(&stats->syncp);
-   983				u64_stats_inc(&stats->cnt);
-   984				u64_stats_add(&stats->nsecs, duration);
-   985				u64_stats_update_end_irqrestore(&stats->syncp, flags);
-   986			}
-   987		} else {
-   988			ret = dfunc(ctx, prog->insnsi, prog->bpf_func);
-   989		}
-   990		return ret;
-   991	}
-   992	
+   393	
+   394	/* string representation of 'enum bpf_reg_type'
+   395	 *
+   396	 * Note that reg_type_str() can not appear more than once in a single verbose()
+   397	 * statement.
+   398	 */
+   399	const char *reg_type_str(struct bpf_verifier_env *env, enum bpf_reg_type type)
+   400	{
+   401		char postfix[16] = {0}, prefix[64] = {0};
+   402		static const char * const str[] = {
+   403			[NOT_INIT]		= "?",
+   404			[SCALAR_VALUE]		= "scalar",
+   405			[PTR_TO_CTX]		= "ctx",
+   406			[CONST_PTR_TO_MAP]	= "map_ptr",
+   407			[PTR_TO_MAP_VALUE]	= "map_value",
+   408			[PTR_TO_STACK]		= "fp",
+   409			[PTR_TO_PACKET]		= "pkt",
+   410			[PTR_TO_PACKET_META]	= "pkt_meta",
+   411			[PTR_TO_PACKET_END]	= "pkt_end",
+   412			[PTR_TO_FLOW_KEYS]	= "flow_keys",
+   413			[PTR_TO_SOCKET]		= "sock",
+   414			[PTR_TO_SOCK_COMMON]	= "sock_common",
+   415			[PTR_TO_TCP_SOCK]	= "tcp_sock",
+   416			[PTR_TO_TP_BUFFER]	= "tp_buffer",
+   417			[PTR_TO_XDP_SOCK]	= "xdp_sock",
+   418			[PTR_TO_BTF_ID]		= "ptr_",
+   419			[PTR_TO_MEM]		= "mem",
+   420			[PTR_TO_ARENA]		= "arena",
+   421			[PTR_TO_BUF]		= "buf",
+   422			[PTR_TO_FUNC]		= "func",
+   423			[PTR_TO_INSN]		= "insn",
+   424			[PTR_TO_MAP_KEY]	= "map_key",
+   425			[CONST_PTR_TO_DYNPTR]	= "dynptr_ptr",
+   426		};
+   427	
+   428		if (type & PTR_MAYBE_NULL) {
+   429			if (base_type(type) == PTR_TO_BTF_ID)
+   430				strscpy(postfix, "or_null_");
+   431			else
+   432				strscpy(postfix, "_or_null");
+   433		}
+   434	
+ > 435		snprintf(prefix, sizeof(prefix), "%s%s%s%s%s%s%s%s%s",
+   436			 type & MEM_RDONLY ? "rdonly_" : "",
+   437			 type & MEM_RINGBUF ? "ringbuf_" : "",
+   438			 type & MEM_USER ? "user_" : "",
+   439			 type & MEM_PERCPU ? "percpu_" : "",
+   440			 type & MEM_RCU ? "rcu_" : "",
+   441			 type & PTR_UNTRUSTED ? "untrusted_" : "",
+   442			 type & PTR_TRUSTED ? "trusted_" : "",
+   443			 type & PTR_UNSANITIZED ? "unsanitized_" : "",
+   444			 type & MEM_ARENA ? "typed_arena_" : ""
+   445		);
+   446	
+   447		snprintf(env->tmp_str_buf, TMP_STR_BUF_LEN, "%s%s%s",
+   448			 prefix, str[base_type(type)], postfix);
+   449		return env->tmp_str_buf;
+   450	}
+   451	
 
 -- 
 0-DAY CI Kernel Test Service
