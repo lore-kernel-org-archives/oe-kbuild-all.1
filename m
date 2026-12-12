@@ -1,93 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797106861;
-	b=JkL21oel90xe+eKFDmhS4E/NTIAtYFostfSsFaLjr7oITXbdBdpghz/GkMeEtHSMo5fB
-	 mm9Kd5MKFxBlYjAXYm/R4SkshRKTeHYPU8TuYLMn3BXVga/4b/AqjbTmoMQJNWzjCSHfs
-	 sKI97akhJcWMPjH3s2U46t0veQf3fY7WWiOEI20QtQwDIFqiwve205I1QOEu4onQsZMUE
-	 tDdaPnPilS4lEjPrrJDwIzA8XNskbSKO48iEfBeAjhIHmR4y2pQtNhHwhGIA1I74BlkjB
-	 9LnY3A9hFsPHt3oQg1xDBoFL3/2S5XV+etfIMzd2Islc30nyvxj63l8/bwuTTNwe4hQ==
+	t=1797108486;
+	b=i/BwUtnBaoAEo/+PJeCgRjteqy1kBa4K/V6xZloyzfALldclHoO2wQ1Wpwaii3Y7jCbu
+	 PMGl/zkujXKzaqqk5PamjSIQipgZSlBFc64qG8bcHRA5NoY5B30reT02Y+xvRSUAutqoq
+	 jKYg4MF5IDszk/aqf2qg/1kpaq7QZJs13UzFBNcyeoquVS5iaPyAsBglO0tyIAGcKcHsa
+	 0UBv6SrF3t9ZCIWMRFSxrMUVlntLIJCCR4MtHB3oPo0c0Jkqik+yO2/KyuMpa0lFoF4Tn
+	 JJ9ejOAnzI5bbvPBgcqkx6gJt/kinaDBkhl1vF/1A9W2W+subILQAQW9Hv3tZ3o+/Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797106861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797108486;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=4gcI2TQZPOgJ5N9wFSa48h5+9ggxGJDqvT8XXZ2fo88=;
-	b=Ek7D1ViF2vp6vl1qQdM+VOJC+gTdp3tWPbJGIhHbkvkqXXJY+uMvReBvvfZdQRyfW7E+
-	 J6wRqAwrlYrWekUHHDJQImyBojJRgxcN1knovYw0OcYBJk3i5SFv19schiD07qqh36GGS
-	 phtNSCXPNXs/SNeS50+DaVUIuEZB3Aev6u7j3V6tNEDeLhj3wp2GsNCML7Y3OT4TBuxsN
-	 qpWR2inybJqnKSQnCf8PtRZQrIBro6JRi5mYxLE2ClO/Wk5Tg2wU3zDSivbOmNk0Q3cDh
-	 h5IbLl6xAUzTo3n1dcvAQ1eBGo7EuxqhW7i9pmU2CshdEsM6hTPSEJMlBCSGr7FcnCA==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=Z2JmIRk4fvsbClK6ve/B2pMYVa8g/zthyK0K2oeYlng=;
+	b=1CPrbyAZ8xm+zLWJvWHG19W4j29iFtalKdTWE5P1afJjfyyy7/PMXtmBwW4Hpenfmhtx
+	 /8pbvEgFtRPRrThRM9H+DQDmQX61g0xtRcVipuhuLc0QZdUxe6GX7QyU5XyiwQGen+X3F
+	 f1Bw+OKBk9JWwBe1+3SU6ZOyOxmruldnGNdqY1hgoaU1QHlj7NKj+WorCnSuJFbgXKlwB
+	 r1dCghQa9q9FEA5IKi5FJPchL4Tekkp9oLgaG/KVIj+07MvMq1ufpQEKrEmaOoi9QsXeF
+	 7nFSPIK/3S90CI9ybaFpckLzr3j+ZwqtCjfAHWFuoljzfLsGiml9W/x7jeLJ3hStxoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8olPgoE;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jEt2PjpX;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0FED606A31A;
-	Sat, 12 Dec 2026 20:20:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0FED606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57086606A31D
+	for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 20:48:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57086606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8olPgoE
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jEt2PjpX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797106860; x=1828642860;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=4gcI2TQZPOgJ5N9wFSa48h5+9ggxGJDqvT8XXZ2fo88=;
-  b=Q8olPgoEZr75CqxfdVNXhUQSMGtlp6Z+xxIZ7zvQMeQqG2mwV0Oqjd5N
-   dm1GP786YFdaBCMC2Jw3LATGCZU2ZNrCj1nY98vPy46pkasj1RyWeW3GS
-   i8RBHq+jr4k5XUdLnRsmpINS5ZFA9CMn7IzetGiaVOweLWZvPInQCpRo4
-   zK7QWUMAB2NtVWaG9nofnA1EWHMiC6AxVjQphoButLvWp1DW+zRyQhRV1
-   CiL+c5ooy4ODKlJZoZqFzqHFEG38oSZAdxBZJpbHyofNpKQgfqjE7Kr62
-   jWGJKlJiNA+orrLzX9CUuKmBYLFhpW5SjWh5D8cgzWK32DWm+g+fxd8De
-   g==;
-X-CSE-ConnectionGUID: khDU7eCpS2SCpw5+tBgTqw==
-X-CSE-MsgGUID: LZrlKhRHSeif9Y78kV8zCw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6008533"
+  t=1797108485; x=1828644485;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=Z2JmIRk4fvsbClK6ve/B2pMYVa8g/zthyK0K2oeYlng=;
+  b=jEt2PjpX27K0VCk4hqO7c8lnCdwUv3FZYgaAEM/SOvE68p+A0EaHS2UR
+   jhDz/mMo1b4hoXvdpyKF1R2y4t4p6g9ul3tE3dE7ObZvHFOY9O3wXl3Vk
+   JJwZlTO1bvBGxQ2cfDaZWYo1VpE++eTAJhP/hpgtbQln6VCiQF/9XOzXP
+   mdBaG9Ukks3CjjC6bwVU3FqqVA1wWePgpHSOu2irDmwn/VMPTDWJOtMS6
+   Jc5jJwsohBByLXEzdTTSCpoiQULNYDJRlUlHk7A6tjuQ+Fb9YTRRIIA5M
+   +cEyySkF+tM1eD32h2mE+hsDEkbtsfS5otkMXNtTVnhGy9qd9HQspNWAg
+   A==;
+X-CSE-ConnectionGUID: JugXvJbdSRyTY78oqXkPVw==
+X-CSE-MsgGUID: ttACnN8IRC6QD9np3Mf5Lw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6036141"
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6008533"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 12:20:59 -0800
-X-CSE-ConnectionGUID: iej2Mf6IQoyGWZGw5TEcFg==
-X-CSE-MsgGUID: JshYE17IRYeszyQHiLgOkg==
+   d="scan'208";a="6036141"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 12:48:04 -0800
+X-CSE-ConnectionGUID: xogBBe2rS7GTGSw0n3eHpA==
+X-CSE-MsgGUID: le/+SfM3QUG0pcUaQ251Tw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="16086318"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa003.jf.intel.com with ESMTP; 12 Dec 2026 12:20:54 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+   d="scan'208";a="7717789"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa010.jf.intel.com with ESMTP; 12 Dec 2026 12:48:03 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcTaN-00000000DbF-0aBi;
-	Sat, 12 Dec 2026 20:20:51 +0000
-Date: Sun, 13 Dec 2026 04:20:25 +0800
+	id 1xcU0e-000000002ER-2HcS;
+	Sat, 12 Dec 2026 20:48:00 +0000
+Date: Sat, 12 Dec 2026 21:47:10 +0100
 From: kernel test robot <lkp@intel.com>
-To: Alice Ryhl <aliceryhl@google.com>, Tejun Heo <tj@kernel.org>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	Alice Ryhl <aliceryhl@google.com>
-Subject: Re: [PATCH v5 4/5] rust: workqueue: add creation of workqueues
-Message-ID: <20261213041004.P0uwNVqi-lkp@intel.com>
-References: <20261211-rust-workqueue-v5-4-c9f03cb01d5b@google.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Ilpo =?utf-8?Q?J=C3=A4rvinen"?= <ilpo.jarvinen@linux.intel.com>
+Subject: drivers/platform/x86/lenovo/thinkpad_acpi.c:1888:13:
+ warning: variable 'hotkey_input_enabled' set but not used
+Message-ID: <20261212214329.udUV9n8h-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -98,54 +82,43 @@ List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-rust-workqueue-v5-4-c9f03cb01d5b@google.com>
 
-Hi Alice,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on 292ac9b693fa0ccb541abb54c60a8507507ce364]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Alice-Ryhl/rust-workqueue-support-stack-allocated-work-items/20261211-132719
-base:   292ac9b693fa0ccb541abb54c60a8507507ce364
-patch link:    https://lore.kernel.org/r/20261211-rust-workqueue-v5-4-c9f03cb01d5b%40google.com
-patch subject: [PATCH v5 4/5] rust: workqueue: add creation of workqueues
-config: um-allmodconfig (https://download.01.org/0day-ci/archive/20261213/20261213041004.P0uwNVqi-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ec3951d8ee954f289d2f4505c1b6ea55cdd41120)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   368c8aaaef5e76664339c54d364cd65e0a1970b0
+commit: 81cdaedb97199f31d8c29733cca74cdc0ef0a0a5 platform/x86: thinkpad_acpi: fix deadlock in hotkey input open/close
+date:   9 weeks ago
+config: x86_64-randconfig-r2310-20261212 (https://download.01.org/0day-ci/archive/20261212/20261212214329.udUV9n8h-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
 rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213041004.P0uwNVqi-lkp@intel.com/reproduce)
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212214329.udUV9n8h-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 81cdaedb9719 ("platform/x86: thinkpad_acpi: fix deadlock in hotkey input open/close")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261213041004.P0uwNVqi-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261212214329.udUV9n8h-lkp@intel.com/
 
 All warnings (new ones prefixed by >>):
 
-   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
->> clang diag: include/linux/workqueue.h:519:76: warning: diagnostic behavior may be improved by adding the 'format(printf, 1, 4)' attribute to the declaration of 'rust_helper_alloc_workqueue' [-Wmissing-format-attribute]
---
-   In file included from kernel/sched/rq-offsets.c:5:
-   In file included from kernel/sched/sched.h:28:
-   In file included from include/linux/cgroup_api.h:1:
-   In file included from include/linux/cgroup.h:27:
-   In file included from include/linux/kernel_stat.h:8:
-   In file included from include/linux/interrupt.h:11:
-   In file included from include/linux/hardirq.h:11:
-   In file included from arch/um/include/asm/hardirq.h:24:
-   In file included from include/linux/irq.h:20:
-   In file included from include/linux/io.h:12:
-   In file included from arch/um/include/asm/io.h:24:
-   include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
-    1209 |         return (port > MMIO_UPPER_LIMIT) ? NULL : PCI_IOBASE + port;
-         |                                                   ~~~~~~~~~~ ^
+>> drivers/platform/x86/lenovo/thinkpad_acpi.c:1888:13: warning: variable 'hotkey_input_enabled' set but not used [-Wunused-but-set-global]
+    1888 | static bool hotkey_input_enabled;
+         |             ^
    1 warning generated.
-   llvm-nm: error: rust/helpers/helpers.o: No such file or directory
-   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
-   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
->> clang diag: include/linux/workqueue.h:519:76: warning: diagnostic behavior may be improved by adding the 'format(printf, 1, 4)' attribute to the declaration of 'rust_helper_alloc_workqueue' [-Wmissing-format-attribute]
-   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
+
+
+vim +/hotkey_input_enabled +1888 drivers/platform/x86/lenovo/thinkpad_acpi.c
+
+  1880	
+  1881	static u32 hotkey_orig_mask;		/* events the BIOS had enabled */
+  1882	static u32 hotkey_all_mask;		/* all events supported in fw */
+  1883	static u32 hotkey_adaptive_all_mask;	/* all adaptive events supported in fw */
+  1884	static u32 hotkey_reserved_mask;	/* events better left disabled */
+  1885	static u32 hotkey_driver_mask;		/* events needed by the driver */
+  1886	static u32 hotkey_user_mask;		/* events visible to userspace */
+  1887	static u32 hotkey_acpi_mask;		/* events enabled in firmware */
+> 1888	static bool hotkey_input_enabled;
+  1889	
 
 -- 
 0-DAY CI Kernel Test Service
