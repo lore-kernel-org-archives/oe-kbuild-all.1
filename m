@@ -1,99 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797114172;
-	b=d9OCGraltt60UBqsQwqwtajankOprE0K+Zwe7tBvkfbvEP3U7DiY71f+3spj4kh7a9jO
-	 i1BhY4u3d137O7ts0RHi+gKCFQXMwQ+AMzOUXTdVpBMfe4giHjPLgo1VzJ+Qd8eMxBWs0
-	 XHxiwFen66aEy3zoCtTbgoYzWQonn4EP5hh5vRGSaBGv0xbH5wrQfTix2UOS8clE0LY4A
-	 0guhuIPuTrYk+JHyS5iFWA86V9lL/pfy/fmqQXALL41lGl9MoIUhvJ2XtWvrDzikHWVPW
-	 g66/p32tGrTBVCX660TKpZyQB7UpGNe2DpHqFigvz7rMROCB4Iyqh5Y+IlXmIAex3jA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797114172;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cHHCJPk6HpExwrnGf4XoW80BPxrUG176+QNaLY/1nSI=;
-	b=c2QDvlfMBPfcfAjv5/7jlu3m5SDZ/rz4wprLmn27RKHGQXpOAAYjDNVmDW5YSbR7Yajy
-	 kSxl+3cB/XemfvumYPwFEdMjLpiAGdOk/pQyrnyuTNK9NPLAIRSNEOFKipWv23UmLoH+P
-	 pZsOaItux3aqtb6u3OM5w1qkRBW/1Yz1OX//8j9t4aCfddlqEua5FyQmaHuZC5u6i+Kqb
-	 oJmPUSdb9Lph4LvZMv6wcI2EzbXVbscDYyohwulOUdp8lrapY0VvK9ET+LkebURA22QJ0
-	 FWxwDxwo1Ob+I0cZmtIMh1cHKn3n3pjMejIm2Gqvh3hZlizamXk/wXGUvZgLr1vNuPA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=openresty.com;
-	spf=pass smtp.mailfrom=openresty.com;
-	dkim=pass header.d=openresty.com header.i=@openresty.com header.a=rsa-sha256 header.s=google header.b=JdFBESK8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797117732;
+	b=HLjT7OdJKo7NXYDvG+YrUThNmlCPBKXvPj1sQss6OdwdePsOy2NAVayssTlMGVg6FZJd
+	 2qB0OqL5J04bdr6vhICUgG+ZPOYiaBkXAivPgvovzQkb2zUYd0VhVB78bM67tf4X17hGo
+	 v5rW+RUcAyoPiVGIMeMLGPcLOJm/7QeYuEl4Aqy2McZKS91lF9p8whGR5FCHnejQ3VPqi
+	 v8jJY2s+/R02yScbgiqYM5lZRsQ7TmJXkHMPwLEBBFPSz44IyyxmEbVua7KoeCnokYOJM
+	 2MbAyiWLrxbi2ul99yq9r9v6iBWfpZjPUDzQGRPcbOpLJQqBiVfIka1D9REXa6sJ7uw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797117732;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=pxB+2XNrXvKqeWw9YVRPFEyiZLrpdGHk1/HpVx3+oFM=;
+	b=Kmw0ZU9apaqeGE0Kxen2YzPs3wlYmGLEJZ+u+xcisTHMNeNT7QLF/Sby+L3DTWLronws
+	 ORz1pp4Y6qgO5HH8XYeSU4EX6Q+1DpksiZbtg8QMSHM7e37D3FLMbeYYhhQGIsxjIZS2U
+	 FvTlc4+DUDC8eufRvGaDdr+/peusnFqsgYedd8jsUlguaJGotlRWpZUeHZ2IHHykvWPYr
+	 egDR7Fneu8/26DXRkFWRvh0F+orLFD8R4N+ry5vtMzZxgTnkCneFvOGbnWcCCSNFDi0tX
+	 pNuUVETvHTwVcD2L0R5GMl3Vfoj0o+r7CeSFh1dYuRxuBLCthvRzKsCawQ052DgwhRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fJEXKhFe;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D97606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 22:22:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93D97606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=openresty.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openresty.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6578A606A31D
+	for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 23:22:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6578A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=openresty.com header.i=@openresty.com header.a=rsa-sha256 header.s=google header.b=JdFBESK8
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so1318237a91.3
-        for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 14:22:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797114171; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BCS92IPXCBiOMRflHL505DzEcGCfWCcLykX0TQMyXIR8/f8BHD7EXEBWgdYYH5sM19
-         /Cgd8LSQ474TJyNPcH0uHFmDsNL7ZJhzLQPhqrqbmmADCuFNXaYbuaWCmUI8cyDE8oTR
-         ESMFilP0bLfS8iJpEoitVT28HHuDhnxeaqMOuRVnnPPRURk3WpovlnY0MOuLq3vU8wRZ
-         i7qK9TCe0PnqDqmlB+l0NDjW20JNd8SM1zY57tudP5rheJiqCmI4X3PW9urgAaX4Ts88
-         8o4PHOBKJ5zQL7yW2bR1V+46j16ZgDSLD/ycKl6q/ugRGGQ+Y1mG34FUzuVii+C1oCgh
-         PE6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cHHCJPk6HpExwrnGf4XoW80BPxrUG176+QNaLY/1nSI=;
-        fh=6Y8KuHmXpmthcp5Kio/xfQ36XPjS9KLsT5TEJLYqPZY=;
-        b=Z0HKgQhnracBsPl74VEjhq1riyC7mLEnujfb+XcUSs59a3Ay/lB2Im4j81/21r0pct
-         wr7FSXGrtkmZXvfDqTe1xZ9ZsVktP3lxZhwev0WAXyDSfsbVyIXmoSLSbn91ZJuSoX29
-         Yn7v8yztGpyF4kDBM25TsGHOhNDQaOcIF4DQlUnNmFTO05DuvHxD/ohbzgtjvOFuUSw/
-         wXU38wvZJM8JPu4uukEeNkqKJEYUM2MHn6WqAuEaIHNdL4559KwoqLHtvRLW+EQJFo7R
-         WOFEGr8ReC5eevvTagP6nKSy3l9tq9TUad/vnBEYIKFUXvHGqkLUFbYHHBSac+AlfGVJ
-         bKqw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fJEXKhFe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=openresty.com; s=google; t=1797114171; x=1797718971; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cHHCJPk6HpExwrnGf4XoW80BPxrUG176+QNaLY/1nSI=;
-        b=JdFBESK8Fxqsan/k00yDIXXqw6/wsY6rh+8Bf8TxTQeYAWMqKsCCFM/iKuiwcHWSD0
-         BOw2BfxqB3z/tYnsuSjW1SFMqeZh4AA39CRasYJPfsrAvWrgdDLXlK9rPYbW5avICuqX
-         wyC/0Ri5RCVXHwqokik/cLPLBt9RiHCSpmAP03iCfje9PONzcJ7jHrPAHvn2E/skQd2y
-         GvHWWKHG8UOgGCGGOlltMhS7SSgADzn8HFM/1EKqFNxne9hUdw+RvW4mGnBAGfHgFXu3
-         BHabsA9mqXXS252HVw2rmHkzfnOfvnNFBwnv2LBANsN8jA3lKiQbsbu0qP7h6V89haCF
-         XQTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797114171; x=1797718971;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cHHCJPk6HpExwrnGf4XoW80BPxrUG176+QNaLY/1nSI=;
-        b=xm2bHKnBnA1jzK6HCif1PS6ZK0UIiAseqS1e+QXYUtGOYuoKZ80QKwO3za3SLYnu/R
-         0ScIQRe6Ggd5BTpuDtP+PQxpLuG0WWdOHatr9BZeZ0zemOzo8niHmufquk08Ic6S9iDJ
-         aFg/YbhRUpEbaXuq1YxAVxG54BZdc8M3YghJjC882VhWeUqzHklPik4ReqZkbu7HPSH5
-         E5CpA2bD/L0qXs/dTmNpYj5udKfieGd1EfuKpCVLoJIeLWOsawvmlIHVwk2yztSfsAh4
-         cH5NFXAP7DTJjhgaK3gd55fdIEtUOKzy/d2Zrh1CKWwS8yAyvv0HsrpXYj9DGgoHQaCp
-         3MnQ==
-X-Gm-Message-State: AB4q+uGPbRS9GtzN30M2SN5GWtl9/w791qq2aXaAVXO39eetdK4S8g5v
-	iYP1TOJnz/NmbV+WENG/EWMAIn6Ic2Y+ViKNCS+pdBsS7Iyu1sWmDPtAtoulu34AkflzsNvQGTI
-	sg2izu/Z6PmmPCzIHdwUmAAL0JY5fd++gfWNo9Kgrlw==
-X-Gm-Gg: AZFdTZfi0hzISkaxw3D1b0safKAqgxUQN1J6zPegiDWOCncknlved51Ishumol/vUHh
-	+xIREyu0vpJ8KP+CaTvVGyPxCspC7XwnStRtn7yKUQJnttXdOu8ewhBntr28LAN9sGGnwoGFHhJ
-	TkfmCHwmJ4qFL8bo9R/g/fX+MAiFN4LHZp1YtzWdqPgPHwrcb4idC7H1V1/9/gePEm30jzTRDUb
-	GV9OUhmHXETNQ8pylgIuYdPwqpghTMVP1Z/1vZIIQWBJ/K9evT8OiVBy65259iolOAuMZc2JcpL
-	t5D+XD0NnRFVamWryLGNrlR+lQlkpAOFBnyDDC4Il4AtwuzpZeTt62thgfcgz12pjOKYMCUfPRj
-	5YAceKI2v6SUCMACSGvK8x1trheZWFBGy76jebLmDR625neiEQfNvBSek9UcGrnCvxmVUEw==
-X-Received: by 2002:a17:90b:1f8b:b0:3a0:9c9d:eb18 with SMTP id
- 98e67ed59e1d1-3b8ea0283a5mr1374839a91.54.1797114170812; Sat, 12 Dec 2026
- 14:22:50 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797117732; x=1828653732;
+  h=date:from:to:cc:subject:message-id;
+  bh=pxB+2XNrXvKqeWw9YVRPFEyiZLrpdGHk1/HpVx3+oFM=;
+  b=fJEXKhFe9/y2hkKxU2zxZ2+8ipD8Q9Q+0l6lCHTCp7EaBy1yX4kmPkKE
+   Sv0sy0Oz//pCMd2hYK4MJ/Zgk9qe0HTvLCxk87ggLPicMMrc+6lhW2VIO
+   4hE3H8xcTyuhDh1rJB++MRA51s1SfRzWnj/6P6bB83XDvxik9Shpxd3GQ
+   SpXU8F7RBvqTU84lWXbn84NGyDCwD/apgNLzqmxwpQ1OmhNXiUaeLQx54
+   m5zN+fUTpWAEkkgkrOmQ0hgv6RMfeQsV7b9ldJ072BoQZR6IQqq1BMHoM
+   rCki5OP0KcgenJCsyohNDsP34SafeNLqZ+7QE7OuGsA9Nv/Xk+5jvT9Ke
+   Q==;
+X-CSE-ConnectionGUID: bkgf8CCZRXSTcwizhF8tjQ==
+X-CSE-MsgGUID: xtlZX9viSVeSbzo82HvfPw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6187734"
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="6187734"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 15:22:11 -0800
+X-CSE-ConnectionGUID: tHesbKDgR5eXB+vfk88hsQ==
+X-CSE-MsgGUID: y9oDxJnGQFW+ADAZJOlphw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="16423876"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa001.jf.intel.com with ESMTP; 12 Dec 2026 15:22:09 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xcWPm-000000002Gd-2BNy;
+	Sat, 12 Dec 2026 23:22:06 +0000
+Date: Sun, 13 Dec 2026 00:21:32 +0100
+From: kernel test robot <lkp@intel.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, David Hildenbrand <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Linux Memory Management List <linux-mm@kvack.org>,
+ mm-commits@vger.kernel.org,
+ "Liam R. Howlett (Google)" <liam@infradead.org>
+Subject: [akpm-mm:mm-unstable 20/170] include/linux/mm.h:1047:2:
+ error: too few arguments provided to function-like macro invocation
+Message-ID: <20261213001713.BWsSofH1-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -102,50 +83,79 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261212225248.lzfvXwk8-lkp@intel.com>
-In-Reply-To: <20261212225248.lzfvXwk8-lkp@intel.com>
-From: Ammar Faizi <ammarfaizi2@openresty.com>
-Date: Sun, 13 Dec 2026 05:22:39 +0700
-X-Gm-Features: Aa3M54o0Ud5AdcbKhCUcjnM_x5B2lMb61npOm_p1WzRSvm1gzqAuYMoNmzbjXgc
-Message-ID: <CA+KFgX73ZNLrZYwV1Yzv2vUKskAnp9ofUJiWDDL--w6Xj7WQNw@mail.gmail.com>
-Subject: Re: [ammarfaizi2-block:testing/af/io_uring-7.4 50/60]
- io_uring/advise.c:75:39: sparse: sparse: incorrect type in argument 1
- (different address spaces)
-To: kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, Ammar Faizi <ammarfaizi2@gnuweeb.org>, 
-	"GNU/Weeb Mailing List" <gwml@vger.gnuweeb.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 5:00=E2=80=AFAM kernel test robot <lkp@intel.com> w=
-rote:
-> sparse warnings: (new ones prefixed by >>)
-> >> io_uring/advise.c:75:39: sparse: sparse: incorrect type in argument 1 =
-(different address spaces) @@     expected struct spinlock [usertype] *lock=
- @@     got struct spinlock [noderef] __rcu * @@
->    io_uring/advise.c:75:39: sparse:     expected struct spinlock [usertyp=
-e] *lock
->    io_uring/advise.c:75:39: sparse:     got struct spinlock [noderef] __r=
-cu *
->    io_uring/advise.c:77:41: sparse: sparse: incorrect type in argument 1 =
-(different address spaces) @@     expected struct spinlock [usertype] *lock=
- @@     got struct spinlock [noderef] __rcu * @@
->    io_uring/advise.c:77:41: sparse:     expected struct spinlock [usertyp=
-e] *lock
->    io_uring/advise.c:77:41: sparse:     got struct spinlock [noderef] __r=
-cu *
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
+head:   9598e09f9bf4e5985ec8d079b505fb1de7b47ef0
+commit: 0337db80fce487a8bfc2bc5fec807995ba3efbda [20/170] mm/vma: fix mk_vma_flags() failing to constant-fold
+config: mips-randconfig-r2309-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/reproduce)
 
-This seems to be sparse noise only, not a runtime bug:
-current->sighand cannot change while its siglock is held, so the old
-code locked and unlocked the same lock as the new one. Only the way
-the pointer is read has changed.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
 
-The same warning already shows up wherever ->sighand->siglock is taken
-this way. With the same sparse version on this tree, kernel/signal.c,
-kernel/fork.c, fs/coda/upcall.c and fs/autofs/waitq.c all get it, and
-so does every caller of unlock_task_sighand(), from
-include/linux/sched/signal.h:787 (for example fs/proc/array.c).
+All errors (new ones prefixed by >>):
 
---=20
-Ammar Faizi
+   In file included from arch/mips/txx9/generic/setup.c:39:
+   In file included from arch/mips/include/asm/txx9/pci.h:9:
+   In file included from include/linux/pci.h:2308:
+   In file included from arch/mips/include/asm/pci.h:9:
+>> include/linux/mm.h:1047:2: error: too few arguments provided to function-like macro invocation
+    1047 |         unrolled_full
+         |         ^
+   include/linux/unroll.h:48:2: note: expanded from macro 'unrolled_full'
+      48 |         __pick_unrolled(clang loop unroll(full), GCC unroll 65534)
+         |         ^
+   include/linux/unroll.h:13:32: note: expanded from macro '__pick_unrolled'
+      13 | #define __pick_unrolled(x, y)           _Pragma(#x)
+         |                                         ^
+   <scratch space>:91:24: note: expanded from here
+      91 |  clang loop unroll(full)
+         |                        ^
+   arch/mips/include/asm/unroll.h:16:9: note: macro 'unroll' defined here
+      16 | #define unroll(times, fn, ...) do {                             \
+         |         ^
+   In file included from arch/mips/txx9/generic/setup.c:39:
+   In file included from arch/mips/include/asm/txx9/pci.h:9:
+   In file included from include/linux/pci.h:2308:
+   In file included from arch/mips/include/asm/pci.h:9:
+>> include/linux/mm.h:1047:2: error: expected '('
+    1047 |         unrolled_full
+         |         ^
+   include/linux/unroll.h:48:2: note: expanded from macro 'unrolled_full'
+      48 |         __pick_unrolled(clang loop unroll(full), GCC unroll 65534)
+         |         ^
+   include/linux/unroll.h:13:32: note: expanded from macro '__pick_unrolled'
+      13 | #define __pick_unrolled(x, y)           _Pragma(#x)
+         |                                         ^
+   <scratch space>:91:25: note: expanded from here
+      91 |  clang loop unroll(full)
+         |                         ^
+   arch/mips/txx9/generic/setup.c:418:21: warning: cast from 'void (*)(void) __attribute__((noreturn))' to 'void (*)(char *)' converts to incompatible function type [-Wcast-function-type-strict]
+     418 |         _machine_restart = (void (*)(char *))txx9_machine_halt;
+         |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   1 warning and 2 errors generated.
+
+
+vim +1047 include/linux/mm.h
+
+  1040	
+  1041	static __always_inline vma_flags_t __mk_vma_flags(vma_flags_t flags,
+  1042			size_t count, const vma_flag_t *bits)
+  1043	{
+  1044		int i;
+  1045	
+  1046		/* Unroll so the compiler can constant-fold. */
+> 1047		unrolled_full
+  1048		for (i = 0; i < count; i++)
+  1049			vma_flags_set_flag(&flags, bits[i]);
+  1050		return flags;
+  1051	}
+  1052	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
