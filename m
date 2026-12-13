@@ -1,75 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797145543;
-	b=NW3VRdrjWQWFrFcRikxkGKEGthvbhhavgeE60CVHIF/Kj300WvUBcTajemhPTYKlXu7K
-	 XKyGLk8cD1aWxUM9ArohgVDqCk6Fy3+UvckPdhLzA+ayoKFKaawTEYhLKH1kVoYMEmGYz
-	 FwxpKOG8vJQ7/LlSeN+U2Ge0tpx5OP3p0po7+T9tJ0YnBRm+JVjzCbo60xIOExixp7EiR
-	 XUbt10B1mgVlh/CVhC68pz5SazHudXrWR5wyPdg7+OhSpBEAJbMwGlaYFNuTN9C1A22cd
-	 0aRGLpwyvrVkrJVjpm2IFgsHWHn4OOYDWC75eWLXy7stOhb50wnwoqcCv8FcLcOt2ZQ==
+	t=1797156498;
+	b=4SIp1KCuDa/Cr5dD4w3Fi/rThaJFm2taZ9LgXC9OvedBQXItdfcqBc/tMe8iGOBPZiM6
+	 v12NqoJ+4E/zJig1t6O+UqJYdl0Dm2jZ+iBjv/jmi/pzAQcfEUehBOO6UrOgaRxlRSuJp
+	 foB1mQH5fqXQb7q6HZtaQC8HZ/vPoDl1+RPcdw7hZF0a5wi7/p0hs8QL2Xp8d0vSZfVT0
+	 erHb3dRgbtzTUXoEtDQWHrPK/mlclIHoy1hUMbEW9yzwFBYO/oZm2QQ/8u16ZvxZ4VAR8
+	 jTJlpnemJFFTH2+BAAwURuCA1tOnfNNHkayt7PsBZGwt7Thi8OxwBimDM+Nq0eVObAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797145543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156498;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=uSVi9o5H5B7J2+lodoOlzdZ1zA++SHAFAzyIw8tHUqk=;
-	b=TjWNLO5VULGbJZt0OjUgJbUlaK69v3W4LNM0NR1EZ+iE5TgoydLNXtzRM7atimqqx2NF
-	 7qbA16r0mBLL74PLAt+5v3OljVB9ZFpelDVwZ5ZKj2R4Mg5zf8GZ0/MrCCTYGSXxSEwi2
-	 /MeCvTLP/wB3+hqAZfFwOD7iBKmazBzJhcJWME8yVajzMzQv9I4mu7AS9KCCQj2PoEbAr
-	 rgywHDbK77fmwxNwWd9l4bbhBGEzy5vlrsamtK/ee/Bswxy6Wx2LYsmCT8rK/eDQ+fPiP
-	 Mmu/odZXdZK0X3Le57N4kpQJHDTgbncxnSO88Cx3Rea6Ii/kcakJthjmST+dhkJ/F0g==
+	bh=Omp9+6JkH6W77fvGGjuxHmK6T5aEpDcQPdTlHRccNZo=;
+	b=IsL6xV7cYlADqUDATYu2doaHhHC4BXdZXevC0qNTcvx7yv3nCC4x0UjzWCIA9mF5YjI8
+	 Cv0XJvo89ZUSYXqbkvPSz22SRTU7HOp5nrQxjTuUhMciXr/kF60ijNU3uQqwaLF4Tb/GY
+	 XbZwjwDsROchqhNw691T0LxzK8ExViryoOxJFwP+EFaHIH8q9rxAXvNNl0yVEYHSWPYws
+	 c6m5teQuLLuR/h9cFopXWwxG5q0X7agxTSqYxT4cR0rhH2RMF0I8In/6+/+z7e9ICW+gG
+	 D964cLmBj0yHxhTvnUi48IcrjJ/eBSRG50Q2FV1ROinbxzzZP78u0lbTHsJcqYC9jMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BU0kn67y;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K1wPgjUY;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBE0606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 13 Dec 2026 07:05:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BBE0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2558606A6A2
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 13 Dec 2026 10:08:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2558606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BU0kn67y
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K1wPgjUY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797145542; x=1828681542;
+  t=1797156497; x=1828692497;
   h=date:from:to:cc:subject:message-id;
-  bh=uSVi9o5H5B7J2+lodoOlzdZ1zA++SHAFAzyIw8tHUqk=;
-  b=BU0kn67yTJMC1fm053g3yH45Ey5rIdNDiqYvPRYkZM2sPwNb2UqV4Yth
-   gQamsXGVqsY+MW5ndWBp5Chln6WcACo1YgapjX6s/Y9RPdvNgJR5JSujN
-   PhbDHC1Y8ZeQ0Sqog9Qfw2ec/mIiOE1cvQZwlg8RYUretkJUZbJhs2Ta+
-   I8jGo2ykpxV9Os2OqLsNIe+9ejqjG5G+OZa4XwEnMtIOiyKtiOMwgGCCg
-   prvoKL42JVX8BTsbDacPWyj4d3vbjRTvc29Gayga5c0E6GM4yC16swzqN
-   IJ/SpcQBWG+BDjYat7M60YgSkF6nYX9OubqUJLALTHZfBorwyPfw095Xv
+  bh=Omp9+6JkH6W77fvGGjuxHmK6T5aEpDcQPdTlHRccNZo=;
+  b=K1wPgjUYTAForBYsnQdqgOpb+FeYIXP0u653WH52war+1SJs09C3109M
+   Y54Bj/2GYM7+DPiQ0gjDi5GakQewqLdR12IW7Ieu/qNfyI2qTNDqT7UtN
+   aIRf9OaSaKk/csxUarzBn2/MGvfQfu4X8YvVwD+z3OGOzg6vQ5ewhBFCC
+   ymZfe3h35z2IDEW/jtkoBqkCXpnk0PFiAzOlYWZKFQvu4ZjrHUYReCbNm
+   5lHcQc+kXtd6x+9JH16HQ5O4S2st7EiRN8jG391dXCV9yeWFpDxzYmQ+b
+   XIkvg3XJD+SiQZ+bV0Ndtr+0ybxS/1VhjtCdbUAXH+9CgSLa8N3fOxgK8
    w==;
-X-CSE-ConnectionGUID: Bvb//vp7RKCs+j863FZhuw==
-X-CSE-MsgGUID: ir51M28TRJ+iivkJMSuyPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6170232"
+X-CSE-ConnectionGUID: +eAwISZmTTyuCqnGZUtUUQ==
+X-CSE-MsgGUID: 8OKeVy8mS2ijU9fsHXGYug==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6233118"
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6170232"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 23:05:41 -0800
-X-CSE-ConnectionGUID: OkcIK6I6SzKdoDtxXKBTrQ==
-X-CSE-MsgGUID: ek8Z7eGERKClttdcydvNhQ==
+   d="scan'208";a="6233118"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 02:08:17 -0800
+X-CSE-ConnectionGUID: 4buzWwJhQvy/LYIbUl9GUw==
+X-CSE-MsgGUID: ufTMaPJWTsy/yjP4CTt2TQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16191334"
+   d="scan'208";a="16293975"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 12 Dec 2026 23:05:40 -0800
+  by orviesa006.jf.intel.com with ESMTP; 13 Dec 2026 02:08:14 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcdeM-000000002Nz-05gy;
-	Sun, 13 Dec 2026 07:05:38 +0000
-Date: Sun, 13 Dec 2026 08:05:00 +0100
+	id 1xcgV2-000000002U1-0FZv;
+	Sun, 13 Dec 2026 10:08:12 +0000
+Date: Sun, 13 Dec 2026 11:07:57 +0100
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android-mainline 117/117]
- drivers/net/phy/phylink.c:2585:undefined reference to `phy_may_wakeup'
-Message-ID: <20261213075646.eH16YXKu-lkp@intel.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Linux Memory Management List <linux-mm@kvack.org>
+Subject: mm/khugepaged.c:735:52: sparse: sparse: cast truncates bits
+ from constant value (80000000000000 becomes 0)
+Message-ID: <20261213110650.vnxiuV7u-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -80,207 +82,190 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-Hi Carlos,
-
-FYI, the error/warning still remains.
-
-tree:   https://android.googlesource.com/kernel/common android-mainline
-head:   7167ec4a7600c2750898088d4220c62bf453cbba
-commit: ccf4fe000a868fef218d481fde838e6c5927faf2 [117/117] Merge 477e31fd1e81 ("Merge tag 'erofs-for-6.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs") into android-mainline
-config: arm64-randconfig-r2106-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213075646.eH16YXKu-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 15.3.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213075646.eH16YXKu-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   09a36f3815fa2b8b490d085bd52abe1817fe9b25
+commit: 9ee6e52616a3231a34236220fb901675fda40291 mm: move drivers/char/mem.c to mm/char-mem.c
+date:   9 weeks ago
+config: arm-randconfig-r2304-20261213 (https://download.01.org/0day-ci/archive/20261213/20261213110650.vnxiuV7u-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213110650.vnxiuV7u-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 9ee6e52616a3 ("mm: move drivers/char/mem.c to mm/char-mem.c")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261213075646.eH16YXKu-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213110650.vnxiuV7u-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+>> mm/khugepaged.c:735:52: sparse: sparse: cast truncates bits from constant value (80000000000000 becomes 0)
+   mm/khugepaged.c:1738:52: sparse: sparse: cast truncates bits from constant value (80000000000000 becomes 0)
 
-   aarch64-linux-ld: Unexpected GOT/PLT entries detected!
-   aarch64-linux-ld: Unexpected run-time procedure linkages detected!
-   aarch64-linux-ld: drivers/power/supply/rt9455_charger.o: in function `rt9455_probe':
-   drivers/power/supply/rt9455_charger.c:1638:(.text+0x1408): undefined reference to `devm_usb_get_phy'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_set_fixed_link':
-   drivers/net/phy/phylink.c:1800:(.text+0x2bc): undefined reference to `phy_caps_lookup'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_pcs_neg_mode':
-   drivers/net/phy/phylink.c:1110:(.text+0x4f0): undefined reference to `phy_inband_caps'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1112:(.text+0x630): undefined reference to `__dynamic_netdev_dbg'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1146:(.text+0x900): undefined reference to `netdev_printk'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1209:(.text+0x988): undefined reference to `netdev_printk'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_mac_config':
-   drivers/net/phy/phylink.c:1010:(.text+0xb38): undefined reference to `phy_rate_matching_to_str'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1010:(.text+0xb74): undefined reference to `__dynamic_netdev_dbg'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1010:(.text+0xbf0): undefined reference to `phy_rate_matching_to_str'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_caps_to_linkmodes':
-   drivers/net/phy/phylink.c:379:(.text+0xce4): undefined reference to `phy_caps_linkmodes'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_ethtool_get_pauseparam':
-   drivers/net/phy/phylink.c:3169:(.text+0xd58): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_disconnect_phy':
-   drivers/net/phy/phylink.c:2340:(.text+0xe54): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2357:(.text+0xeb8): undefined reference to `phy_disconnect'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_get_eee_err':
-   drivers/net/phy/phylink.c:3277:(.text+0xf54): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:3280:(.text+0xf60): undefined reference to `phy_get_eee_err'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `mdiodev_read':
-   include/linux/mdio.h:629:(.text+0xfe0): undefined reference to `mdiobus_read'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `mdiodev_write':
-   include/linux/mdio.h:635:(.text+0xff8): undefined reference to `mdiobus_write'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_ethtool_set_wol':
-   drivers/net/phy/phylink.c:2766:(.text+0x1124): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2772:(.text+0x1168): undefined reference to `phy_ethtool_set_wol'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2776:(.text+0x1184): undefined reference to `phy_ethtool_get_wol'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2801:(.text+0x124c): undefined reference to `phy_ethtool_set_wol'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_activate_lpi':
-   drivers/net/phy/phylink.c:1514:(.text+0x1418): undefined reference to `__dynamic_netdev_dbg'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1509:(.text+0x1450): undefined reference to `__dynamic_netdev_dbg'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1523:(.text+0x15e8): undefined reference to `netdev_printk'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_rx_clk_stop_block':
-   drivers/net/phy/phylink.c:2523:(.text+0x1614): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2538:(.text+0x1664): undefined reference to `phy_eee_rx_clock_stop'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2526:(.text+0x1700): undefined reference to `netdev_printk'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_rx_clk_stop_unblock':
-   drivers/net/phy/phylink.c:2552:(.text+0x1754): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2567:(.text+0x17a4): undefined reference to `phy_eee_rx_clock_stop'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2555:(.text+0x1840): undefined reference to `netdev_printk'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_phy_pm_speed_ctrl':
->> drivers/net/phy/phylink.c:2585:(.text+0x18c0): undefined reference to `phy_may_wakeup'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_prepare_resume':
-   drivers/net/phy/phylink.c:2655:(.text+0x1958): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2664:(.text+0x19a8): undefined reference to `phy_resume'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_ethtool_get_eee':
-   drivers/net/phy/phylink.c:3295:(.text+0x1a18): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:3301:(.text+0x1a48): undefined reference to `phy_ethtool_get_eee'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_ethtool_set_eee':
-   drivers/net/phy/phylink.c:3322:(.text+0x1bac): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:3338:(.text+0x1c00): undefined reference to `phy_ethtool_set_eee'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:3324:(.text+0x1cec): undefined reference to `__dynamic_netdev_dbg'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `mdiodev_modify':
-   include/linux/mdio.h:641:(.text+0x204c): undefined reference to `mdiobus_modify'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_mii_c22_pcs_config':
-   drivers/net/phy/phylink.c:4288:(.text+0x2098): undefined reference to `mdiobus_modify_changed'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_mii_c45_pcs_get_state':
-   drivers/net/phy/phylink.c:4339:(.text+0x20e4): undefined reference to `mdiobus_c45_read'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_resolve_an_pause':
-   drivers/net/phy/phylink.c:869:(.text+0x21e0): undefined reference to `linkmode_resolve_pause'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `mdiodev_read':
-   include/linux/mdio.h:629:(.text+0x286c): undefined reference to `mdiobus_read'
-   aarch64-linux-ld: include/linux/mdio.h:629:(.text+0x2880): undefined reference to `mdiobus_read'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_speed_up':
-   drivers/net/phy/phylink.c:3618:(.text+0x2954): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:3621:(.text+0x298c): undefined reference to `phy_speed_up'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_speed_down':
-   drivers/net/phy/phylink.c:3595:(.text+0x29d8): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:3598:(.text+0x2a18): undefined reference to `phy_speed_down'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_link_up':
-   drivers/net/phy/phylink.c:1576:(.text+0x2b20): undefined reference to `netif_carrier_on'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1578:(.text+0x2bd8): undefined reference to `phy_speed_to_str'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1578:(.text+0x2be4): undefined reference to `phy_duplex_to_str'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1578:(.text+0x2c2c): undefined reference to `phy_speed_to_str'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1578:(.text+0x2c38): undefined reference to `phy_duplex_to_str'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1578:(.text+0x2c70): undefined reference to `netdev_printk'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_change_inband_advert':
-   drivers/net/phy/phylink.c:1371:(.text+0x2e2c): undefined reference to `__dynamic_netdev_dbg'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_ethtool_set_pauseparam':
-   drivers/net/phy/phylink.c:3189:(.text+0x2f1c): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:3224:(.text+0x2fa4): undefined reference to `linkmode_set_pause'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:3247:(.text+0x2fec): undefined reference to `phy_set_asym_pause'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_ethtool_get_wol':
-   drivers/net/phy/phylink.c:2722:(.text+0x3098): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2729:(.text+0x30d8): undefined reference to `phy_ethtool_get_wol'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2743:(.text+0x3144): undefined reference to `phy_ethtool_get_wol'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_mii_ioctl':
-   drivers/net/phy/phylink.c:3524:(.text+0x3220): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_phy_read':
-   drivers/net/phy/phylink.c:3408:(.text+0x328c): undefined reference to `mdiobus_c45_read'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_mii_ioctl':
-   drivers/net/phy/phylink.c:3547:(.text+0x3324): undefined reference to `phy_mii_ioctl'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_phy_write':
-   drivers/net/phy/phylink.c:3449:(.text+0x33b0): undefined reference to `mdiobus_c45_write'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_phy_read':
-   drivers/net/phy/phylink.c:3382:(.text+0x3410): undefined reference to `mdiobus_c45_read'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:3412:(.text+0x3424): undefined reference to `mdiobus_read'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_mii_emul_read':
-   drivers/net/phy/phylink.c:3365:(.text+0x34a0): undefined reference to `swphy_read_reg'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_phy_write':
-   drivers/net/phy/phylink.c:3424:(.text+0x3508): undefined reference to `mdiobus_c45_write'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:3453:(.text+0x351c): undefined reference to `mdiobus_write'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_major_config':
-   drivers/net/phy/phylink.c:1244:(.text+0x37b4): undefined reference to `__dynamic_netdev_dbg'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1340:(.text+0x3918): undefined reference to `phy_config_inband'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1266:(.text+0x3ac0): undefined reference to `__dynamic_netdev_dbg'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1277:(.text+0x3bc0): undefined reference to `netdev_printk'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1342:(.text+0x3c00): undefined reference to `netdev_printk'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1306:(.text+0x3c20): undefined reference to `netdev_printk'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1332:(.text+0x3c98): undefined reference to `netdev_printk'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:1319:(.text+0x3cb8): undefined reference to `netdev_printk'
-   aarch64-linux-ld: drivers/net/phy/phylink.o:drivers/net/phy/phylink.c:1253: more undefined references to `netdev_printk' follow
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_stop':
-   drivers/net/phy/phylink.c:2493:(.text+0x3ed4): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2498:(.text+0x3ee0): undefined reference to `phy_stop'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_get_capabilities':
-   drivers/net/phy/phylink.c:437:(.text+0x3fdc): undefined reference to `phy_caps_from_interface'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_link_down':
-   drivers/net/phy/phylink.c:1590:(.text+0x429c): undefined reference to `netif_carrier_off'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_deactivate_lpi':
-   drivers/net/phy/phylink.c:1496:(.text+0x4360): undefined reference to `__dynamic_netdev_dbg'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_link_down':
-   drivers/net/phy/phylink.c:1596:(.text+0x43e0): undefined reference to `netdev_printk'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_start':
-   drivers/net/phy/phylink.c:2425:(.text+0x4994): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2433:(.text+0x49b4): undefined reference to `netif_carrier_off'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2473:(.text+0x49f0): undefined reference to `phy_start'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2427:(.text+0x4b4c): undefined reference to `netdev_printk'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_resume':
-   drivers/net/phy/phylink.c:2677:(.text+0x4c14): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_speed_up':
-   drivers/net/phy/phylink.c:3618:(.text+0x4cc8): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:3621:(.text+0x4cdc): undefined reference to `phy_speed_up'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_suspend':
-   drivers/net/phy/phylink.c:2607:(.text+0x4d58): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:2626:(.text+0x4dc0): undefined reference to `netif_carrier_off'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_speed_down':
-   drivers/net/phy/phylink.c:3595:(.text+0x4de4): undefined reference to `rtnl_is_locked'
-   aarch64-linux-ld: drivers/net/phy/phylink.c:3598:(.text+0x4dfc): undefined reference to `phy_speed_down'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_link_changed':
-   drivers/net/phy/phylink.c:2367:(.text+0x4f2c): undefined reference to `__dynamic_netdev_dbg'
-   aarch64-linux-ld: drivers/net/phy/phylink.o: in function `phylink_phy_change':
+vim +735 mm/khugepaged.c
 
-Kconfig warnings: (for reference only)
-   WARNING: unmet direct dependencies detected for USB_PHY
-   Depends on [n]: USB_SUPPORT [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_USB_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for PHYLINK
-   Depends on [n]: NETDEVICES [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_ETHERNET_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for CAN_RX_OFFLOAD
-   Depends on [n]: NETDEVICES [=n] && CAN_DEV [=n] && CAN_NETLINK [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_MCP251XFD_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for DIMLIB
-   Depends on [n]: NET [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_VIRTUAL_CONFIGS [=y]
+948ec48e568649b Nico Pache (Red Hat    2026-08-11  686) 
+40bd4ff09068574 Shivank Garg           2026-01-18  687  static enum scan_result __collapse_huge_page_isolate(struct vm_area_struct *vma,
+40bd4ff09068574 Shivank Garg           2026-01-18  688  		unsigned long start_addr, pte_t *pte, struct collapse_control *cc,
+5a9c05d86683db5 Nico Pache             2026-06-05  689  		unsigned int order, struct list_head *compound_pagelist)
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  690  {
+5a9c05d86683db5 Nico Pache             2026-06-05  691  	const unsigned int max_ptes_none = collapse_max_ptes_none(cc, vma, order);
+5a9c05d86683db5 Nico Pache             2026-06-05  692  	const unsigned int max_ptes_shared = collapse_max_ptes_shared(cc, order);
+5a9c05d86683db5 Nico Pache             2026-06-05  693  	const unsigned long nr_pages = 1UL << order;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  694  	struct page *page = NULL;
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  695) 	struct folio *folio = NULL;
+1acc369373008b9 Wei Yang               2025-09-22  696  	unsigned long addr = start_addr;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  697  	pte_t *_pte;
+40bd4ff09068574 Shivank Garg           2026-01-18  698  	int none_or_zero = 0, shared = 0, referenced = 0;
+40bd4ff09068574 Shivank Garg           2026-01-18  699  	enum scan_result result = SCAN_FAIL;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  700  
+5a9c05d86683db5 Nico Pache             2026-06-05  701  	for (_pte = pte; _pte < pte + nr_pages;
+1acc369373008b9 Wei Yang               2025-09-22  702  	     _pte++, addr += PAGE_SIZE) {
+c33c794828f2121 Ryan Roberts           2023-06-12  703  		pte_t pteval = ptep_get(_pte);
+074f027d15c10cb Lance Yang             2025-10-20  704  		if (pte_none_or_zero(pteval)) {
+45b310faeefaea8 Nico Pache             2026-06-05  705  			if (++none_or_zero > max_ptes_none) {
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  706  				result = SCAN_EXCEED_NONE_PTE;
+948ec48e568649b Nico Pache (Red Hat    2026-08-11  707) 				count_collapse_event(order, THP_SCAN_EXCEED_NONE_PTE,
+948ec48e568649b Nico Pache (Red Hat    2026-08-11  708) 						     MTHP_STAT_COLLAPSE_EXCEED_NONE);
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  709  				goto out;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  710  			}
+45b310faeefaea8 Nico Pache             2026-06-05  711  			continue;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  712  		}
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  713  		if (!pte_present(pteval)) {
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  714  			result = SCAN_PTE_NON_PRESENT;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  715  			goto out;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  716  		}
+c0ffe79eedc1d6f Kiryl Shutsemau (Meta  2026-07-08  717) 		if (pte_uffd(pteval)) {
+c0ffe79eedc1d6f Kiryl Shutsemau (Meta  2026-07-08  718) 			result = SCAN_PTE_UFFD;
+dd47ac428c3f5f3 Peter Xu               2023-04-05  719  			goto out;
+dd47ac428c3f5f3 Peter Xu               2023-04-05  720  		}
+1acc369373008b9 Wei Yang               2025-09-22  721  		page = vm_normal_page(vma, addr, pteval);
+3218f8712d6bba1 Alex Sierra            2022-07-15  722  		if (unlikely(!page) || unlikely(is_zone_device_page(page))) {
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  723  			result = SCAN_PAGE_NULL;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  724  			goto out;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  725  		}
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  726  
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  727) 		folio = page_folio(page);
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  728) 		VM_BUG_ON_FOLIO(!folio_test_anon(folio), folio);
+5503fbf2b0b80c1 Kiryl Shutsemau        2020-06-03  729  
+05620419776ab07 Vernon Yang            2026-02-21  730  		/*
+05620419776ab07 Vernon Yang            2026-02-21  731  		 * If the vma has the VM_DROPPABLE flag, the collapse will
+05620419776ab07 Vernon Yang            2026-02-21  732  		 * preserve the lazyfree property without needing to skip.
+05620419776ab07 Vernon Yang            2026-02-21  733  		 */
+05620419776ab07 Vernon Yang            2026-02-21  734  		if (cc->is_khugepaged && !(vma->vm_flags & VM_DROPPABLE) &&
+05620419776ab07 Vernon Yang            2026-02-21 @735  		    folio_test_lazyfree(folio) && !pte_dirty(pteval)) {
+05620419776ab07 Vernon Yang            2026-02-21  736  			result = SCAN_PAGE_LAZYFREE;
+05620419776ab07 Vernon Yang            2026-02-21  737  			goto out;
+05620419776ab07 Vernon Yang            2026-02-21  738  		}
+05620419776ab07 Vernon Yang            2026-02-21  739  
+ff7e03a87169d3c Nico Pache             2026-03-25  740  		/* See collapse_scan_pmd(). */
+003fde4492c88ac David Hildenbrand      2025-03-03  741  		if (folio_maybe_mapped_shared(folio)) {
+5a9c05d86683db5 Nico Pache             2026-06-05  742  			/*
+5a9c05d86683db5 Nico Pache             2026-06-05  743  			 * TODO: Support shared pages without leading to further
+5a9c05d86683db5 Nico Pache             2026-06-05  744  			 * mTHP collapses. Currently bringing in new pages via
+5a9c05d86683db5 Nico Pache             2026-06-05  745  			 * shared may cause a future higher order collapse on a
+5a9c05d86683db5 Nico Pache             2026-06-05  746  			 * rescan of the same range.
+5a9c05d86683db5 Nico Pache             2026-06-05  747  			 */
+45b310faeefaea8 Nico Pache             2026-06-05  748  			if (++shared > max_ptes_shared) {
+71a2c112a0f6da4 Kiryl Shutsemau        2020-06-03  749  				result = SCAN_EXCEED_SHARED_PTE;
+948ec48e568649b Nico Pache (Red Hat    2026-08-11  750) 				count_collapse_event(order, THP_SCAN_EXCEED_SHARED_PTE,
+948ec48e568649b Nico Pache (Red Hat    2026-08-11  751) 						     MTHP_STAT_COLLAPSE_EXCEED_SHARED);
+71a2c112a0f6da4 Kiryl Shutsemau        2020-06-03  752  				goto out;
+71a2c112a0f6da4 Kiryl Shutsemau        2020-06-03  753  			}
+d8ea7cc8547ca3f Zach O'Keefe           2022-07-06  754  		}
+3a460f245f000c6 Nico Pache             2026-06-05  755  		/*
+3a460f245f000c6 Nico Pache             2026-06-05  756  		 * TODO: In some cases of partially-mapped folios, we'd actually
+3a460f245f000c6 Nico Pache             2026-06-05  757  		 * want to collapse.
+3a460f245f000c6 Nico Pache             2026-06-05  758  		 */
+3a460f245f000c6 Nico Pache             2026-06-05  759  		if (!is_pmd_order(order) && folio_order(folio) >= order) {
+3a460f245f000c6 Nico Pache             2026-06-05  760  			result = SCAN_PTE_MAPPED_HUGEPAGE;
+3a460f245f000c6 Nico Pache             2026-06-05  761  			goto out;
+3a460f245f000c6 Nico Pache             2026-06-05  762  		}
+71a2c112a0f6da4 Kiryl Shutsemau        2020-06-03  763  
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  764) 		if (folio_test_large(folio)) {
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  765) 			struct folio *f;
+fece2029a9e65b9 Kiryl Shutsemau        2018-03-22  766  
+5503fbf2b0b80c1 Kiryl Shutsemau        2020-06-03  767  			/*
+5503fbf2b0b80c1 Kiryl Shutsemau        2020-06-03  768  			 * Check if we have dealt with the compound page
+5503fbf2b0b80c1 Kiryl Shutsemau        2020-06-03  769  			 * already
+5503fbf2b0b80c1 Kiryl Shutsemau        2020-06-03  770  			 */
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  771) 			list_for_each_entry(f, compound_pagelist, lru) {
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  772) 				if (folio == f)
+5503fbf2b0b80c1 Kiryl Shutsemau        2020-06-03  773  					goto next;
+5503fbf2b0b80c1 Kiryl Shutsemau        2020-06-03  774  			}
+5503fbf2b0b80c1 Kiryl Shutsemau        2020-06-03  775  		}
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  776  
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  777  		/*
+775d28fd45a2f5e Kefeng Wang            2024-08-26  778  		 * We can do it before folio_isolate_lru because the
+cc044178edc9d7b Nico Pache (Red Hat    2026-08-11  779) 		 * folio can't be freed from under us. NOTE: folio lock
+cc044178edc9d7b Nico Pache (Red Hat    2026-08-11  780) 		 * is needed to serialize against split_huge_page()
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  781  		 * when invoked from the VM.
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  782  		 */
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  783) 		if (!folio_trylock(folio)) {
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  784  			result = SCAN_PAGE_LOCK;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  785  			goto out;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  786  		}
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  787  
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  788  		/*
+9445689f3b6170c Kiryl Shutsemau        2020-06-03  789  		 * Check if the page has any GUP (or other external) pins.
+9445689f3b6170c Kiryl Shutsemau        2020-06-03  790  		 *
+9445689f3b6170c Kiryl Shutsemau        2020-06-03  791  		 * The page table that maps the page has been already unlinked
+9445689f3b6170c Kiryl Shutsemau        2020-06-03  792  		 * from the page table tree and this process cannot get
+f0953a1bbaca71e Ingo Molnar            2021-05-06  793  		 * an additional pin on the page.
+9445689f3b6170c Kiryl Shutsemau        2020-06-03  794  		 *
+9445689f3b6170c Kiryl Shutsemau        2020-06-03  795  		 * New pins can come later if the page is shared across fork,
+9445689f3b6170c Kiryl Shutsemau        2020-06-03  796  		 * but not from this process. The other process cannot write to
+9445689f3b6170c Kiryl Shutsemau        2020-06-03  797  		 * the page, only trigger CoW.
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  798  		 */
+0b43b8bc8ef88bb Shivank Garg           2025-05-26  799  		if (folio_expected_ref_count(folio) != folio_ref_count(folio)) {
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  800) 			folio_unlock(folio);
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  801  			result = SCAN_PAGE_COUNT;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  802  			goto out;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  803  		}
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  804  
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  805  		/*
+cc044178edc9d7b Nico Pache (Red Hat    2026-08-11  806) 		 * Isolate the folio to avoid collapsing a hugepage
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  807  		 * currently in use by the VM.
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  808  		 */
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  809) 		if (!folio_isolate_lru(folio)) {
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  810) 			folio_unlock(folio);
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  811  			result = SCAN_DEL_PAGE_LRU;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  812  			goto out;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  813  		}
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  814) 		node_stat_mod_folio(folio,
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  815) 				NR_ISOLATED_ANON + folio_is_file_lru(folio),
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  816) 				folio_nr_pages(folio));
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  817) 		VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  818) 		VM_BUG_ON_FOLIO(folio_test_lru(folio), folio);
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  819  
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  820) 		if (folio_test_large(folio))
+8dd1e896735f6e5 Vishal Moola (Oracle   2023-10-20  821) 			list_add_tail(&folio->lru, compound_pagelist);
+5503fbf2b0b80c1 Kiryl Shutsemau        2020-06-03  822  next:
+d8ea7cc8547ca3f Zach O'Keefe           2022-07-06  823  		if (cc->is_khugepaged &&
+e8122742cfb4e28 Nico Pache (Red Hat    2026-08-11  824) 		    folio_pte_referenced(folio, vma, addr, pteval))
+0db501f7a34c11d Ebru Akagunduz         2016-07-26  825  			referenced++;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  826  	}
+74e579bf231a337 Miaohe Lin             2021-05-04  827  
+62b98015d98815a Dev Jain               2025-09-08  828  	if (unlikely(cc->is_khugepaged && !referenced)) {
+74e579bf231a337 Miaohe Lin             2021-05-04  829  		result = SCAN_LACK_REFERENCED_PAGE;
+74e579bf231a337 Miaohe Lin             2021-05-04  830  	} else {
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  831  		result = SCAN_SUCCEED;
+50dbe531291abfa Fan Ni                 2025-04-24  832  		trace_mm_collapse_huge_page_isolate(folio, none_or_zero,
+ceaa0b641311e62 Nico Pache             2026-06-05  833  						    referenced, result, order);
+50ad2f24b3b48c7 Zach O'Keefe           2022-07-06  834  		return result;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  835  	}
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  836  out:
+5503fbf2b0b80c1 Kiryl Shutsemau        2020-06-03  837  	release_pte_pages(pte, _pte, compound_pagelist);
+50dbe531291abfa Fan Ni                 2025-04-24  838  	trace_mm_collapse_huge_page_isolate(folio, none_or_zero,
+ceaa0b641311e62 Nico Pache             2026-06-05  839  					    referenced, result, order);
+50ad2f24b3b48c7 Zach O'Keefe           2022-07-06  840  	return result;
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  841  }
+b46e756f5e47031 Kiryl Shutsemau        2016-07-26  842  
 
+:::::: The code at line 735 was first introduced by commit
+:::::: 05620419776ab07f1d057bdca5be846f263df1fd mm: khugepaged: skip lazy-free folios
 
-vim +2585 drivers/net/phy/phylink.c
-
-b79fbd86c849187 Russell King (Oracle  2025-10-23  2581) 
-dc1a2a9ce5b2c80 Russell King (Oracle  2025-10-23  2582) static bool phylink_phy_pm_speed_ctrl(struct phylink *pl)
-dc1a2a9ce5b2c80 Russell King (Oracle  2025-10-23  2583) {
-dc1a2a9ce5b2c80 Russell King (Oracle  2025-10-23  2584) 	return pl->config->wol_phy_speed_ctrl && !pl->wolopts_mac &&
-dc1a2a9ce5b2c80 Russell King (Oracle  2025-10-23 @2585) 	       pl->phydev && phy_may_wakeup(pl->phydev);
-dc1a2a9ce5b2c80 Russell King (Oracle  2025-10-23  2586) }
-dc1a2a9ce5b2c80 Russell King (Oracle  2025-10-23  2587) 
-
-:::::: The code at line 2585 was first introduced by commit
-:::::: dc1a2a9ce5b2c80e02115ff6fb29b726ad9d7777 net: phylink: add phylink managed wake-on-lan PHY speed control
-
-:::::: TO: Russell King (Oracle) <rmk+kernel@armlinux.org.uk>
-:::::: CC: Jakub Kicinski <kuba@kernel.org>
+:::::: TO: Vernon Yang <yanglincheng@kylinos.cn>
+:::::: CC: Andrew Morton <akpm@linux-foundation.org>
 
 -- 
 0-DAY CI Kernel Test Service
