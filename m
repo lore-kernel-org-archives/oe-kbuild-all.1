@@ -1,78 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797176675;
-	b=nxelgOzIuQ6S+gdXjyNVcsm7MVOM6/ICl40pcMsAJH6MQxnsxGTRsYvfZIQG7NG1BbnD
-	 0/oJBIGr7oGznZIFyXBFdNOa+pccEKQgJ7KODG7ZiMLxn+LUrVNA4KWC4+umlrBvcAUPH
-	 KKX6UMmn7HbxEZF0hVu9dq+Bm6M7cqkvMBmecqO87lnAuVg2pms36GbdobjRKEvBnn7nC
-	 B/kVnuCAYMW3bKSxlfyIBedAalLVwj2x9kGP5X+93Vmm4c2zSBRr/iUaAHKRUTukX2pvA
-	 yW3bLDl0zc0K5m7xb7YkH2FgoRQwRExpOwVwhT+vqW4oQyr+4Pn0Z5jMHSipJxSt74A==
+	t=1797177284;
+	b=Y8qQNtHkwbkEkw023I/ywWVHEH5i/8sBC7ZLZOSXZEjz5I+chztOZmekcyQMVokcKuun
+	 +mURjYD3wtpxgEz5zJn/qW5+gMhehEdooZiytpPik6N47vbB6FECPLlwweMeQgOgBDh38
+	 f+cO+3Sfdf2/xzE2+ApYXKWlCxn45h6t56wWRn+f+JKD4OkvBntn4DBTWHT44Ow6E36M4
+	 yQ9+bpbbsTFK/npcZ5Aj8t2fpE47kd5a1E8XVOkXcN6zcviMmuc8F3AS5UBFdp2H8ZlEL
+	 /ou+tDdLDOStumu+9LSY90bKX/z5pRMcdSfWaB5ISB6DKUQLiW3a3RDDIrapIjX9bqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797176675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177284;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=jyU1gY/aXQ3Uw2MSZkwzs8rdw66dHIcpAal9UIezAJ0=;
-	b=1N1N5oepLg3SBkpRkt9pEd3WSI1+q5EsSj9cjJxd1enqpbBFrLj2yiKQoLd5UH4kTQHq
-	 qgiNLbACs72ATsrkjrqBU7ec1kuQwxI5mL8TnKnZZKIbeHtjAW2t9MZT2p/lxAbPJAQPc
-	 dg+mUGFqGzAVZUdrb7CbeUpMYL8BLPmW/sUBPO7K1E2keA6mWn3SU4dj8PwIQJTCnsdG5
-	 DtMcSzbrKMvWvSrQOZWOFuQp1rwqhY979b/HpRKA3VxlQLV6QMTuLkvXmI/yB64cNR+80
-	 TKgbq6UkHRo67fwWzetkCTXRaic5xcRlJd1lBRA07jmfmVR5yqEWILzN1kar6zqRMBQ==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=8HhXQut5f9emH4T1AOh1Sq1xc7S6uh+76wBC5FxTEtc=;
+	b=sp4HVWab72Z2HAKM1aMJ/GLzdqEFuNXK75DiWhUohWoM0Qfnbj5R0BEVB549wxuF49AT
+	 77INU5ewhO2FIMr4O2IeqQaaBLIRzxSPufocbIxsSX8VrKUlOKF356bM5uqOE2SaiNi8+
+	 ufKG84abWN7M1z+wXUhz2+DFLo0B6mmAJT8rORLjBzqnR1D8k22UX1FPrYQHvAIFEx89Q
+	 TMcxXDDoQDskVCbk8p0MifT7wyih750IZ4lcoUC70UTwrxKRS8+mX85tKBMAW3BOh/9gu
+	 ApQooFiQTQTfeYjTsPZa4W1QByGZNxJdE2iY1bjWz87NrEqlMsBBA2d0+WOZycdAlTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kB2LkJ+b;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O1MW0sa5;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B3E606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 13 Dec 2026 15:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0B3E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57871606A31D
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 13 Dec 2026 15:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57871606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kB2LkJ+b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O1MW0sa5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797176674; x=1828712674;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=W76OQfLuhvrc9ahtG943XsDQ6Af3afqQ8VziRaT/GIE=;
-  b=kB2LkJ+bwL8FDh+mmJQBB9c35retZdL5Nz7xB0AR0lkDCoaq6XlAV+T9
-   LzTqR0ZdfH9O5SX3rzPjxX6HN50YMC/wQSVZMJOeS6EB3CtrjfseDzPMu
-   h3/AtgMEtKHBDFmrRdn2FBOPEmWggCAEb+UCu3wX7hWevkiPz9nZXqsnh
-   5nZYd0fNOWlY3WNxAQC47gh6AcKMUMtO0H6ocr7frXtRYToHWSI0YvjvU
-   LzNoxVTysaSBKQzLx8B3pENUC+e4ymCLBSPLluIyBtoLLgpEdCSdoYyXq
-   BE1Srt1CV+Vg8JXTvCsY3bz+SEYh0n/gO5ESx3Wq2hprZIRieEKW2a8Sf
-   g==;
-X-CSE-ConnectionGUID: Bptt+RTGSXWG6Wl+TP863g==
-X-CSE-MsgGUID: 3kfwny+qRieWtfRCbOxvyw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="545674"
+  t=1797177282; x=1828713282;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=8HhXQut5f9emH4T1AOh1Sq1xc7S6uh+76wBC5FxTEtc=;
+  b=O1MW0sa5d/z+qf5TpHKxmpitPqFoig8BCPDeL1zhUne7wDAfyPpxNQ7S
+   XGgvPRkirb+kTid0ZWmQdkSiBettf37BmoiB/QlnaHhjb4NMiuOkuBctR
+   j22U+PattDKlLKNdVUFXXw2W0q2o3w2XHtx655M2MwKsZxpvTwotAw3vc
+   xZZKZNJJxlPKUvtKJuB6q8MhH0q1eGgmNAhP+jvqSn64suxDcmCXqE1sl
+   9R/Rij68A1gCkSw6674TgRWv2bnF75vHpZhdcCvVdJ3w0E+aTmwQkB4aC
+   wjUD4eVemcHz3MRyN13P53dHX7rLSmuRXAL/pakXCDuvlObcwXrluwfPL
+   Q==;
+X-CSE-ConnectionGUID: h9lLOy58QoahBmf25O/spw==
+X-CSE-MsgGUID: IpdQ55x+SqyaxzMUY/sgTQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6081872"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="545674"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 07:44:33 -0800
-X-CSE-ConnectionGUID: j0/tqQHMRvKcOuaqSu4nSg==
-X-CSE-MsgGUID: 1uHhgzH2R8u7Dl8nXXzA7g==
+   d="scan'208";a="6081872"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 07:54:41 -0800
+X-CSE-ConnectionGUID: vNo2AjY/ReKkjBtlTR4cXQ==
+X-CSE-MsgGUID: l0Hy9VqjTxK1mPh+SwvJoQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16849075"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 13 Dec 2026 07:44:32 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+   d="scan'208";a="18047308"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa012.fm.intel.com with ESMTP; 13 Dec 2026 07:54:38 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xclkT-000000002ZR-2IgO;
-	Sun, 13 Dec 2026 15:44:29 +0000
-Date: Sun, 13 Dec 2026 16:43:44 +0100
+	id 1xcluF-00000000EwF-1w7e;
+	Sun, 13 Dec 2026 15:54:35 +0000
+Date: Sun, 13 Dec 2026 23:53:40 +0800
 From: kernel test robot <lkp@intel.com>
-To: =?utf-8?Q?"Iv=C3=A1n?= Ezequiel Rodriguez" <ivanrwcm25@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- Will Deacon <will@kernel.org>, Mark Brown <broonie@kernel.org>
-Subject: [arm64:for-next/selftests 11/13]
- usr/include/linux/io_uring.h:865:9: error: expected specifier-qualifier-list
- before '__DECLARE_FLEX_ARRAY'
-Message-ID: <20261213164226.arke3T0x-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
+	Vincent Huang <vincent.huang@tw.synaptics.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, Shujath Mohd <shujath@outlook.in>
+Subject: Re: [PATCH v2 2/3] Input: synaptics-rmi4: Support drm_panel_follower
+Message-ID: <20261213235002.Dtyz8HoM-lkp@intel.com>
+References: <20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041@oss.qualcomm.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -83,31 +93,33 @@ List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041@oss.qualcomm.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git for-next/selftests
-head:   8883e24372eccbdea6487b0737f3d4e4ee7800e0
-commit: e2c22fcab26af2070c95f7ae2899b47b052c4c54 [11/13] selftests/arm64: GCS must survive io_uring SQPOLL worker exit
-config: arm64-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261213/20261213164226.arke3T0x-lkp@intel.com/config)
-compiler: aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213164226.arke3T0x-lkp@intel.com/reproduce)
+Hi Konrad,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Konrad-Dybcio/dt-bindings-input-syna-rmi4-Allow-panel-property/20261209-180146
+base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
+patch link:    https://lore.kernel.org/r/20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041%40oss.qualcomm.com
+patch subject: [PATCH v2 2/3] Input: synaptics-rmi4: Support drm_panel_follower
+config: x86_64-rhel-9.4-ltp (https://download.01.org/0day-ci/archive/20261213/20261213235002.Dtyz8HoM-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213235002.Dtyz8HoM-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261213164226.arke3T0x-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213235002.Dtyz8HoM-lkp@intel.com/
 
-Note: the arm64/for-next/selftests HEAD 8883e24372eccbdea6487b0737f3d4e4ee7800e0 builds fine.
-      It only hurts bisectability.
+All warnings (new ones prefixed by >>):
 
-All errors (new ones prefixed by >>):
-
-   In file included from gcs-uring-worker.c:20:
->> usr/include/linux/io_uring.h:865:9: error: expected specifier-qualifier-list before '__DECLARE_FLEX_ARRAY'
-     865 |         __DECLARE_FLEX_ARRAY(struct io_uring_restriction, restrictions);
-         |         ^~~~~~~~~~~~~~~~~~~~
-   usr/include/linux/io_uring.h:906:17: error: expected specifier-qualifier-list before '__DECLARE_FLEX_ARRAY'
-     906 |                 __DECLARE_FLEX_ARRAY(struct io_uring_buf, bufs);
-         |                 ^~~~~~~~~~~~~~~~~~~~
+>> Warning: drivers/input/rmi4/rmi_i2c.c:46 struct member 'panel_follower' not described in 'rmi_i2c_xport'
+>> Warning: drivers/input/rmi4/rmi_i2c.c:46 struct member 'powered' not described in 'rmi_i2c_xport'
+>> Warning: drivers/input/rmi4/rmi_i2c.c:46 struct member 'transport_registered' not described in 'rmi_i2c_xport'
 
 -- 
 0-DAY CI Kernel Test Service
