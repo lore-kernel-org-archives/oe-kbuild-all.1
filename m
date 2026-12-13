@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797119592;
-	b=SvNrqm69MD2WWTcuWKQby25ochLsybV6kTyJnbju7BFxmaqPTHHdjm9WCSV3CgoAX/iJ
-	 BfdET0LqihhY065P+elswbeutqvF4EkejzdtIj0P5xV0EfCNdUA1YhKkCrcR056ZAmK1Y
-	 g0VjZ2wDpuFewC9iK/4AnHi2AS3gFkAzoHxrGyWfXNJ0r0n/Z0+NiMGZY0uo3iku1BTBa
-	 TuSBfAzGMS4hE7xv4GJf7hxr4LrtC27agvnXsBjBNdKJ/yFqgWK9XHJtAw4MRBH0VCrVi
-	 yDb0B5eIrWMcxt/ms+jP7IwCd7EP6I18mhCVLLo87u/I8VI1I5NJMITlzb5h9JXDebg==
+	t=1797120004;
+	b=gYrRLFF2ybUUS9EvVmyuxplrzbpYTfxEvHajlpZZkA0Ycj5M3QAFs5uIHZtU92YAN0vT
+	 VUl501d1wCC7cZb8pJygn4wH6Ny5JiFzhOqlJqzXY/eP54aUVXFvK7J5WguCyBHnx8ow4
+	 uYpldusPlBREWH88pgd85+1Rr2XFQs6iZ72oDHSpPkfYHnDHlEntuF1bi3900dCe6ezFf
+	 J9WZyjBkoweJa2XIEU7hO/GJ8N58Mf2B4cS1kwet70XhF7e6ufKyX9PISYgIgX8ak/jF9
+	 kGrq9Ket7gT8IgqSgCrPnCIUC2BztcfOmmHYw377TXgcR2wLY0H5tuRPQtAbfUO/Mng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797119592;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=yvn/Q2UdGE074kzgTHxpLgo4nhEE7Z6LQ0p9zSesMJ4=;
-	b=EBjHBZubz5ZcGoG91xoKAlpIZd0Xcvu024M7sknsO7p9BY/rbFxoRRHDzJu6fKBfpqT+
-	 Y9HjhXtqKrRylMv5h01srrQ5OTLh7nQjyMGckCBSGaiRW3Qa/wHK8sCDiDeKoVlY7CeSk
-	 6myvYPlaPPv8cDA/RY4kYdYRHX82u2xLU8aw/BDhAafybeyzApAr+bhLv8sC83F6Hg/Ke
-	 5fy3XMe7gMO1T0MewxtdZ+ZxK7Boa/W3ffNClan3+DCIbXpvtzgfr2dPsdkGrtL7mgd6A
-	 BPU25Y7ZXGMrYoIlZAnow+l9eGTKd5KdX7TaF+TMcMn0OHk3faTrvw36vChqIm9FhKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797120004;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sZsrmRY+uil1I4eY9ulpIaxgFAGhanGOKKhXIvNHwNQ=;
+	b=Es8GycagnKOvmpEJxabTQoiWGwM3W1VrVYdaJt6kwN1SRV3GsHEMCXhAZOU8CirS1z+f
+	 eAhrjfRGJiLFDhLYEge9rDIIYTOmeN8uu8Hj5AYU9ozmQU9EAuWQ8QW6qm2ErtrBzhqUG
+	 vIqa7ReMenKVab6wLLuRHvowwXrBmDO4EeWq9rHRsOn2YEQmqdC7p6WgXnjGVcVUv3n2b
+	 Rv8C9c2xI/CSsQPKygRI//vEda9MnBg583laRD9e0/luiHY3hh6Va9zfueyhe1aXjPDO5
+	 Nh7iFN259+yjbXmchfGhyWc+BXE98v+nJM0+7O9woppQ5vTg15wT0ZVNfnAT0bDmn3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N2wY0H6W;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PXx4YTPD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9645A606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Sat, 12 Dec 2026 23:53:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9645A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23F0606A31A;
+	Sun, 13 Dec 2026 00:00:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N2wY0H6W
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PXx4YTPD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16CCB1F01562;
+	Sun, 13 Dec 2026 00:00:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797119592; x=1828655592;
-  h=date:from:to:cc:subject:message-id;
-  bh=yvn/Q2UdGE074kzgTHxpLgo4nhEE7Z6LQ0p9zSesMJ4=;
-  b=N2wY0H6WdzAE/eJ4xrr4GhhUIW6SjkNZKz5rrX+n7DPUs3WHaxH2/Y2/
-   Ued6n/r6cg6uzk7Mia+FZkH5d45jNdDsvAuqDEIt9EgnAyPTVtnh3dyFX
-   4eAbut+rqCM4fxpFZfSGdFFtSiPu4dsVGTcDovlxNVM1iid29CfgoVvee
-   lvDkBkXZfYOFcwkgM1NTNL608bur+lX3dFOsry0hZK0XP8fLDGwLyb+9j
-   mRbWXQZkzo40NfcBBIWKkbA+b7n4E0ep4FBU6EMNElWjGB4SsFdAwNIeT
-   CFPR4FAPe+NssHkG7a68+J90CZNNqfz6Jjd79/z4dayC8myuH6o2Um/g3
-   Q==;
-X-CSE-ConnectionGUID: kEybXW2kSMif5VhKPMjQzQ==
-X-CSE-MsgGUID: KTaIBBZ3SHqNHv0q3x+x2w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6147469"
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6147469"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 15:53:11 -0800
-X-CSE-ConnectionGUID: CRWH6nHCQoaJBD4MNTqBnw==
-X-CSE-MsgGUID: Cl9TmKx/TIGNo2Sz3qpJOw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="17953293"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 12 Dec 2026 15:53:09 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcWtn-000000002Gx-0RDz;
-	Sat, 12 Dec 2026 23:53:07 +0000
-Date: Sun, 13 Dec 2026 00:52:20 +0100
-From: kernel test robot <lkp@intel.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Dinh Nguyen <dinguyen@kernel.org>
-Subject: drivers/firmware/stratix10-svc.c:1447:6-25: WARNING:
- atomic_dec_and_test variation before object free at line 1448.
-Message-ID: <20261213005138.FCbaJJ6X-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	d=linux-foundation.org; s=korg; t=1797120003;
+	bh=sZsrmRY+uil1I4eY9ulpIaxgFAGhanGOKKhXIvNHwNQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=PXx4YTPDVu4tgzKxc1KYUJW8z4KlUQqqGErbXMen1/mhpuq9wMm3NUB4JlKn/x0EQ
+	 gHKH6CajSmAmZX1htk6WbrgTPj2HEKir/8opnOV+gqqMmG2cJJTV0hsrnPiq3i41U7
+	 qQ6rF4MO0TqQLCG4bMS5v9anP+fyfkU/NKutSw3A=
+Date: Sat, 12 Dec 2026 16:00:02 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: kernel test robot <lkp@intel.com>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, oe-kbuild-all@lists.linux.dev,
+ David Hildenbrand <david@kernel.org>, Linux Memory Management List
+ <linux-mm@kvack.org>, mm-commits@vger.kernel.org,
+ "Liam R. Howlett (Google)" <liam@infradead.org>, Thomas Bogendoerfer
+ <tsbogend@alpha.franken.de>
+Subject: Re: [akpm-mm:mm-unstable 20/170] include/linux/mm.h:1047:2: error:
+ too few arguments provided to function-like macro invocation
+Message-Id: <20261212160002.4473643405b8b7618ddac49e@linux-foundation.org>
+In-Reply-To: <20261213001713.BWsSofH1-lkp@intel.com>
+References: <20261213001713.BWsSofH1-lkp@intel.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,83 +59,90 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   368c8aaaef5e76664339c54d364cd65e0a1970b0
-commit: 4b00d3b2f84324af9732d663cf0d228a074a37b1 firmware: stratix10-svc: Use proper atomic to fix possible double free
-date:   5 weeks ago
-config: arm64-randconfig-r2111-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213005138.FCbaJJ6X-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 10.5.0
+On Sun, 13 Dec 2026 00:21:32 +0100 kernel test robot <lkp@intel.com> wrote:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 4b00d3b2f843 ("firmware: stratix10-svc: Use proper atomic to fix possible double free")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261213005138.FCbaJJ6X-lkp@intel.com/
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
+> head:   9598e09f9bf4e5985ec8d079b505fb1de7b47ef0
+> commit: 0337db80fce487a8bfc2bc5fec807995ba3efbda [20/170] mm/vma: fix mk_vma_flags() failing to constant-fold
+> config: mips-randconfig-r2309-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/config)
+> compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+> sparse: v0.6.5-rc1-360-g56b9aef7
+> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/reproduce)
+> 
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
+> 
+> All errors (new ones prefixed by >>):
+> 
+>    In file included from arch/mips/txx9/generic/setup.c:39:
+>    In file included from arch/mips/include/asm/txx9/pci.h:9:
+>    In file included from include/linux/pci.h:2308:
+>    In file included from arch/mips/include/asm/pci.h:9:
+> >> include/linux/mm.h:1047:2: error: too few arguments provided to function-like macro invocation
+>     1047 |         unrolled_full
+>          |         ^
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/firmware/stratix10-svc.c:1447:6-25: WARNING: atomic_dec_and_test variation before object free at line 1448.
+bah, mips already had an unroll[_full].
 
-vim +1447 drivers/firmware/stratix10-svc.c
+I'll slip this in immediately ahead of Lorenzo's collision-causing
+2-patch series "mm/vma: ensure VMA flag operations are
+constant-folded".
 
-  1408	
-  1409	/**
-  1410	 * stratix10_svc_remove_async_client - Remove an asynchronous client
-  1411	 *                                     from the Stratix10 service
-  1412	 *                                     channel.
-  1413	 * @chan: Pointer to the Stratix10 service channel structure.
-  1414	 *
-  1415	 * This function removes an asynchronous client associated with the
-  1416	 * given service channel. It checks if the channel and the
-  1417	 * asynchronous channel are valid, and then proceeds to decrement
-  1418	 * the reference count for the common asynchronous channel if
-  1419	 * applicable. If the reference count reaches zero, it destroys the
-  1420	 * job ID pool and deallocates the asynchronous client ID. For
-  1421	 * non-common asynchronous channels, it directly destroys the job ID
-  1422	 * pool, deallocates the asynchronous client ID, and frees the
-  1423	 * memory allocated for the asynchronous channel.
-  1424	 *
-  1425	 * Return: 0 on success, -EINVAL if the channel or asynchronous
-  1426	 *         channel is invalid.
-  1427	 */
-  1428	int stratix10_svc_remove_async_client(struct stratix10_svc_chan *chan)
-  1429	{
-  1430		struct stratix10_svc_controller *ctrl;
-  1431		struct stratix10_async_ctrl *actrl;
-  1432		struct stratix10_async_chan *achan;
-  1433	
-  1434		if (!chan)
-  1435			return -EINVAL;
-  1436	
-  1437		ctrl = chan->ctrl;
-  1438		actrl = &ctrl->actrl;
-  1439		achan = chan->async_chan;
-  1440	
-  1441		if (!achan) {
-  1442			dev_err(ctrl->dev, "async channel not allocated\n");
-  1443			return -EINVAL;
-  1444		}
-  1445	
-  1446		if (achan == actrl->common_async_chan) {
-> 1447			if (atomic_dec_and_test(&actrl->common_achan_refcount)) {
-> 1448				ida_destroy(&achan->job_id_pool);
-  1449				ida_free(&actrl->async_id_pool,
-  1450					 achan->async_client_id);
-  1451				kfree(achan);
-  1452				actrl->common_async_chan = NULL;
-  1453			}
-  1454		} else {
-  1455			ida_destroy(&achan->job_id_pool);
-  1456			ida_free(&actrl->async_id_pool, achan->async_client_id);
-  1457			kfree(achan);
-  1458		}
-  1459		chan->async_chan = NULL;
-  1460	
-  1461		return 0;
-  1462	}
-  1463	EXPORT_SYMBOL_GPL(stratix10_svc_remove_async_client);
-  1464	
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mips: rename unroll() to avoid a Clang loop pragma collision
+Date: Sat, 12 Dec 2026 15:52:40 -0800
+
+The mm/vma constant-folding change uses unrolled_full in
+include/linux/mm.h.  With Clang this expands to a pragma containing "clang
+loop unroll(full)".  When a MIPS translation unit has included
+asm/unroll.h, Clang interprets unroll(full) as an invocation of the MIPS
+unroll(times, fn, ...) macro and rejects it for having too few arguments.
+
+Give the MIPS cache-operation helper a MIPS-specific name.  It has only
+one caller, in r4kcache.h.  This leaves the loop pragma in place and does
+not change the generated cache-operation sequence.
+
+Fixes: 0337db80fce4 ("mm/vma: fix mk_vma_flags() failing to constant-fold")
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
+Cc: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Cc: Liam R. Howlett (Google) <liam@infradead.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+
+ arch/mips/include/asm/r4kcache.h |    2 +-
+ arch/mips/include/asm/unroll.h   |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+--- a/arch/mips/include/asm/r4kcache.h~mips-rename-unroll-to-avoid-clang-pragma-collision
++++ a/arch/mips/include/asm/r4kcache.h
+@@ -194,7 +194,7 @@ static inline void invalidate_tcache_pag
+ 
+ #define cache_unroll(times, insn, op, addr, lsize) do {			\
+ 	int i = 0;							\
+-	unroll(times, _cache_op, insn, op, (addr) + (i++ * (lsize)));	\
++	mips_unroll(times, _cache_op, insn, op, (addr) + (i++ * (lsize)));	\
+ } while (0)
+ 
+ /* build blast_xxx, blast_xxx_page, blast_xxx_page_indexed */
+--- a/arch/mips/include/asm/unroll.h~mips-rename-unroll-to-avoid-clang-pragma-collision
++++ a/arch/mips/include/asm/unroll.h
+@@ -13,7 +13,7 @@
+  * compiling our string functions. -funroll-all-loops leads to massive code
+  * bloat, even if only applied to the string functions.
+  */
+-#define unroll(times, fn, ...) do {				\
++#define mips_unroll(times, fn, ...) do {			\
+ 	extern void bad_unroll(void)				\
+ 		__compiletime_error("Unsupported unroll");	\
+ 								\
+_
+
