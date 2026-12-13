@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797120004;
-	b=gYrRLFF2ybUUS9EvVmyuxplrzbpYTfxEvHajlpZZkA0Ycj5M3QAFs5uIHZtU92YAN0vT
-	 VUl501d1wCC7cZb8pJygn4wH6Ny5JiFzhOqlJqzXY/eP54aUVXFvK7J5WguCyBHnx8ow4
-	 uYpldusPlBREWH88pgd85+1Rr2XFQs6iZ72oDHSpPkfYHnDHlEntuF1bi3900dCe6ezFf
-	 J9WZyjBkoweJa2XIEU7hO/GJ8N58Mf2B4cS1kwet70XhF7e6ufKyX9PISYgIgX8ak/jF9
-	 kGrq9Ket7gT8IgqSgCrPnCIUC2BztcfOmmHYw377TXgcR2wLY0H5tuRPQtAbfUO/Mng==
+	t=1797120853;
+	b=Sif2R6CL/pqfFyr47lRPbilOPJos7MmDn5rNVElEjd5oQ9r4WNICx/3I5nhaUTdT4j9z
+	 pjA/yetjkzAxET5QU+fd9VkSlqWesOzg26AqnNVlFwwWHotkBaDSBA+GrwXGJ21bcRK1W
+	 EY8whRK8U0cWPZyZPnjhom7ZnKVCKcRAdJsK+PQ5S4x07dovjNf+fAh1m1l78NQG/mRDi
+	 UafBCwNtd3APTgkx5edgWfWCrtaz2mqMuYNRmnPeCC3o4AFZf13l39x7N0x+Mmad4AfXh
+	 Ku9EuD8v+N+IdNR0056WMCbCZ4EsRYlaj8lAr0IWUEq6Zq52XXR/RzJ1Y/4YYNobXJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797120004;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sZsrmRY+uil1I4eY9ulpIaxgFAGhanGOKKhXIvNHwNQ=;
-	b=Es8GycagnKOvmpEJxabTQoiWGwM3W1VrVYdaJt6kwN1SRV3GsHEMCXhAZOU8CirS1z+f
-	 eAhrjfRGJiLFDhLYEge9rDIIYTOmeN8uu8Hj5AYU9ozmQU9EAuWQ8QW6qm2ErtrBzhqUG
-	 vIqa7ReMenKVab6wLLuRHvowwXrBmDO4EeWq9rHRsOn2YEQmqdC7p6WgXnjGVcVUv3n2b
-	 Rv8C9c2xI/CSsQPKygRI//vEda9MnBg583laRD9e0/luiHY3hh6Va9zfueyhe1aXjPDO5
-	 Nh7iFN259+yjbXmchfGhyWc+BXE98v+nJM0+7O9woppQ5vTg15wT0ZVNfnAT0bDmn3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797120853;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=0nTRkg6wxWQ3FzdiGq9OPSL4kixsM5eHpK4DkR3MA0Q=;
+	b=4hCGE/b+tjWshTvvR6ZqJS3aCINs5swjQ20gnAIX3PF7GHgX7yuN3iLR6vaUTgpEXwHM
+	 mjWPYX9DHGkHVxXdBHuvWocDBkqNFUYNhasyOFE0mm8vG/FEzVPq8o60rhCMoMkRXVCTA
+	 vIOX3lsK7kWb4lnzSaqLVDypGjQVFW2jIZMcpkPqabD4wtDjRSk1y1T/lyYL1zc/BWi6X
+	 hD5vj7xRZbUic+XVlgagBe+qdGXQ+25YPCqh8eyhxVOPhkGmmMo/lpPu6joeTr7wVhgtX
+	 XY9uTOHspujmwxX9/BPth6M3Lrjn6KccRanAk7wQU6ghBZD1bjfhcABj4AXk9cxsnUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PXx4YTPD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UDMShL0m;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23F0606A31A;
-	Sun, 13 Dec 2026 00:00:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F59F606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 13 Dec 2026 00:14:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F59F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PXx4YTPD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16CCB1F01562;
-	Sun, 13 Dec 2026 00:00:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UDMShL0m
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797120003;
-	bh=sZsrmRY+uil1I4eY9ulpIaxgFAGhanGOKKhXIvNHwNQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PXx4YTPDVu4tgzKxc1KYUJW8z4KlUQqqGErbXMen1/mhpuq9wMm3NUB4JlKn/x0EQ
-	 gHKH6CajSmAmZX1htk6WbrgTPj2HEKir/8opnOV+gqqMmG2cJJTV0hsrnPiq3i41U7
-	 qQ6rF4MO0TqQLCG4bMS5v9anP+fyfkU/NKutSw3A=
-Date: Sat, 12 Dec 2026 16:00:02 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: kernel test robot <lkp@intel.com>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, oe-kbuild-all@lists.linux.dev,
- David Hildenbrand <david@kernel.org>, Linux Memory Management List
- <linux-mm@kvack.org>, mm-commits@vger.kernel.org,
- "Liam R. Howlett (Google)" <liam@infradead.org>, Thomas Bogendoerfer
- <tsbogend@alpha.franken.de>
-Subject: Re: [akpm-mm:mm-unstable 20/170] include/linux/mm.h:1047:2: error:
- too few arguments provided to function-like macro invocation
-Message-Id: <20261212160002.4473643405b8b7618ddac49e@linux-foundation.org>
-In-Reply-To: <20261213001713.BWsSofH1-lkp@intel.com>
-References: <20261213001713.BWsSofH1-lkp@intel.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797120852; x=1828656852;
+  h=date:from:to:cc:subject:message-id;
+  bh=0nTRkg6wxWQ3FzdiGq9OPSL4kixsM5eHpK4DkR3MA0Q=;
+  b=UDMShL0mScip372YYJzzDUmyYMHAudHFKqGumGtE0SNlvSk0NTcwp/A+
+   z2hH+mwX5iRKaYUhhSEAm5HVv3I87atSW6NlQhH9VZ2Hve0SZpQfcdjOL
+   TGhlv9xehl5sCuCGbyd3VZODMQ8IWCiYxJ4FdG/RbC8pfCwFezTn2GEcW
+   beMhGrB+fzdqBOQj770p21VGLGj3siUQxC+nelF+PJnYw0mt1HwrbwK62
+   Eo9iOZ16mQHeZ03138/NnwUPu7YUztcoe0hgDCVXsA5Oxot6AXuphsJhQ
+   dJp1WpQ+Ys4oOSK0ZZ0J8/ock4n7rdiDhEVcQGbMrSRuOUOMLEBAaY4V0
+   A==;
+X-CSE-ConnectionGUID: UDlzSOaURduc+1I2i7TTRQ==
+X-CSE-MsgGUID: 4kvBKIDLS12CwJzjcxFgbA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6187837"
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="6187837"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 16:14:12 -0800
+X-CSE-ConnectionGUID: 5rQQBHSyRM25m/PJjbVx9g==
+X-CSE-MsgGUID: BpkohwxJTHmcviJECJBl7g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="16836011"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa010.fm.intel.com with ESMTP; 12 Dec 2026 16:14:11 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xcXE8-000000002HX-0Zfk;
+	Sun, 13 Dec 2026 00:14:08 +0000
+Date: Sun, 13 Dec 2026 01:13:11 +0100
+From: kernel test robot <lkp@intel.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android-mainline-riscv64 0/1] htmldocs:
+ Documentation/filesystems/porting.rst:1417: WARNING: Inline emphasis
+ start-string without end-string. [docutils]
+Message-ID: <20261213011200.b7HJK4Fx-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -59,90 +80,44 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 00:21:32 +0100 kernel test robot <lkp@intel.com> wrote:
+Hi Christian,
 
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
-> head:   9598e09f9bf4e5985ec8d079b505fb1de7b47ef0
-> commit: 0337db80fce487a8bfc2bc5fec807995ba3efbda [20/170] mm/vma: fix mk_vma_flags() failing to constant-fold
-> config: mips-randconfig-r2309-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/config)
-> compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-> sparse: v0.6.5-rc1-360-g56b9aef7
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
-> 
-> All errors (new ones prefixed by >>):
-> 
->    In file included from arch/mips/txx9/generic/setup.c:39:
->    In file included from arch/mips/include/asm/txx9/pci.h:9:
->    In file included from include/linux/pci.h:2308:
->    In file included from arch/mips/include/asm/pci.h:9:
-> >> include/linux/mm.h:1047:2: error: too few arguments provided to function-like macro invocation
->     1047 |         unrolled_full
->          |         ^
+FYI, the error/warning still remains.
 
-bah, mips already had an unroll[_full].
+tree:   https://android.googlesource.com/kernel/common android-mainline-riscv64
+head:   ef306b23a0e13726315d716689c477dd0f7f8072
+commit: 025756ee7b476241270dd8ccbe17cc4c473800fa [0/1] fs: port mnt_idmap() and file_mnt_idmap() to const mnt_idmap
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
+sphinx: sphinx-build 9.2.0
+reproduce: (https://download.01.org/0day-ci/archive/20261213/20261213011200.b7HJK4Fx-lkp@intel.com/reproduce)
 
-I'll slip this in immediately ahead of Lorenzo's collision-causing
-2-patch series "mm/vma: ensure VMA flag operations are
-constant-folded".
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 025756ee7b47 ("fs: port mnt_idmap() and file_mnt_idmap() to const mnt_idmap")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213011200.b7HJK4Fx-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   Ring Design
+   ----------- [docutils]
+   WARNING: ./include/linux/jbd2.h:523 struct member 'h_invalid' not described in 'jbd2_journal_handle'
+   WARNING: ./include/linux/jbd2.h:523 struct member 'h_invalid' not described in 'jbd2_journal_handle'
+>> Documentation/filesystems/porting.rst:1417: WARNING: Inline emphasis start-string without end-string. [docutils]
+   WARNING: ./drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:732 struct member 'power_module' not described in 'amdgpu_display_manager'
+   WARNING: ./drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:732 struct member 'hdmi_frl_status_polling_wq' not described in 'amdgpu_display_manager'
+   WARNING: ./drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:732 struct member 'hdmi_frl_status_polling_delay_ms' not described in 'amdgpu_display_manager'
+   WARNING: ./drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:732 struct member 'boot_time_crc_info' not described in 'amdgpu_display_manager'
+   WARNING: ./drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:732 Excess struct member 'dm_boot_time_crc_info' description in 'amdgpu_display_manager' (did you mean one of: 'boot_time_crc_info')
 
 
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mips: rename unroll() to avoid a Clang loop pragma collision
-Date: Sat, 12 Dec 2026 15:52:40 -0800
+vim +1417 Documentation/filesystems/porting.rst
 
-The mm/vma constant-folding change uses unrolled_full in
-include/linux/mm.h.  With Clang this expands to a pragma containing "clang
-loop unroll(full)".  When a MIPS translation unit has included
-asm/unroll.h, Clang interprets unroll(full) as an invocation of the MIPS
-unroll(times, fn, ...) macro and rejects it for having too few arguments.
+  1416	
+> 1417	All struct mnt_idmap pointers handed to filesystems are const now.
 
-Give the MIPS cache-operation helper a MIPS-specific name.  It has only
-one caller, in r4kcache.h.  This leaves the loop pragma in place and does
-not change the generated cache-operation sequence.
-
-Fixes: 0337db80fce4 ("mm/vma: fix mk_vma_flags() failing to constant-fold")
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
-Cc: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Cc: Liam R. Howlett (Google) <liam@infradead.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-
- arch/mips/include/asm/r4kcache.h |    2 +-
- arch/mips/include/asm/unroll.h   |    2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
---- a/arch/mips/include/asm/r4kcache.h~mips-rename-unroll-to-avoid-clang-pragma-collision
-+++ a/arch/mips/include/asm/r4kcache.h
-@@ -194,7 +194,7 @@ static inline void invalidate_tcache_pag
- 
- #define cache_unroll(times, insn, op, addr, lsize) do {			\
- 	int i = 0;							\
--	unroll(times, _cache_op, insn, op, (addr) + (i++ * (lsize)));	\
-+	mips_unroll(times, _cache_op, insn, op, (addr) + (i++ * (lsize)));	\
- } while (0)
- 
- /* build blast_xxx, blast_xxx_page, blast_xxx_page_indexed */
---- a/arch/mips/include/asm/unroll.h~mips-rename-unroll-to-avoid-clang-pragma-collision
-+++ a/arch/mips/include/asm/unroll.h
-@@ -13,7 +13,7 @@
-  * compiling our string functions. -funroll-all-loops leads to massive code
-  * bloat, even if only applied to the string functions.
-  */
--#define unroll(times, fn, ...) do {				\
-+#define mips_unroll(times, fn, ...) do {			\
- 	extern void bad_unroll(void)				\
- 		__compiletime_error("Unsupported unroll");	\
- 								\
-_
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
