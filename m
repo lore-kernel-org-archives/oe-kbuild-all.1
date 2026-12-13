@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181039;
-	b=2xM5UfU6iUQH8wjvMBLr0kIw1jlqjRUmGEGC4+AVKHcnPupXbME4U6Kr0j66AaGW5LZy
-	 qm4w/UAAWmNaw6GNM6V+mk3E9toy9zFrCMrVLwAQ7AHc/7IzP3M1YjVfdEfL5STjAqBoL
-	 SgZMR4/PkQi6azAt8HNJ4WjMqVgAfREb95F81iJApukzb7EdCMViLIxe3pWrXTzzzmyJZ
-	 fmfoI0VB5P6S6SH57jxXpWlyiE92EdNnb87XYZxFh0h1ooGVJKGf7uEaJqqF89dwj/q1g
-	 t10VLDpwFVJcn8Yep25ITxsIV0Ccs+h0a2Hh7896xrEtjCNHmdjjv5SzGzxNKV8ogTQ==
+	t=1797186404;
+	b=vWyJK+ogqqNPNcp3PWFk6jxARIbZzfaE26JuLIzhDwbc1vgX2zUFtuzq88p0cCQnxrCQ
+	 1iaHEzBmJ4DfWah1erZuOfKLHtRMadg8IsUjNSb0CdaTN5U7lPV09/Vx271ldrhKSluTq
+	 CyxbJjHCQJ90EHF3rO2EHUncykE1uIUUsixWzqX/ymdQeyXub5/q6mYQg6iIs1QXsv85F
+	 /VvBafB9+r5GZo0tfYCvWe9O45GgTEU6B1LPkZP8pn8YrvWvxRYjSMurgAR/ct5r8BXl+
+	 LRVR3TNeInH9Cdp+zTau7xMpAK4Rj00EiX8E4uQt0ENbY5SC1JnNUk7XF7XydP57g5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181039;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=mZYXaARxCU55EMKzGzlxhfH0gT9SBtg8U0ZInMOzRRI=;
-	b=JIv8loS6QoMYAveJLzWzKKwGRMsSF3l4amW5q8PqGUHNRFo6++8Bs82/vbg1JOwJ/jj3
-	 nmSfbFoZ/XK2PDRPFWnp5kXWjD2I1emjhIyK/OXsKQlRxO1SmptUmEzFvWYVkHpClLcMJ
-	 PfcwY8kpnoagcrbIZ4T3nPspz7QsYHiFSboeo07TJcrpviJP1V+x8TpsKLcmL9DDi33DV
-	 3lHLbIa1XSO1Qxb2xQCa2OJrubjhh7Ox2XmyGeWjjuatvB3Eeqfe6fcIPRtv66l2whNsh
-	 B9vVSNYSHpNhZELKF0NUQoFwUl65/dDI5fg5fOGI7l+TJQYK/oR+GmiE0JJwA27fWnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797186404;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=N8UYzgyUTrNMXn6gxafuTeuW5n5vhVUPlhpEuGOg+ZE=;
+	b=3aFw2kTH2DJ8msQrf3FLnCPfJVWRRT1s51cmIeJflYiGWIbe9CZllqY24NcIionaKyPA
+	 N1pOYtj2DJFVvthxyxmQja8e82ZABNgGkhpzn3x8z2wFsFTlfxHkKhRqht6LTFS/Xdfa5
+	 ELRnGdyY4V7To2NvQaQbWmU0Ph6Dj9WKBmPe2hkN4M3JOmXU/0FBl6AyK18Rw3IBsaBKv
+	 uhbF0bZx3DusWMUnxus3VesYlbZJ5MV59o1x4nLUsLCdRpnfI1TX9f2Nw7JUAb0TFGj3g
+	 RYhWwMIpgjBKbAijZrkdXPvgYe3Ii1ntURxmlT6AHOMuOv6swIOWmQiA6zS+MjWhk6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3ffQIZP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LKxI906U;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52928606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 13 Dec 2026 16:57:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A19D6606A31D
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 13 Dec 2026 18:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A19D6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3ffQIZP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 118301F00936;
-	Sun, 13 Dec 2026 16:57:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181039;
-	bh=mZYXaARxCU55EMKzGzlxhfH0gT9SBtg8U0ZInMOzRRI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z3ffQIZP4SPouMnrLZM1ULDLXRLY3hbJl96Bt1IZKUdIK6gDeAamz4hoAZKCW3FfF
-	 1k4QCiZrtrpvUiUl8C1dCa44KxfSQ6j8jQUx/yzUDVa5sRsJpCHHWrhqtQbk4I9ttZ
-	 6lRYeU6kqd6pAUn0fZXxtn8fd3nBqhTIIwYf8tdbwbHzNPJVqiNMqnm6WTykoBUzSx
-	 sPgfaIsf7o5co2xs1dsvSFn9I4/Fo7QcOIrh8ZCTKzt6KT+SEFvYxMJiAGCBUdOkVu
-	 PS4IRmd32jgF7Qn7Nsip8A27Jpe0hfZTQkcL9qgNWCCAVlPfIRv/+dTgCMwy/jpDvk
-	 9Y2XlWF1pUTVA==
-Date: Sun, 13 Dec 2026 16:57:14 +0000
-From: Will Deacon <will@kernel.org>
-To: kernel test robot <lkp@intel.com>
-Cc: =?iso-8859-1?Q?Iv=E1n?= Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
-	oe-kbuild-all@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	Mark Brown <broonie@kernel.org>
-Subject: Re: [arm64:for-next/selftests 11/13]
- usr/include/linux/io_uring.h:865:9: error: expected specifier-qualifier-list
- before '__DECLARE_FLEX_ARRAY'
-Message-ID: <ax7OavhJHYRLnq82@willie-the-truck>
-References: <20261213164226.arke3T0x-lkp@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LKxI906U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797186402; x=1828722402;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=N8UYzgyUTrNMXn6gxafuTeuW5n5vhVUPlhpEuGOg+ZE=;
+  b=LKxI906U4Jqn10NqG1GS7eENjiShCwdFI+cBvA3aRP6FRxr8GSrw6pJ/
+   4eOBAIaYF5Djq5X5KqDgJsqtPUEYTDITuUREghJs64vEJNsluOJKPDY8R
+   NZS5/ZvrlIXXZjvQ6bjjGsKSSfAadza0asJyQbsHI2eb8OkwsOUqFXfJ4
+   kxqtBBX9JDhk1ODwjpXjvXwWMJOGk4mI0TrydUMSCFPzGt4ktqNSWiP+/
+   ZPy/9A0SXZ3V4aP2VcXntsgYkkmSgoHHdMk/R15IujkgDAQVWQLsx5JBv
+   TvrNZZl1kkAZf/dIgY4xDCYKe1U6T117vA7XjDMbjPCeMWytwUFU/rB/N
+   w==;
+X-CSE-ConnectionGUID: Jk09Dcm+SdmiTVNAKyYLRg==
+X-CSE-MsgGUID: GmiwQ8VjQ26izKkjVL8JXw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6232643"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6232643"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 10:26:42 -0800
+X-CSE-ConnectionGUID: Mr3Z6WTYTsWTg/Af1nYhaA==
+X-CSE-MsgGUID: 9oZ26zlKTgmIPNM3zs5lOQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16433541"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa007.jf.intel.com with ESMTP; 13 Dec 2026 10:26:40 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xcoHO-000000002af-1Out;
+	Sun, 13 Dec 2026 18:26:38 +0000
+Date: Sun, 13 Dec 2026 19:26:05 +0100
+From: kernel test robot <lkp@intel.com>
+To: Jim Cromie <jim.cromie@gmail.com>,
+ =?utf-8?Q?"=C5=81ukasz?= Bartosik" <ukaszb@chromium.org>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [jimc:dyndbg-maple-clean 54/57]
+ include/linux/compiler_types.h:702:38: error: call to
+ '__compiletime_assert_718' declared with attribute error: BUILD_BUG_ON
+ failed: sizeof(struct _ddebug) < 16
+Message-ID: <20261213191836.98zKgrs7-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -60,47 +83,206 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261213164226.arke3T0x-lkp@intel.com>
+Content-Type: text/plain; charset=us-ascii
 
-On Sun, Dec 13, 2026 at 04:43:44PM +0100, kernel test robot wrote:
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git for-next/selftests
-> head:   8883e24372eccbdea6487b0737f3d4e4ee7800e0
-> commit: e2c22fcab26af2070c95f7ae2899b47b052c4c54 [11/13] selftests/arm64: GCS must survive io_uring SQPOLL worker exit
-> config: arm64-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261213/20261213164226.arke3T0x-lkp@intel.com/config)
-> compiler: aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213164226.arke3T0x-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261213164226.arke3T0x-lkp@intel.com/
-> 
-> Note: the arm64/for-next/selftests HEAD 8883e24372eccbdea6487b0737f3d4e4ee7800e0 builds fine.
->       It only hurts bisectability.
+tree:   https://github.com/jimc/linux.git dyndbg-maple-clean
+head:   c294f8ff57a11396c71c89929cb3093420d938aa
+commit: 0a0a623e99bb925d4a19c07025d93f0e7167882a [54/57] dyndbg: Save _ddebug_site fields into a maple-tree
+config: m68k-randconfig-2200-20261213 (https://download.01.org/0day-ci/archive/20261213/20261213191836.98zKgrs7-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 8.5.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213191836.98zKgrs7-lkp@intel.com/reproduce)
 
-I really can't see how the two patches stacked on top of this would fix
-the build error:
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213191836.98zKgrs7-lkp@intel.com/
 
-8883e24372ec kselftest/arm64: Add test for atomic futex uaccess with POE
-16d28465c36a selftests: breakpoints: Ignore breakpoint_test_arm64
+All errors (new ones prefixed by >>):
 
-Iván, Mark, please can you take a look?
+   In file included from <command-line>:
+   In function 'ddebug_site_tag_key.isra.9',
+       inlined from 'desc_modname.isra.13' at lib/dynamic_debug.c:302:1,
+       inlined from '__dynamic_emit_prefix' at lib/dynamic_debug.c:1034:10:
+>> include/linux/compiler_types.h:702:38: error: call to '__compiletime_assert_718' declared with attribute error: BUILD_BUG_ON failed: sizeof(struct _ddebug) < 16
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+                                         ^
+   include/linux/compiler_types.h:683:4: note: in definition of macro '__compiletime_assert'
+       prefix ## suffix();    \
+       ^~~~~~
+   include/linux/compiler_types.h:702:2: note: in expansion of macro '_compiletime_assert'
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+     ^~~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
+    #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+                                        ^~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:51:2: note: in expansion of macro 'BUILD_BUG_ON_MSG'
+     BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
+     ^~~~~~~~~~~~~~~~
+   lib/dynamic_debug.c:120:2: note: in expansion of macro 'BUILD_BUG_ON'
+     BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+     ^~~~~~~~~~~~
+   In function 'ddebug_site_tag_key.isra.9',
+       inlined from 'ddebug_store_tagged_range.isra.14' at lib/dynamic_debug.c:1730:24,
+       inlined from 'ddebug_grow_tree.isra.15' at lib/dynamic_debug.c:1800:4:
+>> include/linux/compiler_types.h:702:38: error: call to '__compiletime_assert_718' declared with attribute error: BUILD_BUG_ON failed: sizeof(struct _ddebug) < 16
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+                                         ^
+   include/linux/compiler_types.h:683:4: note: in definition of macro '__compiletime_assert'
+       prefix ## suffix();    \
+       ^~~~~~
+   include/linux/compiler_types.h:702:2: note: in expansion of macro '_compiletime_assert'
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+     ^~~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
+    #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+                                        ^~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:51:2: note: in expansion of macro 'BUILD_BUG_ON_MSG'
+     BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
+     ^~~~~~~~~~~~~~~~
+   lib/dynamic_debug.c:120:2: note: in expansion of macro 'BUILD_BUG_ON'
+     BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+     ^~~~~~~~~~~~
+   In function 'ddebug_site_tag_key.isra.9',
+       inlined from 'ddebug_store_tagged_range.isra.14' at lib/dynamic_debug.c:1730:24,
+       inlined from 'ddebug_grow_tree.isra.15' at lib/dynamic_debug.c:1808:2:
+>> include/linux/compiler_types.h:702:38: error: call to '__compiletime_assert_718' declared with attribute error: BUILD_BUG_ON failed: sizeof(struct _ddebug) < 16
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+                                         ^
+   include/linux/compiler_types.h:683:4: note: in definition of macro '__compiletime_assert'
+       prefix ## suffix();    \
+       ^~~~~~
+   include/linux/compiler_types.h:702:2: note: in expansion of macro '_compiletime_assert'
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+     ^~~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
+    #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+                                        ^~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:51:2: note: in expansion of macro 'BUILD_BUG_ON_MSG'
+     BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
+     ^~~~~~~~~~~~~~~~
+   lib/dynamic_debug.c:120:2: note: in expansion of macro 'BUILD_BUG_ON'
+     BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+     ^~~~~~~~~~~~
+   In function 'ddebug_site_tag_key.isra.9',
+       inlined from 'ddebug_resolve_site.isra.10' at lib/dynamic_debug.c:313:11,
+       inlined from 'ddebug_proc_show' at lib/dynamic_debug.c:1391:2:
+>> include/linux/compiler_types.h:702:38: error: call to '__compiletime_assert_718' declared with attribute error: BUILD_BUG_ON failed: sizeof(struct _ddebug) < 16
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+                                         ^
+   include/linux/compiler_types.h:683:4: note: in definition of macro '__compiletime_assert'
+       prefix ## suffix();    \
+       ^~~~~~
+   include/linux/compiler_types.h:702:2: note: in expansion of macro '_compiletime_assert'
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+     ^~~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
+    #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+                                        ^~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:51:2: note: in expansion of macro 'BUILD_BUG_ON_MSG'
+     BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
+     ^~~~~~~~~~~~~~~~
+   lib/dynamic_debug.c:120:2: note: in expansion of macro 'BUILD_BUG_ON'
+     BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+     ^~~~~~~~~~~~
+   In function 'ddebug_site_tag_key.isra.9',
+       inlined from 'ddebug_resolve_site.isra.10.constprop' at lib/dynamic_debug.c:313:11,
+       inlined from 'ddebug_match_desc' at lib/dynamic_debug.c:327:2,
+       inlined from 'ddebug_change' at lib/dynamic_debug.c:436:9,
+       inlined from 'ddebug_exec_query' at lib/dynamic_debug.c:757:11,
+       inlined from 'ddebug_exec_queries' at lib/dynamic_debug.c:817:8:
+>> include/linux/compiler_types.h:702:38: error: call to '__compiletime_assert_718' declared with attribute error: BUILD_BUG_ON failed: sizeof(struct _ddebug) < 16
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+                                         ^
+   include/linux/compiler_types.h:683:4: note: in definition of macro '__compiletime_assert'
+       prefix ## suffix();    \
+       ^~~~~~
+   include/linux/compiler_types.h:702:2: note: in expansion of macro '_compiletime_assert'
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+     ^~~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
+    #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+                                        ^~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:51:2: note: in expansion of macro 'BUILD_BUG_ON_MSG'
+     BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
+     ^~~~~~~~~~~~~~~~
+   lib/dynamic_debug.c:120:2: note: in expansion of macro 'BUILD_BUG_ON'
+     BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+     ^~~~~~~~~~~~
+   In function 'ddebug_site_tag_key.isra.9',
+       inlined from 'ddebug_resolve_site.isra.10.constprop' at lib/dynamic_debug.c:315:11,
+       inlined from 'ddebug_match_desc' at lib/dynamic_debug.c:327:2,
+       inlined from 'ddebug_change' at lib/dynamic_debug.c:436:9,
+       inlined from 'ddebug_exec_query' at lib/dynamic_debug.c:757:11,
+       inlined from 'ddebug_exec_queries' at lib/dynamic_debug.c:817:8:
+>> include/linux/compiler_types.h:702:38: error: call to '__compiletime_assert_718' declared with attribute error: BUILD_BUG_ON failed: sizeof(struct _ddebug) < 16
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+                                         ^
+   include/linux/compiler_types.h:683:4: note: in definition of macro '__compiletime_assert'
+       prefix ## suffix();    \
+       ^~~~~~
+   include/linux/compiler_types.h:702:2: note: in expansion of macro '_compiletime_assert'
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+     ^~~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
+    #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+                                        ^~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:51:2: note: in expansion of macro 'BUILD_BUG_ON_MSG'
+     BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
+     ^~~~~~~~~~~~~~~~
+   lib/dynamic_debug.c:120:2: note: in expansion of macro 'BUILD_BUG_ON'
+     BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+     ^~~~~~~~~~~~
+   In function 'ddebug_site_tag_key.isra.9',
+       inlined from 'desc_function.isra.11' at lib/dynamic_debug.c:300:1,
+       inlined from 'ddebug_change' at lib/dynamic_debug.c:452:4,
+       inlined from 'ddebug_exec_query' at lib/dynamic_debug.c:757:11,
+       inlined from 'ddebug_exec_queries' at lib/dynamic_debug.c:817:8:
+>> include/linux/compiler_types.h:702:38: error: call to '__compiletime_assert_718' declared with attribute error: BUILD_BUG_ON failed: sizeof(struct _ddebug) < 16
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+                                         ^
+   include/linux/compiler_types.h:683:4: note: in definition of macro '__compiletime_assert'
+       prefix ## suffix();    \
+       ^~~~~~
+   include/linux/compiler_types.h:702:2: note: in expansion of macro '_compiletime_assert'
+     _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+     ^~~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
+    #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+                                        ^~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:51:2: note: in expansion of macro 'BUILD_BUG_ON_MSG'
+     BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
+     ^~~~~~~~~~~~~~~~
+   lib/dynamic_debug.c:120:2: note: in expansion of macro 'BUILD_BUG_ON'
+     BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
+     ^~~~~~~~~~~~
 
-Will
 
-> All errors (new ones prefixed by >>):
-> 
->    In file included from gcs-uring-worker.c:20:
-> >> usr/include/linux/io_uring.h:865:9: error: expected specifier-qualifier-list before '__DECLARE_FLEX_ARRAY'
->      865 |         __DECLARE_FLEX_ARRAY(struct io_uring_restriction, restrictions);
->          |         ^~~~~~~~~~~~~~~~~~~~
->    usr/include/linux/io_uring.h:906:17: error: expected specifier-qualifier-list before '__DECLARE_FLEX_ARRAY'
->      906 |                 __DECLARE_FLEX_ARRAY(struct io_uring_buf, bufs);
->          |                 ^~~~~~~~~~~~~~~~~~~~
-> 
-> -- 
-> 0-DAY CI Kernel Test Service
-> https://github.com/intel/lkp-tests/wiki
+vim +/__compiletime_assert_718 +702 include/linux/compiler_types.h
+
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  688  
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  689  #define _compiletime_assert(condition, msg, prefix, suffix) \
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  690  	__compiletime_assert(condition, msg, prefix, suffix)
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  691  
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  692  /**
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  693   * compiletime_assert - break build and emit msg if condition is false
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  694   * @condition: a compile-time constant condition to check
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  695   * @msg:       a message to emit if condition is false
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  696   *
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  697   * In tradition of POSIX assert, this macro will break the build if the
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  698   * supplied condition is *false*, emitting the supplied error message if the
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  699   * compiler has support to do so.
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  700   */
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  701  #define compiletime_assert(condition, msg) \
+eb5c2d4b45e3d2 Will Deacon 2020-07-21 @702  	_compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+eb5c2d4b45e3d2 Will Deacon 2020-07-21  703  
+
+:::::: The code at line 702 was first introduced by commit
+:::::: eb5c2d4b45e3d2d5d052ea6b8f1463976b1020d5 compiler.h: Move compiletime_assert() macros into compiler_types.h
+
+:::::: TO: Will Deacon <will@kernel.org>
+:::::: CC: Will Deacon <will@kernel.org>
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
