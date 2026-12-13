@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797120853;
-	b=Sif2R6CL/pqfFyr47lRPbilOPJos7MmDn5rNVElEjd5oQ9r4WNICx/3I5nhaUTdT4j9z
-	 pjA/yetjkzAxET5QU+fd9VkSlqWesOzg26AqnNVlFwwWHotkBaDSBA+GrwXGJ21bcRK1W
-	 EY8whRK8U0cWPZyZPnjhom7ZnKVCKcRAdJsK+PQ5S4x07dovjNf+fAh1m1l78NQG/mRDi
-	 UafBCwNtd3APTgkx5edgWfWCrtaz2mqMuYNRmnPeCC3o4AFZf13l39x7N0x+Mmad4AfXh
-	 Ku9EuD8v+N+IdNR0056WMCbCZ4EsRYlaj8lAr0IWUEq6Zq52XXR/RzJ1Y/4YYNobXJg==
+	t=1797120854;
+	b=IrOe/P4fFTLr2j1K51+48XOYaOS+tpC7g/KxEpNzJq0xEkHTN3dAkqNISm6smlGp1Ddc
+	 oFrc9xD7lOrLTnwKL4QoT+pyv4Fh0HscMlplM/2U7FUEdHIF/a3qwkcHa6Mar60UTizoy
+	 AfDnMyGy1MrlBAjnKqmZdr0Rq3Bgn2rAzNuDUgXYfbegLK77GOXFY6KKadLK/5P5zNsnw
+	 +eksKbm7avwXfnAG5jX8jzyOICiJyOLbnM7BMZm1ZFQ7n0yU1/hAbGXl7TFSVKh61Qt+I
+	 odzBfzRJiaBXQ4o6N7h1A1WzzqAYnlP4C0Q5u32Mjmy1i/040JR/KOXKbbclCZNyqZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797120853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797120854;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=0nTRkg6wxWQ3FzdiGq9OPSL4kixsM5eHpK4DkR3MA0Q=;
-	b=4hCGE/b+tjWshTvvR6ZqJS3aCINs5swjQ20gnAIX3PF7GHgX7yuN3iLR6vaUTgpEXwHM
-	 mjWPYX9DHGkHVxXdBHuvWocDBkqNFUYNhasyOFE0mm8vG/FEzVPq8o60rhCMoMkRXVCTA
-	 vIOX3lsK7kWb4lnzSaqLVDypGjQVFW2jIZMcpkPqabD4wtDjRSk1y1T/lyYL1zc/BWi6X
-	 hD5vj7xRZbUic+XVlgagBe+qdGXQ+25YPCqh8eyhxVOPhkGmmMo/lpPu6joeTr7wVhgtX
-	 XY9uTOHspujmwxX9/BPth6M3Lrjn6KccRanAk7wQU6ghBZD1bjfhcABj4AXk9cxsnUA==
+	bh=jO9sYQsGui6Y1iEIHBVON8mtIAtERawRqOQiDmkgkZk=;
+	b=e9tjLnxkphOUhD+Y4XeY58Msp86nTli08nXX7Cmt7Ea5yWGL5vjFhJ5At40kWCMBJrRx
+	 AsuV3ROiCbfy8OtaUNPJynJ4Ib9t3mhK/F8ZI+nzjE59Oed+fckR5G8IjEKwEjNSP9+2T
+	 BfQaAABTXDZ5sGmiGmSbAU3ELeU1ITd98+ap7xWLZLycBE5gDWPR9SX73D3K1AMgLh3oZ
+	 +bS1JB6qECkEmwmJb3E11TWRzV1msAmacS8kpaAsNc0ly3RzvV+pgCdd73v+VWwG/HyYa
+	 BCLQlYGQriSP+5WvivqAAs40No2YnR7BYv2FsPtYV0W9WHN0U5Db5TlX3J69xQWr5bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UDMShL0m;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Vsvy/GGw";
 	arc=none smtp.remote-ip=192.198.163.16
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F59F606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 13 Dec 2026 00:14:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F59F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6AB3606A329
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 13 Dec 2026 00:14:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6AB3606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UDMShL0m
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vsvy/GGw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797120852; x=1828656852;
+  t=1797120854; x=1828656854;
   h=date:from:to:cc:subject:message-id;
-  bh=0nTRkg6wxWQ3FzdiGq9OPSL4kixsM5eHpK4DkR3MA0Q=;
-  b=UDMShL0mScip372YYJzzDUmyYMHAudHFKqGumGtE0SNlvSk0NTcwp/A+
-   z2hH+mwX5iRKaYUhhSEAm5HVv3I87atSW6NlQhH9VZ2Hve0SZpQfcdjOL
-   TGhlv9xehl5sCuCGbyd3VZODMQ8IWCiYxJ4FdG/RbC8pfCwFezTn2GEcW
-   beMhGrB+fzdqBOQj770p21VGLGj3siUQxC+nelF+PJnYw0mt1HwrbwK62
-   Eo9iOZ16mQHeZ03138/NnwUPu7YUztcoe0hgDCVXsA5Oxot6AXuphsJhQ
-   dJp1WpQ+Ys4oOSK0ZZ0J8/ock4n7rdiDhEVcQGbMrSRuOUOMLEBAaY4V0
-   A==;
-X-CSE-ConnectionGUID: UDlzSOaURduc+1I2i7TTRQ==
-X-CSE-MsgGUID: 4kvBKIDLS12CwJzjcxFgbA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6187837"
+  bh=jO9sYQsGui6Y1iEIHBVON8mtIAtERawRqOQiDmkgkZk=;
+  b=Vsvy/GGwptz3+E0f4LQ1hnu3ORGIj+uD7nW5e6GvgWdIXc1rmcWpxWn0
+   W+Fq1+dKhWIdgLVgCHwbWXyLrKBDM7LdvWjbYoOQFBh1fwAZMCWDqoX+E
+   KYPH7vOZLHTsEe8x7Fok09FKUhCUZgF1cax9Rsrny5++ip+pfbKVoTETD
+   69FaV16YndbpJaYSnCuYh8fUvjkWq9PTnnBQ0IbZc2TFFXWJ4Q8ZnHfeZ
+   Fm8yhAiUojyXzmqrjtF8RL1i24recwwNPSxwsrBUzw+W1/hO5hf14WNqT
+   yA7h8jEjrQhLFajfaw9LVqp0Bs/0+JgAW5Fgwhs2frNTTLcb/n4mSJM9N
+   w==;
+X-CSE-ConnectionGUID: L/x6uUf4Sd2Q73aRHxZzeA==
+X-CSE-MsgGUID: 6JGEK+u9SgCCYnMipHFEzw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6187839"
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6187837"
+   d="scan'208";a="6187839"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
   by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 16:14:12 -0800
-X-CSE-ConnectionGUID: 5rQQBHSyRM25m/PJjbVx9g==
-X-CSE-MsgGUID: BpkohwxJTHmcviJECJBl7g==
+X-CSE-ConnectionGUID: 2W26yXyQRMiHb/nVInZUgg==
+X-CSE-MsgGUID: WbeyrwO0R/WaCPtcReR8TQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="16836011"
+   d="scan'208";a="16836016"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
   by fmviesa010.fm.intel.com with ESMTP; 12 Dec 2026 16:14:11 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcXE8-000000002HX-0Zfk;
+	id 1xcXE8-000000002HZ-0nbs;
 	Sun, 13 Dec 2026 00:14:08 +0000
-Date: Sun, 13 Dec 2026 01:13:11 +0100
+Date: Sun, 13 Dec 2026 01:13:09 +0100
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android-mainline-riscv64 0/1] htmldocs:
- Documentation/filesystems/porting.rst:1417: WARNING: Inline emphasis
- start-string without end-string. [docutils]
-Message-ID: <20261213011200.b7HJK4Fx-lkp@intel.com>
+To: Christophe Leroy <christophe.leroy@csgroup.eu>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Thomas Gleixner <tglx@linutronix.de>
+Subject: lib/iov_iter.c:59:38: sparse: sparse: incorrect type in
+ argument 2 (different address spaces)
+Message-ID: <20261213010524.jTpcv9tS-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,42 +81,91 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-Hi Christian,
-
-FYI, the error/warning still remains.
-
-tree:   https://android.googlesource.com/kernel/common android-mainline-riscv64
-head:   ef306b23a0e13726315d716689c477dd0f7f8072
-commit: 025756ee7b476241270dd8ccbe17cc4c473800fa [0/1] fs: port mnt_idmap() and file_mnt_idmap() to const mnt_idmap
-compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
-docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261213/20261213011200.b7HJK4Fx-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   368c8aaaef5e76664339c54d364cd65e0a1970b0
+commit: 4db1df7a7217827ee7f8a3414932e250f1ac2204 iov_iter: Convert copy_from_user_iter() to masked user access
+date:   1 year, 1 month ago
+config: csky-randconfig-r2301-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213010524.jTpcv9tS-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 13.5.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213010524.jTpcv9tS-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 025756ee7b47 ("fs: port mnt_idmap() and file_mnt_idmap() to const mnt_idmap")
+| Fixes: 4db1df7a7217 ("iov_iter: Convert copy_from_user_iter() to masked user access")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261213011200.b7HJK4Fx-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213010524.jTpcv9tS-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+   lib/iov_iter.c:25:40: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *to @@     got void [noderef] __user *iter_to @@
+   lib/iov_iter.c:25:40: sparse:     expected void *to
+   lib/iov_iter.c:25:40: sparse:     got void [noderef] __user *iter_to
+   lib/iov_iter.c: note: in included file (through include/linux/sched/task.h, include/linux/sched/signal.h, include/linux/rcuwait.h, include/linux/percpu-rwsem.h, ...):
+   include/linux/uaccess.h:105:38: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void const *from @@     got void const [noderef] __user *from @@
+   include/linux/uaccess.h:105:38: sparse:     expected void const *from
+   include/linux/uaccess.h:105:38: sparse:     got void const [noderef] __user *from
+>> lib/iov_iter.c:59:38: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void const *from @@     got void [noderef] __user *[assigned] iter_from @@
+   lib/iov_iter.c:59:38: sparse:     expected void const *from
+   lib/iov_iter.c:59:38: sparse:     got void [noderef] __user *[assigned] iter_from
 
-   Ring Design
-   ----------- [docutils]
-   WARNING: ./include/linux/jbd2.h:523 struct member 'h_invalid' not described in 'jbd2_journal_handle'
-   WARNING: ./include/linux/jbd2.h:523 struct member 'h_invalid' not described in 'jbd2_journal_handle'
->> Documentation/filesystems/porting.rst:1417: WARNING: Inline emphasis start-string without end-string. [docutils]
-   WARNING: ./drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:732 struct member 'power_module' not described in 'amdgpu_display_manager'
-   WARNING: ./drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:732 struct member 'hdmi_frl_status_polling_wq' not described in 'amdgpu_display_manager'
-   WARNING: ./drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:732 struct member 'hdmi_frl_status_polling_delay_ms' not described in 'amdgpu_display_manager'
-   WARNING: ./drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:732 struct member 'boot_time_crc_info' not described in 'amdgpu_display_manager'
-   WARNING: ./drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:732 Excess struct member 'dm_boot_time_crc_info' description in 'amdgpu_display_manager' (did you mean one of: 'boot_time_crc_info')
+vim +59 lib/iov_iter.c
 
+4f18cd317a118c mm/iov_iter.c  Al Viro              2014-02-05  15  
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  16  static __always_inline
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  17  size_t copy_to_user_iter(void __user *iter_to, size_t progress,
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  18  			 size_t len, void *from, void *priv2)
+09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  19  {
+4d0e9df5e43dba lib/iov_iter.c Albert van der Linde 2020-10-15  20  	if (should_fail_usercopy())
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  21  		return len;
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  22  	if (access_ok(iter_to, len)) {
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  23  		from += progress;
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  24  		instrument_copy_to_user(iter_to, from, len);
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25 @25  		len = raw_copy_to_user(iter_to, from, len);
+09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  26  	}
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  27  	return len;
+09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  28  }
+09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  29  
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  30  static __always_inline
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  31  size_t copy_to_user_iter_nofault(void __user *iter_to, size_t progress,
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  32  				 size_t len, void *from, void *priv2)
+4f80818b4a58c9 lib/iov_iter.c Lorenzo Stoakes      2023-03-22  33  {
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  34  	ssize_t res;
+4f80818b4a58c9 lib/iov_iter.c Lorenzo Stoakes      2023-03-22  35  
+4f80818b4a58c9 lib/iov_iter.c Lorenzo Stoakes      2023-03-22  36  	if (should_fail_usercopy())
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  37  		return len;
+4f80818b4a58c9 lib/iov_iter.c Lorenzo Stoakes      2023-03-22  38  
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  39  	from += progress;
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  40  	res = copy_to_user_nofault(iter_to, from, len);
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  41  	return res < 0 ? len : res;
+4f80818b4a58c9 lib/iov_iter.c Lorenzo Stoakes      2023-03-22  42  }
+4f80818b4a58c9 lib/iov_iter.c Lorenzo Stoakes      2023-03-22  43  
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  44  static __always_inline
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  45  size_t copy_from_user_iter(void __user *iter_from, size_t progress,
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  46  			   size_t len, void *to, void *priv2)
+09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  47  {
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  48  	size_t res = len;
+33b75c1d884e81 lib/iov_iter.c Alexander Potapenko  2022-09-15  49  
+4d0e9df5e43dba lib/iov_iter.c Albert van der Linde 2020-10-15  50  	if (should_fail_usercopy())
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  51  		return len;
+4db1df7a721782 lib/iov_iter.c Christophe Leroy     2025-11-17  52  	if (can_do_masked_user_access())
+4db1df7a721782 lib/iov_iter.c Christophe Leroy     2025-11-17  53  		iter_from = mask_user_address(iter_from);
+4db1df7a721782 lib/iov_iter.c Christophe Leroy     2025-11-17  54  	else if (!access_ok(iter_from, len))
+4db1df7a721782 lib/iov_iter.c Christophe Leroy     2025-11-17  55  		return res;
+4db1df7a721782 lib/iov_iter.c Christophe Leroy     2025-11-17  56  
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  57  	to += progress;
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  58  	instrument_copy_from_user_before(to, iter_from, len);
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25 @59  	res = raw_copy_from_user(to, iter_from, len);
+f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  60  	instrument_copy_from_user_after(to, iter_from, len, res);
+4db1df7a721782 lib/iov_iter.c Christophe Leroy     2025-11-17  61  
+33b75c1d884e81 lib/iov_iter.c Alexander Potapenko  2022-09-15  62  	return res;
+09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  63  }
+09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  64  
 
-vim +1417 Documentation/filesystems/porting.rst
+:::::: The code at line 59 was first introduced by commit
+:::::: f1982740f5e77090bde41a9b84e257d69ec46598 iov_iter: Convert iterate*() to inline funcs
 
-  1416	
-> 1417	All struct mnt_idmap pointers handed to filesystems are const now.
+:::::: TO: David Howells <dhowells@redhat.com>
+:::::: CC: Christian Brauner <brauner@kernel.org>
 
 -- 
 0-DAY CI Kernel Test Service
