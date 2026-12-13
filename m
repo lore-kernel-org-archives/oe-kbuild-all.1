@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193788;
-	b=r/zoJzmYcGVbPuax4Q4O91SoyTJ8ubz/3xpgCWy/jACWcIEEPFR1oJkevQTVpkqZUjJk
-	 1w0Os95DcjwtPJv8xhRXQBZRfXeUf+8ybnGhHFggOzW9H6Grip/Slp2jqfZy2YIWDDgXC
-	 Td4BoeY4xomn86ntv11G5Jg3KUDJ6RyCEbZair9V7LbR2/Ug0bbafKne+bGlLUT1CDmFC
-	 IPgYhQ7zb53puNWwK5YwAft1t6sK+8dm4K6sFVRhdduk6w7VnoYwhZHfCRVw4ow1ykHxC
-	 Hijku2ublcsrZi0edEdWMgDjOvVgu0MLct69t+DWyN5q1iLgsofEjkUYHJXGkkru+qA==
+	t=1797195049;
+	b=i/RxnaXul6OWns+Im5qViVXx/qHV0pTk+Qbvm9rSI0WZF1RNUQfbw+t2Yc81uCFKdkWi
+	 il2E9nzRI4JfncQbY7YGGQZXwqVqb6JcgNMzLZks8lKqOn/Lt3GSLMvDn3em85V+Gm2i/
+	 G2kiYteUEMHbI0CMlP2uMZCpesISkhSevEuyI5lnsh5gYF+/85H1YUS7a11hoAEb9d08t
+	 EouIS3BJW9AJYhWbJCBHaT3+82RvXxVW3EWezj+YuEiNR54rGqcGQZXeJWcQE78UyGGlw
+	 LXlAaTwA48HSliVo3M2RkweZARDbITDZqfwcd5QKc4KAsucXlaGVY0JYsz+j+hakENA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797195049;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=YYyU1AokJzPEtKANdQVrFpkClxJ/b1+4bQx6bDgHJVU=;
-	b=Hqs5B1TtYQbuTYH3ye6ViLZOcmqU+xcY4Y8QGP2lXEMx8kdFTImUZkU1XFZXFlTzXZgz
-	 oKC+JJxacoEYrzcYU5Gd2D04AI3rHlV959XBusyZXBUCBaJeT7z10DqmGAnDjY5ourfYu
-	 6rjzPmq5xiOc0G6MlL1oykZEW+09hi4RocQa1lp4HnPybv4xrTixBZYQsDcGejg5oLRci
-	 KiOuIrGNGu3NwAzeOtUtn5eTwPV4N+fUCvPqh5IxY9V2eYCZUe05dofA6cEvqMUS4XvFa
-	 PFlvaXtV30Y0FF9jpPMpdYIH2waCLAst5k7Tyt1nYcMlyaTjpAXdE/bzek03/4R5U2Q==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=ybFIbiFYx9Y933LqPWUYesIqRe39Wud/TvF0/LKj86A=;
+	b=ZFYALqZD8vhSbyLYgEtyrKzyMCq5tI41bqdsMev06PK1RV3193X5jM1KZnWnExpLzvlA
+	 3FhW/NidhY5VfBM7sgYCJANRH75TQc2ckB9Rio/Vo10yMzkEOA/gWn0zrw1+EEybXBMnf
+	 cOfJVZn+kRj6iiYQHIpQJa94INCgD4j/RNpIy+XmqkvRGzggygN2ZbB3CKSa5jAyRuTPT
+	 sbSVYNbgUZsWaW9FWodaXgEPb/DC5G/MRhqeXnQvrpZuoKT9Y/4QeV26hg9JB4L9k6vdA
+	 AMYsLSqnqfUVXkd8WfmdQA9iT6OVOuqnbZxTpFQeWLIBNvIhkfDOTjOZwSY2QPb9F1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BzcHTkNb;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FTfd4auX;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19CBE606A33A
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 13 Dec 2026 20:29:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19CBE606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93FC4606A32C
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 13 Dec 2026 20:50:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93FC4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BzcHTkNb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FTfd4auX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797193788; x=1828729788;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=YYyU1AokJzPEtKANdQVrFpkClxJ/b1+4bQx6bDgHJVU=;
-  b=BzcHTkNb6cuj9qA+7WcigHZ/2HSGrZL6NlxPxlSNjmCIXABPyZUERQIA
-   qzjBzb+UPGAiBA2b2vJ8yNRXARP78AIUUQM5EstUkSPLtM9S6xgvvESJr
-   HwN1oCOIh0KMlFa5ivfg2I46Wo2Cu9K+9dAZFnsGNJSIm45Z/wRZOLoTn
-   GYhMMIW1TXq1jYjoH/ZO2yH8qU8tzQ53pFBbnL0mBveNJ3B6YptATEYuM
-   aM7gTRt9NpFSixqVqh+K5TgN+Fez0vaWGC2Qr5aZj6gf2WxzittkH82aN
-   Sr9a6fehyPv6SEuENCGAtIGMfNB08kLPGh2tPwyt+ICJWMBmtkgQ7u33g
+  t=1797195049; x=1828731049;
+  h=date:from:to:cc:subject:message-id;
+  bh=ybFIbiFYx9Y933LqPWUYesIqRe39Wud/TvF0/LKj86A=;
+  b=FTfd4auXPyoo/Tqy78pUd75wGt6iD9p3YNYCNRXKR+gn+zrIiGEeJncF
+   8SFVLYItO/oIXpv6IsPY0aDlIeC7aecSP/B9e/qZKcdULL9LXAsF+UPwJ
+   zbZfW3PFnP/MwAf4pZ1M44mwwiW7uuD/zisio4dzT0w6J8NTFSO/mYepL
+   roMkHmYo8qCyTSPoegJd9tzdUWlX381yFagjaIoeN2AdrX3OSnHFYXATj
+   gMrmERyB7Sbbf1JuuA35Cxzs8edAQ8WEgHUNhu2RNDW1L21oI5PzT16T9
+   wr15PBxCmSG1bwIAClIuxYgLCuisBtaLCKi0obwu8N5jRu3QmfY+kh9Mh
    A==;
-X-CSE-ConnectionGUID: 7RYhC8bnTlydn5YkYgeaQA==
-X-CSE-MsgGUID: xtKg928/T1y6rRgM01lg7g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6238379"
+X-CSE-ConnectionGUID: vhcamObQQ7On1ZQ3UCHF9A==
+X-CSE-MsgGUID: 8meTp+AnS7mNnVLodbO2HQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6130909"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6238379"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 12:29:46 -0800
-X-CSE-ConnectionGUID: rT/hHEf7T5WVRx1fRhXOrQ==
-X-CSE-MsgGUID: QliWZKvnS3aK38kuzIyNbA==
+   d="scan'208";a="6130909"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 12:50:47 -0800
+X-CSE-ConnectionGUID: OM8xRp+JT7KawAAYSaQEsg==
+X-CSE-MsgGUID: oD2o9VW1SGKKHuNFV+thLg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16354016"
+   d="scan'208";a="16896718"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 13 Dec 2026 12:29:45 -0800
+  by fmviesa006.fm.intel.com with ESMTP; 13 Dec 2026 12:50:46 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcqCV-000000002e5-06Iv;
-	Sun, 13 Dec 2026 20:29:43 +0000
-Date: Sun, 13 Dec 2026 21:29:40 +0100
+	id 1xcqWp-000000002eN-19Jf;
+	Sun, 13 Dec 2026 20:50:43 +0000
+Date: Sun, 13 Dec 2026 21:50:29 +0100
 From: kernel test robot <lkp@intel.com>
-To: Jim Cromie <jim.cromie@gmail.com>,
- =?utf-8?Q?"=C5=81ukasz?= Bartosik" <ukaszb@chromium.org>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [jimc:dyndbg-maple-clean 54/57]
- include/linux/string.h:391:28: warning: argument 1 null where non-null
- expected
-Message-ID: <20261213212650.0FACXJmW-lkp@intel.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: oe-kbuild-all@lists.linux.dev, David Hildenbrand <david@kernel.org>,
+ Linux Memory Management List <linux-mm@kvack.org>
+Subject: [mm:for-test 6/7] mm/userfaultfd.c:648:29: warning: variable
+ 'dst_ptep' is uninitialized when used here
+Message-ID: <20261213214650.Rkq3PdLG-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,199 +80,86 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
 
-tree:   https://github.com/jimc/linux.git dyndbg-maple-clean
-head:   c294f8ff57a11396c71c89929cb3093420d938aa
-commit: 0a0a623e99bb925d4a19c07025d93f0e7167882a [54/57] dyndbg: Save _ddebug_site fields into a maple-tree
-config: parisc-randconfig-2000-20261213 (https://download.01.org/0day-ci/archive/20261213/20261213212650.0FACXJmW-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213212650.0FACXJmW-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/mm/linux.git for-test
+head:   68784161be9b7c5c6e1be441163f41ef137c9477
+commit: 5c0e1e8a9b6bdb94774c81baffc50e64a4ebc1f2 [6/7] Merge https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-new into for-test
+config: powerpc-randconfig-2200-20261213 (https://download.01.org/0day-ci/archive/20261213/20261213214650.Rkq3PdLG-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 2026b46b7de9262c76a75cc97c8daf3af7bc261e)
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213214650.Rkq3PdLG-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261213212650.0FACXJmW-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213214650.Rkq3PdLG-lkp@intel.com/
 
 All warnings (new ones prefixed by >>):
 
-         |                                             ^
-   include/linux/compiler_types.h:683:25: note: in definition of macro '__compiletime_assert'
-     683 |                         prefix ## suffix();                             \
-         |                         ^~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
-      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
-         |                                     ^~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:51:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
-      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
-         |         ^~~~~~~~~~~~~~~~
-   lib/dynamic_debug.c:120:9: note: in expansion of macro 'BUILD_BUG_ON'
-     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
-         |         ^~~~~~~~~~~~
-   In function 'ddebug_site_tag_key',
-       inlined from 'ddebug_store_tagged_range' at lib/dynamic_debug.c:1730:24,
-       inlined from 'ddebug_grow_tree.constprop' at lib/dynamic_debug.c:1800:4:
-   include/linux/compiler_types.h:702:45: error: call to '__compiletime_assert_767' declared with attribute error: BUILD_BUG_ON failed: sizeof(struct _ddebug) < 16
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |                                             ^
-   include/linux/compiler_types.h:683:25: note: in definition of macro '__compiletime_assert'
-     683 |                         prefix ## suffix();                             \
-         |                         ^~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
-      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
-         |                                     ^~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:51:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
-      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
-         |         ^~~~~~~~~~~~~~~~
-   lib/dynamic_debug.c:120:9: note: in expansion of macro 'BUILD_BUG_ON'
-     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
-         |         ^~~~~~~~~~~~
-   In function 'ddebug_site_tag_key',
-       inlined from 'ddebug_store_tagged_range' at lib/dynamic_debug.c:1730:24,
-       inlined from 'ddebug_grow_tree.constprop' at lib/dynamic_debug.c:1808:2:
-   include/linux/compiler_types.h:702:45: error: call to '__compiletime_assert_767' declared with attribute error: BUILD_BUG_ON failed: sizeof(struct _ddebug) < 16
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |                                             ^
-   include/linux/compiler_types.h:683:25: note: in definition of macro '__compiletime_assert'
-     683 |                         prefix ## suffix();                             \
-         |                         ^~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
-      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
-         |                                     ^~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:51:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
-      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
-         |         ^~~~~~~~~~~~~~~~
-   lib/dynamic_debug.c:120:9: note: in expansion of macro 'BUILD_BUG_ON'
-     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
-         |         ^~~~~~~~~~~~
-   In function 'ddebug_site_tag_key',
-       inlined from 'ddebug_resolve_site.constprop' at lib/dynamic_debug.c:313:11:
-   include/linux/compiler_types.h:702:45: error: call to '__compiletime_assert_767' declared with attribute error: BUILD_BUG_ON failed: sizeof(struct _ddebug) < 16
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |                                             ^
-   include/linux/compiler_types.h:683:25: note: in definition of macro '__compiletime_assert'
-     683 |                         prefix ## suffix();                             \
-         |                         ^~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
-      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
-         |                                     ^~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:51:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
-      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
-         |         ^~~~~~~~~~~~~~~~
-   lib/dynamic_debug.c:120:9: note: in expansion of macro 'BUILD_BUG_ON'
-     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
-         |         ^~~~~~~~~~~~
-   lib/dynamic_debug.c: In function 'ddebug_proc_show':
-   lib/dynamic_debug.c:1393:9: warning: '%s' directive argument is null [-Wformat-overflow=]
-    1393 |         seq_printf(m, "%s:%u [%s]%s =%s \"",
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    1394 |                    trim_prefix(filename), dp->lineno,
-         |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    1395 |                    iter->table->info.mod_name, function,
-         |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    1396 |                    ddebug_describe_flags(dp->flags, &flags));
-         |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   In file included from include/linux/bitmap.h:13,
-                    from include/linux/cpumask.h:11,
-                    from include/linux/smp.h:13,
-                    from include/linux/lockdep.h:14,
-                    from include/linux/mutex.h:17,
-                    from include/linux/kernfs.h:11,
-                    from include/linux/sysfs.h:16,
-                    from include/linux/kobject.h:20,
-                    from include/linux/module.h:22,
-                    from lib/dynamic_debug.c:17:
-   In function 'kbasename',
-       inlined from 'ddebug_match_desc' at lib/dynamic_debug.c:342:7:
->> include/linux/string.h:391:28: warning: argument 1 null where non-null expected [-Wnonnull]
-     391 |         const char *tail = strrchr(path, '/');
-         |                            ^~~~~~~~~~~~~~~~~~
-   lib/dynamic_debug.c: In function 'ddebug_match_desc':
-   include/linux/string.h:180:15: note: in a call to function 'strrchr' declared 'nonnull'
-     180 | extern char * strrchr(const char *,int);
-         |               ^~~~~~~
-   In file included from <command-line>:
-   In function 'ddebug_site_tag_key',
-       inlined from 'desc_filename' at lib/dynamic_debug.c:301:1,
-       inlined from 'ddebug_match_desc' at lib/dynamic_debug.c:332:3:
-   include/linux/compiler_types.h:702:45: error: call to '__compiletime_assert_767' declared with attribute error: BUILD_BUG_ON failed: sizeof(struct _ddebug) < 16
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |                                             ^
-   include/linux/compiler_types.h:683:25: note: in definition of macro '__compiletime_assert'
-     683 |                         prefix ## suffix();                             \
-         |                         ^~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
-      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
-         |                                     ^~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:51:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
-      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
-         |         ^~~~~~~~~~~~~~~~
-   lib/dynamic_debug.c:120:9: note: in expansion of macro 'BUILD_BUG_ON'
-     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
-         |         ^~~~~~~~~~~~
-   In function 'ddebug_site_tag_key',
-       inlined from 'desc_filename' at lib/dynamic_debug.c:301:1,
-       inlined from 'ddebug_change' at lib/dynamic_debug.c:452:4:
-   include/linux/compiler_types.h:702:45: error: call to '__compiletime_assert_767' declared with attribute error: BUILD_BUG_ON failed: sizeof(struct _ddebug) < 16
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |                                             ^
-   include/linux/compiler_types.h:683:25: note: in definition of macro '__compiletime_assert'
-     683 |                         prefix ## suffix();                             \
-         |                         ^~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
-      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
-         |                                     ^~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:51:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
-      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
-         |         ^~~~~~~~~~~~~~~~
-   lib/dynamic_debug.c:120:9: note: in expansion of macro 'BUILD_BUG_ON'
-     120 |         BUILD_BUG_ON(sizeof(struct _ddebug) < 16);
-         |         ^~~~~~~~~~~~
+>> mm/userfaultfd.c:648:29: warning: variable 'dst_ptep' is uninitialized when used here [-Wuninitialized]
+     648 |                 if (pte_is_uffd_wp_marker(dst_ptep))
+         |                                           ^~~~~~~~
+   mm/userfaultfd.c:627:36: note: initialize the variable 'dst_ptep' to silence this warning
+     627 |         pte_t _dst_pte, *dst_pte, dst_ptep;
+         |                                           ^
+         |                                            = 0
+   1 warning generated.
 
 
-vim +391 include/linux/string.h
+vim +/dst_ptep +648 mm/userfaultfd.c
 
-639b9e34f15e4b Akinobu Mita    2012-07-30  379  
-b18888ab256f05 Andy Shevchenko 2012-12-17  380  /**
-b18888ab256f05 Andy Shevchenko 2012-12-17  381   * kbasename - return the last part of a pathname.
-b18888ab256f05 Andy Shevchenko 2012-12-17  382   *
-b18888ab256f05 Andy Shevchenko 2012-12-17  383   * @path: path to extract the filename from.
-645b9ad2dc6b2d Kriish Sharma   2025-11-18  384   *
-645b9ad2dc6b2d Kriish Sharma   2025-11-18  385   * Returns:
-645b9ad2dc6b2d Kriish Sharma   2025-11-18  386   * Pointer to the filename portion inside @path. If no '/' exists,
-645b9ad2dc6b2d Kriish Sharma   2025-11-18  387   * returns @path unchanged.
-b18888ab256f05 Andy Shevchenko 2012-12-17  388   */
-b18888ab256f05 Andy Shevchenko 2012-12-17  389  static inline const char *kbasename(const char *path)
-b18888ab256f05 Andy Shevchenko 2012-12-17  390  {
-b18888ab256f05 Andy Shevchenko 2012-12-17 @391  	const char *tail = strrchr(path, '/');
-b18888ab256f05 Andy Shevchenko 2012-12-17  392  	return tail ? tail + 1 : path;
-b18888ab256f05 Andy Shevchenko 2012-12-17  393  }
-b18888ab256f05 Andy Shevchenko 2012-12-17  394  
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  621  
+db0062d2c0357e Mike Rapoport (Microsoft  2026-04-02  622) static int mfill_atomic_pte_zeropage(struct mfill_state *state)
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  623  {
+db0062d2c0357e Mike Rapoport (Microsoft  2026-04-02  624) 	struct vm_area_struct *dst_vma = state->vma;
+db0062d2c0357e Mike Rapoport (Microsoft  2026-04-02  625) 	unsigned long dst_addr = state->dst_addr;
+db0062d2c0357e Mike Rapoport (Microsoft  2026-04-02  626) 	pmd_t *dst_pmd = state->pmd;
+5f5e18b41a3bee Andrew Morton             2026-12-11  627  	pte_t _dst_pte, *dst_pte, dst_ptep;
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  628  	spinlock_t *ptl;
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  629  	int ret;
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  630  
+f74991b4e3836d Mike Rapoport (Microsoft  2026-04-02  631) 	if (mm_forbids_zeropage(dst_vma->vm_mm) ||
+f74991b4e3836d Mike Rapoport (Microsoft  2026-04-02  632) 	    (dst_vma->vm_flags & VM_SHARED))
+6a55175732f80e Tal Zussman               2026-11-17  633  		return mfill_atomic_pte_folio(state);
+90a7592da14951 David Hildenbrand         2024-04-11  634  
+9a1d0c738b45ea Mike Rapoport (Microsoft  2026-02-11  635) 	_dst_pte = pte_mkspecial(pfn_pte(zero_pfn(dst_addr),
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  636  					 dst_vma->vm_page_prot));
+3622d3cde30898 Hugh Dickins              2023-06-08  637  	ret = -EAGAIN;
+61c5004022f56c Axel Rasmussen            2023-03-14  638  	dst_pte = pte_offset_map_lock(dst_vma->vm_mm, dst_pmd, dst_addr, &ptl);
+3622d3cde30898 Hugh Dickins              2023-06-08  639  	if (!dst_pte)
+3622d3cde30898 Hugh Dickins              2023-06-08  640  		goto out;
+435cdb41a76fcf Axel Rasmussen            2023-07-07  641  	if (mfill_file_over_size(dst_vma, dst_addr)) {
+e2a50c1f64145a Andrea Arcangeli          2018-11-30  642  		ret = -EFAULT;
+e2a50c1f64145a Andrea Arcangeli          2018-11-30  643  		goto out_unlock;
+e2a50c1f64145a Andrea Arcangeli          2018-11-30  644  	}
+e2a50c1f64145a Andrea Arcangeli          2018-11-30  645  	ret = -EEXIST;
+5f5e18b41a3bee Andrew Morton             2026-12-11  646  	/* A uffd-wp marker holds no data, only the protection: keep that */
+5f5e18b41a3bee Andrew Morton             2026-12-11  647  	if (unlikely(!pte_none(dst_ptep))) {
+5f5e18b41a3bee Andrew Morton             2026-12-11 @648  		if (pte_is_uffd_wp_marker(dst_ptep))
+5f5e18b41a3bee Andrew Morton             2026-12-11  649  			_dst_pte = pte_mkuffd(_dst_pte);
+5f5e18b41a3bee Andrew Morton             2026-12-11  650  		else
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  651  			goto out_unlock;
+5f5e18b41a3bee Andrew Morton             2026-12-11  652  	}
+d145571ba0780b David Hildenbrand (Arm    2026-12-04  653) 	if (!vma_may_populate_pgtable(dst_vma)) {
+d145571ba0780b David Hildenbrand (Arm    2026-12-04  654) 		ret = -EFAULT;
+d145571ba0780b David Hildenbrand (Arm    2026-12-04  655) 		goto out_unlock;
+d145571ba0780b David Hildenbrand (Arm    2026-12-04  656) 	}
+61c5004022f56c Axel Rasmussen            2023-03-14  657  	set_pte_at(dst_vma->vm_mm, dst_addr, dst_pte, _dst_pte);
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  658  	/* No need to invalidate - it was non-present before */
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  659  	update_mmu_cache(dst_vma, dst_addr, dst_pte);
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  660  	ret = 0;
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  661  out_unlock:
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  662  	pte_unmap_unlock(dst_pte, ptl);
+3622d3cde30898 Hugh Dickins              2023-06-08  663  out:
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  664  	return ret;
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  665  }
+c1a4de99fada21 Andrea Arcangeli          2015-09-04  666  
 
-:::::: The code at line 391 was first introduced by commit
-:::::: b18888ab256f05626193be955a7a03f01d676f8c string: introduce helper to get base file name from given path
+:::::: The code at line 648 was first introduced by commit
+:::::: 5f5e18b41a3bee559522cfd09212a05fbe303941 userfaultfd: let UFFDIO_ZEROPAGE fill a uffd-wp marker
 
-:::::: TO: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-:::::: CC: Linus Torvalds <torvalds@linux-foundation.org>
+:::::: TO: Andrew Morton <akpm@linux-foundation.org>
+:::::: CC: Andrew Morton <akpm@linux-foundation.org>
 
 -- 
 0-DAY CI Kernel Test Service
