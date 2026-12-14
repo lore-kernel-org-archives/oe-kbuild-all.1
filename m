@@ -1,78 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281415;
-	b=2+Yl3Rj9al+kA/JZvLokRMMVmtpJ2dldrZq1S+1AtNue7SyrENpNbdN58drV+U6oS2Wn
-	 jgdznvxhyfLZiHdfHVm05BExSagQ18C4XdixzigRNUOqtvYKWJ/p/1OmJl/TElBWW3Lvt
-	 l+dxHCOVYsXB3aRNbe6RkkpS+tvxJMMHy9I8Vv+FTYbTYhOkt5OyryMAvb9EJIFiFpJfk
-	 0mp8mUsaJ/dN4snfEb/1Uc+irGaAKZd5LnYDlnO6tpVNqz/sWKdv3Q1ueo5dhc5ZASe+d
-	 Xh2dIVZM/+0CVsI9jXC+ZaA9CFxTVfNOHJOFBR+s+87d23Gs9zwT7dV4AOft39h6oYg==
+	t=1797281882;
+	b=h0fEtI4Cq7Ou8aGoB23So9/XZKlRPImVgiyOku7aYMwJWN3kvmE8DG3xuq6HxUdsdR3s
+	 KPqzgGHBX/1SXbZctsrkNUMP39PjvYo25BqYtPo8u+bwokMv5gQS11Q6ID+o+CGe4j8KL
+	 lPD4IPNsJlURgohkdIQ0/7BAtYZsvl08+xJ3w9BCaQY6DVt1sg6hUu8TJKFJWSLtflSL8
+	 AUZUCr0z7GFxPzqF7MxB9Ut5GP9eoHzuow37eznECnXMMAVftMMMQR2v8/iEXAejLtB1M
+	 Hj4JOU9J7coEHeVyAJtcM9uJthK+HHFAHxKZD3l4cHbmespYz2dqvBADHx4SFxjOO0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281882;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=pFjWB+Z2/TyaYP66aEGCCWU7mAwR4lyXTi7UYGoOznc=;
-	b=MLcwpykMn5j50n5uzgaBfSj5/8/Z/uw50y4kniJje5d8uRJPzSIh/UT1r3bsVOyA7rLP
-	 FI8uyOiDgSBHBLMl5ALjnOPQoy06R0YrdXm9xebgdSb037yxXrdWrdWawIDQOT3rJExDb
-	 wVfgFHMXZzDPIS7ZZtDKzfGS0EAONII+AkhND0+uCR/O2A0uwKqZhMPASP4buLyRazprp
-	 DhGDhsejdjeH9uc6wSiu//oRfVyURLyhTZv2vkhwBXbScbDgtq7pyENM7WNdQmSDvrEYW
-	 Io1lYpQXciMj0y41wlBm8qgZa6qAbRB0FJwOAQL+bVc7sxV++KvSx1g43pZXlWxhnXA==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cyOgova5lXx5ZjVRHCzlUIoxIzoe7SZKzoxO2o8bnOg=;
+	b=EatKJ6dr3E2JcaAm3OOofXHAB0xd8Zxb14/Oh7DkBvoIBeAG8LxrKbL6O2dWIu5odzc8
+	 QJWiX4lNHawqIA672Zo4eLdu9mGpmgOuq5UL51eKwKV6wKNNWc3zMwyEaXJNGy2nHrKj2
+	 QQxz1XFnv3n8oxTFA1X/UCn/ukiwsx35bdfEM9PFZeigteNLrGKPcUXi2IFDq7Y5a94Jy
+	 /bD6Zjmq1vhaEQ+ZLTI5/WsArndxo8Ni0BVCMwI+Pqadnky2dNuqxQ6ScLzPXXcaCXk4+
+	 WiUuDcD4OP9oQcAD9W62Jn9uZ0R7InEASkzhh7SV9GKg7oirz4m7gobY3jrfZEVOFhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fm3W3iDo;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ErVhoSk7;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5444606A32C
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 14 Dec 2026 20:50:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5444606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E47606A336;
+	Mon, 14 Dec 2026 20:58:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7E47606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fm3W3iDo
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ErVhoSk7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797281415; x=1828817415;
-  h=date:from:to:cc:subject:message-id;
-  bh=pFjWB+Z2/TyaYP66aEGCCWU7mAwR4lyXTi7UYGoOznc=;
-  b=Fm3W3iDot4EUWvexwGdNxXFyaT/pqLctkkWGshb5DAOnX/IQJtXU1sZE
-   kt9J92yr9i9Vsza9mOaacUwX+d8wNfA9EeA2grBDx6xdnev3u1UmNdaUK
-   wx2dq8eyMA0O9zTBnfyBh+B6Qe93qjka8f5f1NJJ1kWyMbAW9ke67B0or
-   3BJY9cGPqUoKEFIXJAbPpEbxM8axRgU1e5FjNv2RbHiZGTMhdW5poeyIs
-   LHUW0FPS0xKVOzUkNRHRkQ2pKGgFQVs6jVkW0igQDGmIKDIJllLZ2q03Z
-   Tn2FbPQQLAvSUPMnXigYlHTUEgU9Z4F9E20siBRj1HoznjAC64eBz8yoV
-   g==;
-X-CSE-ConnectionGUID: LUR01SsbRt2dQ95ri6HGzQ==
-X-CSE-MsgGUID: vao3JvgWSPapVUcFXxFgPg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6195701"
+  t=1797281882; x=1828817882;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cyOgova5lXx5ZjVRHCzlUIoxIzoe7SZKzoxO2o8bnOg=;
+  b=ErVhoSk7Uen+/qAyxbEqO3qgziWkFkAVntrxlUkNj5ube3znBtHxpU4H
+   5q+kmOnNb+01hlSEJ90wc0CYVCOz4YSdQ3MkbSsJdY6s1SpqlDEdD6wzG
+   KIo7QF8nesX2fF/6Wl+s2p2APpV8xdfy3rjAzQkxFZp9AYbHas4/T6TOm
+   vdZgNlJ0Bj3H6KLxW/xFFhxlg0gE/OzO+xnE1qmrZ8ylH4YQAPn+vTbsT
+   eFRQeZHRAEWuK/1warGDCUDk19YMLzKpbfXj5cGPbJIxvaESd1xsTY6Gz
+   3Gdh3uzeFEWrIQQ8jGpTremtc0bxmP9pN9GRQ+2+G01ClRWoko/gweVMk
+   Q==;
+X-CSE-ConnectionGUID: Hq47k7DOS1KjfnTHQoFnQQ==
+X-CSE-MsgGUID: EY3JNhGbQzCGH1vX0BzOsg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6315999"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6195701"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:50:14 -0800
-X-CSE-ConnectionGUID: J7iyf8jSS0KR6XZg+pnG5Q==
-X-CSE-MsgGUID: P+xB5yQhSE6EiBUmXq1mSg==
+   d="scan'208";a="6315999"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:58:01 -0800
+X-CSE-ConnectionGUID: MeqZSMGsQamOI5SQCFkd2A==
+X-CSE-MsgGUID: a2iNTKtCQzWo55wRWDeMPA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16538584"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 14 Dec 2026 12:50:13 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+   d="scan'208";a="16677621"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa003.jf.intel.com with ESMTP; 14 Dec 2026 12:57:59 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdCzp-000000002xN-1IG3;
-	Mon, 14 Dec 2026 20:50:09 +0000
-Date: Mon, 14 Dec 2026 21:49:11 +0100
+	id 1xdD7M-00000000HhD-1KLu;
+	Mon, 14 Dec 2026 20:57:56 +0000
+Date: Tue, 15 Dec 2026 04:56:57 +0800
 From: kernel test robot <lkp@intel.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
- Christian Brauner <christianvanbrauner@gmail.com>
-Subject: [brauner-vfs:work.lockdep.nofault 9/10]
- lib/locking-selftest.c:2657:2: error: implicit declaration of function
- 'lockdep_reset_lock'; did you mean 'lockdep_repin_lock'?
-Message-ID: <20261214213921.pxINDfJe-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Kamal Dasu <kamal.dasu@broadcom.com>, linux-mmc@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Kamal Dasu <kamal.dasu@broadcom.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 4/4] mmc: core: Add MMC pstore backend driver
+Message-ID: <20261215044902.1rOSFBhY-lkp@intel.com>
+References: <fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu@broadcom.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -81,56 +87,38 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu@broadcom.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git work.lockdep.nofault
-head:   0afa9c6b41c394eac84eb1211bf48fa8468d37c9
-commit: dfec591cf830727b93acfba29317ee3d03ba4bc7 [9/10] lockdep/selftests: test the page fault wait type
-config: nios2-randconfig-2200-20261214 (https://download.01.org/0day-ci/archive/20261214/20261214213921.pxINDfJe-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 8.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214213921.pxINDfJe-lkp@intel.com/reproduce)
+Hi Kamal,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc7 next-20261211]
+[cannot apply to ulf-hansson-mmc-mirror/next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Kamal-Dasu/mmc-core-Add-panic-context-host-operations-for-pstore-backends/20261210-180454
+base:   linus/master
+patch link:    https://lore.kernel.org/r/fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu%40broadcom.com
+patch subject: [PATCH v6 4/4] mmc: core: Add MMC pstore backend driver
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215044902.1rOSFBhY-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215044902.1rOSFBhY-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261214213921.pxINDfJe-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215044902.1rOSFBhY-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
-   lib/locking-selftest.c: In function 'nofault_locks_init':
->> lib/locking-selftest.c:2657:2: error: implicit declaration of function 'lockdep_reset_lock'; did you mean 'lockdep_repin_lock'? [-Werror=implicit-function-declaration]
-     lockdep_reset_lock(&nofault_mutex.dep_map);
-     ^~~~~~~~~~~~~~~~~~
-     lockdep_repin_lock
->> lib/locking-selftest.c:2657:35: error: 'struct mutex' has no member named 'dep_map'
-     lockdep_reset_lock(&nofault_mutex.dep_map);
-                                      ^
-   lib/locking-selftest.c:2658:33: error: 'struct mutex' has no member named 'dep_map'
-     lockdep_reset_lock(&plain_mutex.dep_map);
-                                    ^
->> lib/locking-selftest.c:2659:33: error: 'struct rw_semaphore' has no member named 'dep_map'
-     lockdep_reset_lock(&fault_rwsem.dep_map);
-                                    ^
-   cc1: some warnings being treated as errors
-
-
-vim +2657 lib/locking-selftest.c
-
-  2653	
-  2654	static void nofault_locks_init(void)
-  2655	{
-  2656		/* Forget what earlier tests taught lockdep about these classes. */
-> 2657		lockdep_reset_lock(&nofault_mutex.dep_map);
-  2658		lockdep_reset_lock(&plain_mutex.dep_map);
-> 2659		lockdep_reset_lock(&fault_rwsem.dep_map);
-  2660	
-  2661		mutex_init(&nofault_mutex);
-  2662		lockdep_set_nofault(&nofault_mutex);
-  2663		mutex_init(&plain_mutex);
-  2664		init_rwsem(&fault_rwsem);
-  2665		lockdep_set_wait_type(&fault_rwsem, LD_WAIT_FAULT);
-  2666	}
-  2667	
+>> ERROR: modpost: drivers/mmc/core/mmcpstore.ko: symbol '__hexagon_moddi3' undefined!
 
 -- 
 0-DAY CI Kernel Test Service
