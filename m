@@ -1,94 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797219797;
-	b=zZZcS80W9HFR8ycqQh+o7jUiPG+sv2lcXx+UvwL8Ony9o105BtHdK9eVUyYVoN4kai/7
-	 QI7E83Erwd073bV5uJ8RKStjjrvx4RNWSAkAt2BhRr8FTXeKFKd0XLzzoVNrDwpszZ4Ct
-	 EAd3hXiDd8kv9Z91tonJ40Rik0yFDzYHErsbikLoC1cWjcd+8b9a12ScJhI58EKvfjpMC
-	 se1C/QRNMFBZ1zvFoPE+EDaIVPtgTJuSoU4GFGcUwst0UlegUMQ9kBdxLATHTSZHUNNFd
-	 PcBzCQ0WQqIIAZHQq2T7tnlnHJG70oI9wguaRzQjC9B5rttAkk5eByFn9GFmaAIH7ng==
+	t=1797223258;
+	b=q6e2QTafMLZ0dZjhhBLegf/eeCzI5oXrFyF9Z8vm1yGEGN5lVWnc1N7Rw+MDXOg4f6y4
+	 VY8pUyL3ISElmu7SNDhCitPU+Ynji89NJDK3P+xi05o1Lb4zjUgH9hpoPaJfwLppaWdYh
+	 JiV+idOs6nD8YdDMBXsywXMz+VKGG3rfclE7y9ykbAaAn2lPixwgrtGiduKzeeUNfES6K
+	 9JLyzf4e4DzsoDj/Gy234NVJ/Kq1wkOOQ5vQ8pmbzbmhKEmgZduyeZRGfMZ66gpf/I7yK
+	 wmfFsu2p5IfXXc0ykc8B+dekmZtIBIOMCrOjwAWC1ayscMPNEbD4NJzspXqd1rtFptA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797219797;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=cy//C7BHG8TQTNU71RxNYRGPMHSbl8PNXuL4KcqW7IY=;
-	b=kk74w1jxB27iQSD1sKdZxQOh/cU0DABWH570sq8weOEcnkT0wvOjrxk6oORPkffD4BTH
-	 BRT77N1XGRviwjz6qAmPvXwldJMcmFUm3PszVhwPTtf4WZfzwG5IHWMk8rpkruuhU0//Y
-	 d3W1tZ1tnUNVTPynrSVpS5FGtO1z6ePBhzLjOKue0JRElG9SyT6bUfNczGVba5RQavZSV
-	 3AIE/mNHjsXsLXSjPiyq+HHYbqUhajt6y7TJInFH88wG6oAEKxkLE28BOyd1oJLKv6L16
-	 xpF9z2uqb6RLNpBSxvLSrCv5HW6mduN2xkHgge3oukzBeH5ORbR4rGp6h0QUHTnrSCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797223258;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=QdWGIt5KiC7dlKj8/2JFgormHqKvd1sK2NZlOWDNwOo=;
+	b=jUjDDRHeBzcCClstiFNFiKm8ydgR0df7nLYvR32KIA6zxYk5ZG5dFDk9ZqxGY3k+DelC
+	 jgTlSomF6TS4+QYeDq/+KNXb20RpUtSN9GVFQ/2mua8JFObvOX+mTvgyb8Mt19WCL8TuQ
+	 5iy151tH3CjkOYxE/B5750TDNdU9EcnAGxX+EVSvJunmF6/PitAiMs0h6uF/fpUVPJ9YG
+	 L97GDMOjzXlLXc1q4CKo3PTRwMQVqVj1r1eivnTBAGdrJP49Vu2gNnZ7gad9uQrmCR4yE
+	 GwMWwHIn1T3AQA+PNTaIoM7Y8ICEemkpyNhfVQrPc65XEUhKxRefPJOMzuNxx9wp0KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iixJzf2n;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="NC/NIpXv";
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31D3606A327
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 14 Dec 2026 03:43:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B31D3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E78FB606A329;
+	Mon, 14 Dec 2026 04:40:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E78FB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iixJzf2n
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f1d18fbb98so21433795ad.3
-        for <oe-kbuild-all@lists.linux.dev>; Sun, 13 Dec 2026 19:43:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NC/NIpXv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797219796; x=1797824596; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cy//C7BHG8TQTNU71RxNYRGPMHSbl8PNXuL4KcqW7IY=;
-        b=iixJzf2nOE0X0oth8p+VJTyFs/bBbvUp5FafCK0l+kwOsfw0jQnSMqvYdP297xwvIS
-         q2N8CQTEK4isxd1VsQ9ptIwuCSf+faSwKqLI4zV5HUR8qhw+OI0FFINCSPfz3ad5mX+F
-         TssES1TOFdDAE3Vk719aSyKFR7mqUyZeOxFq5EJR85qXGH5ClKiA5QW9+CVj1jwWJ2T/
-         HTjn07jO92mVcAoWc0Rf8r/l2n5mlkN39lPioDWMUrE+Bh61RpMwQ2MAQjIOPqItHyKy
-         zIrI8aUwpBhICkAgrxpiNV3ntYe+NKfxPe7UIT3NMdpIIFjpm0bdse2XXhQZXQTLhaKW
-         vHGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797219796; x=1797824596;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cy//C7BHG8TQTNU71RxNYRGPMHSbl8PNXuL4KcqW7IY=;
-        b=bx6MIHOFEORGYTXaaRbgBgxQGGgothplkHDZRbg8vGHCbPOYJG2psfRXJF30pmzRiu
-         C/5QZA0LM8S5Ca7F4naRaahGz1m+w2yeLt3gLOWnXDfMmpkbmzwAwgfFAh5xsscHm2Ja
-         8npJfRkfQZnER7NqGzROQmuysmYvpOT1SdGqem/Rpj1XlZsrmvPvpzui8L+67YL0quIm
-         xevd7iBOp3m7Yrb8RwobI8hQUtsqCifS/h6GeIUd2ixl9QQ+5Z6pPGz3vvEH+3VbtzBD
-         LWh/ZkKbp783V/e6amyX/zdQKUmNnTwnjCe4N1oo5Y7/zkwf7xphDgNpEmyXQfBskuwJ
-         1Nxw==
-X-Forwarded-Encrypted: i=1; AL+hErHjB+rgjxvaVMW2W3y88cnrxQdW6ofW+DeBIcgbwR2Bu1uCBNidZCaBbjLy3xCiU8a1aYOKF9IyvAags8Sp@lists.linux.dev
-X-Gm-Message-State: AB4q+uHoX9CLFiFncTK5ngdyX99+U0qZsFiwcA2O8J9WMaGkVNdrAw+6
-	iDabN9ehCPRYiUMkOgFtzjqaYoQGkl1dWrnDQENqsJugiNeXgsWP00Z3
-X-Gm-Gg: AZFdTZdRAR7lmGPVZxt3AZ+RmiLMeW74xwn3YKjDEZwD8F6BaNKvdocCzR5hFbhKH4B
-	xEBfaByVx8L3EfmIBEMndsPiL3IpmWm/0qmWaXDZIfjiILYgBY51FVhGbUjTczrIOVxoj8emTua
-	EnZunUMfqyIJ2ObtZZAhrfrwOdg3NJWEahvBbf4oRDQGa4Y6raxppcSIELjyj1OYZdTwx9r3lTt
-	7TccIeN3pz3mkoR03HywSIJqyoqqGy7UklTzEtfcpzP42iGLH1WcOXP8QzNmlCLPkDzd3TJdwmj
-	P1F3qWnNUk6jUDJ/iIP4w1OhFGGpnuAcnCupyprGrOB5mBMFaBg4e8+GrzC1UzDzHBi+KdizcRB
-	aGf8bTyRZ52X/SLG3APqFORUDLWV1rlwDGTR6dTYuyxr5rPvUDzEUFa01hMkoeup0ZoTmEYEP4W
-	NdY1Mtw8xJy/tqdz0QSnVP9/5kgDh+v8oV4ZrLN4GyyyKTMPYYWZhGcr9/cXZ1k2kpe8it5pLC4
-	3s4k8q+2d3X6ZKKRBptRQ8LMfGtQUKdNWHemFwlR9xrNYPIKm9ojW4ejEEpku+dexSCuhJ+M4r4
-	sS6ldzNeyaJjsZ0jjEyVcgUUcObJCJV/LYMsDAIVrlGm6nYuanLg3AXE8tQbaE7dtA==
-X-Received: by 2002:a17:903:18a:b0:2ed:118e:7fa3 with SMTP id d9443c01a7336-2f4a92d7b88mr40666755ad.39.1797219795928;
-        Sun, 13 Dec 2026 19:43:15 -0800 (PST)
-Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30788c3sm28333615ad.16.2026.12.13.19.43.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 19:43:15 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:43:09 +0800
-From: Vernon Yang <vernon2gm@gmail.com>
-To: kernel test robot <lkp@intel.com>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
-	oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Linux Memory Management List <linux-mm@kvack.org>
-Subject: Re: mm/khugepaged.c:735:52: sparse: sparse: cast truncates bits from
- constant value (80000000000000 becomes 0)
-Message-ID: <1dfdbf43-2081-4b55-baba-644c39c89e7d@gmail.com>
-References: <20261213110650.vnxiuV7u-lkp@intel.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797223257; x=1828759257;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=QdWGIt5KiC7dlKj8/2JFgormHqKvd1sK2NZlOWDNwOo=;
+  b=NC/NIpXvrMj4ef/mhvnMf06ouAWatabiwqcld2cWk5zAiczqzhH6URIy
+   tuV4VbyHAL75oSvfxe0vStjlji0WSCIXexqgkC05+2uSIziGy6N9OEDVa
+   bzdzkXNnL9PXQUFT73U+1FGqWlW9qOZBLLkTkwxBGHb1mSQniFS1MMZQF
+   ICpTZGbCVRyT2pvvGH6XFJ6T/xfdZh5WzwmaDG/eO9oXAc2jHessgtHoJ
+   Ynhq41swdoYJEY/U6i1wnD0szgOmGJdvFW/OfykA7nONWPP9Xr+OUkraj
+   DAAtkeyLTG6tVd4vDC9hOnkd7zzfCIH0z6VvJc975M0c4deC9mZkSEg1/
+   w==;
+X-CSE-ConnectionGUID: hFCdnMliSlqb6Ufjd3OE7g==
+X-CSE-MsgGUID: knyUejDYR++yrbyB2S3yuQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6149111"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6149111"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 20:40:56 -0800
+X-CSE-ConnectionGUID: IJvSZt9KRsKJITqy53idhw==
+X-CSE-MsgGUID: dghu0cKBRrqgLM8tSO0Z2g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16668436"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa007.fm.intel.com with ESMTP; 13 Dec 2026 20:40:52 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xcxrk-00000000G0d-3qxp;
+	Mon, 14 Dec 2026 04:40:48 +0000
+Date: Mon, 14 Dec 2026 12:40:44 +0800
+From: kernel test robot <lkp@intel.com>
+To: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>,
+	Yong Wu <yong.wu@mediatek.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	phone-devel@vger.kernel.org,
+	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Subject: Re: [PATCH 4/4] iommu/mediatek: Add MT6983 support
+Message-ID: <20261214123133.gn4E7eZ1-lkp@intel.com>
+References: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -100,47 +94,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213110650.vnxiuV7u-lkp@intel.com>
+In-Reply-To: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
 
-On Sun, Dec 13, 2026 at 11:07:57AM +0100, kernel test robot wrote:
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-> head:   09a36f3815fa2b8b490d085bd52abe1817fe9b25
-> commit: 9ee6e52616a3231a34236220fb901675fda40291 mm: move drivers/char/mem.c to mm/char-mem.c
-> date:   9 weeks ago
-> config: arm-randconfig-r2304-20261213 (https://download.01.org/0day-ci/archive/20261213/20261213110650.vnxiuV7u-lkp@intel.com/config)
-> compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-> sparse: v0.6.5-rc1-360-g56b9aef7
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213110650.vnxiuV7u-lkp@intel.com/reproduce)
->
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Fixes: 9ee6e52616a3 ("mm: move drivers/char/mem.c to mm/char-mem.c")
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261213110650.vnxiuV7u-lkp@intel.com/
->
-> sparse warnings: (new ones prefixed by >>)
-> >> mm/khugepaged.c:735:52: sparse: sparse: cast truncates bits from constant value (80000000000000 becomes 0)
->    mm/khugepaged.c:1738:52: sparse: sparse: cast truncates bits from constant value (80000000000000 becomes 0)
->
-> vim +735 mm/khugepaged.c
->
-> [...]
->
-> :::::: The code at line 735 was first introduced by commit
-> :::::: 05620419776ab07f1d057bdca5be846f263df1fd mm: khugepaged: skip lazy-free folios
+Hi Venkat,
 
-I can stably reproduce this issue locally.
+kernel test robot noticed the following build warnings:
 
-It was introduced by commit f2950706871c ("ARM: 8108/1: mm: Introduce
-{pte,pmd}_isset and {pte,pmd}_isclear"); LKP points to 9ee6e52616a3 only
-because that commit modified mm/Makefile and triggered a full sparse
-scan of mm/, while 05620419776a just is the commit that first introduced
-pte_dirty() in mm/khugepaged.c.
+[auto build test WARNING on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
 
-I have submitted a fix patch to fix it, as follows:
+url:    https://github.com/intel-lab-lkp/linux/commits/Venkat-Yadlapati-via-B4-Relay/dt-bindings-memory-mediatek-smi-Add-MT6983/20261213-140409
+base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
+patch link:    https://lore.kernel.org/r/20261213-aries-iommu-v1-4-707362ad3b10%40yahoo.com
+patch subject: [PATCH 4/4] iommu/mediatek: Add MT6983 support
+config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214123133.gn4E7eZ1-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214123133.gn4E7eZ1-lkp@intel.com/reproduce)
 
-https://lore.kernel.org/linux-mm/20261214033359.1231222-1-vernon2gm@gmail.com/
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214123133.gn4E7eZ1-lkp@intel.com/
 
---
-Cheers,
-Vernon
+All warnings (new ones prefixed by >>):
+
+>> drivers/iommu/mtk_iommu.c:2073:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '4563402752' to '268435456' [-Woverflow]
+    2073 |         { .iova_base = 0x110000000ULL, .size = SZ_512M },
+         |                        ^~~~~~~~~~~~~~
+   drivers/iommu/mtk_iommu.c:2074:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '5100273664' to '805306368' [-Woverflow]
+    2074 |         { .iova_base = 0x130000000ULL, .size = SZ_512M },
+         |                        ^~~~~~~~~~~~~~
+   drivers/iommu/mtk_iommu.c:2075:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '5637144576' to '1342177280' [-Woverflow]
+    2075 |         { .iova_base = 0x150000000ULL, .size = SZ_256M },
+         |                        ^~~~~~~~~~~~~~
+   drivers/iommu/mtk_iommu.c:2076:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '5905580032' to '1610612736' [-Woverflow]
+    2076 |         { .iova_base = 0x160000000ULL, .size = SZ_256M },
+         |                        ^~~~~~~~~~~~~~
+
+
+vim +2073 drivers/iommu/mtk_iommu.c
+
+  2070	
+  2071	static const struct mtk_iommu_iova_region mt6983_mm_iova_regions[] = {
+  2072		{ .iova_base = 0, .size = MTK_IOMMU_IOVA_SZ_4G },
+> 2073		{ .iova_base = 0x110000000ULL, .size = SZ_512M },
+  2074		{ .iova_base = 0x130000000ULL, .size = SZ_512M },
+  2075		{ .iova_base = 0x150000000ULL, .size = SZ_256M },
+  2076		{ .iova_base = 0x160000000ULL, .size = SZ_256M },
+  2077		[MT6983_VDEC_REGION] = { .iova_base = 0x20000000, .size = 0x12c00000 },
+  2078	};
+  2079	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
