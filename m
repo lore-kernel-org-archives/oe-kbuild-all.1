@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249649;
-	b=DNjIqbugyYowSwyT6BYdcLZMiSVq4kcYIN6fwR/Xc8EXWMXWZRVzHR55mF0HtM//Wubu
-	 SqP2lFjgGMO6I3icFRKKwDiPtKYbDupyZQIaL14xxprz24K6e5GoTOQN0rsfcEq3+rNfM
-	 w8XWJs2mdDtnj6I+2+QIc4BPuz4eKDnG2Hl2PzLs6jyLnv8iQS+aTPhIvPXBxrDazB3xi
-	 zBxzm+393iltUxL3Aca0c9eNKAf/x5vVLWc9oEzidzsWMG2y6KSWA4T/HVIj3zAmJnZ8N
-	 WgIeG5bWeHueKA4wznsfJ381uktldEOGeAzp0XsABkwXw2rsTUdMJ2ghc77zletMNjw==
+	t=1797251839;
+	b=xMHI+37Tvj9o97Rm9jG+lcbsEB93wcG9aXmfJC7zCwC1GMCqntNpJE2+VJ4VcHO/ukXw
+	 F1EZw9mkZB0jDTSt7jSjiTQcZxcYAEl6bSsB6MyvCDRGzq26IFTSNG/c7TrSyyLM5r24y
+	 qgBZEZi142m3z7QrpFaIQnyrBrYppnl5b9lrJVhF6qCl+UQoEY2O4uNjaYCHvJdkoYS8H
+	 wv1Cbj9V1hIEnq3bBbQbVmTht4bjK2wFzOs+d2kHZoA4gcdJ480ND58aQw+UMTIWU6red
+	 sHZFDMsR+tMu65qsuqqXeJdJUfI8lO2MV2QCAhAT01l31ehP1jSKQzLnCQafxrYftzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249649;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9AO+L/LM7vmNGosJa5dkwGZixF4yZtwZrIQV7dGCGrY=;
-	b=iY6kdgjeJMinfksuuOvzV1UlYEOI+kJL7Ba4URcgp7gPXo6AA6mN6XkduZ5ocIEjdxNZ
-	 JI6pnrtID+R+iF38tOXk2X4iUJKG7CHeBOVs15OuCCOe6PiCOOFzmNp06PJ4ulB6yu1mI
-	 pg0Xiuhe8BQGRInzMVFuCw/D0P31ERJXoTlmE534sLfdTboYzTUJ3MI8wctXK00FVJKqD
-	 fTo74mnWR84szvAa/aiKNeEUA5q63DLg0oqPmbmn/qfvxHTXgC3qOqIjq0BHkH9O86NIz
-	 gcanYCGj6UI9Wk0ke2OWGwa5TxqnmEL8IR5acWSeOZTyIb7l6sondxJ25zWGNHQ8DHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251839;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=sfAULkzieFYdt3I55OjsHOoLwv3Yn1tiuKE9fadWbxg=;
+	b=Lwxyu88IG5gNDU9tsAEl7hzMRoLDM1vgUmgYbHuXKfNIIFvzOtQRoKo9pyiTUpSndkCS
+	 rJX/jpZY/Ka4YqkFlbI0GGpZ3goPhO2eUwBdEfuRgBEF5bsi8xv87kSJ442IceyO/xCmK
+	 7kVtGDYKmuDmqy5rQYk/q1TRvIHvFpiDnoiCQeoJMqfAxVgtHFDNgIoLYVfUf+c+dxoNq
+	 ru4jW9h1zsrOSOytiTQM/X/Sp1JrDcBJMwBET+xuqWGmQfGpJ2uYK0Agw6wCWP7fNpmQV
+	 UmAj4hvRcdAyw12YiCpXo+3jbhlqp36EdirUiz5wxYa1zS0E5qV5i7Ab14aV6uZ9avQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyLnGYmy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fe1vKu5+;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B0C8606A31D;
-	Mon, 14 Dec 2026 12:00:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A04606A32D
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 14 Dec 2026 12:37:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0A04606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyLnGYmy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C191F00936;
-	Mon, 14 Dec 2026 12:00:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797249649;
-	bh=9AO+L/LM7vmNGosJa5dkwGZixF4yZtwZrIQV7dGCGrY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OyLnGYmyILzujeds03vBQDmF9des/Xz5BlwVVGNV0B5cxmly4lhElJYz9TKnV2hvQ
-	 4CTioyaneq9veWQSg/sD13fOX4T1ZmF5JPMxnmle9BMZY8gjNmZ0oigV40Z/CvMuLu
-	 EiGYYFTem8t6c8+t/Pb39E6CnajnAkHxifH3H+22rBuIWjl9jBsoWQc0FEV8djjrWK
-	 tohIFkYIFEzMDIF4idXAlscwge2PaSv+NWBrPWMUMz42zK8/nQIo4eAhfPLoSxGGd9
-	 uDUedRw5wcwCe6N2pvWspq53gMKUjSlnFBAb2cftp5ucmxHpK7TfXX8r9jEYkq2Vk8
-	 dIjsvrYPEdEGw==
-Date: Mon, 14 Dec 2026 12:00:45 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: kernel test robot <lkp@intel.com>, oe-kbuild-all@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Linux Memory Management List <linux-mm@kvack.org>, 
-	mm-commits@vger.kernel.org, "Liam R. Howlett (Google)" <liam@infradead.org>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Subject: Re: [akpm-mm:mm-unstable 20/170] include/linux/mm.h:1047:2: error:
- too few arguments provided to function-like macro invocation
-Message-ID: <ax_ZTYsurypxpHOv@gremlin>
-References: <20261213001713.BWsSofH1-lkp@intel.com>
- <20261212160002.4473643405b8b7618ddac49e@linux-foundation.org>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fe1vKu5+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797251839; x=1828787839;
+  h=date:from:to:cc:subject:message-id;
+  bh=sfAULkzieFYdt3I55OjsHOoLwv3Yn1tiuKE9fadWbxg=;
+  b=Fe1vKu5+vAo80NCMnXClV4kcEJlN00c7SvlGFn9HKu9LnVAPVfHXJfIj
+   pdjDTTepLtbXDg6ofa+Cgo53mu++wIz7MBs40Hj5NJvBc1daAF3ifkuVU
+   iGOT6+zC69gCaqlAakpdMbpp1dIDXkk3VXpw/UL5Aiwt8cmcRKXJM6e9j
+   V7aObK0V/9Ccn5tqboeJvFW34AoC1DKUUrtIVELhNZzeWF7PesooTZZLI
+   /QSTV7C95mA0NuM5OmETSecgx7qHhiPXdSS/PI3XNP4p+OsNV3qr2n/XQ
+   OEUugQTsltEHjKwmyB0pkU8zD7ysUw7vcNNUon6p60biaWRLgV4XCP96+
+   A==;
+X-CSE-ConnectionGUID: Gxhzb+1BQhC3L9Oacm3amA==
+X-CSE-MsgGUID: koKGT82uQcCHv/5Vmjg0RQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6193986"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6193986"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 04:37:06 -0800
+X-CSE-ConnectionGUID: oeIxMOtLTp+88R7XUmW0Rw==
+X-CSE-MsgGUID: aXTspvi7T+umJDy7GFTN+g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="18352700"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa011.fm.intel.com with ESMTP; 14 Dec 2026 04:37:04 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xd5Ic-000000002sT-350Q;
+	Mon, 14 Dec 2026 12:37:02 +0000
+Date: Mon, 14 Dec 2026 13:37:01 +0100
+From: kernel test robot <lkp@intel.com>
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [srivatsabhat:prototype/cascaded-cpu-bring-up 20/30]
+ kernel/smpboot.c:223:41: error: call to undeclared function 'task_pid_nr';
+ ISO C99 and later do not support implicit function declarations
+Message-ID: <20261214133206.6178Cdk4-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -59,103 +80,66 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212160002.4473643405b8b7618ddac49e@linux-foundation.org>
 
-On Sat, Dec 12, 2026 at 04:00:02PM -0800, Andrew Morton wrote:
-> On Sun, 13 Dec 2026 00:21:32 +0100 kernel test robot <lkp@intel.com> wrote:
->
-> > tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
-> > head:   9598e09f9bf4e5985ec8d079b505fb1de7b47ef0
-> > commit: 0337db80fce487a8bfc2bc5fec807995ba3efbda [20/170] mm/vma: fix mk_vma_flags() failing to constant-fold
-> > config: mips-randconfig-r2309-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/config)
-> > compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-> > sparse: v0.6.5-rc1-360-g56b9aef7
-> > reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/reproduce)
-> >
-> > If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> > the same patch/commit), kindly add following tags
-> > | Reported-by: kernel test robot <lkp@intel.com>
-> > | Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
-> >
-> > All errors (new ones prefixed by >>):
-> >
-> >    In file included from arch/mips/txx9/generic/setup.c:39:
-> >    In file included from arch/mips/include/asm/txx9/pci.h:9:
-> >    In file included from include/linux/pci.h:2308:
-> >    In file included from arch/mips/include/asm/pci.h:9:
-> > >> include/linux/mm.h:1047:2: error: too few arguments provided to function-like macro invocation
-> >     1047 |         unrolled_full
-> >          |         ^
->
-> bah, mips already had an unroll[_full].
+tree:   https://github.com/srivatsabhat/linux.git prototype/cascaded-cpu-bring-up
+head:   ddf7af18ae4cda41c156df50f07dc6de202823cf
+commit: 1468a475089c960201ea60e6152ddb8b4c74391a [20/30] cpu/hotplug: trace the lifetime of boot-staged kthread requests
+config: powerpc-allyesconfig (https://download.01.org/0day-ci/archive/20261214/20261214133206.6178Cdk4-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 2026b46b7de9262c76a75cc97c8daf3af7bc261e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214133206.6178Cdk4-lkp@intel.com/reproduce)
 
-Ugh, damn!
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214133206.6178Cdk4-lkp@intel.com/
 
->
-> I'll slip this in immediately ahead of Lorenzo's collision-causing
-> 2-patch series "mm/vma: ensure VMA flag operations are
-> constant-folded".
->
->
-> From: Andrew Morton <akpm@linux-foundation.org>
-> Subject: mips: rename unroll() to avoid a Clang loop pragma collision
-> Date: Sat, 12 Dec 2026 15:52:40 -0800
->
-> The mm/vma constant-folding change uses unrolled_full in
-> include/linux/mm.h.  With Clang this expands to a pragma containing "clang
-> loop unroll(full)".  When a MIPS translation unit has included
-> asm/unroll.h, Clang interprets unroll(full) as an invocation of the MIPS
-> unroll(times, fn, ...) macro and rejects it for having too few arguments.
->
-> Give the MIPS cache-operation helper a MIPS-specific name.  It has only
-> one caller, in r4kcache.h.  This leaves the loop pragma in place and does
-> not change the generated cache-operation sequence.
->
-> Fixes: 0337db80fce4 ("mm/vma: fix mk_vma_flags() failing to constant-fold")
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+All errors (new ones prefixed by >>):
 
-Thanks, LGTM so:
+>> kernel/smpboot.c:223:41: error: call to undeclared function 'task_pid_nr'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     223 |         boot_kthread_mark(key, BKT_PARK_BEGIN, task_pid_nr(tsk), 0);
+         |                                                ^
+   1 error generated.
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
-> Cc: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Cc: Liam R. Howlett (Google) <liam@infradead.org>
-> Cc: Suren Baghdasaryan <surenb@google.com>
-> Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
->
->  arch/mips/include/asm/r4kcache.h |    2 +-
->  arch/mips/include/asm/unroll.h   |    2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
->
-> --- a/arch/mips/include/asm/r4kcache.h~mips-rename-unroll-to-avoid-clang-pragma-collision
-> +++ a/arch/mips/include/asm/r4kcache.h
-> @@ -194,7 +194,7 @@ static inline void invalidate_tcache_pag
->
->  #define cache_unroll(times, insn, op, addr, lsize) do {			\
->  	int i = 0;							\
-> -	unroll(times, _cache_op, insn, op, (addr) + (i++ * (lsize)));	\
-> +	mips_unroll(times, _cache_op, insn, op, (addr) + (i++ * (lsize)));	\
->  } while (0)
->
->  /* build blast_xxx, blast_xxx_page, blast_xxx_page_indexed */
-> --- a/arch/mips/include/asm/unroll.h~mips-rename-unroll-to-avoid-clang-pragma-collision
-> +++ a/arch/mips/include/asm/unroll.h
-> @@ -13,7 +13,7 @@
->   * compiling our string functions. -funroll-all-loops leads to massive code
->   * bloat, even if only applied to the string functions.
->   */
-> -#define unroll(times, fn, ...) do {				\
-> +#define mips_unroll(times, fn, ...) do {			\
->  	extern void bad_unroll(void)				\
->  		__compiletime_error("Unsupported unroll");	\
->  								\
-> _
->
+vim +/task_pid_nr +223 kernel/smpboot.c
 
---
-Cheers, Lorenzo
+   197	
+   198	static struct task_struct *
+   199	smpboot_alloc_thread(struct smp_hotplug_thread *ht, unsigned int cpu,
+   200			     const struct boot_kthread_key *key)
+   201	{
+   202		struct smpboot_thread_data *td;
+   203		struct task_struct *tsk;
+   204		int ret;
+   205	
+   206		td = kzalloc_node(sizeof(*td), GFP_KERNEL, cpu_to_node(cpu));
+   207		if (!td)
+   208			return ERR_PTR(-ENOMEM);
+   209		td->cpu = cpu;
+   210		td->ht = ht;
+   211	
+   212		tsk = boot_kthread_create_on_cpu(key, smpboot_thread_fn, td, cpu, ht->thread_comm);
+   213		if (IS_ERR(tsk)) {
+   214			kfree(td);
+   215			return tsk;
+   216		}
+   217		kthread_set_per_cpu(tsk, cpu);
+   218		/*
+   219		 * Park the thread so that it could start right on the CPU
+   220		 * when it is available.
+   221		 */
+   222		get_task_struct(tsk);
+ > 223		boot_kthread_mark(key, BKT_PARK_BEGIN, task_pid_nr(tsk), 0);
+   224		ret = kthread_park(tsk);
+   225		boot_kthread_mark(key, BKT_PARK_END, task_pid_nr(tsk), ret);
+   226		if (ret) {
+   227			smpboot_stop_unpublished(tsk);
+   228			return ERR_PTR(ret);
+   229		}
+   230		return tsk;
+   231	}
+   232	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
