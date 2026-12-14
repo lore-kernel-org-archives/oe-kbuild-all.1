@@ -1,88 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241085;
-	b=tNms/N2axDpMsmps2B3KPJgD/gPg5lfxp+a/Sd/VeMn/CcWY/SLZfBTrYYpAhwxaDALG
-	 atDdnUQdTx5qulDgx3sxMQB8A6rTMujDR9jhgphVN+74SzKO+OI5jl+Bd7e12NqnbF7bi
-	 qpTbqjIIcAXeIQQ2sNZwXVb4vtXRyRW5vp9CG3RujGid3gaZtoGZ63qGvYVVbm1n0YVv4
-	 QVpN2fjI0htGA3leNyB3A7Ht4X3/s+jzmV0Y8H8Jyb21pr/lKVz7XFHauIkeM9BdBtRo0
-	 emJc7lHPeZ5vfVH0yuKbxgZrE06qaxwRHKQrQQMMh3yPwK6Z+n4SkgxozocFkXUvCDw==
+	t=1797243681;
+	b=MZ72EkvEz2mGUBGrKLZlo5h5oqtpZe4cAup+FHyOGdn/HTL21GmxAKbXkYMg0BGUsp0a
+	 WIsb3X46e4blnFDOwZ98lACPyIIhzOGtgu1q2NGQ7MoPobLe8B7I4OpegoPO5z39dHieV
+	 ZW2zSh7bKnh4ECk8boODjdHyn1AGgQ86iQqYwcLS1sVB8SxcSvvhEmQkTSC6Q8sDh2Rxc
+	 BXFvBSqopH2XbNY1CO/0BO4DW8+PDDKL/NXY/h1z2o45nvc5IZQJPu5V9/KpJOHyQHlRF
+	 BcJ+XM7jmI7xkMuWwHbnrAmabf627GShoYsEp9NJLu3i1s1JPSmhzBV2WSqwTJp78mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243681;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=2QCL0lo2+BwNZKZmP5+ZWqw9ON5HuWgEcu059pyHe+A=;
-	b=eJbkVxe6LvRI+JlnZARaGPgc5vrAzt1yWm2+W5yprh6NR8QABcFtHeZ7oIvFF4FAACAc
-	 3ir6qqIy00daC3oTMytunOvPtSz7/IY7XclzdBeCJ7f72aAjEAqqyoT7MqT15O8cYc86C
-	 a3OU+/5gj9mUjkGawMaymxK6gaaj7CFPMrzEup7Ck1O+2g+uZazSu5Astwnd1T1Z8/PJV
-	 8TUAfLUvhaQ6z9AqfM0BMdn0eYGXerbBoY/eUktYSX+kNpEDMjufuBCpW2dP9PtB95JIJ
-	 bBUz9+kLr+ArR23bamdd9EK2aL7Bn9UkpKZCTnA8EAmDWh/KBu70UuKml72hKCbUfsA==
+	bh=OiNQ1LZyq0QVeoVZDbkM+BWcdK3NZ2TxOm9xeWmxVvs=;
+	b=5JUnr+tx5wbaA8AHgq5HlupCOJZL9X/Cpr4kVbNHEbTbRE3BeBkwPqESW24LAC5tbnRg
+	 CrrdWAl9wOy9O0Ebu66odtj2Ag4abz6FC7KtAxXQI4XwzIunZnVLeyWOH//Rx6kRkCqYJ
+	 cCKMb7E5W0b80yOEEQCoPaub5EQoPEhrh7U0tuvhQoc/8Bj/IAiKNuM4hVMuC2x1+q3d3
+	 HwWP/OSBDR0qgZmDZ7Yx0X0EreJ5AKklqOL2eq2V/MRg+uwGZEHHHY1Dz0JgQDQ2GQ/gs
+	 2xpvXd5X5KHI+FFdYMJ43rGuy4Wq2zhoigjB9UEnF3zKmsOvddVjZKblrbnONQjYCqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OkJGEy9U;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QE85CXqk;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52CA5606A32E;
-	Mon, 14 Dec 2026 09:38:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52CA5606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFE2606A327
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 14 Dec 2026 10:21:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BFE2606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OkJGEy9U
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QE85CXqk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797241086; x=1828777086;
+  t=1797243680; x=1828779680;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=2QCL0lo2+BwNZKZmP5+ZWqw9ON5HuWgEcu059pyHe+A=;
-  b=OkJGEy9UAN4AXWAkZMNpDQ0fr/NbRdPFLeryill+fnmkmJKNVTcIdqR6
-   o0wQP7tJlq9qj+Wxya+X2T/ua/mZVjnCs1aqpcOrqMDj2zSJIqBitOb0m
-   vvgDBqFdfHG9dD0+DuGwdZRdqIg03zyoqZuM5uXoNpt7SMcCizLNPHzOQ
-   pgO/MR/odgZR06nwu2amzQMXfcUgEblaqLvuzH3kyZbFLPVOga/67ox1v
-   yEEqxHyUteCeNouOcJI3ZTWjjQH9H34W2tFm5disnk0gu97fBmKUMHQGb
-   +bZ9N8VCJPLjGzeeJsjT2db0/HSp06yIBlm0URC9PV4pLnBwQWP4B25ze
-   Q==;
-X-CSE-ConnectionGUID: nFIzfFFXT/uGqD4P1WksFg==
-X-CSE-MsgGUID: CDBz4HzkRI2PGIE/KwHkFw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6179628"
+  bh=OiNQ1LZyq0QVeoVZDbkM+BWcdK3NZ2TxOm9xeWmxVvs=;
+  b=QE85CXqkOjHvCR261osgQ8X8nzfSBSZSZlRDGuaFljD+Ech++L21f8rG
+   0laR2pLHjxDQ1kvph4Z0DtKiARxhwK+F4NRFuhDMj7uVgbo1VWCklIRby
+   suJao/HxtARoDzrqvhfxgH0LIqJnqtssTr4t2V/xsL/QZNSnE+ByPtxgc
+   zFmueJtSIgxZjPWH8uqKVNnKw5ctLLZeI5VpOXIEpvfk7k4ycCm1FOpSf
+   bsfO9k9a3i+JqtoIe92jlpVECO35L9rNzJNnCEWwr6ZhVgSbPcN4n54Gq
+   NEZvlkmMxREFfqZx2L5uCuNZiB8r4rlw5IXOrXAmwABqzt5iG8YALdGjh
+   w==;
+X-CSE-ConnectionGUID: ggMd1pNpR+SDRvbLa/Z2vw==
+X-CSE-MsgGUID: tLSDMa9XQIC54eykB8pVwA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6330916"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6179628"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 01:37:18 -0800
-X-CSE-ConnectionGUID: 68JYQBBmQ9OkCkW/AVnijA==
-X-CSE-MsgGUID: 9rou/oDvRAaBrUiEc48y1w==
+   d="scan'208";a="6330916"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:21:20 -0800
+X-CSE-ConnectionGUID: IEtSsVZNRZ+C6Wr0rnAtVA==
+X-CSE-MsgGUID: DV8C40I2SX27sVjIVXjkbg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16502378"
+   d="scan'208";a="18313219"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 14 Dec 2026 01:37:13 -0800
+  by fmviesa011.fm.intel.com with ESMTP; 14 Dec 2026 02:21:16 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xd2UY-00000000GRH-2GOj;
-	Mon, 14 Dec 2026 09:37:10 +0000
-Date: Mon, 14 Dec 2026 17:36:58 +0800
+	id 1xd3BB-00000000GWb-0G0s;
+	Mon, 14 Dec 2026 10:21:13 +0000
+Date: Mon, 14 Dec 2026 18:20:41 +0800
 From: kernel test robot <lkp@intel.com>
-To: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>,
-	Yong Wu <yong.wu@mediatek.com>,
+To: Tristram.Ha@microchip.com, Woojung Huh <woojung.huh@microchip.com>,
+	Dipinder Chhabra <dipinder_chhabra@dell.com>,
+	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev, Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk@kernel.org>,
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	iommu@lists.linux.dev, phone-devel@vger.kernel.org,
-	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Subject: Re: [PATCH 4/4] iommu/mediatek: Add MT6983 support
-Message-ID: <20261214172627.OJICuau0-lkp@intel.com>
-References: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Tristram Ha <tristram.ha@microchip.com>
+Subject: Re: [PATCH net-next 05/11] net: dsa: microchip: update IBA driver to
+ handle enabling tail tagging
+Message-ID: <20261214180714.XpJSYSsG-lkp@intel.com>
+References: <20261211024928.12686-6-Tristram.Ha@microchip.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -94,56 +92,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
+In-Reply-To: <20261211024928.12686-6-Tristram.Ha@microchip.com>
 
-Hi Venkat,
+Hi,
 
 kernel test robot noticed the following build warnings:
 
-[auto build test WARNING on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
+[auto build test WARNING on net-next/main]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Venkat-Yadlapati-via-B4-Relay/dt-bindings-memory-mediatek-smi-Add-MT6983/20261213-140409
-base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
-patch link:    https://lore.kernel.org/r/20261213-aries-iommu-v1-4-707362ad3b10%40yahoo.com
-patch subject: [PATCH 4/4] iommu/mediatek: Add MT6983 support
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214172627.OJICuau0-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214172627.OJICuau0-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Tristram-Ha-microchip-com/dt-bindings-net-dsa-add-Microchip-KSZ-IBA-transport/20261210-184918
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261211024928.12686-6-Tristram.Ha%40microchip.com
+patch subject: [PATCH net-next 05/11] net: dsa: microchip: update IBA driver to handle enabling tail tagging
+config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214180714.XpJSYSsG-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214180714.XpJSYSsG-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261214172627.OJICuau0-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214180714.XpJSYSsG-lkp@intel.com/
 
 All warnings (new ones prefixed by >>):
 
->> drivers/iommu/mtk_iommu.c:2076:17: warning: implicit conversion from 'unsigned long long' to 'dma_addr_t' (aka 'unsigned int') changes value from 5905580032 to 1610612736 [-Wconstant-conversion]
-    2076 |         { .iova_base = 0x160000000ULL, .size = SZ_256M },
-         |         ~              ^~~~~~~~~~~~~~
-   drivers/iommu/mtk_iommu.c:2075:17: warning: implicit conversion from 'unsigned long long' to 'dma_addr_t' (aka 'unsigned int') changes value from 5637144576 to 1342177280 [-Wconstant-conversion]
-    2075 |         { .iova_base = 0x150000000ULL, .size = SZ_256M },
-         |         ~              ^~~~~~~~~~~~~~
-   drivers/iommu/mtk_iommu.c:2074:17: warning: implicit conversion from 'unsigned long long' to 'dma_addr_t' (aka 'unsigned int') changes value from 5100273664 to 805306368 [-Wconstant-conversion]
-    2074 |         { .iova_base = 0x130000000ULL, .size = SZ_512M },
-         |         ~              ^~~~~~~~~~~~~~
-   drivers/iommu/mtk_iommu.c:2073:17: warning: implicit conversion from 'unsigned long long' to 'dma_addr_t' (aka 'unsigned int') changes value from 4563402752 to 268435456 [-Wconstant-conversion]
-    2073 |         { .iova_base = 0x110000000ULL, .size = SZ_512M },
-         |         ~              ^~~~~~~~~~~~~~
-   4 warnings generated.
+   drivers/net/dsa/microchip/ksz_iba.c:201:5: warning: no previous prototype for 'ksz_iba_encode' [-Wmissing-prototypes]
+     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
+         |     ^~~~~~~~~~~~~~
+   drivers/net/dsa/microchip/ksz_iba.c:218:5: warning: no previous prototype for 'ksz_iba_decode' [-Wmissing-prototypes]
+     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
+         |     ^~~~~~~~~~~~~~
+   drivers/net/dsa/microchip/ksz_iba.c:234:5: warning: no previous prototype for 'ksz_iba_command' [-Wmissing-prototypes]
+     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
+         |     ^~~~~~~~~~~~~~~
+   drivers/net/dsa/microchip/ksz_iba.c:242:14: warning: no previous prototype for 'ksz_iba_attempts' [-Wmissing-prototypes]
+     242 | unsigned int ksz_iba_attempts(unsigned int operation)
+         |              ^~~~~~~~~~~~~~~~
+   drivers/net/dsa/microchip/ksz_iba.c:249:5: warning: no previous prototype for 'ksz_iba_validate_control' [-Wmissing-prototypes]
+     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
+         |     ^~~~~~~~~~~~~~~~~~~~~~~~
+>> drivers/net/dsa/microchip/ksz_iba.c:262:14: warning: no previous prototype for 'ksz_iba_transfer_attempts' [-Wmissing-prototypes]
+     262 | unsigned int ksz_iba_transfer_attempts(unsigned int operation,
+         |              ^~~~~~~~~~~~~~~~~~~~~~~~~
+>> drivers/net/dsa/microchip/ksz_iba.c:306:6: warning: no previous prototype for 'ksz_iba_tail_tag_transition' [-Wmissing-prototypes]
+     306 | bool ksz_iba_tail_tag_transition(unsigned int operation, unsigned int width,
+         |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/net/dsa/microchip/ksz_iba.c:483:6: warning: no previous prototype for 'ksz_iba_response_matches' [-Wmissing-prototypes]
+     483 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
+         |      ^~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/net/dsa/microchip/ksz_iba.c:793:6: warning: no previous prototype for 'ksz_iba_supplier_unbinding' [-Wmissing-prototypes]
+     793 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
+         |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-vim +2076 drivers/iommu/mtk_iommu.c
+vim +/ksz_iba_transfer_attempts +262 drivers/net/dsa/microchip/ksz_iba.c
 
-  2070	
-  2071	static const struct mtk_iommu_iova_region mt6983_mm_iova_regions[] = {
-  2072		{ .iova_base = 0, .size = MTK_IOMMU_IOVA_SZ_4G },
-  2073		{ .iova_base = 0x110000000ULL, .size = SZ_512M },
-  2074		{ .iova_base = 0x130000000ULL, .size = SZ_512M },
-  2075		{ .iova_base = 0x150000000ULL, .size = SZ_256M },
-> 2076		{ .iova_base = 0x160000000ULL, .size = SZ_256M },
-  2077		[MT6983_VDEC_REGION] = { .iova_base = 0x20000000, .size = 0x12c00000 },
-  2078	};
-  2079	
+   260	
+   261	VISIBLE_IF_KUNIT
+ > 262	unsigned int ksz_iba_transfer_attempts(unsigned int operation,
+   263					       bool tail_tag_transition)
+   264	{
+   265		return tail_tag_transition ? 2 : ksz_iba_attempts(operation);
+   266	}
+   267	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_transfer_attempts);
+   268	
+   269	static struct sk_buff *ksz_iba_request(struct ksz_iba *iba, u32 command,
+   270					       u32 value, u8 sequence,
+   271					       const u8 source[ETH_ALEN])
+   272	{
+   273		struct sk_buff *skb;
+   274		u8 *frame;
+   275	
+   276		skb = alloc_skb(LL_RESERVED_SPACE(iba->conduit) +
+   277				KSZ_IBA_FRAME_LENGTH + KSZ_IBA_TAIL_TAG_LENGTH,
+   278				GFP_KERNEL);
+   279		if (!skb)
+   280			return NULL;
+   281	
+   282		skb_reserve(skb, LL_RESERVED_SPACE(iba->conduit));
+   283		frame = skb_put_zero(skb, KSZ_IBA_FRAME_LENGTH);
+   284		ether_addr_copy(frame, iba->destination);
+   285		ether_addr_copy(frame + ETH_ALEN, source);
+   286		put_unaligned_be16(KSZ_IBA_ETHERTYPE, frame + 12);
+   287		frame[KSZ_IBA_MODE_OFFSET] = KSZ_IBA_MODE;
+   288		frame[KSZ_IBA_SEQUENCE_OFFSET] = sequence;
+   289		put_unaligned_be16(KSZ_IBA_LENGTH, frame + KSZ_IBA_LENGTH_OFFSET);
+   290		put_unaligned_be16(KSZ_IBA_FORMAT, frame + KSZ_IBA_FORMAT_OFFSET);
+   291		put_unaligned_be16(KSZ_IBA_CODE_NORMAL, frame + KSZ_IBA_CODE_OFFSET);
+   292		put_unaligned_be32(command, frame + KSZ_IBA_COMMAND_OFFSET);
+   293		put_unaligned_be32(value, frame + KSZ_IBA_VALUE_OFFSET);
+   294		if (iba->tail_tagging)
+   295			put_unaligned_be16(KSZ_IBA_TAIL_TAG_LOOKUP,
+   296					   skb_put(skb, KSZ_IBA_TAIL_TAG_LENGTH));
+   297	
+   298		skb->dev = iba->conduit;
+   299		skb->protocol = htons(KSZ_IBA_ETHERTYPE);
+   300		skb_reset_mac_header(skb);
+   301		skb_set_network_header(skb, ETH_HLEN);
+   302		return skb;
+   303	}
+   304	
+   305	VISIBLE_IF_KUNIT
+ > 306	bool ksz_iba_tail_tag_transition(unsigned int operation, unsigned int width,
+   307					 u32 reg, u32 value, u32 cpu_port_ctrl,
+   308					 bool *enabled)
+   309	{
+   310		if (operation != KSZ_IBA_CMD_WRITE || width != 8)
+   311			return false;
+   312	
+   313		if (reg != cpu_port_ctrl)
+   314			return false;
+   315	
+   316		*enabled = value & PORT_TAIL_TAG_ENABLE;
+   317		return true;
+   318	}
+   319	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_tail_tag_transition);
+   320	
 
 -- 
 0-DAY CI Kernel Test Service
