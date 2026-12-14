@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236524;
-	b=2Jpf+u2wqeHXNAiJ66sHwpm/Dqzw5L95gUYx0RsLrR1YXe0QGuj982IVDmd25BOZsrfr
-	 b1pZQuuQh1qQY1LZpWRn0USyfNObTTB3wfmkkTVs9p4IgRogV88ONR7form4S8HIw5wjA
-	 CmewKa45C1jeZdJhYFkrdi4TfvlD3W8PshH6nH+46tcX9NgYNrg3uItmEK5+SH/rRHwtI
-	 2mAE/ephRFLaSYz3jzY2oKCTZyBWLKKGAc9Gc5WapwHjNwHN5O72dGCXxHyS5+55TtM0t
-	 CT0i98J5IWEQTSphJnEuOK5oF+14teVfVnCkBsBtshmuHUvYO0qryKDyuqLb2yXMNLQ==
+	t=1797237184;
+	b=f6M/irm/PL0Roj0uy/MNa+084wEgPONI+QyInJKQ2THA57YTQgg2Pi5LZnjS03h/1Dd0
+	 8fkFwKX8OLkbA2ciIIH4aLU8EEGRqzd7zR8mgKdbo3/u6f0y5nX22JbqOJqfJWFnAw35P
+	 ANOterzcaYubfy5FNi+Q5FwFCrTe/9eeFDpIKB6pCNjlpD77dO89LnG2q8ny/NaU74ZuE
+	 yP+H+6s4vgMyyE2o6Zr7nNVWMen0gDKdhVwfKOX4U7fdeS9opcEq4t1Pqyewys9J7q8D5
+	 SfizifkzxPdPx5GsMQTZi8AIVwJwozkrJS1cMCtVAmO9CMayfRHxhSJaFbuc2DbepxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237184;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=Xe9RRgy9GliUomYFMPvKrCnc8IKn29MBc0QRgbDW4UE=;
-	b=KtKmDfyFFnEX1ifrvWJ5LF6OCnmfG+7orAtc1awuirIIliXcdBqmnuI4oErHdPjdIGvx
-	 FS1LRjfNT+8iMQGdJGcyas6eNXw5N/iaYJSpVCzLt86XwEeLtO0x2SP5s03z5UR9ANdlF
-	 /BOFC0DXSgpIU9N6O3noX44Zn7RrLp3gs2S+MWiIU6uzmEpw2yM+sYGpJEajBDsaD4W01
-	 FEET+OhhUm0tBV90qXSpadCq8FcBVCFwoEGBh+Z4j0655otXQFAto6xJzgN0sYTAqs3OE
-	 +dFEcbk4vSu6mOE9R+dpUaDR4Q1NlxiL//f1piVLahTXjyldw5embRGshYS8aGPSuvA==
+	bh=N1kvxITVYEQu5jpIUkFduLmeg5j7vC9g8RLr68CWKCE=;
+	b=wZYK8NQGeTeb7AN1mNalUdFMdP8dq6GRB/15po/00my88TF+LkNDnHt0yc8tZwr7Lg18
+	 gOchtVqCbbbVHSTZWPIqte4cGEu50WX5hjgMFcC5vzs7XounbwwkuiGnNRTUWdNYNa63l
+	 1wzoH1wuwQkIBogSUN+J7NZS6bFb43WGJdhPkHGcLFfj5WyuxFV5JOkjDuj1AIZbGtVVP
+	 ICAQCKaNPb8ym1SzUbulaXuI6NGU0yuuflw8DZ2Pi2dk6/h15veH4cjytJBV/pazEtRwo
+	 lMb2nQ4SucbkIjStkofgZRJdPPCWfjGGp6cAr+f5gz7zjcWa8wTkMC9GxmJlE6KFUXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dIetg8j3;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GXBQkvhH;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2667E606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 14 Dec 2026 08:22:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2667E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F23F606A31D
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 14 Dec 2026 08:33:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F23F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dIetg8j3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GXBQkvhH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797236523; x=1828772523;
+  t=1797237183; x=1828773183;
   h=date:from:to:cc:subject:message-id;
-  bh=Xe9RRgy9GliUomYFMPvKrCnc8IKn29MBc0QRgbDW4UE=;
-  b=dIetg8j3qH5Nwryt3xeI20D6xNnGoFBV3Zp4uigBVF+LiE9Jdko/PEWr
-   h3b/jagjg5Z3gK2HgwCcnHQ1HF8kZY+uyuw0TSJ0bkzTASbl85AHHD8AL
-   x8YOjhQnAWaAmUKd0aCE1+fjTQyDorzmwtaGnmSj4aLOaXoRLix9H6+6G
-   0l5bn8DpLc16fxghHp4L7+PoEOVer++LIQIrDV5Fxlh3BaQlsbhyNx/5t
-   3Qws95FWwwUAvuBVcJmIHIsGKpHgQRXxyFFT+xsI+mRngTWJmZhtBtCaX
-   0VjKtPwCzMRzucWsowDUCjHOZCpmGqcDj7U3b36uSxI8ej9Kp4PLdYvAx
-   w==;
-X-CSE-ConnectionGUID: 4QyRec+IR+20Pewrhx8Jjg==
-X-CSE-MsgGUID: d5UvnVB+T0igR41bhhMKMA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6221431"
+  bh=zVtk0r0VPwh9JEhBFmXpH+V3PwjZLVLljkgD6ztDYiw=;
+  b=GXBQkvhH7N6U/wkTHvbzK3iH40NUqUN+60NrzIatkUu1JWzb9XagHZXH
+   lhyC+poCFzpSK48qf6En6QtKj0y9p77RbuweX3R4/9GjT6lJh9X6DRfFz
+   +uLxKEX2qM2el8oSOmZ5FdSgEogmxHBhP6Qn3Jv81RBILwIYTzLIbJCIh
+   dxyMMed/E9obcAKws/64DJMuZHoy1m8oLv/7iHN00K6y9vI0M/45xc1SK
+   fcNArv9UC/NBq3dqcRrpd647+S4vOq9vSf7BbibOfsoBTlEbACOjyz33I
+   ksLljD70+XmeSsyBZcPAfxdnOuGbmnaIcbtA9aOgeSuwHcIZiqfiykcIn
+   A==;
+X-CSE-ConnectionGUID: rkga77jyQCSh+CbzN0arEA==
+X-CSE-MsgGUID: 6RYszFWoSx2rWscrQu/4BA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="1003894"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6221431"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:22:02 -0800
-X-CSE-ConnectionGUID: d2X+Tv3vScOjW6hjSpveNw==
-X-CSE-MsgGUID: zQP54RGTRomKuvYDdOvwvQ==
+   d="scan'208";a="1003894"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:33:03 -0800
+X-CSE-ConnectionGUID: R+ebIMFvS+2yEz18/N2lTg==
+X-CSE-MsgGUID: 0YxmyfUmSY6SRsgakXMJuA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18275353"
+   d="scan'208";a="17168279"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 14 Dec 2026 00:22:02 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 14 Dec 2026 00:33:01 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xd1Jm-000000002ov-4Bz7;
-	Mon, 14 Dec 2026 08:21:59 +0000
-Date: Mon, 14 Dec 2026 09:21:27 +0100
+	id 1xd1UR-000000002p3-0Tnh;
+	Mon, 14 Dec 2026 08:32:59 +0000
+Date: Mon, 14 Dec 2026 09:32:00 +0100
 From: kernel test robot <lkp@intel.com>
 To: cros-kernel-buildreports@googlegroups.com
 Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:mirror-chromeos-5.10-arcvm 0/25]
- kernel/power/swap.c:645: warning: Function parameter or member 'data' not
- described in 'compress_threadfn'
-Message-ID: <20261214091652.A9Gv3kuc-lkp@intel.com>
+Subject: [android-common:mirror-chromeos-5.10-arcvm 25/25]
+ Documentation/devicetree/bindings/arm/ete.yaml:44:60: mapping values are not
+ allowed here
+Message-ID: <20261214092642.MqRTqKLd-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,82 +81,65 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-Hi Nikhil,
-
-FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
-
 tree:   https://android.googlesource.com/kernel/common mirror-chromeos-5.10-arcvm
 head:   3feddb3494a9fdc8d327d6ffd8eb7ea069c42ab4
-commit: 31414b7c10febdb2006bacd5de9de2f63785ac58 [0/25] BACKPORT: PM: hibernate: Rename lzo* to make it generic
-config: i386-randconfig-2000-20261214 (https://download.01.org/0day-ci/archive/20261214/20261214091652.A9Gv3kuc-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214091652.A9Gv3kuc-lkp@intel.com/reproduce)
+commit: 4198bdb2cff86af72de536067e11d8783928c881 [25/25] ANDROID: coresight: Update ETE DT yaml file
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261214/20261214092642.MqRTqKLd-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214092642.MqRTqKLd-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261214091652.A9Gv3kuc-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214092642.MqRTqKLd-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+dtcheck warnings: (new ones prefixed by >>)
+>> Documentation/devicetree/bindings/arm/ete.yaml:44:60: mapping values are not allowed here
 
-   kernel/power/swap.c:95: warning: cannot understand function prototype: 'struct swap_map_handle '
-   kernel/power/swap.c:122: warning: cannot understand function prototype: 'struct swsusp_extent '
-   kernel/power/swap.c:177: warning: Function parameter or member 'swap' not described in 'alloc_swapdev_block'
-   kernel/power/swap.c:197: warning: Function parameter or member 'swap' not described in 'free_all_swap_pages'
-   kernel/power/swap.c:541: warning: Function parameter or member 'handle' not described in 'save_image'
-   kernel/power/swap.c:541: warning: Function parameter or member 'snapshot' not described in 'save_image'
-   kernel/power/swap.c:541: warning: Function parameter or member 'nr_to_write' not described in 'save_image'
-   kernel/power/swap.c:585: warning: cannot understand function prototype: 'struct crc_data '
-   kernel/power/swap.c:601: warning: Function parameter or member 'data' not described in 'crc32_threadfn'
-   kernel/power/swap.c:627: warning: cannot understand function prototype: 'struct cmp_data '
->> kernel/power/swap.c:645: warning: Function parameter or member 'data' not described in 'compress_threadfn'
-   kernel/power/swap.c:891: warning: Function parameter or member 'nr_pages' not described in 'enough_swap'
-   kernel/power/swap.c:958: warning: Function parameter or member 'handle' not described in 'release_swap_reader'
-   kernel/power/swap.c:1062: warning: Function parameter or member 'handle' not described in 'load_image'
-   kernel/power/swap.c:1062: warning: Function parameter or member 'snapshot' not described in 'load_image'
-   kernel/power/swap.c:1062: warning: Function parameter or member 'nr_to_read' not described in 'load_image'
-   kernel/power/swap.c:1114: warning: cannot understand function prototype: 'struct dec_data '
->> kernel/power/swap.c:1131: warning: Function parameter or member 'data' not described in 'decompress_threadfn'
-   kernel/power/swap.c:1567: warning: Function parameter or member 'mode' not described in 'swsusp_close'
+vim +44 Documentation/devicetree/bindings/arm/ete.yaml
 
-
-vim +645 kernel/power/swap.c
-
-081a9d043c983f Bojan Smojver  2011-10-13  640  
-081a9d043c983f Bojan Smojver  2011-10-13  641  /**
-081a9d043c983f Bojan Smojver  2011-10-13  642   * Compression function that runs in its own thread.
-081a9d043c983f Bojan Smojver  2011-10-13  643   */
-31414b7c10febd Nikhil V       2024-01-22  644  static int compress_threadfn(void *data)
-081a9d043c983f Bojan Smojver  2011-10-13 @645  {
-081a9d043c983f Bojan Smojver  2011-10-13  646  	struct cmp_data *d = data;
-081a9d043c983f Bojan Smojver  2011-10-13  647  
-081a9d043c983f Bojan Smojver  2011-10-13  648  	while (1) {
-981a31b7547af4 Hongchen Zhang 2023-11-16  649  		wait_event(d->go, atomic_read_acquire(&d->ready) ||
-081a9d043c983f Bojan Smojver  2011-10-13  650  		                  kthread_should_stop());
-081a9d043c983f Bojan Smojver  2011-10-13  651  		if (kthread_should_stop()) {
-081a9d043c983f Bojan Smojver  2011-10-13  652  			d->thr = NULL;
-081a9d043c983f Bojan Smojver  2011-10-13  653  			d->ret = -1;
-981a31b7547af4 Hongchen Zhang 2023-11-16  654  			atomic_set_release(&d->stop, 1);
-081a9d043c983f Bojan Smojver  2011-10-13  655  			wake_up(&d->done);
-081a9d043c983f Bojan Smojver  2011-10-13  656  			break;
-081a9d043c983f Bojan Smojver  2011-10-13  657  		}
-081a9d043c983f Bojan Smojver  2011-10-13  658  		atomic_set(&d->ready, 0);
-081a9d043c983f Bojan Smojver  2011-10-13  659  
-081a9d043c983f Bojan Smojver  2011-10-13  660  		d->ret = lzo1x_1_compress(d->unc, d->unc_len,
-31414b7c10febd Nikhil V       2024-01-22  661  					  d->cmp + CMP_HEADER, &d->cmp_len,
-081a9d043c983f Bojan Smojver  2011-10-13  662  		                          d->wrk);
-981a31b7547af4 Hongchen Zhang 2023-11-16  663  		atomic_set_release(&d->stop, 1);
-081a9d043c983f Bojan Smojver  2011-10-13  664  		wake_up(&d->done);
-081a9d043c983f Bojan Smojver  2011-10-13  665  	}
-081a9d043c983f Bojan Smojver  2011-10-13  666  	return 0;
-081a9d043c983f Bojan Smojver  2011-10-13  667  }
-f996fc9671d088 Bojan Smojver  2010-09-09  668  
-
-:::::: The code at line 645 was first introduced by commit
-:::::: 081a9d043c983f161b78fdc4671324d1342b86bc PM / Hibernate: Improve performance of LZO/plain hibernation, checksum image
-
-:::::: TO: Bojan Smojver <bojan@rexursive.com>
-:::::: CC: Rafael J. Wysocki <rjw@sisk.pl>
+     9	
+    10	maintainers:
+    11	  - Suzuki K Poulose <suzuki.poulose@arm.com>
+    12	  - Mathieu Poirier <mathieu.poirier@linaro.org>
+    13	
+    14	description: |
+    15	  Arm Embedded Trace Extension(ETE) is a per CPU trace component that
+    16	  allows tracing the CPU execution. It overlaps with the CoreSight ETMv4
+    17	  architecture and has extended support for future architecture changes.
+    18	  The trace generated by the ETE could be stored via legacy CoreSight
+    19	  components (e.g, TMC-ETR) or other means (e.g, using a per CPU buffer
+    20	  Arm Trace Buffer Extension (TRBE)). Since the ETE can be connected to
+    21	  legacy CoreSight components, a node must be listed per instance, along
+    22	  with any optional connection graph as per the coresight bindings.
+    23	  See bindings/arm/coresight.txt.
+    24	
+    25	properties:
+    26	  $nodename:
+    27	    pattern: "^ete([0-9a-f]+)$"
+    28	  compatible:
+    29	    items:
+    30	      - const: arm,embedded-trace-extension
+    31	
+    32	  cpu:
+    33	    description: |
+    34	      Handle to the cpu this ETE is bound to.
+    35	    $ref: /schemas/types.yaml#/definitions/phandle
+    36	
+    37	  out-ports:
+    38	    description: |
+    39	      Output connections from the ETE to legacy CoreSight trace bus.
+    40	    $ref: /schemas/graph.yaml#/properties/ports
+    41	    properties:
+    42	      port:
+    43	        description: Output connection from the ETE to legacy CoreSight Trace bus.
+  > 44	        $ref: /schemas/graph.yaml#/properties/port required:
+    45	
+    46	required:
+    47	  - compatible
+    48	  - cpu
+    49	
 
 -- 
 0-DAY CI Kernel Test Service
