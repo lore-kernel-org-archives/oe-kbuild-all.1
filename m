@@ -1,94 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261497;
-	b=pRP1qkicAspHHVjnVxiW+Mw5RbEiOOMdN3kod4m5S8Ef+MYN9NHK6zEWslTEs1+eFLpf
-	 kyIGlOCU4uQY1eDyUkyFP/NoAupVffSnjzhJ5oLQzoYfubswRLiwJwFATh9HdW6/TxYfV
-	 gbwTLSvAgkhxwhlKLhGkVJ2qHH2Kn+nepy/mPqT0AnvLX3gbFKXAMFt5fDGz6tvNkpPP9
-	 pZvIwaXd9WnloS5kUedQ3p4XPbVTXpqtENUy/Qa3lGuOu8dNk+wsXTW74/ztsZG5dfBSC
-	 igR0SsfBzn/olgOpxDtKSsuVizwgduDZL+V3htBcvdlKjWb9duFUa+Gnf4JsqIPBpOg==
+	t=1797264116;
+	b=bKlaozkGZH/S6Tw77/xaRFNktbJ4wuRz/dQOvLTsjFIUB0faIZYN5EEg9WvgB7giH56g
+	 SohB5u7lL9/qAEeiU/CYvqBbe6VnZXMm+tSnhUBoCOROBFflXEii33+lFj+QgS4YZ+HV9
+	 DSnoq8I3q4sVkYR9akP8SSfv6DgjUjDzx8bXxwExEd9OHbbWYNMIcpp2DzJgf4BtlHsef
+	 tWJS6y2A+ts/Pdd8y0dC3Tu45ot7hk9D/BbWs5Gd/tsoFzYdlCHixKidCwP19iZrweG3+
+	 kDiykJWoBsXu4nSS1yBE6/g/BwpbwhKd/nEh9bm3EiMBH69Dyx7cQ4EQKsxZZOhqs2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261497;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=6uF3KEJ9vOcwcCmbKqKKi5GENTqFTLI9OlwXtL3jZmI=;
-	b=VQ0VDPBE43JlJzjNsWD0S5jEjsILV8+WG6j1fIIdjnvh3fjKCSf9PISU7YHCniwG5Er7
-	 AppP+UozPrXT16/GqvLKZclf8JGi5lvk0wEr/XDys+ZG69yXL4xCCpAl+SJawkHA7MsQt
-	 cTs1I42D8ZBu6J5LGWTErKcazqDE5g80NITthK46LIzVprTyiTvj9OSu5hKNWMmaJq8Em
-	 i2fHAm6vt3ZjcweD7Fb/k1S9kFf/IKwBAMyFKB3RRGu9ipBhQVgqQLTg07mEG/k89PsZA
-	 oRDWWgWM6uyHjUVgLRdlM7Gcgip83iCHqckgmtMKC+pGPIDofswVxO0brCSp8WRqoBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264116;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=0WcrV2msl0Oqxg4q9dluDbA9eXYVxKw3cNv+Yxb0V2Q=;
+	b=zlNGwuMn4mOgA5ep1iiJUClWIU3nHmKx3+uSOpiF/uUKK2piSlvW/3yfXdB5RUzrtz2n
+	 RhLzRPMxz3MXIkq2ZQ1yawBjtxX5DJ3N3DzWvmXAwXCWK/G4dGPIGA3/xI/ufrsOBpVbL
+	 FcBZHONMjLp1/ZThQsm8lPfAfmpeusIf3bzPxk925+jmdcSZY4S1hDePhT+nYNaMi2gNs
+	 gkCACLXa7gTgEXiNvkq1K9SsozUODtK21bU9rG+iOhlyppEwv6fdkAf4l0FB2HwpGfVEI
+	 uQxZ4XVgUxkxOqYZv0cgHQiYD3Lt1m5OkewLpPqT6YZXMvmesz+ScoQQTEjjBQEcBVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yKXfZPfI;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DYS69LUI;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3157F606A330
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 14 Dec 2026 15:18:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3157F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEB0606A31D;
+	Mon, 14 Dec 2026 16:01:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FEB0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yKXfZPfI
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-491971ac844so2766774f8f.2
-        for <oe-kbuild-all@lists.linux.dev>; Mon, 14 Dec 2026 07:18:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DYS69LUI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797261495; x=1797866295; darn=lists.linux.dev;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6uF3KEJ9vOcwcCmbKqKKi5GENTqFTLI9OlwXtL3jZmI=;
-        b=yKXfZPfI+eePHDRYi5stT/nD3V/5S6pAAgKmq9dti7ghkr8fdEWobvQjxGhrlX7UNS
-         umg5bd5VbjDpeGTZHh3CqLm5e1bNxqfmXdRRnGj58yFjOs0tgyHuUWh3CuFW1fKHiift
-         FgYccAJbVzvjgT5GnjeHnXiQwsluxfYeJvm3l0PdFFyGtOkO8dkDUSWZnxJ6mi5gU1jq
-         GRszvhPzbbXaD2RmoYNbdtfLjUx9Oazt7AZCFXkfqG03tyeEkL29oJZO68xqeteZ9403
-         bTxy1kW6Cq5jM43X++djZyEIiNu2EG5KKyZhLVl0+L2wtCakz8DlVXxaioYtxMCEd0kV
-         XcPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261495; x=1797866295;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6uF3KEJ9vOcwcCmbKqKKi5GENTqFTLI9OlwXtL3jZmI=;
-        b=s5fO4dpu9yMc5NlFZTBG7VeOLFaicxj/FKjLyZBKjKfDMvmvcctwfxNZSFqorY3zan
-         aV2Sy8v+dFzKqUIqFUAP42/VPeVu5SHv/ACVsIbny53ARVoWwC6z8RNW55fJdEj2G6Ad
-         1eeleZdstlRDSvbPLgKudzNdptBrbrGMc3L+FqSnXFT5MuH65gCdgnWuk20jhxFoy1Vm
-         b00QVoAsEou0KQWwIhL5PKdi+PnR8FwqVHEJ5nwewY+wWZ8hE0+AmZo7vx/jmJvQdoJI
-         Gl4Z1OKXy2LNmNjATMJq2BVM68FlwBcwUyXTxB3xHXehEEsovG1JCZ2u6NfZx7JB5vzQ
-         jnwQ==
-X-Forwarded-Encrypted: i=1; AL+hErES5ZQzytfhpuDtSQ3nbRm1xlpFbgNfWKbrCVDO5+DdS27aiQTi69kEZcgc0W36J5D/5le9+G+YKPeiF3MJ@lists.linux.dev
-X-Gm-Message-State: APuU4Z9xJaQN2oOCuZKOmamO0/7c5NbqoZFiPadnAg5SQ8d6Tnwh4F6i
-	UNqjVObnmpMs5T21/vXrWXxtpA235v5y0K5R3ntUPRMyN4lPpHt8/cCI
-X-Gm-Gg: AZFdTZdwt1RosAXEaLWpsMtBhhBFXtBHu0OME1RouOtRaDifMdVRpbM886wdj6Ravbi
-	tJSb8KilwIZj8jv/rCwMvBE9x3aW+NTPcsN/JaUBWn0ICdarxetlztwgRbsGsXF1XWkxEra9UYf
-	EYlNtcSPPQmrGHxo2oswvdyfUbLbG/4JjAzkE4TPfMKMNotaqz05X5GpMByU4rtEEW1UUXgdU2P
-	9HsoZBUcKDOjkesqbxSrENG0cMJ7dnT5PzWZqiYTiIxzBbgkT7B2BrK2tEDYgWfQ7yG/8DcaTX1
-	kzrAhCNI95T34wOVoqY2u1N/8vBxfMiTT8qgCWfaMJN3FYVhPx2GPf2IOpZgMY116+YHVbtZsYH
-	bXv3Eg6Q1MWawrlZOM3dUWUluYM940rUQEggS8tQU+jpbMAhC3E//vSFbkfXyrOQJ7BQrNCplLR
-	HOJBRF6NQ71YVDe2BQp8a0UZE5I2QUFppSGmgb0seH1ZoyZyzh6E5Qf8nq+j5RF13Fqdsx2wlF2
-	QaFT9NdRae0zSGYgT56KOdk61h8qFt2pFVji3xz8ZrjrGLFGLFsm+rr0BcesG5L//5yy0i/pXlr
-	qfhO2y2YALMNzU531tNVHENLrMmGXbxMAZZO2bOQeY6YgpA5eWF9tiSS1n1+X8C1m0LdrhItCPV
-	xnciVpyVtLMuz/IL0rZa9GiwxDaqlDIHaxxCl4MevQmZHjYL7OfRJ4VVNjNb3dKoM8mG/nzhBqf
-	76chwjccOxcGqcvZw=
-X-Received: by 2002:a05:600c:a46:b0:4bd:8348:62b2 with SMTP id 5b1f17b1804b1-4bd834864cdmr50756525e9.29.1797261495365;
-        Mon, 14 Dec 2026 07:18:15 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b2dfe1sm204730695e9.4.2026.12.14.07.18.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:18:13 -0800 (PST)
-Date: Mon, 14 Dec 2026 18:18:09 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: oe-kbuild@lists.linux.dev,
-	"Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev
-Subject: [srivatsabhat:prototype/cascaded-cpu-bring-up 9/30]
- kernel/trace/ring_buffer.c:8111 rb_cpu_prepare_pages() error: we previously
- assumed 'b' could be null (see line 8108)
-Message-ID: <20261214155307.sdvCX844-lkp@intel.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797264115; x=1828800115;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=0WcrV2msl0Oqxg4q9dluDbA9eXYVxKw3cNv+Yxb0V2Q=;
+  b=DYS69LUI4suOhdPLmmbijyIfTgDWpphCSlOuL/xNq1eAYYFwUCR7Fyjc
+   PPlNjMNUK/QDl8xbwanGQVRnMnPPP4jJFpvPNIQHc2licpd5N9XAtYkZm
+   NHEQ341ILFqIm7jTrBXXu8OHStL4BTgX4ldVEQ4Iix7ogMp7Qc5PLg0Pp
+   QV3OQ66IpwQnGVMTgLkCl3LtSD0ABiQ5K6IPLlPRg2SYfzWou+LXPRf9v
+   RVBKGE0fES6uvKTnRdL4YpYCbi1mvEbWZHEZHKMdmwhCXsc8i6psuxOrb
+   ABko6OtE0Kh5+UxfCR1zTlmf4CQDzCspAjw8ObK/uUSm6k02bpV7vdkH9
+   A==;
+X-CSE-ConnectionGUID: 6BqIRNWjQraVg8yT6IpCeQ==
+X-CSE-MsgGUID: PTyYZMpcQcycY194ZYuDZQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6306047"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6306047"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 08:01:44 -0800
+X-CSE-ConnectionGUID: /2v4YOtnSAymBt2mZ0cosQ==
+X-CSE-MsgGUID: ZvYOixmcRr2leK+ylYhSXg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="18333337"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa012.fm.intel.com with ESMTP; 14 Dec 2026 08:01:40 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xd8Ub-00000000H9T-25vS;
+	Mon, 14 Dec 2026 16:01:37 +0000
+Date: Tue, 15 Dec 2026 00:00:56 +0800
+From: kernel test robot <lkp@intel.com>
+To: =?iso-8859-1?B?Suly6W15?= Jean <Jeremy.Jean@oss.cyber.gouv.fr>,
+	Jon Maloy <jmaloy@redhat.com>,
+	Tung Quang Nguyen <tung.quang.nguyen@est.tech>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	tipc-discussion@lists.sourceforge.net,
+	=?iso-8859-1?B?Suly6W15?= Jean <Jeremy.Jean@oss.cyber.gouv.fr>,
+	stable@kernel.org
+Subject: Re: [PATCH net] tipc: bind decrypted per-node packets to sender
+ identity
+Message-ID: <20261214234939.jpzXhLhY-lkp@intel.com>
+References: <20261213135409.3851810-2-Jeremy.Jean@oss.cyber.gouv.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -98,52 +91,106 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261213135409.3851810-2-Jeremy.Jean@oss.cyber.gouv.fr>
 
-tree:   https://github.com/srivatsabhat/linux.git prototype/cascaded-cpu-bring-up
-head:   ddf7af18ae4cda41c156df50f07dc6de202823cf
-commit: 9ca8e957e2b1e28c285c1e87a598ec7f7a86a469 [9/30] cpu/hotplug: stage target-private resources before boot callbacks
-config: x86_64-randconfig-2200-20261214 (https://download.01.org/0day-ci/archive/20261214/20261214155307.sdvCX844-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-smatch: v0.5.0-9187-g5189e3fb
+Hi Jérémy,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on net/main]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/J-r-my-Jean/tipc-bind-decrypted-per-node-packets-to-sender-identity/20261213-135409
+base:   net/main
+patch link:    https://lore.kernel.org/r/20261213135409.3851810-2-Jeremy.Jean%40oss.cyber.gouv.fr
+patch subject: [PATCH net] tipc: bind decrypted per-node packets to sender identity
+config: i386-buildonly-randconfig-1003-20261214 (https://download.01.org/0day-ci/archive/20261214/20261214234939.jpzXhLhY-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214234939.jpzXhLhY-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261214155307.sdvCX844-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214234939.jpzXhLhY-lkp@intel.com/
 
-smatch warnings:
-kernel/trace/ring_buffer.c:8111 rb_cpu_prepare_pages() error: we previously assumed 'b' could be null (see line 8108)
+All errors (new ones prefixed by >>):
 
-vim +/b +8111 kernel/trace/ring_buffer.c
+>> net/tipc/link.c:1250:33: error: no member named 'decrypted' in 'struct tipc_skb_cb'
+    1250 |         if (unlikely(TIPC_SKB_CB(skb)->decrypted &&
+         |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+    1251 |                      msg_prevnode(hdr) != l->addr)) {
+         |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/compiler.h:77:42: note: expanded from macro 'unlikely'
+      77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
+         |                                             ^
+   1 error generated.
 
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8100) static unsigned long rb_cpu_prepare_pages(struct trace_buffer *buffer, bool prefetch)
-554f786e284a6ce Steven Rostedt               2009-03-11  8101  {
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8102) 	unsigned long nr_pages = 0;
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8103) 	int cpu;
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8104) 
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8105) 	for_each_buffer_cpu(buffer, cpu) {
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8106) 		struct ring_buffer_per_cpu *b = READ_ONCE(buffer->buffers[cpu]);
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8107) 
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29 @8108) 		if (prefetch && (!b || b->nr_pages < 2 || rb_is_static(b)))
 
-I assume that b can't actually be NULL?
+vim +1250 net/tipc/link.c
 
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8109) 			return 0;
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8110) 		if (!nr_pages)
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29 @8111) 			nr_pages = b->nr_pages;
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8112) 		if (nr_pages != b->nr_pages)
-                                                                                        ^
-Otherwise prefetch could be false and b is NULL.
-
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8113) 			return prefetch ? 0 : 2;
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8114) 	}
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8115) 	return nr_pages;
-9ca8e957e2b1e28 Srivatsa S. Bhat (Microsoft  2026-11-29  8116) }
+  1238	
+  1239	/* tipc_data_input - deliver data and name distr msgs to upper layer
+  1240	 *
+  1241	 * Consumes buffer if message is of right type
+  1242	 * Node lock must be held
+  1243	 */
+  1244	static bool tipc_data_input(struct tipc_link *l, struct sk_buff *skb,
+  1245				    struct sk_buff_head *inputq)
+  1246	{
+  1247		struct sk_buff_head *mc_inputq = l->bc_rcvlink->inputq;
+  1248		struct tipc_msg *hdr = buf_msg(skb);
+  1249	
+> 1250		if (unlikely(TIPC_SKB_CB(skb)->decrypted &&
+  1251			     msg_prevnode(hdr) != l->addr)) {
+  1252			pr_warn_ratelimited("Dropping encrypted message with invalid source\n");
+  1253			kfree_skb(skb);
+  1254			return true;
+  1255		}
+  1256	
+  1257		switch (msg_user(hdr)) {
+  1258		case TIPC_LOW_IMPORTANCE:
+  1259		case TIPC_MEDIUM_IMPORTANCE:
+  1260		case TIPC_HIGH_IMPORTANCE:
+  1261		case TIPC_CRITICAL_IMPORTANCE:
+  1262			if (unlikely(msg_in_group(hdr) || msg_mcast(hdr))) {
+  1263				skb_queue_tail(mc_inputq, skb);
+  1264				return true;
+  1265			}
+  1266			fallthrough;
+  1267		case CONN_MANAGER:
+  1268			skb_queue_tail(inputq, skb);
+  1269			return true;
+  1270		case GROUP_PROTOCOL:
+  1271			skb_queue_tail(mc_inputq, skb);
+  1272			return true;
+  1273		case NAME_DISTRIBUTOR:
+  1274			l->bc_rcvlink->state = LINK_ESTABLISHED;
+  1275			skb_queue_tail(l->namedq, skb);
+  1276			return true;
+  1277		case MSG_BUNDLER:
+  1278		case TUNNEL_PROTOCOL:
+  1279		case MSG_FRAGMENTER:
+  1280		case BCAST_PROTOCOL:
+  1281			return false;
+  1282	#ifdef CONFIG_TIPC_CRYPTO
+  1283		case MSG_CRYPTO:
+  1284			if (sysctl_tipc_key_exchange_enabled &&
+  1285			    TIPC_SKB_CB(skb)->decrypted) {
+  1286				tipc_crypto_msg_rcv(l->net, skb);
+  1287				return true;
+  1288			}
+  1289			fallthrough;
+  1290	#endif
+  1291		default:
+  1292			pr_warn("Dropping received illegal msg type\n");
+  1293			kfree_skb(skb);
+  1294			return true;
+  1295		}
+  1296	}
+  1297	
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
-
