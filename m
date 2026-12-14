@@ -1,77 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237184;
-	b=f6M/irm/PL0Roj0uy/MNa+084wEgPONI+QyInJKQ2THA57YTQgg2Pi5LZnjS03h/1Dd0
-	 8fkFwKX8OLkbA2ciIIH4aLU8EEGRqzd7zR8mgKdbo3/u6f0y5nX22JbqOJqfJWFnAw35P
-	 ANOterzcaYubfy5FNi+Q5FwFCrTe/9eeFDpIKB6pCNjlpD77dO89LnG2q8ny/NaU74ZuE
-	 yP+H+6s4vgMyyE2o6Zr7nNVWMen0gDKdhVwfKOX4U7fdeS9opcEq4t1Pqyewys9J7q8D5
-	 SfizifkzxPdPx5GsMQTZi8AIVwJwozkrJS1cMCtVAmO9CMayfRHxhSJaFbuc2DbepxQ==
+	t=1797241085;
+	b=tNms/N2axDpMsmps2B3KPJgD/gPg5lfxp+a/Sd/VeMn/CcWY/SLZfBTrYYpAhwxaDALG
+	 atDdnUQdTx5qulDgx3sxMQB8A6rTMujDR9jhgphVN+74SzKO+OI5jl+Bd7e12NqnbF7bi
+	 qpTbqjIIcAXeIQQ2sNZwXVb4vtXRyRW5vp9CG3RujGid3gaZtoGZ63qGvYVVbm1n0YVv4
+	 QVpN2fjI0htGA3leNyB3A7Ht4X3/s+jzmV0Y8H8Jyb21pr/lKVz7XFHauIkeM9BdBtRo0
+	 emJc7lHPeZ5vfVH0yuKbxgZrE06qaxwRHKQrQQMMh3yPwK6Z+n4SkgxozocFkXUvCDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241085;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=N1kvxITVYEQu5jpIUkFduLmeg5j7vC9g8RLr68CWKCE=;
-	b=wZYK8NQGeTeb7AN1mNalUdFMdP8dq6GRB/15po/00my88TF+LkNDnHt0yc8tZwr7Lg18
-	 gOchtVqCbbbVHSTZWPIqte4cGEu50WX5hjgMFcC5vzs7XounbwwkuiGnNRTUWdNYNa63l
-	 1wzoH1wuwQkIBogSUN+J7NZS6bFb43WGJdhPkHGcLFfj5WyuxFV5JOkjDuj1AIZbGtVVP
-	 ICAQCKaNPb8ym1SzUbulaXuI6NGU0yuuflw8DZ2Pi2dk6/h15veH4cjytJBV/pazEtRwo
-	 lMb2nQ4SucbkIjStkofgZRJdPPCWfjGGp6cAr+f5gz7zjcWa8wTkMC9GxmJlE6KFUXw==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=2QCL0lo2+BwNZKZmP5+ZWqw9ON5HuWgEcu059pyHe+A=;
+	b=eJbkVxe6LvRI+JlnZARaGPgc5vrAzt1yWm2+W5yprh6NR8QABcFtHeZ7oIvFF4FAACAc
+	 3ir6qqIy00daC3oTMytunOvPtSz7/IY7XclzdBeCJ7f72aAjEAqqyoT7MqT15O8cYc86C
+	 a3OU+/5gj9mUjkGawMaymxK6gaaj7CFPMrzEup7Ck1O+2g+uZazSu5Astwnd1T1Z8/PJV
+	 8TUAfLUvhaQ6z9AqfM0BMdn0eYGXerbBoY/eUktYSX+kNpEDMjufuBCpW2dP9PtB95JIJ
+	 bBUz9+kLr+ArR23bamdd9EK2aL7Bn9UkpKZCTnA8EAmDWh/KBu70UuKml72hKCbUfsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GXBQkvhH;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OkJGEy9U;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F23F606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 14 Dec 2026 08:33:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F23F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52CA5606A32E;
+	Mon, 14 Dec 2026 09:38:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52CA5606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GXBQkvhH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OkJGEy9U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797237183; x=1828773183;
-  h=date:from:to:cc:subject:message-id;
-  bh=zVtk0r0VPwh9JEhBFmXpH+V3PwjZLVLljkgD6ztDYiw=;
-  b=GXBQkvhH7N6U/wkTHvbzK3iH40NUqUN+60NrzIatkUu1JWzb9XagHZXH
-   lhyC+poCFzpSK48qf6En6QtKj0y9p77RbuweX3R4/9GjT6lJh9X6DRfFz
-   +uLxKEX2qM2el8oSOmZ5FdSgEogmxHBhP6Qn3Jv81RBILwIYTzLIbJCIh
-   dxyMMed/E9obcAKws/64DJMuZHoy1m8oLv/7iHN00K6y9vI0M/45xc1SK
-   fcNArv9UC/NBq3dqcRrpd647+S4vOq9vSf7BbibOfsoBTlEbACOjyz33I
-   ksLljD70+XmeSsyBZcPAfxdnOuGbmnaIcbtA9aOgeSuwHcIZiqfiykcIn
-   A==;
-X-CSE-ConnectionGUID: rkga77jyQCSh+CbzN0arEA==
-X-CSE-MsgGUID: 6RYszFWoSx2rWscrQu/4BA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="1003894"
+  t=1797241086; x=1828777086;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=2QCL0lo2+BwNZKZmP5+ZWqw9ON5HuWgEcu059pyHe+A=;
+  b=OkJGEy9UAN4AXWAkZMNpDQ0fr/NbRdPFLeryill+fnmkmJKNVTcIdqR6
+   o0wQP7tJlq9qj+Wxya+X2T/ua/mZVjnCs1aqpcOrqMDj2zSJIqBitOb0m
+   vvgDBqFdfHG9dD0+DuGwdZRdqIg03zyoqZuM5uXoNpt7SMcCizLNPHzOQ
+   pgO/MR/odgZR06nwu2amzQMXfcUgEblaqLvuzH3kyZbFLPVOga/67ox1v
+   yEEqxHyUteCeNouOcJI3ZTWjjQH9H34W2tFm5disnk0gu97fBmKUMHQGb
+   +bZ9N8VCJPLjGzeeJsjT2db0/HSp06yIBlm0URC9PV4pLnBwQWP4B25ze
+   Q==;
+X-CSE-ConnectionGUID: nFIzfFFXT/uGqD4P1WksFg==
+X-CSE-MsgGUID: CDBz4HzkRI2PGIE/KwHkFw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6179628"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="1003894"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:33:03 -0800
-X-CSE-ConnectionGUID: R+ebIMFvS+2yEz18/N2lTg==
-X-CSE-MsgGUID: 0YxmyfUmSY6SRsgakXMJuA==
+   d="scan'208";a="6179628"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 01:37:18 -0800
+X-CSE-ConnectionGUID: 68JYQBBmQ9OkCkW/AVnijA==
+X-CSE-MsgGUID: 9rou/oDvRAaBrUiEc48y1w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="17168279"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 14 Dec 2026 00:33:01 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+   d="scan'208";a="16502378"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 14 Dec 2026 01:37:13 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xd1UR-000000002p3-0Tnh;
-	Mon, 14 Dec 2026 08:32:59 +0000
-Date: Mon, 14 Dec 2026 09:32:00 +0100
+	id 1xd2UY-00000000GRH-2GOj;
+	Mon, 14 Dec 2026 09:37:10 +0000
+Date: Mon, 14 Dec 2026 17:36:58 +0800
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:mirror-chromeos-5.10-arcvm 25/25]
- Documentation/devicetree/bindings/arm/ete.yaml:44:60: mapping values are not
- allowed here
-Message-ID: <20261214092642.MqRTqKLd-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>,
+	Yong Wu <yong.wu@mediatek.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	iommu@lists.linux.dev, phone-devel@vger.kernel.org,
+	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Subject: Re: [PATCH 4/4] iommu/mediatek: Add MT6983 support
+Message-ID: <20261214172627.OJICuau0-lkp@intel.com>
+References: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,66 +91,59 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
 
-tree:   https://android.googlesource.com/kernel/common mirror-chromeos-5.10-arcvm
-head:   3feddb3494a9fdc8d327d6ffd8eb7ea069c42ab4
-commit: 4198bdb2cff86af72de536067e11d8783928c881 [25/25] ANDROID: coresight: Update ETE DT yaml file
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261214/20261214092642.MqRTqKLd-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-dtschema: 2026.13.dev3+g7f5e7dc51
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214092642.MqRTqKLd-lkp@intel.com/reproduce)
+Hi Venkat,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Venkat-Yadlapati-via-B4-Relay/dt-bindings-memory-mediatek-smi-Add-MT6983/20261213-140409
+base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
+patch link:    https://lore.kernel.org/r/20261213-aries-iommu-v1-4-707362ad3b10%40yahoo.com
+patch subject: [PATCH 4/4] iommu/mediatek: Add MT6983 support
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214172627.OJICuau0-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214172627.OJICuau0-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261214092642.MqRTqKLd-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214172627.OJICuau0-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
->> Documentation/devicetree/bindings/arm/ete.yaml:44:60: mapping values are not allowed here
+All warnings (new ones prefixed by >>):
 
-vim +44 Documentation/devicetree/bindings/arm/ete.yaml
+>> drivers/iommu/mtk_iommu.c:2076:17: warning: implicit conversion from 'unsigned long long' to 'dma_addr_t' (aka 'unsigned int') changes value from 5905580032 to 1610612736 [-Wconstant-conversion]
+    2076 |         { .iova_base = 0x160000000ULL, .size = SZ_256M },
+         |         ~              ^~~~~~~~~~~~~~
+   drivers/iommu/mtk_iommu.c:2075:17: warning: implicit conversion from 'unsigned long long' to 'dma_addr_t' (aka 'unsigned int') changes value from 5637144576 to 1342177280 [-Wconstant-conversion]
+    2075 |         { .iova_base = 0x150000000ULL, .size = SZ_256M },
+         |         ~              ^~~~~~~~~~~~~~
+   drivers/iommu/mtk_iommu.c:2074:17: warning: implicit conversion from 'unsigned long long' to 'dma_addr_t' (aka 'unsigned int') changes value from 5100273664 to 805306368 [-Wconstant-conversion]
+    2074 |         { .iova_base = 0x130000000ULL, .size = SZ_512M },
+         |         ~              ^~~~~~~~~~~~~~
+   drivers/iommu/mtk_iommu.c:2073:17: warning: implicit conversion from 'unsigned long long' to 'dma_addr_t' (aka 'unsigned int') changes value from 4563402752 to 268435456 [-Wconstant-conversion]
+    2073 |         { .iova_base = 0x110000000ULL, .size = SZ_512M },
+         |         ~              ^~~~~~~~~~~~~~
+   4 warnings generated.
 
-     9	
-    10	maintainers:
-    11	  - Suzuki K Poulose <suzuki.poulose@arm.com>
-    12	  - Mathieu Poirier <mathieu.poirier@linaro.org>
-    13	
-    14	description: |
-    15	  Arm Embedded Trace Extension(ETE) is a per CPU trace component that
-    16	  allows tracing the CPU execution. It overlaps with the CoreSight ETMv4
-    17	  architecture and has extended support for future architecture changes.
-    18	  The trace generated by the ETE could be stored via legacy CoreSight
-    19	  components (e.g, TMC-ETR) or other means (e.g, using a per CPU buffer
-    20	  Arm Trace Buffer Extension (TRBE)). Since the ETE can be connected to
-    21	  legacy CoreSight components, a node must be listed per instance, along
-    22	  with any optional connection graph as per the coresight bindings.
-    23	  See bindings/arm/coresight.txt.
-    24	
-    25	properties:
-    26	  $nodename:
-    27	    pattern: "^ete([0-9a-f]+)$"
-    28	  compatible:
-    29	    items:
-    30	      - const: arm,embedded-trace-extension
-    31	
-    32	  cpu:
-    33	    description: |
-    34	      Handle to the cpu this ETE is bound to.
-    35	    $ref: /schemas/types.yaml#/definitions/phandle
-    36	
-    37	  out-ports:
-    38	    description: |
-    39	      Output connections from the ETE to legacy CoreSight trace bus.
-    40	    $ref: /schemas/graph.yaml#/properties/ports
-    41	    properties:
-    42	      port:
-    43	        description: Output connection from the ETE to legacy CoreSight Trace bus.
-  > 44	        $ref: /schemas/graph.yaml#/properties/port required:
-    45	
-    46	required:
-    47	  - compatible
-    48	  - cpu
-    49	
+
+vim +2076 drivers/iommu/mtk_iommu.c
+
+  2070	
+  2071	static const struct mtk_iommu_iova_region mt6983_mm_iova_regions[] = {
+  2072		{ .iova_base = 0, .size = MTK_IOMMU_IOVA_SZ_4G },
+  2073		{ .iova_base = 0x110000000ULL, .size = SZ_512M },
+  2074		{ .iova_base = 0x130000000ULL, .size = SZ_512M },
+  2075		{ .iova_base = 0x150000000ULL, .size = SZ_256M },
+> 2076		{ .iova_base = 0x160000000ULL, .size = SZ_256M },
+  2077		[MT6983_VDEC_REGION] = { .iova_base = 0x20000000, .size = 0x12c00000 },
+  2078	};
+  2079	
 
 -- 
 0-DAY CI Kernel Test Service
