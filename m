@@ -1,77 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356341;
-	b=O4wLMXjKAf1sjmubnoLGXqQlAILiBOi11ZIV98nXA2/cmYIYvRzqbLeCYCnOTmCAVZvD
-	 zzRE9MurVMN8/peqdErPD+KWxD/vVneP54qCbboFCaJc2qcVoawt8Yc+kjJLzIKJFZije
-	 GddbJ5TqZOPSjpnbTAoR7ghPLAGuA9Gmn5gDSpXsBoNYV169SAFcy0TCvm2K+U2Odkafz
-	 yFIvXqhBMOGuJSO7zhj2/xlujKgAu6dRikFv+mqqI8qPGSal2elF9VHKQYaSqWRgIhTgH
-	 Z427dbMtL0XO3emM8DP5Esv702IYNqlWi4qKd6M1y+yUj7tLPzYgVyFeMjqJUIy4Xcg==
+	t=1797357243;
+	b=gfpx1n64hTUMhcZwfKFBwt9qLFhl9RIJXVXjna/AevhKRyC63JpM3EROcDkjnzfWfQ4Z
+	 7pXeOHHf+zgpHFr0M3XF5WEzqgOZwPmbLVW53uprcCZk7SElcy2qoKCDO/oBt7Zo/fhv6
+	 sjnFoqKMXLBC8C+a1wcAyebqA8hHJvQparl4OaZ1nLGZJE1aVfyE8wLQTVLdqOIUPCyu2
+	 MP8C91H4YffPPxlIF1rBDX6smNwJJUVbL5oUmYmbjYYPHl87Tu/4727NDBHkNxkyQOLPV
+	 0mBGlLAZyyZNUbEeII5wCo5+H/uJPBIUzQ9ysaz+Nwmv8+mfY1v2aWdW/tZzj0+1xjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356341;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=dMIqxuj0aD3Uwixf1bUF9trkzaFgkVIxYrpD26bGTHc=;
-	b=XgdRXpXnDYwrWxmSx15MQ8hkUR4IqqkGpdh5BfSyey2Mgyk+YHuH0gHHMgPL8eRw2lLf
-	 RDEbiVgo1IUz3Gwk48Ci0qSBAE3/UnCcK9sIL/TYacce06x7BXfCF2fkaBLi6OtpHG+de
-	 iw0ps0CZXubly1AZ+7SKVLDx3t349eE7vF/TOxu2ufBbLXmOkLHs33JXIIQTrRVHPauQe
-	 xlxy3j2prxn8ZWxEoJcQgqN768izY90fc7VPA3Z+a4TZA6/ao2CBODqEazfYo3LS17N+O
-	 qYHR+b1QWhg4YDsojcDJ0rUlCCk7rYZWkISDN65L2SAw/YLGq2czpV2y763Jl4RE3wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357243;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=B+rNLa6umRsxOBWVYH+L71QoMT1Z+Z0rLV0816vQbL8=;
+	b=hlp7vq3Gw0m/soy3V7FGDOnjm1MNVhuenwyrFd/8oKElIQ4AjKAFl7Co19e7P2vcIPfQ
+	 s/0xEOgBeObcM0XTjRtVDOsyOhNqADL23XjokjfU8A0gfzntXDra+tWgUTSu37KdInr12
+	 L7h9o2NS0QgKxzW1JF73mNJkrOU65c5xWO5C4ncqFWoBdv4qXV4a40yijNql7SLgvzMaA
+	 NDevWkxo29CI/hncLyPqrTtcEdL0P/VKuKxxk8Idmqlk2lPC9t8b3dSKgWT4UBKGpGtCW
+	 stzOun1YzDIhUMwEvdRHGLdHh1Ngs5ITe3+aVzQH2xK/O6lZkah7Rr+AXPIYrcuUqdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DImIRTP+;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZDdGVr+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7627F60A2619
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 15 Dec 2026 17:38:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7627F60A2619
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0B4606A31D;
+	Tue, 15 Dec 2026 17:54:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DImIRTP+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797356340; x=1828892340;
-  h=date:from:to:cc:subject:message-id;
-  bh=dMIqxuj0aD3Uwixf1bUF9trkzaFgkVIxYrpD26bGTHc=;
-  b=DImIRTP+qpi72+lE7pxwVEwh0LmbVBzh6d8rj6bixt0C9OruOqIi8Fd3
-   T6KWF/AnQMV+MdvPhaaplHGN9lUKRxyb5ZV5WqLeH8X9WYBS7kaZvjQRw
-   L9xNZ+o5WbWsPSQtjGXDsGiWwvd2TXiV+WO1FS+6mDeFNuor4sGwKPvMU
-   5/k+vFjfkClNiOnpLK3WDkuJY4Ge1MzC0lYXIKH/cFQ6a+/d6setbWpLk
-   jRgVTY3mDOOS76C/3Yjg8XJvlKzyJ01vjeM0Z3PvAQMYmZEWcWZutSb7l
-   bcptFBI0ru2IgQc3Y20a9xomui0V6J0//q4zc2DlsDM8M/eegLm38syfZ
-   g==;
-X-CSE-ConnectionGUID: fCSZTvvMTu6O8VQ6sAgRWA==
-X-CSE-MsgGUID: UwWAy+emSCS+KxMirK5cBQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6355391"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6355391"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 09:38:59 -0800
-X-CSE-ConnectionGUID: r2Ws44I6StOmQfn2U0lyiw==
-X-CSE-MsgGUID: R15wTbenQyegFLt0Mh4P1A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17556449"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 15 Dec 2026 09:38:58 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdWUJ-000000003Mj-0e13;
-	Tue, 15 Dec 2026 17:38:55 +0000
-Date: Tue, 15 Dec 2026 18:38:36 +0100
-From: kernel test robot <lkp@intel.com>
-To: Keith Busch <kbusch@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- x86@kernel.org, Thomas Gleixner <tglx@kernel.org>
-Subject: [tip:irq/msi 2/6] ERROR: modpost: vmlinux: local symbol
- 'disable_irq_noflush' was exported
-Message-ID: <20261215183127.63T04MIX-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZDdGVr+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E4691F00936;
+	Tue, 15 Dec 2026 17:54:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797357243;
+	bh=B+rNLa6umRsxOBWVYH+L71QoMT1Z+Z0rLV0816vQbL8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QZDdGVr+YUUbbkqkWHE9GFEY4F6KEilrSgcrw3z2+brSq8UzFzVd7SkeJw8De3Qvg
+	 L3fV1i7IbwURpzNRtIJ63N65Vo6HQVNpf8pdB2TpDN9XvuR3tOrfgptDk96yUNy12x
+	 ienO5b1ClGp130Q38iXuaPAJoigcTg1/UPi/m8nSVMlPc5YCcn0HVVhK5pkGoeHkSE
+	 3AbYzZNHf+jSPAZqoi29WlFrNr+SeHfPMTJGaSbiUXMJ0gX2JZIKa8NpvqkSrqlYo6
+	 b14pU8Sk0H9aSLuzjYunQvMvgBb+HJ0jZgmVjEtYmcKdPV0w1X4mHJYcYD4nam91si
+	 oFqlahTsXAcHA==
+Message-ID: <48f49d95d0a0c9cd3398a95581cf504f7deab0e4.camel@kernel.org>
+Subject: Re: [ppwaskie-cxl:cxl-type2-hotplug 7/9]
+ drivers/cxl/core/region.c:4594 cxl_provider_detach_region() error: 'host'
+ dereferencing possible ERR_PTR()
+From: PJ Waskiewicz <ppwaskie@kernel.org>
+To: Dan Carpenter <error27@gmail.com>, oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev
+Date: Tue, 15 Dec 2026 09:54:02 -0800
+In-Reply-To: <20261215072853.MiOIOlL9-lkp@intel.com>
+References: <20261215072853.MiOIOlL9-lkp@intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,223 +61,105 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git irq/msi
-head:   fd2c105d0347f2f06959123106160d25929a9289
-commit: ed1f25c00cf94252e7d9770fd2aec410a1c038d8 [2/6] genirq: Add disable_irq_noflush()
-config: loongarch-randconfig-2002-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215183127.63T04MIX-lkp@intel.com/config)
-compiler: loongarch64-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215183127.63T04MIX-lkp@intel.com/reproduce)
+Hi Dan,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215183127.63T04MIX-lkp@intel.com/
+On Tue, 2026-12-15 at 10:01 +0300, Dan Carpenter wrote:
+> tree:=C2=A0=C2=A0
+> https://git.kernel.org/pub/scm/linux/kernel/git/ppwaskie/cxl.git=C2=A0cxl=
+-
+> type2-hotplug
+> head:=C2=A0=C2=A0 312757190ed3aaa3e75537311e06113da9deaa26
+> commit: ef5bb6f762bac8be183d8cc65e1f469d04db1da3 [7/9] cxl/region:
+> Release provider mappings after decommit
+> config: arm64-randconfig-2200-20261215
+> (https://download.01.org/0day-ci/archive/20261215/20261215072853.MiOI
+> OlL9-lkp@intel.com/config)
+> compiler: clang version 21.1.6
+> (https://github.com/llvm/llvm-project=C2=A0a832a5222e489298337fbb5876f8dc=
+a
+> f072c5cca)
+> smatch: v0.5.0-9187-g5189e3fb
+>=20
+> If you fix the issue in a separate patch/commit (i.e. not just a new
+> version of
+> the same patch/commit), kindly add following tags
+> > Reported-by: kernel test robot <lkp@intel.com>
+> > Reported-by: Dan Carpenter <error27@gmail.com>
+> > Closes:
+> > https://lore.kernel.org/r/20261215072853.MiOIOlL9-lkp@intel.com/
+>=20
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+Thanks for the report. I folded the fix into patch 7/9 of cxl-type2-
+hotplug-v2, commit ffe7b6d4f2f9932eb81877a25ef0ebb7d31b302f. The detach
+path now reuses the validated host decoder instead of looking it up
+again.
 
-ERROR: modpost: vmlinux: local symbol 'rt_mutex_base_init' was exported
-ERROR: modpost: vmlinux: local symbol 'rt_mutex_lock_nested' was exported
-ERROR: modpost: vmlinux: local symbol '_rt_mutex_lock_nest_lock' was exported
-ERROR: modpost: vmlinux: local symbol 'rt_mutex_lock_interruptible' was exported
-ERROR: modpost: vmlinux: local symbol 'rt_mutex_lock_killable' was exported
-ERROR: modpost: vmlinux: local symbol 'rt_mutex_trylock' was exported
-ERROR: modpost: vmlinux: local symbol 'rt_mutex_unlock' was exported
-ERROR: modpost: vmlinux: local symbol '__rt_mutex_init' was exported
-ERROR: modpost: vmlinux: local symbol '__raw_spin_lock_init' was exported
-ERROR: modpost: vmlinux: local symbol '__rwlock_init' was exported
-ERROR: modpost: vmlinux: local symbol 'freq_qos_add_request' was exported
-ERROR: modpost: vmlinux: local symbol 'freq_qos_update_request' was exported
-ERROR: modpost: vmlinux: local symbol 'freq_qos_remove_request' was exported
-ERROR: modpost: vmlinux: local symbol 'freq_qos_add_notifier' was exported
-ERROR: modpost: vmlinux: local symbol 'freq_qos_remove_notifier' was exported
-ERROR: modpost: vmlinux: local symbol 'lock_system_sleep' was exported
-ERROR: modpost: vmlinux: local symbol 'unlock_system_sleep' was exported
-ERROR: modpost: vmlinux: local symbol 'ksys_sync_helper' was exported
-ERROR: modpost: vmlinux: local symbol 'register_pm_notifier' was exported
-ERROR: modpost: vmlinux: local symbol 'unregister_pm_notifier' was exported
-ERROR: modpost: vmlinux: local symbol 'pm_report_hw_sleep_time' was exported
-ERROR: modpost: vmlinux: local symbol 'pm_report_max_hw_sleep' was exported
-ERROR: modpost: vmlinux: local symbol 'pm_wq' was exported
-ERROR: modpost: vmlinux: local symbol 'pm_vt_switch_required' was exported
-ERROR: modpost: vmlinux: local symbol 'pm_vt_switch_unregister' was exported
-ERROR: modpost: vmlinux: local symbol 'pm_suspend_target_state' was exported
-ERROR: modpost: vmlinux: local symbol 'pm_suspend_global_flags' was exported
-ERROR: modpost: vmlinux: local symbol 'pm_suspend_default_s2idle' was exported
-ERROR: modpost: vmlinux: local symbol 's2idle_wake' was exported
-ERROR: modpost: vmlinux: local symbol 'suspend_set_ops' was exported
-ERROR: modpost: vmlinux: local symbol 'suspend_valid_only_mem' was exported
-ERROR: modpost: vmlinux: local symbol 'pm_suspend' was exported
-ERROR: modpost: vmlinux: local symbol 'pm_hibernation_mode_is_suspend' was exported
-ERROR: modpost: vmlinux: local symbol 'hibernation_set_ops' was exported
-ERROR: modpost: vmlinux: local symbol 'system_entering_hibernation' was exported
-ERROR: modpost: vmlinux: local symbol 'hibernate_quiet_exec' was exported
-ERROR: modpost: vmlinux: local symbol 'console_printk' was exported
-ERROR: modpost: vmlinux: local symbol 'ignore_console_lock_warning' was exported
-ERROR: modpost: vmlinux: local symbol '__tracepoint_console' was exported
-ERROR: modpost: vmlinux: local symbol '__traceiter_console' was exported
-ERROR: modpost: vmlinux: local symbol '__SCK__tp_func_console' was exported
-ERROR: modpost: vmlinux: local symbol 'oops_in_progress' was exported
-ERROR: modpost: vmlinux: local symbol 'console_list' was exported
-ERROR: modpost: vmlinux: local symbol 'lockdep_assert_console_list_lock_held' was exported
-ERROR: modpost: vmlinux: local symbol 'console_srcu_read_lock_is_held' was exported
-ERROR: modpost: vmlinux: local symbol 'console_list_lock' was exported
-ERROR: modpost: vmlinux: local symbol 'console_list_unlock' was exported
-ERROR: modpost: vmlinux: local symbol 'console_srcu_read_lock' was exported
-ERROR: modpost: vmlinux: local symbol 'console_srcu_read_unlock' was exported
-ERROR: modpost: vmlinux: local symbol 'console_set_on_cmdline' was exported
-ERROR: modpost: vmlinux: local symbol 'vprintk_emit' was exported
-ERROR: modpost: vmlinux: local symbol 'vprintk_default' was exported
-ERROR: modpost: vmlinux: local symbol '_printk' was exported
-ERROR: modpost: vmlinux: local symbol 'match_devname_and_update_preferred_console' was exported
-ERROR: modpost: vmlinux: local symbol 'console_suspend_enabled' was exported
-ERROR: modpost: vmlinux: local symbol 'console_verbose' was exported
-ERROR: modpost: vmlinux: local symbol 'console_lock' was exported
-ERROR: modpost: vmlinux: local symbol 'console_trylock' was exported
-ERROR: modpost: vmlinux: local symbol 'is_console_locked' was exported
-ERROR: modpost: vmlinux: local symbol 'console_unlock' was exported
-ERROR: modpost: vmlinux: local symbol 'console_suspend' was exported
-ERROR: modpost: vmlinux: local symbol 'console_resume' was exported
-ERROR: modpost: vmlinux: local symbol 'register_console' was exported
-ERROR: modpost: vmlinux: local symbol 'unregister_console' was exported
-ERROR: modpost: vmlinux: local symbol 'console_force_preferred_locked' was exported
-ERROR: modpost: vmlinux: local symbol '__printk_ratelimit' was exported
-ERROR: modpost: vmlinux: local symbol 'printk_timed_ratelimit' was exported
-ERROR: modpost: vmlinux: local symbol 'kmsg_dump_register' was exported
-ERROR: modpost: vmlinux: local symbol 'kmsg_dump_unregister' was exported
-ERROR: modpost: vmlinux: local symbol 'kmsg_dump_reason_str' was exported
-ERROR: modpost: vmlinux: local symbol 'kmsg_dump_get_line' was exported
-ERROR: modpost: vmlinux: local symbol 'kmsg_dump_get_buffer' was exported
-ERROR: modpost: vmlinux: local symbol 'kmsg_dump_rewind' was exported
-ERROR: modpost: vmlinux: local symbol 'vprintk' was exported
-ERROR: modpost: vmlinux: local symbol 'nbcon_can_proceed' was exported
-ERROR: modpost: vmlinux: local symbol 'nbcon_enter_unsafe' was exported
-ERROR: modpost: vmlinux: local symbol 'nbcon_exit_unsafe' was exported
-ERROR: modpost: vmlinux: local symbol 'nbcon_reacquire_nobuf' was exported
-ERROR: modpost: vmlinux: local symbol 'nbcon_device_try_acquire' was exported
-ERROR: modpost: vmlinux: local symbol 'nbcon_device_release' was exported
-ERROR: modpost: vmlinux: local symbol 'nbcon_write_context_is_braille' was exported
-ERROR: modpost: vmlinux: local symbol 'prb_reserve' was exported
-ERROR: modpost: vmlinux: local symbol 'prb_commit' was exported
-ERROR: modpost: vmlinux: local symbol 'prb_read_valid' was exported
-ERROR: modpost: vmlinux: local symbol 'prb_init' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_get_nr_irqs' was exported
-ERROR: modpost: vmlinux: local symbol 'generic_handle_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'generic_handle_irq_safe' was exported
-ERROR: modpost: vmlinux: local symbol 'generic_handle_domain_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'generic_handle_domain_irq_safe' was exported
-ERROR: modpost: vmlinux: local symbol 'generic_handle_demux_domain_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_free_descs' was exported
-ERROR: modpost: vmlinux: local symbol '__irq_alloc_descs' was exported
-ERROR: modpost: vmlinux: local symbol '__irq_set_lockdep_class' was exported
-ERROR: modpost: vmlinux: local symbol 'handle_bad_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'no_action' was exported
-ERROR: modpost: vmlinux: local symbol 'synchronize_hardirq' was exported
-ERROR: modpost: vmlinux: local symbol 'synchronize_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_set_vcpu_affinity' was exported
-ERROR: modpost: vmlinux: local symbol 'disable_irq_nosync' was exported
->> ERROR: modpost: vmlinux: local symbol 'disable_irq_noflush' was exported
-ERROR: modpost: vmlinux: local symbol 'disable_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'disable_hardirq' was exported
-ERROR: modpost: vmlinux: local symbol 'enable_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_set_irq_wake' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_wake_thread' was exported
-ERROR: modpost: vmlinux: local symbol 'free_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'request_threaded_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'request_any_context_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'enable_percpu_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_percpu_is_enabled' was exported
-ERROR: modpost: vmlinux: local symbol 'disable_percpu_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'free_percpu_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'request_percpu_irq_affinity' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_get_irqchip_state' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_set_irqchip_state' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_has_action' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_check_status_bit' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_set_chip' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_set_irq_type' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_set_handler_data' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_set_chip_data' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_get_irq_data' was exported
-ERROR: modpost: vmlinux: local symbol 'handle_nested_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'handle_simple_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'handle_untracked_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'handle_level_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'handle_fasteoi_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'handle_fasteoi_nmi' was exported
-ERROR: modpost: vmlinux: local symbol 'handle_edge_irq' was exported
-ERROR: modpost: vmlinux: local symbol '__irq_set_handler' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_set_chained_handler_and_data' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_set_chip_and_handler_name' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_modify_status' was exported
-ERROR: modpost: vmlinux: local symbol 'handle_fasteoi_ack_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'handle_fasteoi_mask_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_set_parent_state' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_get_parent_state' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_shutdown_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_startup_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_enable_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_disable_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_ack_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_mask_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_mask_ack_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_unmask_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_eoi_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_set_affinity_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_set_type_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_retrigger_hierarchy' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_set_vcpu_affinity_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_set_wake_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_request_resources_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_chip_release_resources_parent' was exported
-ERROR: modpost: vmlinux: local symbol 'dummy_irq_chip' was exported
-ERROR: modpost: vmlinux: local symbol 'devm_request_threaded_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'devm_request_any_context_irq' was exported
-ERROR: modpost: vmlinux: local symbol 'devm_free_irq' was exported
-ERROR: modpost: vmlinux: local symbol '__devm_irq_alloc_descs' was exported
-ERROR: modpost: vmlinux: local symbol 'devm_irq_alloc_generic_chip' was exported
-ERROR: modpost: vmlinux: local symbol 'devm_irq_setup_generic_chip' was exported
-ERROR: modpost: vmlinux: local symbol 'devm_irq_domain_instantiate' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_gc_noop' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_gc_mask_disable_reg' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_gc_mask_set_bit' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_gc_mask_clr_bit' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_gc_unmask_enable_reg' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_gc_ack_set_bit' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_gc_mask_disable_and_ack_set' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_gc_set_wake' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_alloc_generic_chip' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_alloc_generic_chips' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_remove_generic_chips' was exported
-ERROR: modpost: vmlinux: local symbol '__irq_alloc_domain_generic_chips' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_get_domain_generic_chip' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_generic_chip_ops' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_setup_generic_chip' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_setup_alt_chip' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_remove_generic_chip' was exported
-ERROR: modpost: vmlinux: local symbol 'probe_irq_on' was exported
-ERROR: modpost: vmlinux: local symbol 'probe_irq_mask' was exported
-ERROR: modpost: vmlinux: local symbol 'probe_irq_off' was exported
-ERROR: modpost: vmlinux: local symbol 'irqchip_fwnode_ops' was exported
-ERROR: modpost: vmlinux: local symbol '__irq_domain_alloc_fwnode' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_free_fwnode' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_instantiate' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_remove' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_update_bus_token' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_create_simple' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_create_legacy' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_find_matching_fwspec' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_set_default_domain' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_get_default_domain' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_associate' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_domain_associate_many' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_create_mapping_affinity' was exported
-ERROR: modpost: vmlinux: local symbol 'of_phandle_args_to_fwspec' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_create_fwspec_mapping' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_create_of_mapping' was exported
-ERROR: modpost: vmlinux: local symbol 'irq_dispose_mapping' was exported
-ERROR: modpost: vmlinux: local symbol '__irq_resolve_mapping' was exported
+I reproduced the warning with Smatch using the reported arm64 config.
+The warning is gone with the fix, and there are no new diagnostics in
+region.c.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Cheers,
+-PJ
+
+> New smatch warnings:
+> drivers/cxl/core/region.c:4594 cxl_provider_detach_region() error:
+> 'host' dereferencing possible ERR_PTR()
+>=20
+> vim +/host +4594 drivers/cxl/core/region.c
+>=20
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4577=C2=A0 static int
+> cxl_provider_detach_region(struct cxl_region *cxlr,
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0
+> 4578=C2=A0=C2=A0=09=09=09=09=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct cxl_end=
+point_decoder *cxled)
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4579=C2=A0 {
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4580=C2=A0=C2=A0=09struct c=
+xl_decoder
+> *host;
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4581=C2=A0=C2=A0=09struct c=
+xl_region
+> *detach;
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4582=C2=A0=C2=A0=09int rc;
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4583=C2=A0=20
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0
+> 4584=C2=A0=C2=A0=09lockdep_assert_held_write(&cxl_rwsem.region);
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0
+> 4585=C2=A0=C2=A0=09lockdep_assert_held_write(&cxl_rwsem.dpa);
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4586=C2=A0=C2=A0=09rc =3D
+> cxl_provider_validate_path(cxlr, cxled);
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4587=C2=A0=C2=A0=09if (rc)
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4588=C2=A0=C2=A0=09=09retur=
+n rc;
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0
+> 4589=C2=A0=C2=A0=09set_bit(CXL_REGION_F_NEEDS_RESET, &cxlr->flags);
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4590=C2=A0=C2=A0=09rc =3D
+> cxl_region_invalidate_memregion(cxlr);
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4591=C2=A0=C2=A0=09if (rc)
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4592=C2=A0=C2=A0=09=09retur=
+n rc;
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4593=C2=A0=C2=A0=09host =3D
+> cxl_provider_host_decoder(cxlr, cxled);
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07 @4594=C2=A0=C2=A0=09rc =3D host-
+> >reset_prepare(host);
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0
+> ^^^^^^^^^^^^^^^^^^^
+> Apparently cxl_provider_host_decoder() can return error pointers?
+>=20
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4595=C2=A0=C2=A0=09if (rc)
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4596=C2=A0=C2=A0=09=09retur=
+n rc;
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4597=C2=A0=C2=A0=09rc =3D c=
+xled-
+> >cxld.reset_prepare(&cxled->cxld);
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4598=C2=A0=C2=A0=09if (rc)
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4599=C2=A0=C2=A0=09=09retur=
+n rc;
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0 4600=C2=A0=20
+> ef5bb6f762bac8 PJ Waskiewicz 2026-12-07=C2=A0
+> 4601=C2=A0=C2=A0=09clear_bit(CXL_REGION_F_AUTO, &cxlr->flags);
