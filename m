@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319554;
-	b=YAbmeQAkq6o/1E7QZ0xYVhQdfpBgwoRKXottb7jffmhPhAGVzqOeHqzGtBLQOVVkvcAb
-	 sRFpjazhYJKefkpfEjplnUmqgFiw0aNtxtApJ81qArhTyKQ+n1IjcdcowSx9VLTdxo9Y5
-	 k9UOKp4FZH3l8Ld/QeDz8PRBjJRf/H9kUjqbVG4g7TomjxT44crnU/bSNzCTZWQHt91Lr
-	 m0Ub/2pHOXvUGcHRreBUB3Wygi0bqcVl0WCbjczkr1bH5jej/XRP1X5tZN642G0Ba5Vg2
-	 crjSk/JswWPb6F6hVwYxFmu12TG2wIwQjz4hYbG0qG9z10klvqV8/ucYwz4B3pYG+JA==
+	t=1797322010;
+	b=1ZoE9kXR9Np1bstdA34Dort71WFU+2wE9nygIoZSPkpRt803OC4yJouvCWudpFvW7tOa
+	 Wiy+Zq0KZC77r9ylv/KoP5aUnVLFp/okGaXBkpLqm4e1UC9xb2yMSIH1EHTFVTFKI8A44
+	 m7Vdlv/63UipO8eGtimY5prIcdSV9gc5FJ6utttVfQ/wE/Ku/IMzylKbZTrok+1sFMz+5
+	 kdOFho1RSOGqKardXj+Kz4jbILuYdIncC4V6hWdpZUxrzii5Vq36+We2Fc9K2h0FTFbhJ
+	 n/NPQoQmbuF8Y0uNSdM3bW0FYZYimEQRh5qP9GpNA+dQCCPC+ZEPREK3EPfU3si6IYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319554;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322010;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=44e0OMj9kr4tlrRvJxIxth0ujGyTYVeIAQ9EHp0MuHs=;
-	b=EUYcdXPuU9HgXPQx3/wA+nQe5Fgc2Vyz50cm+oZvt69LQrN8yRpq1vYJS2xadWGXeXQz
-	 t3ctyv4YGSKPs4ulgSPY1uU+H4Mmi8FcYTfqL/bw2pDc3Atp0jKdhT0mpKe20n10lBQg2
-	 XCZ09t9k12Kj9pRrvohi2nxBvpcCd4ZvjT2iTG/0DX4OEPtgyezLcaW2YvjXliRMno+HN
-	 wfNh/3R1Fag6NIhfGObJWK3qSVEaj7GZlGU46xcxzpkfBNy8/m53mcLzHgn8TJZMgld+j
-	 dEKSBA9Dq6jP+KA6EtL0cbA2BIXzGTOmUTY1CU+c1inyLn8aNYbsoEWO412JuR05vzw==
+	bh=whUET9SzEXPfXmn92RDtvD3MmdAEI3JGUvJcwfYVTQA=;
+	b=UVFFZhN/WaY51bYs/oqWfrDRbwOpzr+39qmFf0lT76GgkcxWHS0GJlyomQaJGKfB2Gwi
+	 y3w4DQA2Y4Qn9WVN5QjGb1Rqf0lPiGMu6CXcho9ty1UO2y03EVwbLU1AcYZIfw/gVflAe
+	 tgGbEIQ4xLwqbqLySvIu2jHfvAc3Zz7p+B1Zem082gy1ECheq9gAM3/WcV7hior6AFknc
+	 6xjr96pSH1ALUoGUyDq6SeAnCwxabqIUV2uqj5PPQH1a2Fh6cFHKnmzPoaISZ0YHc8MPs
+	 V66eqWpKTPfXHIlVVUP+kf2nRdFIRwPSNDdqsVwiatv7dVzyIX9NkdX4O87NjWzGhdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=POsrtkBt;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J3Wdl0sE;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BC8606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 15 Dec 2026 07:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0BC8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB90606A31D
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 15 Dec 2026 08:06:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FB90606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=POsrtkBt
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J3Wdl0sE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797319554; x=1828855554;
+  t=1797322011; x=1828858011;
   h=date:from:to:cc:subject:message-id;
-  bh=44e0OMj9kr4tlrRvJxIxth0ujGyTYVeIAQ9EHp0MuHs=;
-  b=POsrtkBtCGaIcMYZbBoQkEr3CU2Beo6n7VHeMnPAan+DIhZ9PSQHUn6L
-   XaysQUQGIUpvgP4oB+9VbNvRvKGvYDsukZp7IaNpVg6XfYdEixWE4EmtQ
-   4kK2KX+Ebu6Am4V1eIXD45FhklgmMmn1BswZOR78wiyFKVnkcCcZPMgPy
-   xEf+qiiWFB2Fqqr0jLVc2vehd5WjjtU78GBT8FZ7+xJwgTX8eFPD3eQvV
-   l/cFHWNTt56HuPlRAVSDmjg1fTRw2M3m+7v+ixulskwir815sbCX5S8XJ
-   Sny6GlEcy4HFKWH9ho1dS6pcIYfqo4FoJImucoma1zdmBYXXwfZNC1Cx3
-   A==;
-X-CSE-ConnectionGUID: 10Nn1tE8ReGiD2Af3tlUTA==
-X-CSE-MsgGUID: uDYQfRX8SSSR2ST8d57dfQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6282698"
+  bh=whUET9SzEXPfXmn92RDtvD3MmdAEI3JGUvJcwfYVTQA=;
+  b=J3Wdl0sEXp6zixIZ4MlE+bBgbMvnOMY3SE6+rEerLqiGdC6OP4OdSTF/
+   POqxajVv10RjzxwufMaQZFIgfviorxDYY3wrhP+9YR+lJMsBLNk/srcJU
+   zJItSuoG7jg/ZGBkiKW9c23XdMTZGfhl0z3B5oUsqO+8co6tXrvbL4Myr
+   GgWq8GQi6jZNiWOv39EFHYS4Mc38lgXXf1QBjeM+cccOyVr/d+GTdIe80
+   DjneiGE0AYgKgp6Z2vHqmryv+Q0DiuF6Z0DUmxDnpdgJLZjsLODu3UIRy
+   rgiAIGKiWGMhwfWSxNk7mOO4dkFZlv0XGatdu04JNQkuL2yRIe/+GsrPx
+   g==;
+X-CSE-ConnectionGUID: OQtRPCi5SAKQA6kzMWO3/w==
+X-CSE-MsgGUID: JZ2wot0rTcix8s8YZpmdgg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6286420"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6282698"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 23:25:39 -0800
-X-CSE-ConnectionGUID: JjFtHjERQSag89BVW3bC3A==
-X-CSE-MsgGUID: tzBlTCU6TjepcMZjmvW0OQ==
+   d="scan'208";a="6286420"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:06:40 -0800
+X-CSE-ConnectionGUID: Srm3LCy9S2am5NXudfuNtg==
+X-CSE-MsgGUID: tmMseunAR/+BqHK6B/MeUw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17071224"
+   d="scan'208";a="16709860"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 14 Dec 2026 23:25:37 -0800
+  by orviesa005.jf.intel.com with ESMTP; 15 Dec 2026 00:06:38 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdMuk-000000003AH-2leA;
-	Tue, 15 Dec 2026 07:25:34 +0000
-Date: Tue, 15 Dec 2026 08:24:53 +0100
+	id 1xdNYS-000000003Am-0iZw;
+	Tue, 15 Dec 2026 08:06:36 +0000
+Date: Tue, 15 Dec 2026 09:06:04 +0100
 From: kernel test robot <lkp@intel.com>
 To: cros-kernel-buildreports@googlegroups.com
 Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android15-6.6 1/1] fs/open.c:1181: warning:
- Function parameter or member 'user_file' not described in 'backing_file_open'
-Message-ID: <20261215081539.P6F8T9gz-lkp@intel.com>
+Subject: [android-common:android16-6.12-p3s 51/51]
+ include/linux/compiler.h:166:45: error: '__UNIQUE_ID_y_792' undeclared; did
+ you mean '__UNIQUE_ID_x_791'?
+Message-ID: <20261215090257.avCfBhAh-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -80,77 +81,142 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-Hi Paul,
-
-FYI, the error/warning still remains.
-
-tree:   https://android.googlesource.com/kernel/common android15-6.6
-head:   17e911df94167eb60af4be8b5523b1eac8eb157b
-commit: 41c5b269af8b1f0bffcab7766a793f294ae6764e [1/1] lsm: add backing_file LSM hooks
-config: arm-randconfig-2004-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215081539.P6F8T9gz-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 2026b46b7de9262c76a75cc97c8daf3af7bc261e)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215081539.P6F8T9gz-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android16-6.12-p3s
+head:   b4fbf99aea3812b6b0d3ad7c99808f656a9892df
+commit: a2455ffa745409fec5dd2b0fb1e6fbc7b764c096 [51/51] UPSTREAM: block: introduce bio_in_atomic()
+config: arm64-randconfig-2005-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215090257.avCfBhAh-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 14.4.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215090257.avCfBhAh-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215081539.P6F8T9gz-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215090257.avCfBhAh-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
->> fs/open.c:1181: warning: Function parameter or member 'user_file' not described in 'backing_file_open'
->> fs/open.c:1181: warning: Excess function parameter 'path' description in 'backing_file_open'
+   In file included from include/linux/blk-crypto.h:127,
+                    from include/linux/blk-crypto-profile.h:10,
+                    from include/linux/mmc/host.h:19,
+                    from drivers/mmc/host/mmci.c:23:
+   include/linux/blkdev.h:1837:24: error: field 'req_list' has incomplete type
+    1837 |         struct rq_list req_list;
+         |                        ^~~~~~~~
+   In file included from <command-line>:
+   drivers/mmc/host/mmci.c: In function 'mmci_probe':
+>> include/linux/compiler.h:166:45: error: '__UNIQUE_ID_y_792' undeclared (first use in this function); did you mean '__UNIQUE_ID_x_791'?
+     166 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+         |                                             ^~~~~~~~~~~~
+   include/linux/compiler_types.h:537:23: note: in definition of macro '__compiletime_assert'
+     537 |                 if (!(condition))                                       \
+         |                       ^~~~~~~~~
+   include/linux/compiler_types.h:557:9: note: in expansion of macro '_compiletime_assert'
+     557 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+         |         ^~~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:39:37: note: in expansion of macro 'compiletime_assert'
+      39 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+         |                                     ^~~~~~~~~~~~~~~~~~
+   include/linux/minmax.h:93:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
+      93 |         BUILD_BUG_ON_MSG(!__types_ok(ux, uy),           \
+         |         ^~~~~~~~~~~~~~~~
+   include/linux/minmax.h:49:25: note: in expansion of macro 'is_signed_type'
+      49 | #define __sign_use(ux) (is_signed_type(typeof(ux)) ? \
+         |                         ^~~~~~~~~~~~~~
+   include/linux/minmax.h:75:27: note: in expansion of macro '__sign_use'
+      75 |         (__sign_use(ux) & __sign_use(uy))
+         |                           ^~~~~~~~~~
+   include/linux/minmax.h:93:27: note: in expansion of macro '__types_ok'
+      93 |         BUILD_BUG_ON_MSG(!__types_ok(ux, uy),           \
+         |                           ^~~~~~~~~~
+   include/linux/minmax.h:98:9: note: in expansion of macro '__careful_cmp_once'
+      98 |         __careful_cmp_once(op, x, y, __UNIQUE_ID(x_), __UNIQUE_ID(y_))
+         |         ^~~~~~~~~~~~~~~~~~
+   include/linux/compiler_types.h:97:22: note: in expansion of macro '___PASTE'
+      97 | #define __PASTE(a,b) ___PASTE(a,b)
+         |                      ^~~~~~~~
+   include/linux/compiler.h:166:29: note: in expansion of macro '__PASTE'
+     166 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+         |                             ^~~~~~~
+   include/linux/compiler_types.h:97:22: note: in expansion of macro '___PASTE'
+      97 | #define __PASTE(a,b) ___PASTE(a,b)
+         |                      ^~~~~~~~
+   include/linux/compiler.h:166:37: note: in expansion of macro '__PASTE'
+     166 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+         |                                     ^~~~~~~
+   include/linux/minmax.h:98:55: note: in expansion of macro '__UNIQUE_ID'
+      98 |         __careful_cmp_once(op, x, y, __UNIQUE_ID(x_), __UNIQUE_ID(y_))
+         |                                                       ^~~~~~~~~~~
+   include/linux/minmax.h:105:25: note: in expansion of macro '__careful_cmp'
+     105 | #define min(x, y)       __careful_cmp(min, x, y)
+         |                         ^~~~~~~~~~~~~
+   drivers/mmc/host/mmci.c:2333:40: note: in expansion of macro 'min'
+    2333 |                                 fmax : min(host->mclk, fmax);
+         |                                        ^~~
+   include/linux/compiler.h:166:45: note: each undeclared identifier is reported only once for each function it appears in
+     166 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+         |                                             ^~~~~~~~~~~~
+   include/linux/compiler_types.h:537:23: note: in definition of macro '__compiletime_assert'
+     537 |                 if (!(condition))                                       \
+         |                       ^~~~~~~~~
+   include/linux/compiler_types.h:557:9: note: in expansion of macro '_compiletime_assert'
+     557 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+         |         ^~~~~~~~~~~~~~~~~~~
+   include/linux/build_bug.h:39:37: note: in expansion of macro 'compiletime_assert'
+      39 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+         |                                     ^~~~~~~~~~~~~~~~~~
+   include/linux/minmax.h:93:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
+      93 |         BUILD_BUG_ON_MSG(!__types_ok(ux, uy),           \
+         |         ^~~~~~~~~~~~~~~~
+   include/linux/minmax.h:49:25: note: in expansion of macro 'is_signed_type'
+      49 | #define __sign_use(ux) (is_signed_type(typeof(ux)) ? \
+         |                         ^~~~~~~~~~~~~~
+   include/linux/minmax.h:75:27: note: in expansion of macro '__sign_use'
+      75 |         (__sign_use(ux) & __sign_use(uy))
+         |                           ^~~~~~~~~~
+   include/linux/minmax.h:93:27: note: in expansion of macro '__types_ok'
+      93 |         BUILD_BUG_ON_MSG(!__types_ok(ux, uy),           \
+         |                           ^~~~~~~~~~
+   include/linux/minmax.h:98:9: note: in expansion of macro '__careful_cmp_once'
+      98 |         __careful_cmp_once(op, x, y, __UNIQUE_ID(x_), __UNIQUE_ID(y_))
+         |         ^~~~~~~~~~~~~~~~~~
+   include/linux/compiler_types.h:97:22: note: in expansion of macro '___PASTE'
+      97 | #define __PASTE(a,b) ___PASTE(a,b)
+         |                      ^~~~~~~~
+   include/linux/compiler.h:166:29: note: in expansion of macro '__PASTE'
+     166 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+         |                             ^~~~~~~
+   include/linux/compiler_types.h:97:22: note: in expansion of macro '___PASTE'
+      97 | #define __PASTE(a,b) ___PASTE(a,b)
+         |                      ^~~~~~~~
+   include/linux/compiler.h:166:37: note: in expansion of macro '__PASTE'
+     166 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+         |                                     ^~~~~~~
+   include/linux/minmax.h:98:55: note: in expansion of macro '__UNIQUE_ID'
+      98 |         __careful_cmp_once(op, x, y, __UNIQUE_ID(x_), __UNIQUE_ID(y_))
+         |                                                       ^~~~~~~~~~~
+   include/linux/minmax.h:105:25: note: in expansion of macro '__careful_cmp'
+     105 | #define min(x, y)       __careful_cmp(min, x, y)
+         |                         ^~~~~~~~~~~~~
+   drivers/mmc/host/mmci.c:2333:40: note: in expansion of macro 'min'
+    2333 |                                 fmax : min(host->mclk, fmax);
+         |                                        ^~~
+   drivers/mmc/host/mmci.c: At top level:
+   drivers/mmc/host/mmci.c:53:21: warning: 'fmax' defined but not used [-Wunused-variable]
+      53 | static unsigned int fmax = 515633;
+         |                     ^~~~
 
 
-vim +1181 fs/open.c
+vim +166 include/linux/compiler.h
 
-cbb0b9d4bbcfa96 Amir Goldstein          2023-06-15  1162  
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1163  /**
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1164   * backing_file_open - open a backing file for kernel internal use
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1165   * @path:	path of the file to open
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1166   * @flags:	open flags
-35931eb3945b8d3 Matthew Wilcox (Oracle  2023-08-18  1167)  * @real_path:	path of the backing file
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1168   * @cred:	credentials for open
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1169   *
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1170   * Open a backing file for a stackable filesystem (e.g., overlayfs).
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1171   * @path may be on the stackable filesystem and backing inode on the
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1172   * underlying filesystem. In this case, we want to be able to return
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1173   * the @real_path of the backing inode. This is done by embedding the
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1174   * returned file into a container structure that also stores the path of
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1175   * the backing inode on the underlying filesystem, which can be
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1176   * retrieved using backing_file_real_path().
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1177   */
-41c5b269af8b1f0 Paul Moore              2026-06-27  1178  struct file *backing_file_open(const struct file *user_file, int flags,
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1179  			       const struct path *real_path,
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1180  			       const struct cred *cred)
-2abc77af89e1758 Al Viro                 2018-07-12 @1181  {
-41c5b269af8b1f0 Paul Moore              2026-06-27  1182  	const struct path *user_path = &user_file->f_path;
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1183  	struct file *f;
-2abc77af89e1758 Al Viro                 2018-07-12  1184  	int error;
-2abc77af89e1758 Al Viro                 2018-07-12  1185  
-41c5b269af8b1f0 Paul Moore              2026-06-27  1186  	f = alloc_empty_backing_file(flags, cred, user_file);
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1187  	if (IS_ERR(f))
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1188  		return f;
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1189  
-41c5b269af8b1f0 Paul Moore              2026-06-27  1190  	f->f_path = *user_path;
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1191  	path_get(real_path);
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1192  	*backing_file_real_path(f) = *real_path;
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1193  	error = do_dentry_open(f, d_inode(real_path->dentry), NULL);
-2abc77af89e1758 Al Viro                 2018-07-12  1194  	if (error) {
-2abc77af89e1758 Al Viro                 2018-07-12  1195  		fput(f);
-2abc77af89e1758 Al Viro                 2018-07-12  1196  		f = ERR_PTR(error);
-2abc77af89e1758 Al Viro                 2018-07-12  1197  	}
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1198  
-2abc77af89e1758 Al Viro                 2018-07-12  1199  	return f;
-2abc77af89e1758 Al Viro                 2018-07-12  1200  }
-62d53c4a1dfe347 Amir Goldstein          2023-06-15  1201  EXPORT_SYMBOL_GPL(backing_file_open);
-2abc77af89e1758 Al Viro                 2018-07-12  1202  
+fe8c8a126806fea Cesar Eduardo Barros 2013-11-25  165  
+a8306f2d4dcea03 Nick Desaulniers     2023-08-31 @166  #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+6f33d58794ef4ce Rusty Russell        2012-11-22  167  
 
-:::::: The code at line 1181 was first introduced by commit
-:::::: 2abc77af89e17582db9039293c8ac881c8c96d79 new helper: open_with_fake_path()
+:::::: The code at line 166 was first introduced by commit
+:::::: a8306f2d4dcea03538c70c26d2948483f70254ff compiler.h: unify __UNIQUE_ID
 
-:::::: TO: Al Viro <viro@zeniv.linux.org.uk>
-:::::: CC: Al Viro <viro@zeniv.linux.org.uk>
+:::::: TO: Nick Desaulniers <ndesaulniers@google.com>
+:::::: CC: Andrew Morton <akpm@linux-foundation.org>
 
 -- 
 0-DAY CI Kernel Test Service
