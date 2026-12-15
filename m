@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797302308;
-	b=WLGneaKdQPIXXZSeCDnUov6cOHYL37z/vgsDKe6d3RXI9+1PDTf5Ykftwog2qkij2uDK
-	 kViEeH8cmDLTSLHlA4GR5GlJWW+LtT3B5KacWKmxGPNorvbNrf7+tuUt4yypiON9QDiH6
-	 E8qS70QBv9lLcaw6tfLxJyAQoaNucUdAroJg8v/fhkZ5db1qA2APspUYnKrIY3soeLTb6
-	 JISmx4JjoWS11rUGLk6RqUjsE8QCgpy6E/2mqPTWHhys49VfQnqbAISH4vYnaQpFeMxhD
-	 cZ/cC0kdMNcczRd25UlvGziIUHwyq4vj+D4PguGnVgukDV5yT02JFLU/ae+zcjdmhlQ==
+	t=1797304167;
+	b=Dl7RG1PlqMrqDoI69OQaRotp4YhW9/bmQOLuxNFCJwA5nQaTcLkNg1J3xUocHFHJ/jHi
+	 2r9mU5jSSLnHCPncTD3UzFjzsVV5jknmb+AZx71drxyCwKetRpmYmz4KN1xqcz0w4vSgz
+	 CtGy83e0nSsezKwN0JkdIWfygSOXRIrxGM11LzNCcDE2Q1qieUVORu9MJHw4IUxEWcT8+
+	 imxSSjiL7wTh+WZgHgMtHs+aiOSSAK1cvS8t9kq+NN+7KqqpPpcPdw9WVIE1hJrqFwWOS
+	 GKd3pkjfxGh78CG4MeTjAiG49uQrDzC6Lr00E9LYw5NgBezt6IhGoE5VBALT0BKfaqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304167;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=74DzQr1INWS67vZ+8RVycteXHQ2C6WlMYUuQQBNlqXY=;
-	b=yt3DdEVe7+7i6x9r26gkOSMhZ6+gNFlK4G2+aBfnzuAHtWX03YsctPrLTD8GCbJtbxts
-	 Jr7wfuJo2H9VSo7MLDh9/2juauB5UZjo9bk5A4GMaOPREiwFsfxHREor4sdT9fgQSurfu
-	 LtN7xf1c3JE6Oi+KTCs+dczXNuusrZhwGpPM4JNqQvIyZGJaTnu0Uy5Qoli6uDCgfUkeH
-	 zzpBtZK1BnBzm3Lfy3OLECL3/OOyf1sxSuORta7uoFmUFGQ1ujzkGyLHva8n8gkksIeCs
-	 65gOFMhIIzRPOnL0HJ9SF8s0+HfK7fX/bV+CBA+jiDx4EmQ7TFz7uQUETCqfZWNJsNg==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=3/QyPfkhoy9hJNGZEsuR7/cCtGdVHRyB9zxKwrwy/oA=;
+	b=MqFZd08Gh+JvNDJBNotaVGHL+Bk4UAgkI4TLR7l5RxN5YvocSfdMbPmNlcv55Jd7IM0J
+	 pZBtCsBUPifnUTmEUs1hPHW/yqqezjnG/J+geB/PWc5ySv41DvIIMcIuTD5IqsfrftZf0
+	 kAFL2OlLk/SBJIMjMOqXTsLurfBiHP1oP/OgWSvD1iyT79dpU9o2AlnC8nRB1ithPqFJu
+	 ud/1x/OEy0bGba01gfG+3llTLeTOm49ECdsFWGthesS7qlBkJhAKlzW0aB/0X3ICmeNmi
+	 S/3EstXw3ShbWXIxb1pBkrVr+D041hFy5YObTDxTdWydFUnGQ4wnkqEGxloW5Hgog3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xdex+G8j;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fLw5T5Fq;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6228A606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 15 Dec 2026 02:38:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6228A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 188C9606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 15 Dec 2026 03:09:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 188C9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xdex+G8j
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fLw5T5Fq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797302309; x=1828838309;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=hXPE4p23v16NHG9S0tBm+wfkKV+vuJaok5NdlNJSsmQ=;
-  b=Xdex+G8jxoqxmgFYsjAk0o36TQtC/o7AX4zqF7eO5gFFNj9pJbqi8dOV
-   zr8bBC3Bv7SoY/tIm/CWg5xlgxNBzNzNtxlucMbbNnLOElPWFnTUBaIJ7
-   pChlpH00a99eT6n3WKxmK9agRyDWOyCduBv4JzYvPmr9u+m8Qpqp2Zi26
-   ZHZ/tsTkpatBPLZ1IuvDbVmftEHkc7Ge6kB/SZgJAhFj2OVZl4pXT50DA
-   tg78qmhdSZf+q6xJ3kRG4jVmg6zzb44GDZybOschpI/5mVewNhOzVdCk7
-   IgfFothgTJEcQTDBa4P+iWnus/gncHuFCgQ6ww8um2YmTqQSVHTNfexP3
-   g==;
-X-CSE-ConnectionGUID: VyX6YzMFS5+bYwFtX8TYIA==
-X-CSE-MsgGUID: I4ZYe7VnSVmS/bcHYSl6CA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="1107806"
+  t=1797304167; x=1828840167;
+  h=date:from:to:cc:subject:message-id;
+  bh=3/QyPfkhoy9hJNGZEsuR7/cCtGdVHRyB9zxKwrwy/oA=;
+  b=fLw5T5Fq4ZubqniAHJpAkfQEZVpSYPCaxlaYYn7wgQX9SfyjKZ0G9t6c
+   rwDHHTng/pK8uSldzOziT96eQHrEDR6jn4jmt8s8FigGkfRqBBI1QF53C
+   lTgYmn+rjX1KxttClpFu1QgaR3ALyPJz3LrucCYVmzbrgffCeOZEv1ijB
+   9wr+dmz9zvqFe8gdly4ChYHMtybLpN+SHQaQ1cz50C7eVUQYoNq8OkOdz
+   dtwtOpfMlszj7sc2VIppuvnpzTYYCU+vT4TWzSYdbkjruPAXIIG19GOu5
+   nkfkQgOdADM2Jik8QqL+FvfZ8CVzg+iBIbMJM4s17z92rClA2+pTs6uDC
+   Q==;
+X-CSE-ConnectionGUID: 6YQ4Oj3pQYuR67SZfo5XlQ==
+X-CSE-MsgGUID: 3Ov8nsw/TZyC+y0s6I5ing==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6238507"
 X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
-   d="scan'208";a="1107806"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 18:38:28 -0800
-X-CSE-ConnectionGUID: D6Y9NN+BQBGZN+Y8pSVTgw==
-X-CSE-MsgGUID: /HE+yKw8RlSBL6gP79QFKA==
+   d="scan'208";a="6238507"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 19:09:27 -0800
+X-CSE-ConnectionGUID: 0WyMN5tNRvyvS4J17BuR3g==
+X-CSE-MsgGUID: mL8pNs2XRr2NVmqj1qnGgw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
-   d="scan'208";a="17440273"
+   d="scan'208";a="16761042"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 14 Dec 2026 18:38:24 -0800
+  by orviesa003.jf.intel.com with ESMTP; 14 Dec 2026 19:09:24 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdIQo-0000000033F-0YKi;
-	Tue, 15 Dec 2026 02:38:22 +0000
-Date: Tue, 15 Dec 2026 03:37:52 +0100
+	id 1xdIuo-0000000033J-1ca5;
+	Tue, 15 Dec 2026 03:09:22 +0000
+Date: Tue, 15 Dec 2026 04:08:34 +0100
 From: kernel test robot <lkp@intel.com>
-To: Juri Lelli <juri.lelli@redhat.com>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [jlelli:wip/sched-ext-server-sysfs 6/10] htmldocs:
- Documentation/scheduler/sched-deadline.rst:669: WARNING: Block quote ends
- without a blank line; unexpected unindent. [docutils]
-Message-ID: <20261215033216.BfPwsWJX-lkp@intel.com>
+To: Manish Rangankar <mrangankar@marvell.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+ Nilesh Javali <njavali@marvell.com>, Hannes Reinecke <hare@kernel.org>
+Subject: drivers/scsi/qla2xxx/qla_os.c:4979:2-7: WARNING: NULL check
+ before some freeing functions is not needed.
+Message-ID: <20261215040132.vqSPhEe9-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -82,91 +81,204 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-tree:   https://github.com/jlelli/linux.git wip/sched-ext-server-sysfs
-head:   dfe81a9c6cecf70bac6cd519dbf67cbadc837168
-commit: 39520e0adc8f051d1bbbc6cff68c881a0c551e7a [6/10] Documentation/sched=
-: Add fairserver to sched-deadline
-compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c2=
-1545b74e8dbc62183785d397da73e2442e)
-docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261215/20261215033216=
-.BfPwsWJX-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   741be8d29b7ed4f9410ff8e70589e93b816f150a
+commit: 3d2e901768c763bc6372b8e272f81f8a56595988 scsi: qla2xxx: Add flash read/write interface for 29xx
+date:   4 months ago
+config: sparc-randconfig-r2100-20261214 (https://download.01.org/0day-ci/archive/20261215/20261215040132.vqSPhEe9-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 16.2.0
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 3d2e901768c7 ("scsi: qla2xxx: Add flash read/write interface for 29xx")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215033216.BfPwsWJX-lkp=
-@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215040132.vqSPhEe9-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+>> drivers/scsi/qla2xxx/qla_os.c:4979:2-7: WARNING: NULL check before some freeing functions is not needed.
 
-   Documentation/power/power_supply_class.rst:211: WARNING: Inline emphasis=
- start-string without end-string. [docutils]
-   Documentation/power/runtime_pm:312: ./include/linux/pm.h:3: WARNING: Dup=
-licate C declaration, also defined at driver-api/pm/types:290.
-   Declaration is '.. c:struct:: dev_pm_info'. [duplicate_declaration.c]
-   Documentation/power/runtime_pm:323: ./drivers/base/power/runtime.c:1266:=
- WARNING: Duplicate C declaration, also defined at driver-api/media/camera-=
-sensor:117.
-   Declaration is '.. c:function:: int pm_runtime_get_if_active (struct dev=
-ice *dev)'. [duplicate_declaration.c]
->> Documentation/scheduler/sched-deadline.rst:669: WARNING: Block quote end=
-s without a blank line; unexpected unindent. [docutils]
-   Documentation/trace/events-landlock:359: ./include/trace/events/landlock=
-.h:210: ERROR: Unexpected section title.
+vim +4979 drivers/scsi/qla2xxx/qla_os.c
 
+  4923	
+  4924	/*
+  4925	* qla2x00_mem_free
+  4926	*      Frees all adapter allocated memory.
+  4927	*
+  4928	* Input:
+  4929	*      ha = adapter block pointer.
+  4930	*/
+  4931	static void
+  4932	qla2x00_mem_free(struct qla_hw_data *ha)
+  4933	{
+  4934		qla2x00_free_fw_dump(ha);
+  4935	
+  4936		if (ha->mctp_dump)
+  4937			dma_free_coherent(&ha->pdev->dev, MCTP_DUMP_SIZE, ha->mctp_dump,
+  4938			    ha->mctp_dump_dma);
+  4939		ha->mctp_dump = NULL;
+  4940	
+  4941		mempool_destroy(ha->srb_mempool);
+  4942		ha->srb_mempool = NULL;
+  4943	
+  4944		if (ha->dcbx_tlv)
+  4945			dma_free_coherent(&ha->pdev->dev, DCBX_TLV_DATA_SIZE,
+  4946			    ha->dcbx_tlv, ha->dcbx_tlv_dma);
+  4947		ha->dcbx_tlv = NULL;
+  4948	
+  4949		if (ha->xgmac_data)
+  4950			dma_free_coherent(&ha->pdev->dev, XGMAC_DATA_SIZE,
+  4951			    ha->xgmac_data, ha->xgmac_data_dma);
+  4952		ha->xgmac_data = NULL;
+  4953	
+  4954		if (ha->sns_cmd)
+  4955			dma_free_coherent(&ha->pdev->dev, sizeof(struct sns_cmd_pkt),
+  4956			ha->sns_cmd, ha->sns_cmd_dma);
+  4957		ha->sns_cmd = NULL;
+  4958		ha->sns_cmd_dma = 0;
+  4959	
+  4960		if (ha->ct_sns)
+  4961			dma_free_coherent(&ha->pdev->dev, sizeof(struct ct_sns_pkt),
+  4962			ha->ct_sns, ha->ct_sns_dma);
+  4963		ha->ct_sns = NULL;
+  4964		ha->ct_sns_dma = 0;
+  4965	
+  4966		if (ha->sfp_data)
+  4967			dma_free_coherent(&ha->pdev->dev, SFP_DEV_SIZE, ha->sfp_data,
+  4968			    ha->sfp_data_dma);
+  4969		ha->sfp_data = NULL;
+  4970	
+  4971		if (ha->flt)
+  4972			dma_free_coherent(&ha->pdev->dev,
+  4973			    sizeof(struct qla_flt_header) + FLT_REGIONS_SIZE,
+  4974			    ha->flt, ha->flt_dma);
+  4975		ha->flt = NULL;
+  4976		ha->flt_dma = 0;
+  4977	
+  4978		if (ha->flt_data)
+> 4979			vfree(ha->flt_data);
+  4980		ha->flt_data = NULL;
+  4981	
+  4982		if (ha->ms_iocb)
+  4983			dma_pool_free(ha->s_dma_pool, ha->ms_iocb, ha->ms_iocb_dma);
+  4984		ha->ms_iocb = NULL;
+  4985		ha->ms_iocb_dma = 0;
+  4986	
+  4987		if (ha->sf_init_cb)
+  4988			dma_pool_free(ha->s_dma_pool,
+  4989				      ha->sf_init_cb, ha->sf_init_cb_dma);
+  4990	
+  4991		if (ha->ex_init_cb)
+  4992			dma_pool_free(ha->s_dma_pool,
+  4993				ha->ex_init_cb, ha->ex_init_cb_dma);
+  4994		ha->ex_init_cb = NULL;
+  4995		ha->ex_init_cb_dma = 0;
+  4996	
+  4997		if (ha->async_pd)
+  4998			dma_pool_free(ha->s_dma_pool, ha->async_pd, ha->async_pd_dma);
+  4999		ha->async_pd = NULL;
+  5000		ha->async_pd_dma = 0;
+  5001	
+  5002		dma_pool_destroy(ha->s_dma_pool);
+  5003		ha->s_dma_pool = NULL;
+  5004	
+  5005		if (ha->gid_list)
+  5006			dma_free_coherent(&ha->pdev->dev, qla2x00_gid_list_size(ha),
+  5007			ha->gid_list, ha->gid_list_dma);
+  5008		ha->gid_list = NULL;
+  5009		ha->gid_list_dma = 0;
+  5010	
+  5011		if (ha->base_qpair && !list_empty(&ha->base_qpair->dsd_list)) {
+  5012			struct dsd_dma *dsd_ptr, *tdsd_ptr;
+  5013	
+  5014			/* clean up allocated prev pool */
+  5015			list_for_each_entry_safe(dsd_ptr, tdsd_ptr,
+  5016						 &ha->base_qpair->dsd_list, list) {
+  5017				dma_pool_free(ha->dl_dma_pool, dsd_ptr->dsd_addr,
+  5018					      dsd_ptr->dsd_list_dma);
+  5019				list_del(&dsd_ptr->list);
+  5020				kfree(dsd_ptr);
+  5021			}
+  5022		}
+  5023	
+  5024		dma_pool_destroy(ha->dl_dma_pool);
+  5025		ha->dl_dma_pool = NULL;
+  5026	
+  5027		dma_pool_destroy(ha->fcp_cmnd_dma_pool);
+  5028		ha->fcp_cmnd_dma_pool = NULL;
+  5029	
+  5030		mempool_destroy(ha->ctx_mempool);
+  5031		ha->ctx_mempool = NULL;
+  5032	
+  5033		if (ql2xenabledif && ha->dif_bundl_pool) {
+  5034			struct dsd_dma *dsd, *nxt;
+  5035	
+  5036			list_for_each_entry_safe(dsd, nxt, &ha->pool.unusable.head,
+  5037						 list) {
+  5038				list_del(&dsd->list);
+  5039				dma_pool_free(ha->dif_bundl_pool, dsd->dsd_addr,
+  5040					      dsd->dsd_list_dma);
+  5041				ha->dif_bundle_dma_allocs--;
+  5042				kfree(dsd);
+  5043				ha->dif_bundle_kallocs--;
+  5044				ha->pool.unusable.count--;
+  5045			}
+  5046			list_for_each_entry_safe(dsd, nxt, &ha->pool.good.head, list) {
+  5047				list_del(&dsd->list);
+  5048				dma_pool_free(ha->dif_bundl_pool, dsd->dsd_addr,
+  5049					      dsd->dsd_list_dma);
+  5050				ha->dif_bundle_dma_allocs--;
+  5051				kfree(dsd);
+  5052				ha->dif_bundle_kallocs--;
+  5053			}
+  5054		}
+  5055	
+  5056		dma_pool_destroy(ha->dif_bundl_pool);
+  5057		ha->dif_bundl_pool = NULL;
+  5058	
+  5059		qlt_mem_free(ha);
+  5060		qla_remove_hostmap(ha);
+  5061	
+  5062		if (ha->init_cb)
+  5063			dma_free_coherent(&ha->pdev->dev, ha->init_cb_size,
+  5064				ha->init_cb, ha->init_cb_dma);
+  5065	
+  5066		dma_pool_destroy(ha->purex_dma_pool);
+  5067		ha->purex_dma_pool = NULL;
+  5068	
+  5069		if (ha->elsrej.c) {
+  5070			dma_free_coherent(&ha->pdev->dev, ha->elsrej.size,
+  5071			    ha->elsrej.c, ha->elsrej.cdma);
+  5072			ha->elsrej.c = NULL;
+  5073		}
+  5074	
+  5075		if (ha->lsrjt.c) {
+  5076			dma_free_coherent(&ha->pdev->dev, ha->lsrjt.size, ha->lsrjt.c,
+  5077					  ha->lsrjt.cdma);
+  5078			ha->lsrjt.c = NULL;
+  5079		}
+  5080	
+  5081		ha->init_cb = NULL;
+  5082		ha->init_cb_dma = 0;
+  5083	
+  5084		vfree(ha->optrom_buffer);
+  5085		ha->optrom_buffer = NULL;
+  5086		kfree(ha->nvram);
+  5087		ha->nvram = NULL;
+  5088		kfree(ha->npiv_info);
+  5089		ha->npiv_info = NULL;
+  5090		kfree(ha->swl);
+  5091		ha->swl = NULL;
+  5092		kfree(ha->loop_id_map);
+  5093		ha->sf_init_cb = NULL;
+  5094		ha->sf_init_cb_dma = 0;
+  5095		ha->loop_id_map = NULL;
+  5096	
+  5097		kfree(ha->vp_map);
+  5098		ha->vp_map = NULL;
+  5099	}
+  5100	
 
-vim +669 Documentation/scheduler/sched-deadline.rst
-
-   653=09
-   654	 The default value for SCHED_DEADLINE bandwidth is to have dl_runtim=
-e_us equal to
-   655	 1000000. With rt_period equal to 1000000, by default, it means that=
- -deadline
-   656	 tasks can use at most 100%, multiplied by the number of CPUs that c=
-ompose the
-   657	 root_domain, for each root_domain.
-   658	 This means that non -deadline tasks will receive at least 0% of the=
- CPU time,
-   659	 and that -deadline tasks will receive their runtime with a guarante=
-ed
-   660	 worst-case delay respect to the "deadline" parameter. If "deadline"=
- =3D "period"
-   661	 and the cpuset mechanism is used to implement partitioned schedulin=
-g (see
-   662	 :ref:`tasks_cpu_affinity`),
-   663	 then this simple setting of the bandwidth management is able to
-   664	 deterministically guarantee that -deadline tasks will receive their=
- runtime
-   665	 in a period.
-   666=09
-   667	 Finally, notice that in order not to jeopardize the admission contr=
-ol a
-   668	 -deadline task cannot fork.
- > 669	=EF=BF=BC
-   670	 In addition to SCHED_DEADLINE tasks, the system can run real-time t=
-asks using
-   671	 SCHED_FIFO or SCHED_RR, and normal tasks using SCHED_OTHER. SCHED_D=
-EADLINE
-   672	 tasks have higher scheduling priority than real-time tasks, SCHED_F=
-IFO and
-   673	 SCHED_RR tasks are scheduled according to their priorities, and SCH=
-ED_OTHER
-   674	 tasks have the lowest priority.
-   675=09
-   676	 The fair server helps ensure that SCHED_OTHER tasks receive CPU tim=
-e when
-   677	 real-time tasks are runnable. It enforces a per-CPU runtime for fai=
-r-class
-   678	 tasks and throttles real-time tasks when necessary.
-   679=09
-
---=20
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
