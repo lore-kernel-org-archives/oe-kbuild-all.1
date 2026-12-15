@@ -1,86 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308617;
-	b=VN0SD9nk2H5lqpJHwqtL4zskl1vv/gGm248HQ1pPhC+GcET6k/5Tsfy+q1ypnmX5m3LZ
-	 FUFfZ4fT7i4q1Qs3GsSJ9RBZWU7+JlZC049yyjCFfaikZsJ9aIVMEqfpSM1joKyNIjpiI
-	 XiivVitjTLhlm0xPm6Xmpm+HlH7TgIkWxvWWNjsTOa5AxJjlVwXeJ1dgi42KJqzFUO9BE
-	 4wmbeLeJvEilQAWT5B/SAOMBWWjRQbkgFHz4v2O+FexSb8yJ+R57nEETFpzjzXuYAWbuQ
-	 TLvhZHoxsSOjDIaFLzBqCeGF5ODjBb7Qkp1t6yGiIbkoNNrRROffh0/GBb3e98ObDAQ==
+	t=1797314558;
+	b=U0Bfv4drxs67cIeY3YG/IdiMK5elQQMObT+FJ7UQtHZSMsOK8JZFML5JwafXy/g63ckf
+	 KvfbJ+tqhexKxOpgFS3n5IUv/9nl50uYhpL/BkTmcKgWvd4O7tHoKh7iguPKXy+Jb5HCS
+	 9Ve/ogGwZ7GuqrUV61sLT1xIUS+fdjkplPFU5o8yCql69nHCD0tDaY0cKw/YLJManZJuA
+	 8/fa19z8BbLIRzr5oLxic993BExoaaO58WQDDtgLPNRDw0xv0qOtejeNoDZbi3GYGAEUH
+	 PoRUptstw/qOwiXPYYvhn6k1gHRUZDg8mppPzMnZnnasUH6WEe6liifIoIE+aEDeTAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314558;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=efsY65qvxbXXIhRUP24l+QV/olyOhynUtB1eL2kBk10=;
-	b=0jIQSwwsGVg+sOLArXFmfGZ5jEDQNLlRIzxedecOL0/8aSB+fcv+p5NLtIK3FzRgTUfF
-	 tMWh2uWB5c2omrZ4omuhqe8ijuAhmO1AERCCe2QCIA0C5zLjgRcx3ftJKl7QLpu58Hsok
-	 Qy+gIFtThZFRu4sG2ReGdq/HrwSdGCvBswlLt1pRvCyRPhS8TmCCPymqcddJJAY95Wyfi
-	 TujoGBD6G7hlEmiMRSW1Wms1pJoBcnO8PP3N7EvMqjo0auUWlRTmUMJZk2GZ9MrfJl42F
-	 Kr6LeZ/EX4f6nItb6+iwge7Tku+dqXem3ZiyZYUCcTs1HRwu3leaeWi5EuybBJI0K/Q==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=9VAzK20GJbP6QLm8hWVXrzrRxM6asgyfUoa7mPG0JiI=;
+	b=c8890pRPBAYCbx8oKTBJpxpgHH5wXcP3NTK/pfssAFMBnLKZ6yQ1Wyhgc3xZaC26k7+c
+	 w3PuaEyq9QPFKm7UEUW624GZSguXE66ZsAm9fWBQFsHojfKTvwjoW+uHvQZ72lM7++6YW
+	 7MnJO0t8nOGYBEnusOTy4Z17j1oHNr2MC/94nTKBhIjF/ET7nMvSKJah7ccl4Sm41Dtss
+	 wMxlX7lCLrBClJyD/EORH+aZ0qDvKG2EzYLpUOkVJPrwxHH4i1Xnx047I0++s9utGpXmk
+	 TI3AkQHFMp+f4z8Tx+lB9ZBehb8Tt/oEnCY5KjkuTWnVRqf4tHqYS4/FiUwg1PQfWog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GfFxuAjd;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jvwBrlWx;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FDFC606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 15 Dec 2026 04:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FDFC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A6F606A31D
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 15 Dec 2026 06:02:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04A6F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GfFxuAjd
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jvwBrlWx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797308617; x=1828844617;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=efsY65qvxbXXIhRUP24l+QV/olyOhynUtB1eL2kBk10=;
-  b=GfFxuAjdoAwkKzsIza/WjE7Dl6SkkIgfHARE5z0JvZXdZW1mrZhz7BqH
-   3GY+ZzfYyOIMEMolTUhToNwNDZ+MfNZdOEm/15KawiewrI69CF5nuUcom
-   mVdtqSB4sB12EccuFLJynp6DjBLNCq9XSF/tekMSnvFVO6TjSh8N8mOv1
-   LmrhcoSACNPgdyr4INQdMMlClsWy637He6a6ee0/1XM+WMuEkei+3M95q
-   aZjGGRnDHl20kCTJqRlTtmzw2VjBlpbo8dlJLIJWFcMa+b0hq+0TPS1DZ
-   XL/ykQn55bCwuSMQ1sJdtr9H6/GAy6A/EOfYaL8ef/9yjh441EbuVNT6W
+  t=1797314557; x=1828850557;
+  h=date:from:to:cc:subject:message-id;
+  bh=9VAzK20GJbP6QLm8hWVXrzrRxM6asgyfUoa7mPG0JiI=;
+  b=jvwBrlWxJyLf/tUotsbitUxRLHB3W1bwVahqsg/WnGu0tnevG4OrN+yo
+   dVpKpCq+ffDifM/Taee4YFJLJvCn6Xce0m1MaFYbpZCZ3eu/BjC6sVTeM
+   rm23HWv2COQIMvqQD4ZUNZpK+FaqQsVZtgEIO5veDZ55yjDLRXqtq265O
+   qshGVYJxI5Lk1/tWM4tuC4BpUZyetTpRvRdLQ0kgDDpbjZ01Uw/+I8G5o
+   V/2bNoY7wm/IwYYZa6NUq4hiubA+CLaePwh8rUfYPETPO/8Glrozdr1K/
+   uKBL7S4iRjQ9EPCIE2DTeC8BYYRAqVGGiffHdEDej9JTdEjVM03e29+wL
    A==;
-X-CSE-ConnectionGUID: ntvuFX1AS7S/JLloiJFnCw==
-X-CSE-MsgGUID: xTnFUOrJRCagRxVMVPNzsg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6471572"
+X-CSE-ConnectionGUID: V40Sui2hScip1lb/rY1+Nw==
+X-CSE-MsgGUID: sgxM2o27Q+i/EWqkus5Rqw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6282968"
 X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
-   d="scan'208";a="6471572"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 20:23:32 -0800
-X-CSE-ConnectionGUID: ViW3kuWyQt2aD2/v039xmg==
-X-CSE-MsgGUID: Ga90UrAXTvmFvSZy7McpZQ==
+   d="scan'208";a="6282968"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 22:02:37 -0800
+X-CSE-ConnectionGUID: xovoIivRRH6EHiZ19RDd6Q==
+X-CSE-MsgGUID: 18cA3crPS4ehmhxtVNz/Bw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
-   d="scan'208";a="16948721"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa005.fm.intel.com with ESMTP; 14 Dec 2026 20:23:28 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+   d="scan'208";a="16789143"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa003.jf.intel.com with ESMTP; 14 Dec 2026 22:02:35 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdK4T-00000000IHr-06yK;
-	Tue, 15 Dec 2026 04:23:25 +0000
-Date: Tue, 15 Dec 2026 12:23:01 +0800
+	id 1xdLcP-00000000391-1hD1;
+	Tue, 15 Dec 2026 06:02:33 +0000
+Date: Tue, 15 Dec 2026 07:01:50 +0100
 From: kernel test robot <lkp@intel.com>
-To: Birger Koblitz <mail@birger-koblitz.de>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Russell King <linux@armlinux.org.uk>
-Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Birger Koblitz <mail@birger-koblitz.de>,
-	Manuel Ebner <manuelebnerli@mailbox.org>
-Subject: Re: [PATCH net-next v3 2/3] net: usb: ax88179: Add PTP Implementation
-Message-ID: <20261215121317.sKIz1AT8-lkp@intel.com>
-References: <20261214-ptp-v3-2-6c4e3f343c31@birger-koblitz.de>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android17-6.18 2/2] error: unknown unstable
+ option: `omit-crate-disambiguators`
+Message-ID: <20261215065658.pLanFtGg-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -89,131 +79,24 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-ptp-v3-2-6c4e3f343c31@birger-koblitz.de>
 
-Hi Birger,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on eb6d6c80d35449c27471b1874f13066c09a8964d]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Birger-Koblitz/net-usb-ax88179-Add-PTP-data-structures-and-definitions/20261214-180848
-base:   eb6d6c80d35449c27471b1874f13066c09a8964d
-patch link:    https://lore.kernel.org/r/20261214-ptp-v3-2-6c4e3f343c31%40birger-koblitz.de
-patch subject: [PATCH net-next v3 2/3] net: usb: ax88179: Add PTP Implementation
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215121317.sKIz1AT8-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215121317.sKIz1AT8-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android17-6.18
+head:   0021d4ae8a30ec37cb8c6387556274a82767ee9f
+commit: 0021d4ae8a30ec37cb8c6387556274a82767ee9f [2/2] ANDROID: rust: omit crate and impl disambiguators for KMI stability
+config: x86_64-randconfig-2200-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215065658.pLanFtGg-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215065658.pLanFtGg-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215121317.sKIz1AT8-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215065658.pLanFtGg-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
-   drivers/net/usb/ax88179a_ptp.c: In function 'ax88179a_ptp_config':
->> drivers/net/usb/ax88179a_ptp.c:508:30: warning: variable 'ptp_data' set but not used [-Wunused-but-set-variable=]
-     508 |         struct ax88179a_ptp *ptp_data;
-         |                              ^~~~~~~~
-
-
-vim +/ptp_data +508 drivers/net/usb/ax88179a_ptp.c
-
-   503	
-   504	static int ax88179a_ptp_config(struct usbnet *dev, int speed)
-   505	{
-   506		struct ax88179_data *ax179_data = dev->driver_priv;
-   507		u32 new_addend_val = AX88179A_BASE_ADDEND;
- > 508		struct ax88179a_ptp *ptp_data;
-   509		u8 ptp_tx_delay[5] = { 0 };
-   510		u8 ptp_rx_delay[5] = { 0 };
-   511		u32 timeout = 0;
-   512		u8 ptpset = 0;
-   513		u8 reg8 = 0;
-   514		int ret;
-   515	
-   516		if (!ax179_data->ptp)
-   517			return -EOPNOTSUPP;
-   518		ptp_data = ax179_data->ptp;
-   519	
-   520		ret = ax88179a_ptp_pps_ctrl(dev, true);
-   521		if (ret < 0)
-   522			return ret;
-   523	
-   524		ax88179_write_u32(dev, AX_PTP_OP, AX_SET_ADDEND, 0, new_addend_val);
-   525	
-   526		ret = ax88179_write_u8(dev, AX_PTP_CMD, AX88179A_PTP_TIMER_PERIOD, 0, AX_PTP_PERIOD);
-   527		if (ret < 0)
-   528			return ret;
-   529	
-   530		ret = ax88179_read_cmd(dev, AX_PTP_CMD, AX88179A_PTP_CTRL_2, 0, 1, &reg8);
-   531		if (ret < 0)
-   532			return ret;
-   533		reg8 |= AX_PTP_CTRL_SET_PERIOD;
-   534		ret = ax88179_write_cmd(dev, AX_PTP_CMD, AX88179A_PTP_CTRL_2, 0, 1, &reg8);
-   535		if (ret < 0)
-   536			return ret;
-   537	
-   538		ret = ax88179_read_cmd(dev, AX_PTP_CMD, AX88179A_PTP_CTRL_1, 0, 1, &ptpset);
-   539		if (ret < 0)
-   540			return ret;
-   541		ptpset |= AX_PTP_CTRL_L3_EN | AX_PTP_CTRL_EN | AX_PTP_TX_PLUS_DELAY |
-   542			  AX_PTP_TX_FILTER_GENERAL_MSG | AX_PTP_RX_FILTER_GENERAL_MSG;
-   543		ax88179_write_u8(dev, AX_PTP_CMD, AX88179A_PTP_CTRL_1, 0, ptpset);
-   544		ax88179_write_u8(dev, AX_PTP_CMD, AX88179A_PTP_MEM_SEG_SIZE, 0,
-   545				 sizeof(struct ptp_info_179a) * AX88179A_PTP_QUEUE_SIZE);
-   546	
-   547		do {
-   548			ax88179_write_u8(dev, AX_PTP_CMD, AX88179A_PTP_MEM_SEG_SET, 0, 0);
-   549			ret = ax88179_read_cmd(dev, AX_PTP_CMD, AX88179A_PTP_MEM_SEG_STATUS,
-   550					       0, 1, &reg8);
-   551			if (ret < 0)
-   552				return ret;
-   553			reg8 &= AX_PTP_MEM_SEG_MASK;
-   554	
-   555			if (timeout++ > 5)
-   556				break;
-   557		} while (reg8 != AX_PTP_MEM_SEG_0);
-   558	
-   559		ax88179_write_u32(dev, AX_PTP_OP, AX_SET_ACTIVE_TIME, 0, AX_PPS_ACTIVE_DEFAULT_TIME);
-   560	
-   561		switch (speed) {
-   562		case SPEED_10:
-   563			ptp_tx_delay[0] = 0xB7;
-   564			ptp_tx_delay[1] = 0x0F;
-   565			ptp_tx_delay[4] = ptpset;
-   566			ptp_rx_delay[0] = 0xAC;
-   567			ptp_rx_delay[1] = 0x0A;
-   568			ptp_rx_delay[4] = ptpset;
-   569			break;
-   570		case SPEED_100:
-   571			ptp_tx_delay[0] = 0x64;
-   572			ptp_tx_delay[4] = ptpset;
-   573			ptp_rx_delay[0] = 0x22;
-   574			ptp_rx_delay[1] = 0x01;
-   575			ptp_rx_delay[4] = ptpset;
-   576			break;
-   577		case SPEED_1000:
-   578		default:
-   579			ptp_tx_delay[0] = 0x6E;
-   580			ptp_tx_delay[4] = ptpset;
-   581			ptp_rx_delay[0] = 0xE4;
-   582			ptp_rx_delay[4] = ptpset;
-   583			break;
-   584		}
-   585	
-   586		ax88179_write_cmd(dev, AX_PTP_OP, AX_SET_TX_PHY_DELAY, 0,
-   587				  AX_SET_TX_PHY_DELAY_SIZE, ptp_tx_delay);
-   588		ax88179_write_cmd(dev, AX_PTP_OP, AX_SET_RX_PHY_DELAY, 0,
-   589				  AX_SET_RX_PHY_DELAY_SIZE, ptp_rx_delay);
-   590	
-   591		return 0;
-   592	}
-   593	
+>> error: unknown unstable option: `omit-crate-disambiguators`
 
 -- 
 0-DAY CI Kernel Test Service
