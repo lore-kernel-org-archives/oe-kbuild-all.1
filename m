@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339563;
-	b=gsx5PiHD6HauNyPtubWIeYVOOyrc3cU7tFwB1fZeyReqkgx59xmvC+IEgWt4JB2VdOjd
-	 CdZZOJh8V8JH476T7JihtKr6h7uUEGSoGvvlCzi78Sh/3ubbwOKRUzMxrhDdd1kbQ//ey
-	 z4qtO0gSCwe603sA725guBr0IqmTfl5+IEQ/LzCkI5Lnykv8DFpQcopyAzGzrsoyl7Vup
-	 b9M4jfYA8HSE3r9om+gMlxx2XXE8A00e+AULkUEZx1QvktCWCfbu7BgHdeKwn4hfw8h5D
-	 5xckLFekbhEY1EJYdfzJ/vRD+BZAi+WU6PGpuS3qY7I5+snqY57+kY66KYnAYkk7akg==
+	t=1797341002;
+	b=QNjMyaU6xh1Ii2HUqA8QtKv3rzCHU+rxBNcYJutC3mMZUAWgnI+HdXj9VzHJnkmuzeLs
+	 rjO8xf7jLlKLVvdAYsXZhiSHVfkJUVnId2tIaTeUp3yDfec5wXjTFTBwSdXDeGKofvPDD
+	 q+kVNGhdyKGRXL6zYFmg0clbiigP+wpLn/7/zILxFhW4W5kb3wIZmwIInKQ39IqmAuVHT
+	 BfXom/HJEEqBA0bjAQqwH7RU9JajB+JWnFi0Zk/BKdWVtZgv/UL+k0/wu1XLZ0lKbuQfI
+	 2m+9DAHEy2dJ7bD09mKsRejcQKZZx+YpccDFGlLe2qpxTFvyBdwVpBhdeEjQi+oZDGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341002;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=YPhqBMZL/yvxH5C8ZFfeSRvZ+dM3e6dRjJfWvuF5B0A=;
-	b=i/GpzH4Xg4CoW3NdQkrI3RVXWSwOroHdPyWYmiKjQ8uSVRZi36B+Z4G2XXfVmKs47C5U
-	 eHCMNP/OwODiJE3nygTXqy6pz13xiJ5iUpd0U0VAOcoVMaC0k64NZQ4ImXIzBAfSKPi1A
-	 4z42zqlRAiqZ0L+n9URXTHWeNjKOlMeIuLBzv3HtfjnJc0mLNwByuSCBYXiVZKuZCcfHa
-	 xtS8pmY1xR6Mv70rToPg9rzWRL3LlegW2VXhOQevulWOyppFfiEMd21EmJXoAHrj48eNm
-	 7glrlGZZUPYKlj9MxKAxVfmvtxKGT1Y8VGjwOzWWvpr+KGmgXsxdQTt1fLR75JfiSXg==
+	bh=xBDp1CbpqIKFIz7AgyW4BR5YW1aEJelE2xCgb42GGYw=;
+	b=NB4i8ayTtvsPC/QEuiGdmzqdi9KFdwntgY/dktqURHn3DHJEBojOZy3dz/cS3sX6WJmW
+	 lkpdHzT5gKnkVvuDmvtGyg+64ljt75MKL7Xv3IKYUGS1RJsDGerNIt7YiepQyPwKCQJ1k
+	 lb1WpJd5DB5LPrylaPVIzwrkeQvkTrKbDBiJ56zSiNTX8MoZBJ23sbYoIaUlpzi7KYeyJ
+	 b4WHTYmAd0z1iJHhpNPaRSoUzvWrXTiAX0aR9ibsG5MBvYKRjSMcHk42U+HYRdi2CTabm
+	 56rI0wMCGrBHJe62kLEsC60M3EuWtPRWwTt+hb8EzKspP+T8C72dv0rphUQ3l/qCNwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cbzkgsDp;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZYgi+iTC;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337F2606A33C
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 15 Dec 2026 12:59:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 337F2606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ABA7606A321;
+	Tue, 15 Dec 2026 13:23:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ABA7606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cbzkgsDp
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZYgi+iTC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797339562; x=1828875562;
+  t=1797341001; x=1828877001;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=YPhqBMZL/yvxH5C8ZFfeSRvZ+dM3e6dRjJfWvuF5B0A=;
-  b=cbzkgsDpwbxobztyPAN/QSGHD2PB2in3YAVSDPzohNZZJ5q0U7NeglGH
-   r9Z50xAgNQOYQanD7Wa7Q0Wzn9YwdMp1R/AqNOiE0nL43KxgVM052tuHy
-   UDy5RqHQSd/impMEL3chgYOH6Lf97ZeOoJ7DLVnN2QzZytwQSktv9fv0v
-   dQ55mi1GTRRMPzD6RJ/j2eGf3OQawAXJwjOv3qENSKozDaDG4Zkn+btQK
-   WMO7QBaYtptYCGdZgk84djbPVi23hib3mtPSvgDSr30yU1Wi1WyiryMEy
-   ndiynYkdu+i76uCl49U56gibWHlCdXCBzRPqBXidRNv4O8LCoFHZVmk5u
-   g==;
-X-CSE-ConnectionGUID: n+tBT0bgQmmjnEiTknqr+Q==
-X-CSE-MsgGUID: NuyGkrNYRO+D+cYJJPIIuQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6411218"
+  bh=xBDp1CbpqIKFIz7AgyW4BR5YW1aEJelE2xCgb42GGYw=;
+  b=ZYgi+iTCjIfm66zfqKWtJHdvgUTkRUi550ZpHV8MgK3xobfOJOurLj9R
+   pmsuECadE81V/E/YO6UqRQay0ZGsWsCBsaiJqoI0Z8RgTf04TMQnsionb
+   srJgZiLoaGSdoomPlM/x2yu2lUxFnNS8LYiCXrN8heKzcSz0ACm13u7f5
+   SdlxuAvIXDbO+LpuNrH61DNSkwW9Csl5uhE5UCUVPQa1CqIxX7c9H3CtZ
+   jZzkLPX69w8gS5sjqUj/yEJ2ukHhfIWBaEPAOH1zG3VAcOOB8aqhWBMjG
+   hmFg8W42kxp0SdSNNErThTY8ZIfFGkE3rTppC4ToUER9Flo5jvGjHlzmc
+   w==;
+X-CSE-ConnectionGUID: MYCYyspPQCqixX0Rty+UDw==
+X-CSE-MsgGUID: 2v16bRFiQjuO0WqrqN7uIw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6324566"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6411218"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:59:19 -0800
-X-CSE-ConnectionGUID: IwNM5MGgTl+cjasxCcfTJA==
-X-CSE-MsgGUID: 3gXBlsNpRhuNV39aAUuFyA==
+   d="scan'208";a="6324566"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:23:20 -0800
+X-CSE-ConnectionGUID: jDVb0QUmTsSR7vjtv6Nw2A==
+X-CSE-MsgGUID: +e4nHvf3TTmOhUnSE4SMyw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="18649990"
+   d="scan'208";a="17217364"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa012.fm.intel.com with ESMTP; 15 Dec 2026 04:59:12 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 05:23:14 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdS7Y-00000000J2p-3Mlc;
-	Tue, 15 Dec 2026 12:59:08 +0000
-Date: Tue, 15 Dec 2026 20:58:20 +0800
+	id 1xdSUo-00000000J4F-1XNR;
+	Tue, 15 Dec 2026 13:23:10 +0000
+Date: Tue, 15 Dec 2026 21:22:41 +0800
 From: kernel test robot <lkp@intel.com>
 To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
 	rcu@vger.kernel.org, linux-doc@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev,
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
 	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
@@ -96,7 +96,7 @@ Cc: oe-kbuild-all@lists.linux.dev,
 	Lai Jiangshan <jiangshanlai@gmail.com>,
 	Zqiang <qiang.zhang@linux.dev>
 Subject: Re: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
-Message-ID: <20261215205056.2i3ObrtC-lkp@intel.com>
+Message-ID: <20261215211023.dGpgLg9P-lkp@intel.com>
 References: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -121,26 +121,29 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Sebastian-Andrzej-Siewior
 base:   af472be82873f9e0f184a44ec22aabb3a88c9577
 patch link:    https://lore.kernel.org/r/20261214-sched_dl-v7-2-7f8335bb9521%40linutronix.de
 patch subject: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
-config: csky-allnoconfig (https://download.01.org/0day-ci/archive/20261215/20261215205056.2i3ObrtC-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215205056.2i3ObrtC-lkp@intel.com/reproduce)
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261215/20261215211023.dGpgLg9P-lkp@intel.com/config)
+compiler: clang version 21.1.8 (https://github.com/llvm/llvm-project 2078da43e25a4623cab2d0d60decddf709aaea28)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215211023.dGpgLg9P-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215205056.2i3ObrtC-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215211023.dGpgLg9P-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
    In file included from kernel/sched/build_policy.c:58:
-   kernel/sched/deadline.c: In function 'sched_dl_try_boundary':
->> kernel/sched/deadline.c:4303:15: error: implicit declaration of function 'sched_rt_global_validate'; did you mean 'sched_dl_global_validate'? [-Wimplicit-function-declaration]
+>> kernel/sched/deadline.c:4303:8: error: call to undeclared function 'sched_rt_global_validate'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
     4303 |         ret = sched_rt_global_validate(period_ns, runtime_ns);
-         |               ^~~~~~~~~~~~~~~~~~~~~~~~
-         |               sched_dl_global_validate
+         |               ^
+   kernel/sched/deadline.c:4303:8: note: did you mean 'sched_dl_global_validate'?
+   kernel/sched/deadline.c:3855:12: note: 'sched_dl_global_validate' declared here
+    3855 | static int sched_dl_global_validate(u64 period, u64 runtime)
+         |            ^
+   1 error generated.
 
 
-vim +4303 kernel/sched/deadline.c
+vim +/sched_rt_global_validate +4303 kernel/sched/deadline.c
 
   4270	
   4271	#define SCHED_ATTR(_name)					\
