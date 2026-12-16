@@ -1,76 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386549;
-	b=LrU5KABBskAbTrm6KpnWf2l/nWKkdXwTKm92V0rSNIzZIAj+887eDEWSeR7hl2LJUbHx
-	 kph7wmv1c1cDSTXU+5Us9kVgyAT0vZfpOz9vSP7S8roAVaIK1jt8kjwRv877AVtdsxG8x
-	 Gu6B0H2asrIXctRlJkEFPFoCHBl8/bW27EcqsYcY/2Q0BKIg0BJqynwrncS3ad3eQRmqa
-	 WVtpMZ0q3PF9AJ5tj3zuQ08jEVYLErR3bl7aw1R/e/yal0Qhp+d9YkFWEnkVugX+r876W
-	 9AyCOPxM1ytrFgt7/gCVFTbHXEOtJK+oke2+EVtbrawd5u8DKZiUOHC7q1epoMnsxQw==
+	t=1797387209;
+	b=UM1TUCrZhssWrkGdq4msBUw9KHXlqqONXgaiSzSIfxpQABjtIe83SmiBplKnYxxW3pxH
+	 t09MzdOmY/JBMyEIpi+91QtOyLD3yxcBVQ6PzKvK1vbsRRfMxLzXGBfiN4TV1+zV2axZD
+	 jwnV1dSLtkQlb82g72GaRjsNhUNk9Ili/Fc8iJYpRxjkYQV0697RWDhLR7yyfIVoUVmqf
+	 cvga+cxdQbaCFI8jwLd3E1zprzJjLBUhDmZAqJyGI3hkWhWZKmOGTc9KW3913KcB8QKpQ
+	 qsGG601fh4NeORaukaxVZtNQLs+s5xojRHNEAtqHJRu78ZPOX0iqogBTUZ010ixr51Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387209;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=YTYUoiNIFIsvnkYjB4i9W9o+72pqbf9xSMVjnLjl9KM=;
-	b=PAu1ysV/niwlwPvYWICtu7rDKWilmsSbXH56hNSDc4ML/ejJ/6nftZgFNPJ+W8tfJqEO
-	 G7OOeU9gKAzw585oHgo3UJu6tb3ObZHUhJJjJOhKsw1TCWdyrIUyjghbXjDkWNF/8TMp0
-	 RYDicaQuX5qWUTZu5E3DXLN7FsJehwz5hztOJVxg+FqJ5HEAnIittY5zyJn8l9bGhVU9s
-	 IkVxZ3Ohsf6snPS9021z5+7n9MiO/gGi3DTZzwVwBeHiVzg4kuJupd43TQjXX006htnfj
-	 HEyhT2iYDwGEHqE1gGrbUmuw2YipGtqOxrbS2oUcbZJoDWA/2XLtgCT9Lbw3kXThwMQ==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=J40bi7XVI/L3IuyYY/1AfQjoxootksIVXrqKmQGuT/U=;
+	b=v8mzPgA4iXWWUmNGW3GcPrVmbU1aKPbbE1rwQFvpPcpTt4xAdnut68Uo66HszcERH9bQ
+	 Z2nDm3rgYMbdYHK08HwuMQgR0Cl2i+vxY4gxAa93L1cBjuit6vinHYlPgpCeCD7Ghw1wU
+	 QsbHTMn4oRJUjQ/l6Orc+Ud5htANL7nvL3uBGpswVAcL61GixOs0XdV0Tnq7eYEHXHJvK
+	 3ebuI0+HuPfpIdhFv32AtngHsKdRpE07b9g5wiVSfPrTo+oC4mMINzcXDa38Arf2UwGYb
+	 ch9zGwHK5sWALe16H69vsXQg+FxpzrtHFz6ArdEyTprj0uZmIyzSWXW/TcZv/1R+XXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KTk+vJfS;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k3K1laLB;
 	arc=none smtp.remote-ip=198.175.65.10
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C98606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 16 Dec 2026 02:02:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0C98606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB6F606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 16 Dec 2026 02:13:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECB6F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KTk+vJfS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k3K1laLB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797386549; x=1828922549;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=YTYUoiNIFIsvnkYjB4i9W9o+72pqbf9xSMVjnLjl9KM=;
-  b=KTk+vJfSjxRa8WcEfhfxdJrm8etzrKD+C36l+fVWqVinmbuLKvZG73Yj
-   IZIu1MfVWCCQN+EBsEMIK10QNN858pgpPmjKKisUr8pYIkBysS8SS4YoY
-   IKEZAzx+gWvrYy3uVKZIa4aDE9b5lhRickeZBeTenyrUfbHiscL30ve+q
-   tzoVHesyzQr1tBHbSVBT4077nO62J/5xNwwsxhAC1iDybi3/2bxxiQ7H5
-   Okh5arqQTriRfZ5aIMdA1FYv2TsIX/4OCiNWO6Fj389q+Xky73zyavm/R
-   MhZe+P6RsCeAyAmunIytpbaoswTYlW9wici1+wMl/bl3oHE8IX60/g5B7
-   Q==;
-X-CSE-ConnectionGUID: XUUFj0JxTr2WG/z+a4woWQ==
-X-CSE-MsgGUID: 3YBzyZjdTYWUt3ny8svR4Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6413686"
+  t=1797387209; x=1828923209;
+  h=date:from:to:cc:subject:message-id;
+  bh=J40bi7XVI/L3IuyYY/1AfQjoxootksIVXrqKmQGuT/U=;
+  b=k3K1laLBTCFkqBvi3V7cXF4VOJrePbD3BwNqmANtmUtcWQ8zZOaGL6l5
+   0iF5mVdzY2ER8iWbSw1jpqvQ8h1o7MTzBbn2Enix7FjFBa6uDasID+WhC
+   COsxk8Z2M5JSi+nWjrJSFrFX1AkItY5FQu8HsMzzji3YpbH0okflFkpwH
+   ZhcykACxQ6zARgwfmqBJPqH5Jk9/M0/ZN1Rc40Y0TVHmSwd70uqAh4FNd
+   VysUcbe+dx2YY7zaDhlgtB8hNuqheBKVeR2Ztr9DI6kbL+9lcQCspzxCN
+   H+LKKETwsb4ljs6xbPApyL68S9/82gtaah8EMXGE6s+YeklFc8pdPORFj
+   g==;
+X-CSE-ConnectionGUID: 57eRWko+ScGHfdnY97dXFw==
+X-CSE-MsgGUID: cl6zIDV2S32Etw1gw8kxSA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6414466"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6413686"
+   d="scan'208";a="6414466"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 18:02:28 -0800
-X-CSE-ConnectionGUID: viJIbk3XTFKi/S0joBvouQ==
-X-CSE-MsgGUID: 9mlRkIKnT+2MZKFIVZ7m5g==
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 18:13:29 -0800
+X-CSE-ConnectionGUID: jWa1qNwDSJGjWQbod0XsGg==
+X-CSE-MsgGUID: taU8QzC1Qi6d/dh55aE4Uw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17027683"
+   d="scan'208";a="17029858"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 15 Dec 2026 18:02:27 -0800
+  by orviesa008.jf.intel.com with ESMTP; 15 Dec 2026 18:13:28 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdeLY-000000003Uf-2LhQ;
-	Wed, 16 Dec 2026 02:02:24 +0000
-Date: Wed, 16 Dec 2026 03:02:07 +0100
+	id 1xdeWC-000000003Uj-2gDN;
+	Wed, 16 Dec 2026 02:13:24 +0000
+Date: Wed, 16 Dec 2026 03:12:35 +0100
 From: kernel test robot <lkp@intel.com>
-To: =?utf-8?Q?"Micka=C3=ABl?= =?utf-8?Q?_Sala=C3=BCn"?= <mic@digikod.net>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- =?utf-8?Q?"G=C3=BCnther?= Noack" <gnoack@google.com>
-Subject: security/landlock/cap.c:108 hook_mmap_addr() warn: always
- true condition '(addr >= 0) => (0-u64max >= 0)'
-Message-ID: <20261216025517.RxWvTKBH-lkp@intel.com>
+To: Wolfram Sang <wsa-dev@sang-engineering.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-renesas-soc@vger.kernel.org,
+ Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: 
+ [geert-renesas-drivers:topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-wip
+ 167/177] drivers/watchdog/renesas_wwdt.c:106 wwdt_probe() warn: inconsistent
+ indenting
+Message-ID: <20261216030549.aXpT31gO-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -80,49 +82,101 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   0c96cc29d5403fd53da416cbb3689282fecf5b24
-commit: 25590e68c40753e28e4713d2dbfde6ba10a7daeb landlock: Mediate CAP_SYS_RAWIO for mappings below mmap_min_addr
-date:   4 weeks ago
-config: um-randconfig-2200-20261216 (https://download.01.org/0day-ci/archive/20261216/20261216025517.RxWvTKBH-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 2026b46b7de9262c76a75cc97c8daf3af7bc261e)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-drivers.git topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-wip
+head:   6fbec4a57e53d8e0496078f78c2d3b260ae0b81c
+commit: 8a16c96c1bcd8f4e0decdfaefd7322b43876614d [167/177] arm64: dts: renesas: ironhide: Enable WWDTs
+config: microblaze-randconfig-2200-20261215 (https://download.01.org/0day-ci/archive/20261216/20261216030549.aXpT31gO-lkp@intel.com/config)
+compiler: microblaze-linux-gcc (GCC) 8.5.0
 smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 25590e68c407 ("landlock: Mediate CAP_SYS_RAWIO for mappings below mmap_min_addr")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216025517.RxWvTKBH-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216030549.aXpT31gO-lkp@intel.com/
 
 smatch warnings:
-security/landlock/cap.c:108 hook_mmap_addr() warn: always true condition '(addr >= 0) => (0-u64max >= 0)'
+drivers/watchdog/renesas_wwdt.c:106 wwdt_probe() warn: inconsistent indenting
 
-vim +108 security/landlock/cap.c
+vim +106 drivers/watchdog/renesas_wwdt.c
 
-    93	
-    94	/**
-    95	 * hook_mmap_addr - Restrict mappings below dac_mmap_min_addr
-    96	 *
-    97	 * @addr: Address of the new mapping.
-    98	 *
-    99	 * cap_mmap_addr() requires CAP_SYS_RAWIO to map below dac_mmap_min_addr, but
-   100	 * calls cap_capable() directly, which skips hook_capable().  Check the same
-   101	 * condition against the domain.  commoncap runs first, so this only sees
-   102	 * mappings that commoncap allowed.
-   103	 *
-   104	 * Return: 0 if allowed, -EPERM if CAP_SYS_RAWIO use is denied.
-   105	 */
-   106	static int hook_mmap_addr(unsigned long addr)
-   107	{
- > 108		if (addr >= dac_mmap_min_addr)
-   109			return 0;
-   110	
-   111		return check_cap(current_cred(), CAP_SYS_RAWIO, CAP_OPT_NONE);
-   112	}
-   113	
+    72	
+    73	static int wwdt_probe(struct platform_device *pdev)
+    74	{
+    75		struct device *dev = &pdev->dev;
+    76		struct wwdt_priv *priv;
+    77		struct watchdog_device *wdev;
+    78		struct clk *clk;
+    79		unsigned long rate;
+    80		unsigned int interval, window_size;
+    81		int num_irqs, ret;
+    82		u8 val;
+    83	
+    84		priv = devm_kzalloc_obj(dev, *priv);
+    85		if (!priv)
+    86			return -ENOMEM;
+    87	
+    88		priv->base = devm_platform_ioremap_resource(pdev, 0);
+    89		if (IS_ERR(priv->base))
+    90			return PTR_ERR(priv->base);
+    91	
+    92		clk = devm_clk_get(dev, "cnt");
+    93		if (IS_ERR(clk))
+    94			return PTR_ERR(clk);
+    95	
+    96		rate = clk_get_rate(clk);
+    97		if (!rate)
+    98			return -EINVAL;
+    99	
+   100		wdev = &priv->wdev;
+   101	
+   102		val = readb(priv->base + WDTA0WDTE);
+   103		if (val & WDTA0RUN)
+   104			set_bit(WDOG_HW_RUNNING, &wdev->status);
+   105	
+ > 106	writeb(0x7b, priv->base + WDTA0MD);
+   107		val = readb(priv->base + WDTA0MD);
+   108		interval = 1 << (9 + WDTA0OVF(val));
+   109		/* size of the closed(!) window per mille */
+   110		window_size = 250 * (3 - WDTA0WS(val));
+   111	
+   112		wdev->info = &wwdt_ident;
+   113		wdev->ops = &wwdt_ops;
+   114		wdev->parent = dev;
+   115		wdev->min_hw_heartbeat_ms = window_size * interval / rate;
+   116		wdev->max_hw_heartbeat_ms = 1000 * interval / rate;
+   117		wdev->timeout = DIV_ROUND_UP(wdev->max_hw_heartbeat_ms, 1000);
+   118		watchdog_set_nowayout(wdev, true);
+   119	
+   120		if (val & WDTA0WIE) {
+   121			ret = platform_get_irq_byname(pdev, "pretimeout");
+   122			if (ret < 0)
+   123				return ret;
+   124	
+   125			ret = devm_request_threaded_irq(dev, ret, NULL, wwdt_pretimeout_irq,
+   126							IRQF_ONESHOT, NULL, wdev);
+   127			if (ret < 0)
+   128				return ret;
+   129		}
+   130	
+   131		num_irqs = of_irq_count(dev->of_node);
+   132	
+   133		if (num_irqs > 1 && !(val & WDTA0ERM)) {
+   134			ret = platform_get_irq_byname(pdev, "error");
+   135			if (ret < 0)
+   136				return ret;
+   137	
+   138			ret = devm_request_threaded_irq(dev, ret, NULL, wwdt_error_irq,
+   139							IRQF_ONESHOT, NULL, dev);
+   140			if (ret < 0)
+   141				return ret;
+   142		}
+   143	
+   144		devm_watchdog_register_device(dev, wdev);
+   145	
+   146		return 0;
+   147	}
+   148	
 
 -- 
 0-DAY CI Kernel Test Service
