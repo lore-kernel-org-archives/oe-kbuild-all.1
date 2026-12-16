@@ -1,77 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797390270;
-	b=dEtZHKFv0XJKVkXJwK7UoUjBz9tVnS9HTwHaPgxgjsQrduUJFomwAm0X0Vr985GKmi/J
-	 8rY7MW/wltoPId0+Ew6md4Ug4R7I7r3m3dyqo2S0zGhze4sS+s6otxvdGrdcROY5E5I3p
-	 0GC/CtVBjLxAitVGVfn2zmJ2pIKFPZjJ4WIKex7cegL8MiwapN5WwlvnxcxiXvi838lRd
-	 m0nwN3rF6VfeclIHPEV/Z+VKM70lt+zXiRQTdlxHjdKhEiYz3wxohQZ1V58TH9sMYuO3O
-	 YdVbgASst3/FerIdQbqjl9IaJpbhnRNK5UihLMmQ+vejNVzBz4GSobGCR1dlUHZVTMg==
+	t=1797391695;
+	b=Uk5xtk1jxDpVaoF1VVn++pnN0E7CVOKc/YXGE3A9so7m2ox+LPk60wb5HyQMMgUv/707
+	 0XnEUrMm20DheOAxMISd1Ap7Pf5qpdASM9mAVIoJjJb2f+NoXIWZTNstCFUraYyw1Ptq2
+	 jNJ3Zb/+ABppHlU6d0roRpwnJd9HiM0vU+TBp3MA3OsSXGITz5Txr7/vXI/sQBuvC5cpi
+	 aw3txTeaR3RFrv8e7hZMeJZDBzJQ+2vntqmY873bolK7ViAYjQNdRHV19gnVEjEhORwGE
+	 j8IvQb7bFbrRvUzGHUGU4yKRMzwfOHE9JuZ3j5tv8SxFa+ECYoGl7C2tXwc/bqVyQzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391695;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=avbJmZ4orn2SrQSinrxspdKTaXY8Gk7pvMcnMZCNthI=;
-	b=oWaH7BxMpJymBW5m8kJ+e79YD/9r434M+Rf9bJr3RKOeodvsBrW2/xn5e+e4uYL7CQ9G
-	 mJezQiX1EJFt1O9tWyhKJ6wwFB2NM7QO4Ksbz/CND77k4WkrRAv91TeEhxg4sFODlp9kF
-	 Y7C5GnDHXYxMg6739AM+2nFRqd5ol5frjUnlp/mpYbt0bMudjcbLPmUJxLDwsusPcy8DX
-	 88OrYYUQ2aEV4rRaEEIN4eahKreCaVvfsZTxDvvi5NMIq66+LIweop6wa3wspcLPjVaxo
-	 gT/uElvr5mvXfsf9mphztFB/SaRAJ4VksDv390NCDLrjfRGGhlA8l0gr15o1JYso7xA==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=wlsOiawVMr+0iCiRrKR6nC3Za15iTXhzf9EV0LYcP/I=;
+	b=RLPvaySYO0qGw/MdRDv/ys0q0U6UuSVMEyExANEJWu66KtdxXs0gFWwPFW1zabmoJ+tR
+	 At9jP7ICz3IAVqroMF1yMZip3J6pu44hLZODiydKw/AQwL+uNZOAjugjCWCb8pYSai0TE
+	 nNtwKpuOGLsVkE5YECoErVlu/4MNXBTKFBBLagIn6+APgjn+1UPUg7afLbp9I7KNnNr/F
+	 jcehTdn51T4duNj6VFJXWzgWzg1xi7buoBa7OV3NfSKojHlCBwcTCulRupkPVj/3KWpC0
+	 YzRfyBuTQ9FDaZ+r46exD7P5egzbJTavA7dZ+2djH+p3ZKAhe/abS2DMuuAAuOWgssA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="RlN+X/eQ";
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PQOztQ7K;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B054606A326
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 16 Dec 2026 03:04:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B054606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221CF606A32C;
+	Wed, 16 Dec 2026 03:28:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 221CF606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RlN+X/eQ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PQOztQ7K
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797390269; x=1828926269;
-  h=date:from:to:cc:subject:message-id;
-  bh=avbJmZ4orn2SrQSinrxspdKTaXY8Gk7pvMcnMZCNthI=;
-  b=RlN+X/eQmOD7wH/KfsyEyXN8eW//JgKqU4OxVuejSxS0DIAGXN8YJZZ+
-   LG7Jb44MV/h7+qqbNFZHOjF8pT0TX1F5OcbNgcCUHxtDB1REE15wzB8vD
-   Z2HI16zFVdqxl/f70dHN8gA8lRog3nLfaImnl+/Ru+CZLIC69cuRwbfwA
-   RvZTIM09r+l44XrysgtpNXH+oUgoRVQA35Cuoen7fMo23eUcq90rqZQ5w
-   AOQ8kIed7I+WjskmSeSRq97MWfB670paZGE03IXC3cxk3K8pTJJ+WqabY
-   mKbr9C0KrQVlSKvephNW6gBOx1NssZyyyhYHCn8iJ7eTEe6KokKBtC6z1
-   A==;
-X-CSE-ConnectionGUID: BgHK8ZEyQEyRp6vJegA0xA==
-X-CSE-MsgGUID: ZUc7dNYeQw6qBoF/H5/rRQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6327635"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6327635"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 19:04:28 -0800
-X-CSE-ConnectionGUID: rLS4EgM6TQC2LwR8smRoSQ==
-X-CSE-MsgGUID: kJVypRiqQYmMyE/ptu06Iw==
+  t=1797391694; x=1828927694;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=wlsOiawVMr+0iCiRrKR6nC3Za15iTXhzf9EV0LYcP/I=;
+  b=PQOztQ7KEimb+44X5WJfNJrNMcbcETGvRcIgUtvqdbSl0hlE7Mg6LXxl
+   DwNqvHqgoXClz4CegYcF06JuYPus2mf46faVapBt3QugwAf8/UA8/h+YN
+   c/h6ps07HjjAfPTEUScGraP6oP1wYGpuGqy/vBOxWxNqo3lIZ/WGvlDwk
+   NDakCjlwazpeUj+QtZ/PvxlEC3hBS0JRbNFpLCJQUCfaYUepZfWlL19vG
+   2EN9dbAqtujxHyoDKxru0oXOKgo0irc7+OlW5AQ0Qd95xiWIGsiEjXeT9
+   Ngd9p0zT/lwPA24NU2nv44p5+TV67b1LcP5l20gvz2ikGPAxfpOTIbhXN
+   Q==;
+X-CSE-ConnectionGUID: 5vcmbbRaTEydLVgas6zU8w==
+X-CSE-MsgGUID: PfD74lxETICiquj77yZVaA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6490668"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6490668"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 19:28:13 -0800
+X-CSE-ConnectionGUID: gzVOUAstTdmrf9GX+6ubXw==
+X-CSE-MsgGUID: eSoMlm1JRvCTPYEV8UEzqA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17683712"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 15 Dec 2026 19:04:27 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="17309460"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa007.jf.intel.com with ESMTP; 15 Dec 2026 19:28:11 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdfJZ-000000003VZ-22IF;
-	Wed, 16 Dec 2026 03:04:25 +0000
-Date: Wed, 16 Dec 2026 04:03:53 +0100
+	id 1xdfgW-00000000KIZ-1vJh;
+	Wed, 16 Dec 2026 03:28:08 +0000
+Date: Wed, 16 Dec 2026 11:27:52 +0800
 From: kernel test robot <lkp@intel.com>
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [linux-next:master 4074/21353]
- arch/arm/mach-pxa/pxa25x.c:181:5-8: Unneeded variable: "ret". Return "0" on
- line 193
-Message-ID: <20261216035949.ozkTGHDQ-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Harshal Dev <harshal.dev@oss.qualcomm.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Matt Fleming <matt@codeblueprint.co.uk>,
+	Sylvain Chouleur <sylvain.chouleur@intel.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-efi@vger.kernel.org, stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Dmitry Baryshkov <lumag@kernel.org>,
+	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
+	Harshal Dev <harshal.dev@oss.qualcomm.com>
+Subject: Re: [PATCH] efi: efivars: Use uninterruptible down() in
+ efivars_unregister()
+Message-ID: <20261216111559.OZyPW4xl-lkp@intel.com>
+References: <20261215-efi-null-and-lock-fix-v1-1-f53be10a348d@oss.qualcomm.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,47 +89,76 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-efi-null-and-lock-fix-v1-1-f53be10a348d@oss.qualcomm.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-commit: 71a0ba7b39ad4882141bd01d8e526ffbc6995610 [4074/21353] ARM: remove legacy pxa board files
-config: arm-randconfig-r2110-20261215 (https://download.01.org/0day-ci/archive/20261216/20261216035949.ozkTGHDQ-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 2026b46b7de9262c76a75cc97c8daf3af7bc261e)
+Hi Harshal,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Harshal-Dev/efi-efivars-Use-uninterruptible-down-in-efivars_unregister/20261215-153405
+base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
+patch link:    https://lore.kernel.org/r/20261215-efi-null-and-lock-fix-v1-1-f53be10a348d%40oss.qualcomm.com
+patch subject: [PATCH] efi: efivars: Use uninterruptible down() in efivars_unregister()
+config: loongarch-allnoconfig (https://download.01.org/0day-ci/archive/20261216/20261216111559.OZyPW4xl-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216111559.OZyPW4xl-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216035949.ozkTGHDQ-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216111559.OZyPW4xl-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> arch/arm/mach-pxa/pxa25x.c:181:5-8: Unneeded variable: "ret". Return "0" on line 193
+All errors (new ones prefixed by >>):
 
-vim +181 arch/arm/mach-pxa/pxa25x.c
+>> drivers/firmware/efi/vars.c:108:2: error: statement requires expression of scalar type ('void' invalid)
+     108 |         if (down(&efivars_lock))
+         |         ^   ~~~~~~~~~~~~~~~~~~~
+   1 error generated.
 
-851982c1b6ca18c Marek Vasut       2010-10-11  178  
-e176bb05fec4c00 Russell King      2007-05-15  179  static int __init pxa25x_init(void)
-e176bb05fec4c00 Russell King      2007-05-15  180  {
-2eaa03b5bebd1e8 Rafael J. Wysocki 2011-04-22 @181  	int ret = 0;
-f53f066c2503621 Eric Miao         2007-06-22  182  
-0ffcbfd54ea81ca Eric Miao         2008-09-11  183  	if (cpu_is_pxa25x()) {
-04fef228fb00dd7 Eric Miao         2008-07-29  184  
-e86bd43bcfc579c Arnd Bergmann     2019-09-08  185  		pxa_register_wdt(RCSR);
-04fef228fb00dd7 Eric Miao         2008-07-29  186  
-711be5ccfe9a02b Eric Miao         2007-07-18  187  		pxa25x_init_pm();
-f79299ca85f6f8c eric miao         2008-01-02  188  
-a97fbc3ee3e2a53 Thierry Reding    2025-10-29  189  		register_syscore(&pxa_irq_syscore);
-a97fbc3ee3e2a53 Thierry Reding    2025-10-29  190  		register_syscore(&pxa2xx_mfp_syscore);
-e176bb05fec4c00 Russell King      2007-05-15  191  	}
-c016550490687c6 eric miao         2008-01-28  192  
-34f3231f435dfb8 Russell King      2007-05-15 @193  	return ret;
-e176bb05fec4c00 Russell King      2007-05-15  194  }
-e176bb05fec4c00 Russell King      2007-05-15  195  
 
-:::::: The code at line 181 was first introduced by commit
-:::::: 2eaa03b5bebd1e80014f780d7bf27c3e66daefd6 ARM / PXA: Use struct syscore_ops for "core" power management
+vim +108 drivers/firmware/efi/vars.c
 
-:::::: TO: Rafael J. Wysocki <rjw@sisk.pl>
-:::::: CC: Rafael J. Wysocki <rjw@sisk.pl>
+    96	
+    97	/**
+    98	 * efivars_unregister - unregister an efivars
+    99	 * @efivars: efivars to unregister
+   100	 *
+   101	 * The caller must have already removed every entry from the list,
+   102	 * failure to do so is an error.
+   103	 */
+   104	int efivars_unregister(struct efivars *efivars)
+   105	{
+   106		int rv;
+   107	
+ > 108		if (down(&efivars_lock))
+   109			return -EINTR;
+   110	
+   111		if (!__efivars) {
+   112			pr_err("efivars not registered\n");
+   113			rv = -EINVAL;
+   114			goto out;
+   115		}
+   116	
+   117		if (__efivars != efivars) {
+   118			rv = -EINVAL;
+   119			goto out;
+   120		}
+   121	
+   122		pr_info("Unregistered efivars operations\n");
+   123		__efivars = NULL;
+   124	
+   125		rv = 0;
+   126	out:
+   127		up(&efivars_lock);
+   128		return rv;
+   129	}
+   130	EXPORT_SYMBOL_GPL(efivars_unregister);
+   131	
 
 -- 
 0-DAY CI Kernel Test Service
