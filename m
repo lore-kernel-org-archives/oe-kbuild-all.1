@@ -1,77 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392791;
-	b=ovLPSKEyVD5IVE/n9hjwJGQtRmlr6/gpUSTcVpxYITX6zMORcj6vVSufPzG8h9shHZ3D
-	 7cNtpe4AbpBiMm3opgMcuay3yLRIQD9kH6SgGeOF/ZLQ522uy6bhgOd6abjgYc74USYud
-	 BJmze7AKW+6drZOJeXlqeGmoMBEv39aVbe0uU/iH1IYRNP528tF54v3cbelw03qoWOOH1
-	 iPgdbodmS8x34ZYGYvxeg38uRk4oDM+e/pLONPHmyqoAgHMj8heMdXmr6Cwg6MGOSQRfL
-	 oLTiepdJzLoY2c+8/F1GtQvQan2yekZ8Xpvgl3fPa+C8jvDQyW5Q1Jo8HOEShF+HTIw==
+	t=1797393640;
+	b=bte6Rmny7jBnqrP79FvaVbAOep4kM3JDtXb/dE883ZmC4fiW/+2dwbpwiGrWt6IHOd+M
+	 JvdJhuf0GsqnT+ngBQGv9TJGzGaXhkhYkbq/LJcpwDhGOXoEUegiMgDIbKMFGnKHUgySz
+	 QJUReqbviwSornVctrXrU63ew7c9HNd+MuLSLqtfZ1WtSO5g2+p8Xrx4vHAai2/f0ceG4
+	 cGOUPEtrfrNLKHayvJ1vmkXwQtr3r+LZeAN2KSq1A/LLdeUamizm/nN9kxzYOjTwZ4ZwF
+	 mNkBTeOJhVdrURXrnSyjDSZU/Ko2tQHAj5mtrLutn4+fs0eWkVj4v2Jx7LLOUoJvRRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393640;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=J4w4gyFa4EPGOzFC1yWYBymdp9Mh4d5qyFR3BbCHswc=;
-	b=N4Q/VsfQ0tLH+a87wVrqManZkP0HFhS49Wwf2gJCn1YvxtSWjX8D4Ss1EAcrQg0LB37G
-	 xs5eNiNtSEOzIeFtGBuKwER3xM7u/igmz5koEw5yJ/oiKoXTunQzTMJy/WVL/7uIFF0FJ
-	 K6NKkjxogNW9cHv7AZqtWX2vL66a+TL3HGQz7oI7uPgEffqKWjGECUYvrvkqxyAr3Dmwg
-	 zbN4p76YYuG2pr3JJqwGl8WSppuHd1YyA6wofi5vFMVPARKf3oazFu0Fxu/PvECjYc2YO
-	 AVgHUWGSgNA4xiDnVvVcwKKwYi9wyOYopPH3IQKFdnvHzVcO4217v2pLCUxqVuFVz8A==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=QmwJ45rWtU20HvP22oW72BMexf6BLID9uThnVZwJLA4=;
+	b=O6Vt1hHnp0QF1M2djtrT1fAAqJ4vL5yQaiu9pB8QIpKp+OZ1/QPB5zTU+dGICAjbaW11
+	 NWPOnsZ7nhRXGMAI1t7MSqXGGZ9PhPrdVlsJ6s7GBIhdEaIg11OzuyDDKDYQxKItarOrV
+	 iL4aMGSK0l2aHRr0bQ33/qRNFFW24342mTKx04485vo7NEt/3f/J6iOVYocXeuoGGfRsZ
+	 pYSWEFMINNucMCBTEDglC46spmS5poBBMNU6+5BXWvGi6SSeHgUXUnN7WwhmL5SrDCvZu
+	 mwk1OlJAbR5TabFt26ou16EkRJ6h8XJQQh/wKp5wJqd36/G8zlR+FTdXIghoM/alYZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IxWEe74u;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FUt8xRdp;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 630F3606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 16 Dec 2026 03:46:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 630F3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93688606A321
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 16 Dec 2026 04:00:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93688606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IxWEe74u
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FUt8xRdp
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797392791; x=1828928791;
-  h=date:from:to:cc:subject:message-id;
-  bh=J4w4gyFa4EPGOzFC1yWYBymdp9Mh4d5qyFR3BbCHswc=;
-  b=IxWEe74uUwOLEvI0BKYxJzdkOI6FWofGpml2vh7kK0XI2SU9Xu5p8L0C
-   xRluv0SDLQ+1wWruVZ9bFHD3vf2DMZbMpmUHAQTpUWWVpHJmeeTxryu43
-   HMHOGtUaadi2Bnr7Bzh/vyfQ1UObLB+I8XdXN/R4rP1kc58CTKkexfknt
-   4YA/Kd/4sEsyimMWSWbiK+IDstc8997cNUFe74t2OC7FG+ZzZTjoAvDjh
-   jmE/Q2MhKO5lQtVRp7Y61CFPtPbIKc8el7uKNmXdM2NiNvtdyrmGcuf4d
-   lQteH3tIoqOVDL1UyjHdUHZ2Q25CuCmvneSARNfnZ3HjCSz5kPVGhULny
-   g==;
-X-CSE-ConnectionGUID: xQ4aHWlMTcug9+Nt8UZTEw==
-X-CSE-MsgGUID: CRjxiZXwRLyvRig1Ap4F6Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6460444"
+  t=1797393640; x=1828929640;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=QmwJ45rWtU20HvP22oW72BMexf6BLID9uThnVZwJLA4=;
+  b=FUt8xRdpNl1CU1YKwAYu68Zytfrnwr+wWvnW9eEwS9i5uKbXgPz/cdXO
+   CblWZFVhcKkcU/nQn0fj53Ig20q0n8mH6/QR1hCKnQUCZnlV0RQrhihPD
+   1cohHB/ddYgshPHVmq93eCOHh7DWGvglMpGE2tHkH5BkPrreOnBdEksfD
+   wZw2Wf14omzahQFES34UZ9GVDO+syIEO0UE7/hA5PTOMhh5NEHYSU90bt
+   MW6iwoU/zc5RkFzCz+D7ee0/PA2CUULDoA/MBJcA8IpJcqkqUHFFdsRwv
+   cC915iRRrNDk5FaO/iewcAVZUlIDA0wcGTinDRAklPpdB6alYjPk3x+l5
+   A==;
+X-CSE-ConnectionGUID: XZKrL2tuS5aMHsVC/nvHMw==
+X-CSE-MsgGUID: SlVabnBPSo2WcujUSlAoXg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6440258"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6460444"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 19:46:30 -0800
-X-CSE-ConnectionGUID: Cb8RfVyoTtio+cSTQARvMw==
-X-CSE-MsgGUID: fh3VKN68TkKgYOX4IALckg==
+   d="scan'208";a="6440258"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 20:00:39 -0800
+X-CSE-ConnectionGUID: w///ToH2Qj+uqHKHKEW0Iw==
+X-CSE-MsgGUID: mCIu1bQkTyy3E7lwNxxsoQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17281123"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 15 Dec 2026 19:46:29 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+   d="scan'208";a="18857358"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa012.fm.intel.com with ESMTP; 15 Dec 2026 20:00:34 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdfyE-000000003W9-0mmD;
-	Wed, 16 Dec 2026 03:46:26 +0000
-Date: Wed, 16 Dec 2026 04:45:53 +0100
+	id 1xdgBr-00000000KKZ-0vdG;
+	Wed, 16 Dec 2026 04:00:31 +0000
+Date: Wed, 16 Dec 2026 12:00:08 +0800
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android14-kiwi-6.1 609/609]
- drivers/video/fbdev/vt8500lcdfb.c:437:34: sparse: sparse: incorrect type in
- argument 3 (different address spaces)
-Message-ID: <20261216043555.6F1iwXrM-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Daniel Thompson <daniel@riscstar.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>
+Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Daniel Thompson <daniel@riscstar.com>,
+	Alex Elder <elder@kernel.org>
+Subject: Re: [PATCH net-next 4/8] net: stmmac: add strict priority dcbnl
+ support
+Message-ID: <20261216115406.e2V4n6VI-lkp@intel.com>
+References: <20261209-stmmac-xgmac3-dcbnl-v1-4-f3b1ba984b65@riscstar.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,219 +94,112 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-stmmac-xgmac3-dcbnl-v1-4-f3b1ba984b65@riscstar.com>
 
-tree:   https://android.googlesource.com/kernel/common android14-kiwi-6.1
-head:   cd9fd249908a967a47cdc4ba9d70edd0c935a5c7
-commit: e87e1071e5187807267aaf73d8daeb472299b1cc [609/609] fbdev: vt8500lcdfb: Fix dma_free_coherent() cpu_addr parameter
-config: arm-randconfig-r2309-20261216 (https://download.01.org/0day-ci/archive/20261216/20261216043555.6F1iwXrM-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 15.3.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216043555.6F1iwXrM-lkp@intel.com/reproduce)
+Hi Daniel,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 32f501970f1d0449b2f30e037de77afc8adc0689]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Daniel-Thompson/net-stmmac-reset-priority-when-a-VLAN-flow-is-deleted/20261209-121806
+base:   32f501970f1d0449b2f30e037de77afc8adc0689
+patch link:    https://lore.kernel.org/r/20261209-stmmac-xgmac3-dcbnl-v1-4-f3b1ba984b65%40riscstar.com
+patch subject: [PATCH net-next 4/8] net: stmmac: add strict priority dcbnl support
+config: x86_64-rhel-9.4-bpf (https://download.01.org/0day-ci/archive/20261216/20261216115406.e2V4n6VI-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216115406.e2V4n6VI-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216043555.6F1iwXrM-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216115406.e2V4n6VI-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
-   drivers/video/fbdev/vt8500lcdfb.c:361:33: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected char [noderef] __iomem *screen_base @@     got void *[assigned] fb_mem_virt @@
-   drivers/video/fbdev/vt8500lcdfb.c:361:33: sparse:     expected char [noderef] __iomem *screen_base
-   drivers/video/fbdev/vt8500lcdfb.c:361:33: sparse:     got void *[assigned] fb_mem_virt
-   drivers/video/fbdev/vt8500lcdfb.c:364:33: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void [noderef] __iomem *palette_cpu @@     got void * @@
-   drivers/video/fbdev/vt8500lcdfb.c:364:33: sparse:     expected void [noderef] __iomem *palette_cpu
-   drivers/video/fbdev/vt8500lcdfb.c:364:33: sparse:     got void *
-   drivers/video/fbdev/vt8500lcdfb.c:434:30: sparse: sparse: incorrect type in argument 3 (different address spaces) @@     expected void *cpu_addr @@     got void [noderef] __iomem *palette_cpu @@
-   drivers/video/fbdev/vt8500lcdfb.c:434:30: sparse:     expected void *cpu_addr
-   drivers/video/fbdev/vt8500lcdfb.c:434:30: sparse:     got void [noderef] __iomem *palette_cpu
->> drivers/video/fbdev/vt8500lcdfb.c:437:34: sparse: sparse: incorrect type in argument 3 (different address spaces) @@     expected void *cpu_addr @@     got char [noderef] __iomem *screen_base @@
-   drivers/video/fbdev/vt8500lcdfb.c:437:34: sparse:     expected void *cpu_addr
-   drivers/video/fbdev/vt8500lcdfb.c:437:34: sparse:     got char [noderef] __iomem *screen_base
-   drivers/video/fbdev/vt8500lcdfb.c:462:30: sparse: sparse: incorrect type in argument 3 (different address spaces) @@     expected void *cpu_addr @@     got void [noderef] __iomem *palette_cpu @@
-   drivers/video/fbdev/vt8500lcdfb.c:462:30: sparse:     expected void *cpu_addr
-   drivers/video/fbdev/vt8500lcdfb.c:462:30: sparse:     got void [noderef] __iomem *palette_cpu
+All warnings (new ones prefixed by >>):
 
-vim +437 drivers/video/fbdev/vt8500lcdfb.c
+   drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c: In function 'stmmac_ieee_setets':
+>> drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c:96:22: warning: variable 'old_real_num_tx_queues' set but not used [-Wunused-but-set-variable]
+      96 |         unsigned int old_real_num_tx_queues;
+         |                      ^~~~~~~~~~~~~~~~~~~~~~
 
-   265	
-   266	static int vt8500lcd_probe(struct platform_device *pdev)
-   267	{
-   268		struct vt8500lcd_info *fbi;
-   269		struct resource *res;
-   270		struct display_timings *disp_timing;
-   271		void *addr;
-   272		int irq, ret;
-   273	
-   274		struct fb_videomode	of_mode;
-   275		u32			bpp;
-   276		dma_addr_t fb_mem_phys;
-   277		unsigned long fb_mem_len;
-   278		void *fb_mem_virt;
-   279	
-   280		ret = -ENOMEM;
-   281		fbi = NULL;
-   282	
-   283		fbi = devm_kzalloc(&pdev->dev, sizeof(struct vt8500lcd_info)
-   284				+ sizeof(u32) * 16, GFP_KERNEL);
-   285		if (!fbi)
-   286			return -ENOMEM;
-   287	
-   288		strcpy(fbi->fb.fix.id, "VT8500 LCD");
-   289	
-   290		fbi->fb.fix.type	= FB_TYPE_PACKED_PIXELS;
-   291		fbi->fb.fix.xpanstep	= 0;
-   292		fbi->fb.fix.ypanstep	= 1;
-   293		fbi->fb.fix.ywrapstep	= 0;
-   294		fbi->fb.fix.accel	= FB_ACCEL_NONE;
-   295	
-   296		fbi->fb.var.nonstd	= 0;
-   297		fbi->fb.var.activate	= FB_ACTIVATE_NOW;
-   298		fbi->fb.var.height	= -1;
-   299		fbi->fb.var.width	= -1;
-   300		fbi->fb.var.vmode	= FB_VMODE_NONINTERLACED;
-   301	
-   302		fbi->fb.fbops		= &vt8500lcd_ops;
-   303		fbi->fb.flags		= FBINFO_DEFAULT
-   304					| FBINFO_HWACCEL_COPYAREA
-   305					| FBINFO_HWACCEL_FILLRECT
-   306					| FBINFO_HWACCEL_YPAN
-   307					| FBINFO_VIRTFB
-   308					| FBINFO_PARTIAL_PAN_OK;
-   309		fbi->fb.node		= -1;
-   310	
-   311		addr = fbi;
-   312		addr = addr + sizeof(struct vt8500lcd_info);
-   313		fbi->fb.pseudo_palette	= addr;
-   314	
-   315		res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-   316		if (res == NULL) {
-   317			dev_err(&pdev->dev, "no I/O memory resource defined\n");
-   318			return -ENODEV;
-   319		}
-   320	
-   321		res = request_mem_region(res->start, resource_size(res), "vt8500lcd");
-   322		if (res == NULL) {
-   323			dev_err(&pdev->dev, "failed to request I/O memory\n");
-   324			return -EBUSY;
-   325		}
-   326	
-   327		fbi->regbase = ioremap(res->start, resource_size(res));
-   328		if (fbi->regbase == NULL) {
-   329			dev_err(&pdev->dev, "failed to map I/O memory\n");
-   330			ret = -EBUSY;
-   331			goto failed_free_res;
-   332		}
-   333	
-   334		disp_timing = of_get_display_timings(pdev->dev.of_node);
-   335		if (!disp_timing) {
-   336			ret = -EINVAL;
-   337			goto failed_free_io;
-   338		}
-   339	
-   340		ret = of_get_fb_videomode(pdev->dev.of_node, &of_mode,
-   341								OF_USE_NATIVE_MODE);
-   342		if (ret)
-   343			goto failed_free_io;
-   344	
-   345		ret = of_property_read_u32(pdev->dev.of_node, "bits-per-pixel", &bpp);
-   346		if (ret)
-   347			goto failed_free_io;
-   348	
-   349		/* try allocating the framebuffer */
-   350		fb_mem_len = of_mode.xres * of_mode.yres * 2 * (bpp / 8);
-   351		fb_mem_virt = dma_alloc_coherent(&pdev->dev, fb_mem_len, &fb_mem_phys,
-   352					GFP_KERNEL);
-   353		if (!fb_mem_virt) {
-   354			pr_err("%s: Failed to allocate framebuffer\n", __func__);
-   355			ret = -ENOMEM;
-   356			goto failed_free_io;
-   357		}
-   358	
-   359		fbi->fb.fix.smem_start	= fb_mem_phys;
-   360		fbi->fb.fix.smem_len	= fb_mem_len;
- > 361		fbi->fb.screen_base	= fb_mem_virt;
-   362	
-   363		fbi->palette_size	= PAGE_ALIGN(512);
-   364		fbi->palette_cpu	= dma_alloc_coherent(&pdev->dev,
-   365							     fbi->palette_size,
-   366							     &fbi->palette_phys,
-   367							     GFP_KERNEL);
-   368		if (fbi->palette_cpu == NULL) {
-   369			dev_err(&pdev->dev, "Failed to allocate palette buffer\n");
-   370			ret = -ENOMEM;
-   371			goto failed_free_mem_virt;
-   372		}
-   373	
-   374		irq = platform_get_irq(pdev, 0);
-   375		if (irq < 0) {
-   376			dev_err(&pdev->dev, "no IRQ defined\n");
-   377			ret = -ENODEV;
-   378			goto failed_free_palette;
-   379		}
-   380	
-   381		ret = request_irq(irq, vt8500lcd_handle_irq, 0, "LCD", fbi);
-   382		if (ret) {
-   383			dev_err(&pdev->dev, "request_irq failed: %d\n", ret);
-   384			ret = -EBUSY;
-   385			goto failed_free_palette;
-   386		}
-   387	
-   388		init_waitqueue_head(&fbi->wait);
-   389	
-   390		if (fb_alloc_cmap(&fbi->fb.cmap, 256, 0) < 0) {
-   391			dev_err(&pdev->dev, "Failed to allocate color map\n");
-   392			ret = -ENOMEM;
-   393			goto failed_free_irq;
-   394		}
-   395	
-   396		fb_videomode_to_var(&fbi->fb.var, &of_mode);
-   397	
-   398		fbi->fb.var.xres_virtual	= of_mode.xres;
-   399		fbi->fb.var.yres_virtual	= of_mode.yres * 2;
-   400		fbi->fb.var.bits_per_pixel	= bpp;
-   401	
-   402		ret = vt8500lcd_set_par(&fbi->fb);
-   403		if (ret) {
-   404			dev_err(&pdev->dev, "Failed to set parameters\n");
-   405			goto failed_free_cmap;
-   406		}
-   407	
-   408		writel(fbi->fb.fix.smem_start >> 22, fbi->regbase + 0x1c);
-   409		writel((fbi->palette_phys & 0xfffffe00) | 1, fbi->regbase + 0x18);
-   410	
-   411		platform_set_drvdata(pdev, fbi);
-   412	
-   413		ret = register_framebuffer(&fbi->fb);
-   414		if (ret < 0) {
-   415			dev_err(&pdev->dev,
-   416				"Failed to register framebuffer device: %d\n", ret);
-   417			goto failed_free_cmap;
-   418		}
-   419	
-   420		/*
-   421		 * Ok, now enable the LCD controller
-   422		 */
-   423		writel(readl(fbi->regbase) | 1, fbi->regbase);
-   424	
-   425		return 0;
-   426	
-   427	failed_free_cmap:
-   428		if (fbi->fb.cmap.len)
-   429			fb_dealloc_cmap(&fbi->fb.cmap);
-   430	failed_free_irq:
-   431		free_irq(irq, fbi);
-   432	failed_free_palette:
-   433		dma_free_coherent(&pdev->dev, fbi->palette_size,
-   434				  fbi->palette_cpu, fbi->palette_phys);
-   435	failed_free_mem_virt:
-   436		dma_free_coherent(&pdev->dev, fbi->fb.fix.smem_len,
- > 437				  fbi->fb.screen_base, fbi->fb.fix.smem_start);
-   438	failed_free_io:
-   439		iounmap(fbi->regbase);
-   440	failed_free_res:
-   441		release_mem_region(res->start, resource_size(res));
-   442		return ret;
-   443	}
-   444	
+
+vim +/old_real_num_tx_queues +96 drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c
+
+    92	
+    93	static int stmmac_ieee_setets(struct net_device *ndev, struct ieee_ets *ets)
+    94	{
+    95		struct stmmac_priv *priv = netdev_priv(ndev);
+  > 96		unsigned int old_real_num_tx_queues;
+    97		struct ieee_ets old_settings;
+    98		int old_num_tc;
+    99		int num_tc;
+   100		int err;
+   101		int i;
+   102	
+   103		/* Refuse setets if there is an active qdisc */
+   104		if (priv->xmit_qdisc.enabled || (priv->est && priv->est->enable))
+   105			return -EBUSY;
+   106	
+   107		/* Refuse setets if the platform data included AVB queues (there is
+   108		 * no logic in this function to support peaceful co-existence)
+   109		 */
+   110		for (i = 0; i < priv->plat->tx_queues_to_use; i++)
+   111			if (priv->plat->tx_queues_cfg[i].mode_to_use != MTL_QUEUE_DCB)
+   112				return -EOPNOTSUPP;
+   113		for (i = 0; i < priv->plat->rx_queues_to_use; i++)
+   114			if (priv->plat->rx_queues_cfg[i].mode_to_use != MTL_QUEUE_DCB)
+   115				return -EOPNOTSUPP;
+   116	
+   117		/* Every priority must map to a traffic class */
+   118		if (!stmmac_dcb_ets_configured(ets->prio_tc))
+   119			return -EINVAL;
+   120	
+   121		num_tc = stmmac_dcb_num_tc(ets->prio_tc);
+   122	
+   123		if (num_tc > min(priv->plat->tx_queues_to_use,
+   124				 priv->plat->rx_queues_to_use))
+   125			return -EINVAL;
+   126	
+   127		/* For now, only strict prioritization is supported */
+   128		for (i = 0; i < num_tc; i++)
+   129			if (ets->tc_tsa[i] != IEEE_8021QAZ_TSA_STRICT)
+   130				return -EOPNOTSUPP;
+   131	
+   132		/* Save the previous configuration for the unwind */
+   133		old_settings = priv->dcbnl_settings;
+   134		old_num_tc = netdev_get_num_tc(ndev);
+   135		old_real_num_tx_queues = ndev->real_num_tx_queues;
+   136	
+   137		priv->dcbnl_settings = *ets;
+   138	
+   139		err = netdev_set_num_tc(ndev, num_tc);
+   140		if (err)
+   141			goto err_unwind;
+   142	
+   143		stmmac_dcb_update_netdev(priv);
+   144	
+   145		err = netif_set_real_num_tx_queues(ndev,
+   146						   priv->plat->tx_queues_to_use);
+   147		if (err)
+   148			goto err_unwind;
+   149	
+   150		stmmac_mac_reinit_tx_queues_prio(priv);
+   151		stmmac_mac_config_rx_queues_prio(priv, -1);
+   152		stmmac_fpe_map_preemption_class(priv, ndev, NULL, 0);
+   153	
+   154		return 0;
+   155	
+   156	err_unwind:
+   157		priv->dcbnl_settings = old_settings;
+   158		netdev_set_num_tc(ndev, old_num_tc);
+   159		stmmac_dcb_update_netdev(priv);
+   160	
+   161		return err;
+   162	}
+   163	
 
 -- 
 0-DAY CI Kernel Test Service
