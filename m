@@ -1,80 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380250;
-	b=Px6fMT886rQzN5YSKakuJyVkrZhN4CUl7eNBYCl93EC94a1WfAGI3d82yrNPsY2gy1PL
-	 Mync3ESx9EEVfnXdzBpCl6xKnrcccWrAlwjLGDBGi7TqPvkP//Q3QT/kCG+GUmdKAm0+B
-	 YvFO64HVf9Mb/Q8svGVIE0F2txK536Z6wL7/GMJxIgOcvLZUhQlqf+AsmOD/1fQ10h/uR
-	 8nO4CsgpgNR02OJ4RZ45AiSRUglXhwq7Ex/dxmIPAr7KvcE9zVpIjEAvquZ5QdhDykME9
-	 h9gL0slg7Hb6Ga9ranHCpTNY8stkLyMlYCUoltIPVzEs3BuqBfQzeWHjU8KEqh2NXHw==
+	t=1797380660;
+	b=OGMvLC6YiBVBQ6XtwHXGIUScQdwcg5q2Qosvk/gcJTQf2+epjsUN0wm1N20U1ft3yqla
+	 yXTm9OPvo1zLhKKYfKR61gskx97HCpS9AxxMz4VE8o8lwXQtN8jWqQbfw2TOisioaERxi
+	 WFl22VKQs2bgQxFHpkUJ1xKzIEcyTd9rgdJJqvf5vjKRM3uVhdBklX5YiHXu0mKDX2I1D
+	 1L5UYwwzGZCQDxId6pPZfEupZlrqcThBsEarQ126rPeF7EKgnzejtrTaMmFMYxnYrrzOb
+	 YXCF4SfJNEjm6QPZYfWDK0JIA10S6hHva/sGT04RpVP2OMRsg6ZK3bRzNq2ZgwDUvBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380660;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=3OhSzxLdNLXc/8JLMe/73nuTgjYNcYu6zB3cKV4zlVg=;
-	b=ROiD/EaDEazIFrfzutZn/vzF9QIzgnvS6bzbETVOR4yxID5e9VeWCBbBjKY7jLEl5BrC
-	 c0oDFEzEOwjqsIIJdadoadXCAmt0jDTJVAwBBfxoc9+WQzQXSL7aMsBF/M9/qi5qJDoXp
-	 3yV94aMDSnECWQPrVI2Z8QkQdWRA4o5Bsgt0l+L7oUMPxethgikLuOs0hug3AbZrO5MYR
-	 TGYGYeEZmqSMMV9ymKH0zGZvR4HQpU/AhSPUiwiIg28MCYvOdg3zxWn8VtYCnExz4myb1
-	 Pt+v+VNAdNdvmgweCpKNe+a1S56y/CnFnpg94uZ29rcUW73YdP6k5sbfA6MfvlJptzA==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=s9nTWNZZceXRtL8f7yoTrBS5vREcvNLvlEr/s8fLCaQ=;
+	b=cCIu3JZVaRfq/qYIf1Lus1DHeX40kJaqsqU3/KDn1K9UjqLdxE569zHzZrEpELEbKRj+
+	 OU4sDG8rWIBqqYkAkVycS3C4qyO7VLKoKSDcx23MOcLjcU70k4qUAqUMUHxUPas4az/AI
+	 JhtnyinFqEMc83qRNNf5QvsJenDaJdmaVz04aMLszeEVnxaH8RiPOmZDE3By8eVvUQmMO
+	 UOYu0hv5VIc+nRpmTFNU4ScUBGOi/L7p2zZkd8zHKKYAOBNBCm9v2Ln37NaFYhBiUWGY2
+	 KaVJaLTQYQcjNU7jth8/OTI68ZKf2DlDRgY1v06McPIRCq3qRLyO3EOKgX6Pwupm+2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hEHzTjlN;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=buKeCvwJ;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87579606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 16 Dec 2026 00:17:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87579606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E1D606A31F;
+	Wed, 16 Dec 2026 00:24:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E1D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hEHzTjlN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=buKeCvwJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797380250; x=1828916250;
-  h=date:from:to:cc:subject:message-id;
-  bh=3OhSzxLdNLXc/8JLMe/73nuTgjYNcYu6zB3cKV4zlVg=;
-  b=hEHzTjlNBmoxY3kXEOi9ozqcBs55CXTdtgdugIxTs/3I6NJT4a/EOa66
-   hRGty2Avck4o1BqpsLv0bdANL1J/ry0+JLONoof4WhMp1hwbqaKrrAzgK
-   GfiHYdVbk0Bzr6O3BvEadDtUpYCNObyEaelvawmbcuwXhh7qOXgOg+s83
-   UB8Sp7gUoQNKEw7g77erLvI2VnjVJNFRjaXpoxtslOehiGRIsya87Vv0c
-   37nZnfRs+65MFesOo0OOwMnT/eAiwVptSfjO+ETgLZ/XvNrmJdKr7ba2E
-   RXIIR1a3p6uOixM7q2HA/XHwzlddV37uCYtPo5aTEulxodaWyowtk5sxF
+  t=1797380659; x=1828916659;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=s9nTWNZZceXRtL8f7yoTrBS5vREcvNLvlEr/s8fLCaQ=;
+  b=buKeCvwJXysUJb24FDPKmrROM0JZVbqYLoOgmgU136AibKCR3lKxA3aG
+   PMBtYqyZGL5A5mYcVgcOYBIg4UyhSzLKuzhCfK+G/4Zv9uOmhwLOXJG1Q
+   U4LrhW54cS4v40kmIuXOTGobwWfwqcD8cOK9n0CBDlyiCC8g49T6t7YL9
+   w520MJXWq9pXPoYTlzz16rymIaEh7a9tKB60KCWkepUCvfYlDg76OA6lf
+   Qsobth6wfKnKgU/2W5zq+siwdrb1c9c+X7OlHqk9XP5n7yEPKahuwqEb+
+   ZGuPUHoEsKrVPUe1+NkJ2ppoIBE3fZ8KKSlgddLczB9jJsguAgsTVRuRN
    w==;
-X-CSE-ConnectionGUID: Jk/yDqCJRqmZcwNWU7K6yA==
-X-CSE-MsgGUID: TklUdWmyS1qGRQjD2Qmrtw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6474382"
+X-CSE-ConnectionGUID: Ejjq/vQQRSeYxfs9mDAqqw==
+X-CSE-MsgGUID: UAfAnZrDSE+UepDYByC2jA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6475556"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6474382"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:16:27 -0800
-X-CSE-ConnectionGUID: wEwpSrj2RvOb5B2s4jX7og==
-X-CSE-MsgGUID: GpA5wYDOTfm+0JXrMHHJag==
+   d="scan'208";a="6475556"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:24:17 -0800
+X-CSE-ConnectionGUID: iFnjc96cQEm/uG5/JhyjYg==
+X-CSE-MsgGUID: jGQV3BRuRV60RPhbqZMaYA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="8699102"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 15 Dec 2026 16:16:23 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+   d="scan'208";a="17379866"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 16:24:14 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdcgu-000000003TR-432s;
-	Wed, 16 Dec 2026 00:16:20 +0000
-Date: Wed, 16 Dec 2026 01:15:51 +0100
+	id 1xdcoV-00000000K47-34Hj;
+	Wed, 16 Dec 2026 00:24:11 +0000
+Date: Wed, 16 Dec 2026 08:23:13 +0800
 From: kernel test robot <lkp@intel.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: oe-kbuild-all@lists.linux.dev, David Hildenbrand <david@kernel.org>,
- Linux Memory Management List <linux-mm@kvack.org>,
- mm-commits@vger.kernel.org, Muchun Song <songmuchun@bytedance.com>,
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: [akpm-mm:mm-unstable 180/211] WARNING: modpost: vmlinux:
- section mismatch in reference: tc_cls_act_func_proto+0x20c (section: .text)
- -> watchdog_hardlockup_probe (section: .init.text)
-Message-ID: <20261216011337.EDzg1tQT-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Peter Graham <petegeeg@gmail.com>, Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 3/3] smb: client: check read caching and mandatory
+ locks in strict splice_read
+Message-ID: <20261216081209.QR4J5kqd-lkp@intel.com>
+References: <20261213210826.393215f323a91427@gmail.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -83,226 +86,91 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213210826.393215f323a91427@gmail.com>
 
-Hi Andrew,
+Hi Peter,
 
-FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
+kernel test robot noticed the following build errors:
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
-head:   975abc6aeb25995e4f55de6872f055e66734b2c6
-commit: 2635f7837b5579df5ea57ff08212a92b80a17fc3 [180/211] userfaultfd: fix lost wakeup after UFFDIO_WRITEPROTECT unprotect
-config: loongarch-randconfig-2002-20261215 (https://download.01.org/0day-ci/archive/20261216/20261216011337.EDzg1tQT-lkp@intel.com/config)
-compiler: loongarch64-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216011337.EDzg1tQT-lkp@intel.com/reproduce)
+[auto build test ERROR on linux-review/Peter-Graham/smb-client-act-on-a-pending-mapping-invalidation-before-caching-on-open/20261212-212640]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/petegeeg-gmail-com/smb-client-flush-dirty-pages-on-writable-handle-release/20261213-202955
+base:   https://github.com/intel-lab-lkp/linux Peter-Graham/smb-client-act-on-a-pending-mapping-invalidation-before-caching-on-open/20261212-212640
+patch link:    https://lore.kernel.org/r/20261213210826.393215f323a91427%40gmail.com
+patch subject: [PATCH v2 3/3] smb: client: check read caching and mandatory locks in strict splice_read
+config: x86_64-rhel-9.4-rust (https://download.01.org/0day-ci/archive/20261216/20261216081209.QR4J5kqd-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216081209.QR4J5kqd-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216011337.EDzg1tQT-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216081209.QR4J5kqd-lkp@intel.com/
 
-All warnings (new ones prefixed by >>, old ones prefixed by <<):
+All errors (new ones prefixed by >>):
 
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_mdb_get+0x144 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_mdb_get+0x158 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_mdb_get+0x178 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_get+0xc0 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_get+0x104 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_get+0x168 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_get+0x19c (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_get+0x1fc (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_get+0x23c (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_get+0x294 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_get+0x2c8 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_get+0x2f8 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_mdb_del+0x88 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_mdb_del+0xe0 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_mdb_del+0x118 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_mdb_del+0x164 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_mdb_del+0x178 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_mdb_del+0x19c (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_mdb_del+0x1d4 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_linkprop.isra.0+0x74 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_linkprop.isra.0+0xe8 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_linkprop.isra.0+0x1e8 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: validate_linkmsg+0x88 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: validate_linkmsg+0xec (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: validate_linkmsg+0x144 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: validate_linkmsg+0x180 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: validate_linkmsg+0x1c4 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: validate_linkmsg+0x214 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_create_link+0x150 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_create_link+0x194 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: do_setlink.isra.0+0xb14 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: do_setlink.isra.0+0xbf4 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: do_setlink.isra.0+0xc94 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __rtnl_newlink+0xb0 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __rtnl_newlink+0x360 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_del+0x80 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_del+0xdc (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_del+0x13c (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_del+0x188 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_del+0x1e0 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_del+0x21c (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_del+0x284 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_add+0x68 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_add+0xb8 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_add+0xfc (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_add+0x140 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_add+0x174 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_add+0x1bc (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_fdb_add+0x1fc (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_newlink+0x1a0 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_newlink+0x4f0 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_setlink+0x88 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnetlink_rcv_msg+0x318 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_dellink+0x7c (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_dellink+0xe8 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_stats_get+0xc0 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_stats_dump+0xa0 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_stats_set+0x88 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_stats_set+0xcc (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_stats_set+0x114 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_getlink+0x88 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_getlink+0xc4 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_getlink+0x148 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_getlink+0x208 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_getlink+0x2a8 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_dump_ifinfo+0xa8 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_dump_ifinfo+0x10c (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_dump_ifinfo+0x154 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_dump_ifinfo+0x1f0 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_dump_ifinfo+0x470 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rtnl_dump_ifinfo+0x590 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: sk_msg_func_proto+0x124 (section: .text) -> audit_backlog_limit_set (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: sk_msg_func_proto+0x1c4 (section: .text) -> .LVL17 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: sk_msg_func_proto+0x1e4 (section: .text) -> .LVL18 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_btf_struct_access+0x20 (section: .text) -> .LVL19 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_btf_struct_access+0x24 (section: .text) -> .LVL20 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_btf_struct_access+0x38 (section: .text) -> audit_enable (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_btf_struct_access+0x70 (section: .text) -> .LVL19 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_btf_struct_access+0x74 (section: .text) -> audit_enable (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bpf_get_skb_set_tunnel_proto+0x8 (section: .text) -> audit_enable (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bpf_get_skb_set_tunnel_proto+0x3c (section: .text) -> audit_enable (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bpf_get_skb_set_tunnel_proto+0x70 (section: .text) -> .LVL1003 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bpf_get_skb_set_tunnel_proto+0x78 (section: .text) -> .LVL1004 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bpf_get_skb_set_tunnel_proto+0xa8 (section: .text) -> audit_watch_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bpf_get_skb_set_tunnel_proto+0xb0 (section: .text) -> .LVL1006 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x14 (section: .text) -> .LVL1007 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x18 (section: .text) -> .LVL1009 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x2c (section: .text) -> audit_backlog_limit_set (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x3c (section: .text) -> .LVL1011 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x5c (section: .text) -> lockup_detector_retry_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x8c (section: .text) -> lockup_detector_check (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0xac (section: .text) -> .LBI5430 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0xbc (section: .text) -> .LBB5430 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x11c (section: .text) -> .LVL1048 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x16c (section: .text) -> cgroup_v1_proc (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x17c (section: .text) -> .LBB5439 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x1ac (section: .text) -> .LVL1053 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x1bc (section: .text) -> .LVL1055 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x1cc (section: .text) -> .LBB5443 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x1fc (section: .text) -> .LBI5444 (section: .init.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x20c (section: .text) -> watchdog_hardlockup_probe (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x23c (section: .text) -> .LVL1059 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x24c (section: .text) -> .LBI5426 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x25c (section: .text) -> .LBB5426 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x28c (section: .text) -> audit_enable (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x29c (section: .text) -> .LBI5433 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: lwt_xmit_func_proto+0x44 (section: .text) -> .LVL1040 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: lwt_xmit_func_proto+0x68 (section: .text) -> nosoftlockup_setup (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: lwt_xmit_func_proto+0xc4 (section: .text) -> .LVL1042 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: lwt_xmit_func_proto+0xe4 (section: .text) -> lockup_detector_delay_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: lwt_xmit_func_proto+0x104 (section: .text) -> .LVL1044 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: lwt_xmit_func_proto+0x124 (section: .text) -> .LVL1051 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: lwt_xmit_func_proto+0x144 (section: .text) -> .LVL1052 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: lwt_xmit_func_proto+0x164 (section: .text) -> softlockup_panic_setup (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: lwt_xmit_func_proto+0x184 (section: .text) -> lockup_detector_delay_init (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tracing_iter_filter+0x14 (section: .text) -> .LVL19 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tracing_iter_filter+0x34 (section: .text) -> audit_enable (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tracing_iter_filter+0x78 (section: .text) -> audit_enable (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tracing_iter_filter+0x94 (section: .text) -> audit_enable (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: xdp_btf_struct_access+0x20 (section: .text) -> .LVL19 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: xdp_btf_struct_access+0x38 (section: .text) -> audit_enable (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: xdp_btf_struct_access+0x70 (section: .text) -> .LVL19 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bpf_skb_set_tunnel_opt+0xc0 (section: .text) -> audit_enable (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bpf_skb_set_tunnel_opt+0x1a8 (section: .text) -> audit_enable (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bpf_skb_set_tunnel_key+0x1c (section: .text) -> audit_enable (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __bpf_redirect_no_mac+0x218 (section: .text) -> .LBB3617 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: bpf_prog_create_from_user+0xb8 (section: .text) -> .Lpcadd_hi26 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: __get_filter+0xd8 (section: .text) -> .Lpcadd_hi26 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: sk_get_filter+0x118 (section: .text) -> .Lpcadd_hi26 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: dev_ifconf+0x4c (section: .text) -> .Lpcadd_hi26 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: dev_set_hwtstamp+0x84 (section: .text) -> .Lpcadd_hi26 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: dev_set_hwtstamp+0x238 (section: .text) -> .Lpcadd_hi26 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: dev_ifsioc+0x7a4 (section: .text) -> .Lpcadd_hi26 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_nl_read_rxq_bitmap+0x7c (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_nl_napi_fill_one+0x124 (section: .text) -> .LBI3602 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_nl_bind_rx_doit+0xd0 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_nl_bind_rx_doit+0x350 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_nl_bind_tx_doit+0x178 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_nl_bind_tx_doit+0x240 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_nl_queue_create_doit+0x134 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_nl_queue_create_doit+0x2c4 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_nl_queue_create_doit+0x590 (section: .text) -> .LBI3713 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_phys_is_visible+0xc (section: .text) -> .LVL5730 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_phys_is_visible+0x44 (section: .text) -> .LVL5731 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_phys_is_visible+0x84 (section: .text) -> .LVL5734 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: net_initial_ns+0xc (section: .text) -> .LVL5735 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_uevent+0x20 (section: .text) -> .LVL5739 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_uevent+0x24 (section: .text) -> .LVL5740 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_uevent+0x4c (section: .text) -> .LVL5742 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_uevent+0x50 (section: .text) -> .LVL5755 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: carrier_down_count_show+0x24 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: carrier_down_count_show+0x28 (section: .text) -> .LVL5758 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: carrier_up_count_show+0x24 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: carrier_up_count_show+0x28 (section: .text) -> .LVL5760 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_proto_down+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_proto_down+0x18 (section: .text) -> .LVL5761 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_napi_defer_hard_irqs+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_napi_defer_hard_irqs+0x18 (section: .text) -> .LVL5763 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_gro_flush_timeout+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_gro_flush_timeout+0x18 (section: .text) -> .LVL5764 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_tx_queue_len+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_tx_queue_len+0x18 (section: .text) -> .LVL5766 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_flags+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_flags+0x18 (section: .text) -> .LVL5771 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_mtu+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_mtu+0x18 (section: .text) -> .LVL5772 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: carrier_changes_show+0x34 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: carrier_changes_show+0x38 (section: .text) -> .LVL5785 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: operstate_show+0x28 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: operstate_show+0x2c (section: .text) -> .LVL5786 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: operstate_show+0x40 (section: .text) -> .LVL5787 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: operstate_show+0x44 (section: .text) -> .LVL5788 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: operstate_show+0x48 (section: .text) -> .LVL5792 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: operstate_show+0x4c (section: .text) -> .LVL5798 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: testing_show+0x18 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: testing_show+0x1c (section: .text) -> .LVL5824 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: dormant_show+0x18 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: dormant_show+0x1c (section: .text) -> .LVL5826 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_link_mode+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_link_mode+0x18 (section: .text) -> .LVL5827 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_addr_len+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_addr_len+0x18 (section: .text) -> .LVL5828 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_addr_assign_type+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_addr_assign_type+0x18 (section: .text) -> .LVL5830 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_name_assign_type+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_ifindex+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_dev_port+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_dev_id+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_type+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: format_group+0x14 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: tx_timeout_show+0x1c (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: ifalias_show+0x5c (section: .text) -> .LVL5792 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: iflink_show+0x30 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: of_find_net_device_by_node+0x10 (section: .text) -> .LVL6074 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: of_find_net_device_by_node+0x1c (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_class_create_file_ns+0x10 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_class_remove_file_ns+0x10 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netstat_show.isra.0+0xf8 (section: .text) -> .LVL5756 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: netdev_queue_namespace+0x1c (section: .text) -> .LBB20060 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rx_queue_namespace+0x1c (section: .text) -> .LBB20060 (section: .init.text)
-WARNING: modpost: vmlinux: section mismatch in reference: rx_queue_get_ownership+0x28 (section: .text) -> .LBB20060 (section: .init.text)
+>> fs/smb/client/file.c:3823:25: error: too many arguments to function call, expected 7, have 8
+    3821 |                 if (cifs_find_lock_conflict(cfile, *ppos, len,
+         |                     ~~~~~~~~~~~~~~~~~~~~~~~
+    3822 |                                             tcon->ses->server->vals->shared_lock_type,
+    3823 |                                             0, NULL, NULL, CIFS_READ_OP))
+         |                                                            ^~~~~~~~~~~~
+   fs/smb/client/file.c:2189:22: note: expanded from macro 'CIFS_READ_OP'
+    2189 | #define CIFS_READ_OP    1
+         |                         ^
+   fs/smb/client/file.c:2233:1: note: 'cifs_find_lock_conflict' declared here
+    2233 | cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
+         | ^                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    2234 |                         __u8 type, __u16 flags,
+         |                         ~~~~~~~~~~~~~~~~~~~~~~~
+    2235 |                         struct cifsLockInfo **conf_lock, int rw_check)
+         |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   1 error generated.
+
+
+vim +3823 fs/smb/client/file.c
+
+  3798	
+  3799	ssize_t
+  3800	cifs_strict_splice_read(struct file *in, loff_t *ppos,
+  3801				struct pipe_inode_info *pipe, size_t len,
+  3802				unsigned int flags)
+  3803	{
+  3804		struct inode *inode = file_inode(in);
+  3805		struct cifsInodeInfo *cinode = CIFS_I(inode);
+  3806		struct cifs_sb_info *cifs_sb = CIFS_SB(inode);
+  3807		ssize_t rc;
+  3808	
+  3809		if (!CIFS_CACHE_READ(cinode))
+  3810			return copy_splice_read(in, ppos, pipe, len, flags);
+  3811	
+  3812		rc = netfs_start_io_read(inode);
+  3813		if (rc < 0)
+  3814			return rc;
+  3815	
+  3816		if (cifs_sb_flags(cifs_sb) & CIFS_MOUNT_NOPOSIXBRL) {
+  3817			struct cifsFileInfo *cfile = in->private_data;
+  3818			struct cifs_tcon *tcon = tlink_tcon(cfile->tlink);
+  3819	
+  3820			down_read(&cinode->lock_sem);
+  3821			if (cifs_find_lock_conflict(cfile, *ppos, len,
+  3822						    tcon->ses->server->vals->shared_lock_type,
+> 3823						    0, NULL, NULL, CIFS_READ_OP))
+  3824				rc = -EACCES;
+  3825			else
+  3826				rc = filemap_splice_read(in, ppos, pipe, len, flags);
+  3827			up_read(&cinode->lock_sem);
+  3828		} else {
+  3829			rc = filemap_splice_read(in, ppos, pipe, len, flags);
+  3830		}
+  3831		netfs_end_io_read(inode);
+  3832		return rc;
+  3833	}
+  3834	
 
 -- 
 0-DAY CI Kernel Test Service
