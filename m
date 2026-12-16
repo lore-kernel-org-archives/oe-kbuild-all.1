@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797387209;
-	b=UM1TUCrZhssWrkGdq4msBUw9KHXlqqONXgaiSzSIfxpQABjtIe83SmiBplKnYxxW3pxH
-	 t09MzdOmY/JBMyEIpi+91QtOyLD3yxcBVQ6PzKvK1vbsRRfMxLzXGBfiN4TV1+zV2axZD
-	 jwnV1dSLtkQlb82g72GaRjsNhUNk9Ili/Fc8iJYpRxjkYQV0697RWDhLR7yyfIVoUVmqf
-	 cvga+cxdQbaCFI8jwLd3E1zprzJjLBUhDmZAqJyGI3hkWhWZKmOGTc9KW3913KcB8QKpQ
-	 qsGG601fh4NeORaukaxVZtNQLs+s5xojRHNEAtqHJRu78ZPOX0iqogBTUZ010ixr51Q==
+	t=1797389610;
+	b=lIX+iPHXt17tCx1H1QIKhldnY+vtmFufQnTM07NOb4bnJi/5/qqjoSRPbR2Qlx8fWJ/w
+	 tuTWGa6XczK90YinOmuKsEQlLx24LHxBz0/gv6qfPk8aJAJh2TVUisGxkL2fKNCyB0Ije
+	 Ndmp+yOCoaA50pjfDioiBvdGACWKYXDLyMYPGx913wi+vnABX/pq70GG2dRtvGdpQHpUY
+	 cuFRL45zfeAvaDgPfNLq7KnIn/TfZiti3dK7LLICCfdu/5zwcpl2cDtxTsCIbpIdkFWvi
+	 9Qw+lHg6jZRZjzqVYXPMZ8e3DuS+nj7TaEUjffjZ8nNUWEwBo7oJ0wTLLVo3OMddwuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797387209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389610;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=J40bi7XVI/L3IuyYY/1AfQjoxootksIVXrqKmQGuT/U=;
-	b=v8mzPgA4iXWWUmNGW3GcPrVmbU1aKPbbE1rwQFvpPcpTt4xAdnut68Uo66HszcERH9bQ
-	 Z2nDm3rgYMbdYHK08HwuMQgR0Cl2i+vxY4gxAa93L1cBjuit6vinHYlPgpCeCD7Ghw1wU
-	 QsbHTMn4oRJUjQ/l6Orc+Ud5htANL7nvL3uBGpswVAcL61GixOs0XdV0Tnq7eYEHXHJvK
-	 3ebuI0+HuPfpIdhFv32AtngHsKdRpE07b9g5wiVSfPrTo+oC4mMINzcXDa38Arf2UwGYb
-	 ch9zGwHK5sWALe16H69vsXQg+FxpzrtHFz6ArdEyTprj0uZmIyzSWXW/TcZv/1R+XXw==
+	bh=FFuT/jz3Rf6hRwkUUGX9Gq/IvFoL4Tih50O2AgaolwE=;
+	b=xvD5AWWScM0y+B04zI8QARV42rf8LJwwAZxYz7cQk6BAWduKSBT/UpTI0dEKtjqMN1O3
+	 TQDaBpX5WiYQ8a9Ay3zWjYUN+b1gFTqbqJAs/Fobz6pHASErI5oM7AtYzrU+pXXpL69Qr
+	 hpd3KQrptcmUKAxVb5XzDcQNTxglgQZQ7QE+Luq6H1UOUyU+Fl4UFqxfX89fQcEZYoOwT
+	 S6MFP8c5xBhlXAXlpbZt2ZvaFHnF+LrKUC0/4PqpvFzbGDII7TPa1XhNR9UoBY28LjSH7
+	 Vhe+tA9THOcspPlhgEi/lCbMB0G/CqsFFqUTHn4ibzS/aZ4I+9QtUZY9CREx0K4b4EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k3K1laLB;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PKhLiEsz;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB6F606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 16 Dec 2026 02:13:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECB6F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 131BB606A31D;
+	Wed, 16 Dec 2026 02:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 131BB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k3K1laLB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PKhLiEsz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797387209; x=1828923209;
+  t=1797389610; x=1828925610;
   h=date:from:to:cc:subject:message-id;
-  bh=J40bi7XVI/L3IuyYY/1AfQjoxootksIVXrqKmQGuT/U=;
-  b=k3K1laLBTCFkqBvi3V7cXF4VOJrePbD3BwNqmANtmUtcWQ8zZOaGL6l5
-   0iF5mVdzY2ER8iWbSw1jpqvQ8h1o7MTzBbn2Enix7FjFBa6uDasID+WhC
-   COsxk8Z2M5JSi+nWjrJSFrFX1AkItY5FQu8HsMzzji3YpbH0okflFkpwH
-   ZhcykACxQ6zARgwfmqBJPqH5Jk9/M0/ZN1Rc40Y0TVHmSwd70uqAh4FNd
-   VysUcbe+dx2YY7zaDhlgtB8hNuqheBKVeR2Ztr9DI6kbL+9lcQCspzxCN
-   H+LKKETwsb4ljs6xbPApyL68S9/82gtaah8EMXGE6s+YeklFc8pdPORFj
-   g==;
-X-CSE-ConnectionGUID: 57eRWko+ScGHfdnY97dXFw==
-X-CSE-MsgGUID: cl6zIDV2S32Etw1gw8kxSA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6414466"
+  bh=FFuT/jz3Rf6hRwkUUGX9Gq/IvFoL4Tih50O2AgaolwE=;
+  b=PKhLiEszY5RhqjADu8T0Z54WAjoT38HncDnAxzWvNYWjj9k6L0PXK3o8
+   6WAeiVROWc+B/71lhe/uCt7sT25UPLj6arRyV/dL9dUtS16qNuB3RrGsI
+   Yiqu3dfd2DVCKyhaRsM2crhcL+fg4dO/b14hgZXm+/uaaParHl0PoEDMW
+   o8bJVyPksCRhhdaVeEOwTKIpHY8ds2SFZCc2LOckEPkJvuzt/9SfzBBWJ
+   gSQ27ztWluWFiucA+CXcO5v20GoZPRtjooeN20FgIOqW5KIX2lsE//uoh
+   68F3Ihk5NMmw3Kp9TG6kFQacjoYea/NUKWAJAio6dE29LyyQ79wYMKgcw
+   A==;
+X-CSE-ConnectionGUID: SnBBJCN1RxiFj0GWaWjnJA==
+X-CSE-MsgGUID: 9S/4ocT4SpiyFsf2Q+cUNQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6326319"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6414466"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 18:13:29 -0800
-X-CSE-ConnectionGUID: jWa1qNwDSJGjWQbod0XsGg==
-X-CSE-MsgGUID: taU8QzC1Qi6d/dh55aE4Uw==
+   d="scan'208";a="6326319"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 18:53:29 -0800
+X-CSE-ConnectionGUID: QQHfmgRUQ5qmXv3GcTx16w==
+X-CSE-MsgGUID: AC5Filh3RZWLohcaqsfunA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17029858"
+   d="scan'208";a="17305179"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 15 Dec 2026 18:13:28 -0800
+  by orviesa007.jf.intel.com with ESMTP; 15 Dec 2026 18:53:28 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdeWC-000000003Uj-2gDN;
-	Wed, 16 Dec 2026 02:13:24 +0000
-Date: Wed, 16 Dec 2026 03:12:35 +0100
+	id 1xdf8v-000000003VN-1CWS;
+	Wed, 16 Dec 2026 02:53:25 +0000
+Date: Wed, 16 Dec 2026 03:53:19 +0100
 From: kernel test robot <lkp@intel.com>
-To: Wolfram Sang <wsa-dev@sang-engineering.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-renesas-soc@vger.kernel.org,
- Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: 
- [geert-renesas-drivers:topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-wip
- 167/177] drivers/watchdog/renesas_wwdt.c:106 wwdt_probe() warn: inconsistent
- indenting
-Message-ID: <20261216030549.aXpT31gO-lkp@intel.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org
+Subject: [arm-platforms:kvm-arm64/simplify-wfi 5/5]
+ arch/arm64/kvm/arm.c:1302:4: warning: label at end of compound statement is a
+ C23 extension
+Message-ID: <20261216034846.IMazjA6n-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -83,100 +82,98 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-drivers.git topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-wip
-head:   6fbec4a57e53d8e0496078f78c2d3b260ae0b81c
-commit: 8a16c96c1bcd8f4e0decdfaefd7322b43876614d [167/177] arm64: dts: renesas: ironhide: Enable WWDTs
-config: microblaze-randconfig-2200-20261215 (https://download.01.org/0day-ci/archive/20261216/20261216030549.aXpT31gO-lkp@intel.com/config)
-compiler: microblaze-linux-gcc (GCC) 8.5.0
-smatch: v0.5.0-9187-g5189e3fb
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/maz/arm-platforms.git kvm-arm64/simplify-wfi
+head:   20c032bb84da40c393d5859c9254f61d78276ee5
+commit: 20c032bb84da40c393d5859c9254f61d78276ee5 [5/5] KVM: arm64: vgic: use a common KVM_REQ_RELOAD_GIC request
+config: arm64-randconfig-2002-20261216 (https://download.01.org/0day-ci/archive/20261216/20261216034846.IMazjA6n-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216034846.IMazjA6n-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216030549.aXpT31gO-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216034846.IMazjA6n-lkp@intel.com/
 
-smatch warnings:
-drivers/watchdog/renesas_wwdt.c:106 wwdt_probe() warn: inconsistent indenting
+All warnings (new ones prefixed by >>):
 
-vim +106 drivers/watchdog/renesas_wwdt.c
+>> arch/arm64/kvm/arm.c:1302:4: warning: label at end of compound statement is a C23 extension [-Wc23-extensions]
+    1302 |                         }
+         |                         ^
+   1 warning generated.
 
-    72	
-    73	static int wwdt_probe(struct platform_device *pdev)
-    74	{
-    75		struct device *dev = &pdev->dev;
-    76		struct wwdt_priv *priv;
-    77		struct watchdog_device *wdev;
-    78		struct clk *clk;
-    79		unsigned long rate;
-    80		unsigned int interval, window_size;
-    81		int num_irqs, ret;
-    82		u8 val;
-    83	
-    84		priv = devm_kzalloc_obj(dev, *priv);
-    85		if (!priv)
-    86			return -ENOMEM;
-    87	
-    88		priv->base = devm_platform_ioremap_resource(pdev, 0);
-    89		if (IS_ERR(priv->base))
-    90			return PTR_ERR(priv->base);
-    91	
-    92		clk = devm_clk_get(dev, "cnt");
-    93		if (IS_ERR(clk))
-    94			return PTR_ERR(clk);
-    95	
-    96		rate = clk_get_rate(clk);
-    97		if (!rate)
-    98			return -EINVAL;
-    99	
-   100		wdev = &priv->wdev;
-   101	
-   102		val = readb(priv->base + WDTA0WDTE);
-   103		if (val & WDTA0RUN)
-   104			set_bit(WDOG_HW_RUNNING, &wdev->status);
-   105	
- > 106	writeb(0x7b, priv->base + WDTA0MD);
-   107		val = readb(priv->base + WDTA0MD);
-   108		interval = 1 << (9 + WDTA0OVF(val));
-   109		/* size of the closed(!) window per mille */
-   110		window_size = 250 * (3 - WDTA0WS(val));
-   111	
-   112		wdev->info = &wwdt_ident;
-   113		wdev->ops = &wwdt_ops;
-   114		wdev->parent = dev;
-   115		wdev->min_hw_heartbeat_ms = window_size * interval / rate;
-   116		wdev->max_hw_heartbeat_ms = 1000 * interval / rate;
-   117		wdev->timeout = DIV_ROUND_UP(wdev->max_hw_heartbeat_ms, 1000);
-   118		watchdog_set_nowayout(wdev, true);
-   119	
-   120		if (val & WDTA0WIE) {
-   121			ret = platform_get_irq_byname(pdev, "pretimeout");
-   122			if (ret < 0)
-   123				return ret;
-   124	
-   125			ret = devm_request_threaded_irq(dev, ret, NULL, wwdt_pretimeout_irq,
-   126							IRQF_ONESHOT, NULL, wdev);
-   127			if (ret < 0)
-   128				return ret;
-   129		}
-   130	
-   131		num_irqs = of_irq_count(dev->of_node);
-   132	
-   133		if (num_irqs > 1 && !(val & WDTA0ERM)) {
-   134			ret = platform_get_irq_byname(pdev, "error");
-   135			if (ret < 0)
-   136				return ret;
-   137	
-   138			ret = devm_request_threaded_irq(dev, ret, NULL, wwdt_error_irq,
-   139							IRQF_ONESHOT, NULL, dev);
-   140			if (ret < 0)
-   141				return ret;
-   142		}
-   143	
-   144		devm_watchdog_register_device(dev, wdev);
-   145	
-   146		return 0;
-   147	}
-   148	
+
+vim +1302 arch/arm64/kvm/arm.c
+
+  1254	
+  1255	/**
+  1256	 * check_vcpu_requests - check and handle pending vCPU requests
+  1257	 * @vcpu:	the VCPU pointer
+  1258	 *
+  1259	 * Return: 1 if we should enter the guest
+  1260	 *	   0 if we should exit to userspace
+  1261	 *	   < 0 if we should exit to userspace, where the return value indicates
+  1262	 *	   an error
+  1263	 */
+  1264	static int check_vcpu_requests(struct kvm_vcpu *vcpu)
+  1265	{
+  1266		if (kvm_request_pending(vcpu)) {
+  1267			if (kvm_test_request(KVM_REQ_VM_DEAD, vcpu))
+  1268				return -EIO;
+  1269	
+  1270			if (kvm_check_request(KVM_REQ_SLEEP, vcpu))
+  1271				kvm_vcpu_sleep(vcpu);
+  1272	
+  1273			if (kvm_check_request(KVM_REQ_VCPU_RESET, vcpu))
+  1274				kvm_reset_vcpu(vcpu);
+  1275	
+  1276			/*
+  1277			 * Clear IRQ_PENDING requests that were made to guarantee
+  1278			 * that a VCPU sees new virtual interrupts.
+  1279			 */
+  1280			kvm_check_request(KVM_REQ_IRQ_PENDING, vcpu);
+  1281	
+  1282			/* Process interrupts deactivated through a trap */
+  1283			if (kvm_check_request(KVM_REQ_VGIC_PROCESS_UPDATE, vcpu))
+  1284				kvm_vgic_process_async_update(vcpu);
+  1285	
+  1286			if (kvm_check_request(KVM_REQ_RECORD_STEAL, vcpu))
+  1287				kvm_update_stolen_time(vcpu);
+  1288	
+  1289			if (kvm_check_request(KVM_REQ_RELOAD_GIC, vcpu)) {
+  1290				/* The distributor/IRS enable bits were changed */
+  1291				preempt_disable();
+  1292				switch (vcpu->kvm->arch.vgic.vgic_model) {
+  1293				case KVM_DEV_TYPE_ARM_VGIC_V3:
+  1294					vgic_v4_put(vcpu);
+  1295					vgic_v4_load(vcpu);
+  1296					break;
+  1297				case KVM_DEV_TYPE_ARM_VGIC_V5:
+  1298					vgic_v5_put(vcpu);
+  1299					vgic_v5_load(vcpu);
+  1300					break;
+  1301				default:
+> 1302				}
+  1303				preempt_enable();
+  1304			}
+  1305	
+  1306			if (kvm_check_request(KVM_REQ_RELOAD_PMU, vcpu))
+  1307				kvm_vcpu_reload_pmu(vcpu);
+  1308	
+  1309			if (kvm_check_request(KVM_REQ_RESYNC_PMU_EL0, vcpu))
+  1310				kvm_vcpu_pmu_restore_guest(vcpu);
+  1311	
+  1312			if (kvm_check_request(KVM_REQ_SUSPEND, vcpu))
+  1313				return kvm_vcpu_suspend(vcpu);
+  1314	
+  1315			if (kvm_dirty_ring_check_request(vcpu))
+  1316				return 0;
+  1317	
+  1318			check_nested_vcpu_requests(vcpu);
+  1319		}
+  1320	
+  1321		return 1;
+  1322	}
+  1323	
 
 -- 
 0-DAY CI Kernel Test Service
