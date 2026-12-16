@@ -1,87 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430204;
-	b=kE72HofQJGWM4RkVLO/pkrA6zE8MQLEPKakwlFIJ+idMjzC7Y/b955200+Eh7JGrinhz
-	 UJ1takh8VqcHkuaZpAEnqJax3C3XcyhBYTM+I4h2sgapORACN/OtPPrmUEDDen2G7Vdla
-	 EMHxb18oRgc6v4ky7zXVqoRQbVqXqJN3X7aByJQsrxhVqjyt6zcwAMa+98oWFN6+uc1A9
-	 07CUPzKl5rCyOUnvjriXr9icTqbyBzNSFa+9yqXj6uJrxVFyqBoG/PxZtKG8s14RP6K5W
-	 rr53GRCpxOV6TdGg9LQzSCUNrKmoSYyOKyq3wPjN57/Rh9gxQOSmeORNEYmEKnJg6jA==
+	t=1797431099;
+	b=ec0Dh6NgUxssNSxWc0s1lH7jTlFKhUtkCeQaI6wK60zW1rVMv3uDB+J58lh5Eu1awNXL
+	 TuNaPgGp/zb9dA+UkxXRmVwZVa5ka1t6jHGtH4lfWL9edvyo9PN7Dg09XjbZdHB1bI07d
+	 qqqOCaqiBB2fJwdCI5PtrNalQxygYntG7cUsuf522rPeiyVp+ZaujDhJj4i5+K7IQeIDX
+	 +DMpJwkZCRhAzgQAFbH8+8iUBSX12OcJoU6iaIYbOKtweqyWvM59mYJ70vfbMENVyPLdr
+	 +wXz358hrM2N3O17fYlGlwDILxPvD64Lor99NbGH0qfE2HEu4Ss/bhPt1vEasKVDr/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430204;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=fxoZBVni5NLyCCl3w/UFyXAV7F20xZ+m5CCp+MS1Hto=;
-	b=onb+SEoSm45D9PjttVUJ9dGm+x9eELMsYdBeQDIX0+OWiGfjWzKpC/AWekhMOS2QyXep
-	 IGFfJAjn2jcenSm9Lk9S1sTzJmRw9EvHftHUrLSu+oGldtxp2jkc/klDYaK+c1WwhJuVC
-	 SiEdAQ971sMD8H0GUvR2wFk6GYnGdVJrx47OgScALZL4yn3Tt+cys65lyJtKFH6sXULmq
-	 dYintndXt6CUrQ+AHo0rKURU/XQMbY9rcjzReqT9NXbyfNC/mQv3GA9ZcB1zoznZvy9Ou
-	 rJeu8yv4ndRWPLC/oZa6EbN00F/H5foTvc6TIGHEisiz4FORTZW4JPVA9gMZA1kzbxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431099;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=E2P2a2UrdSGjyvCRyCEbd3J3jpaewfedX8sdEy7j0R4=;
+	b=p/KqJgmGiX4emV+UHOfxtKIn9w3TQQeBUg0nhm6fazk8p09SHF7GYhThP7NN2HzZ0kS0
+	 qNsoZshAx9kuTwFFigK6zjqIkfjwYT2z3OouMoofYUgNyz8NZs2k1RYNZ/GcLkyPLDJqJ
+	 /qdLMwLH9xatSP0LISdYu4Lu3RGI03CHpa28xq1fW2Ghz7y3ICUA4mWaoPKOcD/Zw/d+x
+	 Dq+4O3YVzkoUAExGPVQIXIMoLId0hGO8JNOEdSoxB/GY95+ejfJ4PUEX2QAKszmhLg8p0
+	 uEi906S8NdjtjoCaoj87VOVuZQ1sUZLxyum0Af7wkS018jH4bw0icsdAAUsTLKoMeYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Vzy8D1mM;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JuBkRaK2;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882D8606A320
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 16 Dec 2026 14:10:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 882D8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059D9606A31D
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 16 Dec 2026 14:24:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 059D9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Vzy8D1mM
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5ffcf160dso1932860c88.1
-        for <oe-kbuild-all@lists.linux.dev>; Wed, 16 Dec 2026 06:10:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797430202; x=1798035002; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fxoZBVni5NLyCCl3w/UFyXAV7F20xZ+m5CCp+MS1Hto=;
-        b=Vzy8D1mM2cvjK4h1ayTEBd36AeMKxyTA5MpVkFCx5B4c76JobZnstxsUvpIAv29xii
-         S6fRbs3Y4UAtfj2h8J8gUU9o4WykzAmW855SJSKMgvw5iHrcByfnGY0fWqkvuWeyO7xH
-         QbxdtjVTkb+sXYNCwVj7TKmxL9Hasp3HXqQqhBfVMwICKmzVWXJ5VzrtTKrcIjeCWXVT
-         EOLOsnWxMrSYBUDJsHukbrMVZjTRqRJdCc8yrtmqqu7EYBT0cb4MKwM3ylomisxgkwMu
-         Pu0fgnh8glhiUycpf5zZxyz4LstMiuaSmmFN085iEvIHBQecZ3hG37GfT2NAJ5chZS9q
-         m0eA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797430202; x=1798035002;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fxoZBVni5NLyCCl3w/UFyXAV7F20xZ+m5CCp+MS1Hto=;
-        b=kt6Ie61o22LvQRws51taHOfDAzMEstvaoff05HMMmDnZTo8n0SVXFkl7OVtQIys7CH
-         jBRaNtmNNIEL5vwg7aTU4SbZonUs/f3XZCRboareB8T7D04NTcl9sKMO+E6JoZBwYZI3
-         SJX1Gv0ltEQkvIl1VOfaq4qf+MrVlMNZ/rIBHAMTu9HV2yHCdkT43iXdyWGBqD+mffhy
-         3S67EhJ5DJHmhAWYwZBPXAcq0hnpeRwQqWJZfIZed05MSU5/lQPccqZog6jb4bSXJz4Z
-         MC7qxpxZYDgny+xnOI3gAqtEEvKUv8uRjf8qJLFgJmQXZtpixA0RlHqiN5veCjjUIxs5
-         fBAQ==
-X-Gm-Message-State: AB4q+uE/W0ZjfFgtfUQcOR9y5OrPZCcovVu6luNaE3nBm521ebe9d7wu
-	FGZKIuPpoOBpS+SKmZjOQVlItHvRlm2YTNCW21Gt6JnSyanMawtUBid+1CIfCT7bQX8=
-X-Gm-Gg: AZFdTZdgccx2Ltrz/YzxHoIQMI0xz6lTpo3dnYamAEgVcWA/nCxWgZYeAcaNxhVoXJd
-	Xtl9ImHlDmqDtV340zNUjfJNd6CRX0HqqoTtDawMssoX+fMQFFxLpgQiMonC4wDiM6r5MA2cHsa
-	VLFq9PZJHKx3wVDUWSATxAjKzVASsg+OPrdPdWvlFCMTf8vNonRhS+vIiA15R3yiOzBaIYO/baQ
-	Md/aNwVTseoMC56Sxob9zt5BebZakLzxZUZ/rtGc6ycxYoqba3zYda2VF6GuPr/x0E+aRoUKc2C
-	fE4M+H4mP25Vir3fP3emJtPWP2CslHqbL03T/KwvwEJM9ANSnGOZfOWTQGKoTS7K/MR1MO+yc9o
-	g6GvlCIcJhO8maJT3piNVLhA0Ogd6vtFV/X6PM5lg0b18KQWlVey3ySVoNA57fJH96HdX7Unq80
-	q1mHDHV2KESWU74KzS2skFmtqOQOrZ7oE7VF9qd9ltgQeP1Oj1fjBX3KagdMawafVY5ojwjZ9fJ
-	bVQQm2GnCmFAWhBR3sjRkwxr1OunNtKIfB8R/JHz627ifW4xl/I+/kKZpKSFM447hsvCqaRtA+h
-	SV7UzrG7H9wks4V3NsB66P9gnPo8O9x+wSWqMfU39ju0D7FJ6/ugcOAS3lcWouUpsq2G0fYrzHr
-	PFZmiN8NCJSTunP+RufgCpm1vgiI2eXtYPAIxH1RcvX2fFVh+6ya61lJCS7U8rfcExXHpqA==
-X-Received: by 2002:a05:701b:240e:b0:1b5:94b9:2c90 with SMTP id a92af1059eb24-1b8ee7af248mr2071649c88.27.1797430202300;
-        Wed, 16 Dec 2026 06:10:02 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a6739sm10850209c88.6.2026.12.16.06.10.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 06:10:01 -0800 (PST)
-Message-ID: <749267d3-e88e-424b-98c7-b62c130c58dd@kernel.dk>
-Date: Wed, 16 Dec 2026 07:10:00 -0700
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JuBkRaK2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797431099; x=1828967099;
+  h=date:from:to:cc:subject:message-id;
+  bh=Xx+KeawCI2iXV7z0PZJhx1u2Dy5+6QZEY/lx9KDKxfc=;
+  b=JuBkRaK2Yfs2YGQ0KKsn+W9Vo8PWG2TSbTVpNujHcJyvBTawJYCxrKEA
+   t0jKsNv8eOYanW58EbnnkPRV9DBf2IT57JcBShuOd9EiFO++0PbL7fQxU
+   Wg8Iyr5rnGr/vUQNuKJLenwgIV72nv9eAnF0XZiFTjr53GBO0VnSpE6pF
+   xUmLUnHnCk3JuX4JESfwds0ftw9pMH9wi5nZ2GjkVJrnwPdaarIHkjWdM
+   Pl8nqwlev9nwPfIS/cODM8FQWuxhmNnepCG349lSSsfRkFyiavZl8AADP
+   Wcub8t26Y+tD2yPYZPdQFjFBhlyWsGs94f5JbG/GtaRO2L4s+Fe0PJ3US
+   Q==;
+X-CSE-ConnectionGUID: gMnhq8B7QSC/fSp7oKqgDQ==
+X-CSE-MsgGUID: cCySeMFnR8K9JzLbY8yNxg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="154499"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="154499"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:24:58 -0800
+X-CSE-ConnectionGUID: Vtf+vPyvRXGfG+FB4NI4Ug==
+X-CSE-MsgGUID: 919qfydHRqO+pwWk3CHung==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17306401"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa004.fm.intel.com with ESMTP; 16 Dec 2026 06:24:57 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdpw7-000000003m3-2Ng5;
+	Wed, 16 Dec 2026 14:24:55 +0000
+Date: Wed, 16 Dec 2026 15:24:20 +0100
+From: kernel test robot <lkp@intel.com>
+To: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [morimoto:sound-cleanup-2026-12-16-3 28/288] ERROR: modpost:
+ sound/soc/soc-ops-test.ko: symbol 'test_hack_card_new' undefined!
+Message-ID: <20261216152401.UvIYz7Sh-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -90,53 +79,24 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [tty:tty-testing 66/71] drivers/tty/n_hdlc.c:544:21: error:
- 'file' undeclared
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-serial@vger.kernel.org
-References: <20261215145420.JNOhxbB4-lkp@intel.com>
- <2026121612-italics-colonial-8e39@gregkh>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <2026121612-italics-colonial-8e39@gregkh>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/16/26 12:33 AM, Greg Kroah-Hartman wrote:
-> On Tue, Dec 15, 2026 at 03:03:53PM +0100, kernel test robot wrote:
->> Hi Jens,
->>
->> FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
->>
->> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-testing
->> head:   8d0b3aabe3bd59d4ae740b8f8f3687cf2564aa48
->> commit: ad3ec6df4b89359fd0b6577f6eaae6a4a12b8ed2 [66/71] tty: pass the kiocb to the line discipline read and write ops
->> config: sparc-randconfig-2200-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215145420.JNOhxbB4-lkp@intel.com/config)
->> compiler: sparc64-linux-gcc (GCC) 8.5.0
->> smatch: v0.5.0-9187-g5189e3fb
->> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215145420.JNOhxbB4-lkp@intel.com/reproduce)
->>
->> If you fix the issue in a separate patch/commit (i.e. not just a new version of
->> the same patch/commit), kindly add following tags
->> | Reported-by: kernel test robot <lkp@intel.com>
->> | Closes: https://lore.kernel.org/oe-kbuild-all/20261215145420.JNOhxbB4-lkp@intel.com/
->>
->> All errors (new ones prefixed by >>):
->>
->>    drivers/tty/n_hdlc.c: In function 'n_hdlc_tty_write':
->>>> drivers/tty/n_hdlc.c:544:21: error: 'file' undeclared (first use in this function)
->>       if (tty_hung_up_p(file)) {
->>                         ^~~~
->>    drivers/tty/n_hdlc.c:544:21: note: each undeclared identifier is reported only once for each function it appears in
-> 
-> Yeah, this is a real breakage, let me go fix it up...
+tree:   https://github.com/morimoto/linux sound-cleanup-2026-12-16-3
+head:   9b12f064aa106fc4c7d3b40db92c5221f42f4217
+commit: 52025b58265770647d44d8dfbac27df7a65f92d6 [28/288] ASoC: add test-hack method
+config: nios2-randconfig-2003-20261216 (https://download.01.org/0day-ci/archive/20261216/20261216152401.UvIYz7Sh-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216152401.UvIYz7Sh-lkp@intel.com/reproduce)
 
-Where did the breakage come from? Just curious if it was my end, it was
-all compiled and tested. But if it was from me, want to ensure I catch
-it going forward. Or was it a merge time related thing?
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216152401.UvIYz7Sh-lkp@intel.com/
+
+All errors (new ones prefixed by >>, old ones prefixed by <<):
+
+ERROR: modpost: lib/lz4/lz4_compress.ko: symbol '__divsi3_table' undefined!
+>> ERROR: modpost: sound/soc/soc-ops-test.ko: symbol 'test_hack_card_new' undefined!
 
 -- 
-Jens Axboe
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
