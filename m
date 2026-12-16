@@ -1,78 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448998;
-	b=hARu3Sg5X3PlYI+cx4HTs2nxbW7igVQTMEfvxHfM8zRhcNqWfZjKXAixzeoSxbhLrhZg
-	 lwricVXBi58XvZK/+iSQE69m6b4dMS8hf+7AqPz1rZQOIsD+pxwTnFV6sRiRN1lhOC/UU
-	 wYvUeHAu5lfPrUcIJwe9gyFEwghO/B6THwVwknGmpANUGhQsbQS068QS83K/YRKG9Si/N
-	 v8+0m6MVA5Xcx2kXgYLeiStf9z2xsCynm0CdrQX/M8+7LL5VYaiqzcaVzzg6+Nk1sZLpW
-	 yggqki9agqbdaGTFC5Cihfz0MzhmBU4+Njb612t4evN8tryl4zZtVy2DupMFTH2QMzA==
+	t=1797452479;
+	b=lM9nMuH0aPDz5khQnzG/NfzHnC9Yl1XXBpEij6w/nmAFova9j/DrikJxQL1eFFfWtLRj
+	 QonCBuOrgbm7gJkwpY8oFLYpYyYg/VVo3L7s2suVO3hHdzigmonGT0ENypyAfeUU7W4OZ
+	 8lPdHOXUOTYiKa2wcdYNb2UdLQ1gxojE8TUCeqMS3/DV9tXv7wi+idHXsxI0N8XmrTYoX
+	 VIm+g/qZAzHmhtcvE/ouqD+ME6aRnrkqDGgxXp11qV2X6KVtVFz/qLwFnxvvHKufDzOzs
+	 Oa2F6WtkLn3TEp94Ua2EbFoTdaSqA/Ld3XGI8Okc5FQLouAw6Ayz2B2h0t/IaK4dgDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452479;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=pbU02EbfGX/fPjeamYIx5HMG8SYmvRcNZq99cl60bhA=;
-	b=KWfX6VQPP9DQKCNCbDgpn2HDnLtGhXQv1/vt42y1ERkEoRy/K9Tya9a0wZBYHU1Qna5f
-	 SFO5TCZ1KuaHXplx9bpAnJ/h4jRpNQE7ENyWGZb/Y6OnyUHYyVe3xald6QZY//C0iaxnC
-	 7PgT1oPFigNG6lyyo2neyKtL67QDX7nNhJmLD5TNHWkTEPX9Ugx41b6nwvno21qcEnRnt
-	 DqbkIiXq1hbLHCxPF3MD0epvge1sTV5rI1UEVCB8eJEosy0rO7xZEguz1gCIrAl2mdICd
-	 w7sFdA3KRVYxfku9xOSFrU0hb8dWlxN6ymOUb/QZqYJKA0n0nJU4pFkVNaK8H8DeMEA==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
+	b=MwNP9+uVxDzf6O3E3WZ2kzkSoOa/gVNsgytkeJjnsvIpvsT0ptaFMtg/TkuJZEqNLG4B
+	 6CN+9YKdEJgqQEgyuSvUz+w4E6HsMYDaVGP/6wmQzXL5N0Rzlpgo+DMG5txabsvGH8L0i
+	 jUof77Fz/VKlxEM8RpZgewrP9azaEiWyH7uXFvVkMAL7zsTUdSERXXbXpuX0Q6jmXAn+X
+	 2I7dJoGcYRBI7JTlk/3BW6wnWno02qrpigA93p0f4H2d1R9hS6au9BE71OFHky4q7dgpI
+	 kLd8XbNDWSG4gz69V+ubUT7MqIj9QZYYTRR/juriTxmxRh3pU/fLb99ze59J3uZtyDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eZxh+TQU;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD32606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 16 Dec 2026 19:23:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD32606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05CD960A6F5E;
+	Wed, 16 Dec 2026 20:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05CD960A6F5E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eZxh+TQU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797448997; x=1828984997;
-  h=date:from:to:cc:subject:message-id;
-  bh=pbU02EbfGX/fPjeamYIx5HMG8SYmvRcNZq99cl60bhA=;
-  b=eZxh+TQUZ05ebHrQEQnX5AxgN/2e28v6d55p55RG87pgBSzlI4u0j5HC
-   7+l7WqUNMJqTvOINyhH5izaGTPA/C6gWcJbxtJXnHlbDLnVTZGbJHV+Nr
-   2YPR8K4p2PVIsfmU8sr/eZ2JtTNBzqBBeAHhHlqaR+LgRZhPuJCMdvKr4
-   3dD+Rq5nBgzDXqvBhXcDhf4nd73gZgYJwDp0Vu5YD+KMvbmfSPNPfaZoL
-   XaZMNFAKCJshyxs6S5N54l13Nqr4CfFmzhj/jLyj8j0BxqvUSKnEmOk6C
-   onWgReCl/+XGknGoPOrzC/kT4jqvAOULSXte+IN2RbYX7uSx5Qdp8IlVH
-   w==;
-X-CSE-ConnectionGUID: YE9bk1xwSKO45Q3EJTWObw==
-X-CSE-MsgGUID: dUM1YogpQTWl3xoI/5WeFg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6576387"
+  t=1797452479; x=1828988479;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
+  b=OBIzrrkKaMOhyfYzjbsEGJXYt8dxzm5xkZZqo2PX8X/TJMv2TI113nj3
+   HYxb4V8NTVYfEu3aI5loIwduCEhDr+OX5652rheEPGeOSP+7PeGUfvlJM
+   uVPGw3Jxu+W76aDcwYKFSuoe7BwXJFe2J61fjRY3XfYjIJ3X1NvKm72Qe
+   bm3oNOicLptGSDEyfPSCd6MLBzFa+QozCyOONvvwwVWIEt+Ho4Y2sfnhT
+   u8PxPysvhiD9S4uALTaa+ze+8xCdBMTbK2DGoVhk12dwo7U4ybm3r8oku
+   HYP92lvG+/WjHI/eLu+PN9s853lMwuevF3gfs0a9hmODEjr8+zt9qoLh+
+   g==;
+X-CSE-ConnectionGUID: zcgE5UxETgOJ2I+FGe0atg==
+X-CSE-MsgGUID: sp8d/S4SR3mPojGlDCg30A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6464436"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6576387"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:23:16 -0800
-X-CSE-ConnectionGUID: 9Co58fNeT7+slHyzDp/XDA==
-X-CSE-MsgGUID: +SbBZvGjQOmtTF36Kc8GOQ==
+   d="scan'208";a="6464436"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 12:21:17 -0800
+X-CSE-ConnectionGUID: CTvy6T20RkuY2luKxXAGtw==
+X-CSE-MsgGUID: STxtqlmLTC+0MenSMka6Zg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17501256"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 16 Dec 2026 11:23:14 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+   d="scan'208";a="17407042"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa004.fm.intel.com with ESMTP; 16 Dec 2026 12:21:10 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdual-000000003rd-2Qb0;
-	Wed, 16 Dec 2026 19:23:11 +0000
-Date: Wed, 16 Dec 2026 20:22:31 +0100
+	id 1xdvUo-00000000Lop-3bdS;
+	Wed, 16 Dec 2026 20:21:06 +0000
+Date: Thu, 17 Dec 2026 04:21:02 +0800
 From: kernel test robot <lkp@intel.com>
-To: Imre Kaloz <kaloz@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Subject: [linux-next:master 18346/22156]
- arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in
- argument 1 (different address spaces)
-Message-ID: <20261216201843.lq5977kL-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: "Michael S. Tsirkin" <mst@redhat.com>, linux-kernel@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Dave Hansen <dave.hansen@intel.com>,
+	David Hildenbrand <david@redhat.com>,
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+	Luiz Capitulino <lcapitulino@redhat.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Nitesh Narayan Lal <nitesh@redhat.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Pankaj Gupta <pagupta@redhat.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
+	Yang Zhang <yang.zhang.wz@gmail.com>, wei qi <weiqi4@huawei.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Mel Gorman <mgorman@suse.de>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v2] hibernation: clear PG_reported before saving image
+Message-ID: <20261217040829.uiu4UWBL-lkp@intel.com>
+References: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -81,354 +99,109 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   7689e5ba871e9f586cf016f475187f3a31f645bd
-commit: c9878509d8d2f25275178e2fbaf5e29bd868d231 [18346/22156] MIPS: PCI: xtalk-bridge: recognize the PIC widget's 64-bit-only registers
-config: mips-randconfig-r2311-20261215 (https://download.01.org/0day-ci/archive/20261216/20261216201843.lq5977kL-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216201843.lq5977kL-lkp@intel.com/reproduce)
+Hi Michael,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc7 next-20261215]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Michael-S-Tsirkin/hibernation-clear-PG_reported-before-saving-image/20261214-080404
+base:   linus/master
+patch link:    https://lore.kernel.org/r/e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst%40redhat.com
+patch subject: [PATCH v2] hibernation: clear PG_reported before saving image
+config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216201843.lq5977kL-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261217040829.uiu4UWBL-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
-   arch/mips/pci/pci-xtalk-bridge.c:444:17: sparse: sparse: symbol 'bridge_irq_chip' was not declared. Should it be static?
-   arch/mips/pci/pci-xtalk-bridge.c:1038:44: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void * @@
-   arch/mips/pci/pci-xtalk-bridge.c:1038:44: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/pci/pci-xtalk-bridge.c:1038:44: sparse:     got void *
-   arch/mips/pci/pci-xtalk-bridge.c: note: in included file:
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:871:35: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:871:35: sparse:     got unsigned int volatile [usertype] *reg
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:878:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:880:27: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     expected void volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:880:27: sparse:     got void *[assigned] dw
->> arch/mips/include/asm/pci/bridge.h:855:36: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got unsigned int volatile [usertype] *reg @@
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:855:36: sparse:     got unsigned int volatile [usertype] *reg
->> arch/mips/include/asm/pci/bridge.h:860:28: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __iomem *mem @@     got void *[assigned] dw @@
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     expected void const volatile [noderef] __iomem *mem
-   arch/mips/include/asm/pci/bridge.h:860:28: sparse:     got void *[assigned] dw
+All errors (new ones prefixed by >>):
 
-vim +855 arch/mips/include/asm/pci/bridge.h
+>> kernel/power/snapshot.c:1280:4: error: call to undeclared function 'ClearPageReported'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    1280 |                         ClearPageReported(page);
+         |                         ^
+   kernel/power/snapshot.c:1280:4: note: did you mean '__ClearPageReported'?
+   include/linux/page-flags.h:687:1: note: '__ClearPageReported' declared here
+     687 | __PAGEFLAG(Reported, reported, PF_NO_COMPOUND)
+         | ^
+   include/linux/page-flags.h:481:2: note: expanded from macro '__PAGEFLAG'
+     481 |         __CLEARPAGEFLAG(uname, lname, policy)
+         |         ^
+   include/linux/page-flags.h:460:29: note: expanded from macro '__CLEARPAGEFLAG'
+     460 | static __always_inline void __ClearPage##uname(struct page *page)       \
+         |                             ^
+   <scratch space>:105:1: note: expanded from here
+     105 | __ClearPageReported
+         | ^
+   1 error generated.
 
-   837	
-   838	#define BRIDGE_CONTROLLER(bus) \
-   839		((struct bridge_controller *)((bus)->sysdata))
-   840	
-   841	/*
-   842	 * PIC does not accept a 32-bit write to half of a 64-bit register, so
-   843	 * widen each access to the 8-byte-aligned double word and extract or
-   844	 * insert the 32-bit value at its byte position. A write stores the other
-   845	 * half back as read, so it must not target a register whose other half
-   846	 * holds write-1-to-clear bits. The pointer is volatile-qualified because
-   847	 * widget_cfg_t is, and b_widget sits in every bridge_regs.
-   848	 */
-   849	static inline u32 bridge_readl(struct bridge_controller *bc, volatile u32 *reg)
-   850	{
-   851		void *dw;
-   852		unsigned int shift;
-   853	
-   854		if (likely(!bc->is_pic))
- > 855			return __raw_readl(reg);
-   856	
-   857		dw = (void *)((unsigned long)reg & ~7UL);
-   858		shift = ((unsigned long)reg & 4) ? 0 : 32;
-   859	
- > 860		return __raw_readq(dw) >> shift;
-   861	}
-   862	
-   863	static inline void bridge_writel(struct bridge_controller *bc,
-   864					 volatile u32 *reg, u32 val)
-   865	{
-   866		void *dw;
-   867		unsigned int shift;
-   868		u64 tmp;
-   869	
-   870		if (likely(!bc->is_pic)) {
- > 871			__raw_writel(val, reg);
-   872			return;
-   873		}
-   874	
-   875		dw = (void *)((unsigned long)reg & ~7UL);
-   876		shift = ((unsigned long)reg & 4) ? 0 : 32;
-   877	
-   878		tmp = __raw_readq(dw);
-   879		tmp = (tmp & ~(0xffffffffULL << shift)) | ((u64)val << shift);
- > 880		__raw_writeq(tmp, dw);
-   881	}
-   882	
+
+vim +/ClearPageReported +1280 kernel/power/snapshot.c
+
+  1243	
+  1244	static void mark_free_pages(struct zone *zone)
+  1245	{
+  1246		unsigned long pfn, max_zone_pfn, page_count = WD_PAGE_COUNT;
+  1247		struct list_head *free_list;
+  1248		unsigned long flags;
+  1249		unsigned int order;
+  1250		struct page *page;
+  1251	
+  1252		if (zone_is_empty(zone))
+  1253			return;
+  1254	
+  1255		spin_lock_irqsave(&zone->lock, flags);
+  1256	
+  1257		max_zone_pfn = zone_end_pfn(zone);
+  1258		for_each_valid_pfn(pfn, zone->zone_start_pfn, max_zone_pfn) {
+  1259			page = pfn_to_page(pfn);
+  1260	
+  1261			if (!--page_count) {
+  1262				touch_nmi_watchdog();
+  1263				page_count = WD_PAGE_COUNT;
+  1264			}
+  1265	
+  1266			if (page_zone(page) != zone)
+  1267				continue;
+  1268	
+  1269			if (!swsusp_page_is_forbidden(page))
+  1270				swsusp_unset_page_free(page);
+  1271		}
+  1272	
+  1273		for_each_free_list(free_list, zone, order) {
+  1274			list_for_each_entry(page, free_list, buddy_list) {
+  1275				unsigned long i;
+  1276	
+  1277				/*
+  1278				 * Free page contents are not preserved across hibernation.
+  1279				 */
+> 1280				ClearPageReported(page);
+  1281	
+  1282				pfn = page_to_pfn(page);
+  1283				for (i = 0; i < (1UL << order); i++) {
+  1284					if (!--page_count) {
+  1285						touch_nmi_watchdog();
+  1286						page_count = WD_PAGE_COUNT;
+  1287					}
+  1288					swsusp_set_page_free(pfn_to_page(pfn + i));
+  1289				}
+  1290			}
+  1291		}
+  1292		spin_unlock_irqrestore(&zone->lock, flags);
+  1293	}
+  1294	
 
 -- 
 0-DAY CI Kernel Test Service
