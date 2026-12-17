@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480766;
-	b=bsPwi3vHCyVK6LHDBPmdyX0gfFjQ8zLqelbeeGRX1IlkCXN0HOxjV32571ohXD9tyBi0
-	 5KCIGMGJ8b8KgS6e0+hwDqajR3lkT1uF1Uy+2a5GTPeSbRQWQ3pQ/5543ene7wcSZsioC
-	 6/6d0PTftfHKI/oktNH3mSCCbK0RPJAhQrsf1y7wQcO3tyWevuWEBWG//XUVKWcLInYLo
-	 sbYHlqwjBP3jKBGFpDdg1a+pOjchmlm6APsgjNgyI24V90t5U+fHoCNdVZDwjC/zxHWEF
-	 4ggHBEGIhMGHwsKLape/76OKUQn0w6L2uTS1BZqMuGF+X2KvnWnhAGk0nwKE6Go7Y0g==
+	t=1797485629;
+	b=iXrS3ibzcvqKFDAS17mj+35SBfQfxbuRLnBUYf5du0tefWfjILbHCLAfaTu36ELcj0zG
+	 TSF3a3wCMdPBvCCs6vVMn3rSJli9+zfh1F1h+ZOWciXvisT/OpDC56IB0tTnOqPG+nkoB
+	 T8EIEjZ8ue4IijlIvc3+/5VNTHv+IWggCiwDjKJbst8+GnyhB88Ctu2nc1VM4nFUo0KtN
+	 qew2zTPZSC5KEOHtKbA4IFAqH+c6GP+BQcgzJdXx4cW6x0tz3f01T87CMKgaiTFeEjcBm
+	 +yT2fLI3GbR2qYdqzQ5Vi2fX/u7mxKdixNzJ7+zzVDh2w7J8RLGu258kQ6GlPxbmLhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485629;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=c0tL4WWkT2GhAjAn1yXkgb34JsTGRMvj6/yGPZ6nkCE=;
-	b=pDlOONf40H0GYgicDGO+i4xbq9D4wJ+Pz8aRzVvJM1uC5Ln5o1U3tjbTvhE5CMMaQIe0
-	 n2ZyxyvmbNtfB8xisc3ycynPbgIfULcFCbWXvBb54K8qCCKL3YzcxO6JWqmzC5NOGYFNs
-	 t55Gsy0HHlLmGqr1OrcWpphd0VJ1B3eatnj9kxUpTdZwPe7UFXSor1VUYFjyoLyXRiZ/i
-	 GSGbdFwDe5n3VBGLab6RLt26jHAjHuo1SizkUsmSKBJU3rmoz0I0Gf6YNNHLK78Gh1M8e
-	 73wMgcmapKBAe7kj5TrhL2PTmJk427LD7q/3M24rOIHRMY/i5ybgvKnQO7Qdo1uIOMA==
+	bh=QGj6bubLZ6yH5vYzq+1td1NgGoNwHi8lz3f4cDTiWsc=;
+	b=dfq+F9MflmZ942byWaREJgWQ2JFdSATB7+sIIKSd4iaMkZT22NYhGtb6cAR0HK2X4eH6
+	 ecFBaDOGiLDGYE1YJdQOH2SjE2pzIh2CnQ1YEHGypEB8GIwAduVjxS9KNMmBk2imlnSbj
+	 vb2qyr2jnAIXp/J5esj3K4TQbgwlGnqLLiDr5Y6l8/CiaLkUznj9rdrFzLrafneVv8lTm
+	 lz4N+9kFW+Ze3MMLZ1S/MrB4GC6iE7WIZvUWUhIESDmzR6mXIFM3omFKQdaHrZXeDD9Jq
+	 sov7lxCIF19KxHpw8tZHYi8UyPZ/iONrDIbE7NVAaS7rkLK7HIl3aS7JwWevh08hoLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AYadyIpP;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="mJEUpu/0";
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E22606A320
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 17 Dec 2026 04:12:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18E22606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6781D606A31D
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 17 Dec 2026 05:33:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6781D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AYadyIpP
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mJEUpu/0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797480765; x=1829016765;
+  t=1797485628; x=1829021628;
   h=date:from:to:cc:subject:message-id;
-  bh=c0tL4WWkT2GhAjAn1yXkgb34JsTGRMvj6/yGPZ6nkCE=;
-  b=AYadyIpPFGgHLywMoDdjVT0IPkZ24aF11WUw0ryhWRV592QXkltPIaV3
-   4la7VepPvCsgk/LPojDK0vmP3gZETEu1xcbBH2D8aNJY/1k3oNrjExWiH
-   hZYG4h9nKVUdXe1xBKGa8F6YEaXKkhqbfUxGklDCZLxWEWaRfIIv9NjBU
-   IRHTsTuhf/2a8FHfGfKRBc68HgyQgwdWv/8zYkWwA0kpjOaBCOp52ejvn
-   yWa9l2pSCNmffgT0TI89wDbX6i9e6yufIz7feQQuMToY5aOLe8avreNl9
-   wK9qbwf/h7ieGtSy7BJRtRCnxiWel6sILtwwiFjNDovG/tp+z8wosqGJJ
-   g==;
-X-CSE-ConnectionGUID: g7qDH/5wSEic4LiJOM8+0w==
-X-CSE-MsgGUID: X/gudWPMTrWbGipUVOdz8w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6560831"
+  bh=QGj6bubLZ6yH5vYzq+1td1NgGoNwHi8lz3f4cDTiWsc=;
+  b=mJEUpu/0+j+Do4TOQd+V619oDDQ9ychGY0NNaPXckpFvkLekyHqGJmQ4
+   EZITh/S0HPguF5We4aVpviEoc5K7nFoJ+OqpJEs50lJ7JlFRihKD4E2Cc
+   C0zY5idOs5YmD8vSYiA3dtF4GOml6VcgSCVMpm/6f6EdR0KMaOzzcp0py
+   MUKUeC51KsmPTU5NCzy1RsjrpCa2Cr4pnlSmYQlmSAFrga0QllaycSRMS
+   3qRubplc8VLpRfRFKzPEqrYbCStBnsMlzLpCjqQ/Dv0rsS+CUtDpDKCzu
+   /iiv37q7doNs8zk+lH584qTmDpQeZDIXU9tVVNyOiT0dFdFZ53tZdwC8O
+   w==;
+X-CSE-ConnectionGUID: 4zRRdwabRpejU4ZwtMabWA==
+X-CSE-MsgGUID: d5amiSrkQxair/iQPkMi5A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6598598"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6560831"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 20:12:44 -0800
-X-CSE-ConnectionGUID: 5KNf8ns8QZmNexq167qqZw==
-X-CSE-MsgGUID: NLVuXSFPQwaSOBs/A3eD7Q==
+   d="scan'208";a="6598598"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 21:33:47 -0800
+X-CSE-ConnectionGUID: tIcB6LvETPCIPp3fTene+g==
+X-CSE-MsgGUID: QUox6hwsSB+ySpjpjNem/Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17602568"
+   d="scan'208";a="19554055"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 16 Dec 2026 20:12:42 -0800
+  by fmviesa013.fm.intel.com with ESMTP; 16 Dec 2026 21:33:47 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xe2rA-00000000425-0zaB;
-	Thu, 17 Dec 2026 04:12:40 +0000
-Date: Thu, 17 Dec 2026 05:12:10 +0100
+	id 1xe47c-0000000042r-0Yxh;
+	Thu, 17 Dec 2026 05:33:44 +0000
+Date: Thu, 17 Dec 2026 06:33:29 +0100
 From: kernel test robot <lkp@intel.com>
-To: Tejun Heo <tj@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Andrea Righi <arighi@nvidia.com>
-Subject: kernel/sched/ext/ext.c:7890 scx_enable() warn: inconsistent
- indenting
-Message-ID: <20261217051127.tJ43Fbhf-lkp@intel.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android17-6.18 0/11]
+ include/trace/hooks/fs.h:65:1: sparse: sparse: incorrect type in assignment
+ (different address spaces)
+Message-ID: <20261217062750.Y92To4Kp-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,69 +81,93 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   db76e4b3b62c3466ba829ce49da26324be6ae1f2
-commit: bba2c3615bd6cfee7456d1130f2e6b01b3f4e9ba sched_ext: Move sources under kernel/sched/ext/
-date:   6 months ago
-config: sparc-randconfig-2200-20261217 (https://download.01.org/0day-ci/archive/20261217/20261217051127.tJ43Fbhf-lkp@intel.com/config)
-compiler: sparc-linux-gcc (GCC) 11.5.0
-smatch: v0.5.0-9187-g5189e3fb
+tree:   https://android.googlesource.com/kernel/common android17-6.18
+head:   2541bd86a54a17b951edd5c36b568fa40224ee51
+commit: 40f6a120de68c51979874552d42baa1a203a4f06 [0/11] ANDROID: writeback: add vendor hooks to do a hierarchical writeback control
+config: i386-randconfig-2302-20261217 (https://download.01.org/0day-ci/archive/20261217/20261217062750.Y92To4Kp-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217062750.Y92To4Kp-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: bba2c3615bd6 ("sched_ext: Move sources under kernel/sched/ext/")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261217051127.tJ43Fbhf-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261217062750.Y92To4Kp-lkp@intel.com/
 
-smatch warnings:
-kernel/sched/ext/ext.c:7890 scx_enable() warn: inconsistent indenting
+sparse warnings: (new ones prefixed by >>)
+   fs/fcntl.c:1059:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   fs/fcntl.c:1059:9: sparse:    struct fasync_struct [noderef] __rcu *
+   fs/fcntl.c:1059:9: sparse:    struct fasync_struct *
+   fs/fcntl.c:1137:22: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   fs/fcntl.c:1137:22: sparse:    struct fasync_struct [noderef] __rcu *
+   fs/fcntl.c:1137:22: sparse:    struct fasync_struct *
+   fs/fcntl.c:1148:33: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   fs/fcntl.c:1148:33: sparse:    struct fasync_struct [noderef] __rcu *
+   fs/fcntl.c:1148:33: sparse:    struct fasync_struct *
+   fs/fcntl.c:300:9: sparse: sparse: context imbalance in 'f_getown_ex' - different lock contexts for basic block
+   fs/fcntl.c: note: in included file:
+>> include/trace/hooks/fs.h:65:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
+   include/trace/hooks/fs.h:65:1: sparse:     expected struct tracepoint_func *it_func_ptr
+   include/trace/hooks/fs.h:65:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
 
-vim +7890 kernel/sched/ext/ext.c
+vim +65 include/trace/hooks/fs.h
 
-ebeca1f930eac8 kernel/sched/ext.c Tejun Heo    2026-03-06  7859  
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29  7860  static s32 scx_enable(struct scx_enable_cmd *cmd, struct bpf_link *link)
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7861  {
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7862  	static struct kthread_worker *helper;
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7863  	static DEFINE_MUTEX(helper_mutex);
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7864  
-6ae315d3792443 kernel/sched/ext.c Andrea Righi 2026-05-13  7865  	if (housekeeping_enabled(HK_TYPE_DOMAIN_BOOT)) {
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7866  		pr_err("sched_ext: Not compatible with \"isolcpus=\" domain isolation\n");
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7867  		return -EINVAL;
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7868  	}
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7869  
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7870  	if (!READ_ONCE(helper)) {
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7871  		mutex_lock(&helper_mutex);
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7872  		if (!helper) {
-2fcfe5951eb2e8 kernel/sched/ext.c zhidao su    2026-03-09  7873  			struct kthread_worker *w =
-2fcfe5951eb2e8 kernel/sched/ext.c zhidao su    2026-03-09  7874  				kthread_run_worker(0, "scx_enable_helper");
-2fcfe5951eb2e8 kernel/sched/ext.c zhidao su    2026-03-09  7875  			if (IS_ERR_OR_NULL(w)) {
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7876  				mutex_unlock(&helper_mutex);
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7877  				return -ENOMEM;
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7878  			}
-2fcfe5951eb2e8 kernel/sched/ext.c zhidao su    2026-03-09  7879  			sched_set_fifo(w->task);
-2fcfe5951eb2e8 kernel/sched/ext.c zhidao su    2026-03-09  7880  			WRITE_ONCE(helper, w);
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7881  		}
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7882  		mutex_unlock(&helper_mutex);
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7883  	}
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7884  
-ebeca1f930eac8 kernel/sched/ext.c Tejun Heo    2026-03-06  7885  #ifdef CONFIG_EXT_SUB_SCHED
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29  7886  	if (cmd->ops->sub_cgroup_id > 1)
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29  7887  		kthread_init_work(&cmd->work, scx_sub_enable_workfn);
-ebeca1f930eac8 kernel/sched/ext.c Tejun Heo    2026-03-06  7888  	else
-ebeca1f930eac8 kernel/sched/ext.c Tejun Heo    2026-03-06  7889  #endif	/* CONFIG_EXT_SUB_SCHED */
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29 @7890  		kthread_init_work(&cmd->work, scx_root_enable_workfn);
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7891  
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29  7892  	kthread_queue_work(READ_ONCE(helper), &cmd->work);
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29  7893  	kthread_flush_work(&cmd->work);
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29  7894  	return cmd->ret;
-f0e1a0643a59bf kernel/sched/ext.c Tejun Heo    2024-06-18  7895  }
-f0e1a0643a59bf kernel/sched/ext.c Tejun Heo    2024-06-18  7896  
-
-:::::: The code at line 7890 was first introduced by commit
-:::::: c97ce728bcc43adcc861375f48433ac7adfd4e2e sched_ext: Make scx_enable() take scx_enable_cmd
-
-:::::: TO: Tejun Heo <tj@kernel.org>
-:::::: CC: Tejun Heo <tj@kernel.org>
+    14	
+    15	DECLARE_HOOK(android_vh_ep_create_wakeup_source,
+    16		TP_PROTO(char *name, int len),
+    17		TP_ARGS(name, len));
+    18	
+    19	DECLARE_HOOK(android_vh_timerfd_create,
+    20		TP_PROTO(char *name, int len),
+    21		TP_ARGS(name, len));
+    22	
+    23	DECLARE_HOOK(android_vh_f2fs_printk,
+    24		TP_PROTO(unsigned long s_flag, struct va_format *vaf, int level, bool limit_rate),
+    25		TP_ARGS(s_flag, vaf, level, limit_rate));
+    26	
+    27	DECLARE_HOOK(android_vh_f2fs_create,
+    28		TP_PROTO(struct inode *inode, struct dentry *dentry),
+    29		TP_ARGS(inode, dentry));
+    30	
+    31	DECLARE_HOOK(android_vh_f2fs_set_bio_flag,
+    32		TP_PROTO(struct folio *folio, struct bio *bio),
+    33		TP_ARGS(folio, bio));
+    34	
+    35	DECLARE_HOOK(android_vh_wb_dirty_limits,
+    36		TP_PROTO(unsigned long *thresh, struct bdi_writeback *wb),
+    37		TP_ARGS(thresh, wb));
+    38	
+    39	DECLARE_HOOK(android_vh_evict,
+    40		TP_PROTO(struct inode *inode),
+    41		TP_ARGS(inode));
+    42	
+    43	DECLARE_HOOK(android_vh_inode_io_list_del,
+    44		TP_PROTO(struct inode *inode, struct bdi_writeback *wb),
+    45		TP_ARGS(inode, wb));
+    46	
+    47	DECLARE_HOOK(android_vh_redirty_tail_locked,
+    48		TP_PROTO(struct list_head **target_list, struct inode *inode,
+    49			 struct bdi_writeback *wb),
+    50		TP_ARGS(target_list, inode, wb));
+    51	
+    52	DECLARE_HOOK(android_vh_queue_io,
+    53		TP_PROTO(struct bdi_writeback *wb, unsigned int for_kupdate,
+    54			 unsigned long dirtied_before, int *moved),
+    55		TP_ARGS(wb, for_kupdate, dirtied_before, moved));
+    56	
+    57	DECLARE_HOOK(android_vh_mark_inode_dirty,
+    58		TP_PROTO(struct inode *inode, struct bdi_writeback *wb, struct list_head **dirty_list),
+    59		TP_ARGS(inode, wb, dirty_list));
+    60	
+    61	DECLARE_HOOK(android_vh_vfs_fsync_range,
+    62		TP_PROTO(struct inode *inode, unsigned long *cut_off),
+    63		TP_ARGS(inode, cut_off));
+    64	
+  > 65	DECLARE_RESTRICTED_HOOK(android_rvh_do_fcntl,
+    66		TP_PROTO(struct file *filp, unsigned int cmd, unsigned long arg, long *err),
+    67		TP_ARGS(filp, cmd, arg, err), 1);
+    68	#endif /* _TRACE_HOOK_FS_H */
+    69	
 
 -- 
 0-DAY CI Kernel Test Service
