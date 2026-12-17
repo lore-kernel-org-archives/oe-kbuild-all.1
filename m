@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797474522;
-	b=zQLg9wkyK1y4VT+naVRx5pvuFk6brt5ejbSN9B9uZfwLX3vCISwJ34tZ0sxvvpWGYo5e
-	 cOKbbZpNAlohXP4xSQ0qiTgGq0SbdsKVEaZfT4tysK1HFNf7/gCmKtzG3nD75FTeriIWm
-	 pAF5G/4n/T4Hdfz7mBpMADx44T79tLhZUQYcgVbLbOdqth01D77LuemPOyPMO1v3shFw9
-	 9trtNrSxzg+/OjOFdlJZs8w6ZPjXXpQyKi4U8NhPHo6w/LHU3+RJVaNbJAZvwUmQX+N2n
-	 VjkODQITi3aSgdERSltrgFvCvUvgx4aqYWaQ5ysXdBnBD1BbE209j2NKys9Yx64ImeQ==
+	t=1797476982;
+	b=zOvffp2CQmrDAqIFT5cweSVuar+MUNY4TGEPf8QlWApMo4cSGaq92l+wYXM/4vddOeIP
+	 A2HNaFXjLIi3YkUvUlN2Ij/Ro0gR8+uoEdDCn2ACAj7hbM4iRykZF+kgE5N2Sk0o0sw1y
+	 G/MfVcWHnyUQQy/DMLIIkTNl0Bh8smEs3LKxbDwAtNs1KWvBFcfuw2iJkL5uUOU7kSUtO
+	 rJpJXu6+7ZKFXR78M4eT/TkPC12lrk0yLsdY5aDY2VdPiiMMVjYnr7k5TxHmzOrp6iWxC
+	 Tenu8gyG1E4AgfUVG+sQKLcTEeqx4Z1fZ6QCC7NwdKe9v1kh4/42Tguxq/Ri9zjnxGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797474522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797476982;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=K/eaA1rXdOVHjMEpqcgk0ciFa6MTgE50kHh+4fsa5hk=;
-	b=KX+a+s+JuBbV3fs2x6ax78ovL7NjQtp+6/UVIt/ATsew3M7pIMQT6mgyWvtc2Wl4PaQZ
-	 AdfFIISUMw/sOVWUfkaMqcJriB3oGGsMc4iN1L4nZG6fGRg3a/Qqs6dYTNbLIRXXdXyF3
-	 Z43dEqSBTkvuehuZlG8zWGee02ZRo2LsaDj4o6EXN5IjjiY0gi71E+O0XCtSR5i1LWHxN
-	 ysbw11G+wCtP1fCqaS7yTfcWAZG3Jasm6E4AgNx3Fwr7Ie12MQecC6lCS9ctO1XPB5br/
-	 VKIcE48UX0w2YLNDwaipnlNBQzsNUU0G+WBBjvVraFMW4SU5AGzp54tU249iugzS1Hg==
+	bh=yZNJvZ52LPOEooqkhwqUUUQeXcmqnQQqFT0U3j+Rx4A=;
+	b=Xbtgxo8oVL4MeL8G1kGDEgcymWDi0fo8uo0mrW2aiIBExqsIiS89kOXWhms2Q8h1jEps
+	 hsL0J26Gc9/Nn4oFmR56gNQlc8Km10HHb9KEen7rBvYXEpuvU5aZ4DBQL0DNJu/vccRxu
+	 XuQAinKCJsSL7WUmI61aJl46kMRyFMYcDB2Gsz/PhtjASOf0jRxnXtGnULtbkU7t6H/Pg
+	 hEAhkiB6TsrifaHdraTDez3XaBKS/QGrq7jEr6Hy+pwlrW6GUINhwisJbPC9pvkMpNcVx
+	 4Kn7NwITraoagvFPwrTzI7CNs4EPJMkIHHJiKacg2blyVz9IOtz0pzqYVSk5wWXLBaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fn4dNpXC;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=brcv5Lf9;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD85606A31D
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 17 Dec 2026 02:28:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAD85606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD503606A329
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 17 Dec 2026 03:09:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD503606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fn4dNpXC
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=brcv5Lf9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797474519; x=1829010519;
+  t=1797476981; x=1829012981;
   h=date:from:to:cc:subject:message-id;
-  bh=K/eaA1rXdOVHjMEpqcgk0ciFa6MTgE50kHh+4fsa5hk=;
-  b=fn4dNpXCii5CcMSvOmMox8YP/15I9OMIIT0Y9LWx5Z7nFr8OPPx0tUDR
-   2eO/4q2c873NXKjF1smpN4TviESTKtud+muTqHj8Q+MJ0YToCP0WiL4MJ
-   FZAvZc3S2Zt0m74x5yCET9pFUcarlRJ2sNgzyhHf9svscJCtYDpcR9jdA
-   DTl3U3NiZx2dXbObHzPvYXhFkW4mT7B8yUd6KAQmJDb+2vyGjFJ7HLj3v
-   94PI1cJcdL7NuEoYRjxjBo7bMN80hn+HLhzyg6VO8HD0n89o6+Dk+ELcZ
-   GqKMeGVbXtKC2j/2ZwHlpVTBUYoldy0AhprpScE51p6O6kDHXBkiEmRqx
-   g==;
-X-CSE-ConnectionGUID: saskB1iWRYif7PR9HkdgXw==
-X-CSE-MsgGUID: ikPtEavESe+qBK9ontylcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6607275"
+  bh=yZNJvZ52LPOEooqkhwqUUUQeXcmqnQQqFT0U3j+Rx4A=;
+  b=brcv5Lf9yAHWnnX0gDZjb8ZJSSKvOo34a+hxY8zXHHBjSqNRm3cYWW4e
+   wZzsGAl70+3ler3y3UOIZqFuZSj7vgzp37poCh3OTYEXE2MDOy/90ihG6
+   3aJ2GVgzE16YKaXHroGyimlgT+7wz73QQbrrjQ2TY+qwJEo6xMqNqD+EM
+   2lw1eaaA9pII1WNCUmx3Ayyomm53KpO5zjHNquNEnQBiaeuKtLQxYfAZk
+   4IAge5PNUwyHjGXFMaBVVC/SAqtBoW1tEwduwryWB90Kd/F9a34JWS4EP
+   C+NifPkoL5BJink7OrtdS9Nof9DafxmNsg2hQacDzOTGAEoMx3P43Nf+2
+   A==;
+X-CSE-ConnectionGUID: JfjRVr8CRYyk0W1r03yJfQ==
+X-CSE-MsgGUID: oaj0NqnwRCGMz98BR4If7w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6483942"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6607275"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 18:28:39 -0800
-X-CSE-ConnectionGUID: 3dmUjQSnTpKtJ3EvyYn09g==
-X-CSE-MsgGUID: bNOHxt+bTqWtSXqGSsx5cA==
+   d="scan'208";a="6483942"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 19:09:40 -0800
+X-CSE-ConnectionGUID: Fd2LWwe7TIefPT1KnKFBBA==
+X-CSE-MsgGUID: I9qPlUQ0SDmZYzbVsCRvuA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17621774"
+   d="scan'208";a="19180738"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 16 Dec 2026 18:28:37 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 16 Dec 2026 19:09:39 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xe1ER-00000000409-0hB7;
-	Thu, 17 Dec 2026 02:28:35 +0000
-Date: Thu, 17 Dec 2026 03:28:15 +0100
+	id 1xe1s8-0000000040j-2zZ9;
+	Thu, 17 Dec 2026 03:09:36 +0000
+Date: Thu, 17 Dec 2026 04:09:20 +0100
 From: kernel test robot <lkp@intel.com>
 To: cros-kernel-buildreports@googlegroups.com
 Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android14-kiwi-6.1 0/611]
- include/trace/hooks/sys.h:14:1: sparse: sparse: incorrect type in assignment
- (different address spaces)
-Message-ID: <20261217032253.sTHXGURp-lkp@intel.com>
+Subject: [android-common:android12-kiwi-5.10 369/369]
+ arch/x86/kernel/kvm.c:237:2-7: WARNING: NULL check before some freeing
+ functions is not needed.
+Message-ID: <20261217040237.jCfOgF9i-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,210 +81,77 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://android.googlesource.com/kernel/common android14-kiwi-6.1
-head:   a232da8bc0cb10e8cedaece10c06ea1f3a4f076b
-commit: d256bfafa978a159f6e541969f1a496e2342508b [0/611] ANDROID: vendor_hooks: add hooks in prctl_set_vma
-config: i386-randconfig-2302-20261217 (https://download.01.org/0day-ci/archive/20261217/20261217032253.sTHXGURp-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217032253.sTHXGURp-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android12-kiwi-5.10
+head:   fb04b6f9fc0938dcda887fe905e2b0137bcaa144
+commit: 4a9f3a9c28a6966c699b4264b6a3c5aaed21ea3e [369/369] x86/kvm: Alloc dummy async #PF token outside of raw spinlock
+config: i386-randconfig-2100-20261216 (https://download.01.org/0day-ci/archive/20261217/20261217040237.jCfOgF9i-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 5ec41f9f06dad3bd5aeb40ea6e27f572c89f4afb)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261217032253.sTHXGURp-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261217040237.jCfOgF9i-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
-   drivers/android/vendor_hooks.c: note: in included file:
-   include/trace/hooks/fs.h:23:31: sparse: sparse: no newline at end of file
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/fs.h):
-   include/trace/hooks/fs.h:23:31: sparse: sparse: no newline at end of file
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/trace_events.h, include/trace/define_trace.h, include/trace/hooks/fs.h):
-   include/trace/hooks/fs.h:23:31: sparse: sparse: no newline at end of file
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/trace_events.h, include/trace/define_trace.h, include/trace/hooks/fs.h):
-   include/trace/hooks/fs.h:23:31: sparse: sparse: no newline at end of file
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/trace_events.h, include/trace/define_trace.h, include/trace/hooks/fs.h):
-   include/trace/hooks/fs.h:23:31: sparse: sparse: no newline at end of file
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/trace_events.h, include/trace/define_trace.h, include/trace/hooks/fs.h):
-   include/trace/hooks/fs.h:23:31: sparse: sparse: no newline at end of file
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/trace_events.h, include/trace/define_trace.h, include/trace/hooks/fs.h):
-   include/trace/hooks/fs.h:23:31: sparse: sparse: no newline at end of file
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/trace_events.h, include/trace/define_trace.h, include/trace/hooks/fs.h):
-   include/trace/hooks/fs.h:23:31: sparse: sparse: no newline at end of file
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/trace_events.h, include/trace/define_trace.h, include/trace/hooks/fs.h):
-   include/trace/hooks/fs.h:23:31: sparse: sparse: no newline at end of file
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/perf.h, include/trace/define_trace.h, include/trace/hooks/fs.h):
-   include/trace/hooks/fs.h:23:31: sparse: sparse: no newline at end of file
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/dtask.h):
-   include/trace/hooks/dtask.h:99:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/dtask.h:99:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/dtask.h:99:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/cpufreq.h):
-   include/trace/hooks/cpufreq.h:14:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/cpufreq.h:14:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/cpufreq.h:14:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/cpufreq.h:27:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/cpufreq.h:27:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/cpufreq.h:27:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/preemptirq.h):
-   include/trace/hooks/preemptirq.h:13:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/preemptirq.h:13:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/preemptirq.h:13:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/preemptirq.h:17:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/preemptirq.h:17:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/preemptirq.h:17:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/preemptirq.h:21:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/preemptirq.h:21:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/preemptirq.h:21:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/preemptirq.h:25:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/preemptirq.h:25:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/preemptirq.h:25:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/ufshcd.h):
-   include/trace/hooks/ufshcd.h:22:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/ufshcd.h:22:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/ufshcd.h:22:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/ufshcd.h:26:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/ufshcd.h:26:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/ufshcd.h:26:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/mmc.h):
-   include/trace/hooks/mmc.h:25:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/mmc.h:25:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/mmc.h:25:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/mmc.h:29:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/mmc.h:29:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/mmc.h:29:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/cgroup.h):
-   include/trace/hooks/cgroup.h:18:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/cgroup.h:18:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/cgroup.h:18:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/cgroup.h:26:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/cgroup.h:26:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/cgroup.h:26:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/cgroup.h:30:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/cgroup.h:30:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/cgroup.h:30:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/cgroup.h:34:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/cgroup.h:34:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/cgroup.h:34:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/cgroup.h:38:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/cgroup.h:38:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/cgroup.h:38:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/sys.h):
->> include/trace/hooks/sys.h:14:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/sys.h:14:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/sys.h:14:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/iommu.h):
-   include/trace/hooks/iommu.h:12:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/iommu.h:12:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/iommu.h:12:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/iommu.h:20:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/iommu.h:20:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/iommu.h:20:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/iommu.h:35:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/iommu.h:35:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/iommu.h:35:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/iommu.h:39:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/iommu.h:39:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/iommu.h:39:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/mm.h):
-   include/trace/hooks/mm.h:17:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/mm.h:17:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/mm.h:17:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/mm.h:21:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/mm.h:21:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/mm.h:21:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/mm.h:25:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/mm.h:25:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/mm.h:25:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/mm.h:28:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/mm.h:28:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/mm.h:28:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/mm.h:67:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/mm.h:67:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/mm.h:67:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/mm.h:106:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/mm.h:106:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/mm.h:106:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/mm.h:109:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/mm.h:109:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/mm.h:109:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/mm.h:112:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/mm.h:112:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/mm.h:112:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/mm.h:132:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/mm.h:132:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/mm.h:132:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/net.h):
-   include/trace/hooks/net.h:19:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/net.h:19:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/net.h:19:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/net.h:21:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/net.h:21:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/net.h:21:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/net.h:23:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/net.h:23:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/net.h:23:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/net.h:25:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/net.h:25:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/net.h:25:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/vmscan.h):
-   include/trace/hooks/vmscan.h:12:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/vmscan.h:12:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/vmscan.h:12:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/avc.h):
-   include/trace/hooks/avc.h:14:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/avc.h:14:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/avc.h:14:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/avc.h:18:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/avc.h:18:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/avc.h:18:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/avc.h:22:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/avc.h:22:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/avc.h:22:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/avc.h:26:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/avc.h:26:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/avc.h:26:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/creds.h):
-   include/trace/hooks/creds.h:15:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/creds.h:15:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/creds.h:15:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/creds.h:19:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/creds.h:19:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/creds.h:19:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/creds.h:23:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/creds.h:23:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/creds.h:23:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/creds.h:27:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/creds.h:27:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/creds.h:27:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/module.h):
-   include/trace/hooks/module.h:14:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/module.h:14:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/module.h:14:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/module.h:18:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/module.h:18:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/module.h:18:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/module.h:22:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/module.h:22:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/module.h:22:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   include/trace/hooks/module.h:26:1: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tracepoint_func *it_func_ptr @@     got struct tracepoint_func [noderef] __rcu *funcs @@
-   include/trace/hooks/module.h:26:1: sparse:     expected struct tracepoint_func *it_func_ptr
-   include/trace/hooks/module.h:26:1: sparse:     got struct tracepoint_func [noderef] __rcu *funcs
-   drivers/android/vendor_hooks.c: note: in included file (through include/trace/define_trace.h, include/trace/hooks/selinux.h):
+cocci warnings: (new ones prefixed by >>)
+>> arch/x86/kernel/kvm.c:237:2-7: WARNING: NULL check before some freeing functions is not needed.
 
-vim +14 include/trace/hooks/sys.h
+vim +237 arch/x86/kernel/kvm.c
 
-     9	
-    10	struct task_struct;
-    11	DECLARE_HOOK(android_vh_syscall_prctl_finished,
-    12		TP_PROTO(int option, struct task_struct *task),
-    13		TP_ARGS(option, task));
-  > 14	DECLARE_RESTRICTED_HOOK(android_rvh_pr_set_vma_name_bypass,
-    15		TP_PROTO(struct mm_struct *mm, unsigned long addr, unsigned long size,
-    16			      struct anon_vma_name *anon_name, int *error, bool *bypass),
-    17		TP_ARGS(mm, addr, size, anon_name, error, bypass), 1);
-    18	#endif
-    19	
+   186	
+   187	void kvm_async_pf_task_wake(u32 token)
+   188	{
+   189		u32 key = hash_32(token, KVM_TASK_SLEEP_HASHBITS);
+   190		struct kvm_task_sleep_head *b = &async_pf_sleepers[key];
+   191		struct kvm_task_sleep_node *n, *dummy = NULL;
+   192	
+   193		if (token == ~0) {
+   194			apf_task_wake_all();
+   195			return;
+   196		}
+   197	
+   198	again:
+   199		raw_spin_lock(&b->lock);
+   200		n = _find_apf_task(b, token);
+   201		if (!n) {
+   202			/*
+   203			 * Async #PF not yet handled, add a dummy entry for the token.
+   204			 * Allocating the token must be down outside of the raw lock
+   205			 * as the allocator is preemptible on PREEMPT_RT kernels.
+   206			 */
+   207			if (!dummy) {
+   208				raw_spin_unlock(&b->lock);
+   209				dummy = kzalloc(sizeof(*dummy), GFP_KERNEL);
+   210	
+   211				/*
+   212				 * Continue looping on allocation failure, eventually
+   213				 * the async #PF will be handled and allocating a new
+   214				 * node will be unnecessary.
+   215				 */
+   216				if (!dummy)
+   217					cpu_relax();
+   218	
+   219				/*
+   220				 * Recheck for async #PF completion before enqueueing
+   221				 * the dummy token to avoid duplicate list entries.
+   222				 */
+   223				goto again;
+   224			}
+   225			dummy->token = token;
+   226			dummy->cpu = smp_processor_id();
+   227			init_swait_queue_head(&dummy->wq);
+   228			hlist_add_head(&dummy->link, &b->list);
+   229			dummy = NULL;
+   230		} else {
+   231			apf_task_wake_one(n);
+   232		}
+   233		raw_spin_unlock(&b->lock);
+   234	
+   235		/* A dummy token might be allocated and ultimately not used.  */
+   236		if (dummy)
+ > 237			kfree(dummy);
+   238	}
+   239	EXPORT_SYMBOL_GPL(kvm_async_pf_task_wake);
+   240	
 
 -- 
 0-DAY CI Kernel Test Service
