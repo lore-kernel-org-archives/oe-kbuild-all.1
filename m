@@ -1,77 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.9.28.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611189;
-	b=RYr3+u2Kz/oOxa+DZAfR/08BaRRZyJdZobA+Y1koYHFg0WXfnY2G+66pj0w6DdubQrCn
-	 HxhDZ8v2vQzqKPNwEsx+Zp1su+uuSZ7CQTBrlLnExNj1vjLJtdlSPGGFE/UdbITnQhMf4
-	 IoyXcBcPzhIsY968dbLRrY5MJsx+PPMUgcm42COFQY1lccuWTmxWnP7580oBFWpAhz5FZ
-	 dFC4nq8YNrsK1JRiKbmNYThXEPcCwOzETDl6BuQwdKYrcXerRAXMG7DTVhJKdVc4HaUMl
-	 Ag1v0LgSByJ2oMoXvSKQ0yKhCcvMazvGcTKd141Q993SmGJDDNV+yBSKJ6oi38IXDPg==
+	t=1797619413;
+	b=SSq8ookRssnDYzn7xdHeeRU1qYeeMmF08nQBKflvLW1zVaXftyhyrjVSfowLu7SOvfki
+	 jM3fhRHnrNYJKvQVF3QOxamQ+LLEZQdh7LrRAcaSxZrcicN9aiCZ5hxpFpSCVkPNWOmdr
+	 6ZTcPZ4ypLwYNciKMySdgyAhZywrfLaWbocR6zD9rcQH/ZswUbr1ihsNKpUuyfwzxQarr
+	 sJIXNypQerX1TcLdmxZ8FR4qTFkoTqoENaCI53P5KEzO1lcQqMnWz/aMYv6uEdxl19bTD
+	 iuuIgSUrDrZZCStuetiTxvrGE8He9ERPqDqxEXXsBbgy6EL6tKk/n88Xp+gwJD1aBXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611189;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=gHBWnz6sA+C2M/agL7DxmdgYYmUzY746iIbdy/jE2JE=;
-	b=ocbKk4u1ShigPLcH9XjJ/5r9DF8pQbCKSRAtbD1zOU2r7T3NUI4+aW+J/Aanckeo3IO0
-	 QHCCAlhL4Eeckc9Yr6BHl8dYf2BfBvIdcpKIH1rQLgCrKYp//6wFaKV58hBiHHOO3uDQj
-	 putNXmETyFNHEkN2VFoEEdAkvpyvya1TiCyRaiZNEvdkD8M/g/JoKZVP3FDaOFOHSG4tW
-	 0bjbN1F5YDES+rLB6nc4YtV38Cw8HevjmVi243XU8Pzni8gFOSoi2Z8kHaztfKRwJuIbA
-	 V4itLDkY+Ghhd9t2wwdmx9BeTg10kl73XY7rSD1bEx9L3AQ6m+Vk0Gko1/s2/jDfIeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619413;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=kf6x2I7FkW4Ftb13VdXyVnoZ0zb5+k47wT0eR971s+0=;
+	b=Lglnp7aUcscV71JaiTOe0lWk+nomkBfQdj97CmQ8sYXmF1A8RIMOZG5sbt6NMbUDeA3F
+	 dfzmDr7+OQPrxKJVHY4P5hTw2frN2vKJ0ilvv2fmzdbsYFXR5XjMJUwPnhZDrro25SPuF
+	 +14Yk79MPuqD0ZZWOmdJFDrOb3i+mAQLXULcmtp1pxZIcYoUEpl0I1CwZi2TvXimRCpXK
+	 tE+m+xP9hApC72Yt10xZWdG6Mc3voxD7CCf3XDKfeXcxE817bOfpDb0R1lwn51dAERZRc
+	 taulOMWKq0BPxT06f5rYM9kdQIcTRy3Vljvi5CV1W2w/HYD3sAxK+Cj+XJ1epPCgnpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+KDAOe2;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dmarc=pass header.from=mit.edu;
+	spf=pass smtp.mailfrom=mit.edu;
+	dkim=pass header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=X9itRgp7;
+	arc=none smtp.remote-ip=18.9.28.11
+Received: from outgoing.mit.edu (outgoing-auth-1.mit.edu [18.9.28.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5986606A681;
-	Fri, 18 Dec 2026 16:26:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5986606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A208606A32D
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 18:43:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A208606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+KDAOe2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797611188; x=1829147188;
-  h=date:from:to:cc:subject:message-id;
-  bh=gHBWnz6sA+C2M/agL7DxmdgYYmUzY746iIbdy/jE2JE=;
-  b=A+KDAOe2J3tbj6dmreq7lvSVpbZmyjVirPfxYjvRTVZ8fmfi9hjO3o3n
-   A0sPyAI5AYHQk0WvLTQKph9GcQyloRJTJV/L47mke82cMI1IHjn3cZgPg
-   eEjJ8sppInKmsxfaWhJql2115qi9pBU7JdS1BOBJzIM8QST5S8VaZPndp
-   +Z0llnYmVvNIwHrcl8dcR723kYac/WhUBVCIm0kufA1mL+6vYRKDCk6y6
-   jCRiQOD9ZpicvmxvUWs++hzGHgoAYKMqNroevI2AHLupUyKfom/thCrTO
-   pQUU4b7sPcPN/FYxerEMzwhIRIUlyZHCUwQIAFElzDhl/1uU0QvQNRQIi
-   w==;
-X-CSE-ConnectionGUID: o79LGrVPQAyG9+J6bHhzqw==
-X-CSE-MsgGUID: DLZCv8qCToKA8B5I/aUrpQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6697051"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6697051"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 08:26:27 -0800
-X-CSE-ConnectionGUID: 4aLXrpACQ4aTNYfhQmaDBg==
-X-CSE-MsgGUID: kIxUFbh5Taayy16mWXpstw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18330878"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa007.fm.intel.com with ESMTP; 18 Dec 2026 08:26:25 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeamk-00000000RP5-4BWw;
-	Fri, 18 Dec 2026 16:26:22 +0000
-Date: Sat, 19 Dec 2026 00:25:40 +0800
-From: kernel test robot <lkp@intel.com>
-To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
- David Woodhouse <dwmw2@infradead.org>
-Subject: [dwmw2:xrx200 9/43] drivers/irqchip/irq-lantiq-icu.c:37:12:
- warning: variable 'ltq_perfcount_irq' set but not used
-Message-ID: <20261219001210.zE5wGJ93-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=X9itRgp7
+Received: from macsyma.thunk.org (pool-173-48-114-195.bstnma.fios.verizon.net [173.48.114.195])
+	(authenticated bits=0)
+        (User authenticated as tytso@ATHENA.MIT.EDU)
+	by outgoing.mit.edu (8.14.7/8.12.4) with ESMTP id 6BIIhQKC001053
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 13:43:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mit.edu; s=outgoing;
+	t=1797619409; bh=kf6x2I7FkW4Ftb13VdXyVnoZ0zb5+k47wT0eR971s+0=;
+	h=Date:From:Subject:Message-ID:MIME-Version:Content-Type;
+	b=X9itRgp7dcEHJc+0J2M4vEmYmeict6fquKHYRej3SVplepPGty+yKXlMty/CIG5HU
+	 v6dfO4PwNwww+BkSacPS5tEdJMkMKOtNTAMqW6lTYcg8BMzMeIbemvIhGWPatQMCbb
+	 ZNVqVqHdqxdfDIaAuv/RZc9Uq+RJeQc8mznPgOlML2vv6y4rJnjffgZBXZKfSIg6li
+	 QIEHj7/KFXzzyuuUBI8WyTllgxRpu2DvloWvTGx0JbxOyxlRg9wFB50rboWlqd2kMN
+	 jbVsYj5v+lB9lbupWnpb4miSoWfanvrD851HzZHYPdu8XuZVjyQ5A/2PAmt7xcaDVd
+	 HdZphfeXW7dMg==
+Received: by macsyma.thunk.org (Postfix, from userid 15806)
+	id BB3A92DEDA04; Fri, 18 Dec 2026 13:43:26 -0500 (EST)
+Date: Fri, 18 Dec 2026 13:43:26 -0500
+From: "Theodore Tso" <tytso@mit.edu>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: kernel test robot <lkp@intel.com>, oe-kbuild-all@lists.linux.dev,
+        linux-kernel@vger.kernel.org
+Subject: Re: fs/ext4/namei-test.c:1796:1: warning: the frame size of 1344
+ bytes is larger than 1280 bytes
+Message-ID: <ayV9SUwDaoC6GpPU@mit.edu>
+References: <20261218154953.H56q2FIE-lkp@intel.com>
+ <20261218094657.15a6a86f@pumpkin>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,33 +67,35 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218094657.15a6a86f@pumpkin>
 
-tree:   git://git.infradead.org/users/dwmw2/linux xrx200
-head:   7251433f4b38cc75ed4492309f4ccfbd7b582afe
-commit: 835ea19349deb8aa470d529262ddbc70e0254f75 [9/43] irqchip: Add a driver for the Lantiq ICU interrupt-controller - WiP
-config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20261219/20261219001210.zE5wGJ93-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project efc8d1c02a1b2efdf2d531c2fc5c371139635f79)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219001210.zE5wGJ93-lkp@intel.com/reproduce)
+On Fri, Dec 18, 2026 at 09:46:57AM -0500, David Laight wrote:
+> On Fri, 18 Dec 2026 15:56:55 +0800
+> kernel test robot <lkp@intel.com> wrote:
+> 
+> > All warnings (new ones prefixed by >>):
+> > 
+> >    fs/ext4/namei-test.c: In function 'test_namei_dx_index_level_growth_and_fallback':
+> > >> fs/ext4/namei-test.c:1796:1: warning: the frame size of 1344 bytes is larger than 1280 bytes [-Wframe-larger-than=]  
+> >     1796 | }
+> >          | ^
+> 
+> It is something to do with stack bloat added by the kxSAN options.
+> A normal x86-64 has a frame of 576 bytes, allmodconfig 1576.
+> Marking all the functions noinline makes no difference so it must be
+> somewhere in the function itself.]
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261219001210.zE5wGJ93-lkp@intel.com/
+I'd argue that stake frame sizes for KUnit test functions is
+especially pointless.  It's not like there will be any production code
+stacked on top of Kunit functions, and if the stack overflows the
+stack, the test will crash / fail, and we can deal with it then.
+Static warnings with KUnit tests don't add any value.
 
-All warnings (new ones prefixed by >>):
+It might be that the frame-larger-than warning shouldn't be built on a
+allyesconfig, but one that has the KUNIT configs disabled?  Or we can
+just ignore any warnings from fs/{ext4,jbd2}/*-test.c.
 
->> drivers/irqchip/irq-lantiq-icu.c:37:12: warning: variable 'ltq_perfcount_irq' set but not used [-Wunused-but-set-global]
-      37 | static int ltq_perfcount_irq;
-         |            ^
-   1 warning generated.
-
-
-vim +/ltq_perfcount_irq +37 drivers/irqchip/irq-lantiq-icu.c
-
-    36	
-  > 37	static int ltq_perfcount_irq;
-    38	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+							- Ted
