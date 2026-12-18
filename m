@@ -1,82 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626470;
-	b=C8ttSQfZKjmEw4JhzrKTiHNVPqXDWOmA2hdnaanmQ8RChQAediXEUvSufJlNXYr83cDH
-	 S6qpN+IToBdRfp+/WwjiTGHkm6G2GMbk2JuhzDh2vOmAy4ItWAQH65Lpy3EeqptV4oGMM
-	 7qFtiRtjQv/YAhuQ/Ip4h2uxAWWcw6ZFo8Z4kNIVW6sId9kgUxDnsGcOwWjHw3vw+Dk46
-	 t+BQQHjbUKBV4t7V3NshknnLICPaWD7LnYpzHFGKS9hKU80ReccwN1GznTDCaFjd/LxfG
-	 dbVVMoJomB4Wd6CG14JbX8vOIPQk3KmGvOXFrM4I8OIrgT5aOb/wpIPVRjXLXJiGzSQ==
+	t=1797633850;
+	b=3ry1RBYJNxeeV//WLKavG0kjwi0qEy/mUgY7rZt1XwovI5a8uXvMW8hWWSeMQz3E2/BI
+	 BGn0PVcxMHVWnQMhi6aJzGcOVuF0qTWIT6pPds45RD0mRu5NBPkYBfvi0IkCljRGIeUrk
+	 Q8fdnhZ8s4TumUTr8urHqDeSnn3Hf8173tZOpLGiJVtbARp+aZ1KikpSTr+VjBPawMNDe
+	 kih2X6S3HjJlbCY5xC8n3wgi/lf1srejkZftFN814PZpUwkEaNEIHxyM/r4tj+AjNzAjh
+	 7FKFEs+D6VBYvfgI9e8ow0AS8WY0OZU49tlCaQKKCptbbrnOcJto92EzEJg2IQqHujw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633850;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=qN/BavKo2Yewfr1sihFuTBbk+VeG6DVILoqtIegw5L8=;
-	b=RdT2ZHnIoIh1+k7p1/pJp/er0rObWOMeeXoAvmGQChCI0C9Xw7aG4xWVQeMbZxlYSCSH
-	 XmWxtPDEQ7HxMl3/Fg9j2kl6K+CWP83Gzy1rP3IdBLf+yzSgJ8wLvDJgTCox2ErvX+fYw
-	 +/mTujUNZAsSgzflXC/qXVN7pwgU+CiXJeDRjgVC2sZn0M6zdHZl0Vg0CuTabJGKAqyQA
-	 uSGIXypnV5kG3t9cQ5ORJl84k+Y4BiKpf2nG/sgn/c6rTMZDqmaUU/3taLVRknkyeDC2j
-	 Um7JgdwuI1K+xI1YyntMMCYSRuvhLejOj15kgplUbONFkIx98u4Dwe/0FeDbvpy0NMQ==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=wpH/8Kd2MXam32iJ6kfnGVOg3jfZrJ9uyf+hZkOYpn0=;
+	b=XsuPOIAyDkFV7ZwYuwvmGk9SLbi7p0GF/WQFg1ZRKbMB0HH6KrL5mY0NTs/vvU60PZJH
+	 7GD0E5825NNzyKDoY+wcGzDDKsHxsmrm0ZN1RIIFT3s1E4SgSylfrHX6eVPQNqREr9Vgm
+	 eOgCrkUn6JdSrUS829D7SruiHst8Kneaunp0QZ4KZ671fTc3Eiy1mLsfzA7He/voATUUu
+	 CtIKa+46X7X6v82HgK8yE+kM+NMfw63sUtdj2jaS8xmYMKogsLUEZANbewWD5VRW3DgH5
+	 Ur2eOOUDtcreZR7f+pRAW977eCET5f6qJr4Zj3AS27jYNyY8nwze3svetAgafshADcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SNPMaZG4;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iFLiHvSk;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E47A3606A336
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 20:41:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E47A3606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0166E606A32D
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 22:44:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0166E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SNPMaZG4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iFLiHvSk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797626469; x=1829162469;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=qN/BavKo2Yewfr1sihFuTBbk+VeG6DVILoqtIegw5L8=;
-  b=SNPMaZG4RnMxMxTUnEEtuSgEB83KTPV9CKDXThyXF3Q46lyUo8aZ1hXz
-   bOof0smw9f8cTIwUr22Fg2looOnAN5piA9aH4vr0RKvUbocVqcgrFPkV7
-   Ps2vocscsedcuOTXlXijKEkkXbfhqCSl/NcZUeolUklmdYXSeFaXr+ofL
-   MMpSLN0bv51W7MmVf4aOQjwHkBNT5h7o33qIIDhozJY4NiUw23zoW+66z
-   uH6oMEfABUiieKRsQ2jXdsku+RjcLausBLx0iONDbwz4H2qYFiAOWx7Kw
-   ywXUevi6j5TVjzF3YFfeovMBNyfDYi1i820SxO+VQWn0g9LTk7eouA1u4
-   A==;
-X-CSE-ConnectionGUID: Esrjz+C3RjaQ2QHJuuaQ3g==
-X-CSE-MsgGUID: qmMFIYU4Tx6VOSq76DQGJQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6737799"
+  t=1797633850; x=1829169850;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=wpH/8Kd2MXam32iJ6kfnGVOg3jfZrJ9uyf+hZkOYpn0=;
+  b=iFLiHvSkApEtr4NJPRPwrITOGJDzaxoudCu40xi2IHpey8HqYNkVNUuf
+   kMC2ipDQVcfaDUfb+XF4LPHxYD6moqhclunWTNsQ/ZjVySYwaBWDMbEfE
+   3ePgjFTQ3YSlbh930J5qvAOoiKUaYL21hrV9N5huroLZx1Nf4dm1LmJoF
+   90megXQXfOtGpfnxj2h6vKU58mrGx0Icgf/6lp/1QR3e12xHu3BOxCkhv
+   3QA/c+uGSQ35jCoTsDnUBj0IrvGRkPSaKV61GU1iHI5fz3e1vVKGZIKKT
+   E3d99ILyoqnO7Fo0vFvnPrIdiP3dKXe28aU9FSMnWhKfu2EMgClymWn/J
+   Q==;
+X-CSE-ConnectionGUID: YDlz4JGqTU6QDwKn7VaWPw==
+X-CSE-MsgGUID: jsL4RLd1Q+auFGlPy/+d4Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6725963"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6737799"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 12:41:09 -0800
-X-CSE-ConnectionGUID: YiqCSnm8TwCcoVOEHFwI2g==
-X-CSE-MsgGUID: U5YXgMIBSrKOkP6woyVjZA==
+   d="scan'208";a="6725963"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:44:10 -0800
+X-CSE-ConnectionGUID: HKuSqmxGRBGlNsIvAj/Obw==
+X-CSE-MsgGUID: ldxWfE+SSLqW/KbGP8cUgg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18606500"
+   d="scan'208";a="18175453"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 18 Dec 2026 12:41:07 -0800
+  by fmviesa005.fm.intel.com with ESMTP; 18 Dec 2026 14:44:08 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeelE-000000004hJ-1uDQ;
-	Fri, 18 Dec 2026 20:41:04 +0000
-Date: Fri, 18 Dec 2026 21:40:51 +0100
+	id 1xeggH-000000004if-370c;
+	Fri, 18 Dec 2026 22:44:05 +0000
+Date: Fri, 18 Dec 2026 23:43:45 +0100
 From: kernel test robot <lkp@intel.com>
-To: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Arec Kao <arec.kao@intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-kernel@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
-	Jialin Yang <zeshimengxin71453@gmail.com>
-Subject: Re: [PATCH v2 2/2] media: i2c: ov8856: implement get_selection pad op
-Message-ID: <20261218213519.7lBgOLkb-lkp@intel.com>
-References: <20261218-ov13b10-ov8856-get-selection-v2-2-c137ffb247a5@gmail.com>
+To: Chipang Kao <chipang_kao@asus.com>
+Cc: oe-kbuild-all@lists.linux.dev,
+ "Ilpo =?utf-8?Q?J=C3=A4rvinen"?= <ilpo.jarvinen@linux.intel.com>,
+ Denis Benato <denis.benato@linux.dev>
+Subject: [linux-next:master 4025/23168]
+ drivers/platform/asus/asus-wmi.c:2887:33: sparse: sparse: incorrect type in
+ argument 3 (different base types)
+Message-ID: <20261218233906.3aNMaA8M-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -87,48 +84,63 @@ List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-ov13b10-ov8856-get-selection-v2-2-c137ffb247a5@gmail.com>
 
-Hi Jialin,
+Hi Chipang,
 
-kernel test robot noticed the following build errors:
+First bad commit (maybe != root cause):
 
-[auto build test ERROR on fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Jialin-Yang-via-B4-Relay/media-i2c-ov13b10-implement-get_selection-pad-op/20261218-182121
-base:   fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-patch link:    https://lore.kernel.org/r/20261218-ov13b10-ov8856-get-selection-v2-2-c137ffb247a5%40gmail.com
-patch subject: [PATCH v2 2/2] media: i2c: ov8856: implement get_selection pad op
-config: mips-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218213519.7lBgOLkb-lkp@intel.com/config)
-compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218213519.7lBgOLkb-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+head:   1c7085b7b1c1af7a491a7c8275f02acb853e4045
+commit: ef696e89f836c31825b754abe181b490b82fbee7 [4025/23168] platform/asus: Move ASUS platform drivers out of drivers/platform/x86
+config: i386-randconfig-r2309-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218233906.3aNMaA8M-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218233906.3aNMaA8M-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218213519.7lBgOLkb-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218233906.3aNMaA8M-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+>> drivers/platform/asus/asus-wmi.c:2887:33: sparse: sparse: incorrect type in argument 3 (different base types) @@     expected unsigned int [usertype] val @@     got restricted __le32 [usertype] @@
+   drivers/platform/asus/asus-wmi.c:2887:33: sparse:     expected unsigned int [usertype] val
+   drivers/platform/asus/asus-wmi.c:2887:33: sparse:     got restricted __le32 [usertype]
 
->> drivers/media/i2c/ov8856.c:2333:19: error: incompatible function pointer types initializing 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_selection *)' with an expression of type 'int (struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_selection *)' [-Wincompatible-function-pointer-types]
-    2333 |         .get_selection = ov8856_get_selection,
-         |                          ^~~~~~~~~~~~~~~~~~~~
-   1 error generated.
+vim +2887 drivers/platform/asus/asus-wmi.c
 
+54a3121f00dad3 drivers/platform/x86/asus-wmi.c Yurii Pavlovskyi 2019-05-14  2869  
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2870  static void asus_wmi_set_xusb2pr(struct asus_wmi *asus)
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2871  {
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2872  	struct pci_dev *xhci_pdev;
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2873  	u32 orig_ports_available;
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2874  	u32 ports_available = asus->driver->quirks->xusb2pr;
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2875  
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2876  	xhci_pdev = pci_get_device(PCI_VENDOR_ID_INTEL,
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2877  			PCI_DEVICE_ID_INTEL_LYNXPOINT_LP_XHCI,
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2878  			NULL);
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2879  
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2880  	if (!xhci_pdev)
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2881  		return;
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2882  
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2883  	pci_read_config_dword(xhci_pdev, USB_INTEL_XUSB2PR,
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2884  				&orig_ports_available);
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2885  
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2886  	pci_write_config_dword(xhci_pdev, USB_INTEL_XUSB2PR,
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01 @2887  				cpu_to_le32(ports_available));
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2888  
+d0cdd85046b150 drivers/platform/x86/asus-wmi.c Xiongfeng Wang   2022-11-11  2889  	pci_dev_put(xhci_pdev);
+d0cdd85046b150 drivers/platform/x86/asus-wmi.c Xiongfeng Wang   2022-11-11  2890  
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2891  	pr_info("set USB_INTEL_XUSB2PR old: 0x%04x, new: 0x%04x\n",
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2892  			orig_ports_available, ports_available);
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2893  }
+8023eff10e7b03 drivers/platform/x86/asus-wmi.c Kai-Chuan Hsieh  2016-09-01  2894  
 
-vim +2333 drivers/media/i2c/ov8856.c
+:::::: The code at line 2887 was first introduced by commit
+:::::: 8023eff10e7b0327898f17f0b553d2e45c71cef3 platform/x86: asus-wmi: Set specified XUSB2PR value for X550LB
 
-  2329	
-  2330	static const struct v4l2_subdev_pad_ops ov8856_pad_ops = {
-  2331		.set_fmt = ov8856_set_format,
-  2332		.get_fmt = ov8856_get_format,
-> 2333		.get_selection = ov8856_get_selection,
-  2334		.enum_mbus_code = ov8856_enum_mbus_code,
-  2335		.enum_frame_size = ov8856_enum_frame_size,
-  2336	};
-  2337	
+:::::: TO: Kai-Chuan Hsieh <kai.chiuan@gmail.com>
+:::::: CC: Darren Hart <dvhart@linux.intel.com>
 
 -- 
 0-DAY CI Kernel Test Service
