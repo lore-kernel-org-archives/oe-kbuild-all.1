@@ -1,82 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585719;
-	b=JWT+LUNJBVGl9cqyAgtCWQyWN6ZMfybeHixUHviWSii+Ej7Gc1GBOd+BG3NNpOXYP2lo
-	 tGMdgnapTaicdlIlObDv1tPb7qMTo+faUotqyp1apLKegJuhXjweNmtH70uyTfbomFsZ3
-	 1ZJFzbWAjzAF41pvD3kccFIMRPM/EaEifXsqyHZ0fDF3PN10AQIxFPk3BjkipMAeCF8i6
-	 YakgCk05AHW4tVTYtZUnNfXpxzXpvCp+1wU5gangNpdy+/F/UyWYMQZ3rk1p1F+e6aqsI
-	 iY6Qb6gzR89FV+U9HAQvZCRCFZHoyHBN0ecHhtiseWP/UaR9QyEmmOTnudmuM6mnYhg==
+	t=1797587225;
+	b=5Bcu0CoiI6eaQk8t7Y0Q79S/HCJmIThWm3PtwPkBzVQjvenLSFX10SQueTpl6U5cwKsy
+	 rq1tT7L36Gwhvh0aCABzOw4dmm2DLrUHXm3+0k3Pv1oyabDHzUZsFgaaqx8DMTS7/PebA
+	 yCxBYPTJhUMM0PMCrCM1dpWvTy3wjZpsF1WI8w3gTrdESjEwQzFn6PoVwmLP0XfMRSf2f
+	 dCBOKZVPEGT1uZU17weU5Lwz7DPi+c294e3xeIoRl25pSYk5SLTw5VjwEbKWoeTKKjSG5
+	 8SUoqagidRwlMPsyb9cIuGbGeIStB6HQArNUOU94kYLoHM0RZPFb53G7eX674Zh7e5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585719;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=z6KPLf9PAbUeUiAF0++TOeThiPgi1I24ZgAg8wC3JaQ=;
-	b=V0M9ZRNoXjd/22VjYhqBW43PF6bOgitBXVlHdd7RLg1pQug4MYOu9cO6zsCx930VGbUC
-	 Q14LatIIGbxdNpA+jhQuuGiZ5+EVVzmdE/4O2E0LBHAmy3EM00wsEUOalC3OvnIHAoGiV
-	 CpGb/ZetkKeBC83xEXbhlYJLEltf1MHtTjEG+isrk+I7usvn/aWXJKa5jWAKgR5fD3GC4
-	 3xAX7F6S9NClOTx+kZ7JG6e5ey6P7Q0gSiWFboRW1gf8PMB0So5fFVEKMX8wZBMGeEkT+
-	 KYiZ8pP19aAtv5LIcZK9qvTkPmORmqs6NzYGdB3PBLr2G3oqGIFEnVJy8QIXtb8v+Rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587225;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1ZfC9PMtvhZj/uiP7K+WVZfrhUM/CfzC3Mu2n8XAVno=;
+	b=ItzO0GOBy+0gqWzD/2u15GbY/N6zKBVbYdSTZqA0YdRpdS/k/IvdlmW+Niqfec3oYioC
+	 vf4Gqsa3KoEUgw7uN0H+KjTNT4mlcv27/wFjswM8my6gJlRm1RGpou12oYYOQkr4sSH3F
+	 +LVYdbSMmDSfDe81ZPY2GzbGIbuQW7ABxMY3nHw+FUZLbjpvLETKwHHyhRBeo/PqzPJVd
+	 BkRz8PWKyD/1EroFgRK4r0ywBe+Dt8jVVazr51SV2kfJpAdCAlIuF3WfpbeROK90qJNXj
+	 0w2WJPiixHBszxT9LZEbMFXl7HLPTH2Wy3ms03UdreNcvFGhUC7i2K4wToiq9zsLJdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i0mlyFjk;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vTRKRZsO;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572E3606A32F
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 09:21:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 572E3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66198606A32E
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 09:47:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66198606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i0mlyFjk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vTRKRZsO
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so272604f8f.1
+        for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 01:47:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797585718; x=1829121718;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=z6KPLf9PAbUeUiAF0++TOeThiPgi1I24ZgAg8wC3JaQ=;
-  b=i0mlyFjk8YIf5ht6CZ5He8xrWvAeP/eTuB5Y/wM/cXg5rRAE0UZ2aQGo
-   qv4EZHVZTj8yF0O42ppm/ADnXMG+w2iiKtp9vkBFL220onu4dyrqACrzO
-   VwAR78SUNc1MK2M8HjlFSrNT2J6bs0VRQNLJJj3Jcb16tor/eP6FqCHvy
-   z9Z6mq0lRXxvCk3FGp69dwfb9Y1SYcXFs72jb438TMHYBQpZqZtTLmQPu
-   DKHJ9rQgptQtSoxUYyBeErTSe3OJ4X+oKWufKHSoX3nLfxC3yCaRvKvGB
-   BAYh2kJMU2s0a1r7G5Qy0YVZu0FYZa51aWTpn/4wAWTMoVr9ndO3FwpFy
-   g==;
-X-CSE-ConnectionGUID: /1IovXjjRlKVM6E2gSpMRQ==
-X-CSE-MsgGUID: N7ZngfUGQWmGk/3ahGEyTA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6756025"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6756025"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 01:21:57 -0800
-X-CSE-ConnectionGUID: aDkrs9owSA2Rlxvh4vmgsg==
-X-CSE-MsgGUID: GuxinkmKQT6a12zpURtqVA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17876308"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 18 Dec 2026 01:21:55 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeU9w-000000004Wr-2zXb;
-	Fri, 18 Dec 2026 09:21:52 +0000
-Date: Fri, 18 Dec 2026 10:21:05 +0100
-From: kernel test robot <lkp@intel.com>
-To: Fengnan Chang <changfengnan@bytedance.com>, Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>
-Cc: oe-kbuild-all@lists.linux.dev, Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>, Christoph Hellwig <hch@lst.de>,
-	linux-raid@vger.kernel.org, linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] md: add polled clone and suspend deferral
- infrastructure
-Message-ID: <20261218101207.BKR4VuY2-lkp@intel.com>
-References: <20261217065839.3994629-3-changfengnan@bytedance.com>
+        d=gmail.com; s=20260707; t=1797587224; x=1798192024; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1ZfC9PMtvhZj/uiP7K+WVZfrhUM/CfzC3Mu2n8XAVno=;
+        b=vTRKRZsOBuB0BMVo7CCFB0zq98KBDgIu48RV0nmGoXD0n3vbKlWE9Rx+6F7aFlBBaN
+         zg0Wmj4Owy+I3WlZoT9bhsxGTZkpEMVoyprPk7OsuRQMoS6EHBX2H+5P2SshvfKve7X4
+         nt2KM4n8alp7X8yfAODF+Js8ybLvf8XAVoGxREXgzN28XPy4w+qHh6fzE+E4H60pr2Cc
+         n+iQ5TJ8VlE5ZpHjJjtvgPwX8GHvw7mVVdHEMUzJgfdwfYleLeXuXEHER+LPtgzuMNvs
+         oMEp7y3Xox0wS5hEZpZTlxpSD7pQr6fAaRbKWrZLmhSHFOyXeAojMVM0P+uMURIPtto4
+         RiUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797587224; x=1798192024;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1ZfC9PMtvhZj/uiP7K+WVZfrhUM/CfzC3Mu2n8XAVno=;
+        b=IhlPC/NbZ5Af1P/62hdbms6i2wwo79N1Wh0Bq3k82gd6H5NGszZqYPND2AYTy8q3yl
+         xo2hrAnP/PjrRd63LyKnp85StVbUR3hv1POCUDEsoUGEFGo8H2CTd+aWhJm8X7Lmi76n
+         fUVuUsH1s6WehRFlp2NkbQp2FZdkLjW5Y2ElDBTLYgEhS5p47PsO+OeEPQrDRiKDD/m2
+         1hv5Ni0hsznWqsemnQA6dV7QfKJa94j2EghC528DNhjxiEZC2XRKKoxWyJXBpgBeDoVv
+         ZeK/gOKRVfBxHhSh9f1tBLPBkds6iu6OlYBArZL3gXtG9QoHdg2yOw+598WhW9030LsU
+         gG9g==
+X-Forwarded-Encrypted: i=1; AL+hErGpDHAoVnPKPS5nz943PuOE3vcvAW4cW68DQJ8J4Yn+YPUxUm67//uRmGyRTZDI+RWtcBre8a0UNAFl7mqF@lists.linux.dev
+X-Gm-Message-State: AB4q+uG5FM8OWLC0AYZw+EjjFJSAyva/hvRycdyt1+a37PtaELdSB0Xh
+	Qj5QByPASmP/Xs6fZI7HVyP83Hb5xIADokM3mlw4LDHf41PGxPGC9luI
+X-Gm-Gg: AZFdTZcu9UaIHv9LM6TBNHPp6MK1IjmrjzSIHJKbsRY0zRozutqG84YyLede+6XAbcV
+	dMD4YYvPqlcoQgGEf9C8UKKGAD+2oQjo3v3+8grU97bZ8SJxbirwtGxEOe5BvVULloXlq16qiK1
+	M47y5uuyTCsx1Z6Ph+x0dQF4xCxPLbB4pKHx4yDJbenZ9Ho9bQWHXVodBVzCp1WnOsooBxGnkby
+	//53xLAQaJp9M3q7/PI9lvTHf60Cjai313/u8+RFPePwRr3PHLAUF1+b/LVo1yJpB2Ng+ndSeJw
+	9r7JpdjMes7J5yrroJSVt6FCK0z99dIjzajnvp55n9zi77MCJW8n21tsmwYBzNCJHeBQeSgiFHC
+	TDLIGtHITpH6BG3sIVCP+ow5U9QKoUzS4aEPc2YU6vkiryqVu1aUZyeMVb9HpJB+1lEitxjnunZ
+	+wh4SLfe6ag5CsLhjrz+azxLpQU4vfxwv2vdDE2kMHAzqaHSZdiz/fX4p7sdexVFBvNPAJFLVW/
+	MJ9oZ08/cyphJabt2Ys0XAzJ+UMhEYQXiLSm98zV5IdAgq5HfT7jUqPHROoJyVZzbvWjNd23PbR
+	veq+lZ9I1AyMEek6TDWRYSIf35qhfLWndy2d5EkB3lt3x6dIaXawiXH6q0u8Z+KCMOaPsWSHHI4
+	19X2XWtiuDxc=
+X-Received: by 2002:a05:6000:2582:b0:4b7:6dcb:e909 with SMTP id ffacd0b85a97d-4ec1d0dd6bbmr7962922f8f.8.1797587223589;
+        Fri, 18 Dec 2026 01:47:03 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb41f07ccdsm13754491f8f.3.2026.12.18.01.47.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 01:47:03 -0800 (PST)
+Date: Fri, 18 Dec 2026 09:46:57 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: kernel test robot <lkp@intel.com>
+Cc: "Theodore Ts'o" <tytso@mit.edu>, oe-kbuild-all@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: Re: fs/ext4/namei-test.c:1796:1: warning: the frame size of 1344
+ bytes is larger than 1280 bytes
+Message-ID: <20261218094657.15a6a86f@pumpkin>
+In-Reply-To: <20261218154953.H56q2FIE-lkp@intel.com>
+References: <20261218154953.H56q2FIE-lkp@intel.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -86,125 +100,258 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217065839.3994629-3-changfengnan@bytedance.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Fengnan,
+On Fri, 18 Dec 2026 15:56:55 +0800
+kernel test robot <lkp@intel.com> wrote:
 
-kernel test robot noticed the following build warnings:
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+> head:   93204efc930bd7e1d6c4ac323e77b7d1bd856023
+> commit: b82144c319f92784f3ac2ee8c989cf8e265c64c8 ext4: add KUnit tests for fs/ext4/namei.c
+> date:   3 weeks ago
+> config: arm-allyesconfig (https://download.01.org/0day-ci/archive/20261218/20261218154953.H56q2FIE-lkp@intel.com/config)
+> compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
+> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218154953.H56q2FIE-lkp@intel.com/reproduce)
+> 
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Fixes: b82144c319f9 ("ext4: add KUnit tests for fs/ext4/namei.c")
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261218154953.H56q2FIE-lkp@intel.com/
+> 
+> All warnings (new ones prefixed by >>):
+> 
+>    fs/ext4/namei-test.c: In function 'test_namei_dx_index_level_growth_and_fallback':
+> >> fs/ext4/namei-test.c:1796:1: warning: the frame size of 1344 bytes is larger than 1280 bytes [-Wframe-larger-than=]  
+>     1796 | }
+>          | ^
 
-[auto build test WARNING on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
+It is something to do with stack bloat added by the kxSAN options.
+A normal x86-64 has a frame of 576 bytes, allmodconfig 1576.
+Marking all the functions noinline makes no difference so it must be
+somewhere in the function itself.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Fengnan-Chang/block-fall-back-to-IRQ-queue-when-poll-tag-allocation-would-sleep/20261217-065837
-base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-patch link:    https://lore.kernel.org/r/20261217065839.3994629-3-changfengnan%40bytedance.com
-patch subject: [PATCH v2 2/3] md: add polled clone and suspend deferral infrastructure
-config: sparc-randconfig-r2309-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218101207.BKR4VuY2-lkp@intel.com/config)
-compiler: sparc64-linux-gcc (GCC) 14.4.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218101207.BKR4VuY2-lkp@intel.com/reproduce)
+David
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218101207.BKR4VuY2-lkp@intel.com/
+> 
+> 
+> vim +1796 fs/ext4/namei-test.c
+> 
+>   1583	
+>   1584	/*
+>   1585	 * Test 10: HTree index level growth (splitting full dx_root into a 2-level
+>   1586	 * tree with indirect_levels == 1), max htree level -ENOSPC enforcement, and
+>   1587	 * corrupted dx_root fallback in __ext4_find_entry and __ext4_add_entry.
+>   1588	 */
+>   1589	static void test_namei_dx_index_level_growth_and_fallback(struct kunit *test)
+>   1590	{
+>   1591		struct namei_test_ctx *ctx = test->priv;
+>   1592		struct inode *root_dir = get_mock_inode(ctx, TEST_ROOT_INO);
+>   1593		struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
+>   1594		struct inode *file1 = get_mock_inode(ctx, TEST_FILE1_INO);
+>   1595		struct dentry parent_dentry, child_dentry;
+>   1596		struct buffer_head *bh0, *bh1, *found_bh;
+>   1597		struct dx_root *root;
+>   1598		struct ext4_dir_entry_2 *de = NULL;
+>   1599		unsigned int root_limit;
+>   1600		int i, err;
+>   1601	
+>   1602		ctx->es.s_feature_ro_compat |=
+>   1603			cpu_to_le32(EXT4_FEATURE_RO_COMPAT_METADATA_CSUM);
+>   1604	
+>   1605		KUNIT_ASSERT_EQ(test, ext4_init_new_dir(NULL, root_dir, dir), 0);
+>   1606		init_mock_dentry(&parent_dentry, NULL, "dir", dir, &ctx->sb);
+>   1607	
+>   1608		/* Set up a 1-level HTree where root->entries is completely full */
+>   1609		ext4_set_inode_flag(dir, EXT4_INODE_INDEX);
+>   1610		dir->i_size = 2 * TEST_BLK_SIZE;
+>   1611		bh0 = map_and_get_dir_bh(ctx, dir, 0);
+>   1612		bh1 = map_and_get_dir_bh(ctx, dir, 1);
+>   1613		KUNIT_ASSERT_NOT_NULL(test, bh0);
+>   1614		KUNIT_ASSERT_NOT_NULL(test, bh1);
+>   1615	
+>   1616		setup_valid_dx_root(dir, bh0);
+>   1617		root = (struct dx_root *)bh0->b_data;
+>   1618		root_limit = dx_root_limit(dir, sizeof(struct dx_root_info));
+>   1619		dx_set_limit(root->entries, root_limit);
+>   1620		dx_set_count(root->entries, root_limit);
+>   1621		/* Point every index entry at leaf block 1 in ascending hash order */
+>   1622		for (i = 0; i < root_limit; i++) {
+>   1623			if (i > 0)
+>   1624				dx_set_hash(root->entries + i, (u32)i * 0x02000000U);
+>   1625			dx_set_block(root->entries + i, 1);
+>   1626		}
+>   1627		ext4_dx_csum_set_test(dir, (struct ext4_dir_entry *)bh0->b_data);
+>   1628	
+>   1629		/* Fill leaf block 1 completely so adding one more entry splits it */
+>   1630		KUNIT_ASSERT_EQ(test,
+>   1631			ext4_init_dirblock(NULL, dir, bh1, TEST_ROOT_INO, NULL, 0), 0);
+>   1632		for (i = 0; i < 60; i++) {
+>   1633			char name[16];
+>   1634			struct qstr q;
+>   1635			struct ext4_filename fname;
+>   1636	
+>   1637			snprintf(name, sizeof(name), "leaf_%05d", i);
+>   1638			q.name = (const unsigned char *)name;
+>   1639			q.len = strlen(name);
+>   1640			KUNIT_ASSERT_EQ(test,
+>   1641				ext4_fname_setup_filename(dir, &q, 0, &fname), 0);
+>   1642			err = ext4_find_dest_de(dir, bh1, bh1->b_data,
+>   1643						TEST_BLK_SIZE -
+>   1644						sizeof(struct ext4_dir_entry_tail),
+>   1645						&fname, &de);
+>   1646			if (err == 0)
+>   1647				ext4_insert_dentry(dir, file1, de, TEST_BLK_SIZE,
+>   1648						   &fname);
+>   1649			ext4_fname_free_filename(&fname);
+>   1650			if (err == -ENOSPC)
+>   1651				break;
+>   1652		}
+>   1653		KUNIT_ASSERT_EQ(test, ext4_handle_dirty_dirblock(NULL, dir, bh1), 0);
+>   1654	
+>   1655		/*
+>   1656		 * Adding "trigger_split_entry" finds leaf block 1 full and root index
+>   1657		 * full (count == limit), triggering the add_level branch in
+>   1658		 * ext4_dx_add_entry (indirect_levels: 0 -> 1).
+>   1659		 */
+>   1660		init_mock_dentry(&child_dentry, &parent_dentry, "trigger_split_entry",
+>   1661				 file1, &ctx->sb);
+>   1662		err = ext4_add_entry_test(NULL, &child_dentry, file1);
+>   1663		KUNIT_ASSERT_EQ(test, err, 0);
+>   1664		KUNIT_EXPECT_EQ(test, root->info.indirect_levels, 1);
+>   1665		KUNIT_EXPECT_EQ(test, dx_get_count(root->entries), 1U);
+>   1666	
+>   1667		/* Verify the newly inserted entry can be found in the 2-level tree */
+>   1668		found_bh = ext4_find_entry_test(dir, &child_dentry.d_name, &de, NULL);
+>   1669		KUNIT_ASSERT_FALSE(test, IS_ERR_OR_NULL(found_bh));
+>   1670		brelse(found_bh);
+>   1671	
+>   1672		/*
+>   1673		 * Test interior dx_node split (!add_level in ext4_dx_add_entry) and
+>   1674		 * max htree level (-ENOSPC when levels == ext4_dir_htree_level(sb)):
+>   1675		 * Block 2 is the new interior dx_node created by the root split above.
+>   1676		 * Point all node_limit entries in block 2 to leaf block 1 and refill
+>   1677		 * leaf block 1 so the next insertion splits the interior dx_node.
+>   1678		 */
+>   1679		{
+>   1680			struct buffer_head *bh2 = map_and_get_dir_bh(ctx, dir, 2);
+>   1681			struct dx_node *node;
+>   1682			unsigned int node_limit = dx_node_limit(dir);
+>   1683	
+>   1684			KUNIT_ASSERT_NOT_NULL(test, bh2);
+>   1685			node = (struct dx_node *)bh2->b_data;
+>   1686			dx_set_limit(node->entries, node_limit);
+>   1687			dx_set_count(node->entries, node_limit);
+>   1688			for (i = 0; i < node_limit; i++) {
+>   1689				if (i > 0)
+>   1690					dx_set_hash(node->entries + i,
+>   1691						    (u32)i * 0x01000000U);
+>   1692				dx_set_block(node->entries + i, 1);
+>   1693			}
+>   1694			ext4_dx_csum_set_test(dir,
+>   1695					      (struct ext4_dir_entry *)bh2->b_data);
+>   1696	
+>   1697			/* Refill leaf block 1 to capacity */
+>   1698			for (i = 60; i < 120; i++) {
+>   1699				char name[16];
+>   1700				struct qstr q;
+>   1701				struct ext4_filename fname;
+>   1702	
+>   1703				snprintf(name, sizeof(name), "leaf_%05d", i);
+>   1704				q.name = (const unsigned char *)name;
+>   1705				q.len = strlen(name);
+>   1706				KUNIT_ASSERT_EQ(test,
+>   1707					ext4_fname_setup_filename(dir, &q, 0, &fname),
+>   1708					0);
+>   1709				err = ext4_find_dest_de(dir, bh1, bh1->b_data,
+>   1710							TEST_BLK_SIZE -
+>   1711							sizeof(struct ext4_dir_entry_tail),
+>   1712							&fname, &de);
+>   1713				if (err == 0)
+>   1714					ext4_insert_dentry(dir, file1, de,
+>   1715							   TEST_BLK_SIZE, &fname);
+>   1716				ext4_fname_free_filename(&fname);
+>   1717				if (err == -ENOSPC)
+>   1718					break;
+>   1719			}
+>   1720			KUNIT_ASSERT_EQ(test,
+>   1721					ext4_handle_dirty_dirblock(NULL, dir, bh1), 0);
+>   1722	
+>   1723			/*
+>   1724			 * First test max htree level check: if both root (level 0) and
+>   1725			 * interior node (level 1) are full when LARGEDIR is disabled
+>   1726			 * (max level 2), ext4_dx_add_entry returns -ENOSPC.
+>   1727			 */
+>   1728			dx_set_count(root->entries, root_limit);
+>   1729			for (i = 0; i < root_limit; i++) {
+>   1730				if (i > 0)
+>   1731					dx_set_hash(root->entries + i,
+>   1732						    (u32)i * 0x02000000U);
+>   1733				dx_set_block(root->entries + i, 2);
+>   1734			}
+>   1735			ext4_dx_csum_set_test(dir,
+>   1736					      (struct ext4_dir_entry *)bh0->b_data);
+>   1737			init_mock_dentry(&child_dentry, &parent_dentry,
+>   1738					 "max_level_enospc", file1, &ctx->sb);
+>   1739			KUNIT_EXPECT_EQ(test,
+>   1740					ext4_add_entry_test(NULL, &child_dentry, file1),
+>   1741					-ENOSPC);
+>   1742	
+>   1743			/*
+>   1744			 * Restore root count to 1 and insert again: now root has room
+>   1745			 * while interior node at block 2 is full, exercising the
+>   1746			 * !add_level interior node split in ext4_dx_add_entry.
+>   1747			 */
+>   1748			dx_set_count(root->entries, 1);
+>   1749			dx_set_block(root->entries + 0, 2);
+>   1750			ext4_dx_csum_set_test(dir,
+>   1751					      (struct ext4_dir_entry *)bh0->b_data);
+>   1752			init_mock_dentry(&child_dentry, &parent_dentry,
+>   1753					 "interior_node_split", file1, &ctx->sb);
+>   1754			KUNIT_ASSERT_EQ(test,
+>   1755					ext4_add_entry_test(NULL, &child_dentry, file1),
+>   1756					0);
+>   1757			KUNIT_EXPECT_EQ(test, root->info.indirect_levels, 1);
+>   1758			KUNIT_EXPECT_EQ(test, dx_get_count(root->entries), 2U);
+>   1759		}
+>   1760	
+>   1761		/*
+>   1762		 * Now test corrupted dx_root handling:
+>   1763		 * 1) With METADATA_CSUM enabled, __ext4_add_entry refuses to clear
+>   1764		 *    EXT4_INODE_INDEX and returns -EFSCORRUPTED.
+>   1765		 */
+>   1766		root->info.hash_version = 99;
+>   1767		ext4_dx_csum_set_test(dir, (struct ext4_dir_entry *)bh0->b_data);
+>   1768		init_mock_dentry(&child_dentry, &parent_dentry, "after_corrupt",
+>   1769				 file1, &ctx->sb);
+>   1770		KUNIT_EXPECT_EQ(test,
+>   1771				ext4_add_entry_test(NULL, &child_dentry, file1),
+>   1772				-EFSCORRUPTED);
+>   1773	
+>   1774		/*
+>   1775		 * 2) __ext4_find_entry falls back to linear block scan on
+>   1776		 *    ERR_BAD_DX_DIR and still finds "leaf_00000" in block 1!
+>   1777		 */
+>   1778		init_mock_dentry(&child_dentry, &parent_dentry, "leaf_00000",
+>   1779				 file1, &ctx->sb);
+>   1780		found_bh = ext4_find_entry_test(dir, &child_dentry.d_name, &de, NULL);
+>   1781		KUNIT_ASSERT_FALSE(test, IS_ERR_OR_NULL(found_bh));
+>   1782		KUNIT_EXPECT_EQ(test, le32_to_cpu(de->inode), TEST_FILE1_INO);
+>   1783		brelse(found_bh);
+>   1784	
+>   1785		/*
+>   1786		 * 3) Without METADATA_CSUM, __ext4_add_entry clears EXT4_INODE_INDEX
+>   1787		 *    on ERR_BAD_DX_DIR and falls back to linear append.
+>   1788		 */
+>   1789		ctx->es.s_feature_ro_compat &=
+>   1790			~cpu_to_le32(EXT4_FEATURE_RO_COMPAT_METADATA_CSUM);
+>   1791		init_mock_dentry(&child_dentry, &parent_dentry, "fallback_new_entry",
+>   1792				 file1, &ctx->sb);
+>   1793		KUNIT_EXPECT_EQ(test,
+>   1794				ext4_add_entry_test(NULL, &child_dentry, file1), 0);
+>   1795		KUNIT_EXPECT_FALSE(test, ext4_test_inode_flag(dir, EXT4_INODE_INDEX));
+> > 1796	}  
+>   1797	
+> 
 
-sparse warnings: (new ones prefixed by >>)
-   drivers/md/md.c:9716:25: sparse: sparse: cast from restricted blk_status_t
-   drivers/md/md.c:9716:25: sparse: sparse: cast from restricted blk_status_t
-   drivers/md/md.c:9716:25: sparse: sparse: cast to restricted blk_status_t
-   drivers/md/md.c: note: in included file (through arch/sparc/include/asm/cmpxchg.h, arch/sparc/include/asm/atomic_64.h, arch/sparc/include/asm/atomic.h, ...):
->> arch/sparc/include/asm/cmpxchg_64.h:95:36: sparse: sparse: cast truncates bits from constant value (ffffffff becomes ffff)
->> arch/sparc/include/asm/cmpxchg_64.h:95:36: sparse: sparse: cast truncates bits from constant value (ffffffff becomes ffff)
->> arch/sparc/include/asm/cmpxchg_64.h:161:55: sparse: sparse: cast truncates bits from constant value (fffffffd becomes fd)
->> arch/sparc/include/asm/cmpxchg_64.h:161:55: sparse: sparse: cast truncates bits from constant value (fffffffe becomes fe)
-
-vim +95 arch/sparc/include/asm/cmpxchg_64.h
-
-79d39e2bab60d18 Babu Moger    2017-05-24   89  
-ec7633de404e7ce Arnd Bergmann 2023-06-28   90  static __always_inline unsigned long
-068550631fbe0b7 Andrzej Hajda 2023-01-18   91  __arch_xchg(unsigned long x, __volatile__ void * ptr, int size)
-d550bbd40c0e10a David Howells 2012-03-28   92  {
-d550bbd40c0e10a David Howells 2012-03-28   93  	switch (size) {
-79d39e2bab60d18 Babu Moger    2017-05-24   94  	case 2:
-79d39e2bab60d18 Babu Moger    2017-05-24  @95  		return xchg16(ptr, x);
-d550bbd40c0e10a David Howells 2012-03-28   96  	case 4:
-d550bbd40c0e10a David Howells 2012-03-28   97  		return xchg32(ptr, x);
-d550bbd40c0e10a David Howells 2012-03-28   98  	case 8:
-d550bbd40c0e10a David Howells 2012-03-28   99  		return xchg64(ptr, x);
-d550bbd40c0e10a David Howells 2012-03-28  100  	}
-d550bbd40c0e10a David Howells 2012-03-28  101  	__xchg_called_with_bad_pointer();
-d550bbd40c0e10a David Howells 2012-03-28  102  	return x;
-d550bbd40c0e10a David Howells 2012-03-28  103  }
-d550bbd40c0e10a David Howells 2012-03-28  104  
-d550bbd40c0e10a David Howells 2012-03-28  105  /*
-d550bbd40c0e10a David Howells 2012-03-28  106   * Atomic compare and exchange.  Compare OLD with MEM, if identical,
-d550bbd40c0e10a David Howells 2012-03-28  107   * store NEW in MEM.  Return the initial value in MEM.  Success is
-d550bbd40c0e10a David Howells 2012-03-28  108   * indicated by comparing RETURN with OLD.
-d550bbd40c0e10a David Howells 2012-03-28  109   */
-d550bbd40c0e10a David Howells 2012-03-28  110  
-d550bbd40c0e10a David Howells 2012-03-28  111  #include <asm-generic/cmpxchg-local.h>
-d550bbd40c0e10a David Howells 2012-03-28  112  
-d550bbd40c0e10a David Howells 2012-03-28  113  
-d550bbd40c0e10a David Howells 2012-03-28  114  static inline unsigned long
-d550bbd40c0e10a David Howells 2012-03-28  115  __cmpxchg_u64(volatile long *m, unsigned long old, unsigned long new)
-d550bbd40c0e10a David Howells 2012-03-28  116  {
-d550bbd40c0e10a David Howells 2012-03-28  117  	__asm__ __volatile__("casx [%2], %3, %0"
-d550bbd40c0e10a David Howells 2012-03-28  118  			     : "=&r" (new)
-d550bbd40c0e10a David Howells 2012-03-28  119  			     : "0" (new), "r" (m), "r" (old)
-d550bbd40c0e10a David Howells 2012-03-28  120  			     : "memory");
-d550bbd40c0e10a David Howells 2012-03-28  121  
-d550bbd40c0e10a David Howells 2012-03-28  122  	return new;
-d550bbd40c0e10a David Howells 2012-03-28  123  }
-d550bbd40c0e10a David Howells 2012-03-28  124  
-a12ee2349312d71 Babu Moger    2017-05-24  125  /*
-a12ee2349312d71 Babu Moger    2017-05-24  126   * Use 4 byte cas instruction to achieve 1 byte cmpxchg. Main logic
-a12ee2349312d71 Babu Moger    2017-05-24  127   * here is to get the bit shift of the byte we are interested in.
-a12ee2349312d71 Babu Moger    2017-05-24  128   * The XOR is handy for reversing the bits for big-endian byte order
-a12ee2349312d71 Babu Moger    2017-05-24  129   */
-a12ee2349312d71 Babu Moger    2017-05-24  130  static inline unsigned long
-a12ee2349312d71 Babu Moger    2017-05-24  131  __cmpxchg_u8(volatile unsigned char *m, unsigned char old, unsigned char new)
-a12ee2349312d71 Babu Moger    2017-05-24  132  {
-a12ee2349312d71 Babu Moger    2017-05-24  133  	unsigned long maddr = (unsigned long)m;
-a12ee2349312d71 Babu Moger    2017-05-24  134  	int bit_shift = (((unsigned long)m & 3) ^ 3) << 3;
-a12ee2349312d71 Babu Moger    2017-05-24  135  	unsigned int mask = 0xff << bit_shift;
-a12ee2349312d71 Babu Moger    2017-05-24  136  	unsigned int *ptr = (unsigned int *) (maddr & ~3);
-a12ee2349312d71 Babu Moger    2017-05-24  137  	unsigned int old32, new32, load;
-a12ee2349312d71 Babu Moger    2017-05-24  138  	unsigned int load32 = *ptr;
-a12ee2349312d71 Babu Moger    2017-05-24  139  
-a12ee2349312d71 Babu Moger    2017-05-24  140  	do {
-a12ee2349312d71 Babu Moger    2017-05-24  141  		new32 = (load32 & ~mask) | (new << bit_shift);
-a12ee2349312d71 Babu Moger    2017-05-24  142  		old32 = (load32 & ~mask) | (old << bit_shift);
-a12ee2349312d71 Babu Moger    2017-05-24  143  		load32 = __cmpxchg_u32(ptr, old32, new32);
-a12ee2349312d71 Babu Moger    2017-05-24  144  		if (load32 == old32)
-a12ee2349312d71 Babu Moger    2017-05-24  145  			return old;
-a12ee2349312d71 Babu Moger    2017-05-24  146  		load = (load32 & mask) >> bit_shift;
-a12ee2349312d71 Babu Moger    2017-05-24  147  	} while (load == old);
-a12ee2349312d71 Babu Moger    2017-05-24  148  
-a12ee2349312d71 Babu Moger    2017-05-24  149  	return load;
-a12ee2349312d71 Babu Moger    2017-05-24  150  }
-a12ee2349312d71 Babu Moger    2017-05-24  151  
-d550bbd40c0e10a David Howells 2012-03-28  152  /* This function doesn't exist, so you'll get a linker error
-d550bbd40c0e10a David Howells 2012-03-28  153     if something tries to do an invalid cmpxchg().  */
-f05a68653e56ca2 Sam Ravnborg  2014-05-16  154  void __cmpxchg_called_with_bad_pointer(void);
-d550bbd40c0e10a David Howells 2012-03-28  155  
-d550bbd40c0e10a David Howells 2012-03-28  156  static inline unsigned long
-d550bbd40c0e10a David Howells 2012-03-28  157  __cmpxchg(volatile void *ptr, unsigned long old, unsigned long new, int size)
-d550bbd40c0e10a David Howells 2012-03-28  158  {
-d550bbd40c0e10a David Howells 2012-03-28  159  	switch (size) {
-a12ee2349312d71 Babu Moger    2017-05-24  160  		case 1:
-a12ee2349312d71 Babu Moger    2017-05-24 @161  			return __cmpxchg_u8(ptr, old, new);
-d550bbd40c0e10a David Howells 2012-03-28  162  		case 4:
-d550bbd40c0e10a David Howells 2012-03-28  163  			return __cmpxchg_u32(ptr, old, new);
-d550bbd40c0e10a David Howells 2012-03-28  164  		case 8:
-d550bbd40c0e10a David Howells 2012-03-28  165  			return __cmpxchg_u64(ptr, old, new);
-d550bbd40c0e10a David Howells 2012-03-28  166  	}
-d550bbd40c0e10a David Howells 2012-03-28  167  	__cmpxchg_called_with_bad_pointer();
-d550bbd40c0e10a David Howells 2012-03-28  168  	return old;
-d550bbd40c0e10a David Howells 2012-03-28  169  }
-d550bbd40c0e10a David Howells 2012-03-28  170  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
