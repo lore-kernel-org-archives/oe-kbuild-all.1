@@ -1,77 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797568899;
-	b=G+LgUt5XfF/tyH0G6LCTsjavu9SkukjFVC0UBzLE+7o/09XmZ9MSOuRi6FYwJsiwvlW/
-	 iKOhPm/erXOo0WozBPBsMKFdNS+dZiwZ4LLPg0ZyhyXbezGxlKATwdnsIRrLbqRN1uKV/
-	 QxrXDee1NyNNDmTrY/mOL1rx2wZnSIBMiy0dCI0ntMxdyGCijSk41IYkXVQ+92O0Re0zU
-	 OcEp3SWHHjZEyA7v6UXnBmgmcv3cLTZ9wSbPBGYfsoAXD9DcqBmHbar+21OTjQUkWXayd
-	 ztOB6/dr5Wiyte27SCFPFqWyBHqibzc//AJAkBN9WR+NFJwowC55Tlgk3uJDhY1QPDA==
+	t=1797570760;
+	b=KJ6XTbZEHoiCol2Z7vFdP4E9BHLoNJ3sP8yt+jys6i30SHRozr3yhLQ2B1pEoCAXlMPo
+	 PhlLoE0jalHnCOJrDEn/pBDNZM8gsL+IhXRtj23i0MZgvGYy6Q4eRZeX/wjR8/E+4ESwX
+	 G3ea9Wrvm04QAcUEaWNmoad6pPGK7QRpP80XWgytlxrv6TdKAQiAqjUZ6sWkEyteDavV7
+	 pLH/2a+iHlmGAzH82KKr8Xj9+nMYJfu1Grlb428j6lYHuoeLlzVGtmT4gSNYFUG8p1EXP
+	 nFszXEliS3Zc6je+stLZW4T9jerKm5hUpvxELjRypoJ0olQqv/Fn0Gzm0Egfzr7ORbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797568899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797570760;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=JFgtovSYcQjmPRgFX/AlK37h30WhqqjTLkXXCjzWiLg=;
-	b=gVHDNRh3Gm2p5CCte7NjEAM9nHKuaY7P5mU+HHHTFhketDo+cdkCq6x9NfVn+QISjiWE
-	 tWtaI1IvQ7LgcmB4JPMaeHeiAyvxvfYv/8ivLxAKsU7eYdb6fUB6YrZZ0vNvvFgLjCl23
-	 C3W9Qg8Hc7MCRCk9zqf0899dbbES5HtMzexD0f8tuVaafNxsW3uGqURSrCOoc8rlyCHva
-	 sX5XFj1COqftbo/r/2lhT+sL44wao6ThWjh3/EVhaBlb3heQDKX+xd4nzAzdesq47/VV4
-	 MMUp6cRzLonF3FHmJCMdcFD9zR+NYtOYsieGDcOETtWjIskXroycZ7t7wSfBtdIBQMg==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=iivY41ck9MsQhyJzXRi0qn7+RH6A/esKu0FjfthwGbU=;
+	b=x+yph/jIs2ffJBlshxRyaWhQ7dhY2QekaG09madCxFddlqFqek2mTaPCkidpzwsMcIWN
+	 X5l7GeLhTZZsfcZKmtBI0kRTAVS4JnzbN7/H42pfruT0by2HHvbabKGIrh4/2e6xylV8p
+	 qiDjihD5P+myJzrE/c40jc9aGrQWjkkkGndmNamzr3iCBr9bqtoyxvpm/uJwTL4zTsh18
+	 1v36CVnhnCgDP0bY8SwzpLiS7kHN9I5ANgVS6eu2MuyMha7w3M8BHVI4+7LqLK2aIufB3
+	 FbZXbv9G4DZQf4P4fb+7tH8LndPRwxFksUrExQsatSxTvkJv4utUG3PB9ReMz+NwlLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VxsZzlbJ;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WrA6IeXK;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA39606A32D
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 04:41:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEA39606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4000606A32C
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 05:12:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4000606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VxsZzlbJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WrA6IeXK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797568899; x=1829104899;
-  h=date:from:to:cc:subject:message-id;
-  bh=JFgtovSYcQjmPRgFX/AlK37h30WhqqjTLkXXCjzWiLg=;
-  b=VxsZzlbJIP4JrqszVwQvpul0Ct3PsQfKei2gaHyhFDI+DRKbgsDkB1yZ
-   F54FXpVwH1eTo/knxkyV8RYQldar2UZgNW8XCfvL5GZnITkte1PS03vla
-   1IsE6VS+rchNzs62eKWPZhDuXhMIC88MVq1r9C/TKT4i8QsPAbOHrwqXs
-   iM0ySEPtqZSK/ZNcfKVPozJwucKhBsxaYM741NgGeXsJMzz8+sihWbtqt
-   5xzlnKmcja0IoK4rbTc486VLW6SrTTiFxf1ilnOIvuTC3HDRWhEg5WCsU
-   rkNwSBse0s+Gpq3+cWvYPLV23azQnC/NU8ElSX/y6CEDQdJubN1DuSek1
+  t=1797570758; x=1829106758;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=iivY41ck9MsQhyJzXRi0qn7+RH6A/esKu0FjfthwGbU=;
+  b=WrA6IeXK3yBnFOcF7K7w3x2JoLWPSWPHaWOw8EfUevK9NOVSoWCwwDaI
+   N6dAMnwhAdl9T7GHCbZU2nNfBV5+CyynKqFxuM2vnVomSGxkPALaTzAZ+
+   2yxRREGuYs85ACryH7fxjfZ0F4bfhu21uYPjSJlKtlcn+nXkuRowAiXkY
+   zpi9UK6qCY+1kzIWxTx9V97kDRtu7ybsTL/TSycTnMC7QYxQVZnDUW2ig
+   Avue0m/JaY20Nf9kWfFoQA5u1k+rJwdbNnWGMXVXgyIHHqIBXipQtvahe
+   8DE4BhQMDR8azXhUH6/XPC/dr1rDCcO3Yrf+zG+gN6+jd+s2Mc1ui+6A/
    Q==;
-X-CSE-ConnectionGUID: Ul2FSlTzRMC4rn9hYDfvzg==
-X-CSE-MsgGUID: sV/VvDNVQyiMlEN+Neqs2Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6580135"
+X-CSE-ConnectionGUID: 3wWPIlumT+SQnuMyCgzosg==
+X-CSE-MsgGUID: 5gYczPNlS8KnpniFVK7qwA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6852970"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6580135"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 20:41:38 -0800
-X-CSE-ConnectionGUID: 5eT3sQdqQ4u8tNq5Rr5E8w==
-X-CSE-MsgGUID: vIdq7aNXS3qprOLGjNEWgg==
+   d="scan'208";a="6852970"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 21:12:38 -0800
+X-CSE-ConnectionGUID: F2s0si0BQpeTfg9Mp/qiPw==
+X-CSE-MsgGUID: 1cB37ZVpRgysQpPGqItQYQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="9416238"
+   d="scan'208";a="18660518"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 17 Dec 2026 20:41:36 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 17 Dec 2026 21:12:37 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xePmf-000000004Qr-1Zbj;
-	Fri, 18 Dec 2026 04:41:33 +0000
-Date: Fri, 18 Dec 2026 05:41:23 +0100
+	id 1xeQGf-000000004RN-3wTw;
+	Fri, 18 Dec 2026 05:12:33 +0000
+Date: Fri, 18 Dec 2026 06:12:10 +0100
 From: kernel test robot <lkp@intel.com>
-To: Alexei Starovoitov <ast@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [linux-next:master 14401/22923] WARNING: modpost: vmlinux:
- section mismatch in reference: strncmp.part.0.constprop+0x2c (section:
- .text.unlikely) -> initcall_level_names (section: .init.data)
-Message-ID: <20261218054010.aVAT4cIP-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>,
+	gregkh@linuxfoundation.org
+Cc: oe-kbuild-all@lists.linux.dev, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, prostitisgabriel@gmail.com,
+	Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
+Subject: Re: [PATCH] usb: gadget: f_fs: defer mm teardown during AIO
+ completion
+Message-ID: <20261218060851.SEHCN9F0-lkp@intel.com>
+References: <20261217084715.2146163-1-jeff.pampackal@oss.qualcomm.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,22 +84,82 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217084715.2146163-1-jeff.pampackal@oss.qualcomm.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   4ec6bc80cce1534fe02ad10f031a47952b7affa7
-commit: cd0a0f04b3ba018d619ed12ad2edf653675dabf1 [14401/22923] bpf: Keep the state of may_goto per invocation
-config: sh-randconfig-2004-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218054010.aVAT4cIP-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 10.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218054010.aVAT4cIP-lkp@intel.com/reproduce)
+Hi Jeff,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on usb/usb-testing]
+[also build test ERROR on usb/usb-next usb/usb-linus westeri-thunderbolt/next linus/master v7.4-rc7 next-20261217]
+[cannot apply to peter-chen-usb/for-usb-next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Jeff-Thomas-Pampackal/usb-gadget-f_fs-defer-mm-teardown-during-AIO-completion/20261217-141715
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git usb-testing
+patch link:    https://lore.kernel.org/r/20261217084715.2146163-1-jeff.pampackal%40oss.qualcomm.com
+patch subject: [PATCH] usb: gadget: f_fs: defer mm teardown during AIO completion
+config: riscv-randconfig-2002-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218060851.SEHCN9F0-lkp@intel.com/config)
+compiler: riscv32-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218060851.SEHCN9F0-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218054010.aVAT4cIP-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218060851.SEHCN9F0-lkp@intel.com/
 
-All warnings (new ones prefixed by >>, old ones prefixed by <<):
+All errors (new ones prefixed by >>):
 
->> WARNING: modpost: vmlinux: section mismatch in reference: strncmp.part.0.constprop+0x2c (section: .text.unlikely) -> initcall_level_names (section: .init.data)
+   drivers/usb/gadget/function/f_fs.c: In function 'ffs_user_copy_worker':
+>> drivers/usb/gadget/function/f_fs.c:885:25: error: implicit declaration of function 'mmput_async'; did you mean 'input_sync'? [-Werror=implicit-function-declaration]
+     885 |                         mmput_async(io_data->mm);
+         |                         ^~~~~~~~~~~
+         |                         input_sync
+   cc1: some warnings being treated as errors
+
+
+vim +885 drivers/usb/gadget/function/f_fs.c
+
+   872	
+   873	static void ffs_user_copy_worker(struct work_struct *work)
+   874	{
+   875		struct ffs_io_data *io_data = container_of(work, struct ffs_io_data,
+   876							   work);
+   877		int ret = io_data->status;
+   878		bool kiocb_has_eventfd = io_data->kiocb->ki_flags & IOCB_EVENTFD;
+   879	
+   880		if (io_data->read && ret > 0) {
+   881			if (mmget_not_zero(io_data->mm)) {
+   882				kthread_use_mm(io_data->mm);
+   883				ret = ffs_copy_to_iter(io_data->buf, ret, &io_data->data);
+   884				kthread_unuse_mm(io_data->mm);
+ > 885				mmput_async(io_data->mm);
+   886			} else {
+   887				ret = -EFAULT;
+   888			}
+   889		}
+   890		mmdrop(io_data->mm);
+   891	
+   892		/* Make sure kiocb_set_cancel_fn() was already called. */
+   893		smp_cond_load_acquire(&io_data->aio_active, VAL == true);
+   894		io_data->kiocb->ki_complete(io_data->kiocb, ret);
+   895	
+   896		if (io_data->ffs->ffs_eventfd && !kiocb_has_eventfd)
+   897			eventfd_signal(io_data->ffs->ffs_eventfd);
+   898	
+   899		usb_ep_free_request(io_data->ep, io_data->req);
+   900	
+   901		if (io_data->read)
+   902			kfree(io_data->to_free);
+   903		ffs_free_buffer(io_data);
+   904		kfree(io_data);
+   905	}
+   906	
 
 -- 
 0-DAY CI Kernel Test Service
