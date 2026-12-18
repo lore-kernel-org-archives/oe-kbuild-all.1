@@ -1,81 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598204;
-	b=tTNnnhLl9e5kRCL/KufvoWtDITTl+/Nii44+pUUo0RgUUDC3mKVKWbgdcWE+4Pi36VRv
-	 tBMC1zI2hg8fbjSLm9+Mo6mCEjOs+mgOpKNo/zQkjMzP4jOWjmn7SxB4B5hQxzM0cGXu1
-	 rMvZjlJVegualbmhlv+t7P4LOFNGx1ciWqyqVnqGyLlchfcrqYSSsfoS8SgE26PmYnBon
-	 jykvyQ/A1cgFDVj+96cZaAkysS4TX6W4DOBcV+G0v516umyT0H6IlRcyQUdIbWFYgq/OG
-	 q/f9FwedSuqL5dWngkFqhtDbheg5FI5gX7egKrS7y3Wmb14fgS4v/B8uvrPdAWegBMQ==
+	t=1797601328;
+	b=LzB/7dnYRv1y43mZal7zah+b8O8cVB5QdLL59MUSnfPD8YQhH0mcRU4cbkjjMoXkH5y9
+	 lkdpj3xvQYJy6T+v1XvzRWEJhCAasg4EXdfseM9nehNPXGQ2vdgykJT/laIjIP/MAtf4S
+	 +SZVOLaI0wF9zlkg51zJKWS+p+AbrpXO8fN0/7Er8ym1I7ll/lch8wJr+bhKymQiz9aww
+	 PhtaAYaIqxoEInMCVi0S+7W7KnGF0XJlHyIVsUXYkylxTkr4papxN46AJZ1vrPHaxKJmP
+	 ZZM/lB8BhrgGfksk1zJk/ZYzmkZk0yyeJOWb2x4bY84RIoUt/x77hoHue4sryTqqQ6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601328;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=R1XRzpbyPrnrZmsv0bhrWN8/2vVjJg4iQ1APCdPaEmc=;
-	b=rfSDkQhLurrfETiwN+70xSgBCzmFfPK5Ww1dz78HliQFL0uPwYoaVXcTmLZZbTTpeiy0
-	 xYXZ8FF8anO2+6IQpwEavVfrmqfV22bLTKT2OQLO1HjjB4TK0QowCdjU9wEI9yYrrsjXu
-	 A6SLOgR965Emw1KBBPhHwCi/3t/oa7EQRA6VeprMFOFuGDk2DKs9RyhLfY9r3iTusQ3Hf
-	 g652Tkt2zW+IZGhskJtWJ/C39x6jU0xjDWRjRHy0DSavWZdkVrmv29hsGND8GDJvybMzQ
-	 n81oaRFyuLMetL+DAwa/vElUSuKzTv/GrGxENKmLYvjYlWGIUPOjKnHuSgAfwyv4MMQ==
+	bh=BbgPYjKBTpiG/HexKF9zMcY3JMAG5MO9my/tECbVyys=;
+	b=HVhL0QOJvcGXfsj+H0kYyZZQGHwfm5jGAry5z4mj0FV0spcylyut4ie1j1Agt0i1xTL6
+	 z2O8Xc71N/ohuXJ2XylYNWV/QGuOssRa/KULPMtzxjsOxQJqsDQtNfUhklJySu9DX4uOa
+	 PDovdq3YwNYIO//cKahHTFJlXmlo+KocajYlprjP+7BIS3hA/fO3cKEW/AzazD+qkXoGM
+	 Ydmscxw2kcyD7Qfd6pQyEMSfENvVwXXdTA3+Fv9/ccgMM7SuHt96IwpIC8umScncl54Es
+	 LCD85rD8veNHyYTbXmBmv29k5t/XN9Y67pc5Vk+hNZSTbna6iYriTAg20l7SS/0eXdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="kD5Rvqh/";
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DW7fcTCo;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40634606A6AC;
-	Fri, 18 Dec 2026 12:50:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40634606A6AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BC0A606A338;
+	Fri, 18 Dec 2026 13:42:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BC0A606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kD5Rvqh/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DW7fcTCo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797598202; x=1829134202;
+  t=1797601328; x=1829137328;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=R1XRzpbyPrnrZmsv0bhrWN8/2vVjJg4iQ1APCdPaEmc=;
-  b=kD5Rvqh/WNX/PGYLoO6xioLz6W2I9hyoSJ9W8eWAIIjKapAI+rZsoBPq
-   ywPevul2DWVXsIN1IE++9/+w0hfCFH6BDseRUvVujIszkt9emOSdriS5H
-   /DTF6uOtQk4mMUb0pnNyG73CW11aL0QhOf6Ay1wwEgXS/Rk+pSW4prcJF
-   vi9Q0UD+KWefw5s0plFY6Tao7MwUSe57NHoj2H2Jw0pjG3EZHM15kLb0x
-   6kfVqb0JP2bhcAkX0S2R4PMKxhanglmgU/3oBWreBrBrotCDQ7luSeoeI
-   6sKLXm3CRR66Put9o0cJCiyOyLYwa4NIOIIntY4Eo6sKjSY1LCIqmcwKj
-   g==;
-X-CSE-ConnectionGUID: 23xJRFAlRAy9KuQu+uJ/Wg==
-X-CSE-MsgGUID: ptzoEKXJSP2sWpSmHFIPcw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6661369"
+  bh=BbgPYjKBTpiG/HexKF9zMcY3JMAG5MO9my/tECbVyys=;
+  b=DW7fcTCouD/OdmIOy+gN2bfr3UShEK04MuuscF37AGNqeGIKz0sJjpOC
+   3OyH/mdyeOZTeHFRIjtxcgNIfOcOYO1hvMj4VaRYwOIgYmNU9p4HQl5Tx
+   IY1iQo4Gonfn+vK1EnPnAqg+Ymuxdowto4nJQExysk9waYsODWN9n59KL
+   n4KnzHVlX1JIRj3IsHuPjdA3keGwDCSZlB1MrRgCgD2H02KCFn2q3ejIu
+   DhpVngUfTWXSJhmG7DrI6Hnc0sHGLrxvdzLKWV9WGoCH6t6RmImnBgN+M
+   DamQPn8vprnFO9dmiP7vJLic2Nk0OIT4whLJbE0UBa3bpUvs2U+GaN9kR
+   Q==;
+X-CSE-ConnectionGUID: ptg7BuzcSwilChAkBJ2XfA==
+X-CSE-MsgGUID: Z5w9a7g9S0e3Gkplu4qZCA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6786934"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6661369"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:50:02 -0800
-X-CSE-ConnectionGUID: 28NPKv7LRAmPizKDtRDaVQ==
-X-CSE-MsgGUID: 8bt/bf0nQdOtqtWGNApOcg==
+   d="scan'208";a="6786934"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 05:42:07 -0800
+X-CSE-ConnectionGUID: +aUU9xw1Tiqn5AzBfdKxIQ==
+X-CSE-MsgGUID: x816aYqKTn+ZKp/yxfGeCg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="19641309"
+   d="scan'208";a="17923563"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 18 Dec 2026 04:50:00 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 18 Dec 2026 05:42:00 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeXPK-000000004cD-08nA;
-	Fri, 18 Dec 2026 12:49:58 +0000
-Date: Fri, 18 Dec 2026 13:49:54 +0100
+	id 1xeYDe-000000004cT-1EGu;
+	Fri, 18 Dec 2026 13:41:58 +0000
+Date: Fri, 18 Dec 2026 14:41:56 +0100
 From: kernel test robot <lkp@intel.com>
-To: Roman Stingler <roman.stingler@gmail.com>,
-	Joerg Roedel <joro@8bytes.org>, iommu@lists.linux.dev
-Cc: oe-kbuild-all@lists.linux.dev, Robin Murphy <robin.murphy@arm.com>,
-	Will Deacon <will@kernel.org>, linux-kernel@vger.kernel.org,
-	Roman Stingler <roman.stingler@gmail.com>
-Subject: Re: [PATCH] iommu/dma: honor lazy TLB invalidation in
- dma_iova_destroy()
-Message-ID: <20261218134006.bt6ZQZAL-lkp@intel.com>
-References: <20261217212441.12268-1-roman.stingler@gmail.com>
+To: Richard Cheng <icheng@nvidia.com>, bhelgaas@google.com,
+	dave@stgolabs.net, jic23@kernel.org, dave.jiang@intel.com,
+	alison.schofield@intel.com, vishal.l.verma@intel.com,
+	karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
+	ogabbay@kernel.org, yangxingui@huawei.com,
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
+	jeff.hugo@oss.qualcomm.com
+Cc: oe-kbuild-all@lists.linux.dev, iweiny@kernel.org, ming.li@zohomail.com,
+	carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+	mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
+	qat-linux@intel.com, dmaengine@vger.kernel.org,
+	linux-media@vger.kernel.org, netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org
+Subject: Re: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
+ failure after reset
+Message-ID: <20261218143620.oMf2NyBE-lkp@intel.com>
+References: <20261217091617.24097-7-icheng@nvidia.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -87,40 +97,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217212441.12268-1-roman.stingler@gmail.com>
+In-Reply-To: <20261217091617.24097-7-icheng@nvidia.com>
 
-Hi Roman,
+Hi Richard,
 
 kernel test robot noticed the following build warnings:
 
-[auto build test WARNING on linus/master]
-[also build test WARNING on v7.4-rc7]
-[cannot apply to next-20261217]
+[auto build test WARNING on awilliam-vfio/next]
+[also build test WARNING on pci/for-linus drm-misc/drm-misc-next linus/master awilliam-vfio/for-linus v7.4-rc7]
+[cannot apply to linux-review/Richard-Cheng/PCI-MSI-Skip-MSI-MSI-X-restoration-when-config-space-is-inaccessible/20261116-145228 pci/next next-20261217]
 [If your patch is applied to the wrong git tree, kindly drop us a note.
 And when submitting patch, we suggest to use '--base' as documented in
 https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Roman-Stingler/iommu-dma-honor-lazy-TLB-invalidation-in-dma_iova_destroy/20261217-222441
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261217212441.12268-1-roman.stingler%40gmail.com
-patch subject: [PATCH] iommu/dma: honor lazy TLB invalidation in dma_iova_destroy()
-config: arm64-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218134006.bt6ZQZAL-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 11.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218134006.bt6ZQZAL-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Richard-Cheng/PCI-Report-inaccessible-devices-during-state-restoration/20261217-171611
+base:   https://github.com/awilliam/linux-vfio.git next
+patch link:    https://lore.kernel.org/r/20261217091617.24097-7-icheng%40nvidia.com
+patch subject: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration failure after reset
+config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261218/20261218143620.oMf2NyBE-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218143620.oMf2NyBE-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218134006.bt6ZQZAL-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218143620.oMf2NyBE-lkp@intel.com/
 
 All warnings (new ones prefixed by >>):
 
->> Warning: drivers/iommu/dma-iommu.c:1873 function parameter 'gather' not described in '__dma_iova_free'
->> Warning: drivers/iommu/dma-iommu.c:1873 expecting prototype for dma_iova_free(). Prototype was for __dma_iova_free() instead
->> Warning: drivers/iommu/dma-iommu.c:2120 function parameter 'defer' not described in '__dma_iova_unlink'
->> Warning: drivers/iommu/dma-iommu.c:2120 function parameter 'iotlb_gather' not described in '__dma_iova_unlink'
->> Warning: drivers/iommu/dma-iommu.c:2120 expecting prototype for dma_iova_unlink(). Prototype was for __dma_iova_unlink() instead
+>> drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5164:6: warning: variable 'rc' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
+    5164 |         if (!restore_status) {
+         |             ^~~~~~~~~~~~~~~
+   drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5168:6: note: uninitialized use occurs here
+    5168 |         if (rc) {
+         |             ^~
+   drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5164:2: note: remove the 'if' if its condition is always true
+    5164 |         if (!restore_status) {
+         |         ^~~~~~~~~~~~~~~~~~~~
+   drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5162:8: note: initialize the variable 'rc' to silence this warning
+    5162 |         int rc;
+         |               ^
+         |                = 0
+   1 warning generated.
+
+
+vim +5164 drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
+
+  5155	
+  5156	static void hisi_sas_reset_done_v3_hw(struct pci_dev *pdev, int restore_status)
+  5157	{
+  5158		struct sas_ha_struct *sha = pci_get_drvdata(pdev);
+  5159		struct hisi_hba *hisi_hba = sha->lldd_ha;
+  5160		struct Scsi_Host *shost = hisi_hba->shost;
+  5161		struct device *dev = hisi_hba->dev;
+  5162		int rc;
+  5163	
+> 5164		if (!restore_status) {
+  5165			hisi_sas_init_mem(hisi_hba);
+  5166			rc = hw_init_v3_hw(hisi_hba);
+  5167		}
+  5168		if (rc) {
+  5169			dev_err(dev, "FLR: recovery failed rc=%d\n", rc);
+  5170			clear_bit(HISI_SAS_REJECT_CMD_BIT, &hisi_hba->flags);
+  5171			scsi_unblock_requests(shost);
+  5172			clear_bit(HISI_SAS_RESETTING_BIT, &hisi_hba->flags);
+  5173			up(&hisi_hba->sem);
+  5174			return;
+  5175		}
+  5176	
+  5177		hisi_sas_controller_reset_done(hisi_hba);
+  5178		dev_info(dev, "FLR done\n");
+  5179	}
+  5180	
 
 -- 
 0-DAY CI Kernel Test Service
