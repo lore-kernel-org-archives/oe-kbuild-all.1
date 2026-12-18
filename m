@@ -1,76 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578754;
-	b=Ihni7xZCqBP8goQETZZtztfhObitTpZQ8GMKQocBdP6jiNYnrUECXA8HPCtsQa5JKzAF
-	 pusE2TDxr8DtDInIA2yzh7xyI4vGSDgXPiPyTzeqGDh5tBaGfo+h8gMQzzou3c6SM31cP
-	 jjYgkeUrdnuQ6klHnQF0FoG2AtAW+xDOoeX1iQK5INPaqIRPCfqXlQuTpqip6Cfw+UpJy
-	 wsqqvNIOBtRIkyh9uBVXGwNfjSgQSIm7y50o6UMfWG2JQEKX/saM0veUnHoQDqQMwDXGu
-	 fGSrfhuYlbTOKCzttXQjVDXYYEvLICS2ZtIJK7D731ifHSs+EH4ecN6KGY+vkWi9LBg==
+	t=1797580026;
+	b=xQ2DikEpp25IWnknz86aflM1clPXRmU/YETYPCz6aF7RwT7pwQP3nyfJLgAxXCIuYzRU
+	 dLONl0AYcUFLhoIS8qUtZ5Cl9Y+moJM5HOpTSZsw84BSyT8XdnFxTOAtpSQD1XNRF3hWC
+	 wps16iz+EjUhxJJQOPmmm1LzYLzup4QMjL1Xv3mnZygf/2fCFnWYtUiIa7yloBClO2aim
+	 +HpgAb57teEcoUSuE0bSj2PvEL8d6Vstwkf5dRKrtiHxCc10t0CDqtSDQCCSAA+tvaGm3
+	 fGZz6Q6Xn53/h6677Yi1Be3GFBQX9QQBM7L3C1RS3vUU7AtZNNnzUj2GJyq4dE0oeMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580026;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=ZbwRiYYDKzME3eKOSwhoIYV5HlYGJV9dZkZ37bs+zuU=;
-	b=yEK8hjCsYVnN92j3vNoFi7ymDtX7EDUK12dQKBXCmMNbBKObA51ljEAR0CquLZTFsxlk
-	 b27zJIul64d3Fh41Qbn5M0Y8rUMcHOQOKcRNJuDrNYmth/o32Ndk5wBcQ+tsAsRfXgzzp
-	 XWU/2q7xYTXssy4RhkrYDlnskB8SjKeWQjOeeZDdizN2rFHikuRbPILYiD1onY1HbovhF
-	 NFx3Op9+eroOoqW8zEd/4g7OVYl4uwo3zB8L4ii+EqFfu9sWKFNaEvHMkRbbsfYlt0dnD
-	 RNuH1Ow0cbjdJjrDdeiXuo/MhuT+Oy487sWaBhokRTPrkmK5MEzCq8GyHAe3wHIFizg==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=QqSK60lpr868z5cmcf3Zj8sT0jK3QaGrpq+BVgtmU5I=;
+	b=OeE0W3SoG+UDl79TJh4onOtnAatI/tF6gx+oTLcuIbRng6hLlq8WLh3bEBqYP+ZZvQ6t
+	 2wQdSsrBWQwqeFty27rC3KLhCIdG3rw5aWrPZ7k5qrYobERuPXjJpg8R0EFiB5tjpxjsb
+	 bW2YT6KmuId25ar7+mmrlbpDDHa6nj6fda5XD4EX89oPgNyUoVev6CbNtfs/AL7CUThc0
+	 csB5568zJZqR/tNM9U/teH0P5nXhj/sc4e4yw8ImWJe/A7p3M0FHsoD3ppqQNSBOzwL+D
+	 LsG3SuDKjMFmkqtbg2ntBewLcck0oT2TBNAtIWJSGxv2dZnvU0DMc9AK6bF8ezIPWtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ECsfhMld;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PEzetS7b;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03DC8606A32E
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 07:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03DC8606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB452606A333
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 07:47:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB452606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ECsfhMld
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PEzetS7b
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797578755; x=1829114755;
-  h=date:from:to:cc:subject:message-id;
-  bh=ZbwRiYYDKzME3eKOSwhoIYV5HlYGJV9dZkZ37bs+zuU=;
-  b=ECsfhMld1ineMaNpN+ppGkl6F6jJUQWHWSdTXMJ3lKJxWdZfaQyBhixD
-   T9IxJYH8piPfaRN4gVZILj+2+tKq/is+n9ktMNs5dkSvoFQzXsI/FLARX
-   qlBq2vPU36CDyNvVwwLYQfEbZE9RBCcyc+Km7hrBcnEjgFpAmbVRs9ZLC
-   iIW0NCtDR7OwTQlVSHsoF64sWDgkFSH/N4UbBIvaQHuHJUseVii3iW7xG
-   Z8re/R1cb0R0wZieWOG0KJJtS6cdh7v5iRSBjAA8yYEwTJoxmaF44EDhZ
-   JFo3JiVrlUNTz+mtZ/c0V/7Cr/3f0RZ3zNCHMswQmjrbuPH72dzix8ziF
+  t=1797580027; x=1829116027;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=JT4hgb8/2ra0lPQ+5Pf2FogK7GAgb+ksi+q7GwqhtuA=;
+  b=PEzetS7bWMME33teuvOog8zayaEU7MwW1maRxlgk4xW5FY11mtPR72BL
+   PjDIfTYr9HKlQ/9VcHC65Golk25iu/RCwjySCN5C7jAX50lIrt2b68vpO
+   6+7hqCz6nSIUFKXNuUQYjAX96dmq30L803YvZigodSx2BphzkDtxcF3AE
+   U/5o6n/sXe78kH8TyMHzp+kIYTBT6jKsZoWQ7g4m7P3obiP6+RAbmx4zv
+   fJiZEdgf8UoBpmLTE9wkXyhgiO2PBjb6BKDWA+/JiSVuPqy3K3qArT+0K
+   y3n/+XvnMH6PR1ZJPsAsBkpGKB97tgl9AEbirc6XW17OPeR8UH7FBpmmW
    Q==;
-X-CSE-ConnectionGUID: zn3kjkQ2TFGFxKp8D2HaWg==
-X-CSE-MsgGUID: X09G7E6sRX2QbqqZUxPtJw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6647372"
+X-CSE-ConnectionGUID: Mpdk0wuqSbao7B1jqBpWbg==
+X-CSE-MsgGUID: KFD+S+fpRIi0T70CTuj34A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="1491307"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6647372"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:25:54 -0800
-X-CSE-ConnectionGUID: 3tnPif1kSaS70afXPIQ7Hw==
-X-CSE-MsgGUID: o3T2owrMRN2UFxtOvwuiFQ==
+   d="scan'208";a="1491307"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:46:55 -0800
+X-CSE-ConnectionGUID: EUpl3zY5RKeYtrVKDHeYwA==
+X-CSE-MsgGUID: Jmio4eeNQteFvfMz9RzzBQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="9450281"
+   d="scan'208";a="19625420"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 17 Dec 2026 23:25:51 -0800
+  by fmviesa011.fm.intel.com with ESMTP; 17 Dec 2026 23:46:52 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeSLd-000000004U9-22Hr;
-	Fri, 18 Dec 2026 07:25:49 +0000
-Date: Fri, 18 Dec 2026 08:25:22 +0100
+	id 1xeSfy-000000004Uj-0WSM;
+	Fri, 18 Dec 2026 07:46:50 +0000
+Date: Fri, 18 Dec 2026 08:46:23 +0100
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android15-6.6 1/1] mm/vmscan.c:2623:15:
- warning: no previous prototype for function 'shrink_inactive_list'
-Message-ID: <20261218081721.KMNXhEk9-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Fengnan Chang <changfengnan@bytedance.com>, Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>
+Cc: oe-kbuild-all@lists.linux.dev, Li Nan <magiclinan@didiglobal.com>,
+	Xiao Ni <xiao@kernel.org>, Christoph Hellwig <hch@lst.de>,
+	linux-raid@vger.kernel.org, linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] md: add polled clone and suspend deferral
+ infrastructure
+Message-ID: <20261218083939.V4BMAFzH-lkp@intel.com>
+References: <20261217065839.3994629-3-changfengnan@bytedance.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -79,187 +85,61 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217065839.3994629-3-changfengnan@bytedance.com>
 
-Hi xiaofeng,
+Hi Fengnan,
 
-FYI, the error/warning still remains.
+kernel test robot noticed the following build warnings:
 
-tree:   https://android.googlesource.com/kernel/common android15-6.6
-head:   68a8c127e312f55f187c78494afdb6f8b3d92c67
-commit: 8cb9b0ef9dbf1ee46c01906f91af8e35c12527d1 [1/1] ANDROID: GKI: add vendor hook to reclaim cold pagecache  generated by bufferio in advance.
-config: arm64-randconfig-2000-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218081721.KMNXhEk9-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project e9ba9d2a90c9f7f4776575ed40d099c80fc7fed3)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218081721.KMNXhEk9-lkp@intel.com/reproduce)
+[auto build test WARNING on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Fengnan-Chang/block-fall-back-to-IRQ-queue-when-poll-tag-allocation-would-sleep/20261217-065837
+base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+patch link:    https://lore.kernel.org/r/20261217065839.3994629-3-changfengnan%40bytedance.com
+patch subject: [PATCH v2 2/3] md: add polled clone and suspend deferral infrastructure
+config: s390-randconfig-r2302-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218083939.V4BMAFzH-lkp@intel.com/config)
+compiler: s390-linux-gcc (GCC) 9.5.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218083939.V4BMAFzH-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218081721.KMNXhEk9-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218083939.V4BMAFzH-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+>> drivers/md/md.c:9716:25: sparse: sparse: cast from restricted blk_status_t
+>> drivers/md/md.c:9716:25: sparse: sparse: cast to restricted blk_status_t
 
-   In file included from mm/vmscan.c:15:
-   In file included from include/linux/mm.h:2238:
-   include/linux/vmstat.h:522:36: warning: arithmetic between different enumeration types ('enum node_stat_item' and 'enum lru_list') [-Wenum-enum-conversion]
-     522 |         return node_stat_name(NR_LRU_BASE + lru) + 3; // skip "nr_"
-         |                               ~~~~~~~~~~~ ^ ~~~
-   In file included from mm/vmscan.c:30:
-   include/linux/mm_inline.h:49:41: warning: arithmetic between different enumeration types ('enum node_stat_item' and 'enum lru_list') [-Wenum-enum-conversion]
-      49 |         __mod_lruvec_state(lruvec, NR_LRU_BASE + lru, nr_pages);
-         |                                    ~~~~~~~~~~~ ^ ~~~
-   include/linux/mm_inline.h:51:22: warning: arithmetic between different enumeration types ('enum zone_stat_item' and 'enum lru_list') [-Wenum-enum-conversion]
-      51 |                                 NR_ZONE_LRU_BASE + lru, nr_pages);
-         |                                 ~~~~~~~~~~~~~~~~ ^ ~~~
-   mm/vmscan.c:678:51: warning: arithmetic between different enumeration types ('enum zone_stat_item' and 'enum lru_list') [-Wenum-enum-conversion]
-     678 |                         size += zone_page_state(zone, NR_ZONE_LRU_BASE + lru);
-         |                                                       ~~~~~~~~~~~~~~~~ ^ ~~~
-   mm/vmscan.c:1043:15: warning: no previous prototype for function 'shrink_slab' [-Wmissing-prototypes]
-    1043 | unsigned long shrink_slab(gfp_t gfp_mask, int nid,
-         |               ^
-   mm/vmscan.c:1043:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-    1043 | unsigned long shrink_slab(gfp_t gfp_mask, int nid,
-         | ^
-         | static 
-   mm/vmscan.c:2442:4: warning: arithmetic between different enumeration types ('enum vm_event_item' and 'enum zone_type') [-Wenum-enum-conversion]
-    2442 |                         __count_zid_vm_events(PGSCAN_SKIP, zid, nr_skipped[zid]);
-         |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/vmstat.h:135:34: note: expanded from macro '__count_zid_vm_events'
-     135 |         __count_vm_events(item##_NORMAL - ZONE_NORMAL + zid, delta)
-         |                           ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~
->> mm/vmscan.c:2623:15: warning: no previous prototype for function 'shrink_inactive_list' [-Wmissing-prototypes]
-    2623 | unsigned long shrink_inactive_list(unsigned long nr_to_scan,
-         |               ^
-   mm/vmscan.c:2623:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-    2623 | unsigned long shrink_inactive_list(unsigned long nr_to_scan,
-         | ^
-         | static 
-   mm/vmscan.c:2971:51: warning: arithmetic between different enumeration types ('enum node_stat_item' and 'enum lru_list') [-Wenum-enum-conversion]
-    2971 |         inactive = lruvec_page_state(lruvec, NR_LRU_BASE + inactive_lru);
-         |                                              ~~~~~~~~~~~ ^ ~~~~~~~~~~~~
-   mm/vmscan.c:2972:49: warning: arithmetic between different enumeration types ('enum node_stat_item' and 'enum lru_list') [-Wenum-enum-conversion]
-    2972 |         active = lruvec_page_state(lruvec, NR_LRU_BASE + active_lru);
-         |                                            ~~~~~~~~~~~ ^ ~~~~~~~~~~
-   mm/vmscan.c:7018:3: warning: arithmetic between different enumeration types ('enum vm_event_item' and 'enum zone_type') [-Wenum-enum-conversion]
-    7018 |                 __count_zid_vm_events(ALLOCSTALL, sc->reclaim_idx, 1);
-         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/vmstat.h:135:34: note: expanded from macro '__count_zid_vm_events'
-     135 |         __count_vm_events(item##_NORMAL - ZONE_NORMAL + zid, delta)
-         |                           ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~
-   10 warnings generated.
+vim +9716 drivers/md/md.c
 
-
-vim +/shrink_inactive_list +2623 mm/vmscan.c
-
-  2618	
-  2619	/*
-  2620	 * shrink_inactive_list() is a helper for shrink_node().  It returns the number
-  2621	 * of reclaimed pages
-  2622	 */
-> 2623	unsigned long shrink_inactive_list(unsigned long nr_to_scan,
-  2624			struct lruvec *lruvec, struct scan_control *sc,
-  2625			enum lru_list lru)
-  2626	{
-  2627		LIST_HEAD(folio_list);
-  2628		unsigned long nr_scanned;
-  2629		unsigned int nr_reclaimed = 0;
-  2630		unsigned long nr_taken;
-  2631		struct reclaim_stat stat;
-  2632		bool file = is_file_lru(lru);
-  2633		enum vm_event_item item;
-  2634		struct pglist_data *pgdat = lruvec_pgdat(lruvec);
-  2635		bool stalled = false;
-  2636	
-  2637		while (unlikely(too_many_isolated(pgdat, file, sc))) {
-  2638			if (stalled)
-  2639				return 0;
-  2640	
-  2641			/* wait a bit for the reclaimer. */
-  2642			stalled = true;
-  2643			reclaim_throttle(pgdat, VMSCAN_THROTTLE_ISOLATED);
-  2644	
-  2645			/* We are about to die and free our memory. Return now. */
-  2646			if (fatal_signal_pending(current))
-  2647				return SWAP_CLUSTER_MAX;
-  2648		}
-  2649	
-  2650		lru_add_drain();
-  2651	
-  2652		spin_lock_irq(&lruvec->lru_lock);
-  2653	
-  2654		nr_taken = isolate_lru_folios(nr_to_scan, lruvec, &folio_list,
-  2655					     &nr_scanned, sc, lru);
-  2656	
-  2657		__mod_node_page_state(pgdat, NR_ISOLATED_ANON + file, nr_taken);
-  2658		item = PGSCAN_KSWAPD + reclaimer_offset();
-  2659		if (!cgroup_reclaim(sc))
-  2660			__count_vm_events(item, nr_scanned);
-  2661		__count_memcg_events(lruvec_memcg(lruvec), item, nr_scanned);
-  2662		__count_vm_events(PGSCAN_ANON + file, nr_scanned);
-  2663	
-  2664		spin_unlock_irq(&lruvec->lru_lock);
-  2665	
-  2666		if (nr_taken == 0)
-  2667			return 0;
-  2668	
-  2669		nr_reclaimed = shrink_folio_list(&folio_list, pgdat, sc, &stat, false);
-  2670		trace_android_vh_handle_trylock_failed_folio(&folio_list);
-  2671	
-  2672		spin_lock_irq(&lruvec->lru_lock);
-  2673		move_folios_to_lru(lruvec, &folio_list);
-  2674	
-  2675		__mod_node_page_state(pgdat, NR_ISOLATED_ANON + file, -nr_taken);
-  2676		item = PGSTEAL_KSWAPD + reclaimer_offset();
-  2677		if (!cgroup_reclaim(sc))
-  2678			__count_vm_events(item, nr_reclaimed);
-  2679		__count_memcg_events(lruvec_memcg(lruvec), item, nr_reclaimed);
-  2680		__count_vm_events(PGSTEAL_ANON + file, nr_reclaimed);
-  2681		spin_unlock_irq(&lruvec->lru_lock);
-  2682	
-  2683		lru_note_cost(lruvec, file, stat.nr_pageout, nr_scanned - nr_reclaimed);
-  2684		mem_cgroup_uncharge_list(&folio_list);
-  2685		free_unref_page_list(&folio_list);
-  2686	
-  2687		/*
-  2688		 * If dirty folios are scanned that are not queued for IO, it
-  2689		 * implies that flushers are not doing their job. This can
-  2690		 * happen when memory pressure pushes dirty folios to the end of
-  2691		 * the LRU before the dirty limits are breached and the dirty
-  2692		 * data has expired. It can also happen when the proportion of
-  2693		 * dirty folios grows not through writes but through memory
-  2694		 * pressure reclaiming all the clean cache. And in some cases,
-  2695		 * the flushers simply cannot keep up with the allocation
-  2696		 * rate. Nudge the flusher threads in case they are asleep.
-  2697		 */
-  2698		if (stat.nr_unqueued_dirty == nr_taken) {
-  2699			wakeup_flusher_threads(WB_REASON_VMSCAN);
-  2700			/*
-  2701			 * For cgroupv1 dirty throttling is achieved by waking up
-  2702			 * the kernel flusher here and later waiting on folios
-  2703			 * which are in writeback to finish (see shrink_folio_list()).
-  2704			 *
-  2705			 * Flusher may not be able to issue writeback quickly
-  2706			 * enough for cgroupv1 writeback throttling to work
-  2707			 * on a large system.
-  2708			 */
-  2709			if (!writeback_throttling_sane(sc))
-  2710				reclaim_throttle(pgdat, VMSCAN_THROTTLE_WRITEBACK);
-  2711		}
-  2712	
-  2713		sc->nr.dirty += stat.nr_dirty;
-  2714		sc->nr.congested += stat.nr_congested;
-  2715		sc->nr.unqueued_dirty += stat.nr_unqueued_dirty;
-  2716		sc->nr.writeback += stat.nr_writeback;
-  2717		sc->nr.immediate += stat.nr_immediate;
-  2718		sc->nr.taken += nr_taken;
-  2719		if (file)
-  2720			sc->nr.file_taken += nr_taken;
-  2721	
-  2722		trace_mm_vmscan_lru_shrink_inactive(pgdat->node_id,
-  2723				nr_scanned, nr_reclaimed, &stat, sc->priority, file);
-  2724		return nr_reclaimed;
-  2725	}
-  2726	EXPORT_SYMBOL(shrink_inactive_list);
-  2727	
+  9703	
+  9704	static void md_end_polled_clone(struct bio *clone)
+  9705	{
+  9706		struct md_poll_io *io = container_of(clone, struct md_poll_io,
+  9707						     bio_clone);
+  9708		struct md_poll_io *head = io->poll_head;
+  9709		struct bio *orig_bio = head->orig_bio;
+  9710	
+  9711		if (likely(!head->poll_next)) {
+  9712			if (unlikely(clone->bi_status) && !orig_bio->bi_status)
+  9713				orig_bio->bi_status = clone->bi_status;
+  9714		} else {
+  9715			if (unlikely(clone->bi_status))
+> 9716				cmpxchg(&orig_bio->bi_status, 0, clone->bi_status);
+  9717			WRITE_ONCE(io->poll_done, true);
+  9718			if (!atomic_dec_and_test(&head->poll_remaining))
+  9719				return;
+  9720		}
+  9721	
+  9722		/* An active poller finishes the group after returning from bio_poll(). */
+  9723		if (xchg(&orig_bio->bi_cookie, BLK_QC_T_NONE) == MD_POLL_READY)
+  9724			md_finish_polled_group(head);
+  9725	}
+  9726	
 
 -- 
 0-DAY CI Kernel Test Service
