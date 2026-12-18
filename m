@@ -1,81 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797570760;
-	b=KJ6XTbZEHoiCol2Z7vFdP4E9BHLoNJ3sP8yt+jys6i30SHRozr3yhLQ2B1pEoCAXlMPo
-	 PhlLoE0jalHnCOJrDEn/pBDNZM8gsL+IhXRtj23i0MZgvGYy6Q4eRZeX/wjR8/E+4ESwX
-	 G3ea9Wrvm04QAcUEaWNmoad6pPGK7QRpP80XWgytlxrv6TdKAQiAqjUZ6sWkEyteDavV7
-	 pLH/2a+iHlmGAzH82KKr8Xj9+nMYJfu1Grlb428j6lYHuoeLlzVGtmT4gSNYFUG8p1EXP
-	 nFszXEliS3Zc6je+stLZW4T9jerKm5hUpvxELjRypoJ0olQqv/Fn0Gzm0Egfzr7ORbA==
+	t=1797572045;
+	b=ADVjVN4w+akvNgMM9yZhIt/innlsD+X2dpAtRdsEHwgLYRma5gipohDlvRedlq9tmYnZ
+	 0LfFv0bjDCaVKeATnH7BDrUN/FsuTW+8QJViXJS6cN/zgbHoSOmAJmGLOdaBMGQX782Wg
+	 HYWLrUVN36NU9XBHP/MOq2VJmTMpINRL6jMmjKkk/YJG5mspmLcFjlUUQXfc0JDhFKXQ7
+	 b1vE/Jjo7s17qiY4acccyonvKJiATZyw4ijWp76FqsKDQk+uGLJOAKVrkbZrMvgRbWWlA
+	 bNXp/X/kEdQUbcerk9MFUoVvdIEPU4ovKr4sN2sPChItXHus9lpW3Jlo0q6FZXmj3KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797570760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572045;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=iivY41ck9MsQhyJzXRi0qn7+RH6A/esKu0FjfthwGbU=;
-	b=x+yph/jIs2ffJBlshxRyaWhQ7dhY2QekaG09madCxFddlqFqek2mTaPCkidpzwsMcIWN
-	 X5l7GeLhTZZsfcZKmtBI0kRTAVS4JnzbN7/H42pfruT0by2HHvbabKGIrh4/2e6xylV8p
-	 qiDjihD5P+myJzrE/c40jc9aGrQWjkkkGndmNamzr3iCBr9bqtoyxvpm/uJwTL4zTsh18
-	 1v36CVnhnCgDP0bY8SwzpLiS7kHN9I5ANgVS6eu2MuyMha7w3M8BHVI4+7LqLK2aIufB3
-	 FbZXbv9G4DZQf4P4fb+7tH8LndPRwxFksUrExQsatSxTvkJv4utUG3PB9ReMz+NwlLw==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=vAh1pVV1993VjWGNOX4vMa8/pY3VPhNZ1VCK+XBUBfs=;
+	b=PRYa3xmpaSVq3aDQS3V44JH7Rxs7qxKmBelTE1SxJnwUssF4B+ar64OzUKYa9ECdCO99
+	 SMm8xvSAdsJsmcwplRXBu9uuGCssVpQ3ikPo79JOusJEx5OCF7u+0rs/BsTZa5Wk6Cqk7
+	 T0ePQi7N80HI9N5jHd+EaaVx1iICx0NLxPXJKtM9vMtpr09f5jdZeub/XlQzBoU9Le5Mv
+	 SsOE91z/Rqm4Ct0AJhhKXqat6A7mqhHeC/qIV2k+TImOBybARTztBTeA5h+/UxsuiudVZ
+	 eF7QZgP+hKBCAGzZcP5Irp4F6f+Qv22Yhnkuh7ueJ4Puah8p8k2VZtAgAdHzBYQ1jzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WrA6IeXK;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cnf096o+;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4000606A32C
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 05:12:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4000606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E652606A32D
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 05:34:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E652606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WrA6IeXK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cnf096o+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797570758; x=1829106758;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=iivY41ck9MsQhyJzXRi0qn7+RH6A/esKu0FjfthwGbU=;
-  b=WrA6IeXK3yBnFOcF7K7w3x2JoLWPSWPHaWOw8EfUevK9NOVSoWCwwDaI
-   N6dAMnwhAdl9T7GHCbZU2nNfBV5+CyynKqFxuM2vnVomSGxkPALaTzAZ+
-   2yxRREGuYs85ACryH7fxjfZ0F4bfhu21uYPjSJlKtlcn+nXkuRowAiXkY
-   zpi9UK6qCY+1kzIWxTx9V97kDRtu7ybsTL/TSycTnMC7QYxQVZnDUW2ig
-   Avue0m/JaY20Nf9kWfFoQA5u1k+rJwdbNnWGMXVXgyIHHqIBXipQtvahe
-   8DE4BhQMDR8azXhUH6/XPC/dr1rDCcO3Yrf+zG+gN6+jd+s2Mc1ui+6A/
+  t=1797572043; x=1829108043;
+  h=date:from:to:cc:subject:message-id;
+  bh=vAh1pVV1993VjWGNOX4vMa8/pY3VPhNZ1VCK+XBUBfs=;
+  b=cnf096o+SgCFdEfGkvJhnSqpzB6UQwdeyPEpgBLyrDv3e0JD4/ZPVdCl
+   WQEf7D3oq+6JjqWEPuJBcjmmnKyvqwCFattGFWuNKAehpw8Hwn+3GfAjl
+   wGP2cChLUHaR7U6prnFTlFXh3MjhZtDsqdHmoIBbQ3F/BTD0UP/Wvi3gQ
+   xJFcM/teScqvoAqTwKb4w0m6vGzmXRLX4Uf2vbLHrk6cKM7VyL39QBSrS
+   EXwg2EbhwZPr5VBIIAX9zMs6hy1Hm+CoBOhbj08aqKPEQNJCh7HHeItHK
+   4S17UhFUb/cM18dOODIv1ecBQrc6VCL+ODbcIwzJn48jFGIdmpTySB0v1
    Q==;
-X-CSE-ConnectionGUID: 3wWPIlumT+SQnuMyCgzosg==
-X-CSE-MsgGUID: 5gYczPNlS8KnpniFVK7qwA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6852970"
+X-CSE-ConnectionGUID: 8DcCBkKCSQKAxmgYQJqBjg==
+X-CSE-MsgGUID: IORV5b01SHO9kiAGV3YIFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6639335"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6852970"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 21:12:38 -0800
-X-CSE-ConnectionGUID: F2s0si0BQpeTfg9Mp/qiPw==
-X-CSE-MsgGUID: 1cB37ZVpRgysQpPGqItQYQ==
+   d="scan'208";a="6639335"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 21:34:03 -0800
+X-CSE-ConnectionGUID: +HRX6AWlQ7i54gpyLz/QXw==
+X-CSE-MsgGUID: QLxH+G62Qdi0S+KdZ7K5mQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18660518"
+   d="scan'208";a="17812397"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 17 Dec 2026 21:12:37 -0800
+  by orviesa006.jf.intel.com with ESMTP; 17 Dec 2026 21:34:01 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeQGf-000000004RN-3wTw;
-	Fri, 18 Dec 2026 05:12:33 +0000
-Date: Fri, 18 Dec 2026 06:12:10 +0100
+	id 1xeQb8-000000004RZ-42bP;
+	Fri, 18 Dec 2026 05:33:42 +0000
+Date: Fri, 18 Dec 2026 06:32:48 +0100
 From: kernel test robot <lkp@intel.com>
-To: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>,
-	gregkh@linuxfoundation.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, prostitisgabriel@gmail.com,
-	Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
-Subject: Re: [PATCH] usb: gadget: f_fs: defer mm teardown during AIO
- completion
-Message-ID: <20261218060851.SEHCN9F0-lkp@intel.com>
-References: <20261217084715.2146163-1-jeff.pampackal@oss.qualcomm.com>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Kees Cook <kees@kernel.org>
+Subject: drivers/misc/lkdtm/usercopy.c:22: warning: "CACHE_SIZE"
+ redefined
+Message-ID: <20261218062940.ls0Ifta9-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -84,82 +80,60 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217084715.2146163-1-jeff.pampackal@oss.qualcomm.com>
 
-Hi Jeff,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on usb/usb-testing]
-[also build test ERROR on usb/usb-next usb/usb-linus westeri-thunderbolt/next linus/master v7.4-rc7 next-20261217]
-[cannot apply to peter-chen-usb/for-usb-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Jeff-Thomas-Pampackal/usb-gadget-f_fs-defer-mm-teardown-during-AIO-completion/20261217-141715
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git usb-testing
-patch link:    https://lore.kernel.org/r/20261217084715.2146163-1-jeff.pampackal%40oss.qualcomm.com
-patch subject: [PATCH] usb: gadget: f_fs: defer mm teardown during AIO completion
-config: riscv-randconfig-2002-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218060851.SEHCN9F0-lkp@intel.com/config)
-compiler: riscv32-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218060851.SEHCN9F0-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   93204efc930bd7e1d6c4ac323e77b7d1bd856023
+commit: aea729df56c2fde2081a24a7619fbcc541dcb266 lkdtm/usercopy: Avoid unsequenced accesses to cache_size in lkdtm_usercopy_init()
+date:   3 days ago
+config: m68k-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218062940.ls0Ifta9-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 13.5.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218062940.ls0Ifta9-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: aea729df56c2 ("lkdtm/usercopy: Avoid unsequenced accesses to cache_size in lkdtm_usercopy_init()")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218060851.SEHCN9F0-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218062940.ls0Ifta9-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
-   drivers/usb/gadget/function/f_fs.c: In function 'ffs_user_copy_worker':
->> drivers/usb/gadget/function/f_fs.c:885:25: error: implicit declaration of function 'mmput_async'; did you mean 'input_sync'? [-Werror=implicit-function-declaration]
-     885 |                         mmput_async(io_data->mm);
-         |                         ^~~~~~~~~~~
-         |                         input_sync
-   cc1: some warnings being treated as errors
+>> drivers/misc/lkdtm/usercopy.c:22: warning: "CACHE_SIZE" redefined
+      22 | #define CACHE_SIZE 1024
+         | 
+   In file included from arch/m68k/include/asm/m53xxsim.h:17,
+                    from arch/m68k/include/asm/mcfsim.h:41,
+                    from arch/m68k/include/asm/io_no.h:35,
+                    from arch/m68k/include/asm/io.h:6,
+                    from arch/m68k/include/asm/pgtable_no.h:14,
+                    from arch/m68k/include/asm/pgtable.h:8,
+                    from include/linux/pgtable.h:6,
+                    from include/linux/mm.h:31,
+                    from arch/m68k/include/asm/cacheflush_no.h:8,
+                    from arch/m68k/include/asm/cacheflush.h:3,
+                    from include/linux/cacheflush.h:5,
+                    from include/linux/highmem.h:8,
+                    from drivers/misc/lkdtm/usercopy.c:8:
+   arch/m68k/include/asm/m53xxacr.h:60: note: this is the location of the previous definition
+      60 | #define CACHE_SIZE      0x4000          /* 16k of unified cache */
+         | 
 
 
-vim +885 drivers/usb/gadget/function/f_fs.c
+vim +/CACHE_SIZE +22 drivers/misc/lkdtm/usercopy.c
 
-   872	
-   873	static void ffs_user_copy_worker(struct work_struct *work)
-   874	{
-   875		struct ffs_io_data *io_data = container_of(work, struct ffs_io_data,
-   876							   work);
-   877		int ret = io_data->status;
-   878		bool kiocb_has_eventfd = io_data->kiocb->ki_flags & IOCB_EVENTFD;
-   879	
-   880		if (io_data->read && ret > 0) {
-   881			if (mmget_not_zero(io_data->mm)) {
-   882				kthread_use_mm(io_data->mm);
-   883				ret = ffs_copy_to_iter(io_data->buf, ret, &io_data->data);
-   884				kthread_unuse_mm(io_data->mm);
- > 885				mmput_async(io_data->mm);
-   886			} else {
-   887				ret = -EFAULT;
-   888			}
-   889		}
-   890		mmdrop(io_data->mm);
-   891	
-   892		/* Make sure kiocb_set_cancel_fn() was already called. */
-   893		smp_cond_load_acquire(&io_data->aio_active, VAL == true);
-   894		io_data->kiocb->ki_complete(io_data->kiocb, ret);
-   895	
-   896		if (io_data->ffs->ffs_eventfd && !kiocb_has_eventfd)
-   897			eventfd_signal(io_data->ffs->ffs_eventfd);
-   898	
-   899		usb_ep_free_request(io_data->ep, io_data->req);
-   900	
-   901		if (io_data->read)
-   902			kfree(io_data->to_free);
-   903		ffs_free_buffer(io_data);
-   904		kfree(io_data);
-   905	}
-   906	
+    14	
+    15	/*
+    16	 * Many of the tests here end up using const sizes, but those would
+    17	 * normally be ignored by hardened usercopy, so force the compiler
+    18	 * into choosing the non-const path to make sure we trigger the
+    19	 * hardened usercopy checks by added "unconst" to all the const copies,
+    20	 * and making sure "cache_size" isn't optimized into a const.
+    21	 */
+  > 22	#define CACHE_SIZE 1024
+    23	static volatile size_t unconst;
+    24	static volatile size_t cache_size = CACHE_SIZE;
+    25	static struct kmem_cache *whitelist_cache;
+    26	
 
 -- 
 0-DAY CI Kernel Test Service
