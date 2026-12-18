@@ -1,83 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596362;
-	b=HcIaJyWkWvXUnEyRhZHD34buX91HM+ONaw4+A/Wq117imirJWJ1sVe6A4QIl1EAmKmz8
-	 lTPfr0sFxdJUCu7vZomO2AFmLlwvRK+sP+bKrNJpzHcmO4aI0dEACxNCcuQTIBySusfnL
-	 s8/4p9eUYVhzQzrruxto1qMuOj4tq1nHWCfr25WBPQ6plJZgm85kEAOdJhs7ytbf2/CcV
-	 w50108fdOjKRFAZYpxekZU1ZLkkmA8cJeLH2avtO1R5yetj9sKmZxs4Cuflmt2B4STP8u
-	 WlA4yblPq+2wpg+ZGztor0AT6FbbpfQEjXlgHjoEhixqCQoKUjYvMRvRR8ymIFWm/Zw==
+	t=1797597003;
+	b=LHnOliZW3P5l8TE5twxIBqBqi1qdKDA+VwYoOk9NkrB+uPuB5+16cm8RbhTaadtyjoPu
+	 SLrGsc1LT+sZpdtaLhl5LLc2MTYPNmCebUd+Rkeh9EIw/i7s3KwRHU9ViVuA81swXlH9s
+	 L/0jPmEfglsuWTCRjXqLxFIXMFu+JoRtpUf2fvMdvdQiz2Vg0SFdq/Vhc2QmPbDv6weFt
+	 r8phO04SDmVCOUK9Jfr6K2Caf1aDnjEvyTXOxl3ayEVgLH/xR/aGUlk51gtjsRwLVrpx5
+	 T59qkgosR3y1q4yMffkhcHG+OJkVhIFiH987t3/e/OX2puir6ED2dOGwWiYNf5I2jRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596362;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597003;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=08sd9RP0NP3OxZQpe27epsJQ+hwekFU3zOLcN5LP93w=;
-	b=jd0UJIg78nF3wvP27aPIr/FL4HEJsQwiqjop/+Sf571I+/XO3+N3gXsHWOc8k8f3a/+/
-	 MDtOqqAMKywwjdXKgubSwsa2tSl+OSYOirU2Zi6oiupW+0yjLIsLmYco3rIK3k4eeBVJq
-	 LSVC2RvFOQ2puHhRIsRPeIqU4T7e5pS2MNAHmHUWyvDB3w/iyB47AwKO0gTQyXAlqQuQv
-	 3a9jx5F/SvTIyFWpxvDHre0y5j9azhpgYZdk1CETP1qPgX7zZn5y8gFZ+RxUa0fLxZ+rA
-	 WowSB+nroWA/Uw/mxF+BdegTozgtbIa3SzFekVU9ECtSd9ZSPhdQHIZFY1cpa6nuvdQ==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=y3XlCQATfIFIMrrK6k8DBVB3P5CnalmhTHbESIMnhSE=;
+	b=j/uP4Inusr6e9aGDtNIMQOz4rUNAtWP8ElzN1valRy0c++ieF00BrhytCM0gUCZBH3Jm
+	 CLsjajwRja61CB5KBg7iLcyFu8MEAQANLlzIncMpDw+sZjpIPjFNrT5yYGnQfcUDmEd5r
+	 HxKzW4dxU0U14ElGIc1D4UOGxrHiF1R0gFROwARtG3ipPO/H/9E89sHs2bg4ksb6ntBMp
+	 ewJBrczaqAZ9ozZ8T5195waGGumv6bq4yP9NBdQAafMaq++LXC0g/54ANLnoIzSGbKjTj
+	 ctKRPFfAM5fHXX0ra/dsgy+iOTp39WIWgf8ZPyavoLDgkwEeGzWLPl2DFJKGDG9uniw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="W/9vUoyv";
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LkHB3F8g;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F14606A32F
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 12:19:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F14606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14AB606A336
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 12:30:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E14AB606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W/9vUoyv
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LkHB3F8g
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797596362; x=1829132362;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=08sd9RP0NP3OxZQpe27epsJQ+hwekFU3zOLcN5LP93w=;
-  b=W/9vUoyvDzu8UWBtC+YiUWs9D6Ba3x3ONx606WxfJo0BU7ygHjYe+kCX
-   65OwFOvi3wPzXavw/25ZsU+aDbUcOPBtbqbqLxcVDjYGU+CKQKMkeqoyO
-   0NFLp/jYCQEWaN0P5bJ3lrfk/dSXY9SYmaML68mmBzpAthQ7MhCsldi3v
-   7qfwdtK4GWYcovWps5TM8cBGaX1yATUnACc5bWDAU/PJG6hwVtX4gqv1K
-   QDJcqd3tR4QIRgvfOZ4/+N+QkSUc9f10+n6EkmVeMq0ApTyHAF0ubpSwb
-   sqF3rdW3E/kwBzHPlvUmtdB3SdtmcgOVjZsGLewYpcckVCrYNXs+Kz7yu
-   w==;
-X-CSE-ConnectionGUID: JemSIAO5R+WBGqpqnUFuUg==
-X-CSE-MsgGUID: avEUEfZXR1OKCnGUZlhIQA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6637261"
+  t=1797597003; x=1829133003;
+  h=date:from:to:cc:subject:message-id;
+  bh=y3XlCQATfIFIMrrK6k8DBVB3P5CnalmhTHbESIMnhSE=;
+  b=LkHB3F8gA5pT/0ylFXhDrqr63waIlln29Mj8U/A475zmk5qVVI164zll
+   b+fHa9w/gAozpjtML/7HAeCBraJVcmh4wS6LninPLbAUc1p7j6YOUQloW
+   mk5Brj/U7Ob41ocDQWxe7C/wg5jUzuc/Yt4awifCB2aP5/BrAhg/Y7mgp
+   h/l6dCzicCqouCymxbBCqCBV2brgK11XrQAXCx6VvXlInzWgPjFN0RITg
+   JA9V69NpYvisscZ9AeBbNgPdDzbHpnKe0uPy1u+eYLrBkBQc8egXgUoF5
+   gnPfbGxbvaf00XfloQW54QfZwhSHBBy0WkpDd2qAcX1QIjdNz4QoufGvX
+   Q==;
+X-CSE-ConnectionGUID: s7o+T+qFTlqok0yE/MR1jA==
+X-CSE-MsgGUID: mIurI7ixQIKzd5zT4M//3g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6659908"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6637261"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:19:03 -0800
-X-CSE-ConnectionGUID: Nq9NlBYMRHSPcrV3htTc8g==
-X-CSE-MsgGUID: YT+nLVw0RQevlGP59G5RQQ==
+   d="scan'208";a="6659908"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:30:02 -0800
+X-CSE-ConnectionGUID: fmUeUKLRRPyIrnpAQyP4/A==
+X-CSE-MsgGUID: ztTe6TQoSbeVZ7xeEqM5fg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18012727"
+   d="scan'208";a="17755232"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 18 Dec 2026 04:18:59 -0800
+  by orviesa004.jf.intel.com with ESMTP; 18 Dec 2026 04:30:00 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeWvJ-000000004bT-1oA3;
-	Fri, 18 Dec 2026 12:18:57 +0000
-Date: Fri, 18 Dec 2026 13:18:43 +0100
+	id 1xeX5x-000000004bx-3EzO;
+	Fri, 18 Dec 2026 12:29:57 +0000
+Date: Fri, 18 Dec 2026 13:29:21 +0100
 From: kernel test robot <lkp@intel.com>
-To: Vikas Gupta <vikas.gupta@broadcom.com>, davem@davemloft.net,
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
-	andrew+netdev@lunn.ch, horms@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, bhargava.marreddy@broadcom.com,
-	rahul-rg.gupta@broadcom.com, vsrama-krishna.nemani@broadcom.com,
-	rajashekar.hudumula@broadcom.com, dharmender.garg@broadcom.com,
-	ajit.khaparde@broadcom.com, Vikas Gupta <vikas.gupta@broadcom.com>
-Subject: Re: [PATCH net-next v2 5/8] bnge: keep NQs across open and close
-Message-ID: <20261218131653.OUs5yXHf-lkp@intel.com>
-References: <20261218055227.1230321-6-vikas.gupta@broadcom.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android17-6.18-2026-12 1/1]
+ fs/fuse/fuse_bpf_backing.c:156:16: sparse: sparse: Using plain integer as
+ NULL pointer
+Message-ID: <20261218132720.RZJECMPe-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -86,53 +80,48 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218055227.1230321-6-vikas.gupta@broadcom.com>
 
-Hi Vikas,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on net-next/main]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Vikas-Gupta/bnge-rename-bnge_napi-to-bnge_nq_info-and-bnapi-to-bnq/20261218-112218
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261218055227.1230321-6-vikas.gupta%40broadcom.com
-patch subject: [PATCH net-next v2 5/8] bnge: keep NQs across open and close
-config: i386-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218131653.OUs5yXHf-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218131653.OUs5yXHf-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android17-6.18-2026-12
+head:   fa8a230745def528950673917733e7c01bce8a03
+commit: be926e6761d28d105ba672242e81e911e0d7e5e0 [1/1] ANDROID: fuse-bpf: fuse-bpf v1.3
+config: arm-randconfig-r2311-20261217 (https://download.01.org/0day-ci/archive/20261218/20261218132720.RZJECMPe-lkp@intel.com/config)
+compiler: arm-linux-gnueabi-gcc (GCC) 10.5.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218132720.RZJECMPe-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218131653.OUs5yXHf-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218132720.RZJECMPe-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+>> fs/fuse/fuse_bpf_backing.c:156:16: sparse: sparse: Using plain integer as NULL pointer
+   fs/fuse/fuse_bpf_backing.c:315:16: sparse: sparse: Using plain integer as NULL pointer
+>> fs/fuse/fuse_bpf_backing.c:862:48: sparse: sparse: incorrect type in argument 4 (different base types) @@     expected restricted __kernel_rwf_t [usertype] flags @@     got int @@
+   fs/fuse/fuse_bpf_backing.c:862:48: sparse:     expected restricted __kernel_rwf_t [usertype] flags
+   fs/fuse/fuse_bpf_backing.c:862:48: sparse:     got int
+   fs/fuse/fuse_bpf_backing.c:949:59: sparse: sparse: incorrect type in argument 4 (different base types) @@     expected restricted __kernel_rwf_t [usertype] flags @@     got int @@
+   fs/fuse/fuse_bpf_backing.c:949:59: sparse:     expected restricted __kernel_rwf_t [usertype] flags
+   fs/fuse/fuse_bpf_backing.c:949:59: sparse:     got int
+   fs/fuse/fuse_bpf_backing.c:2142:18: sparse: sparse: Initializer entry defined twice
+   fs/fuse/fuse_bpf_backing.c:2143:18: sparse:   also defined here
 
-   drivers/net/ethernet/broadcom/bnge/bnge_netdev.c: In function 'bnge_nq0_wq_to_napi':
->> drivers/net/ethernet/broadcom/bnge/bnge_netdev.c:3138:20: error: implicit declaration of function 'bnge_nq0_vector'; did you mean 'bnge_nq_vector'? [-Wimplicit-function-declaration]
-    3138 |         enable_irq(bnge_nq0_vector(bn));
-         |                    ^~~~~~~~~~~~~~~
-         |                    bnge_nq_vector
+vim +156 fs/fuse/fuse_bpf_backing.c
 
-
-vim +3138 drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-
-  3130	
-  3131	/* Hand NQ0 from nq0_work to NAPI. NQ0's NAPI was already enabled by
-  3132	 * bnge_enable_napi(). The caller keeps NQ0's IRQ disabled; it is re-enabled
-  3133	 * here.
-  3134	 */
-  3135	static void bnge_nq0_wq_to_napi(struct bnge_net *bn)
-  3136	{
-  3137		set_bit(BNGE_STATE_NQ0_NAPI, &bn->state);
-> 3138		enable_irq(bnge_nq0_vector(bn));
-  3139	}
-  3140	
+   145	
+   146	void *fuse_open_finalize(struct fuse_bpf_args *fa,
+   147			       struct inode *inode, struct file *file, bool isdir)
+   148	{
+   149		struct fuse_file *ff = file->private_data;
+   150		struct fuse_open_out *foo = fa->out_args[0].value;
+   151	
+   152		if (ff) {
+   153			ff->fh = foo->fh;
+   154			ff->nodeid = get_fuse_inode(inode)->nodeid;
+   155		}
+ > 156		return 0;
+   157	}
+   158	
 
 -- 
 0-DAY CI Kernel Test Service
