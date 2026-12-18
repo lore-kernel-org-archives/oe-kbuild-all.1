@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572045;
-	b=ADVjVN4w+akvNgMM9yZhIt/innlsD+X2dpAtRdsEHwgLYRma5gipohDlvRedlq9tmYnZ
-	 0LfFv0bjDCaVKeATnH7BDrUN/FsuTW+8QJViXJS6cN/zgbHoSOmAJmGLOdaBMGQX782Wg
-	 HYWLrUVN36NU9XBHP/MOq2VJmTMpINRL6jMmjKkk/YJG5mspmLcFjlUUQXfc0JDhFKXQ7
-	 b1vE/Jjo7s17qiY4acccyonvKJiATZyw4ijWp76FqsKDQk+uGLJOAKVrkbZrMvgRbWWlA
-	 bNXp/X/kEdQUbcerk9MFUoVvdIEPU4ovKr4sN2sPChItXHus9lpW3Jlo0q6FZXmj3KA==
+	t=1797578154;
+	b=yy+y9sAkPBo7kFOXM2xmelZ+DfsKF+bicuAbIqJfhcCiWvf7SszD6qhL36TMN/xTeZOd
+	 Z17rwtGefo9ssfTpPD2rSri6iASLhvhKUeSbrMmPIZc01vwgrv5T6qjg45j5o0ZkpdxFY
+	 0W1AipGBEzKM0HwibjEha4mc8SYtRA7xs0/MxIVazwc+kVAw1oGyfLHCniiVlRnBkn6Ds
+	 nLAuKAE0gBYIoKKqhfohpMm7aL0TCHrJkEh3ohEXvknnGTbvvMPTuJUItT6qCncU1i6ev
+	 H/vtksvA1+DWBFWbE+NKMMuuyBFhUzKPtOayinvJ2jVdhBgylsXLhCrs6oUV4Ol2ZtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578154;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=vAh1pVV1993VjWGNOX4vMa8/pY3VPhNZ1VCK+XBUBfs=;
-	b=PRYa3xmpaSVq3aDQS3V44JH7Rxs7qxKmBelTE1SxJnwUssF4B+ar64OzUKYa9ECdCO99
-	 SMm8xvSAdsJsmcwplRXBu9uuGCssVpQ3ikPo79JOusJEx5OCF7u+0rs/BsTZa5Wk6Cqk7
-	 T0ePQi7N80HI9N5jHd+EaaVx1iICx0NLxPXJKtM9vMtpr09f5jdZeub/XlQzBoU9Le5Mv
-	 SsOE91z/Rqm4Ct0AJhhKXqat6A7mqhHeC/qIV2k+TImOBybARTztBTeA5h+/UxsuiudVZ
-	 eF7QZgP+hKBCAGzZcP5Irp4F6f+Qv22Yhnkuh7ueJ4Puah8p8k2VZtAgAdHzBYQ1jzw==
+	bh=ag9ujhxBnP/DZuN8kATT9sMeLpnetm7dOYFl1l40/K0=;
+	b=vahTfaO34DV/PMcerBNWoEr3R7+yOZnskBgklKugFAJgriQv1EqevoUQ5X9FJ223b1Zs
+	 fxwBQfMFNqN1puFJiL8cz43jKNAjaTSPT0csqkDJ0PCoqmebxyjG5TfD1dRr7v2GEGna9
+	 GKZITXot1xLt7w1fWOc7sSGCq6GXCqrKA6fV8/okaGJ07YNXo+4D0py0+eVOaZf4a+oAM
+	 9E34t+NoRpuIX3bP0+YyZrCjO1Esek5DPDUozeW4OI2LvXtLy1aiGeyyqezz7rEe4Ol3Y
+	 F2lyWPRYJmjz9UW7t3vF4su1Ve37OM8yvI+zHoUI2O1ePjvkBnzFn4vtyxjX6rATj1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cnf096o+;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ftUJPpJq;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E652606A32D
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 05:34:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E652606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D59606A32D
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 07:15:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94D59606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cnf096o+
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ftUJPpJq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797572043; x=1829108043;
+  t=1797578154; x=1829114154;
   h=date:from:to:cc:subject:message-id;
-  bh=vAh1pVV1993VjWGNOX4vMa8/pY3VPhNZ1VCK+XBUBfs=;
-  b=cnf096o+SgCFdEfGkvJhnSqpzB6UQwdeyPEpgBLyrDv3e0JD4/ZPVdCl
-   WQEf7D3oq+6JjqWEPuJBcjmmnKyvqwCFattGFWuNKAehpw8Hwn+3GfAjl
-   wGP2cChLUHaR7U6prnFTlFXh3MjhZtDsqdHmoIBbQ3F/BTD0UP/Wvi3gQ
-   xJFcM/teScqvoAqTwKb4w0m6vGzmXRLX4Uf2vbLHrk6cKM7VyL39QBSrS
-   EXwg2EbhwZPr5VBIIAX9zMs6hy1Hm+CoBOhbj08aqKPEQNJCh7HHeItHK
-   4S17UhFUb/cM18dOODIv1ecBQrc6VCL+ODbcIwzJn48jFGIdmpTySB0v1
-   Q==;
-X-CSE-ConnectionGUID: 8DcCBkKCSQKAxmgYQJqBjg==
-X-CSE-MsgGUID: IORV5b01SHO9kiAGV3YIFQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6639335"
+  bh=ag9ujhxBnP/DZuN8kATT9sMeLpnetm7dOYFl1l40/K0=;
+  b=ftUJPpJq+4ZBBdMa9E0Ms8NIUuEDc/fYoImyz7jjF+4qYTWBgctNq8yU
+   WnegvbDJi2G8AIHk1LCBf1RGVkYEWtox6Uta7XGnXfBngtUtAhbGmVQy9
+   7wAP+EBOi14HvdTif5TPLsrfEtPZVsreOeYXk5C1skaUrFMIeSUNd2F+6
+   uAu/w/G5bdaj6RWSC+hspKgnAK3MNarqvnGMainEvLrylcfz0JvitVcuR
+   uo84JT82RisniMWDGBvyoId24UGOGQHDBLZ0lQjK59piff4wtsH+bNnRN
+   DKKdbRxHHAQ5rRMpGcYbv7FqKVlAx9f219dSzzilkpQQMtnUEexrLj3AG
+   A==;
+X-CSE-ConnectionGUID: YeSM+phlTsuDQueFtbtP1A==
+X-CSE-MsgGUID: 7ojLlXSITlasXOVr8zKoXQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6590118"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6639335"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 21:34:03 -0800
-X-CSE-ConnectionGUID: +HRX6AWlQ7i54gpyLz/QXw==
-X-CSE-MsgGUID: QLxH+G62Qdi0S+KdZ7K5mQ==
+   d="scan'208";a="6590118"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:15:53 -0800
+X-CSE-ConnectionGUID: O2ot/0dwTeC13CGqSttthQ==
+X-CSE-MsgGUID: B9MyLLxCRx+x3yqADh16kA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17812397"
+   d="scan'208";a="18006411"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 17 Dec 2026 21:34:01 -0800
+  by orviesa002.jf.intel.com with ESMTP; 17 Dec 2026 23:15:51 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeQb8-000000004RZ-42bP;
-	Fri, 18 Dec 2026 05:33:42 +0000
-Date: Fri, 18 Dec 2026 06:32:48 +0100
+	id 1xeSBx-000000004Tx-1Fye;
+	Fri, 18 Dec 2026 07:15:49 +0000
+Date: Fri, 18 Dec 2026 08:14:53 +0100
 From: kernel test robot <lkp@intel.com>
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Kees Cook <kees@kernel.org>
-Subject: drivers/misc/lkdtm/usercopy.c:22: warning: "CACHE_SIZE"
- redefined
-Message-ID: <20261218062940.ls0Ifta9-lkp@intel.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android15-6.6 1/1] mm/vmscan.c:2623:15:
+ warning: no previous prototype for 'shrink_inactive_list'
+Message-ID: <20261218080712.0EmgYeX8-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,59 +80,144 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   93204efc930bd7e1d6c4ac323e77b7d1bd856023
-commit: aea729df56c2fde2081a24a7619fbcc541dcb266 lkdtm/usercopy: Avoid unsequenced accesses to cache_size in lkdtm_usercopy_init()
-date:   3 days ago
-config: m68k-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218062940.ls0Ifta9-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 13.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218062940.ls0Ifta9-lkp@intel.com/reproduce)
+Hi xiaofeng,
+
+FYI, the error/warning still remains.
+
+tree:   https://android.googlesource.com/kernel/common android15-6.6
+head:   68a8c127e312f55f187c78494afdb6f8b3d92c67
+commit: 8cb9b0ef9dbf1ee46c01906f91af8e35c12527d1 [1/1] ANDROID: GKI: add vendor hook to reclaim cold pagecache  generated by bufferio in advance.
+config: i386-randconfig-2001-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218080712.0EmgYeX8-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218080712.0EmgYeX8-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: aea729df56c2 ("lkdtm/usercopy: Avoid unsequenced accesses to cache_size in lkdtm_usercopy_init()")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218062940.ls0Ifta9-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218080712.0EmgYeX8-lkp@intel.com/
 
 All warnings (new ones prefixed by >>):
 
->> drivers/misc/lkdtm/usercopy.c:22: warning: "CACHE_SIZE" redefined
-      22 | #define CACHE_SIZE 1024
-         | 
-   In file included from arch/m68k/include/asm/m53xxsim.h:17,
-                    from arch/m68k/include/asm/mcfsim.h:41,
-                    from arch/m68k/include/asm/io_no.h:35,
-                    from arch/m68k/include/asm/io.h:6,
-                    from arch/m68k/include/asm/pgtable_no.h:14,
-                    from arch/m68k/include/asm/pgtable.h:8,
-                    from include/linux/pgtable.h:6,
-                    from include/linux/mm.h:31,
-                    from arch/m68k/include/asm/cacheflush_no.h:8,
-                    from arch/m68k/include/asm/cacheflush.h:3,
-                    from include/linux/cacheflush.h:5,
-                    from include/linux/highmem.h:8,
-                    from drivers/misc/lkdtm/usercopy.c:8:
-   arch/m68k/include/asm/m53xxacr.h:60: note: this is the location of the previous definition
-      60 | #define CACHE_SIZE      0x4000          /* 16k of unified cache */
-         | 
+   mm/vmscan.c:1043:15: warning: no previous prototype for 'shrink_slab' [-Wmissing-prototypes]
+    1043 | unsigned long shrink_slab(gfp_t gfp_mask, int nid,
+         |               ^~~~~~~~~~~
+>> mm/vmscan.c:2623:15: warning: no previous prototype for 'shrink_inactive_list' [-Wmissing-prototypes]
+    2623 | unsigned long shrink_inactive_list(unsigned long nr_to_scan,
+         |               ^~~~~~~~~~~~~~~~~~~~
 
 
-vim +/CACHE_SIZE +22 drivers/misc/lkdtm/usercopy.c
+vim +/shrink_inactive_list +2623 mm/vmscan.c
 
-    14	
-    15	/*
-    16	 * Many of the tests here end up using const sizes, but those would
-    17	 * normally be ignored by hardened usercopy, so force the compiler
-    18	 * into choosing the non-const path to make sure we trigger the
-    19	 * hardened usercopy checks by added "unconst" to all the const copies,
-    20	 * and making sure "cache_size" isn't optimized into a const.
-    21	 */
-  > 22	#define CACHE_SIZE 1024
-    23	static volatile size_t unconst;
-    24	static volatile size_t cache_size = CACHE_SIZE;
-    25	static struct kmem_cache *whitelist_cache;
-    26	
+  2618	
+  2619	/*
+  2620	 * shrink_inactive_list() is a helper for shrink_node().  It returns the number
+  2621	 * of reclaimed pages
+  2622	 */
+> 2623	unsigned long shrink_inactive_list(unsigned long nr_to_scan,
+  2624			struct lruvec *lruvec, struct scan_control *sc,
+  2625			enum lru_list lru)
+  2626	{
+  2627		LIST_HEAD(folio_list);
+  2628		unsigned long nr_scanned;
+  2629		unsigned int nr_reclaimed = 0;
+  2630		unsigned long nr_taken;
+  2631		struct reclaim_stat stat;
+  2632		bool file = is_file_lru(lru);
+  2633		enum vm_event_item item;
+  2634		struct pglist_data *pgdat = lruvec_pgdat(lruvec);
+  2635		bool stalled = false;
+  2636	
+  2637		while (unlikely(too_many_isolated(pgdat, file, sc))) {
+  2638			if (stalled)
+  2639				return 0;
+  2640	
+  2641			/* wait a bit for the reclaimer. */
+  2642			stalled = true;
+  2643			reclaim_throttle(pgdat, VMSCAN_THROTTLE_ISOLATED);
+  2644	
+  2645			/* We are about to die and free our memory. Return now. */
+  2646			if (fatal_signal_pending(current))
+  2647				return SWAP_CLUSTER_MAX;
+  2648		}
+  2649	
+  2650		lru_add_drain();
+  2651	
+  2652		spin_lock_irq(&lruvec->lru_lock);
+  2653	
+  2654		nr_taken = isolate_lru_folios(nr_to_scan, lruvec, &folio_list,
+  2655					     &nr_scanned, sc, lru);
+  2656	
+  2657		__mod_node_page_state(pgdat, NR_ISOLATED_ANON + file, nr_taken);
+  2658		item = PGSCAN_KSWAPD + reclaimer_offset();
+  2659		if (!cgroup_reclaim(sc))
+  2660			__count_vm_events(item, nr_scanned);
+  2661		__count_memcg_events(lruvec_memcg(lruvec), item, nr_scanned);
+  2662		__count_vm_events(PGSCAN_ANON + file, nr_scanned);
+  2663	
+  2664		spin_unlock_irq(&lruvec->lru_lock);
+  2665	
+  2666		if (nr_taken == 0)
+  2667			return 0;
+  2668	
+  2669		nr_reclaimed = shrink_folio_list(&folio_list, pgdat, sc, &stat, false);
+  2670		trace_android_vh_handle_trylock_failed_folio(&folio_list);
+  2671	
+  2672		spin_lock_irq(&lruvec->lru_lock);
+  2673		move_folios_to_lru(lruvec, &folio_list);
+  2674	
+  2675		__mod_node_page_state(pgdat, NR_ISOLATED_ANON + file, -nr_taken);
+  2676		item = PGSTEAL_KSWAPD + reclaimer_offset();
+  2677		if (!cgroup_reclaim(sc))
+  2678			__count_vm_events(item, nr_reclaimed);
+  2679		__count_memcg_events(lruvec_memcg(lruvec), item, nr_reclaimed);
+  2680		__count_vm_events(PGSTEAL_ANON + file, nr_reclaimed);
+  2681		spin_unlock_irq(&lruvec->lru_lock);
+  2682	
+  2683		lru_note_cost(lruvec, file, stat.nr_pageout, nr_scanned - nr_reclaimed);
+  2684		mem_cgroup_uncharge_list(&folio_list);
+  2685		free_unref_page_list(&folio_list);
+  2686	
+  2687		/*
+  2688		 * If dirty folios are scanned that are not queued for IO, it
+  2689		 * implies that flushers are not doing their job. This can
+  2690		 * happen when memory pressure pushes dirty folios to the end of
+  2691		 * the LRU before the dirty limits are breached and the dirty
+  2692		 * data has expired. It can also happen when the proportion of
+  2693		 * dirty folios grows not through writes but through memory
+  2694		 * pressure reclaiming all the clean cache. And in some cases,
+  2695		 * the flushers simply cannot keep up with the allocation
+  2696		 * rate. Nudge the flusher threads in case they are asleep.
+  2697		 */
+  2698		if (stat.nr_unqueued_dirty == nr_taken) {
+  2699			wakeup_flusher_threads(WB_REASON_VMSCAN);
+  2700			/*
+  2701			 * For cgroupv1 dirty throttling is achieved by waking up
+  2702			 * the kernel flusher here and later waiting on folios
+  2703			 * which are in writeback to finish (see shrink_folio_list()).
+  2704			 *
+  2705			 * Flusher may not be able to issue writeback quickly
+  2706			 * enough for cgroupv1 writeback throttling to work
+  2707			 * on a large system.
+  2708			 */
+  2709			if (!writeback_throttling_sane(sc))
+  2710				reclaim_throttle(pgdat, VMSCAN_THROTTLE_WRITEBACK);
+  2711		}
+  2712	
+  2713		sc->nr.dirty += stat.nr_dirty;
+  2714		sc->nr.congested += stat.nr_congested;
+  2715		sc->nr.unqueued_dirty += stat.nr_unqueued_dirty;
+  2716		sc->nr.writeback += stat.nr_writeback;
+  2717		sc->nr.immediate += stat.nr_immediate;
+  2718		sc->nr.taken += nr_taken;
+  2719		if (file)
+  2720			sc->nr.file_taken += nr_taken;
+  2721	
+  2722		trace_mm_vmscan_lru_shrink_inactive(pgdat->node_id,
+  2723				nr_scanned, nr_reclaimed, &stat, sc->priority, file);
+  2724		return nr_reclaimed;
+  2725	}
+  2726	EXPORT_SYMBOL(shrink_inactive_list);
+  2727	
 
 -- 
 0-DAY CI Kernel Test Service
