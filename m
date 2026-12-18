@@ -1,55 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581407;
-	b=t3aWMFxkr+SxvjIJ3FUg3k1GfDPb6BroFkYFRqHOtDZb/Sa5VK7j3l9yXbHJ0IVJ+dVB
-	 ehVubaeruEa0RIs5QLw1v/ERXxi2CikY9assSDvGAZbxFVL/VTKODgvmDFXIayFNX3iP5
-	 Mogo2EjhuwmJtvKzUZWa0oCo/He1iOsLFswNiRGOJHgAXOHt1I8S8QwaOojPlVNLjzW5q
-	 a5BG+oVk8x7eh5iShjnkVb+Uchv5utskhdibAypSuoLk2T8shBB4PCYe1g5pd45hE42Xr
-	 UKr2m0cmy406zKL3vMv1FYKq+sAo62/cMaowC9rN1n4AlGoEZxAhGSY9CdtlnNJsasw==
+	t=1797582018;
+	b=tEJxx22CdIq/0V+7gDOQ50NvGV5VzgRxmpwAl8nTh7i6rCuQsePcLzZJ5ULYuFyc7XkQ
+	 Td4mAjoBsa9+ZyCv/eHv3bdI/snWed3WYRjkc4e2SnE6/tK/mPt60DwdMdlR5s/9CKMER
+	 0HAT5lu48J7a79ltUnI6YTJ95fHxXIXq3WhUmvkb/GgPEjX74QjPPrOLSmSoq+iafaIsB
+	 C2ZxO9H7Nus2zoO9TGjfW3pg/7jBFeIbbR0VWAulEhzArycHssEXdlNavdqUpwOCgK9mr
+	 8gGSrHNYeYIUENgCrDw87+SxcR95TnR8Lc3xu9GQIoNJQkKN2vGeypipiy9uqUguQpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581407;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2t4fZejDXS3fM2Z4Q3oF17Ni5m9a5MyJ8CS7qTS+H4k=;
-	b=o8SU8Taywer1dkByLAqnUjq9hFzkiiGpwNeFC9Qj2efeygpt845Csfnt90YnXla9Hj7w
-	 DK7NBTp9GHRoPiQwhDz9rmEkKJ6jEqrcpZciXp//uLJvIlaFdwjrTxIj8aNf0Avt97W1W
-	 RFpAUDcFLv8C0ThK/06uqhMA6gLc8q4GwDFJTHr6qks7f4is/twJtBtW3dxS9sTtIGs2y
-	 iowMenstCfNlYLISNdKLLb5OhiF6fMxuDf8Aa0mEDrI0Qo/M5F/7OL1IJGVu/bVev8WCh
-	 mRECxz1cnH++SHXXyP/K/HPrQ3VA2Kj1HrOf5jg75tXhR3QthRkUBJPmABfGcNPrriw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582018;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=SxyRIkCQ/VYloav1CDTaGDXNXfPkUUZbQDzSfB9y/II=;
+	b=GC9BkmMZsJEso+Y/G3WS88wvJO6XParxdmqSjvzn0pX2rRCvripSANOtOnpGHNbNQw+1
+	 9UahsNEgzluBun2LCDvpRy7bUHY9Htt8RQslZMxO9pNuACTM5SAPTYRQmoWL/qrNY33Ri
+	 g9DQwCZqD9l0fWFOoUnGAkk67IlORGCcnHCkvzF0Z1wh4socxB7VyG+6vapoFijvsmkeU
+	 JIBMKrRS4UoKnOAmM1gMts0wIQ6ktetaL3SS95vEEfpqJTy85+KSczFB+AYUyXDbqN+Qr
+	 6Cc/GOBtGtbqhAQvgVpKeD9NDEYGGaKPdDL8MOolcgc/7EftGozDSSfDlr63uybObDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byi+2g9t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jukyg9Vu;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346FB606A332
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 08:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79441606A683
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 08:20:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79441606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byi+2g9t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAFCC1F00AED
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 08:10:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797581406;
-	bh=2t4fZejDXS3fM2Z4Q3oF17Ni5m9a5MyJ8CS7qTS+H4k=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=byi+2g9tLT6SLEye2m0Gbg1aOk7+5B1tvK9S03tLRZ6jdCkeMyorHg/ddk9vvatvJ
-	 vM+cLJzc8L1Bt8Vob7z3+mwENIbdSZ/pvTwopOmOEXsOQKlVOldhWfswtnXOvDA8ZA
-	 OtzZlg5QS1z/yWPzRoC7/A1r2kD1Jl1Ptx8Iply7UvgDzboQSckCwK3JRvf43Me4R0
-	 4m3i3cIgbaIQFWRsZRsIu2wF0zjH+tEQh55y1vteWQgKYkrtQTWTxd+0xXJ2JMgixm
-	 uTsDtheZT88BmgnJVwvbhETdu7WYp6rboH5XVw9cSqURl3C7RC4tdEc+mXgzDeLC6B
-	 Ec/S60rqwRfhw==
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso1894850a12.1
-        for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 00:10:06 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEschc/QQNjwZ5zn2ZQFQLbauMFvSpWPXUbF1KvpRwZ3d/AJMaU+7InMuIgrygNAkaSdm+SixTnsR3udH+2@lists.linux.dev
-X-Gm-Message-State: AB4q+uEBfn35pSya2eylPwHS6M6VgYVNxIZIbFeYMWcZgTxvDmTmkYP4
-	FJ8Jb/+LpGt2pZXKtkf6Vq2A3F4O+VbcUCsqqlie+B0PBkiqMJHmnHx7vM386j6G79r8Uv/UI5h
-	epdFkG3Incni8FJ+/ViU35eTCNDr4qUI=
-X-Received: by 2002:a05:6402:42ca:b0:6b1:c7d9:b631 with SMTP id
- 4fb4d7f45d1cf-6cb35d413d1mr2496438a12.23.1797581405434; Fri, 18 Dec 2026
- 00:10:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jukyg9Vu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797582018; x=1829118018;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=SxyRIkCQ/VYloav1CDTaGDXNXfPkUUZbQDzSfB9y/II=;
+  b=Jukyg9VuUA02X58xu6PPosIMdcAtXU+kYKxk8ef2VvXSe4kPzrStMR/g
+   QMKHtoWpbKhBdZgfd6NslfQ5AiHke/AC+aSq4PwXhCwfEmbbMvZnPcAVy
+   RTIkbo6dpK3Qv2T2I7MPr6SpwivPnMICYIGolqzqLCT31WGA57+0cMUIy
+   GOIhx1LR0c908tR/bMKNHdHG4thecxaqYrgnVghHVtOztuYESlogogI3g
+   fK9BuSAnBTGDRFKd/p5jb5ca+TBHIXDZj/m27zQVBLGAwckNB1/l3PQ7l
+   xRpiMA4aXZIhtzKCdS7QJGKQj0kI9fBQJVpAWF10R/6HNt/2EQwG3SG91
+   Q==;
+X-CSE-ConnectionGUID: sMtLXFjzSy6aGC63DiFQhg==
+X-CSE-MsgGUID: pnjQgBZbRCWy7G8J2GtbIw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6761322"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6761322"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:18:56 -0800
+X-CSE-ConnectionGUID: 6Vuy1x+xQTqCUXw5acyUVg==
+X-CSE-MsgGUID: AbRDaoYSQVGFmyUynGtnWw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18007474"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa005.fm.intel.com with ESMTP; 18 Dec 2026 00:18:53 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xeTAx-000000004VV-0RbB;
+	Fri, 18 Dec 2026 08:18:51 +0000
+Date: Fri, 18 Dec 2026 09:18:18 +0100
+From: kernel test robot <lkp@intel.com>
+To: Peter Kaestle <peter@piie.net>, hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: oe-kbuild-all@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	rafael@kernel.org, daniel.lezcano@kernel.org, rui.zhang@intel.com,
+	lukasz.luba@arm.com, linux-pm@vger.kernel.org, corbet@lwn.net,
+	skhan@linuxfoundation.org, rdunlap@infradead.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH 6/7] tools/thermal: Add interactive acerhdf hardware test
+Message-ID: <20261218091818.WQhRU7gN-lkp@intel.com>
+References: <20261216222238.58175-7-peter@piie.net>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -59,43 +86,47 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218085258.jNEbDpik-lkp@intel.com>
-In-Reply-To: <20261218085258.jNEbDpik-lkp@intel.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 18 Dec 2026 17:09:52 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_Hk=nzMBx9pHJ7RG3kgc8rupabnJsENwZuQ599j+OWEQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pEzzvN_ujddHp_QhzDK-IilWZUiirrQTsY1Qy7Yp7cIuX2_b4EtFviIBw
-Message-ID: <CAKYAXd_Hk=nzMBx9pHJ7RG3kgc8rupabnJsENwZuQ599j+OWEQ@mail.gmail.com>
-Subject: Re: fs/ntfs/attrib.c:5314:8-15: WARNING: ERR_CAST can be used with bmp_vi
-To: kernel test robot <lkp@intel.com>
-Cc: Hyunchul Lee <hyc.lee@gmail.com>, oe-kbuild-all@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216222238.58175-7-peter@piie.net>
 
-On Fri, Dec 18, 2026 at 4:57=E2=80=AFPM kernel test robot <lkp@intel.com> w=
-rote:
->
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.gi=
-t master
-> head:   93204efc930bd7e1d6c4ac323e77b7d1bd856023
-> commit: 56cc42a7b3878ad1450d04713beabeb3e7447b14 ntfs: return errors from=
- ntfs_attr_readall
-> date:   4 months ago
-> config: sparc64-randconfig-r2111-20261217 (https://download.01.org/0day-c=
-i/archive/20261218/20261218085258.jNEbDpik-lkp@intel.com/config)
-> compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 0=
-38a67bd2ec183fbab25d528267965ae7f74ce5c)
->
-> If you fix the issue in a separate patch/commit (i.e. not just a new vers=
-ion of
-> the same patch/commit), kindly add following tags
-> | Fixes: 56cc42a7b387 ("ntfs: return errors from ntfs_attr_readall")
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261218085258.jNEbDpik-l=
-kp@intel.com/
->
-> cocci warnings: (new ones prefixed by >>)
-> >> fs/ntfs/attrib.c:5314:8-15: WARNING: ERR_CAST can be used with bmp_vi
-I will fix it:)
-Thanks for the report!
+Hi Peter,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 0c96cc29d5403fd53da416cbb3689282fecf5b24]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Peter-Kaestle/platform-x86-acerhdf-Restore-polling-and-apply-fan-thresholds-at-load/20261216-232230
+base:   0c96cc29d5403fd53da416cbb3689282fecf5b24
+patch link:    https://lore.kernel.org/r/20261216222238.58175-7-peter%40piie.net
+patch subject: [PATCH 6/7] tools/thermal: Add interactive acerhdf hardware test
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
+sphinx: sphinx-build 9.2.0
+reproduce: (https://download.01.org/0day-ci/archive/20261218/20261218091818.WQhRU7gN-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218091818.WQhRU7gN-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   Using alabaster theme
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
+>> Documentation/admin-guide/thermal/acerhdf.rst:4: WARNING: Title underline too short.
+
+
+vim +4 Documentation/admin-guide/thermal/acerhdf.rst
+
+     2	
+     3	Acer Aspire One fan control
+   > 4	==========================
+     5	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
