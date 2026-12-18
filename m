@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578154;
-	b=yy+y9sAkPBo7kFOXM2xmelZ+DfsKF+bicuAbIqJfhcCiWvf7SszD6qhL36TMN/xTeZOd
-	 Z17rwtGefo9ssfTpPD2rSri6iASLhvhKUeSbrMmPIZc01vwgrv5T6qjg45j5o0ZkpdxFY
-	 0W1AipGBEzKM0HwibjEha4mc8SYtRA7xs0/MxIVazwc+kVAw1oGyfLHCniiVlRnBkn6Ds
-	 nLAuKAE0gBYIoKKqhfohpMm7aL0TCHrJkEh3ohEXvknnGTbvvMPTuJUItT6qCncU1i6ev
-	 H/vtksvA1+DWBFWbE+NKMMuuyBFhUzKPtOayinvJ2jVdhBgylsXLhCrs6oUV4Ol2ZtA==
+	t=1797578754;
+	b=Ihni7xZCqBP8goQETZZtztfhObitTpZQ8GMKQocBdP6jiNYnrUECXA8HPCtsQa5JKzAF
+	 pusE2TDxr8DtDInIA2yzh7xyI4vGSDgXPiPyTzeqGDh5tBaGfo+h8gMQzzou3c6SM31cP
+	 jjYgkeUrdnuQ6klHnQF0FoG2AtAW+xDOoeX1iQK5INPaqIRPCfqXlQuTpqip6Cfw+UpJy
+	 wsqqvNIOBtRIkyh9uBVXGwNfjSgQSIm7y50o6UMfWG2JQEKX/saM0veUnHoQDqQMwDXGu
+	 fGSrfhuYlbTOKCzttXQjVDXYYEvLICS2ZtIJK7D731ifHSs+EH4ecN6KGY+vkWi9LBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578754;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=ag9ujhxBnP/DZuN8kATT9sMeLpnetm7dOYFl1l40/K0=;
-	b=vahTfaO34DV/PMcerBNWoEr3R7+yOZnskBgklKugFAJgriQv1EqevoUQ5X9FJ223b1Zs
-	 fxwBQfMFNqN1puFJiL8cz43jKNAjaTSPT0csqkDJ0PCoqmebxyjG5TfD1dRr7v2GEGna9
-	 GKZITXot1xLt7w1fWOc7sSGCq6GXCqrKA6fV8/okaGJ07YNXo+4D0py0+eVOaZf4a+oAM
-	 9E34t+NoRpuIX3bP0+YyZrCjO1Esek5DPDUozeW4OI2LvXtLy1aiGeyyqezz7rEe4Ol3Y
-	 F2lyWPRYJmjz9UW7t3vF4su1Ve37OM8yvI+zHoUI2O1ePjvkBnzFn4vtyxjX6rATj1A==
+	bh=ZbwRiYYDKzME3eKOSwhoIYV5HlYGJV9dZkZ37bs+zuU=;
+	b=yEK8hjCsYVnN92j3vNoFi7ymDtX7EDUK12dQKBXCmMNbBKObA51ljEAR0CquLZTFsxlk
+	 b27zJIul64d3Fh41Qbn5M0Y8rUMcHOQOKcRNJuDrNYmth/o32Ndk5wBcQ+tsAsRfXgzzp
+	 XWU/2q7xYTXssy4RhkrYDlnskB8SjKeWQjOeeZDdizN2rFHikuRbPILYiD1onY1HbovhF
+	 NFx3Op9+eroOoqW8zEd/4g7OVYl4uwo3zB8L4ii+EqFfu9sWKFNaEvHMkRbbsfYlt0dnD
+	 RNuH1Ow0cbjdJjrDdeiXuo/MhuT+Oy487sWaBhokRTPrkmK5MEzCq8GyHAe3wHIFizg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ftUJPpJq;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ECsfhMld;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D59606A32D
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 07:15:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94D59606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03DC8606A32E
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 18 Dec 2026 07:25:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03DC8606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ftUJPpJq
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ECsfhMld
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797578154; x=1829114154;
+  t=1797578755; x=1829114755;
   h=date:from:to:cc:subject:message-id;
-  bh=ag9ujhxBnP/DZuN8kATT9sMeLpnetm7dOYFl1l40/K0=;
-  b=ftUJPpJq+4ZBBdMa9E0Ms8NIUuEDc/fYoImyz7jjF+4qYTWBgctNq8yU
-   WnegvbDJi2G8AIHk1LCBf1RGVkYEWtox6Uta7XGnXfBngtUtAhbGmVQy9
-   7wAP+EBOi14HvdTif5TPLsrfEtPZVsreOeYXk5C1skaUrFMIeSUNd2F+6
-   uAu/w/G5bdaj6RWSC+hspKgnAK3MNarqvnGMainEvLrylcfz0JvitVcuR
-   uo84JT82RisniMWDGBvyoId24UGOGQHDBLZ0lQjK59piff4wtsH+bNnRN
-   DKKdbRxHHAQ5rRMpGcYbv7FqKVlAx9f219dSzzilkpQQMtnUEexrLj3AG
-   A==;
-X-CSE-ConnectionGUID: YeSM+phlTsuDQueFtbtP1A==
-X-CSE-MsgGUID: 7ojLlXSITlasXOVr8zKoXQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6590118"
+  bh=ZbwRiYYDKzME3eKOSwhoIYV5HlYGJV9dZkZ37bs+zuU=;
+  b=ECsfhMld1ineMaNpN+ppGkl6F6jJUQWHWSdTXMJ3lKJxWdZfaQyBhixD
+   T9IxJYH8piPfaRN4gVZILj+2+tKq/is+n9ktMNs5dkSvoFQzXsI/FLARX
+   qlBq2vPU36CDyNvVwwLYQfEbZE9RBCcyc+Km7hrBcnEjgFpAmbVRs9ZLC
+   iIW0NCtDR7OwTQlVSHsoF64sWDgkFSH/N4UbBIvaQHuHJUseVii3iW7xG
+   Z8re/R1cb0R0wZieWOG0KJJtS6cdh7v5iRSBjAA8yYEwTJoxmaF44EDhZ
+   JFo3JiVrlUNTz+mtZ/c0V/7Cr/3f0RZ3zNCHMswQmjrbuPH72dzix8ziF
+   Q==;
+X-CSE-ConnectionGUID: zn3kjkQ2TFGFxKp8D2HaWg==
+X-CSE-MsgGUID: X09G7E6sRX2QbqqZUxPtJw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6647372"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6590118"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:15:53 -0800
-X-CSE-ConnectionGUID: O2ot/0dwTeC13CGqSttthQ==
-X-CSE-MsgGUID: B9MyLLxCRx+x3yqADh16kA==
+   d="scan'208";a="6647372"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:25:54 -0800
+X-CSE-ConnectionGUID: 3tnPif1kSaS70afXPIQ7Hw==
+X-CSE-MsgGUID: o3T2owrMRN2UFxtOvwuiFQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18006411"
+   d="scan'208";a="9450281"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 17 Dec 2026 23:15:51 -0800
+  by orviesa010.jf.intel.com with ESMTP; 17 Dec 2026 23:25:51 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeSBx-000000004Tx-1Fye;
-	Fri, 18 Dec 2026 07:15:49 +0000
-Date: Fri, 18 Dec 2026 08:14:53 +0100
+	id 1xeSLd-000000004U9-22Hr;
+	Fri, 18 Dec 2026 07:25:49 +0000
+Date: Fri, 18 Dec 2026 08:25:22 +0100
 From: kernel test robot <lkp@intel.com>
 To: cros-kernel-buildreports@googlegroups.com
 Cc: oe-kbuild-all@lists.linux.dev
 Subject: [android-common:android15-6.6 1/1] mm/vmscan.c:2623:15:
- warning: no previous prototype for 'shrink_inactive_list'
-Message-ID: <20261218080712.0EmgYeX8-lkp@intel.com>
+ warning: no previous prototype for function 'shrink_inactive_list'
+Message-ID: <20261218081721.KMNXhEk9-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -87,23 +87,65 @@ FYI, the error/warning still remains.
 tree:   https://android.googlesource.com/kernel/common android15-6.6
 head:   68a8c127e312f55f187c78494afdb6f8b3d92c67
 commit: 8cb9b0ef9dbf1ee46c01906f91af8e35c12527d1 [1/1] ANDROID: GKI: add vendor hook to reclaim cold pagecache  generated by bufferio in advance.
-config: i386-randconfig-2001-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218080712.0EmgYeX8-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218080712.0EmgYeX8-lkp@intel.com/reproduce)
+config: arm64-randconfig-2000-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218081721.KMNXhEk9-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project e9ba9d2a90c9f7f4776575ed40d099c80fc7fed3)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218081721.KMNXhEk9-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218080712.0EmgYeX8-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218081721.KMNXhEk9-lkp@intel.com/
 
 All warnings (new ones prefixed by >>):
 
-   mm/vmscan.c:1043:15: warning: no previous prototype for 'shrink_slab' [-Wmissing-prototypes]
+   In file included from mm/vmscan.c:15:
+   In file included from include/linux/mm.h:2238:
+   include/linux/vmstat.h:522:36: warning: arithmetic between different enumeration types ('enum node_stat_item' and 'enum lru_list') [-Wenum-enum-conversion]
+     522 |         return node_stat_name(NR_LRU_BASE + lru) + 3; // skip "nr_"
+         |                               ~~~~~~~~~~~ ^ ~~~
+   In file included from mm/vmscan.c:30:
+   include/linux/mm_inline.h:49:41: warning: arithmetic between different enumeration types ('enum node_stat_item' and 'enum lru_list') [-Wenum-enum-conversion]
+      49 |         __mod_lruvec_state(lruvec, NR_LRU_BASE + lru, nr_pages);
+         |                                    ~~~~~~~~~~~ ^ ~~~
+   include/linux/mm_inline.h:51:22: warning: arithmetic between different enumeration types ('enum zone_stat_item' and 'enum lru_list') [-Wenum-enum-conversion]
+      51 |                                 NR_ZONE_LRU_BASE + lru, nr_pages);
+         |                                 ~~~~~~~~~~~~~~~~ ^ ~~~
+   mm/vmscan.c:678:51: warning: arithmetic between different enumeration types ('enum zone_stat_item' and 'enum lru_list') [-Wenum-enum-conversion]
+     678 |                         size += zone_page_state(zone, NR_ZONE_LRU_BASE + lru);
+         |                                                       ~~~~~~~~~~~~~~~~ ^ ~~~
+   mm/vmscan.c:1043:15: warning: no previous prototype for function 'shrink_slab' [-Wmissing-prototypes]
     1043 | unsigned long shrink_slab(gfp_t gfp_mask, int nid,
-         |               ^~~~~~~~~~~
->> mm/vmscan.c:2623:15: warning: no previous prototype for 'shrink_inactive_list' [-Wmissing-prototypes]
+         |               ^
+   mm/vmscan.c:1043:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+    1043 | unsigned long shrink_slab(gfp_t gfp_mask, int nid,
+         | ^
+         | static 
+   mm/vmscan.c:2442:4: warning: arithmetic between different enumeration types ('enum vm_event_item' and 'enum zone_type') [-Wenum-enum-conversion]
+    2442 |                         __count_zid_vm_events(PGSCAN_SKIP, zid, nr_skipped[zid]);
+         |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/vmstat.h:135:34: note: expanded from macro '__count_zid_vm_events'
+     135 |         __count_vm_events(item##_NORMAL - ZONE_NORMAL + zid, delta)
+         |                           ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~
+>> mm/vmscan.c:2623:15: warning: no previous prototype for function 'shrink_inactive_list' [-Wmissing-prototypes]
     2623 | unsigned long shrink_inactive_list(unsigned long nr_to_scan,
-         |               ^~~~~~~~~~~~~~~~~~~~
+         |               ^
+   mm/vmscan.c:2623:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+    2623 | unsigned long shrink_inactive_list(unsigned long nr_to_scan,
+         | ^
+         | static 
+   mm/vmscan.c:2971:51: warning: arithmetic between different enumeration types ('enum node_stat_item' and 'enum lru_list') [-Wenum-enum-conversion]
+    2971 |         inactive = lruvec_page_state(lruvec, NR_LRU_BASE + inactive_lru);
+         |                                              ~~~~~~~~~~~ ^ ~~~~~~~~~~~~
+   mm/vmscan.c:2972:49: warning: arithmetic between different enumeration types ('enum node_stat_item' and 'enum lru_list') [-Wenum-enum-conversion]
+    2972 |         active = lruvec_page_state(lruvec, NR_LRU_BASE + active_lru);
+         |                                            ~~~~~~~~~~~ ^ ~~~~~~~~~~
+   mm/vmscan.c:7018:3: warning: arithmetic between different enumeration types ('enum vm_event_item' and 'enum zone_type') [-Wenum-enum-conversion]
+    7018 |                 __count_zid_vm_events(ALLOCSTALL, sc->reclaim_idx, 1);
+         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/vmstat.h:135:34: note: expanded from macro '__count_zid_vm_events'
+     135 |         __count_vm_events(item##_NORMAL - ZONE_NORMAL + zid, delta)
+         |                           ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~
+   10 warnings generated.
 
 
 vim +/shrink_inactive_list +2623 mm/vmscan.c
