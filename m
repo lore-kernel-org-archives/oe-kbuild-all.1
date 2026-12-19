@@ -1,77 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797685167;
-	b=h6GsWn4k4lBn9TF9EV/TSL9wR1rGrJM33IiLgiyt1Vllc0/OgbADb0J/FB89LjNvrCsN
-	 iP9/WtYlzaOH7NBECFugd0KuAc/dOzGkpbUqYNUWXvliybkc5dg+ADqgF68Wi9YK5UVi0
-	 8Tz1K8/RuGF5VvsHBG5OjmvQrtvbsdIl88HwlbF8BFL8NoBVVAMCknwShjs0JnVou0ThA
-	 aN3QAVVq+f1eqhrd54FtDVhdZqpp53uyxIs5H0jhIrJ5MVANNDV0EXRBKFdWV2nHu8I2s
-	 gr5fEeemPt3UusL+DI4vWl8vmW0MGeyr6BTsLngJ4/Fya//4xyzeJMuGMpMuHGPZySw==
+	t=1797690693;
+	b=bLA8KJkBEIs86f2SQeinQGsoJTi42v4uZJLNZQzHEBRt0uomYiBkCCSBvlvxQ2GDQ/EJ
+	 /y0e+K6Ea3/yFdLDf4y0ImUoD1bWwYqdbwrtzwEZIANCXybMAwO745vw4Udz6JvLYBhz2
+	 JuL7i9l9Lnr7pLWw0NuMP3NES1KySqv1HiZrc7cvwg0aPxa7/4vfy7EDpbl5I2YPWX/k5
+	 0YBaAcaTxJuhsfYl1xDT7A2QLmwXiwwj+bsmHUqmEDeebFvdSHAjku74/xFKWNkGwcwKx
+	 JsUUbi4ZH2qXLTAryfQ+r01Yhy10NsZPDAihMJlSsZIeY8MQnxPZTMtFXv73viHU2RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797685167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797690693;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=xvEn9dNk+Dx+qA0OXnPO60P9wrVonLQf4Oc/YfSuKaw=;
-	b=LsAikzmjxrJV+Oh09fOkDdawaeJCF4sJM3xvpRy2DiBst/eSCUqUquGAE9Tv8/buZKh9
-	 6RwPim8EjOjkG3U0Uzg7FK81c3SWMefLNtnyTBwlW1TBF7ZaZaVBTyufvukPaNd6ISgOC
-	 lZuvvjWUpTiS5Rku/FBKega5kXBj+gycmX/BFyjS08nG54vMNtgnNJtfAB+FG7tLMeZ1R
-	 PtJZf3WkOp6T0P0rMsNcdWLOeDUeFPY2bWtf+750TfeSCydiBha4zIx7WQKOutn4NuDfm
-	 abal4wLP+4a4XIEovEeY3OY2Yy39+9406uSArlQF4Y0jGCAPdXp7Nft/GaR0NBHJ6RA==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=9Lp7VvQJJyqAkzT3ZtRxI+D+2mcwRnOmrexhkOwEoIE=;
+	b=vkt6CbHj6UypUA1NdHQlaYCPbDB8ehDjNr7pncPQvlzmW3lp/kq3vo6MJYcNf74Kaidg
+	 B2rJ3FhYtFQydQoZ5prkzVODRaqQD+6Vx9rqWxacM1c3KJGl86nh50PLWVD5WNKziIt2k
+	 H7/dB9JJonexpFDY3fLAS+KNQ11OpeeOUW9PK/aC/IDSSeP7WyCx3v6xVV3OFYfnZdazd
+	 tbDNCClDBSklNu2Xm7aV5LZih8tZ+JUi3/Y42ge477thmSFoN/iNKfTwHuY18rgUAZyuI
+	 tstryWzEVtHiraTYl32auRBLsz1SmgY0M0TxYG6y81FAnfhKqJEldzP+NkE+1OUX1gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S3ShvUwy;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hsiFxVZS;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED851606A32F
-	for <oe-kbuild-all@lists.linux.dev>; Sat, 19 Dec 2026 12:59:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED851606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B6B606A332
+	for <oe-kbuild-all@lists.linux.dev>; Sat, 19 Dec 2026 14:31:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20B6B606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S3ShvUwy
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hsiFxVZS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797685168; x=1829221168;
-  h=date:from:to:cc:subject:message-id;
-  bh=xvEn9dNk+Dx+qA0OXnPO60P9wrVonLQf4Oc/YfSuKaw=;
-  b=S3ShvUwy4jsw53gw2glKoxZipZJJTMiyRsGwjRecVECzLqSKfNoEZTUx
-   vS8Du6gOS7y49jQ/1SqS1imuo9uv/gCFjf8lmLnZTgfovb4ottKZAYy5R
-   SgjWJz+Rng7NQDeE2x14F5Hjtgug4nKzLQmcgBva3eAdvcGRGwtOJKcAH
-   p5QQA6Tj3PfygBG8nn/bdJl/+tbLD5SNPD9BT4juIb6kZxBEOSqbhydjP
-   dVxkAlJA30Lg+j5JC4PHcw1Xyi3vzcflogMVdo19k0bPnCUApgPhBapxP
-   PTl9Lp0VVQzQPQwneKKVSg/DI6C2OB0BTycCk6E5QsDToa4gup+fwnN9R
-   Q==;
-X-CSE-ConnectionGUID: 1/X8VjV5QNeCb/VhV193tQ==
-X-CSE-MsgGUID: GTp4WvVhSauVUd0pKNt3Rg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6811450"
+  t=1797690693; x=1829226693;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=9Lp7VvQJJyqAkzT3ZtRxI+D+2mcwRnOmrexhkOwEoIE=;
+  b=hsiFxVZSu3B/v5gcEMtQDI1BnnJ9Bpgu4MhkpBdRXlRKZc3mT6v0Z6qk
+   ADXQqbsBJkryxPfTIpAYncvtVD0uuvcsLnvY2BcFLcIEqhoYaif+Hqwtk
+   b3I03jjp6hIXx2Z+UO+08lr7oy6PEWka0XfYBB78DmW5WjlAXT5P9INl7
+   E+S3wJ4OggITzOXjBrldEl6nayxH9amrZJGWmiZpexq658rm+IQCJmPHp
+   qkVc1vke4jpFkx1h2QwTSd45XWsc4ej8UAq3Q50V5aRRdYoCQv8jjpHoq
+   17Tw5KAIXLM3uskwhy3x+EqgSuRIcYHibX/KPVa++vXBYm2/Dj41sSWbI
+   A==;
+X-CSE-ConnectionGUID: 8sXyncmYQFipcE+J/s4C6w==
+X-CSE-MsgGUID: qW9Nej5YRSigdr4NtoLG7g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6717258"
 X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
-   d="scan'208";a="6811450"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 04:59:27 -0800
-X-CSE-ConnectionGUID: 0jv5ccqPRtmmRYimXCenZQ==
-X-CSE-MsgGUID: tzXEfOR9QPa9caW1OHrLCA==
+   d="scan'208";a="6717258"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 06:31:32 -0800
+X-CSE-ConnectionGUID: 920Pe2tGQiydS6jqNvG8+Q==
+X-CSE-MsgGUID: INUU5UwyRCyaP3ylQ7wYoA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
-   d="scan'208";a="18551627"
+   d="scan'208";a="19923858"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa007.fm.intel.com with ESMTP; 19 Dec 2026 04:59:26 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 19 Dec 2026 06:31:26 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeu1y-000000004xZ-48BX;
-	Sat, 19 Dec 2026 12:59:22 +0000
-Date: Sat, 19 Dec 2026 13:59:13 +0100
+	id 1xevT1-000000004yX-41Ft;
+	Sat, 19 Dec 2026 14:31:23 +0000
+Date: Sat, 19 Dec 2026 15:30:24 +0100
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
+To: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Sean Paul <sean@poorly.run>, Konrad Dybcio <konradybcio@kernel.org>,
+	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Jordan Crouse <jordan@cosmicpenguin.net>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Jon Hunter <jonathanh@nvidia.com>,
+	Romain Gantois <romain.gantois@bootlin.com>,
+	Robert Marko <robimarko@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>, Lee Jones <lee@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Ulf Hansson <ulfh@kernel.org>
 Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android14-5.15 1/1]
- kernel/gki_module.c:35:6: warning: no previous prototype for
- 'gki_is_module_protected_export'
-Message-ID: <20261219135749.7xF8rlDr-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+Subject: Re: [PATCH v16 32/70] pmdomain: qcom: Add a driver for CPR-Hardened
+Message-ID: <20261219151942.ev3zEIBO-lkp@intel.com>
+References: <20261219-cpr3-gfx-v16-32-34de6f321794@oss.qualcomm.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,69 +106,82 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219-cpr3-gfx-v16-32-34de6f321794@oss.qualcomm.com>
 
-Hi Ramji,
+Hi Dmitry,
 
-FYI, the error/warning still remains.
+kernel test robot noticed the following build errors:
 
-tree:   https://android.googlesource.com/kernel/common android14-5.15
-head:   4dee399da40022117c91fd6e2302b5ce558101b7
-commit: fd1e768866606ff230280f26faca797bb47bd8c0 [1/1] ANDROID: GKI: Protect exports of protected GKI modules
-config: arm-randconfig-r2100-20261219 (https://download.01.org/0day-ci/archive/20261219/20261219135749.7xF8rlDr-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 12.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219135749.7xF8rlDr-lkp@intel.com/reproduce)
+[auto build test ERROR on 4ec6bc80cce1534fe02ad10f031a47952b7affa7]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Dmitry-Baryshkov-via-B4-Relay/drm-msm-a5xx-power-the-GPU-down-again-when-its-resume-fails/20261219-011127
+base:   4ec6bc80cce1534fe02ad10f031a47952b7affa7
+patch link:    https://lore.kernel.org/r/20261219-cpr3-gfx-v16-32-34de6f321794%40oss.qualcomm.com
+patch subject: [PATCH v16 32/70] pmdomain: qcom: Add a driver for CPR-Hardened
+config: arc-randconfig-2007-20261219 (https://download.01.org/0day-ci/archive/20261219/20261219151942.ev3zEIBO-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 9.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219151942.ev3zEIBO-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261219135749.7xF8rlDr-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261219151942.ev3zEIBO-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
->> kernel/gki_module.c:35:6: warning: no previous prototype for 'gki_is_module_protected_export' [-Wmissing-prototypes]
-      35 | bool gki_is_module_protected_export(const char *name)
-         |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   kernel/gki_module.c:46:6: warning: no previous prototype for 'gki_is_module_unprotected_symbol' [-Wmissing-prototypes]
-      46 | bool gki_is_module_unprotected_symbol(const char *name)
-         |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/pmdomain/core.c: In function 'genpd_queue_power_off_work':
+>> drivers/pmdomain/core.c:1004:13: error: 'pm_wq' undeclared (first use in this function)
+    1004 |  queue_work(pm_wq, &genpd->power_off_work);
+         |             ^~~~~
+   drivers/pmdomain/core.c:1004:13: note: each undeclared identifier is reported only once for each function it appears in
+   drivers/pmdomain/core.c: In function 'genpd_dev_pm_qos_notifier':
+>> drivers/pmdomain/core.c:1265:25: error: 'struct dev_pm_info' has no member named 'ignore_children'
+    1265 |   if (!dev || dev->power.ignore_children)
+         |                         ^
+   drivers/pmdomain/core.c: In function 'rtpm_status_str':
+>> drivers/pmdomain/core.c:3942:16: error: 'struct dev_pm_info' has no member named 'runtime_error'
+    3942 |  if (dev->power.runtime_error)
+         |                ^
+>> drivers/pmdomain/core.c:3944:21: error: 'struct dev_pm_info' has no member named 'disable_depth'
+    3944 |  else if (dev->power.disable_depth)
+         |                     ^
+>> drivers/pmdomain/core.c:3946:21: error: 'struct dev_pm_info' has no member named 'runtime_status'
+    3946 |  else if (dev->power.runtime_status < ARRAY_SIZE(status_lookup))
+         |                     ^
+   drivers/pmdomain/core.c:3947:31: error: 'struct dev_pm_info' has no member named 'runtime_status'
+    3947 |   p = status_lookup[dev->power.runtime_status];
+         |                               ^
+--
+   drivers/pmdomain/governor.c: In function 'default_suspend_ok':
+>> drivers/pmdomain/governor.c:90:17: error: 'struct dev_pm_info' has no member named 'ignore_children'
+      90 |  if (!dev->power.ignore_children)
+         |                 ^
 
 Kconfig warnings: (for reference only)
-   WARNING: unmet direct dependencies detected for SND_JACK
-   Depends on [n]: SOUND [=y] && !UML && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_VMASTER
-   Depends on [n]: SOUND [=y] && !UML && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_PCM_IEC958
-   Depends on [n]: SOUND [=y] && !UML && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_SOC_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_JACK_INPUT_DEV
-   Depends on [n]: SOUND [=y] && !UML && SND [=n] && SND_JACK [=y]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
-   WARNING: unmet direct dependencies detected for SND_PCM_ELD
-   Depends on [n]: SOUND [=y] && !UML && SND [=n]
-   Selected by [y]:
-   - GKI_HIDDEN_SND_CONFIGS [=y]
+   WARNING: unmet direct dependencies detected for PM_GENERIC_DOMAINS
+   Depends on [n]: PM [=n]
+   Selected by [m]:
+   - QCOM_CPRH [=m] && (ARCH_QCOM || COMPILE_TEST [=y]) && HAS_IOMEM [=y] && QCOM_SMEM [=m]
 
 
-vim +/gki_is_module_protected_export +35 kernel/gki_module.c
+vim +/pm_wq +1004 drivers/pmdomain/core.c
 
-    29	
-    30	/**
-    31	 * gki_is_module_protected_export - Is a symbol exported from a protected GKI module?
-    32	 *
-    33	 * @name:	Symbol being checked against exported symbols from protected GKI modules
-    34	 */
-  > 35	bool gki_is_module_protected_export(const char *name)
-    36	{
-    37		return bsearch(name, gki_protected_exports_symbols, NR_PROTECTED_EXPORTS_SYMBOLS,
-    38			       MAX_PROTECTED_EXPORTS_NAME_LEN, cmp_name) != NULL;
-    39	}
-    40	
+c8f0ea45169c57f drivers/base/power/domain.c Geert Uytterhoeven 2014-11-10   994  
+29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02   995  /**
+86e12eac1f7f84b drivers/base/power/domain.c Ulf Hansson        2016-12-08   996   * genpd_queue_power_off_work - Queue up the execution of genpd_power_off().
+a3d09c73492e57a drivers/base/power/domain.c Moritz Fischer     2016-01-27   997   * @genpd: PM domain to power off.
+29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02   998   *
+86e12eac1f7f84b drivers/base/power/domain.c Ulf Hansson        2016-12-08   999   * Queue up the execution of genpd_power_off() unless it's already been done
+29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02  1000   * before.
+29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02  1001   */
+29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02  1002  static void genpd_queue_power_off_work(struct generic_pm_domain *genpd)
+29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02  1003  {
+29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02 @1004  	queue_work(pm_wq, &genpd->power_off_work);
+29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02  1005  }
+29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02  1006  
 
 -- 
 0-DAY CI Kernel Test Service
