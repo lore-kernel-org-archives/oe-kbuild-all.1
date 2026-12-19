@@ -1,103 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797690693;
-	b=bLA8KJkBEIs86f2SQeinQGsoJTi42v4uZJLNZQzHEBRt0uomYiBkCCSBvlvxQ2GDQ/EJ
-	 /y0e+K6Ea3/yFdLDf4y0ImUoD1bWwYqdbwrtzwEZIANCXybMAwO745vw4Udz6JvLYBhz2
-	 JuL7i9l9Lnr7pLWw0NuMP3NES1KySqv1HiZrc7cvwg0aPxa7/4vfy7EDpbl5I2YPWX/k5
-	 0YBaAcaTxJuhsfYl1xDT7A2QLmwXiwwj+bsmHUqmEDeebFvdSHAjku74/xFKWNkGwcwKx
-	 JsUUbi4ZH2qXLTAryfQ+r01Yhy10NsZPDAihMJlSsZIeY8MQnxPZTMtFXv73viHU2RA==
+	t=1797692785;
+	b=gI3cpdRKCxW/gMhmu9NwMJetItlfSotRSUOj9WCFufBygTNgaXHKWhRyZwgM3u/tak2V
+	 5csJNrlJRYpFNhW3iBFuyku2kT7KLA6pED0RI9eye/0I/yaEs0HvrCepwWa2mMA6hOBMy
+	 u04Qpf1UxPhDwWiqj8eH/RN1AtfQS9i3ggcHJNXVVaazwU30oRST4i2Nzmd+Al0BIlsa1
+	 KhVaXBZ+XOkZvE8esipDil7pWrmOaz4P6fRwjThuc0osW5iqZzDCi3j3gB+hsqV/O3tnu
+	 tCkIV+XhAuGZVEb4zxtCd3nmNZlDzTqpOuBFiXkPMwqGFNMr8Mb1UsPwtmclzcQmGag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797690693;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797692785;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=9Lp7VvQJJyqAkzT3ZtRxI+D+2mcwRnOmrexhkOwEoIE=;
-	b=vkt6CbHj6UypUA1NdHQlaYCPbDB8ehDjNr7pncPQvlzmW3lp/kq3vo6MJYcNf74Kaidg
-	 B2rJ3FhYtFQydQoZ5prkzVODRaqQD+6Vx9rqWxacM1c3KJGl86nh50PLWVD5WNKziIt2k
-	 H7/dB9JJonexpFDY3fLAS+KNQ11OpeeOUW9PK/aC/IDSSeP7WyCx3v6xVV3OFYfnZdazd
-	 tbDNCClDBSklNu2Xm7aV5LZih8tZ+JUi3/Y42ge477thmSFoN/iNKfTwHuY18rgUAZyuI
-	 tstryWzEVtHiraTYl32auRBLsz1SmgY0M0TxYG6y81FAnfhKqJEldzP+NkE+1OUX1gg==
+	bh=SGWunzKUTUOJtGajaxXaleA+GgKe2ChRpFWsxcUhBO8=;
+	b=GLvWP4YdG6jGozNL9OrAauuGBlimelqYGeTvDzb1MRTwg8I+wvrRvtxod6XmFB30TN9W
+	 /WJCKsHS1Z3laxXfIjYCNHa332AWH+0BSyX2go6G/94buKlyAPEDd6sTRrENkrdX2myDj
+	 6I6bRDpfWf6DZ8A6VCg7FrLwTxO3d1FvVLyJ2KxGSVks41bJT3S7D8v0c0WwJuqKddx5K
+	 eloCvQddx13P4lmhrx9N/9k5nMm8h/UdODqPFr2+KLxvvVkXX0VaCKt4SBcpgZqc5gB84
+	 thKayE2/7zHmtj7kMAVUVwY11WUaOKzZRgjit9Qy3/b9PdJKutdEr2U+T2yKlKwNdzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hsiFxVZS;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=La0eV9Aj;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B6B606A332
-	for <oe-kbuild-all@lists.linux.dev>; Sat, 19 Dec 2026 14:31:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20B6B606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CCE4606A333
+	for <oe-kbuild-all@lists.linux.dev>; Sat, 19 Dec 2026 15:06:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CCE4606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hsiFxVZS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=La0eV9Aj
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so28551145e9.1
+        for <oe-kbuild-all@lists.linux.dev>; Sat, 19 Dec 2026 07:06:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797690693; x=1829226693;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=9Lp7VvQJJyqAkzT3ZtRxI+D+2mcwRnOmrexhkOwEoIE=;
-  b=hsiFxVZSu3B/v5gcEMtQDI1BnnJ9Bpgu4MhkpBdRXlRKZc3mT6v0Z6qk
-   ADXQqbsBJkryxPfTIpAYncvtVD0uuvcsLnvY2BcFLcIEqhoYaif+Hqwtk
-   b3I03jjp6hIXx2Z+UO+08lr7oy6PEWka0XfYBB78DmW5WjlAXT5P9INl7
-   E+S3wJ4OggITzOXjBrldEl6nayxH9amrZJGWmiZpexq658rm+IQCJmPHp
-   qkVc1vke4jpFkx1h2QwTSd45XWsc4ej8UAq3Q50V5aRRdYoCQv8jjpHoq
-   17Tw5KAIXLM3uskwhy3x+EqgSuRIcYHibX/KPVa++vXBYm2/Dj41sSWbI
-   A==;
-X-CSE-ConnectionGUID: 8sXyncmYQFipcE+J/s4C6w==
-X-CSE-MsgGUID: qW9Nej5YRSigdr4NtoLG7g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6717258"
-X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
-   d="scan'208";a="6717258"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 06:31:32 -0800
-X-CSE-ConnectionGUID: 920Pe2tGQiydS6jqNvG8+Q==
-X-CSE-MsgGUID: INUU5UwyRCyaP3ylQ7wYoA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
-   d="scan'208";a="19923858"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 19 Dec 2026 06:31:26 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xevT1-000000004yX-41Ft;
-	Sat, 19 Dec 2026 14:31:23 +0000
-Date: Sat, 19 Dec 2026 15:30:24 +0100
-From: kernel test robot <lkp@intel.com>
-To: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Sean Paul <sean@poorly.run>, Konrad Dybcio <konradybcio@kernel.org>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Jordan Crouse <jordan@cosmicpenguin.net>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Jon Hunter <jonathanh@nvidia.com>,
-	Romain Gantois <romain.gantois@bootlin.com>,
-	Robert Marko <robimarko@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>, Lee Jones <lee@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: Re: [PATCH v16 32/70] pmdomain: qcom: Add a driver for CPR-Hardened
-Message-ID: <20261219151942.ev3zEIBO-lkp@intel.com>
-References: <20261219-cpr3-gfx-v16-32-34de6f321794@oss.qualcomm.com>
+        d=gmail.com; s=20260707; t=1797692783; x=1798297583; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SGWunzKUTUOJtGajaxXaleA+GgKe2ChRpFWsxcUhBO8=;
+        b=La0eV9AjWL2wLOse6o2VL/JQBqZ3j9bCb3U+O2l008zevVurdAmmuyoVQcwq5L5gWZ
+         EcbqIL2DvWkKaTm1Ri5xRWqmcJlBfmybuHWZ7S4Z6VFql/mROkUD1eCZ/57t87dWAcMN
+         GDU2goaXop5JoeciVUWz94D6MmPAq4cub6JTqkAIol9wP+ih3AGwipKMqufieVEJAqAE
+         C6F+g5Nm4rIGhxfwBqRV2upynAZEtpkxg9YtBPY6viNg2WAE2mE/Mg7qY/6gRH5Gfq+t
+         KkiIR9YdNm8aqc0g74WgI7w+oYuB0ejUU1cl0CcmpWvcDvFjTnnAnurHj0U6CtSTeaaT
+         zTrQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797692783; x=1798297583;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SGWunzKUTUOJtGajaxXaleA+GgKe2ChRpFWsxcUhBO8=;
+        b=oOh+pFD104OdfSmirhuH18gnH2fR0rbFDoFK8nhcgnC4jv923BkldMc8MffATJPrcg
+         wZcaSbadV+Y229nFQ4i3FgWV237JlylxmY+tIK3+4tG+Yg6GD4UJQFICwRmqsmJcr9s0
+         XbGvL5Sh8nc6PFIx9Ln9OcBOMYtG6oKxS91WbyeyRyrbhH3oHUnwE8+9OA/bWa73Ui+W
+         I85SM734dRrRXEKxHiHI8cqDG/HOaueQMIuOSk6eZy6nbzZHXGnOGXMf8wgiy59CO6WB
+         YXbv4LVBvlc+O3h+1OfWBF752G72M0og28zCeg07PtEFz+z+isammS2rF9HqkWFlZl2/
+         OfBg==
+X-Forwarded-Encrypted: i=1; AL+hErGpMWqgJjCEIfSlV5opl1QakjFvH68ADQMuORSm8uSj25P3j28R9JEhM3xAFusscd2jKpRDaDng21RAntyf@lists.linux.dev
+X-Gm-Message-State: AB4q+uF0fmgpcl5ZR3j2rzPiqHx1rfCPgwsL3FvsyvtgVhu6IZwUbn0e
+	gDvteC/QVNm3sJmukMOI3MIFpVPlbYAA1X46KwW/AoJH4bbJUF8k2xqF
+X-Gm-Gg: AZFdTZcRADRM99YO+y6W2xmMO3wp9zTG28cmPK5JoR13jUYnrKyEBQU0UX0Jbcqs1M7
+	GmbhTdNiPGlTZJ37g14ug4J8pz+Q/y/tKhBSGXrHlFNGIfhKEsbP9mwFRFt1mJcILEodYEJWZmD
+	KO3KbVMjMHu51XKahx4qCp9oJ7a/icW1fzHAt3JZI+6GwQ7IonRUhxtOWCZ5q0Cq9tpoNXkPDop
+	fNwldgxL5ps6N1DRfcGzU/zimHSKgVv+RcDlAyJ0HXSpc+ZBCVWyIziKTa1BSg/yeS+0D0JNstm
+	egPpOjvkJzTROIBi158qJTfFR25qFjuMnp/kuJ8oksGikNXacTZnnZIO+DpTDSKCl2ReiXf3043
+	rZeTHIJp7pgiqdgXs08vMLoAfT01nsyYykzMgI3n70bLnKXYfQ2ABhA4NybBfxUXt73A2f6iZ5p
+	8AYGY2RmZ+QZOFTG7RGoldRMbk7bNw1h52bpR+bWs4F390Sm19rGJbamWHxg3QlRH8cAxu3eJGv
+	7I+ti9D7CmHfNLMOe50Q6qXC/iIvhBuJZRgakIMpFTyaAbqIDxO4OOfAs3r/Zx1F+UWVLj5mMqa
+	CazIYjqShvrDxmPyB6qNcGvpF5t6QrpCiL4kV7VZqSgKdEPUdkICWD2dGkKTiuxJg0x+JZYH7pu
+	0iReDHxFYXMzghTYWhr4H5eq+Di89HeQbeu7+q4+wyJCh6kC40b3KBBEpYPglorCMNXbRyUneD2
+	3heBGguuQ92PMbIQ==
+X-Received: by 2002:a05:600c:8b47:b0:4bc:245f:67ab with SMTP id 5b1f17b1804b1-4bdb28e34admr31623785e9.35.1797692783230;
+        Sat, 19 Dec 2026 07:06:23 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d788e9sm15047015e9.5.2026.12.19.07.06.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 07:06:22 -0800 (PST)
+Date: Sat, 19 Dec 2026 18:06:18 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: oe-kbuild@lists.linux.dev, Weiming Shi <bestswngs@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev,
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	co+bba0c6b49150bef3@bugs.sh, Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>
+Subject: Re: [PATCH v7] ftrace: Finish removing subops after a hash update
+ failure
+Message-ID: <20261219154204.BLuWZhdD-lkp@intel.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -109,80 +105,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261219-cpr3-gfx-v16-32-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261218191904.1532531-2-bestswngs@gmail.com>
 
-Hi Dmitry,
+Hi Weiming,
 
-kernel test robot noticed the following build errors:
+kernel test robot noticed the following build warnings:
 
-[auto build test ERROR on 4ec6bc80cce1534fe02ad10f031a47952b7affa7]
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Dmitry-Baryshkov-via-B4-Relay/drm-msm-a5xx-power-the-GPU-down-again-when-its-resume-fails/20261219-011127
-base:   4ec6bc80cce1534fe02ad10f031a47952b7affa7
-patch link:    https://lore.kernel.org/r/20261219-cpr3-gfx-v16-32-34de6f321794%40oss.qualcomm.com
-patch subject: [PATCH v16 32/70] pmdomain: qcom: Add a driver for CPR-Hardened
-config: arc-randconfig-2007-20261219 (https://download.01.org/0day-ci/archive/20261219/20261219151942.ev3zEIBO-lkp@intel.com/config)
-compiler: arc-linux-gcc (GCC) 9.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219151942.ev3zEIBO-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Weiming-Shi/ftrace-Finish-removing-subops-after-a-hash-update-failure/20261218-111905
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace for-next
+patch link:    https://lore.kernel.org/r/20261218191904.1532531-2-bestswngs%40gmail.com
+patch subject: [PATCH v7] ftrace: Finish removing subops after a hash update failure
+config: loongarch-randconfig-2200-20261219 (https://download.01.org/0day-ci/archive/20261219/20261219154204.BLuWZhdD-lkp@intel.com/config)
+compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
+smatch: v0.5.0-9187-g5189e3fb
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261219151942.ev3zEIBO-lkp@intel.com/
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261219154204.BLuWZhdD-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+smatch warnings:
+kernel/trace/fprobe.c:1031 register_fprobe_ips() error: we previously assumed 'fp' could be null (see line 1021)
 
-   drivers/pmdomain/core.c: In function 'genpd_queue_power_off_work':
->> drivers/pmdomain/core.c:1004:13: error: 'pm_wq' undeclared (first use in this function)
-    1004 |  queue_work(pm_wq, &genpd->power_off_work);
-         |             ^~~~~
-   drivers/pmdomain/core.c:1004:13: note: each undeclared identifier is reported only once for each function it appears in
-   drivers/pmdomain/core.c: In function 'genpd_dev_pm_qos_notifier':
->> drivers/pmdomain/core.c:1265:25: error: 'struct dev_pm_info' has no member named 'ignore_children'
-    1265 |   if (!dev || dev->power.ignore_children)
-         |                         ^
-   drivers/pmdomain/core.c: In function 'rtpm_status_str':
->> drivers/pmdomain/core.c:3942:16: error: 'struct dev_pm_info' has no member named 'runtime_error'
-    3942 |  if (dev->power.runtime_error)
-         |                ^
->> drivers/pmdomain/core.c:3944:21: error: 'struct dev_pm_info' has no member named 'disable_depth'
-    3944 |  else if (dev->power.disable_depth)
-         |                     ^
->> drivers/pmdomain/core.c:3946:21: error: 'struct dev_pm_info' has no member named 'runtime_status'
-    3946 |  else if (dev->power.runtime_status < ARRAY_SIZE(status_lookup))
-         |                     ^
-   drivers/pmdomain/core.c:3947:31: error: 'struct dev_pm_info' has no member named 'runtime_status'
-    3947 |   p = status_lookup[dev->power.runtime_status];
-         |                               ^
---
-   drivers/pmdomain/governor.c: In function 'default_suspend_ok':
->> drivers/pmdomain/governor.c:90:17: error: 'struct dev_pm_info' has no member named 'ignore_children'
-      90 |  if (!dev->power.ignore_children)
-         |                 ^
+vim +/fp +1031 kernel/trace/fprobe.c
 
-Kconfig warnings: (for reference only)
-   WARNING: unmet direct dependencies detected for PM_GENERIC_DOMAINS
-   Depends on [n]: PM [=n]
-   Selected by [m]:
-   - QCOM_CPRH [=m] && (ARCH_QCOM || COMPILE_TEST [=y]) && HAS_IOMEM [=y] && QCOM_SMEM [=m]
+cad9931f64dc7f Masami Hiramatsu          2022-03-15  1013  int register_fprobe_ips(struct fprobe *fp, unsigned long *addrs, int num)
+cad9931f64dc7f Masami Hiramatsu          2022-03-15  1014  {
+4346ba16040933 Masami Hiramatsu (Google  2024-12-26  1015) 	struct fprobe_hlist *hlist_array;
+4346ba16040933 Masami Hiramatsu (Google  2024-12-26  1016) 	int ret, i;
+cad9931f64dc7f Masami Hiramatsu          2022-03-15  1017  
+6ad51ada17ed80 Masami Hiramatsu (Google  2026-04-20  1018) 	guard(mutex)(&fprobe_mutex);
+944240317711bc Weiming Shi               2026-12-18  1019  
+944240317711bc Weiming Shi               2026-12-18  1020  	/* fprobe_graph_wait_cleanup() may release fprobe_mutex. */
+944240317711bc Weiming Shi               2026-12-18 @1021  	if (fp && !fprobe_is_ftrace(fp) && !fprobe_registered(fp))
 
+I don't think "fp" can be NULL.  Delete this check.
 
-vim +/pm_wq +1004 drivers/pmdomain/core.c
+944240317711bc Weiming Shi               2026-12-18  1022  		fprobe_graph_wait_cleanup();
+944240317711bc Weiming Shi               2026-12-18  1023  
+6ad51ada17ed80 Masami Hiramatsu (Google  2026-04-20  1024) 	if (fprobe_registered(fp))
+6ad51ada17ed80 Masami Hiramatsu (Google  2026-04-20  1025) 		return -EEXIST;
+6ad51ada17ed80 Masami Hiramatsu (Google  2026-04-20  1026) 
+4346ba16040933 Masami Hiramatsu (Google  2024-12-26  1027) 	ret = fprobe_init(fp, addrs, num);
+5b0ab78998e325 Masami Hiramatsu          2022-03-15  1028  	if (ret)
+5b0ab78998e325 Masami Hiramatsu          2022-03-15  1029  		return ret;
+5b0ab78998e325 Masami Hiramatsu          2022-03-15  1030  
+2c67dc457bc673 Menglong Dong             2025-10-15 @1031  	if (fprobe_is_ftrace(fp))
 
-c8f0ea45169c57f drivers/base/power/domain.c Geert Uytterhoeven 2014-11-10   994  
-29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02   995  /**
-86e12eac1f7f84b drivers/base/power/domain.c Ulf Hansson        2016-12-08   996   * genpd_queue_power_off_work - Queue up the execution of genpd_power_off().
-a3d09c73492e57a drivers/base/power/domain.c Moritz Fischer     2016-01-27   997   * @genpd: PM domain to power off.
-29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02   998   *
-86e12eac1f7f84b drivers/base/power/domain.c Ulf Hansson        2016-12-08   999   * Queue up the execution of genpd_power_off() unless it's already been done
-29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02  1000   * before.
-29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02  1001   */
-29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02  1002  static void genpd_queue_power_off_work(struct generic_pm_domain *genpd)
-29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02  1003  {
-29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02 @1004  	queue_work(pm_wq, &genpd->power_off_work);
-29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02  1005  }
-29e47e2173349ee drivers/base/power/domain.c Ulf Hansson        2015-09-02  1006  
+If it is NULL, we're in trouble.
+
+2c67dc457bc673 Menglong Dong             2025-10-15  1032  		ret = fprobe_ftrace_add_ips(addrs, num);
+2c67dc457bc673 Menglong Dong             2025-10-15  1033  	else
+4346ba16040933 Masami Hiramatsu (Google  2024-12-26  1034) 		ret = fprobe_graph_add_ips(addrs, num);
+0de4c70d04a46a Menglong Dong             2025-09-25  1035  	if (ret) {
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1036) 		fprobe_fail_cleanup(fp);
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1037) 		return ret;
+4346ba16040933 Masami Hiramatsu (Google  2024-12-26  1038) 	}
+cad9931f64dc7f Masami Hiramatsu          2022-03-15  1039  
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1040) 	hlist_array = fp->hlist_array;
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1041) 	ret = add_fprobe_hash(fp);
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1042) 	for (i = 0; i < hlist_array->size && !ret; i++)
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1043) 		ret = insert_fprobe_node(&hlist_array->array[i], fp);
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1044) 
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1045) 	if (ret) {
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1046) 		unregister_fprobe_nolock(fp);
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1047) 		/* In error case, wait for clean up safely. */
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1048) 		synchronize_rcu();
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1049) 	}
+4346ba16040933 Masami Hiramatsu (Google  2024-12-26  1050) 
+cad9931f64dc7f Masami Hiramatsu          2022-03-15  1051  	return ret;
+cad9931f64dc7f Masami Hiramatsu          2022-03-15  1052  }
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
+
