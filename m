@@ -1,77 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797652879;
-	b=OQt6Y7T2/NZKH6Lw+RxcTGNbkYRdRqcdhZvXKtjvqb9t/TWDQG2tbAUDZnMIT4ecmLTm
-	 QBA7zF+wXp7GXKZkPpTCXzRsaq4sC9mdOHQUUEbxkh9ndXXOfDjY9N0okZDX3E/+fCUmG
-	 0zB9o89Tla7trS+RAWD0QjWDzUr2me/fOT+u4X/fXc6GEA9UJ1bs2yIEftYvtIZKWwmXF
-	 o8QCRAoFkrj8nwTuNUMWc7huvxGBEJqfWisOjnPPDwY0Rd/QgEGn9+gXtACPbduiIarEd
-	 TTa55RwIPn6pcSI5xF9TaxCFyJboTVQfKpZOvUDiUq23zPRoT5vuKCnHhALPlro1aRA==
+	t=1797669326;
+	b=yB7vQOmGTu3lKCQzBE+4o0Ne+cXtjUCRuZpsDJT2Kbf3BeCKso0XRO36FMvncWjfWskp
+	 LvQUBLgaDcHszjCmO7cM3ApcKqmUXcDYYWXRkivd/iD5dyNSGy9G0FX3NLJw2nwL9yyp/
+	 ItxyNKRDCS92NseQu3OkTmegVtgFBkX+MZrc1tjoc+/PsuCWKRKlqq9HBTR2+rtZYoWPg
+	 NcZqrlI7jUzrnXOU/Ja0aeKmyxoLRfDCJzFa+KzzGueBJJk8HmifITCTamj3ui6w6+30E
+	 TsHePADyn2tnO0ypq6et+/9yCAHUHX0g7wwioly0OK092dB1LEmWJpznH6++ZTTX8OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797652879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797669326;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=0yAldRvsryAOn8ZgNyvUa/HRDqQrfApi0fESvRFm6EE=;
-	b=Cr4PlITyDFH8bfWB5UUdlI5wwxpJNVouTA9/upCaXSAvXp37rrDfrpdYQ8F07Hyp2dZH
-	 FtAPBexJ1HF7kX07ug356ve2QLHrwIaXcWhsvjzXWqUr61I7n3nKiJP6NRPHXQi8hAe1u
-	 aSoW17tJPSxSBb/Jfkzvc1kGbKAzzZoxsF9kbWIttPxbEtlgiemlSrfVi/YlJdJ9ciMj/
-	 pHzUq4QSwQ5Qjm5Ues6LUrETY4UgSIugWqn7SVfjTxDBbHjIAKazMjk9LA1VygGUdb8+s
-	 XYsgFQwTm/XIMaaEn+EGLXKv20V628+3+gqr7PFRW1BmBs2Hdz9rr9XawuE6EGsrmAA==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=tyeRjuJi8CuWXzzc01SyE0kdP0BqhreHPUcmdYb5FUQ=;
+	b=AXtRr8vpY/+K2Tnl1jNwAjufkw1Ex9HEBD9Gr+hVdS36+OnYLj3ubHIJB/DJpGwPaXGU
+	 S78CQ4+iRERjHBc74pltXFhXJpCOk86M0YV4Ei+yjGZc8Z7FCKdMRv6Vq1RakTjUCKcMT
+	 haKo099AtYcG88TxOP36H6DIpyfCiyJ5iyK8P34FuG0byH2K+8TvkcJ4xERzAnhaK4HsD
+	 ElFVK5x8aNiC7T8AJ+FYvRJSMpdWh+UchtLkNIAM6Da3u97xZcolASqZBLl3+rZCh8oCi
+	 EWibyj6Xgb6ksx6digqSdcQKuXWzjk7lLLPgfn9xOVY40RudjMEr1PmMFuRp7ibucmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KrTa2L7P;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vpe0Iafd;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9ADE606A32D
-	for <oe-kbuild-all@lists.linux.dev>; Sat, 19 Dec 2026 04:01:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9ADE606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ABBB606A331
+	for <oe-kbuild-all@lists.linux.dev>; Sat, 19 Dec 2026 08:35:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ABBB606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KrTa2L7P
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vpe0Iafd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797652878; x=1829188878;
-  h=date:from:to:cc:subject:message-id;
-  bh=0yAldRvsryAOn8ZgNyvUa/HRDqQrfApi0fESvRFm6EE=;
-  b=KrTa2L7PoXHkPYZP170HpFQUXux8pRWnGpZIQJR5r7JtwjdsHJ47+hTz
-   dHWxCI2/sk/MYEyCopmuMAOI0YjO8VupNlHS1sTmq+QpQy31RkiVQMk6E
-   kIBHiU7vyo/hy8KeJv7lUsVnGirDpq63pxaXRL1SAS6fZ6zqszpD3TFmb
-   zGq8EqP7x8+3raWOZDf8WM/m0KH/PnoYbqFc7HnaXWST7zPAEL1m7LJge
-   i5kBgqBXEPLWP5Bx9/6Q3pOip+3GmPwyL+dlrNK7+daXCCTRMsacv4/2g
-   D4/gq91TrRTdi/mKnsKBCDBVOWGGDMfECJ7F6ckLNuIfnrdeFudyYCeCE
+  t=1797669326; x=1829205326;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=3lrJlE6ASYxnxrvDZdo2nYGqDZqvU7JeCVPGG98+5Ig=;
+  b=Vpe0Iafdv7YOzz1pZdnvGzeZgsb4ZYe8XaBfjHcG0FgVVdQKGjX1drkr
+   C7/fOkBC/MZrPKS0S8Ztf43MqC+tYY3YWfNqacYpdiGs0WeJ0h9ogc5Ek
+   ZCFt0PpWbgfl/bHk0FmBNQ1j65yiHFPmktlvhnmp8Rs8lq/dR63i1AZMI
+   2zNZinP0Xu/7VjAE3ysEL+msfaSyf8U6viPK0uocBUo5mf03ZPG8+40C5
+   XD3O4PMuMJJib6Rt6t7PEo7NbvEw87bGqwyrgNLeR9lYdo/RGtjkwRjvq
+   7yIf53KKos6zzsF4ar5EHvrbwxvl20MLJBZD++3hsuHkNo3ikV/tIIFkA
    w==;
-X-CSE-ConnectionGUID: mXdjWKsqRmKlu1GQuFvc5g==
-X-CSE-MsgGUID: HqIAuzVtTlq9VkJCkIxQrg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6759194"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6759194"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 20:01:18 -0800
-X-CSE-ConnectionGUID: f5XGWiuPQU2j5yVWFqehBQ==
-X-CSE-MsgGUID: 8DuJqM+ESS6qN5VNzMliaQ==
+X-CSE-ConnectionGUID: WVwdibtCS1qc8KhUAWAW1w==
+X-CSE-MsgGUID: bQWbcGCVSrGTzl62kY2bZg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="1584943"
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="1584943"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 00:35:25 -0800
+X-CSE-ConnectionGUID: CrLFeVv7TQWThIiX4MUJjQ==
+X-CSE-MsgGUID: AMPjAaUNR8qlg/v6kjN+CQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18199666"
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="18129325"
 Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 18 Dec 2026 20:01:16 -0800
+  by orviesa006.jf.intel.com with ESMTP; 19 Dec 2026 00:35:22 -0800
 Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeldB-000000004qL-3dVE;
-	Sat, 19 Dec 2026 04:01:13 +0000
-Date: Sat, 19 Dec 2026 05:00:21 +0100
+	id 1xepuR-000000004u9-170S;
+	Sat, 19 Dec 2026 08:35:19 +0000
+Date: Sat, 19 Dec 2026 09:34:29 +0100
 From: kernel test robot <lkp@intel.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [axboe:io_uring-waitid-ms 9/22]
- include/linux/sched/signal.h:771:28: sparse: sparse: dereference of noderef
- expression
-Message-ID: <20261219045929.7lFnAMWe-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Jiri Pirko <jiri@resnulli.us>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Subject: Re: [PATCH net-next v2] ice: make devlink param to configure misc ITR
+Message-ID: <20261219092807.6KZxAwhZ-lkp@intel.com>
+References: <20261218144846.3040308-1-vadim.fedorenko@linux.dev>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,61 +91,140 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218144846.3040308-1-vadim.fedorenko@linux.dev>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git io_uring-waitid-ms
-head:   2d2b913dc38d0a4a346d1e3d9ad0493240c50a78
-commit: ef1a24d567745086d752ac15a0a00695aa9b5d01 [9/22] exec: take ->wait_lock to switch the thread group leader
-config: m68k-randconfig-r2301-20261219 (https://download.01.org/0day-ci/archive/20261219/20261219045929.7lFnAMWe-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 8.5.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219045929.7lFnAMWe-lkp@intel.com/reproduce)
+Hi Vadim,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on net-next/main]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Vadim-Fedorenko/ice-make-devlink-param-to-configure-misc-ITR/20261218-144846
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261218144846.3040308-1-vadim.fedorenko%40linux.dev
+patch subject: [PATCH net-next v2] ice: make devlink param to configure misc ITR
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+docutils: docutils (Docutils 0.23.2, Python 3.13.5, on linux)
+sphinx: sphinx-build 9.2.0
+reproduce: (https://download.01.org/0day-ci/archive/20261219/20261219092807.6KZxAwhZ-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261219045929.7lFnAMWe-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261219092807.6KZxAwhZ-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
-   fs/exec.c:323:31: sparse: sparse: incorrect type in return expression (different address spaces) @@     expected char const [noderef] __user * @@     got void * @@
-   fs/exec.c:323:31: sparse:     expected char const [noderef] __user *
-   fs/exec.c:323:31: sparse:     got void *
-   fs/exec.c:926:48: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct sighand_struct *oldsighand @@     got struct sighand_struct [noderef] __rcu *sighand @@
-   fs/exec.c:926:48: sparse:     expected struct sighand_struct *oldsighand
-   fs/exec.c:926:48: sparse:     got struct sighand_struct [noderef] __rcu *sighand
-   fs/exec.c:1035:56: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected struct task_struct *parent @@     got struct task_struct [noderef] __rcu *parent @@
-   fs/exec.c:1035:56: sparse:     expected struct task_struct *parent
-   fs/exec.c:1035:56: sparse:     got struct task_struct [noderef] __rcu *parent
-   fs/exec.c:1071:47: sparse: sparse: incorrect type in initializer (different address spaces) @@     expected struct sighand_struct *oldsighand @@     got struct sighand_struct [noderef] __rcu *sighand @@
-   fs/exec.c:1071:47: sparse:     expected struct sighand_struct *oldsighand
-   fs/exec.c:1071:47: sparse:     got struct sighand_struct [noderef] __rcu *sighand
-   fs/exec.c:1804:70: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected struct task_struct *tsk @@     got struct task_struct [noderef] __rcu *parent @@
-   fs/exec.c:1804:70: sparse:     expected struct task_struct *tsk
-   fs/exec.c:1804:70: sparse:     got struct task_struct [noderef] __rcu *parent
-   fs/exec.c: note: in included file (through include/linux/rcuwait.h, include/linux/percpu-rwsem.h, include/linux/fs/super_types.h, include/linux/fs/super.h, ...):
->> include/linux/sched/signal.h:771:28: sparse: sparse: dereference of noderef expression
->> include/linux/sched/signal.h:771:28: sparse: sparse: dereference of noderef expression
-   include/linux/sched/signal.h:772:28: sparse: sparse: dereference of noderef expression
-   include/linux/sched/signal.h:772:28: sparse: sparse: dereference of noderef expression
->> include/linux/sched/signal.h:771:28: sparse: sparse: dereference of noderef expression
->> include/linux/sched/signal.h:771:28: sparse: sparse: dereference of noderef expression
-   include/linux/sched/signal.h:772:28: sparse: sparse: dereference of noderef expression
-   include/linux/sched/signal.h:772:28: sparse: sparse: dereference of noderef expression
+All warnings (new ones prefixed by >>):
 
-vim +771 include/linux/sched/signal.h
+   Checksumming on output with GSO
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [docutils]
+>> Documentation/networking/devlink/ice.rst:107: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
+   Documentation/networking/devlink/ice.rst:83: ERROR: Error parsing content block for the "list-table" directive: exactly one bullet list expected.
 
-05f9cb379f5185 Jens Axboe 2026-12-17  768  
-05f9cb379f5185 Jens Axboe 2026-12-17  769  static inline void wait_lock_task(struct wait_locks *wl, struct task_struct *p)
-05f9cb379f5185 Jens Axboe 2026-12-17  770  {
-05f9cb379f5185 Jens Axboe 2026-12-17 @771  	wait_lock_sig(wl, p->real_parent->signal);
-05f9cb379f5185 Jens Axboe 2026-12-17  772  	wait_lock_sig(wl, p->parent->signal);
-05f9cb379f5185 Jens Axboe 2026-12-17  773  }
-05f9cb379f5185 Jens Axboe 2026-12-17  774  
 
-:::::: The code at line 771 was first introduced by commit
-:::::: 05f9cb379f5185d1390b337c7c70c0ef84c0792f signal: add signal->wait_lock
+vim +107 Documentation/networking/devlink/ice.rst
 
-:::::: TO: Jens Axboe <axboe@kernel.dk>
-:::::: CC: Jens Axboe <axboe@kernel.dk>
+    12	
+    13	.. list-table:: Generic parameters implemented
+    14	   :widths: 5 5 90
+    15	
+    16	   * - Name
+    17	     - Mode
+    18	     - Notes
+    19	   * - ``enable_roce``
+    20	     - runtime
+    21	     - mutually exclusive with ``enable_iwarp``
+    22	   * - ``enable_iwarp``
+    23	     - runtime
+    24	     - mutually exclusive with ``enable_roce``
+    25	   * - ``tx_scheduling_layers``
+    26	     - permanent
+    27	     - The ice hardware uses hierarchical scheduling for Tx with a fixed
+    28	       number of layers in the scheduling tree. Each of them are decision
+    29	       points. Root node represents a port, while all the leaves represent
+    30	       the queues. This way of configuring the Tx scheduler allows features
+    31	       like DCB or devlink-rate (documented below) to configure how much
+    32	       bandwidth is given to any given queue or group of queues, enabling
+    33	       fine-grained control because scheduling parameters can be configured
+    34	       at any given layer of the tree.
+    35	
+    36	       The default 9-layer tree topology was deemed best for most workloads,
+    37	       as it gives an optimal ratio of performance to configurability. However,
+    38	       for some specific cases, this 9-layer topology might not be desired.
+    39	       One example would be sending traffic to queues that are not a multiple
+    40	       of 8. Because the maximum radix is limited to 8 in 9-layer topology,
+    41	       the 9th queue has a different parent than the rest, and it's given
+    42	       more bandwidth credits. This causes a problem when the system is
+    43	       sending traffic to 9 queues:
+    44	
+    45	       | tx_queue_0_packets: 24163396
+    46	       | tx_queue_1_packets: 24164623
+    47	       | tx_queue_2_packets: 24163188
+    48	       | tx_queue_3_packets: 24163701
+    49	       | tx_queue_4_packets: 24163683
+    50	       | tx_queue_5_packets: 24164668
+    51	       | tx_queue_6_packets: 23327200
+    52	       | tx_queue_7_packets: 24163853
+    53	       | tx_queue_8_packets: 91101417 < Too much traffic is sent from 9th
+    54	
+    55	       To address this need, you can switch to a 5-layer topology, which
+    56	       changes the maximum topology radix to 512. With this enhancement,
+    57	       the performance characteristic is equal as all queues can be assigned
+    58	       to the same parent in the tree. The obvious drawback of this solution
+    59	       is a lower configuration depth of the tree.
+    60	
+    61	       Use the ``tx_scheduling_layer`` parameter with the devlink command
+    62	       to change the transmit scheduler topology. To use 5-layer topology,
+    63	       use a value of 5. For example:
+    64	       $ devlink dev param set pci/0000:16:00.0 name tx_scheduling_layers
+    65	       value 5 cmode permanent
+    66	       Use a value of 9 to set it back to the default value.
+    67	
+    68	       You must do PCI slot powercycle for the selected topology to take effect.
+    69	
+    70	       To verify that value has been set:
+    71	       $ devlink dev param show pci/0000:16:00.0 name tx_scheduling_layers
+    72	   * - ``msix_vec_per_pf_max``
+    73	     - driverinit
+    74	     - Set the max MSI-X that can be used by the PF, rest can be utilized for
+    75	       SRIOV. The range is from min value set in msix_vec_per_pf_min to
+    76	       2k/number of ports.
+    77	   * - ``msix_vec_per_pf_min``
+    78	     - driverinit
+    79	     - Set the min MSI-X that will be used by the PF. This value inform how many
+    80	       MSI-X will be allocated statically. The range is from 2 to value set
+    81	       in msix_vec_per_pf_max.
+    82	
+    83	.. list-table:: Driver specific parameters implemented
+    84	    :widths: 5 5 90
+    85	
+    86	    * - Name
+    87	      - Mode
+    88	      - Description
+    89	    * - ``local_forwarding``
+    90	      - runtime
+    91	      - Controls loopback behavior by tuning scheduler bandwidth.
+    92	        It impacts all kinds of functions: physical, virtual and
+    93	        subfunctions.
+    94	        Supported values are:
+    95	
+    96	        ``enabled`` - loopback traffic is allowed on port
+    97	
+    98	        ``disabled`` - loopback traffic is not allowed on this port
+    99	
+   100	        ``prioritized`` - loopback traffic is prioritized on this port
+   101	
+   102	        Default value of ``local_forwarding`` parameter is ``enabled``.
+   103	        ``prioritized`` provides ability to adjust loopback traffic rate to increase
+   104	        one port capacity at cost of the another. User needs to disable
+   105	        local forwarding on one of the ports in order have increased capacity
+   106	        on the ``prioritized`` port.
+ > 107	   * - ``misc_interrupt_rate``
+   108	     - runtime
+   109	     - Set the misc interrupt rate.  The range is from 24 to 124 us
+   110	
 
 -- 
 0-DAY CI Kernel Test Service
