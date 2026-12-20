@@ -1,80 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797749400;
-	b=CLoQPFfsdzpznznpjTlFzJJLqttk+uHnG1TzqFiW4XwbKhx+UXLpgjhHSEtvK7hrnHxU
-	 LKqlMigpxUzo4sIwQ+b1lOwkY0OG7ykQfpI/3yHPhK+b+U3TZ4jZO03JweH2K4JrERC2I
-	 bErLAeB6Hn/wGn/uQXMSYqvn5dyrXcYYbxE5MZGPyDhkEsdZjNRNhXWf73c/WpzXzvtgZ
-	 E6B6P0WnM2+PfpwzouGBVLzEtWloFWrX8lV+TQc/fKn9YbIEWBPo7r+HpLMDrO/Z58h3q
-	 apvmfXBqtCZpfRaSkjGn87v7Uk0NbwOViwgs7T1494b22g2TGQaPFZIgw5x5X9En2Fw==
+	t=1797753783;
+	b=PBwWvTyv6bOv08qrKnQWf4RXrAc4kDO4DFSBtscUZB6MSG2TZiQmu14VaUTH+ECjA6Du
+	 +l3/9lketVxsGxru7djiDbwsXkGgD919c0/0grdvVwH88sPNxXFjtBEHnzOFAbT0L+s4j
+	 MmihmvE2SQLbRtExTE9O2z8Ov+zjLIvYmRRjpQTJ0o26s2KuqzfbYKpIVw5AeyX1/3HG0
+	 umsAQ/F7ddeKIxv6lCbzKDBjwKurQoWF1nqlcgiU20QhNQJtmViVIGpciEgRQxrlDgHqx
+	 sDA0GLYhYBLVuU7X61BF0zEZIja0d64+7bU3G03xgOwSJoj2mjWJqUMEfF1vnK1AmCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797749400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797753783;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=E2/ShZxJlhBaT2llEg6bCBwU/wKnKcw2AoEJm8M8dJA=;
-	b=pih5/8i/UtqosWJScruvH30bxkveXawH/uG+S+9+fm49XBCWEzIVJRJJx8wIOB+RNFyn
-	 7NQcVpc24+0Os3tVZkD9BPCmQ4Etq0VAut8amQ7TtBHp4CptmjV0KwAeW129Imxu7ZH5X
-	 O32VpXOtmR5wHyvC49prSnNf8dVx2PgDmwtcf3cyuQFLqBPwZKO4X1iqUJSdT2RfvdoYz
-	 SJXFJSwioJn7BliY2vpIvKbA9x3j2GQfdO5hbUQ8Dtiqrc/aF+VCh8tTLPr6r4IY9rD5Z
-	 aaoEATMdMwSRe/S2W6V2FaJ9DDIZijM1DVSQnoeRkFU3SNsdvv0vyIp30rFpQL0kn3g==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=KrJZ2LCY4SAFyogcRVinB45VlXAr/n45xN48Y4VT8XY=;
+	b=H0BlEhFPN9gGsp3FcqsZFdLHb0mjryHAA200vIW4nVibFImSxXf46UJU9PxWKOV7qoQj
+	 yNZ0lqKYrD2qQqCodGMGP1XdJd/2O2FGExn+W4NNXp19yjt9VH9JGG7XblYjBl9vmbpv7
+	 8ITOnGAQ5POtQswUQ6FHBU0mKEZdaSFiK57gKxxUvFVwqYNpSkpflIE4Ge8TrhKjhs3jU
+	 EMUx5mT00pdYBVUd4Pq4erXcGOYbiKnK4WE8HBi67HHeBi1K+hwpXSs8kNfEcb8JlPwsB
+	 isJfuKpeGKlQvBJMpvp9MBh5PiUA6lnMZekIdmHh3x7sthLnzEwlY1wrV1qOAu1/1ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cUNRJAut;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FJVpMcOA;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95ABB606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 20 Dec 2026 06:49:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95ABB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A66606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 20 Dec 2026 08:03:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4A66606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cUNRJAut
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FJVpMcOA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797749400; x=1829285400;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=IZPhaOIFYNIq8NuWxd4ZU5sodm59FFEdHlf6rMoPmL8=;
-  b=cUNRJAutZT8eDDu2urH8jTM+vtPTv9lae5Od6E4PY5PzkpaKQE6ZvhFi
-   zdDAfnNoeoRi2G6eVmPGwzjHetlyIEZuB6td8rYRF5LX3bsNegpDJrxD8
-   /WM14W43lYzvfcIQd9ZTjXZ7UjxjIKLMaOpLVNs9LCzWcm7oCkQ3un3Oy
-   W8kGeJjzxCv5f9ud2v+6TMhoWCIJX70auvDwmSAf28DULYO22UbcraddS
-   e6b3PHCXLRg1cD3M1wa/1TgEXSvXBBdiCfaspnQHQ2UOXgs0bfsS1wXtQ
-   h2YCBeWiTOjtwywylQ0Al2mjXuILc4Lt3WX6Xr+hf6aEmkjbEXMfvgy51
-   Q==;
-X-CSE-ConnectionGUID: p6cxzaloTJ2KNEl7JHOG+Q==
-X-CSE-MsgGUID: QO5MVkTMQyKviDP2tlNrNQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="1618646"
+  t=1797753782; x=1829289782;
+  h=date:from:to:cc:subject:message-id;
+  bh=KrJZ2LCY4SAFyogcRVinB45VlXAr/n45xN48Y4VT8XY=;
+  b=FJVpMcOAdZROa3GpzFd0e2Wf8wI/05llKWDgB33KH6Xz1KrVqtR9jSt6
+   0mBvBB9Q3Hjf9WqrgI5Qkr0RAaz8DmeABoidcmkfNO42ixP1ZUzPfHM/Z
+   /+Ctzslb+198dMIpzM6SzNDmSYL2GT4jY84iGXrrJDvDlQb0Wsuc1G65k
+   ln6lMEJ85HzULfzb2vqJSRpbxvAqLrUJFLbTFSyNpgCSJzN9piBDySpjc
+   yPSro2WXKgMs0XTKtUleILHT8HsNsP+1/7WYCa1VOWaP49ynHZPgXMAV3
+   EZQIzg/dOKE6Yu+S/NFqCwdetEK8q6W6kKB6ME8WKLZYrUkYUk3UKDgI7
+   w==;
+X-CSE-ConnectionGUID: Ysrl7tgxSYWlw0AnF9lVcw==
+X-CSE-MsgGUID: UlGE6QZ/QQ617ig0e/iZIg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6784715"
 X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="1618646"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 22:49:59 -0800
-X-CSE-ConnectionGUID: fUyVkzrrSYitO6XP5KOZgg==
-X-CSE-MsgGUID: 3Y0ERzsPT2WZ+vTBNuGgRQ==
+   d="scan'208";a="6784715"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 00:02:56 -0800
+X-CSE-ConnectionGUID: uM89Dh3GSji03Lv28s6khw==
+X-CSE-MsgGUID: pIONGbXiT02oEWFZg1cpzg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="9950416"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 19 Dec 2026 22:49:57 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+   d="scan'208";a="18326264"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa008.fm.intel.com with ESMTP; 20 Dec 2026 00:02:55 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfAjy-000000005Gb-4151;
-	Sun, 20 Dec 2026 06:49:54 +0000
-Date: Sun, 20 Dec 2026 07:49:07 +0100
+	id 1xfBsZ-0000000002N-3RYr;
+	Sun, 20 Dec 2026 08:02:51 +0000
+Date: Sun, 20 Dec 2026 09:01:53 +0100
 From: kernel test robot <lkp@intel.com>
-To: Jani Nikula <jani.nikula@intel.com>, intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: oe-kbuild-all@lists.linux.dev, dri-devel@lists.freedesktop.org,
-	jani.nikula@intel.com, jeevan.b@intel.com
-Subject: Re: [PATCH v4 3/4] drm/intel-display: introduce new kernel module
- for Intel display
-Message-ID: <20261220074228.cd8QWGvf-lkp@intel.com>
-References: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android16-6.12 3/3]
+ arch/arm64/kvm/hyp/nvhe/clock.c:38:1: warning: 'patchable_function_entry'
+ attribute directive ignored
+Message-ID: <20261220085350.GITB8jjS-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -83,43 +80,42 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula@intel.com>
 
-Hi Jani,
+Hi Vincent,
 
-kernel test robot noticed the following build errors:
+FYI, the error/warning still remains.
 
-[auto build test ERROR on 8edd09dce60210eccc19c11e1842f281183027a3]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Jani-Nikula/drm-xe-display-remove-xe-display-kunit-tests/20261217-193613
-base:   8edd09dce60210eccc19c11e1842f281183027a3
-patch link:    https://lore.kernel.org/r/7bdadd57b7701922b02f897e3ab57047880cf093.1797528775.git.jani.nikula%40intel.com
-patch subject: [PATCH v4 3/4] drm/intel-display: introduce new kernel module for Intel display
-config: arm-multi_v5_defconfig (https://download.01.org/0day-ci/archive/20261220/20261220074228.cd8QWGvf-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220074228.cd8QWGvf-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android16-6.12
+head:   f95350d9befd69a37e0482000cbd75b0aec99835
+commit: e77aff67170b3289f944fb39f1e81b2ff8a5e40a [3/3] ANDROID: KVM: arm64: Nop padding for ftrace support in the pKVM hyp
+config: arm64-randconfig-2004-20261220 (https://download.01.org/0day-ci/archive/20261220/20261220085350.GITB8jjS-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 7.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220085350.GITB8jjS-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261220074228.cd8QWGvf-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261220085350.GITB8jjS-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+All warnings (new ones prefixed by >>):
 
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_clock_recovery_ok' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_lspcon_set_mode' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_pcon_hdmi_link_mode' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_128b132b_link_training_failed' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dsc_setup_rc_params' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_scdc_set_scrambling' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_mst_connector_late_register' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_link_symbol_cycles' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_aux_register' undefined!
->> ERROR: modpost: drivers/gpu/drm/i915/display/intel-display.ko: symbol 'drm_dp_mst_detect_port' undefined!
-WARNING: modpost: suppressed 161 unresolved symbol warnings because there were too many)
+>> arch/arm64/kvm/hyp/nvhe/clock.c:38:1: warning: 'patchable_function_entry' attribute directive ignored [-Wattributes]
+    {
+    ^
+
+
+vim +/patchable_function_entry +38 arch/arm64/kvm/hyp/nvhe/clock.c
+
+97c14dba6f9623 Vincent Donnefort 2024-09-11  35  
+97c14dba6f9623 Vincent Donnefort 2024-09-11  36  /* Using host provided data. Do not use for anything else than debugging. */
+e77aff67170b32 Vincent Donnefort 2024-10-01  37  u64 __attribute__((patchable_function_entry(0, 0))) trace_clock(void)
+97c14dba6f9623 Vincent Donnefort 2024-09-11 @38  {
+
+:::::: The code at line 38 was first introduced by commit
+:::::: 97c14dba6f96234c7120802f9d727a4ccfd17367 FROMLIST: KVM: arm64: Add clock support in the nVHE hyp
+
+:::::: TO: Vincent Donnefort <vdonnefort@google.com>
+:::::: CC: Keir Fraser <keirf@google.com>
 
 -- 
 0-DAY CI Kernel Test Service
