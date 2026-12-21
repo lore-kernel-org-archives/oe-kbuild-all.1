@@ -1,76 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864468;
-	b=bNJPqsSp585+CFKZwuJCVn5fCZfXfFp0/Yc0LKzyw352NdZGbkdP03RitNQf0IA+WOzt
-	 L12qaXnRzILPhtJuCTRsHZE40gxFybxuC/ErwmZZ3rcuP8YXFcmQv3E5gYcmayYcewoGA
-	 6+mqIc+GQ8GPT0IR60Kb0BZdU/I+GwIf+fmmvaX5/LJIn3k1ReREx+rHWSLbHAHLdnL15
-	 fPPF68Dz6UcVvV1q8By04Tdtmg3CaLDKMd2ve1vAEBwjD9r/3sqwAR6gFhwovFzCj2Mz0
-	 4jcbrHVOWGL6NL66gfWdo0wEC1/PRKk7K8uR0wpygnK8PjXE4zSL2pg7NQHS/jH+x3g==
+	t=1797865341;
+	b=tKHOuKPrpbu/YU4TtUhHn+n+cwN2QVKsBwGrX4GAWei9MDgcyy/fkaijDztsD1gQrN+u
+	 Npancku97Q4WdbfuoU5Rdhe8sLMpQsO5CI7TzJJAwhK1Hi3Yt/M6NoHKo3BOfK87BowDx
+	 TbUiOImKbjEoqcJdteSkP9axQ1sCx1Ibzecj5TTIOXOIuj/8WNdozfQcNLKdnfV+wZelm
+	 yV32R2JGsoxonC80Tqv+FkzpBw7GSqQwbCiP/GTU7nSYhwd0/4qbQ9bqQwsRm5dMfNNuk
+	 Eadh2FK9sJjhN0IXEyZNBePDwInFFLUcAkQ0kDSaCxpB0+cPCvRqfWs+G12rX+up8Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864468;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=QmV3+sWAwvAlHm2SfvLvKbn9r8xk3fnIEnegbOG0ZD4=;
-	b=h0oaW1kvCPTjVjznGpAPV9UbjBOQFoIrTdo+A890sVQzadKFIQYo3UFzJO3WYd9xARtB
-	 RhddieXgnNdnrmbB+FOlshldsDWoyupwyeITSfhO48zF6w+hscrcB09XYf7NsTk+7LOYE
-	 gSq59rnjdtS9AltfCABAvZn7B/Ge0rYCBmcMQ50njYv0LHgyDTOV0UPVMORXOyyXBJzLI
-	 k9j6zecZz/tmrZib05nOuB1eSFOB6N1TScjbGcH6buI8wqrb3fx9LqtmnLqEhSAWwg7fw
-	 HfcVLQEF4OJqRiDQ/W2H5Hg3QRNP4t9tOz09EKteJpcrsqxvyf20zAxth8q9w6Qbe5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865341;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
+	b=Y7DH/r4wRNa0n+bX2R8t9LKyUQBlRf/FoGOUV42GtBEwju6no/j6LemwtqJzvdDlUFaq
+	 Vd6/QBeDMoaS5mRtTZK8Z+qMJb67Gws8X7JVqzHh2hu4LZlMZuyGCBi4o4mlzcnmn1/8b
+	 PRECW9/iD2lEKlpgV3iHdcDhr0dweeTiANTszCiZxQ+jXUXcgdjFwoi4cvysX//kI+siM
+	 yzaVclpplqL1kxJRvrl6RThhBvhPLZnmcROaa+VhNF3G0brMYBWBW3sGMW+LTfpjasnsJ
+	 xXaVsSUcYtLU0GC2NJAmbCvstOxs46CrIE7nehjF/SJItJ1Ho7VZz8nK46VyWzp9YwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YdJBziIf;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=fwlfq3w1;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 778E6606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 14:47:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 778E6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82144606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 15:02:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82144606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YdJBziIf
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=fwlfq3w1
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4eeeb4fbd5aso1193931f8f.0
+        for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 07:02:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797864467; x=1829400467;
-  h=date:from:to:cc:subject:message-id;
-  bh=QmV3+sWAwvAlHm2SfvLvKbn9r8xk3fnIEnegbOG0ZD4=;
-  b=YdJBziIfecjv7RMJilDVW68J8gRa7/CVvrLR0xVyyYEzefLhG4MYlqCM
-   DDPtXGn2jlaZY3tH1cmVVrlLbFWmTyl1t07SBJZeoGQLG8ukI1NZ7KQN1
-   ImKjZuB4a2fqP7OUSoSifS2flPmtdeDH/Jpi4qQGE6Lz8o6ElMH8OvxER
-   jR/yF7NJ3mWCxJk6JCt+3sNKYh7T0h1eKAhchAgVtL2FJd8dQpXXMTQWg
-   QCVXiyRFW8twENo2vbjzyqwlACNqQM19O1lgUVstDEbiPyVtPRFKNKl/d
-   4hohVx4QoBxmYFnDvqPRIKj1xswJTYhoFg26ORILvCMr69OKHlsy2T1ON
-   Q==;
-X-CSE-ConnectionGUID: WuVyukJ2RoShkoDJGlpJIg==
-X-CSE-MsgGUID: e6EZ7g0FQe2KpQt6Alc/KQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6917724"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6917724"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 06:47:46 -0800
-X-CSE-ConnectionGUID: EBLb8/HNSH+oQO13gSazJg==
-X-CSE-MsgGUID: AcfWT6VrSUGt4K4s33DFxQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18529536"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 21 Dec 2026 06:47:45 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfefu-000000000QF-3uFH;
-	Mon, 21 Dec 2026 14:47:42 +0000
-Date: Mon, 21 Dec 2026 15:47:08 +0100
-From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android14-5.15 1/1]
- drivers/block/drbd/drbd_main.c:1098:37: warning: left shift of negative value
-Message-ID: <20261221153906.xUYlFBWC-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=chrisdown.name; s=google; t=1797865340; x=1798470140; darn=lists.linux.dev;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
+        b=fwlfq3w1yDCVsJdZgmaQivzJgSykwhN0YBKUwpbd6n1Fc0Dm81czxy0XQU8emdIYm2
+         zlRbt6fD06qtBKb2fl7DyPR5dC1Q3xNE+bFMwP4nokq4kGiTnu4yFXljPxXKwSqhzUAm
+         eLWNxNmk2jKxZ2x/6ZU2crKMGFykTmyuOvVOc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797865340; x=1798470140;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
+        b=zGfmp3wxlNEGzHFzw5Bm7/NM3oET3XWBgr3lQrDY942eDwbhBVSOwiZrQ6P/k+qEsQ
+         jm7LsR/1lPwQx/7sa72AWInGBtHpHDMhAXT/Wxjf0iO3RIuhpIXmah1DG8DbRSAV4LjG
+         KlpdfyYwlqr14mU1IPakai0zkV4r7e922BOdtsOsdB19vGgzt/z3klcw/V8A7UjPyfkd
+         rTTniKgDKHNfO2+6/eqMn8tttrw0RlDwsRkDs/5LZyMmyFQMALnLIqEG8RstQeD+Ybho
+         EiGdl+Hco+OF+tj6m/qk47hZr9jSKAbK3ZbmrKC9YJDakgAG134HkEL+indc3foAIyLx
+         oeiw==
+X-Forwarded-Encrypted: i=1; AL+hErG11ytVXBN/2F+1mzs2P+vIVXQ4suk0SfPxVbNJgxj6ECiF1nr1hhPFgQjPR3bJvtreM/kxn+FGsxNdtXYg@lists.linux.dev
+X-Gm-Message-State: AB4q+uH+MOsfKM3onSGe39s+vFRqpKfCaDU2hgszoHR/edeiqLGgw7oc
+	CGPQuvHB6iSF2nlNAsoGTnSzMhnTPxaUbHhWVXAOk7Iv1Gpr/cOtE2mdWlwCcwYze18=
+X-Gm-Gg: AZFdTZcOMMFlWXBDLAkTao4CefbSI9oQI2D7NCEjRbI6QiS0lPgzaPyQl0DKNIJ0TZD
+	HfZd1uQmRXugV03OaUCFkU0UD1S4qzdxak9C7Tr05dtsvHx47+Pso2b+eiwrDVUy6XcdMTqI78r
+	tKH7bnXz42gbp2lFCZBrbdKSegcuXY1Mw1jvWnRj/C9/B5zQejAoCS6BTN146jYTkmBF6tx+IAA
+	it1bbPd/ERZGnPVIViPMMeBN4rZFgRnocAIcc635067leQKpUTTuxhig538b6L2zO7PQbqlSFpS
+	QX6Arp4wbLL3h3WPUmtkZpWgVYTOHo650+mkPkkXPxD+GmJ/zFiFQyE7JAiOAQEs6NAamN+2cZT
+	sFY/HsxTDgH4s4BmmHnSQqL9Pfy6l+6IR6Lbj2BflQwzmTw4pzh+/QMFyxWqH3QpZKscClKGVfE
+	bnEEhbax1gYTsKXAjGulSlDCka+CM2EXLbUOVEf4H+NGhgw8m535Xf8Fnlf+8GfwtzY9VzrC7vN
+	VgqFbvjuAO60V72dbN/apqZKW4WArmskejZiYWWKwsSkPhkhIPL8s95rhIe1cQCoI1Cu3t9gpk1
+	FfB+kqQqn84XV6C4Khlew/pTg/muIwA2yOatX7sgn05WR9lfFL6BFRFo26hk6ld/+fa0CcJsMoM
+	t4dLIWAOp/qY8L3avE5amTHenxWdM/gYiVm9HoF4Tm0EeCLPrikPgQMg5JfaKytmNRef3KeHJEP
+	VU356yVyIv+udZvE66EBJcRic2M8E3cF95JSdguig1RvTbvtVztA8m/LpwAdwEacc/DapgU/A5f
+	Y5F3yRKVQ==
+X-Received: by 2002:a05:6000:184b:b0:4ef:da14:d2a4 with SMTP id ffacd0b85a97d-4efda14d551mr5609080f8f.11.1797865339869;
+        Mon, 21 Dec 2026 07:02:19 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a05::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f46147sm17848209f8f.11.2026.12.21.07.02.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 07:02:18 -0800 (PST)
+Date: Mon, 21 Dec 2026 15:02:15 +0000
+From: Chris Down <chris@chrisdown.name>
+To: kernel test robot <lkp@intel.com>
+Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>, oe-kbuild-all@lists.linux.dev,
+	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
+Message-ID: <ayk_dwokAfDX6Mvf@chrisdown.name>
+References: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
+ <20261221121842.6RpCe6Ib-lkp@intel.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -79,52 +103,15 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221121842.6RpCe6Ib-lkp@intel.com>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-tree:   https://android.googlesource.com/kernel/common android14-5.15
-head:   e685717503b81a558df76453bf20a225257df7ee
-commit: dc88d019ea6936e6219d23f9d839ca4267510257 [1/1] Kbuild: move to -std=gnu11
-config: arm-randconfig-2000-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221153906.xUYlFBWC-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 7.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221153906.xUYlFBWC-lkp@intel.com/reproduce)
+kernel test robot writes:
+>   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
+>>> Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221153906.xUYlFBWC-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   drivers/block/drbd/drbd_main.c: In function 'dcbp_set_pad_bits':
->> drivers/block/drbd/drbd_main.c:1098:37: warning: left shift of negative value [-Wshift-negative-value]
-     p->encoding = (p->encoding & (~0x7 << 4)) | (n << 4);
-                                        ^~
---
-   In file included from drivers/net/wireless/ath/ath9k/ar9003_phy.c:18:0:
-   drivers/net/wireless/ath/ath9k/ar9003_phy.c: In function 'ar9003_hw_bb_watchdog_check':
->> drivers/net/wireless/ath/ath9k/hw.h:121:28: warning: left shift of negative value [-Wshift-negative-value]
-    #define SM(_v, _f)  (((_v) << _f##_S) & _f)
-                               ^
-   drivers/net/wireless/ath/ath9k/ar9003_phy.c:2023:10: note: in expansion of macro 'SM'
-      val |= SM(AR9300_DFS_FIRPWR, AR_PHY_RADAR_0_FIRPWR);
-             ^~
-
-
-vim +1098 drivers/block/drbd/drbd_main.c
-
-b411b3637fa71fc Philipp Reisner     2009-09-25  1094  
-a02d124091ac717 Andreas Gruenbacher 2011-03-22  1095  static void dcbp_set_pad_bits(struct p_compressed_bm *p, int n)
-a02d124091ac717 Andreas Gruenbacher 2011-03-22  1096  {
-a02d124091ac717 Andreas Gruenbacher 2011-03-22  1097  	BUG_ON(n & ~0x7);
-a02d124091ac717 Andreas Gruenbacher 2011-03-22 @1098  	p->encoding = (p->encoding & (~0x7 << 4)) | (n << 4);
-b411b3637fa71fc Philipp Reisner     2009-09-25  1099  }
-b411b3637fa71fc Philipp Reisner     2009-09-25  1100  
-
-:::::: The code at line 1098 was first introduced by commit
-:::::: a02d124091ac7178c24a1318e5dcc4ae7fe6c8e1 drbd: Rename the DCBP_* functions to dcbp_* and move them to where they are used
-
-:::::: TO: Andreas Gruenbacher <agruen@linbit.com>
-:::::: CC: Philipp Reisner <philipp.reisner@linbit.com>
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Whoops, the list in sysfs-kernel-kho from patch 5 also has the same
+problem, so I'll fix both in v4.
