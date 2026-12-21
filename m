@@ -1,71 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857686;
-	b=0J3GCO4tCwbDCAPs1vKAGp9qa8BsTeiN7ILbITKORt5ld3Ddpbg6NF5mDwALnh5373ct
-	 uDSnStCi+pmZ040Y1bI62dAIxiedU00+attiCFwLkDzHpotXY5dvVqSy95XOoZOtxiTjt
-	 CGXa94Bo8Ukk06NPJ5FsS7LVpW6Jc5ofFHAymO9wBnt2ztXhxY7IOCsM1r1FmsO9HIYjR
-	 sUhcy/ts4H3CKymDjUam5R5EY6uo2CyNj5X7qsA5VUAEMHZXsIlMDLDQsjNsgqpPdKx5O
-	 OPC+Q1VuDPuxk0A7Bjfmd/AImGV7aT/9WversfoUmmtxy5H15tJ16yMDvFIpi96OesQ==
+	t=1797860090;
+	b=Aci71XeLsPwV/2RZF4z+OYgiVYut4doCpT007eOoCKaRCCQM/k/pKEi6UwrtpF270tcJ
+	 A0JsPIjO7jMdjFUYJlLsjrP2piToQ6fHH+xYpOuOc+ikmJ4JZrYHbzDq3oD6VS8KZrUuT
+	 yjp4R2KYbDDHwPREASAplSdgLgtbwJt8LTVP8BsAXRSyuNJCKR6tOjrfwquhb/03DpblG
+	 hsUoLQKNJPG/SiA8ZQgYkQpuNIzz3DTtlyBEr2PfvbrttsdOWUOyVxQ+i+jL6Kzn5W+9r
+	 ef293sJ5llx+xYaRVE2HXSWlvj930j4A/+y9QiDvyCxJJwzNiSig51Wr5BMb3A8AbAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860090;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=EAIw1OGjznXYin/bYmNwHbdxcvKApNZlSJz/GpDss/Q=;
-	b=dPqVRK5yHRwRzH6YlJC8WUHmjr5HK8A8fEusI6eob+gR0DLPG0kWUXZQiwXxBIcaGsEz
-	 zSHV50d8b6XZMGuuCoT7dYbIPwf1aYk3Kle3ePFFeAryKpFCeZSCB5WBq2gwsWD/612ug
-	 eLsGURYbo5soPZx1re859XT35GAG9G1ZGYNh86Za2WQztR7a4TJeuoKatCjArUqOYvi2Z
-	 1hn7f0eLbx8V7tFwK2nL19SwHVxDLLTd9Bzu9KFnKbX03Cm173jdMebC4NuGmjdQ6lEbh
-	 6YFduh+5W7gikaLKjwAH73d0GK+dSUnecXIrw4KbCQWmXIPd1W8joE37Q744tzF6wXQ==
+	bh=l/FMBsixs0T98IGP1EeekRhz8Rn0PkIYLoJNMGksPVw=;
+	b=GKXYKkJKtAdJGxkEjfyhKyayox18KgNGWw2xNhz1iK1PZnLUdrO7fICKj9378ap55MId
+	 zNve0qDQ+wB0OAn5xaCloeQcj+cUMDa836MJndjmqrY5XYelj4IiV1B2VoLV2G3yZcx5k
+	 BzQk1bLZ++vt/Jdeif96nG98uAGT6H6PYt3lQ589uInSUIoCF8IB6IBra/SrCkV9NWgcA
+	 As6x0R9PGZjuR7Q9g4+QlqTcPhhJ/UY2vHrV1RaDT67SEWTB2xunYY6n1XeZVlt9LVwFN
+	 f+TQ7yU0ci0iZmvgWp0k6dhBspY8TPpqNv0HCTQGKENtFFwpSgftXTDLDL1xswHvULw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PJ5BN3e0;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ca3ygcQP;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA8E606A333
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 12:54:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBA8E606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EAF606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 13:34:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43EAF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PJ5BN3e0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ca3ygcQP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797857685; x=1829393685;
+  t=1797860088; x=1829396088;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=EAIw1OGjznXYin/bYmNwHbdxcvKApNZlSJz/GpDss/Q=;
-  b=PJ5BN3e0kAyozsjMeAG8wwiC10SpJ1PkyxoLwnNfWVhpASVDNbtWm/sN
-   h7Ry5Ph1YMx1CC3J0DKVHx+Gy3bvhoHOFF0lgkPUjHs6e6cUnvyv8QeKa
-   eq6JYz5VtFnps0smn1PFAQxzOepsZ4RGKDwRJ0jUz0H+F5tli4ScVeqrZ
-   9e450WJ5WeDoda6YBodols0U/DzKLrjEQSKo6uuPSAjmYWMzwg0PXMKWZ
-   hPfJlrok/fcI0Ve4/Gt3jKlhxv6e2bxwEN8XHE3LjdexUK5gEx/MkNbpO
-   s00qwnksj9FPirPfDSDYFyQoGZZAB4ErNa6Bmrbr4XpKNftUV+JdTmHYF
-   g==;
-X-CSE-ConnectionGUID: 4DUafH0uSVqYi14cHdBeXQ==
-X-CSE-MsgGUID: hEQi6bc7THuBHU0ZJg9jyg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6831623"
+  bh=l/FMBsixs0T98IGP1EeekRhz8Rn0PkIYLoJNMGksPVw=;
+  b=ca3ygcQPgGAKtxVswd6C82yFgElnL4nMYAGf/pygR+ZV5oi5Yr5eLFJH
+   tF1UU7cN6u0S0dh5NTPGdF8mFqNLe7gqOR2bS7x2Uzdqlb99w4I8HSNHB
+   54Oixd6q4euKnu3Y90iVpKyCY3L72h00oYRHlXNkWRREYQvKpl1m0+qx8
+   CPOrIKUyOPEOikJwMQtSr97XjVZumcTGkNRh7SeSSiviUUia5NGGpq8s5
+   bUFJEohbtwgBkpOqtdSRWVzKxT2lCu+qbOjOSrBYzXY3gaundQwt0ow+A
+   /IlNzxoYuWsSVpTM9K0b7NqL+5SFHxPtd8kkKSjOrMTOntX51FKN9yIpk
+   A==;
+X-CSE-ConnectionGUID: 8wR8Tjq7RReXgMDTdwyalg==
+X-CSE-MsgGUID: qNBPBQODQL6DoC74EWwMPA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6956836"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6831623"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 04:54:45 -0800
-X-CSE-ConnectionGUID: zrsSeCY8ROGNgxNMe8JvVQ==
-X-CSE-MsgGUID: Gg3TrgHqT+Ou7OlHNzXTSg==
+   d="scan'208";a="6956836"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:34:46 -0800
+X-CSE-ConnectionGUID: xh+CYUi6QX+U0NfY+DTqsg==
+X-CSE-MsgGUID: DZV4CaD8TpeZHBu5xp7/Wg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18891509"
+   d="scan'208";a="10292260"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 21 Dec 2026 04:54:42 -0800
+  by orviesa010.jf.intel.com with ESMTP; 21 Dec 2026 05:34:43 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfcuV-000000000P9-0WAF;
-	Mon, 21 Dec 2026 12:54:39 +0000
-Date: Mon, 21 Dec 2026 13:53:47 +0100
+	id 1xfdXE-000000000PT-2T43;
+	Mon, 21 Dec 2026 13:34:40 +0000
+Date: Mon, 21 Dec 2026 14:34:34 +0100
 From: kernel test robot <lkp@intel.com>
 To: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>,
 	Sebastian Reichel <sre@kernel.org>
@@ -80,7 +80,7 @@ Cc: oe-kbuild-all@lists.linux.dev, Hans de Goede <hansg@kernel.org>,
 	linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
 Subject: Re: [PATCH 5/5] power: supply: max17042_battery: Read the
  temperature from an io-channel
-Message-ID: <20261221134828.im6phNma-lkp@intel.com>
+Message-ID: <20261221143153.4RxlZlcX-lkp@intel.com>
 References: <20261221-b4-max17042-v1-5-90ae61a26cc5@enser.io>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -105,20 +105,20 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Erik-Peterson-via-B4-Rela
 base:   1c7085b7b1c1af7a491a7c8275f02acb853e4045
 patch link:    https://lore.kernel.org/r/20261221-b4-max17042-v1-5-90ae61a26cc5%40enser.io
 patch subject: [PATCH 5/5] power: supply: max17042_battery: Read the temperature from an io-channel
-config: microblaze-randconfig-2200-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221134828.im6phNma-lkp@intel.com/config)
-compiler: microblaze-linux-gcc (GCC) 15.3.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221134828.im6phNma-lkp@intel.com/reproduce)
+config: riscv-randconfig-2000-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221143153.4RxlZlcX-lkp@intel.com/config)
+compiler: riscv64-linux-gcc (GCC) 12.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221143153.4RxlZlcX-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221134828.im6phNma-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221143153.4RxlZlcX-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+All errors (new ones prefixed by >>):
 
->> ERROR: modpost: drivers/power/supply/max17042_battery.ko: symbol 'iio_read_channel_processed' undefined!
->> ERROR: modpost: drivers/power/supply/max17042_battery.ko: symbol 'devm_iio_channel_get' undefined!
+>> riscv64-linux-ld: drivers/power/supply/max17042_battery.o:(.text.max17042_get_temperature.isra.0+0x10): undefined reference to `iio_read_channel_processed'
+   riscv64-linux-ld: drivers/power/supply/max17042_battery.o: in function `max17042_init_defaults':
+>> drivers/power/supply/max17042_battery.c:1287:(.text.max17042_probe+0x230): undefined reference to `devm_iio_channel_get'
 
 -- 
 0-DAY CI Kernel Test Service
