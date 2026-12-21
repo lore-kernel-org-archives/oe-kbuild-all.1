@@ -1,87 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850286;
-	b=N+c67a6podaonNq3a4mZe8+IpAGYXNpc6TX6hbpd9L/Wg9ckVLlAPlOT5FRrdca/OeN4
-	 e5PpQRJ3GGsAF5IyAsQN7ClGgzHDFFnAJ9qhl5uBbTWVSbhvxDDzN3VnrPj5xlNVReZfR
-	 3CuKcMQj3XYDXK5UWaiY/fnrJgKIqDP2pv5gs+kIDX2ftz69SujQ69P5S/r+bjQyamlTX
-	 7KK5jTDQ1WMhBvsBrecuDSFJjjICHqoOQuVgI47h1QWDHwGy6sCO/r6P1tV1nz1343V2+
-	 9+esAzgEl5eyyehrh1I3VvaFtYlWsb9LtJwE0t8lNGIcXZPt9tZyBjriimXIPcVE5mQ==
+	t=1797852158;
+	b=MmF29Pu+3Xki8fUpKoGwN5wWrNlC/bH2yxXmI540mqQXhQPdV+TCjaWRk1vpCxn7tLpN
+	 Mex9GoQ4YpdH3EWlKY5HrsAkhnXJYG3EH1sQ7zWvHRF7Lj7rJxRcVwharE1KXFU6XwVWI
+	 Lpv3i+Lf7we2mWVo2yIuYGE+BhO2hwz+9dq4MBSzCYmM4qRLuJqALr8Y7LGqozKD/HLfv
+	 Rch4w7Pgxoka7UrJ2dzudyXuDfHhfGkLzXfivAbXfeO79qx8Z3XvsqF7esijjhr5fkTGo
+	 T5YshlIXp7qPZbQiIZDxqyh3axkf7yglenO8BOm02tZUxe8qTitvf7Td1NoXjCzXy2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852158;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=XGzP+cDjkqO9wcj6mdV8oxjZ4bngTHwsPu6Fg1IGtq0=;
-	b=bhWT+3dZFZ0NpoIvElmUIb7iOhhrERTTcXo2LktGtCUWzz7pxC7/I0al52oQHrvM8wzP
-	 XUvVkhfwJ+FbKM7gw7ymjVQrL+d26uQ8Z6sBB/vPnEbDJopQd7g2jmkx35PeRyHjHxRBW
-	 QGUIJ4acFU7EWrDU+HveOmhIgH50h9/pVeZ3LhUQYW7zv6mGHS9PhWuJkAPGb0p9EuXgS
-	 IgcQxyfzmiovyhzWYJxGp4/iXU3m8lbvi2NJbcfv/YMqiVA4HWh75O562r4aqQtBoe8DT
-	 NokLLOJNC+vDZbWj6RYSRCISE5dLPnS8tAdFFx3vbgeAYEF2bq0mU+1iZ0ck8d2gHtQ==
+	bh=Kq2gykbi0/Xlb3n8kqQbXv79Bqc4i71R+KSYVkG8ne8=;
+	b=IZnULYfkri/8bSgi1inGQrKIvpou/s2PFzigMR6uXe/wIYqwTgVztSfjC86lO4VB9I8w
+	 3hRo8oFi2aUMoISGAp/mGuBJHJNI3vclfWKX+gpbpN6WuzH+3TFP+8/ZegCMMCP0S3u/s
+	 IOqYMPTyqW7WssnjHlVht+O0wjXdAZh2/yzbANNadENDqy6Aca+1yWcs9O//KlHtEP+Cr
+	 VWCqItJDRoTrRtSFcVcLUIzy/daDakXBpld/xR2EmzT1EDj727XUV9CUn3k99TJJ1pLdX
+	 RKnqMEeAajENg1QKbxUW0atLE9+OktHz7toslyAy4x2nxnujKX975SQob8STzMyC90g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9eRELC2;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avZ7SrsO;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC8F606A332
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 10:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEC8F606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 663C5606A336;
+	Mon, 21 Dec 2026 11:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 663C5606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9eRELC2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avZ7SrsO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797850286; x=1829386286;
+  t=1797852158; x=1829388158;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=XGzP+cDjkqO9wcj6mdV8oxjZ4bngTHwsPu6Fg1IGtq0=;
-  b=A9eRELC2RaBpab06gcytzhIcK/nMVMnGD5gAXWbKedtR6roEdh8/gKnM
-   JthrauEIFCdG7cq3y9pCXukoaW82V/1O6VxvUolb4kMTjwWdIWIxUD+k5
-   u4pl2y2o+iGkocjtL7T3vwqggOAkCHCmfi/ZsKC8qAnFvXqdBM4R8xgHm
-   qZdaMZEVJy/kuXyXdrCIip22dlMDZH/DQXGFa55dlwsVHC3HDZWVNVAWW
-   cLuPTiYaHwRP9iozcF9ygtfxoZP0lvQvMMAWuWa3aeM5smO0YQ5W8VDU7
-   ZL1qb8/PylDIXzOEI4MvSFQ6f5B4090pxrb9Hbob78NwmUFge08MjniKg
-   A==;
-X-CSE-ConnectionGUID: eoKakNfQR+SMg+Ba+Pxzug==
-X-CSE-MsgGUID: qXXAdWldRO+vWah7SUGK4A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6793942"
+  bh=Kq2gykbi0/Xlb3n8kqQbXv79Bqc4i71R+KSYVkG8ne8=;
+  b=avZ7SrsOu4ZY497SNgKoeyeq77BK7nfQYE8nr8EzUj10HRReYYkhDWa+
+   DnZohhZv8oSuxAyvfuVWOVy/mCoh/pTaZ31P6O1yOAeQLrjMrf43pAgEo
+   Y7tBrkJCFpvXAPwnxG9qRswzvwhyUX9tP0NDvsQTR4wisO4BrD0oxo2JD
+   3ctTABwhFlXLX6VbXB6OuhExFESyOGtD89wLSmpCwLhdTXcHrqiVCjXdi
+   CkvpDxtkvYtbhSZz1n3/x/0Zjlfik+i3e8XNgNPVT1+4Xb1bu2Mbfbe6A
+   HmLNYVHczgh8Ni9tZmNw6Us/lEsqRHigVQeFvjngTc4jYUuiQvjxJGg2o
+   Q==;
+X-CSE-ConnectionGUID: tblIkwQlR96mqdZ7S9sBAw==
+X-CSE-MsgGUID: muG7ANFmTnO7KPOI9JcOpg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6817579"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6793942"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:51:25 -0800
-X-CSE-ConnectionGUID: 0pmSHrCORhiNvYZniCOkkA==
-X-CSE-MsgGUID: aNZTsa9fTFKJgQNPBKOR4A==
+   d="scan'208";a="6817579"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 03:22:37 -0800
+X-CSE-ConnectionGUID: nvoWnDAuQse0IU9Elnv65w==
+X-CSE-MsgGUID: /mTJgE1eT/CLvbkfKqXxhw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20408476"
+   d="scan'208";a="20361773"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 21 Dec 2026 02:51:22 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 21 Dec 2026 03:22:33 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfazA-000000000Nn-1kHq;
-	Mon, 21 Dec 2026 10:51:20 +0000
-Date: Mon, 21 Dec 2026 11:51:10 +0100
+	id 1xfbTH-000000000Nv-0Sl8;
+	Mon, 21 Dec 2026 11:22:27 +0000
+Date: Mon, 21 Dec 2026 12:21:58 +0100
 From: kernel test robot <lkp@intel.com>
-To: Fenglin Wu <fenglin.wu@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: oe-kbuild-all@lists.linux.dev,
-	David Collins <david.collins@oss.qualcomm.com>,
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org,
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Tingguo Cheng <tingguo.cheng@oss.qualcomm.com>
-Subject: Re: [PATCH v6 2/4] soc: qcom: pmic_glink: Add GIO pmic_glink instance
-Message-ID: <20261221114153.HL7h4vSP-lkp@intel.com>
-References: <20261218-gio-framework-rtc-driver-2026-10-12-v6-2-b1cb790c2d66@oss.qualcomm.com>
+To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
+	Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
+Message-ID: <20261221121842.6RpCe6Ib-lkp@intel.com>
+References: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -93,75 +91,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-gio-framework-rtc-driver-2026-10-12-v6-2-b1cb790c2d66@oss.qualcomm.com>
+In-Reply-To: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
 
-Hi Fenglin,
+Hi Chris,
 
 kernel test robot noticed the following build warnings:
 
-[auto build test WARNING on fe13a9e3e62e03e2d6daa2754c77a6377b1b12da]
+[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Fenglin-Wu/soc-qcom-Add-pmic-gio-GIO-framework-driver/20261218-033528
-base:   fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
-patch link:    https://lore.kernel.org/r/20261218-gio-framework-rtc-driver-2026-10-12-v6-2-b1cb790c2d66%40oss.qualcomm.com
-patch subject: [PATCH v6 2/4] soc: qcom: pmic_glink: Add GIO pmic_glink instance
-config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261221/20261221114153.HL7h4vSP-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221114153.HL7h4vSP-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Chris-Down/kho-reclaim-the-metadata-page-left-reserved-after-kexec/20261220-134116
+base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+patch link:    https://lore.kernel.org/r/5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris%40chrisdown.name
+patch subject: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+docutils: docutils (Docutils 0.23.2, Python 3.13.5, on linux)
+sphinx: sphinx-build 9.2.0
+reproduce: (https://download.01.org/0day-ci/archive/20261221/20261221121842.6RpCe6Ib-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221114153.HL7h4vSP-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221121842.6RpCe6Ib-lkp@intel.com/
 
 All warnings (new ones prefixed by >>):
 
->> drivers/soc/qcom/pmic_glink_gio.c:466:6: warning: unused variable 'ret' [-Wunused-variable]
-     466 |         int ret;
-         |             ^~~
-   1 warning generated.
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
+   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
+   Documentation/ABI/testing/sysfs-class-power-rt9471:1: WARNING: Inline emphasis start-string without end-string. [docutils]
+   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
+>> Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
+   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
+   Documentation/driver-api/basics:42: ./kernel/time/time.c:387: WARNING: Duplicate C declaration, also defined at driver-api/basics:436.
+   Declaration is '.. c:function:: unsigned int jiffies_to_msecs (const unsigned long j)'. [duplicate_declaration.c]
+   Documentation/driver-api/basics:42: ./kernel/time/time.c:410: WARNING: Duplicate C declaration, also defined at driver-api/basics:453.
+   Declaration is '.. c:function:: unsigned int jiffies_to_usecs (const unsigned long j)'. [duplicate_declaration.c]
 
 
-vim +/ret +466 drivers/soc/qcom/pmic_glink_gio.c
+vim +10 Documentation/ABI/testing/sysfs-kernel-liveupdate
 
-   460	
-   461	static int pmic_glink_gio_probe(struct auxiliary_device *adev,
-   462					const struct auxiliary_device_id *id)
-   463	{
-   464		struct pmic_glink_gio *pgio;
-   465		struct device *dev = &adev->dev;
- > 466		int ret;
-   467	
-   468		pgio = devm_kzalloc(dev, sizeof(*pgio), GFP_KERNEL);
-   469		if (!pgio)
-   470			return -ENOMEM;
-   471	
-   472		pgio->dev = dev;
-   473		spin_lock_init(&pgio->lock);
-   474		init_completion(&pgio->ack);
-   475		INIT_WORK(&pgio->init_work, pmic_glink_gio_init_work);
-   476		dev_set_drvdata(dev, pgio);
-   477	
-   478		pgio->client = devm_pmic_glink_client_alloc(dev, PMIC_GLINK_OWNER_GIO,
-   479							    pmic_glink_gio_callback,
-   480							    pmic_glink_gio_pdr_notify,
-   481							    pgio);
-   482		if (IS_ERR(pgio->client))
-   483			return PTR_ERR(pgio->client);
-   484	
-   485		pgio->gio = devm_pmic_gio_register(dev, &pmic_glink_gio_ops, pgio);
-   486		if (IS_ERR(pgio->gio))
-   487			return dev_err_probe(dev, PTR_ERR(pgio->gio), "failed to register GIO device\n");
-   488	
-   489		pgio->wq = devm_alloc_ordered_workqueue(dev, "pmic_glink_gio", 0);
-   490		if (!pgio->wq)
-   491			return -ENOMEM;
-   492	
-   493		pmic_glink_client_register(pgio->client);
-   494	
-   495		return 0;
-   496	}
-   497	
+     9	
+  > 10	What:		/sys/kernel/liveupdate/incoming/state
 
 -- 
 0-DAY CI Kernel Test Service
