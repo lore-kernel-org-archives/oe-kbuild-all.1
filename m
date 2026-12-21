@@ -1,81 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797866338;
-	b=A1qs84gJhwlWuQpcjqxc9Zt+CunuDfL06TPnZShQ5/kW04CoMOQtLFZ8ZuCstwdPIGWJ
-	 ifJl/IUHnZcSBjbjQvMzmeqGbaij1iLQBKkrmG3krLvBS9XaIoHpH9uW9a93Bp9/MHSuc
-	 Nrrr9m8dNozodhcA8RR+HQKQnYz+yBjXt9P37QCouWPK6JjpBbN8A9U8KTgBulOBxEVfI
-	 esGvbsLa53OmejSeDeXlj+XSqvX19Nzgog2+UjGEtiaMK8XKca/SZZb2nCVXH3jcrUFzh
-	 C6iFvR4GlpFaAsT+44mpPMMmmbqeZMrEoIHHoNxcCIq5jQlGl2seUKZypiW5yLMNQag==
+	t=1797869409;
+	b=IlpU7z4/PVhGSuFdEkeKM0rr9czVNNWfUIxcAYt40k1n1N8seBMKzgo/CWiKLhuL9MhO
+	 iyzKCcafwR9V/IyCWXjPY8tejou+x/yU1cDyXttltBOS/Zc9K+Cu40tNojT0KnaGn0Cox
+	 i1xreT5xno561/ABWpi9oNT/o0A6esC5RB6Qs4TnRGKJm/WCzXLJIuXJo1rhWzyaIRq9r
+	 IJwW7hEKV+Vcopb3f9OmaXVMJaxoMo419XYSn+/syVOytbtbP9rR+ug33Krikn4tJIpCm
+	 lq6xuKwZoo6zR8jZ8i/kxw05Dly6j3L9N1ZlH8WnXZoOJub59WmQhs7OujLT7sFrayw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797866338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869409;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=Qd4oertE4eShS9mMvlaP6P0A3k8D/bBHmqQyqR+FzIk=;
-	b=APmgHlcR2Q5D1TkE0kW+9ZbH0gnK2TleZFhe9GizT2gTSy7W+euw8XERK0e0+fPDtAVG
-	 6HfxMDU2mIMD7bmNTsy+pHcHA18H9Nont9SO40L5gA2Qt9GV8SrD/9HWd1/BREc9WMg/m
-	 4xFUPRWeZhNNATF9wq6aWH1Nc84iV7Ww40k9xuM+YsycpcsUteHwNqKK4qFsQDJjHlUEZ
-	 UGvV7mIKjamMGGZyd5MxOqISrXCje84+7GWHmV5ihVrllxcXqNAWcFbt1uRLBwQ8neu3j
-	 2Oxt+8LcvwCEDMMqIaCp4qivF71SdsJrk2HFYnvqTCAmyjBbpY5YKvp73oPBEHB/4zg==
+	bh=6kqDgIhiyL5ULpeR4Hihy+mMGgLpshJbNlyMbZiHlOY=;
+	b=exITeeOk8a0DDUg3ssPx9Fnm5CSggMhZtqSIInH8keXonSaBtKe+G392glkqep1dNpK7
+	 zkiuXrsD81XeSdG/QXt+egduZYbXukYfvlpnllIq9ptQfYqItCVcoBPSqZt+AzToDrIq/
+	 SPrm5rjY4e55PoyV1pz97CV8jhZMh1yD0mR5z9TT1FjFCZd7JGiY5G9U6FZCYwj2srwji
+	 mPfI+g0DErsw95JbvnyMq3QEOSmFevycAS4ujbmGsjW3tnB/JZjTtwjrD7AXMko8QtsBo
+	 lMNcEoiU7qdRDnZpy6V1DkqfcsH1mWFbgQX+EnptwRS4J640IzJvWz1gBSVRQuLzV+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YaToeTOC;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PZ0LaAuQ;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A3B606A334
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 15:18:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2A3B606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733DA606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 16:10:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 733DA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YaToeTOC
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PZ0LaAuQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797866338; x=1829402338;
+  t=1797869407; x=1829405407;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=Qd4oertE4eShS9mMvlaP6P0A3k8D/bBHmqQyqR+FzIk=;
-  b=YaToeTOCnrPZxfkOMfZrsa6RrGY9oXaHedDh3Rl893ycuiTnot3436G9
-   R0IyDMq+fy0FFY3I1gk8MhWF2gU1TAVhAz3LoOCoKW6loJMDo/enN+VPo
-   QhxiP1lvcYGYRsxNbxRy1GFR9xCyJdUSKf5VtoioYuXqmZO6zQ+f26Ijq
-   8g6DQyJnOiogI2HPUgAItGiGFNd5zFuCVQbm1xjieLJEByyGdV1b8vuPK
-   RAtXcp4vy3BbN/sN+VBatGGjFsASPDDG2HPXnh6zbx80hnVwaRUYgBPFF
-   7QfsOZgwFGx+9MqCTRekr7OKp3Ecy9x9+iK63dRg64coBWFjwitoe9bcs
-   g==;
-X-CSE-ConnectionGUID: RP8AAUO+T0G6TUd8W0XWbg==
-X-CSE-MsgGUID: oCaj+xXqR+myMCyuNph4zg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6558789"
+  bh=6kqDgIhiyL5ULpeR4Hihy+mMGgLpshJbNlyMbZiHlOY=;
+  b=PZ0LaAuQrynjRY7g59jckeXb5wWEr/nftLCJVwSWsdQhiO3alK4rl+Vd
+   zkOPMnuNzjz07WFabH3Ez2QiF7GbJb6KaFNaoe+DRgVwNBQLeQUWRfuQr
+   8mJu8cIeyJksCLlBBrzIMF/VDwxP+PCYTjyvCzVHe2JnjK60hXJdDnRy8
+   vmXicPzkV7mwK+/6hxAlr1qdI/wqvlsEnOA8LfPszwryt0O1Gpg5a/2MF
+   DcEq9ZLGEG/LlAsm5yNaL3LPjq5JbTmpunzZCYk16ovOANWF/6l2Fggri
+   mwUbMDgUVVTXqywxyKjp2CBVbAglPF1GZ3q1QT0QHQzAOIQGQzcCfKoRK
+   w==;
+X-CSE-ConnectionGUID: 5pPdi2GISRmzYbXmnd2Okg==
+X-CSE-MsgGUID: mSpRAoEXTxq15DW7eL5YLw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6896877"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6558789"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 07:18:56 -0800
-X-CSE-ConnectionGUID: AqPN3DCNTM6ck305w15hAg==
-X-CSE-MsgGUID: mBOzEGFoQCSZ9rA5lFrIxA==
+   d="scan'208";a="6896877"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 08:10:06 -0800
+X-CSE-ConnectionGUID: yGDpbq1YQuiqM4liYuugVA==
+X-CSE-MsgGUID: Gy1EJPuWRuSkTZvEYxZjwQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18818986"
+   d="scan'208";a="18863578"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 21 Dec 2026 07:18:54 -0800
+  by orviesa002.jf.intel.com with ESMTP; 21 Dec 2026 08:10:01 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xffA4-000000000Qd-27wG;
-	Mon, 21 Dec 2026 15:18:52 +0000
-Date: Mon, 21 Dec 2026 16:18:43 +0100
+	id 1xffxX-000000000RD-0QOC;
+	Mon, 21 Dec 2026 16:09:59 +0000
+Date: Mon, 21 Dec 2026 17:09:40 +0100
 From: kernel test robot <lkp@intel.com>
-To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>,
-	ville.syrjala@linux.intel.com
-Cc: oe-kbuild-all@lists.linux.dev, intel-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
-	cengjianeng@huaqin.corp-partner.google.com
-Subject: Re: [PATCH v10 1/2] drm/edid: prefer the highest vrefresh native
- mode for adaptive sync panels
-Message-ID: <20261221161102.EkKF8cvk-lkp@intel.com>
-References: <e1392fa1b2badfec611424d9cd151689eeb0e28d.1797842983.git.cengjianeng@huaqin.corp-partner.google.com>
+To: Sasha Levin <sashal@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Sasha Levin <sashal@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-kselftest@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig
+ as part of "make all"
+Message-ID: <20261221170532.V1QeQtzu-lkp@intel.com>
+References: <20261220024640.1480089-10-sashal@kernel.org>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -87,143 +102,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <e1392fa1b2badfec611424d9cd151689eeb0e28d.1797842983.git.cengjianeng@huaqin.corp-partner.google.com>
+In-Reply-To: <20261220024640.1480089-10-sashal@kernel.org>
 
-Hi cengjianeng,
+Hi Sasha,
 
-kernel test robot noticed the following build errors:
+kernel test robot noticed the following build warnings:
 
-[auto build test ERROR on drm-misc/drm-misc-next]
-[also build test ERROR on drm-i915/for-linux-next drm-i915/for-linux-next-fixes drm-tip/drm-tip linus/master v7.4 next-20261218]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+[auto build test WARNING on 0c2bc7e77f8a46125d6da37a048612fe7dd4be24]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/cengjianeng/drm-i915-panel-anchor-VRR-on-the-highest-vrefresh-mode-of-the-panel/20261221-170032
-base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-patch link:    https://lore.kernel.org/r/e1392fa1b2badfec611424d9cd151689eeb0e28d.1797842983.git.cengjianeng%40huaqin.corp-partner.google.com
-patch subject: [PATCH v10 1/2] drm/edid: prefer the highest vrefresh native mode for adaptive sync panels
-config: powerpc-randconfig-2200-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221161102.EkKF8cvk-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221161102.EkKF8cvk-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Sasha-Levin/selftests-lib-mk-define-LINK-c-COMPILE-S-and-LINK-S-when-make-has-none/20261219-214632
+base:   0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+patch link:    https://lore.kernel.org/r/20261220024640.1480089-10-sashal%40kernel.org
+patch subject: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig as part of "make all"
+config: x86_64-randconfig-r2109-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221170532.V1QeQtzu-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221170532.V1QeQtzu-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221161102.EkKF8cvk-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221170532.V1QeQtzu-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
->> drivers/gpu/drm/drm_edid.c:7519:51: error: no member named 'head' in 'struct list_head'
-    7519 |                     base_last_mode->next != detailed_last_mode->head.next)
-         |                                             ~~~~~~~~~~~~~~~~~~  ^
-   drivers/gpu/drm/drm_edid.c:7523:25: error: no member named 'head' in 'struct list_head'
-    7523 |                                 detailed_last_mode->head.next, preferred_mode);
-         |                                 ~~~~~~~~~~~~~~~~~~  ^
-   2 errors generated.
-
-
-vim +7519 drivers/gpu/drm/drm_edid.c
-
-  7438	
-  7439	static int _drm_edid_connector_add_modes(struct drm_connector *connector,
-  7440						 const struct drm_edid *drm_edid)
-  7441	{
-  7442		struct list_head *base_last_mode, *detailed_last_mode, *last_mode;
-  7443		struct drm_display_mode *preferred_mode = NULL;
-  7444		int num_modes = 0;
-  7445	
-  7446		if (!drm_edid)
-  7447			return 0;
-  7448	
-  7449		/*
-  7450		 * EDID spec says modes should be preferred in this order:
-  7451		 * - preferred detailed mode
-  7452		 * - other detailed modes from base block
-  7453		 * - detailed modes from extension blocks
-  7454		 * - CVT 3-byte code modes
-  7455		 * - standard timing codes
-  7456		 * - established timing codes
-  7457		 * - modes inferred from GTF or CVT range information
-  7458		 *
-  7459		 * We get this pretty much right.
-  7460		 *
-  7461		 * XXX order for additional mode types in extension blocks?
-  7462		 */
-  7463		base_last_mode = connector->probed_modes.prev;
-  7464		num_modes += add_detailed_modes(connector, drm_edid);
-  7465		detailed_last_mode = connector->probed_modes.prev;
-  7466	
-  7467		/*
-  7468		 * Do this right after the detailed timings were added, so that the
-  7469		 * candidates are limited to the panel's own timing descriptors.
-  7470		 * Start from the first mode added by add_detailed_modes(), so that
-  7471		 * modes already on probed_modes from an earlier probe are not
-  7472		 * scanned.
-  7473		 */
-  7474		if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
-  7475		    !list_empty(&connector->probed_modes) &&
-  7476		    base_last_mode->next != &connector->probed_modes)
-  7477			preferred_mode =
-  7478				edid_fixup_preferred_max_vrefresh(connector,
-  7479					list_entry(base_last_mode->next,
-  7480						   struct drm_display_mode, head),
-  7481					&connector->probed_modes, NULL);
-  7482	
-  7483		num_modes += add_cvt_modes(connector, drm_edid);
-  7484		num_modes += add_standard_modes(connector, drm_edid);
-  7485		num_modes += add_established_modes(connector, drm_edid);
-  7486		num_modes += add_cea_modes(connector, drm_edid);
-  7487		num_modes += add_alternate_cea_modes(connector, drm_edid);
-  7488	
-  7489		last_mode = connector->probed_modes.prev;
-  7490		num_modes += add_displayid_detailed_modes(connector, drm_edid);
-  7491	
-  7492		/*
-  7493		 * The DisplayID detailed timings are added after the CVT, standard,
-  7494		 * established and CEA modes, which do not come from the panel's own
-  7495		 * timing descriptors. Scan the two descriptor ranges, the base block
-  7496		 * and extension detailed timings and the DisplayID detailed timings,
-  7497		 * separately so that a non-descriptor mode can not be promoted to the
-  7498		 * preferred mode. If the base EDID block had no preferred mode at
-  7499		 * all, the base block detailed timings were never scanned either, so
-  7500		 * scan them against the DisplayID preferred mode instead of leaving a
-  7501		 * valid higher refresh rate detailed timing unpromoted.
-  7502		 */
-  7503		if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
-  7504		    !list_empty(&connector->probed_modes) &&
-  7505		    last_mode->next != &connector->probed_modes) {
-  7506			if (preferred_mode)
-  7507				edid_fixup_preferred_max_vrefresh(connector,
-  7508					list_entry(last_mode->next,
-  7509						   struct drm_display_mode, head),
-  7510					&connector->probed_modes, preferred_mode);
-  7511			else
-  7512				preferred_mode =
-  7513					edid_fixup_preferred_max_vrefresh(connector,
-  7514						list_entry(last_mode->next,
-  7515							   struct drm_display_mode, head),
-  7516						&connector->probed_modes, NULL);
-  7517	
-  7518			if (preferred_mode &&
-> 7519			    base_last_mode->next != detailed_last_mode->head.next)
-  7520				edid_fixup_preferred_max_vrefresh(connector,
-  7521					list_entry(base_last_mode->next,
-  7522						   struct drm_display_mode, head),
-  7523					detailed_last_mode->head.next, preferred_mode);
-  7524		}
-  7525	
-  7526		if (drm_edid->edid->features & DRM_EDID_FEATURE_CONTINUOUS_FREQ)
-  7527			num_modes += add_inferred_modes(connector, drm_edid);
-  7528	
-  7529		if (drm_edid_has_internal_quirk(connector, EDID_QUIRK_PREFER_LARGE_60) ||
-  7530		    drm_edid_has_internal_quirk(connector, EDID_QUIRK_PREFER_LARGE_75))
-  7531			edid_fixup_preferred(connector);
-  7532	
-  7533		return num_modes;
-  7534	}
-  7535	
+   coredump_worker_test.c: In function 'find_thread':
+>> coredump_worker_test.c:241:61: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 41 and 51 [-Wformat-truncation=]
+     241 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/comm", pid, de->d_name);
+         |                                                             ^~
+   coredump_worker_test.c:241:17: note: 'snprintf' output between 19 and 284 bytes into a destination of size 64
+     241 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/comm", pid, de->d_name);
+         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   coredump_worker_test.c: In function 'log_threads':
+   coredump_worker_test.c:317:61: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 41 and 51 [-Wformat-truncation=]
+     317 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/status", pid, de->d_name);
+         |                                                             ^~
+   coredump_worker_test.c:317:17: note: 'snprintf' output between 21 and 286 bytes into a destination of size 64
+     317 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/status", pid, de->d_name);
+         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -- 
 0-DAY CI Kernel Test Service
