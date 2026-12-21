@@ -1,99 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797832508;
-	b=qqj4RQlvsdSx1aDx2G8E860kngwGT0H4s29c9/gnttDjliWZiNea/wUhi5drAjzqPDqw
-	 NY/NjijWU6redeqJ5dKO71kge6Ngko+O79pwCFHCqXqgBVPo6GGfNXYLay97byLLrPOUC
-	 DUyvlv9lEucQt1W8cx6YLMbppcxYL7cbgOrZ6UVH7P9Y4OQgU3QqzNF9FfSKDD7hruIe2
-	 pETwvo4cWfzquAC4rVCLjpki+q4KcPWbs9Xgh3DB67f8nAIYjJtTtAUT5+8QBhl06nkX+
-	 vQQX4ykpjtNv2Y7dbmzNP47wcplyfH7zxGRR9iHcXNJEhSc3vo+EPJXKexehqibHTiQ==
+	t=1797836768;
+	b=u+xTg4E97xDoF1KZmQVOAC3N/jgjgHif92zZAcyzsiC7UopRzoO0Qc8JMqmtT1GeTy1Y
+	 0CKBaSMWmDIMamPU7QWaqZy/zxOQjwnbZsHSK3Shb9u5FdoS7eMXHSJ+l7YL32fE1Ch5v
+	 sfBuxHySdVEnZ9XbOd0bTZeOdFd9Ft0JS+ustRa6wcvXAJRo8CH9MmFd2ksP7br2YixPt
+	 7l0pUWpHPnXur7rL0CkA5VJFejmm5HeQYetWqFjP9/pV8XJVnvpfT0NhhIU0ny0O6IPBT
+	 P/OmNEoG6edNlqalxbcRtaHPzQItYxai48IHB4FJVX2G14JcClxk/xH+dUXE/RNmX/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797836768;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=EYtnqU0OWhKWxkXMawTiz9d4dlCRLObl1a2P38us9lY=;
-	b=O0wLRRn7wruJNx2WR9LXjZDTNY5Tu6s47V9TR5wZAdxpJD7SJg3eB9oou6dfLVA6hGs0
-	 45d6icCU9SwQSIk7ODUfeIFwmuz8dfLd2ZPAxU7PfXQvQAfW7MohgiIZYXt34ggI2qvf3
-	 c3e5Q5B29Qx3yyPy32C+6Q1VSSU79nCF+yt97eWkFtNX6iYYjPmsBNoOviQ1jj1y6llxq
-	 bJqTt/UN4f6uFyZmdmCScHEJxmP6s++abAZr0SdQ2uR0ZGdAjqFScO75GD58YpecVEZAO
-	 wsklE8pZqoHy7doHZTyP1g0hN28iFOVcfbS2ITAGMAHOhBrcF7AcCjVEWpX1TnN1oEw==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=KmYadmX/ELU8q8iaBmsf9KogsRVvQ8/SzI4KIPBi0BE=;
+	b=AmmefiIC1QkqZ26jV/QoevitK/kAIsbEILch9zlis78x196f5W5OgicgO3ZGaEyDM5Wn
+	 NgK7KOgMld2r74Yi58QHj/HlDU8AYx88B3VfH+dMsbibVTISeSy+vPuAEaTnVX14oer4R
+	 18JVEX8AgT/JoJaPcaw2wIFwGNegApmkU9RnX3XN/TwaM6/dZM0793HIWIMc17M5HX/Ok
+	 mrZAP5OlUerqLqM1Ll2qvXvHeA4JirsXu2df0uQ5f/gsoTdU6zC6ofyaCt0s7qyYFBndh
+	 Xwg+6G803iUluPJwzPq9au0CKXSXlFRyhnGZmr2NCNk08Xb1YItZ5keCUP/RHJ3wleQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mnHhpgit;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=axoKEW+6;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4BE606A682;
-	Mon, 21 Dec 2026 05:55:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C4BE606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C8B5606A6A4
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 07:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C8B5606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mnHhpgit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=axoKEW+6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797832509; x=1829368509;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=EYtnqU0OWhKWxkXMawTiz9d4dlCRLObl1a2P38us9lY=;
-  b=mnHhpgitxuV3ON8JbA27Q5gUHmGf+n+/NKnDh/ZehovY8QXrC1cht7pd
-   XhPRf+Aqg0511E7bYwGkZFvGIaVIgNNOzm1NbFWkmNLh/VD4pjDbbRVli
-   cZB2zWD+WnrHaKxuHPvdDgqbKNXDoXoSeCJClFtk2Vs2gr2yHVlrNnb30
-   iwzpS9HqrhonHdUk5vCgHZx3j/pdejAG8ImoD4ytvxy6a85aCD51T6Wfa
-   3NuykMfbpJBsvPoag1jVOzJNIMc1AirX6z5znEPHcn85jXsl4OOQTnbSd
-   JUBqJMwYKSES5aN1U1ArnoyUGE5JAbwsWu9ULObXyb5U5cGElSLtLLbVU
-   w==;
-X-CSE-ConnectionGUID: 7ggJDVOvQHOOE+ua2ZVXtQ==
-X-CSE-MsgGUID: BTkYNzeHRCadGEayNP0D/Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6796864"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6796864"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:55:07 -0800
-X-CSE-ConnectionGUID: 01cWjfLOT3mqXZxvFReHpw==
-X-CSE-MsgGUID: 8Vfl1NNsTJ+jyqmytSh3bA==
+  t=1797836768; x=1829372768;
+  h=date:from:to:cc:subject:message-id;
+  bh=KmYadmX/ELU8q8iaBmsf9KogsRVvQ8/SzI4KIPBi0BE=;
+  b=axoKEW+6M5EXAKvavej3wvW9cCL2WZUMkSOpbYTHSv6RDtwEGTX7rA1z
+   v1uGE3n3ExLc9K9EUdTYz9s+mFTTx8NnvMFF1ooCshMTKXRWznxyrmVmx
+   wmypWa9JZ6sUVGwllsRvnSGzrmmCIUv8rPeDyJfaoINxsnuneQo7R9Urp
+   AzCiMEojsZKX2wyeWZwzGLQsB8fyJezAM/Er1c8md3/ON7SwGyXoZaz1o
+   BqEouRMatcdZR+12DfUV/4jMtLizLh/i6fgOot8VWRO0IhcaoOKZPRroR
+   OgYHEBQ37lmQUeSlBJQiOuX1iRQibX9MC7o0LPXsCfGkj4MLwVzyS7jMb
+   Q==;
+X-CSE-ConnectionGUID: Bb6P2kZZQ++1ChitZw6huA==
+X-CSE-MsgGUID: zK8CuR1+QJCjmLotHS4mxw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6831192"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6831192"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 23:06:07 -0800
+X-CSE-ConnectionGUID: CR3CZteRQOCKwzFKB16jVg==
+X-CSE-MsgGUID: G4M14bbNQceCwuQ9msGXoQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18522431"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18536067"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 20 Dec 2026 21:55:01 -0800
+  by orviesa003.jf.intel.com with ESMTP; 20 Dec 2026 23:06:04 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfWMM-000000000Kc-2EA8;
-	Mon, 21 Dec 2026 05:54:58 +0000
-Date: Mon, 21 Dec 2026 06:54:07 +0100
+	id 1xfXT7-000000000LJ-15Qa;
+	Mon, 21 Dec 2026 07:06:01 +0000
+Date: Mon, 21 Dec 2026 08:05:42 +0100
 From: kernel test robot <lkp@intel.com>
-To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Jarkko Sakkinen <jarkko@kernel.org>, linux-afs@lists.infradead.org,
-	linux-cifs@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-nfs@vger.kernel.org, linux-s390@vger.kernel.org,
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: Re: [PATCH v10 11/15] nvme-keyring: Move the PSK key type into a
- separate module
-Message-ID: <20261221064410.nKv7bBQg-lkp@intel.com>
-References: <20261221000657.335245-12-jarkko@kernel.org>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, David Hildenbrand <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Linux Memory Management List <linux-mm@kvack.org>,
+ mm-commits@vger.kernel.org,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+ Chris Down <chris@chrisdown.name>
+Subject: [akpm-mm:mm-unstable 173/211] WARNING: modpost: vmlinux:
+ section mismatch in reference: constrain_rate_if_locked+0x30 (section: .text)
+ -> start_kernel (section: .init.text)
+Message-ID: <20261221075710.RamxOrYX-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -102,244 +85,222 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221000657.335245-12-jarkko@kernel.org>
 
-Hi Jarkko,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on 1c7085b7b1c1af7a491a7c8275f02acb853e4045]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Jarkko-Sakkinen/KEYS-Refund-quota-for-links-removed-by-keyring_gc/20261221-020643
-base:   1c7085b7b1c1af7a491a7c8275f02acb853e4045
-patch link:    https://lore.kernel.org/r/20261221000657.335245-12-jarkko%40kernel.org
-patch subject: [PATCH v10 11/15] nvme-keyring: Move the PSK key type into a separate module
-config: powerpc64-randconfig-2003-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221064410.nKv7bBQg-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 16105a325d310780517beb33f5376a812e6c4bc2)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221064410.nKv7bBQg-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
+head:   0e0e2f5d12322892964a2717c1b63ab239d6ec71
+commit: d32af89956f9ccb662527aed364bdbc0406adb3c [173/211] userfaultfd: move write-protected holes like holes in UFFDIO_MOVE
+config: loongarch-randconfig-2002-20261215 (https://download.01.org/0day-ci/archive/20261221/20261221075710.RamxOrYX-lkp@intel.com/config)
+compiler: loongarch64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221075710.RamxOrYX-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221064410.nKv7bBQg-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221075710.RamxOrYX-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>, old ones prefixed by <<):
 
->> drivers/nvme/common/keyring.c:52:13: error: call to undeclared function 'kzalloc'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      52 |         identity = kzalloc(identity_len, GFP_KERNEL);
-         |                    ^
->> drivers/nvme/common/keyring.c:52:11: error: incompatible integer to pointer conversion assigning to 'char *' from 'int' [-Wint-conversion]
-      52 |         identity = kzalloc(identity_len, GFP_KERNEL);
-         |                  ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> drivers/nvme/common/keyring.c:70:3: error: call to undeclared function 'kfree'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      70 |                 kfree(identity);
-         |                 ^
-   drivers/nvme/common/keyring.c:73:2: error: call to undeclared function 'kfree'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      73 |         kfree(identity);
-         |         ^
-   drivers/nvme/common/keyring.c:128:3: error: call to undeclared function 'kfree'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     128 |                 kfree(identity);
-         |                 ^
-   drivers/nvme/common/keyring.c:131:2: error: call to undeclared function 'kfree'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     131 |         kfree(identity);
-         |         ^
->> drivers/nvme/common/keyring.c:211:10: error: call to undeclared function 'current_cred'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     211 |                                      current_cred(),
-         |                                      ^
-   drivers/nvme/common/keyring.c:211:10: note: did you mean 'current_work'?
-   include/linux/workqueue.h:660:28: note: 'current_work' declared here
-     660 | extern struct work_struct *current_work(void);
-         |                            ^
->> drivers/nvme/common/keyring.c:211:10: error: incompatible integer to pointer conversion passing 'int' to parameter of type 'const struct cred *' [-Wint-conversion]
-     211 |                                      current_cred(),
-         |                                      ^~~~~~~~~~~~~~
-   include/linux/key.h:415:25: note: passing argument to parameter 'cred' here
-     415 |                                  const struct cred *cred,
-         |                                                     ^
-   8 errors generated.
-
-
-vim +/kzalloc +52 drivers/nvme/common/keyring.c
-
-5bc46b49c828a6d Hannes Reinecke   2024-07-22   42  
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   43  static struct key *nvme_tls_psk_lookup(struct key *keyring,
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   44  		const char *hostnqn, const char *subnqn,
-79559c753324589 Hannes Reinecke   2024-07-22   45  		u8 hmac, u8 psk_ver, bool generated)
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   46  {
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   47  	char *identity;
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   48  	size_t identity_len = (NVMF_NQN_SIZE) * 2 + 11;
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   49  	key_ref_t keyref;
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   50  	key_serial_t keyring_id;
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   51  
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24  @52  	identity = kzalloc(identity_len, GFP_KERNEL);
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   53  	if (!identity)
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   54  		return ERR_PTR(-ENOMEM);
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   55  
-79559c753324589 Hannes Reinecke   2024-07-22   56  	snprintf(identity, identity_len, "NVMe%u%c%02u %s %s",
-79559c753324589 Hannes Reinecke   2024-07-22   57  		 psk_ver, generated ? 'G' : 'R', hmac, hostnqn, subnqn);
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   58  
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   59  	if (!keyring)
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   60  		keyring = nvme_keyring;
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   61  	keyring_id = key_serial(keyring);
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   62  	pr_debug("keyring %x lookup tls psk '%s'\n",
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   63  		 keyring_id, identity);
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   64  	keyref = keyring_search(make_key_ref(keyring, true),
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   65  				&nvme_tls_psk_key_type,
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   66  				identity, false);
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   67  	if (IS_ERR(keyref)) {
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   68  		pr_debug("lookup tls psk '%s' failed, error %ld\n",
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   69  			 identity, PTR_ERR(keyref));
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24  @70  		kfree(identity);
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   71  		return ERR_PTR(-ENOKEY);
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   72  	}
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   73  	kfree(identity);
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   74  
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   75  	return key_ref_to_ptr(keyref);
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   76  }
-3bac969b16b7bc3 Hannes Reinecke   2023-08-24   77  
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   78  /**
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   79   * nvme_tls_psk_refresh - Refresh TLS PSK
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   80   * @keyring: Keyring holding the TLS PSK
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   81   * @hostnqn: Host NQN to use
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   82   * @subnqn: Subsystem NQN to use
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   83   * @hmac_id: Hash function identifier
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   84   * @data: TLS PSK key material
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   85   * @data_len: Length of @data
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   86   * @digest: TLS PSK digest
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   87   *
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   88   * Refresh a generated version 1 TLS PSK with the identity generated
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   89   * from @hmac_id, @hostnqn, @subnqn, and @digest in the keyring given
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   90   * by @keyring.
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   91   *
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   92   * Returns the updated key success or an error pointer otherwise.
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   93   */
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   94  struct key *nvme_tls_psk_refresh(struct key *keyring,
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   95  		const char *hostnqn, const char *subnqn, u8 hmac_id,
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   96  		u8 *data, size_t data_len, const char *digest)
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   97  {
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   98  	key_perm_t keyperm =
-62eb89323cb08f1 Hannes Reinecke   2025-02-24   99  		KEY_POS_SEARCH | KEY_POS_VIEW | KEY_POS_READ |
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  100  		KEY_POS_WRITE | KEY_POS_LINK | KEY_POS_SETATTR |
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  101  		KEY_USR_SEARCH | KEY_USR_VIEW | KEY_USR_READ;
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  102  	char *identity;
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  103  	key_ref_t keyref;
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  104  	key_serial_t keyring_id;
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  105  	struct key *key;
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  106  
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  107  	if (!hostnqn || !subnqn || !data || !data_len)
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  108  		return ERR_PTR(-EINVAL);
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  109  
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  110  	identity = kasprintf(GFP_KERNEL, "NVMe1G%02d %s %s %s",
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  111  		 hmac_id, hostnqn, subnqn, digest);
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  112  	if (!identity)
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  113  		return ERR_PTR(-ENOMEM);
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  114  
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  115  	if (!keyring)
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  116  		keyring = nvme_keyring;
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  117  	keyring_id = key_serial(keyring);
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  118  	pr_debug("keyring %x refresh tls psk '%s'\n",
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  119  		 keyring_id, identity);
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  120  	keyref = key_create_or_update(make_key_ref(keyring, true),
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  121  				"psk", identity, data, data_len,
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  122  				keyperm, KEY_ALLOC_NOT_IN_QUOTA |
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  123  				      KEY_ALLOC_BUILT_IN |
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  124  				      KEY_ALLOC_BYPASS_RESTRICTION);
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  125  	if (IS_ERR(keyref)) {
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  126  		pr_debug("refresh tls psk '%s' failed, error %ld\n",
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  127  			 identity, PTR_ERR(keyref));
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  128  		kfree(identity);
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  129  		return ERR_PTR(-ENOKEY);
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  130  	}
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  131  	kfree(identity);
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  132  	/*
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  133  	 * Set the default timeout to 1 hour
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  134  	 * as suggested in TP8018.
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  135  	 */
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  136  	key = key_ref_to_ptr(keyref);
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  137  	key_set_timeout(key, 3600);
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  138  	return key;
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  139  }
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  140  EXPORT_SYMBOL_GPL(nvme_tls_psk_refresh);
-62eb89323cb08f1 Hannes Reinecke   2025-02-24  141  
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  142  /*
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  143   * NVMe PSK priority list
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  144   *
-79559c753324589 Hannes Reinecke   2024-07-22  145   * 'Retained' PSKs (ie 'generated == false') should be preferred to 'generated'
-79559c753324589 Hannes Reinecke   2024-07-22  146   * PSKs, PSKs with hash (psk_ver 1) should be preferred to PSKs without hash
-79559c753324589 Hannes Reinecke   2024-07-22  147   * (psk_ver 0), and SHA-384 should be preferred to SHA-256.
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  148   */
-2abd2c39ada8200 Christoph Hellwig 2023-12-26  149  static struct nvme_tls_psk_priority_list {
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  150  	bool generated;
-79559c753324589 Hannes Reinecke   2024-07-22  151  	u8 psk_ver;
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  152  	enum nvme_tcp_tls_cipher cipher;
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  153  } nvme_tls_psk_prio[] = {
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  154  	{ .generated = false,
-79559c753324589 Hannes Reinecke   2024-07-22  155  	  .psk_ver = 1,
-79559c753324589 Hannes Reinecke   2024-07-22  156  	  .cipher = NVME_TCP_TLS_CIPHER_SHA384, },
-79559c753324589 Hannes Reinecke   2024-07-22  157  	{ .generated = false,
-79559c753324589 Hannes Reinecke   2024-07-22  158  	  .psk_ver = 1,
-79559c753324589 Hannes Reinecke   2024-07-22  159  	  .cipher = NVME_TCP_TLS_CIPHER_SHA256, },
-79559c753324589 Hannes Reinecke   2024-07-22  160  	{ .generated = false,
-79559c753324589 Hannes Reinecke   2024-07-22  161  	  .psk_ver = 0,
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  162  	  .cipher = NVME_TCP_TLS_CIPHER_SHA384, },
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  163  	{ .generated = false,
-79559c753324589 Hannes Reinecke   2024-07-22  164  	  .psk_ver = 0,
-79559c753324589 Hannes Reinecke   2024-07-22  165  	  .cipher = NVME_TCP_TLS_CIPHER_SHA256, },
-79559c753324589 Hannes Reinecke   2024-07-22  166  	{ .generated = true,
-79559c753324589 Hannes Reinecke   2024-07-22  167  	  .psk_ver = 1,
-79559c753324589 Hannes Reinecke   2024-07-22  168  	  .cipher = NVME_TCP_TLS_CIPHER_SHA384, },
-79559c753324589 Hannes Reinecke   2024-07-22  169  	{ .generated = true,
-79559c753324589 Hannes Reinecke   2024-07-22  170  	  .psk_ver = 1,
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  171  	  .cipher = NVME_TCP_TLS_CIPHER_SHA256, },
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  172  	{ .generated = true,
-79559c753324589 Hannes Reinecke   2024-07-22  173  	  .psk_ver = 0,
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  174  	  .cipher = NVME_TCP_TLS_CIPHER_SHA384, },
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  175  	{ .generated = true,
-79559c753324589 Hannes Reinecke   2024-07-22  176  	  .psk_ver = 0,
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  177  	  .cipher = NVME_TCP_TLS_CIPHER_SHA256, },
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  178  };
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  179  
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  180  /*
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  181   * nvme_tls_psk_default - Return the preferred PSK to use for TLS ClientHello
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  182   */
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  183  key_serial_t nvme_tls_psk_default(struct key *keyring,
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  184  		      const char *hostnqn, const char *subnqn)
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  185  {
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  186  	struct key *tls_key;
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  187  	key_serial_t tls_key_id;
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  188  	int prio;
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  189  
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  190  	for (prio = 0; prio < ARRAY_SIZE(nvme_tls_psk_prio); prio++) {
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  191  		bool generated = nvme_tls_psk_prio[prio].generated;
-79559c753324589 Hannes Reinecke   2024-07-22  192  		u8 ver = nvme_tls_psk_prio[prio].psk_ver;
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  193  		enum nvme_tcp_tls_cipher cipher = nvme_tls_psk_prio[prio].cipher;
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  194  
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  195  		tls_key = nvme_tls_psk_lookup(keyring, hostnqn, subnqn,
-79559c753324589 Hannes Reinecke   2024-07-22  196  					      cipher, ver, generated);
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  197  		if (!IS_ERR(tls_key)) {
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  198  			tls_key_id = tls_key->serial;
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  199  			key_put(tls_key);
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  200  			return tls_key_id;
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  201  		}
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  202  	}
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  203  	return 0;
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  204  }
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  205  EXPORT_SYMBOL_GPL(nvme_tls_psk_default);
-501cc6f4aca8dc0 Hannes Reinecke   2023-08-24  206  
-706add13676da7a Hannes Reinecke   2023-10-26  207  static int __init nvme_keyring_init(void)
-9d77eb52778499a Hannes Reinecke   2023-08-24  208  {
-9d77eb52778499a Hannes Reinecke   2023-08-24  209  	nvme_keyring = keyring_alloc(".nvme",
-9d77eb52778499a Hannes Reinecke   2023-08-24  210  				     GLOBAL_ROOT_UID, GLOBAL_ROOT_GID,
-9d77eb52778499a Hannes Reinecke   2023-08-24 @211  				     current_cred(),
-9d77eb52778499a Hannes Reinecke   2023-08-24  212  				     (KEY_POS_ALL & ~KEY_POS_SETATTR) |
-9d77eb52778499a Hannes Reinecke   2023-08-24  213  				     (KEY_USR_ALL & ~KEY_USR_SETATTR),
-9d77eb52778499a Hannes Reinecke   2023-08-24  214  				     KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
-0cfc8ca0af300f1 Jarkko Sakkinen   2026-12-21  215  	return PTR_ERR_OR_ZERO(nvme_keyring);
-9d77eb52778499a Hannes Reinecke   2023-08-24  216  }
-9d77eb52778499a Hannes Reinecke   2023-08-24  217  
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_set_rate+0x2c0 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_set_rate+0x314 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0xec (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x110 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x14c (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x170 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x3d8 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x428 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x530 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x64c (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x7f8 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x81c (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x844 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x868 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x88c (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x908 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x928 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x968 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0xacc (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0xae0 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0xaf8 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0xb94 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0xc28 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0xc78 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0xca8 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0xd78 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0xe20 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0xff4 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x101c (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_read_main+0x1044 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_regs_read+0xa8 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_ac97_proc_regs_read+0x138 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: lx_hardware_stop+0x6c (section: .text) -> .LBI3773 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: lx_pcm_prepare+0x26c (section: .text) -> .LVL82 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_echo_new_pcm+0x16c (section: .text) -> ramdisk_execute_command_set (section: .init.data)
+WARNING: modpost: vmlinux: section mismatch in reference: init_dsp_comm_page.isra.0+0x20 (section: .text) -> kthreadd_done (section: .init.data)
+WARNING: modpost: vmlinux: section mismatch in reference: init_dsp_comm_page.isra.0+0x24 (section: .text) -> done (section: .init.data)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x44 (section: .text) -> initcall_levels (section: .init.data)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x48 (section: .text) -> initcall_level_names (section: .init.data)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x64 (section: .text) -> __setup_str_initcall_blacklist (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x70 (section: .text) -> __setup_str_early_randomize_kstack_offset (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x88 (section: .text) -> __setup_str_rdinit_setup (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0xc0 (section: .text) -> initcall_levels (section: .init.data)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0xc4 (section: .text) -> __setup_str_init_setup (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0xec (section: .text) -> __setup_str_warn_bootconfig (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0xf8 (section: .text) -> __setup_str_loglevel (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x110 (section: .text) -> __setup_str_quiet_kernel (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x150 (section: .text) -> __setup_str_debug_kernel (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x154 (section: .text) -> __setup_str_set_reset_devices (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x17c (section: .text) -> __setup_initcall_blacklist (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x184 (section: .text) -> __setup_early_randomize_kstack_offset (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x1c8 (section: .text) -> __setup_rdinit_setup (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x250 (section: .text) -> __setup_init_setup (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x2e0 (section: .text) -> __setup_warn_bootconfig (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x320 (section: .text) -> __setup_loglevel (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_open+0x324 (section: .text) -> __setup_quiet_kernel (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_analog_in_open+0x40 (section: .text) -> __setup_debug_kernel (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: pcm_analog_in_open+0x68 (section: .text) -> __setup_set_reset_devices (section: .init.setup)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_echo_create+0x9c (section: .text) -> kthreadd_done (section: .init.data)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_echo_create+0x15c (section: .text) -> test_ww_mutex_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_echo_resume+0x40 (section: .text) -> initcall_levels (section: .init.data)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_echo_resume+0x54 (section: .text) -> initcall_levels (section: .init.data)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_echo_resume+0x64 (section: .text) -> initcall_levels (section: .init.data)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_echo_resume+0x90 (section: .text) -> __setup_str_debug_kernel (section: .init.rodata)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_echo_resume+0x230 (section: .text) -> test_ww_mutex_exit (section: .exit.text)
+WARNING: modpost: vmlinux: section mismatch in reference: stdclock_is_spdif_master+0x8 (section: .text) -> .LBI1610 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_set_gpio_dir+0x14 (section: .text) -> .LBB1610 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_set_gpio_data+0x14 (section: .text) -> .LVL475 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_get_gpio_data+0x14 (section: .text) -> .LBI1612 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_get_gpio_data+0x28 (section: .text) -> .LBB1612 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: stdclock_set_rate+0x38 (section: .text) -> .LVL478 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: stdclock_set_mclk+0x28 (section: .text) -> .LBI1614 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_playback_spdif_prepare+0x54 (section: .text) -> .LBI1616 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_pro_rate_locking_put+0x34 (section: .text) -> .LBI1618 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vt1724_midi_read+0x54 (section: .text) -> .LVL481 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vt1724_midi_read+0xd4 (section: .text) -> .LBB1621 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vt1724_midi_write+0x18 (section: .text) -> .LVL468 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vt1724_midi_write+0x5c (section: .text) -> .LVL471 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vt1724_midi_write+0xbc (section: .text) -> .LVL472 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vt1724_midi_write+0x10c (section: .text) -> .LVL476 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_proc_read+0x3c (section: .text) -> print_kernel_cmdline (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_proc_read+0x114 (section: .text) -> .LVL264 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_proc_read+0x118 (section: .text) -> .LVL273 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_proc_read+0x140 (section: .text) -> .LBI1352 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_proc_read+0x198 (section: .text) -> .LVL257 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_proc_read+0x1d0 (section: .text) -> .LVL279 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_proc_read+0x224 (section: .text) -> print_unknown_bootoptions (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_ac97_mixer+0x208 (section: .text) -> .LBI1366 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_build_controls+0xb4 (section: .text) -> .LVL283 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_build_controls+0x108 (section: .text) -> .LBI1370 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_build_controls+0x190 (section: .text) -> .LVL289 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_build_controls+0x1e4 (section: .text) -> .LBI1374 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_pro_route_info+0x10 (section: .text) -> .LBB1374 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_ac97_read+0x18 (section: .text) -> early_randomize_kstack_offset (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_chip_init.isra.0+0x2c (section: .text) -> .LVL459 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_suspend+0x5c (section: .text) -> .LVL462 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_suspend+0x6c (section: .text) -> .LVL463 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_suspend+0xb0 (section: .text) -> initcall_blacklist (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vt1724_midi_input_open+0x40 (section: .text) -> random_kstack_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: vt1724_midi_output_drain+0x3c (section: .text) -> early_randomize_kstack_offset (section: .init.text)
+>> WARNING: modpost: vmlinux: section mismatch in reference: constrain_rate_if_locked+0x30 (section: .text) -> start_kernel (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: constrain_rate_if_locked+0xa8 (section: .text) -> poking_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: constrain_rate_if_locked+0xdc (section: .text) -> poking_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_playback_pro_open+0x30 (section: .text) -> .LFB7390 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_playback_spdif_open+0x28 (section: .text) -> .LFB7389 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_pro_route_spdif_put+0x30 (section: .text) -> do_early_param (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_interrupt+0x11c (section: .text) -> .LVL49 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_interrupt+0x120 (section: .text) -> .LVL51 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_set_pro_rate+0x5c (section: .text) -> .LVL52 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_read_eeprom+0x238 (section: .text) -> setup_command_line (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_read_eeprom+0x434 (section: .text) -> .LBI1284 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_create+0x58 (section: .text) -> .LBB1284 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_create+0x78 (section: .text) -> .LVL207 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_create+0x88 (section: .text) -> .LBI1286 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_create+0x8c (section: .text) -> .LBB1286 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_create+0xbc (section: .text) -> .LVL211 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_create+0xc4 (section: .text) -> .LBI1288 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_create+0xcc (section: .text) -> .LBB1288 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_create+0x134 (section: .text) -> .LBI1290 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_create+0x138 (section: .text) -> .LBB1290 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0x44 (section: .text) -> .LVL213 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0xbc (section: .text) -> .LBI1290 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0xc0 (section: .text) -> .LVL215 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0xf4 (section: .text) -> .LVL216 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0xf8 (section: .text) -> .LBI1293 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0xfc (section: .text) -> .LVL216 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0x30c (section: .text) -> .LVL219 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0x324 (section: .text) -> .LBI1297 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0x33c (section: .text) -> .LBB1297 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0x3f4 (section: .text) -> .LBI1290 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0x4fc (section: .text) -> .LVL223 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0x50c (section: .text) -> .LBI1299 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0x510 (section: .text) -> .LBB1299 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0x514 (section: .text) -> .LBI1299 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0x724 (section: .text) -> .LVL224 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0x728 (section: .text) -> .LBI1301 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_probe+0x72c (section: .text) -> .LVL224 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_vt1724_amp_add_controls+0x24 (section: .text) -> .LBI3566 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x50 (section: .text) -> .LBB24 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x5c (section: .text) -> .LBI18 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x60 (section: .text) -> .LBB18 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x88 (section: .text) -> .LVL5 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x8c (section: .text) -> .LBI25 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0xa4 (section: .text) -> .LVL11 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0xa8 (section: .text) -> .LBI29 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0xac (section: .text) -> .LBB29 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x11c (section: .text) -> .LVL20 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x120 (section: .text) -> .LVL1 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x124 (section: .text) -> .LVL4 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x128 (section: .text) -> .LVL12 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x12c (section: .text) -> .LVL14 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x130 (section: .text) -> .LVL17 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x134 (section: .text) -> .LVL19 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x13c (section: .text) -> .LVL15 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x140 (section: .text) -> .LVL0 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x144 (section: .text) -> .LVL2 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x148 (section: .text) -> .LVL6 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x14c (section: .text) -> .LVL7 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x154 (section: .text) -> .LBB13 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x158 (section: .text) -> .LBB20 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x15c (section: .text) -> .LBB21 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x160 (section: .text) -> .LBB25 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: psc724_add_controls+0x1a0 (section: .text) -> .LBI484 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: spdif_switch_put+0x6c (section: .text) -> .LBI3664 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: oxygen_close+0x50 (section: .text) -> .LBI3664 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: oxygen_spdif_hw_params+0x134 (section: .text) -> .LBI3664 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: oxygen_multich_hw_params+0x27c (section: .text) -> .LBI3664 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_soc_suspend+0xf0 (section: .text) -> .Lpcadd_hi135 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: soc_resume_deferred+0xb4 (section: .text) -> .Lpcadd_hi135 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_soc_bind_card+0x804 (section: .text) -> .Lpcadd_hi135 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_soc_dapm_clock_event+0xa8 (section: .text) -> .LVL33 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_soc_jack_report+0x2b4 (section: .text) -> .Lpcadd_hi135 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: soc_pcm_hw_clean.isra.0+0xa4 (section: .text) -> .LVL804 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: soc_pcm_hw_clean.isra.0+0xd0 (section: .text) -> .LBB2714 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: soc_pcm_clean.isra.0+0xd0 (section: .text) -> .LBB2714 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __soc_pcm_hw_params+0x1bc (section: .text) -> .LBB2714 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __soc_pcm_hw_params+0x354 (section: .text) -> .LBB2714 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_soc_card_jack_new_pins+0x88 (section: .text) -> .LBI3668 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: snd_soc_card_jack_new+0x78 (section: .text) -> .LBI3668 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: soc_compr_set_params+0x6c (section: .text) -> .LBB3576 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: soc_compr_clean.isra.0+0x9c (section: .text) -> .LBB2714 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: soc_compr_clean.isra.0+0xb4 (section: .text) -> .LBB2714 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: soc_compr_set_params_fe+0x380 (section: .text) -> .LBB3576 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: adau1372_set_bias_level+0x1b8 (section: .text) -> .LVL33 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: adau1372_set_bias_level+0x288 (section: .text) -> .LVL33 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_profile_info+0xa8 (section: .text) -> .LBI18665 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_i2c_probe+0xc0 (section: .text) -> .LVL4047 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_i2c_probe+0xc4 (section: .text) -> .LVL4052 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_i2c_probe+0xd0 (section: .text) -> .LVL4053 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_i2c_probe+0xd4 (section: .text) -> workqueue_init_early (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_i2c_probe+0x104 (section: .text) -> .LVL4047 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_i2c_probe+0x124 (section: .text) -> .LVL4047 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_i2c_probe+0x138 (section: .text) -> .LVL4053 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_i2c_probe+0x1dc (section: .text) -> .LVL4047 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_i2c_probe+0x344 (section: .text) -> .LVL4047 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_dev_start+0x32c (section: .text) -> workqueue_unbound_cpus_setup (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_dev_start+0x330 (section: .text) -> .LVL889 (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_dev_start+0x464 (section: .text) -> wq_sysfs_init (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_start_pa+0xa0 (section: .text) -> cpus_share_numa (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_start_pa+0xa4 (section: .text) -> cpus_share_smt (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: aw88081_start_pa+0x200 (section: .text) -> cpus_dont_share (section: .init.text)
 
 -- 
 0-DAY CI Kernel Test Service
