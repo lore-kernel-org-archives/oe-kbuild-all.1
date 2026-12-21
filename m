@@ -1,100 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865341;
-	b=tKHOuKPrpbu/YU4TtUhHn+n+cwN2QVKsBwGrX4GAWei9MDgcyy/fkaijDztsD1gQrN+u
-	 Npancku97Q4WdbfuoU5Rdhe8sLMpQsO5CI7TzJJAwhK1Hi3Yt/M6NoHKo3BOfK87BowDx
-	 TbUiOImKbjEoqcJdteSkP9axQ1sCx1Ibzecj5TTIOXOIuj/8WNdozfQcNLKdnfV+wZelm
-	 yV32R2JGsoxonC80Tqv+FkzpBw7GSqQwbCiP/GTU7nSYhwd0/4qbQ9bqQwsRm5dMfNNuk
-	 Eadh2FK9sJjhN0IXEyZNBePDwInFFLUcAkQ0kDSaCxpB0+cPCvRqfWs+G12rX+up8Qw==
+	t=1797866337;
+	b=vHyXbqJ/pemeEwf+DAisfF/FaMhsNnOP10oyrycsBVJz1rHanPXl13SW0Q8SpdDYHz3d
+	 6DHtAxk3Wi60fS9+qFS34d/pYFNekZuS+luSk8QL7qi1gKZ0D5FlNXNJX9T+S2s2X8eBh
+	 BnVtOnxs/8FSC+jIdrUmIFxlu6n0gd/FsvhVkl/dwfHjVNL/OOGZQMfMWUSBpfFLCLvbq
+	 lzY8o2HDmoIY4z8boLe3tKhs8+AhCExFowU6kgvpNSgjjE9RVesemaI3XR2s5WTi+ujE6
+	 0v73gmA0AvSYptVGAG5WtitGlqQPAqVFgefZhDT2te53w0U+Jn7v4oOwvMnqyiCoLjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865341;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
-	b=Y7DH/r4wRNa0n+bX2R8t9LKyUQBlRf/FoGOUV42GtBEwju6no/j6LemwtqJzvdDlUFaq
-	 Vd6/QBeDMoaS5mRtTZK8Z+qMJb67Gws8X7JVqzHh2hu4LZlMZuyGCBi4o4mlzcnmn1/8b
-	 PRECW9/iD2lEKlpgV3iHdcDhr0dweeTiANTszCiZxQ+jXUXcgdjFwoi4cvysX//kI+siM
-	 yzaVclpplqL1kxJRvrl6RThhBvhPLZnmcROaa+VhNF3G0brMYBWBW3sGMW+LTfpjasnsJ
-	 xXaVsSUcYtLU0GC2NJAmbCvstOxs46CrIE7nehjF/SJItJ1Ho7VZz8nK46VyWzp9YwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797866337;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=yFcaNBfaRlAhqwzBv6Ac7k/h47kP60i5OcWHwsHTtrw=;
+	b=L8oIUUkGWgpVIdDfUjA/ZN3qCtmWVE/MGTkOgOGebwp09Ota2jKUHzL0/VDWRyY4uako
+	 1QXJBveHilq0uYAfqRWSB1U+kGsa8uLuoPc/GhA/wazKjeRg1w/U8DTNFRT4C+k6rirGi
+	 nn/3MBfTPh+j3g/tE9pNIqM+NLfVmrkGgpos/2z1ZLWzNzqDWDOwtr3he/BBkBmHsQA2b
+	 iDjp3zbkvG1RRsZRdhJwbTL4ac4TB7bmshqyAo1W8EIjv3u3wrRb2To5pdtdb7GFfyy5f
+	 ER93m0iOurJ646qZVkf7EHiGaFqJwgT+ET9z8tsCBsKkmLjMKcJ19gayrzPlZrJB5gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=fwlfq3w1;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZtsUHFUr;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82144606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 15:02:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82144606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4534606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 15:18:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4534606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=fwlfq3w1
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4eeeb4fbd5aso1193931f8f.0
-        for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 07:02:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZtsUHFUr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797865340; x=1798470140; darn=lists.linux.dev;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
-        b=fwlfq3w1yDCVsJdZgmaQivzJgSykwhN0YBKUwpbd6n1Fc0Dm81czxy0XQU8emdIYm2
-         zlRbt6fD06qtBKb2fl7DyPR5dC1Q3xNE+bFMwP4nokq4kGiTnu4yFXljPxXKwSqhzUAm
-         eLWNxNmk2jKxZ2x/6ZU2crKMGFykTmyuOvVOc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865340; x=1798470140;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
-        b=zGfmp3wxlNEGzHFzw5Bm7/NM3oET3XWBgr3lQrDY942eDwbhBVSOwiZrQ6P/k+qEsQ
-         jm7LsR/1lPwQx/7sa72AWInGBtHpHDMhAXT/Wxjf0iO3RIuhpIXmah1DG8DbRSAV4LjG
-         KlpdfyYwlqr14mU1IPakai0zkV4r7e922BOdtsOsdB19vGgzt/z3klcw/V8A7UjPyfkd
-         rTTniKgDKHNfO2+6/eqMn8tttrw0RlDwsRkDs/5LZyMmyFQMALnLIqEG8RstQeD+Ybho
-         EiGdl+Hco+OF+tj6m/qk47hZr9jSKAbK3ZbmrKC9YJDakgAG134HkEL+indc3foAIyLx
-         oeiw==
-X-Forwarded-Encrypted: i=1; AL+hErG11ytVXBN/2F+1mzs2P+vIVXQ4suk0SfPxVbNJgxj6ECiF1nr1hhPFgQjPR3bJvtreM/kxn+FGsxNdtXYg@lists.linux.dev
-X-Gm-Message-State: AB4q+uH+MOsfKM3onSGe39s+vFRqpKfCaDU2hgszoHR/edeiqLGgw7oc
-	CGPQuvHB6iSF2nlNAsoGTnSzMhnTPxaUbHhWVXAOk7Iv1Gpr/cOtE2mdWlwCcwYze18=
-X-Gm-Gg: AZFdTZcOMMFlWXBDLAkTao4CefbSI9oQI2D7NCEjRbI6QiS0lPgzaPyQl0DKNIJ0TZD
-	HfZd1uQmRXugV03OaUCFkU0UD1S4qzdxak9C7Tr05dtsvHx47+Pso2b+eiwrDVUy6XcdMTqI78r
-	tKH7bnXz42gbp2lFCZBrbdKSegcuXY1Mw1jvWnRj/C9/B5zQejAoCS6BTN146jYTkmBF6tx+IAA
-	it1bbPd/ERZGnPVIViPMMeBN4rZFgRnocAIcc635067leQKpUTTuxhig538b6L2zO7PQbqlSFpS
-	QX6Arp4wbLL3h3WPUmtkZpWgVYTOHo650+mkPkkXPxD+GmJ/zFiFQyE7JAiOAQEs6NAamN+2cZT
-	sFY/HsxTDgH4s4BmmHnSQqL9Pfy6l+6IR6Lbj2BflQwzmTw4pzh+/QMFyxWqH3QpZKscClKGVfE
-	bnEEhbax1gYTsKXAjGulSlDCka+CM2EXLbUOVEf4H+NGhgw8m535Xf8Fnlf+8GfwtzY9VzrC7vN
-	VgqFbvjuAO60V72dbN/apqZKW4WArmskejZiYWWKwsSkPhkhIPL8s95rhIe1cQCoI1Cu3t9gpk1
-	FfB+kqQqn84XV6C4Khlew/pTg/muIwA2yOatX7sgn05WR9lfFL6BFRFo26hk6ld/+fa0CcJsMoM
-	t4dLIWAOp/qY8L3avE5amTHenxWdM/gYiVm9HoF4Tm0EeCLPrikPgQMg5JfaKytmNRef3KeHJEP
-	VU356yVyIv+udZvE66EBJcRic2M8E3cF95JSdguig1RvTbvtVztA8m/LpwAdwEacc/DapgU/A5f
-	Y5F3yRKVQ==
-X-Received: by 2002:a05:6000:184b:b0:4ef:da14:d2a4 with SMTP id ffacd0b85a97d-4efda14d551mr5609080f8f.11.1797865339869;
-        Mon, 21 Dec 2026 07:02:19 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a05::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f46147sm17848209f8f.11.2026.12.21.07.02.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:02:18 -0800 (PST)
-Date: Mon, 21 Dec 2026 15:02:15 +0000
-From: Chris Down <chris@chrisdown.name>
-To: kernel test robot <lkp@intel.com>
-Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>, oe-kbuild-all@lists.linux.dev,
-	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-Message-ID: <ayk_dwokAfDX6Mvf@chrisdown.name>
-References: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
- <20261221121842.6RpCe6Ib-lkp@intel.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797866337; x=1829402337;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=yFcaNBfaRlAhqwzBv6Ac7k/h47kP60i5OcWHwsHTtrw=;
+  b=ZtsUHFUraR7meEZrlcJVwvHtp/sV/8shhiRYF00Caki/b3XTC2yKj0LT
+   RaSGbX1eCqq3yU1KK3vuJOiQtgtvwq10zkuMWb60p7HtHFlJIw25ARg54
+   ASDg4E5fe5cIohgCmhQfFEsLigmhbPC4g+RGYayrnpG701vxBXSlFZ5hA
+   SRxr1Y3wz+ZgHkuvHmokNkYTNgClK6yOEZr1u8mnWpo835iuLS0xEHQKP
+   3ZbgyLYxcHfCF/Z3XDtrqb58QsXHy3j3+jKxbniDWC73R3tGoQVN+zcH8
+   euXaXl/Ga7mJfj+uqE2ZpDmN/LkvLp3IYKqe1Xb6PW7VeH3oOZpDXz7tT
+   g==;
+X-CSE-ConnectionGUID: Vb/SNhwsR4GdTLz9OPsTCg==
+X-CSE-MsgGUID: xto9/MwpTrm3vzle6VoyeA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6558786"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6558786"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 07:18:56 -0800
+X-CSE-ConnectionGUID: U+WfwRLsTxSq75XcuH74sg==
+X-CSE-MsgGUID: XxbRgVTdQQisbt3uYO0lrw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18818987"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa004.fm.intel.com with ESMTP; 21 Dec 2026 07:18:54 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xffA4-000000000Qf-2E58;
+	Mon, 21 Dec 2026 15:18:52 +0000
+Date: Mon, 21 Dec 2026 16:18:47 +0100
+From: kernel test robot <lkp@intel.com>
+To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>,
+	ville.syrjala@linux.intel.com
+Cc: oe-kbuild-all@lists.linux.dev, intel-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+	cengjianeng@huaqin.corp-partner.google.com
+Subject: Re: [PATCH v10 1/2] drm/edid: prefer the highest vrefresh native
+ mode for adaptive sync panels
+Message-ID: <20261221161428.WtidDOfA-lkp@intel.com>
+References: <e1392fa1b2badfec611424d9cd151689eeb0e28d.1797842983.git.cengjianeng@huaqin.corp-partner.google.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -106,12 +87,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221121842.6RpCe6Ib-lkp@intel.com>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+In-Reply-To: <e1392fa1b2badfec611424d9cd151689eeb0e28d.1797842983.git.cengjianeng@huaqin.corp-partner.google.com>
 
-kernel test robot writes:
->   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
->>> Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
+Hi cengjianeng,
 
-Whoops, the list in sysfs-kernel-kho from patch 5 also has the same
-problem, so I'll fix both in v4.
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on drm-misc/drm-misc-next]
+[also build test ERROR on drm-i915/for-linux-next drm-i915/for-linux-next-fixes drm-tip/drm-tip linus/master v7.4 next-20261218]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/cengjianeng/drm-i915-panel-anchor-VRR-on-the-highest-vrefresh-mode-of-the-panel/20261221-170032
+base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+patch link:    https://lore.kernel.org/r/e1392fa1b2badfec611424d9cd151689eeb0e28d.1797842983.git.cengjianeng%40huaqin.corp-partner.google.com
+patch subject: [PATCH v10 1/2] drm/edid: prefer the highest vrefresh native mode for adaptive sync panels
+config: sparc-randconfig-2200-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221161428.WtidDOfA-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 11.5.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221161428.WtidDOfA-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221161428.WtidDOfA-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   drivers/gpu/drm/drm_edid.c: In function '_drm_edid_connector_add_modes':
+>> drivers/gpu/drm/drm_edid.c:7519:63: error: 'struct list_head' has no member named 'head'
+    7519 |                     base_last_mode->next != detailed_last_mode->head.next)
+         |                                                               ^~
+   drivers/gpu/drm/drm_edid.c:7523:51: error: 'struct list_head' has no member named 'head'
+    7523 |                                 detailed_last_mode->head.next, preferred_mode);
+         |                                                   ^~
+
+
+vim +7519 drivers/gpu/drm/drm_edid.c
+
+  7438	
+  7439	static int _drm_edid_connector_add_modes(struct drm_connector *connector,
+  7440						 const struct drm_edid *drm_edid)
+  7441	{
+  7442		struct list_head *base_last_mode, *detailed_last_mode, *last_mode;
+  7443		struct drm_display_mode *preferred_mode = NULL;
+  7444		int num_modes = 0;
+  7445	
+  7446		if (!drm_edid)
+  7447			return 0;
+  7448	
+  7449		/*
+  7450		 * EDID spec says modes should be preferred in this order:
+  7451		 * - preferred detailed mode
+  7452		 * - other detailed modes from base block
+  7453		 * - detailed modes from extension blocks
+  7454		 * - CVT 3-byte code modes
+  7455		 * - standard timing codes
+  7456		 * - established timing codes
+  7457		 * - modes inferred from GTF or CVT range information
+  7458		 *
+  7459		 * We get this pretty much right.
+  7460		 *
+  7461		 * XXX order for additional mode types in extension blocks?
+  7462		 */
+  7463		base_last_mode = connector->probed_modes.prev;
+  7464		num_modes += add_detailed_modes(connector, drm_edid);
+  7465		detailed_last_mode = connector->probed_modes.prev;
+  7466	
+  7467		/*
+  7468		 * Do this right after the detailed timings were added, so that the
+  7469		 * candidates are limited to the panel's own timing descriptors.
+  7470		 * Start from the first mode added by add_detailed_modes(), so that
+  7471		 * modes already on probed_modes from an earlier probe are not
+  7472		 * scanned.
+  7473		 */
+  7474		if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
+  7475		    !list_empty(&connector->probed_modes) &&
+  7476		    base_last_mode->next != &connector->probed_modes)
+  7477			preferred_mode =
+  7478				edid_fixup_preferred_max_vrefresh(connector,
+  7479					list_entry(base_last_mode->next,
+  7480						   struct drm_display_mode, head),
+  7481					&connector->probed_modes, NULL);
+  7482	
+  7483		num_modes += add_cvt_modes(connector, drm_edid);
+  7484		num_modes += add_standard_modes(connector, drm_edid);
+  7485		num_modes += add_established_modes(connector, drm_edid);
+  7486		num_modes += add_cea_modes(connector, drm_edid);
+  7487		num_modes += add_alternate_cea_modes(connector, drm_edid);
+  7488	
+  7489		last_mode = connector->probed_modes.prev;
+  7490		num_modes += add_displayid_detailed_modes(connector, drm_edid);
+  7491	
+  7492		/*
+  7493		 * The DisplayID detailed timings are added after the CVT, standard,
+  7494		 * established and CEA modes, which do not come from the panel's own
+  7495		 * timing descriptors. Scan the two descriptor ranges, the base block
+  7496		 * and extension detailed timings and the DisplayID detailed timings,
+  7497		 * separately so that a non-descriptor mode can not be promoted to the
+  7498		 * preferred mode. If the base EDID block had no preferred mode at
+  7499		 * all, the base block detailed timings were never scanned either, so
+  7500		 * scan them against the DisplayID preferred mode instead of leaving a
+  7501		 * valid higher refresh rate detailed timing unpromoted.
+  7502		 */
+  7503		if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
+  7504		    !list_empty(&connector->probed_modes) &&
+  7505		    last_mode->next != &connector->probed_modes) {
+  7506			if (preferred_mode)
+  7507				edid_fixup_preferred_max_vrefresh(connector,
+  7508					list_entry(last_mode->next,
+  7509						   struct drm_display_mode, head),
+  7510					&connector->probed_modes, preferred_mode);
+  7511			else
+  7512				preferred_mode =
+  7513					edid_fixup_preferred_max_vrefresh(connector,
+  7514						list_entry(last_mode->next,
+  7515							   struct drm_display_mode, head),
+  7516						&connector->probed_modes, NULL);
+  7517	
+  7518			if (preferred_mode &&
+> 7519			    base_last_mode->next != detailed_last_mode->head.next)
+  7520				edid_fixup_preferred_max_vrefresh(connector,
+  7521					list_entry(base_last_mode->next,
+  7522						   struct drm_display_mode, head),
+  7523					detailed_last_mode->head.next, preferred_mode);
+  7524		}
+  7525	
+  7526		if (drm_edid->edid->features & DRM_EDID_FEATURE_CONTINUOUS_FREQ)
+  7527			num_modes += add_inferred_modes(connector, drm_edid);
+  7528	
+  7529		if (drm_edid_has_internal_quirk(connector, EDID_QUIRK_PREFER_LARGE_60) ||
+  7530		    drm_edid_has_internal_quirk(connector, EDID_QUIRK_PREFER_LARGE_75))
+  7531			edid_fixup_preferred(connector);
+  7532	
+  7533		return num_modes;
+  7534	}
+  7535	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
