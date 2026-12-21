@@ -1,85 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852158;
-	b=MmF29Pu+3Xki8fUpKoGwN5wWrNlC/bH2yxXmI540mqQXhQPdV+TCjaWRk1vpCxn7tLpN
-	 Mex9GoQ4YpdH3EWlKY5HrsAkhnXJYG3EH1sQ7zWvHRF7Lj7rJxRcVwharE1KXFU6XwVWI
-	 Lpv3i+Lf7we2mWVo2yIuYGE+BhO2hwz+9dq4MBSzCYmM4qRLuJqALr8Y7LGqozKD/HLfv
-	 Rch4w7Pgxoka7UrJ2dzudyXuDfHhfGkLzXfivAbXfeO79qx8Z3XvsqF7esijjhr5fkTGo
-	 T5YshlIXp7qPZbQiIZDxqyh3axkf7yglenO8BOm02tZUxe8qTitvf7Td1NoXjCzXy2Q==
+	t=1797854618;
+	b=amjRnJn8SWmtUIYtcwW51K99l8AG596/ZDcc1lY9FDRYkdBCreP4x6msJlqrHm+LuzPX
+	 wV7SobMFwFb21KlQLCgpbZDk1wsgI4x/iFiwh/jUCTr4aLB3vd80fgdiUEqfR72m+SNIH
+	 NnhK+IvFVNk3MvqMwgvJCwj3cB24QnyFduymlHwNavA29dUujjhdjdlaoiR6Iz6RECGSq
+	 Qxm8afbZIy4AzC8l5q2GrSCJo0ip59irw40T+wOo+xy96tKUNZR4VolGmK2miAjs5AKqK
+	 qEoToZCSYKgJAHVSR6oJSElGLFl1hdpMvjib7hlqJV3GgI+HrSLP4dncjQbrxgp+g/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854618;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Kq2gykbi0/Xlb3n8kqQbXv79Bqc4i71R+KSYVkG8ne8=;
-	b=IZnULYfkri/8bSgi1inGQrKIvpou/s2PFzigMR6uXe/wIYqwTgVztSfjC86lO4VB9I8w
-	 3hRo8oFi2aUMoISGAp/mGuBJHJNI3vclfWKX+gpbpN6WuzH+3TFP+8/ZegCMMCP0S3u/s
-	 IOqYMPTyqW7WssnjHlVht+O0wjXdAZh2/yzbANNadENDqy6Aca+1yWcs9O//KlHtEP+Cr
-	 VWCqItJDRoTrRtSFcVcLUIzy/daDakXBpld/xR2EmzT1EDj727XUV9CUn3k99TJJ1pLdX
-	 RKnqMEeAajENg1QKbxUW0atLE9+OktHz7toslyAy4x2nxnujKX975SQob8STzMyC90g==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=RItPgv75L+GKcY6I2WX7aG68Kf4/OrvC/Z/VmvQ6dqQ=;
+	b=4xBrncIWWsASenu8omjI+WYGlEWqSM15VlviQ0EvEGxY0Ns3BSEF+8i18CZrKl1fORk+
+	 jpKb18C1YK3QZGRgnjrs+TyCNjjEWQav/z0B1eAzS5eex+uwmbuwq+6t5f8jgt9bkJQVi
+	 eKKWcBLCH78OOw5b6sHY+V3tBtM45u+vKhmX0mMD0b8JgkLmFsGzYAUmRBnjyZgWSzMH+
+	 Lawx6qPgvgTH+OcFMVY4fKUjYdLaehP7jQ7sDrhy+VnGWtD7dnOAFsfznxGBibEDKwodj
+	 u6YT1sdVgLPNXhSWQvDOlfq9ax8tZV80uC6QMNw1zyUchMssjEFZG/mFhD/MJoeHmsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avZ7SrsO;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HlglFE2M;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 663C5606A336;
-	Mon, 21 Dec 2026 11:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 663C5606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F21606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 12:03:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41F21606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avZ7SrsO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HlglFE2M
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797852158; x=1829388158;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Kq2gykbi0/Xlb3n8kqQbXv79Bqc4i71R+KSYVkG8ne8=;
-  b=avZ7SrsOu4ZY497SNgKoeyeq77BK7nfQYE8nr8EzUj10HRReYYkhDWa+
-   DnZohhZv8oSuxAyvfuVWOVy/mCoh/pTaZ31P6O1yOAeQLrjMrf43pAgEo
-   Y7tBrkJCFpvXAPwnxG9qRswzvwhyUX9tP0NDvsQTR4wisO4BrD0oxo2JD
-   3ctTABwhFlXLX6VbXB6OuhExFESyOGtD89wLSmpCwLhdTXcHrqiVCjXdi
-   CkvpDxtkvYtbhSZz1n3/x/0Zjlfik+i3e8XNgNPVT1+4Xb1bu2Mbfbe6A
-   HmLNYVHczgh8Ni9tZmNw6Us/lEsqRHigVQeFvjngTc4jYUuiQvjxJGg2o
-   Q==;
-X-CSE-ConnectionGUID: tblIkwQlR96mqdZ7S9sBAw==
-X-CSE-MsgGUID: muG7ANFmTnO7KPOI9JcOpg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6817579"
+  t=1797854619; x=1829390619;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=RItPgv75L+GKcY6I2WX7aG68Kf4/OrvC/Z/VmvQ6dqQ=;
+  b=HlglFE2MzMeFjXBOsnsXJXXxL/YjgLoGqmzhMcyP16rOUORWbikfr8X7
+   /yWwjEre0cLp9X2jUOCVcC83p4EygveUz0ntJPdATM8OOkRDaRmZv4f2k
+   NhGXoOmICB3JJg7FwfQnkoton9lUJ4DMZI4iPXYb0FuN7nOF5IP8/Pmh8
+   eM27fdmKPxvUtWz+/V57J2fN1PRgxhYpWk6KijYV63yseH/lnqnhkaXsq
+   NDM7fivxbiLTv4AegdCC3dlShpB7nF+R/ABNL+sP/ArcHmO44kqHiRxqG
+   ofuZSJUNj8A9xERZEPABCziQrl/XMzdRr1DxcSwVhzvJFGeuwNUd5dTy6
+   g==;
+X-CSE-ConnectionGUID: oTCcr0GXRXKkqFshRQzNLA==
+X-CSE-MsgGUID: I4TmTOOARRG2yOUpecMKOw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="7003045"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6817579"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 03:22:37 -0800
-X-CSE-ConnectionGUID: nvoWnDAuQse0IU9Elnv65w==
-X-CSE-MsgGUID: /mTJgE1eT/CLvbkfKqXxhw==
+   d="scan'208";a="7003045"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 04:03:38 -0800
+X-CSE-ConnectionGUID: NEjChG5zRoW82X8sWgOITw==
+X-CSE-MsgGUID: VQGEhQNETdutrawr2lSPrQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20361773"
+   d="scan'208";a="18620124"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 21 Dec 2026 03:22:33 -0800
+  by orviesa006.jf.intel.com with ESMTP; 21 Dec 2026 04:03:36 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfbTH-000000000Nv-0Sl8;
-	Mon, 21 Dec 2026 11:22:27 +0000
-Date: Mon, 21 Dec 2026 12:21:58 +0100
+	id 1xfc73-000000000OZ-3L6i;
+	Mon, 21 Dec 2026 12:03:33 +0000
+Date: Mon, 21 Dec 2026 13:02:51 +0100
 From: kernel test robot <lkp@intel.com>
-To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
-	Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-Message-ID: <20261221121842.6RpCe6Ib-lkp@intel.com>
-References: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
+To: "Stefan =?utf-8?Q?D=C3=B6singer"?= <stefandoesinger@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [stefandoesinger-zx297520:dlink 57/127]
+ drivers/rpmsg/zx29_smd.c:119:38: sparse: sparse: incorrect type in argument 1
+ (different address spaces)
+Message-ID: <20261221125856.bKctgRua-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -90,48 +82,94 @@ List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
 
-Hi Chris,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Chris-Down/kho-reclaim-the-metadata-page-left-reserved-after-kexec/20261220-134116
-base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
-patch link:    https://lore.kernel.org/r/5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris%40chrisdown.name
-patch subject: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-docutils: docutils (Docutils 0.23.2, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261221/20261221121842.6RpCe6Ib-lkp@intel.com/reproduce)
+tree:   https://gitlab.com/stefandoesinger/zx297520-kernel dlink
+head:   faf8fd9f8f904a2c3a4093248dcd41a78b37809b
+commit: e0b9d5c60c65b3f549d85c29ba11bb9e02ace39e [57/127] Even more working rpmsg
+config: arc-randconfig-r2310-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221125856.bKctgRua-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 8.5.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221125856.bKctgRua-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221121842.6RpCe6Ib-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221125856.bKctgRua-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+>> drivers/rpmsg/zx29_smd.c:119:38: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *dst @@     got unsigned char [usertype] * @@
+   drivers/rpmsg/zx29_smd.c:119:38: sparse:     expected void volatile [noderef] __iomem *dst
+   drivers/rpmsg/zx29_smd.c:119:38: sparse:     got unsigned char [usertype] *
+   drivers/rpmsg/zx29_smd.c:126:46: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *dst @@     got unsigned char [usertype] * @@
+   drivers/rpmsg/zx29_smd.c:126:46: sparse:     expected void volatile [noderef] __iomem *dst
+   drivers/rpmsg/zx29_smd.c:126:46: sparse:     got unsigned char [usertype] *
+   drivers/rpmsg/zx29_smd.c:132:46: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *dst @@     got unsigned char [usertype] * @@
+   drivers/rpmsg/zx29_smd.c:132:46: sparse:     expected void volatile [noderef] __iomem *dst
+   drivers/rpmsg/zx29_smd.c:132:46: sparse:     got unsigned char [usertype] *
+>> drivers/rpmsg/zx29_smd.c:133:37: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void volatile [noderef] __iomem *dst @@     got unsigned char [usertype] *data_s @@
+   drivers/rpmsg/zx29_smd.c:133:37: sparse:     expected void volatile [noderef] __iomem *dst
+   drivers/rpmsg/zx29_smd.c:133:37: sparse:     got unsigned char [usertype] *data_s
+>> drivers/rpmsg/zx29_smd.c:140:9: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void volatile [noderef] __iomem *addr @@     got unsigned int * @@
+   drivers/rpmsg/zx29_smd.c:140:9: sparse:     expected void volatile [noderef] __iomem *addr
+   drivers/rpmsg/zx29_smd.c:140:9: sparse:     got unsigned int *
 
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-class-power-rt9471:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
->> Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
-   Documentation/driver-api/basics:42: ./kernel/time/time.c:387: WARNING: Duplicate C declaration, also defined at driver-api/basics:436.
-   Declaration is '.. c:function:: unsigned int jiffies_to_msecs (const unsigned long j)'. [duplicate_declaration.c]
-   Documentation/driver-api/basics:42: ./kernel/time/time.c:410: WARNING: Duplicate C declaration, also defined at driver-api/basics:453.
-   Declaration is '.. c:function:: unsigned int jiffies_to_usecs (const unsigned long j)'. [duplicate_declaration.c]
+vim +119 drivers/rpmsg/zx29_smd.c
 
-
-vim +10 Documentation/ABI/testing/sysfs-kernel-liveupdate
-
-     9	
-  > 10	What:		/sys/kernel/liveupdate/incoming/state
+    94	
+    95	static int zx29_smd_send(struct rpmsg_endpoint *ept, const void *data, int len)
+    96	{
+    97		struct zx29_smd *zx29_smd = to_zx29_rpmsg_device(ept->rpdev);
+    98		struct zx29_channel_hdr *send = zx29_smd->send;
+    99		struct msg_hdr hdr;
+   100		u32 new_send_pos, part1, part2;
+   101		dev_info(&zx29_smd->pdev->dev, "zx29_smd_send\n");
+   102	
+   103		if (len + sizeof(hdr) >= send->size) {
+   104			dev_info(&zx29_smd->pdev->dev, "too big\n");
+   105			return -EINVAL;
+   106		}
+   107		if (send->recv_pos >= send->size) {
+   108			dev_err(&zx29_smd->pdev->dev, "recv pos out of range\n");
+   109			return -ENODEV;
+   110		}
+   111		if (len != ZX29_MSG_ALIGN(len)) {
+   112			/* The remote is going to reject it and stop. */
+   113			dev_err(&zx29_smd->pdev->dev, "Len %x is not aligned\n", len);
+   114			return -EINVAL;
+   115		}
+   116	
+   117		hdr.magic = ZX29_MSG_MAGIC;
+   118		hdr.len = len;
+ > 119		memcpy_toio(zx29_smd->data_s + send->send_pos, &hdr, sizeof(hdr));
+   120	
+   121		new_send_pos = send->send_pos + sizeof(hdr);
+   122		if (new_send_pos == send->size)
+   123			new_send_pos = 0;
+   124	
+   125		if (new_send_pos + ZX29_MSG_ALIGN(len) <= send->size) {
+ > 126			memcpy_toio(zx29_smd->data_s + new_send_pos, data, len);
+   127			new_send_pos = new_send_pos + ZX29_MSG_ALIGN(len);
+   128		} else {
+   129			part1 = send->size - new_send_pos;
+   130			part2 = len - part1;
+   131		
+   132			memcpy_toio(zx29_smd->data_s + new_send_pos, data, part1);
+ > 133			memcpy_toio(zx29_smd->data_s, data + part1, part2);
+   134			new_send_pos = ZX29_MSG_ALIGN(part2);
+   135		}
+   136	
+   137		if (new_send_pos == send->size)
+   138			new_send_pos = 0;
+   139	
+ > 140		writel_relaxed(new_send_pos, &send->send_pos);
+   141		wmb();
+   142	
+   143		dev_info(&zx29_smd->pdev->dev, "mbox_send_message call new send pos %u\n", new_send_pos);
+   144		mbox_send_message(zx29_smd->mbox_chan, NULL);
+   145	
+   146		return 0;
+   147	}
+   148	
 
 -- 
 0-DAY CI Kernel Test Service
