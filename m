@@ -1,104 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906848;
-	b=ynS/ThykvYvpUS5RLLpdll0CmkQL0TttqJFP8tN5LribbS2vJqp6j+zJNQ3qpcnV3aZK
-	 n0dj8RV9R+oTg3kXWPA3XyWK3tSKQrTutaYSUYjKEhhhp6W4/m0irhW1b1infY2su/G9Y
-	 kqSsLlL4sBsI7gvTguNQfmkpwAJNapg3x2IZqq77Tgj7CMIoa1gbAPRjCSTtZyMxJPnqy
-	 i7etto+L/T1+aiz538rHHMkuGrrdMeuSq/LCB/dORm/WCOViGNVcFx3EaVWpx5L00CGIn
-	 TRphCWX8haa2ldZ2u54YQMF13VPDctSeIXqBfamFDG0pVVd2Py+gUkpIdmHsU1w69LQ==
+	t=1797915931;
+	b=hfGigh5rtfWV7q+zLVMJQRmO8Gt5sQzfpf+oCOU8DPhCYzBbzlBqgU/2sOZGsGNudI3s
+	 jBDPA6Z5g5Hm2AoaJJ+EPfqEQBcDfFB399T4PbGjasg7zYnKy+9MjIs2qhld7g+oa3WXr
+	 Q4xdm/y1zCtwuNQMmoUfxaX3USxwbp0ejwyx9z56Bh79EZlEr13RPTZ2PZU2ZpECYFrmk
+	 bBWKnjr6o3sfcfjEykx2iiES1m7tvGnfcVvrTKaP6AP8lj0a54uwL5r7OQYHDQZ1D+QO/
+	 NA8Or/0nfcsgd2sUPYi1QWbTOCOzscocoLOKUCO3MlYYek8G/smNqomboYZGNGdv7QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797915931;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7y7szDe59DD31L7ejrRC49u5MMylnr61HoKNZ8EP6iE=;
-	b=Vg1Wn+j5znRjh7gUNCu5OJaVni+8prRf/75ShRVkC4K+6a4rqhmhEvMfYfmPtn8sBh88
-	 Al8hQPkGPxF+dMGmTJE0LlL8JEvdovXpcyVHr1maKqpDHbL+CFL4qnfNCyvXv0JGU9DaF
-	 Yamk2rp3zSkWlUG3SbfWHi2TUIhlSvz6felZNPBLMkqKtsE7kp5Ml1pBLltQ93r3MuSN/
-	 hE+7ToqJCUepE8fQnCs8G0S7nOLywIyKwNHH6WKdhU1MLcZbgx0xjKdwI1MHZ67nmOs+y
-	 CpDfhnrC7jXBRjpSkiRDlVCnHaq/jEgKT+eqIW/B2i+ewAlw5hJAmxR8NETm2wSQ49Q==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=bor0h5SzVO8rcbnjg4sT9ZEeKebUJVcOvhserTUSIhE=;
+	b=HFUear6akas8NCGlyon3Ou1YEvjExov45XRETxxfXLTx3poSXAafw3cv9EqMLW33RUT7
+	 Ma6Fknv2EcHHMxvxuEX82vNMWCtWpVBLVvUKDHPMWIRl3ZuHlTb/qBRW/JWqkrZQJpMQg
+	 EgadV4cg9oS4i4p1Z2d64OjF84YWXrueECPNrDpKGvPm0lS5Z+2PHTW/8VCnNLtf6uThS
+	 vvua0Cuqyb01utGoJwPzxKKMKWqhx/Xw+6UzPUFosgebQ60LMtgxOqVVKL/RSyGWBaD5I
+	 o8auh1q+uQAd0zZj3pB9rgoyueOrXBnDW+qbDEXOyQwKMcVjqgpbWEc1amQtdL6Y5FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eQdiQkhh;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P2v6seEY;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B25606A334
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 22 Dec 2026 02:34:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32B25606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EA6606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 22 Dec 2026 05:05:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43EA6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eQdiQkhh
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P2v6seEY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797906848; x=1829442848;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=7y7szDe59DD31L7ejrRC49u5MMylnr61HoKNZ8EP6iE=;
-  b=eQdiQkhhrOjsj3+D1FFj0vWsm6xpRQug/iz/lF3g+LoBc2guB7ciBw7r
-   5jHOf175PvZxdDhrMs0lVcx39NNllhi2fFSETAOuVT7zglQTAc2N9CL/E
-   5dUUs+DriLbXdVP2xExJ3jChP+nLLi50he8xFzu619qcvvg6Tx8mb0+U4
-   P18fNE1H1r8IYKuoOxx0uC9jTo6fw3w/dT1ighz+LSpVS7h2CQRIjqqxv
-   Qylw2d/yIMVnqyybQDL/43F1tRVD21k+h3EY8TY/8mXj4QfNeGLZdR3CD
-   8ZYkKce6PZGJ7cOiFpZHEHM+zn4hiS3XRpjxe2K1AlVo2xV8ASHh8epz3
-   w==;
-X-CSE-ConnectionGUID: 2LOEaEc7Q62o4Yk+vMW9Gg==
-X-CSE-MsgGUID: GakDtuGSSa27kkhgXpJJ4A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7070754"
+  t=1797915931; x=1829451931;
+  h=date:from:to:cc:subject:message-id;
+  bh=bor0h5SzVO8rcbnjg4sT9ZEeKebUJVcOvhserTUSIhE=;
+  b=P2v6seEYsmfmjF7IYoJsQHDCl9jylf+eZIreL7VvjY3wuyM/YXOI7C7t
+   l+ceeYl8T+bsYWUkpHQoVbSG/ycB6kfcwSyekSijelDYZiyCxoLXpxEho
+   Yrp3GMWBRdXB5pfa1XwmO2Of2yex5iFA1hy/UJ9PtOyP78boNdM4Gy6PB
+   prOkuvr9XlN2HEA+3WCOGrbxIXMiPnf+61yD8XlyqRykhY+rwZAa+j11p
+   XYgBPlWOHoChbKdM3QacOZAS1aSwDu6Z5ZPBdRUL4wjHgibxO0y+dpQWh
+   Em9HCuRfaVKf8VEjAgLRnfFObXYvabjG22cJ8N2ovvAvpq5LLgOOK5eki
+   Q==;
+X-CSE-ConnectionGUID: LJ/wfZIDT9Sgkv7YJqp5IA==
+X-CSE-MsgGUID: OFnb50v3R+a67uWcYIavGw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6901680"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="7070754"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:34:08 -0800
-X-CSE-ConnectionGUID: iWUpNtS9QJ6PXzFIBht9UA==
-X-CSE-MsgGUID: VJui0Ia4QAqRpogp5D8oYQ==
+   d="scan'208";a="6901680"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:05:30 -0800
+X-CSE-ConnectionGUID: 2eItHRCsRyWionFqh4eZjg==
+X-CSE-MsgGUID: umsDtfpITkKRnup7+Xx/JA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18828171"
+   d="scan'208";a="19667689"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 21 Dec 2026 18:34:01 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 21 Dec 2026 21:05:30 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfphP-000000000dX-0rWM;
-	Tue, 22 Dec 2026 02:33:59 +0000
-Date: Tue, 22 Dec 2026 03:33:00 +0100
+	id 1xfs3z-000000000fL-30du;
+	Tue, 22 Dec 2026 05:05:27 +0000
+Date: Tue, 22 Dec 2026 06:05:21 +0100
 From: kernel test robot <lkp@intel.com>
-To: Graeme Smecher <gsmecher@t0.technology>, netdev@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, bpf@vger.kernel.org,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	intel-wired-lan@lists.osuosl.org,
-	Joshua Washington <joshwash@google.com>,
-	Harshitha Ramamurthy <hramamurthy@google.com>
-Subject: Re: [PATCH net v4 8/9] net: ti: icssg-prueth: free the frame copy
- when XSK zero-copy XDP_TX fails
-Message-ID: <20261222032841.dszyqcYG-lkp@intel.com>
-References: <20261221183927.15351-19-gsmecher@t0.technology>
+To: Alexander Lobakin <aleksander.lobakin@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [alobakin:libeth 15/15] Warning:
+ drivers/net/ethernet/intel/idpf/idpf_lib.c:2198 function parameter 'uc' not
+ described in 'idpf_set_rx_mode_async'
+Message-ID: <20261222060230.yv7KB8rd-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -107,34 +80,25 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221183927.15351-19-gsmecher@t0.technology>
 
-Hi Graeme,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on 484e57d2728ce26614e362891e2567e84245eab3]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Graeme-Smecher/i40e-fix-double-free-when-mapping-an-XDP-frame-fails/20261221-113929
-base:   484e57d2728ce26614e362891e2567e84245eab3
-patch link:    https://lore.kernel.org/r/20261221183927.15351-19-gsmecher%40t0.technology
-patch subject: [PATCH net v4 8/9] net: ti: icssg-prueth: free the frame copy when XSK zero-copy XDP_TX fails
-config: arm64-defconfig (https://download.01.org/0day-ci/archive/20261222/20261222032841.dszyqcYG-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222032841.dszyqcYG-lkp@intel.com/reproduce)
+tree:   https://github.com/alobakin/linux libeth
+head:   4edd43afd98412a3f4502aed01eec5dde274f481
+commit: 4edd43afd98412a3f4502aed01eec5dde274f481 [15/15] idpf: switch to .ndo_set_rx_mode_async()
+config: um-randconfig-2200-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222060230.yv7KB8rd-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222060230.yv7KB8rd-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261222032841.dszyqcYG-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261222060230.yv7KB8rd-lkp@intel.com/
 
 All warnings (new ones prefixed by >>):
 
->> Warning: drivers/net/ethernet/ti/icssg/icssg_common.c:805 function parameter 'is_zc' not described in 'emac_run_xdp'
->> Warning: drivers/net/ethernet/ti/icssg/icssg_common.c:805 function parameter 'is_zc' not described in 'emac_run_xdp'
+>> Warning: drivers/net/ethernet/intel/idpf/idpf_lib.c:2198 function parameter 'uc' not described in 'idpf_set_rx_mode_async'
+>> Warning: drivers/net/ethernet/intel/idpf/idpf_lib.c:2198 function parameter 'mc' not described in 'idpf_set_rx_mode_async'
+>> Warning: drivers/net/ethernet/intel/idpf/idpf_lib.c:2198 expecting prototype for idpf_set_rx_mode(). Prototype was for idpf_set_rx_mode_async() instead
 
 -- 
 0-DAY CI Kernel Test Service
