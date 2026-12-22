@@ -1,77 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797903721;
-	b=ygsr1/Xape2tg2UruFaV3HEts1BMM/KMY8gmEi4vmq5QH3XPQFbVok5v9iBdfcs8RAfg
-	 uhVuWIbDrau62mfZ49lAqvQWB0zCPWt+RNBjOeWGHyWfa4ITsjeyOnfL+dCmb9ltoKfu6
-	 5+i22H99MFOWs4opLVSoX3dSS4OPx4eH+yO6sJpaNAgaGOw7cpPw+np7SaLEKajk3RhDI
-	 JbjAhIiFFGx3c2OE56+zIKl8WYRaV1l1q77/UYcIIOTUBUJI+d2TtpfSKDWahxXlSryZU
-	 UjcmmJJSN1/uvgBL0Zibmm2QUVYw9uyE82EHzI8wcneyuxAlCKwtNggLcs4bClIF3GA==
+	t=1797906848;
+	b=ynS/ThykvYvpUS5RLLpdll0CmkQL0TttqJFP8tN5LribbS2vJqp6j+zJNQ3qpcnV3aZK
+	 n0dj8RV9R+oTg3kXWPA3XyWK3tSKQrTutaYSUYjKEhhhp6W4/m0irhW1b1infY2su/G9Y
+	 kqSsLlL4sBsI7gvTguNQfmkpwAJNapg3x2IZqq77Tgj7CMIoa1gbAPRjCSTtZyMxJPnqy
+	 i7etto+L/T1+aiz538rHHMkuGrrdMeuSq/LCB/dORm/WCOViGNVcFx3EaVWpx5L00CGIn
+	 TRphCWX8haa2ldZ2u54YQMF13VPDctSeIXqBfamFDG0pVVd2Py+gUkpIdmHsU1w69LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797903721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906848;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=TalQ84uFjUNji1ZZHIMHL1CJCpXZQZj4fHyB7EhECa8=;
-	b=OBIZiIwzL51Z2BXGuo58ujwAIori3s7dqfRJTIxe7UeNW98OIkjJXY09IUZ4U3j//gKa
-	 bHWlHKlM4KRsJz/dXSgb66B85nna9TBxUWdO4jlcpM3lE7903BHfSCzbdcl0qwwn0+Mf5
-	 FtvxdiIcGoFz71AjpkFAsaIC9aRmQ4RGemXxXP51Y+fxF8lDBX5YUV0QW4wwSaMCgZDzy
-	 kaX2m6NcvaEsgcqbjnWBCPoiR10Zv+NEtL4zb6CRxnOrgroU1XQJFSU5/r4n1aE63OcPD
-	 cTA7ojuQSeR1kzkzILL4Gd75OYobdL2Zp+r4LWoLVRWLrElqs4UrRn9x/gHMXGqmFdg==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=7y7szDe59DD31L7ejrRC49u5MMylnr61HoKNZ8EP6iE=;
+	b=Vg1Wn+j5znRjh7gUNCu5OJaVni+8prRf/75ShRVkC4K+6a4rqhmhEvMfYfmPtn8sBh88
+	 Al8hQPkGPxF+dMGmTJE0LlL8JEvdovXpcyVHr1maKqpDHbL+CFL4qnfNCyvXv0JGU9DaF
+	 Yamk2rp3zSkWlUG3SbfWHi2TUIhlSvz6felZNPBLMkqKtsE7kp5Ml1pBLltQ93r3MuSN/
+	 hE+7ToqJCUepE8fQnCs8G0S7nOLywIyKwNHH6WKdhU1MLcZbgx0xjKdwI1MHZ67nmOs+y
+	 CpDfhnrC7jXBRjpSkiRDlVCnHaq/jEgKT+eqIW/B2i+ewAlw5hJAmxR8NETm2wSQ49Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GV0yH662;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eQdiQkhh;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1591E606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 22 Dec 2026 01:41:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1591E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B25606A334
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 22 Dec 2026 02:34:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32B25606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GV0yH662
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eQdiQkhh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797903720; x=1829439720;
-  h=date:from:to:cc:subject:message-id;
-  bh=dlwk0W4xOUtuWL10XKXIgbSrHIKXSGQSITBM5W4xHoY=;
-  b=GV0yH662WRNc9jVIYafD4zeUZpCSfra5Q602XpXCRm7XnafjHScrAsaF
-   RasIz1UUyY7w0U8TGLwmzBPC4+TJec5SHTSKMFeAHBBrQPcWY0MTmz8e4
-   LnLi5RTlMrc7+bRN5Ni4I5VZhJ4HDoYMIUxtbSGjZ/zRPqweIGh7Psjdc
-   YXF2wPmtWZHgXx35S7H8gXaVFnQTHZmM4zuztuketGNxadyRnkuFdZHwJ
-   H939GnV/7jm/dzjJ1fb34nT5HJcUn43UuhVYlM9TsW0HF5nxgAeZToFyT
-   2gSzQCnXgXPZKOe3BjcySpw7KSarveofpFZk5MWl0n+QRBV6+HpdzPvYl
-   Q==;
-X-CSE-ConnectionGUID: SDr0n5AqR2aeZqQqm6HQiw==
-X-CSE-MsgGUID: xjPEMSVjTEyX3d44wOfSmA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="1760084"
+  t=1797906848; x=1829442848;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=7y7szDe59DD31L7ejrRC49u5MMylnr61HoKNZ8EP6iE=;
+  b=eQdiQkhhrOjsj3+D1FFj0vWsm6xpRQug/iz/lF3g+LoBc2guB7ciBw7r
+   5jHOf175PvZxdDhrMs0lVcx39NNllhi2fFSETAOuVT7zglQTAc2N9CL/E
+   5dUUs+DriLbXdVP2xExJ3jChP+nLLi50he8xFzu619qcvvg6Tx8mb0+U4
+   P18fNE1H1r8IYKuoOxx0uC9jTo6fw3w/dT1ighz+LSpVS7h2CQRIjqqxv
+   Qylw2d/yIMVnqyybQDL/43F1tRVD21k+h3EY8TY/8mXj4QfNeGLZdR3CD
+   8ZYkKce6PZGJ7cOiFpZHEHM+zn4hiS3XRpjxe2K1AlVo2xV8ASHh8epz3
+   w==;
+X-CSE-ConnectionGUID: 2LOEaEc7Q62o4Yk+vMW9Gg==
+X-CSE-MsgGUID: GakDtuGSSa27kkhgXpJJ4A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7070754"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="1760084"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 17:41:59 -0800
-X-CSE-ConnectionGUID: RxE0Ja3GQQeT4agdFn/bXg==
-X-CSE-MsgGUID: sqoNc+EgTWWCqUE+FesZ3Q==
+   d="scan'208";a="7070754"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:34:08 -0800
+X-CSE-ConnectionGUID: iWUpNtS9QJ6PXzFIBht9UA==
+X-CSE-MsgGUID: VJui0Ia4QAqRpogp5D8oYQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20861595"
+   d="scan'208";a="18828171"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 21 Dec 2026 17:41:58 -0800
+  by orviesa006.jf.intel.com with ESMTP; 21 Dec 2026 18:34:01 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfot1-000000000bv-32Cz;
-	Tue, 22 Dec 2026 01:41:55 +0000
-Date: Tue, 22 Dec 2026 02:41:22 +0100
+	id 1xfphP-000000000dX-0rWM;
+	Tue, 22 Dec 2026 02:33:59 +0000
+Date: Tue, 22 Dec 2026 03:33:00 +0100
 From: kernel test robot <lkp@intel.com>
-To: Frank Wunderlich <frank-w@public-files.de>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [frank-w-bpi-r2-4.14:7.4-main 50/198]
- drivers/net/ethernet/mediatek/mtk_eth_soc.c:5535:13: warning: variable
- 'flags' set but not used
-Message-ID: <20261222023618.0ExIulrR-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Graeme Smecher <gsmecher@t0.technology>, netdev@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, bpf@vger.kernel.org,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	intel-wired-lan@lists.osuosl.org,
+	Joshua Washington <joshwash@google.com>,
+	Harshitha Ramamurthy <hramamurthy@google.com>
+Subject: Re: [PATCH net v4 8/9] net: ti: icssg-prueth: free the frame copy
+ when XSK zero-copy XDP_TX fails
+Message-ID: <20261222032841.dszyqcYG-lkp@intel.com>
+References: <20261221183927.15351-19-gsmecher@t0.technology>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,66 +107,34 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221183927.15351-19-gsmecher@t0.technology>
 
-tree:   https://github.com/frank-w/BPI-R2-4.14 7.4-main
-head:   7cd38be6ab23e7f2f816164cc05153570e6a8f33
-commit: 96f5b87a9cf3c8c14d8374e0f740cefe36db4312 [50/198] net: pcs: mtk-lynxi: add phya tx rx clock path
-config: loongarch-randconfig-2200-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222023618.0ExIulrR-lkp@intel.com/config)
-compiler: loongarch64-linux-gcc (GCC) 16.2.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222023618.0ExIulrR-lkp@intel.com/reproduce)
+Hi Graeme,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 484e57d2728ce26614e362891e2567e84245eab3]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Graeme-Smecher/i40e-fix-double-free-when-mapping-an-XDP-frame-fails/20261221-113929
+base:   484e57d2728ce26614e362891e2567e84245eab3
+patch link:    https://lore.kernel.org/r/20261221183927.15351-19-gsmecher%40t0.technology
+patch subject: [PATCH net v4 8/9] net: ti: icssg-prueth: free the frame copy when XSK zero-copy XDP_TX fails
+config: arm64-defconfig (https://download.01.org/0day-ci/archive/20261222/20261222032841.dszyqcYG-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222032841.dszyqcYG-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261222023618.0ExIulrR-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261222032841.dszyqcYG-lkp@intel.com/
 
 All warnings (new ones prefixed by >>):
 
-   drivers/net/ethernet/mediatek/mtk_eth_soc.c: In function 'mtk_sgmii_init':
->> drivers/net/ethernet/mediatek/mtk_eth_soc.c:5535:13: warning: variable 'flags' set but not used [-Wunused-but-set-variable=]
-    5535 |         u32 flags = 0;
-         |             ^~~~~
-
-
-vim +/flags +5535 drivers/net/ethernet/mediatek/mtk_eth_soc.c
-
-  5530	
-  5531	static int mtk_sgmii_init(struct mtk_eth *eth)
-  5532	{
-  5533		struct device_node *np;
-  5534		struct regmap *regmap;
-> 5535		u32 flags = 0;
-  5536		int i;
-  5537	
-  5538		for (i = 0; i < MTK_MAX_DEVS; i++) {
-  5539			np = of_parse_phandle(eth->dev->of_node, "mediatek,sgmiisys", i);
-  5540			if (!np)
-  5541				break;
-  5542	
-  5543			regmap = syscon_node_to_regmap(np);
-  5544			if (IS_ERR(regmap)) {
-  5545				of_node_put(np);
-  5546	
-  5547			if (of_property_read_bool(np->parent, "mediatek,phya_trx_ck"))
-  5548				flags |= MTK_SGMII_FLAG_PHYA_TRX_CK;
-  5549	
-  5550			of_node_put(np);
-  5551	
-  5552			if (IS_ERR(regmap))
-  5553				return PTR_ERR(regmap);
-  5554			}
-  5555	
-  5556			eth->sgmii_pcs[i] = mtk_pcs_lynxi_create(eth->dev,
-  5557								 of_fwnode_handle(np),
-  5558								 regmap,
-  5559								 eth->soc->ana_rgc3);
-  5560			of_node_put(np);
-  5561		}
-  5562	
-  5563		return 0;
-  5564	}
-  5565	
+>> Warning: drivers/net/ethernet/ti/icssg/icssg_common.c:805 function parameter 'is_zc' not described in 'emac_run_xdp'
+>> Warning: drivers/net/ethernet/ti/icssg/icssg_common.c:805 function parameter 'is_zc' not described in 'emac_run_xdp'
 
 -- 
 0-DAY CI Kernel Test Service
