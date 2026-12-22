@@ -1,77 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940863;
-	b=qY3diuV2aoI/lUTzCx8qQZSax8jvTsWJADyeTHitPP+k4Royt1nSSTzKvXxSwF3i2Gcc
-	 KKSFCaX9f1SlN7gxIIO67zsAo1xHAewh5uDq1bankfa7jFzzkq3rEZ5qN4yzPn4fgjeWJ
-	 coDVEL8jFBzATzpm2D1gFSJ2GixFo4fxNPmBfU0iBjsQJe7PRNfecRuVByhbKD8wAT/nP
-	 ExOLBSGg/sRNLXz7ouB+BNDUmuQCDFbk8u+lHpxrTUZ5e45fW4D0dlB6WQaXHdcxATcfL
-	 9Knbgzp4ZgM/DF2FN+urB2usfYRqdeKVOapjctpjsCLeTVxyXgTMv1Vuve6uvoiELrQ==
+	t=1797944534;
+	b=r4s+UTnmghI1E7Nrx8bXOwp6B3TFpZExXspejtFQKiGOsZrCzDeCwCLaQ3pymjbCXfoF
+	 5jZtG3TJd94Zb2aVaLD0kkQWop6T/SHD88Y++3r3qaLd13fFJQVCdcNmP0qBR09/H9PDj
+	 McEOdcOOlEkI4ih3ilYR/LPW59873nkL2SowAfVP3Z1YOiYlUVW+uX5nz2XdTBRgEfTP+
+	 53dHLQM6r89evMfAlsPKBghRsgEatNZoeVHYiKsKejn8p1/TU6RiI8qfuAw5sTjGGqNOc
+	 11bPjMYPqjYD+CoGuKSh3k1NLGHkPpC2nFYcoGK81DIXoAJ72a9YiFzQ1O3uBmlBM6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944534;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=DGHzY3acWJOyoCQwq7eFHETSRYZrKIs5W5sb9Q9PnGE=;
-	b=j9dAfmMMv+Nw9hKXiCjIRqbZrLyUHSqCDq1PGLDRhpPaC++NBZlpE0fTHfW0ckDtOpRy
-	 QskEltOwCYLkKpBCoCEW94Io6cX/USCWxAjU4CEIFi2VnqBLFVD3vnNHf6d3L5zS4zpnn
-	 s126uyju81PBaZIFiwVv6uJNWPJYc4e/rZC8t6CZn1jgKFcuo89IVsHdEyH6XUIj3x/bl
-	 L4FdDV5E/MW5KXgh28aI5Db3LGnHWArc6JILKh1L9Hz6Mp20Dc7fueuAkIzqOjgjRBjl8
-	 UYG0ZAsCUkbcjxfvRq/21sltydu3fOZF5iqXzwxlmsgeOH68/AHDInBQ0JlBaLkmiwQ==
+	bh=+oslEgSSACp756US1UBivFMUWKwwbDcBWxNfChn/GWc=;
+	b=InZ7mtu49mAXCMI5l/uY/3faoD7cWQRgJpADWkU98tRLTQ64utgB6ANaaTpmN8Y68AO/
+	 vPl4MS8eIaT9w+mmhY14UgKDgtzWYrRM8Md67ECRj00LF+xWRJzCb0WDN4BvMy/rfBBsa
+	 5mt7Vt61VBq80Iw41u6SHVJewvwl150ji22bFFtzD1FXkSnQPAla7nJeqO8DHkXvsqgDf
+	 5cMilFgbVj+C4mlmxEYvFPwnDmOP33NrLjAqUj4mHnj8rEA1apd+NM9ubjtA+Y1KVgYQZ
+	 eN5n6NrIGv0GY6VBalJsbIU+yDz78olJXtYcYmaIH90SVmOGsus/kFId/njML5lzONQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jCLIAZPa;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YpxNgLW2;
 	arc=none smtp.remote-ip=192.198.163.12
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E3B606A336
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 22 Dec 2026 12:01:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E3B606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B7B606A334
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 22 Dec 2026 13:02:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0B7B606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jCLIAZPa
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YpxNgLW2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797940863; x=1829476863;
+  t=1797944534; x=1829480534;
   h=date:from:to:cc:subject:message-id;
-  bh=DGHzY3acWJOyoCQwq7eFHETSRYZrKIs5W5sb9Q9PnGE=;
-  b=jCLIAZPadZ7F7WtESyKOoEu6o4Q6OOtr3EttIhSeZ8msukgEtAO7ESp2
-   oj6i92hqP0AxVtdSxR0Dg+eGXiQ6GdSEz6g9tbOCTXG7tvsukIxiGGqCW
-   ty1gv9+JzWLKOM5EuahQK9kkOQ9vkzAP9gGMClr+lxz1yvuOBRLYGFlH7
-   Rh/1LYeKrq7Bo5s0Ma3nPaJD+r2iIGqUXAu6oXCXCxP1b2vhORNEGf8zm
-   zeH0ZuwqEDuWIE1tGktw55a7iNjWPwJhQAu4wpwHv/dLrq7WSVXHzBPYo
-   uDjOXUb4uB32BpcTA10vbuxb+WbC7wsxSIIhD608lUh259VU8b2kHoYWL
-   g==;
-X-CSE-ConnectionGUID: 1jwXOg+lSUi1CChWaIXj6g==
-X-CSE-MsgGUID: FuJR1fwfSM2Qe7mXsFuxMA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6945879"
+  bh=+oslEgSSACp756US1UBivFMUWKwwbDcBWxNfChn/GWc=;
+  b=YpxNgLW2eUQYMIr7vx/VXGsbpHD5ZdA0NxZ/WA2nD2cwHB0LYmOcTZ+M
+   vFT211067JWE7n5KRtUfarqchBIAuX9oQz9ls6pgbfKgqBM0zaE8s7NVy
+   Zp7OwmmcSftUC+G3t2GsDXMmjInBJNzNtsLMQZ5RkFV8/jQjEIq8q0mAR
+   +CN5eTqlZfI8kTg8Wk+VMlQALZhfbgA01jHMoRj/9XHrCa5vTWUwrK+Cw
+   rmdJ/pkKO8CPnKwzLwmdBDB1d8FqsMmEnlMhYEZmV8cNUhEjx/8Ttkdao
+   MCDiHurRvJZrqC5QIWHEj1cJlgL0S2k9P5G+KsrL2AG67zchmq1JQqeSM
+   Q==;
+X-CSE-ConnectionGUID: DTXk0ZXETK6raLB71QshNQ==
+X-CSE-MsgGUID: PqW3wWVpSMWYH1A1sI8xfg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6950932"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6945879"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 04:01:02 -0800
-X-CSE-ConnectionGUID: 1F7vgWCXQUajtNA3Tb6fFw==
-X-CSE-MsgGUID: cHAEMVuDSASrWmKGnPGpQQ==
+   d="scan'208";a="6950932"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:02:13 -0800
+X-CSE-ConnectionGUID: jon4GC+6QiC09VgsYSjbxg==
+X-CSE-MsgGUID: 3nnL6Ub6RPiNaqi+G4oC9A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="20682611"
+   d="scan'208";a="16799566"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 22 Dec 2026 04:01:00 -0800
+  by orviesa009.jf.intel.com with ESMTP; 22 Dec 2026 05:02:05 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfyY5-000000000p1-3ukA;
-	Tue, 22 Dec 2026 12:00:57 +0000
-Date: Tue, 22 Dec 2026 13:00:38 +0100
+	id 1xfzVC-000000000ql-24vM;
+	Tue, 22 Dec 2026 13:02:02 +0000
+Date: Tue, 22 Dec 2026 14:01:59 +0100
 From: kernel test robot <lkp@intel.com>
-To: Greg Ungerer <gerg@uclinux.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
- uclinux-dev@uclinux.org
-Subject: [gerg-m68knommu:armnommu 3/3]
- arch/arm/mm/alignment.c:799:25: sparse: sparse: incorrect type in argument 1
- (different address spaces)
-Message-ID: <20261222125208.LLovKOhB-lkp@intel.com>
+To: David Daney <david.daney@cavium.com>
+Cc: oe-kbuild-all@lists.linux.dev, Ralf Baechle <ralf@linux-mips.org>,
+ Carlos Munoz <cmunoz@caviumnetworks.com>
+Subject: 
+ [himanshujha199640-next:dependabot/pip/Documentation/sphinx/docutils-0.23.1
+ 4012/6703] arch/mips/include/asm/smp.h:32:29: error:
+ 'CONFIG_MIPS_NR_CPU_NR_MAP' undeclared here (not in a function); did you mean
+ 'CONFIG_CPU_RMAP'?
+Message-ID: <20261222135624.rhH01QxF-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -82,66 +84,54 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/gerg/m68knommu.git armnommu
-head:   656cac8a17e47e4bb9bf74d10c9b45d5297f455a
-commit: 656cac8a17e47e4bb9bf74d10c9b45d5297f455a [3/3] ARM: versatile: support configuring versatile machine for no-MMU
-config: arm-randconfig-r2310-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222125208.LLovKOhB-lkp@intel.com/config)
-compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222125208.LLovKOhB-lkp@intel.com/reproduce)
+tree:   https://github.com/himanshujha199640/linux-next dependabot/pip/Documentation/sphinx/docutils-0.23.1
+head:   84e5773cd09bf48a2960f0e8372e9eb8e18a307a
+commit: e79824d71155642f90141178bb278e3e97c9334f [4012/6703] MIPS: Allow __cpu_number_map to be larger than NR_CPUS
+config: mips-bigsur_defconfig (https://download.01.org/0day-ci/archive/20261222/20261222135624.rhH01QxF-lkp@intel.com/config)
+compiler: mips64-linux-gcc (GCC) 7.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222135624.rhH01QxF-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261222125208.LLovKOhB-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261222135624.rhH01QxF-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
->> arch/arm/mm/alignment.c:799:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __user *ptr @@     got unsigned int [usertype] *ip @@
-   arch/arm/mm/alignment.c:799:25: sparse:     expected void const volatile [noderef] __user *ptr
-   arch/arm/mm/alignment.c:799:25: sparse:     got unsigned int [usertype] *ip
->> arch/arm/mm/alignment.c:814:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __user *ptr @@     got unsigned short [usertype] *ip @@
-   arch/arm/mm/alignment.c:814:25: sparse:     expected void const volatile [noderef] __user *ptr
-   arch/arm/mm/alignment.c:814:25: sparse:     got unsigned short [usertype] *ip
+All errors (new ones prefixed by >>):
 
-vim +799 arch/arm/mm/alignment.c
+   In file included from include/linux/smp.h:63:0,
+                    from arch/mips/include/asm/cpu-type.h:12,
+                    from arch/mips/include/asm/timex.h:19,
+                    from include/linux/timex.h:65,
+                    from include/linux/jiffies.h:9,
+                    from include/linux/ktime.h:25,
+                    from include/linux/timer.h:5,
+                    from include/linux/workqueue.h:8,
+                    from include/linux/rhashtable.h:26,
+                    from include/linux/ipc.h:6,
+                    from include/uapi/linux/sem.h:4,
+                    from include/linux/sem.h:8,
+                    from include/linux/compat.h:14,
+                    from arch/mips/kernel/asm-offsets.c:11:
+>> arch/mips/include/asm/smp.h:32:29: error: 'CONFIG_MIPS_NR_CPU_NR_MAP' undeclared here (not in a function); did you mean 'CONFIG_CPU_RMAP'?
+    extern int __cpu_number_map[CONFIG_MIPS_NR_CPU_NR_MAP];
+                                ^~~~~~~~~~~~~~~~~~~~~~~~~
+                                CONFIG_CPU_RMAP
+   make[2]: *** [./Kbuild:57: arch/mips/kernel/asm-offsets.s] Error 1
+   make[2]: Target 'missing-syscalls' not remade because of errors.
+   make[1]: *** [arch/mips/Makefile:422: archprepare] Error 2
+   make[1]: Target 'prepare' not remade because of errors.
+   make: *** [Makefile:145: sub-make] Error 2
+   make: Target 'prepare' not remade because of errors.
 
-c2860d43f5dfab5 George G. Davis   2009-06-04  792  
-1bb9fb0a147f9db Russell King      2019-09-06  793  static int alignment_get_arm(struct pt_regs *regs, u32 *ip, u32 *inst)
-67e15fa5b487adb Russell King      2019-08-31  794  {
-67e15fa5b487adb Russell King      2019-08-31  795  	u32 instr = 0;
-67e15fa5b487adb Russell King      2019-08-31  796  	int fault;
-67e15fa5b487adb Russell King      2019-08-31  797  
-67e15fa5b487adb Russell King      2019-08-31  798  	if (user_mode(regs))
-67e15fa5b487adb Russell King      2019-08-31 @799  		fault = get_user(instr, ip);
-67e15fa5b487adb Russell King      2019-08-31  800  	else
-25f12ae45fc1931 Christoph Hellwig 2020-06-17  801  		fault = get_kernel_nofault(instr, ip);
-67e15fa5b487adb Russell King      2019-08-31  802  
-67e15fa5b487adb Russell King      2019-08-31  803  	*inst = __mem_to_opcode_arm(instr);
-67e15fa5b487adb Russell King      2019-08-31  804  
-67e15fa5b487adb Russell King      2019-08-31  805  	return fault;
-67e15fa5b487adb Russell King      2019-08-31  806  }
-67e15fa5b487adb Russell King      2019-08-31  807  
-67e15fa5b487adb Russell King      2019-08-31  808  static int alignment_get_thumb(struct pt_regs *regs, u16 *ip, u16 *inst)
-67e15fa5b487adb Russell King      2019-08-31  809  {
-67e15fa5b487adb Russell King      2019-08-31  810  	u16 instr = 0;
-67e15fa5b487adb Russell King      2019-08-31  811  	int fault;
-67e15fa5b487adb Russell King      2019-08-31  812  
-67e15fa5b487adb Russell King      2019-08-31  813  	if (user_mode(regs))
-67e15fa5b487adb Russell King      2019-08-31 @814  		fault = get_user(instr, ip);
-67e15fa5b487adb Russell King      2019-08-31  815  	else
-25f12ae45fc1931 Christoph Hellwig 2020-06-17  816  		fault = get_kernel_nofault(instr, ip);
-67e15fa5b487adb Russell King      2019-08-31  817  
-67e15fa5b487adb Russell King      2019-08-31  818  	*inst = __mem_to_opcode_thumb16(instr);
-67e15fa5b487adb Russell King      2019-08-31  819  
-67e15fa5b487adb Russell King      2019-08-31  820  	return fault;
-67e15fa5b487adb Russell King      2019-08-31  821  }
-67e15fa5b487adb Russell King      2019-08-31  822  
 
-:::::: The code at line 799 was first introduced by commit
-:::::: 67e15fa5b487adb9b78a92789eeff2d6ec8f5cee ARM: mm: fix alignment handler faults under memory pressure
+vim +32 arch/mips/include/asm/smp.h
 
-:::::: TO: Russell King <rmk+kernel@armlinux.org.uk>
-:::::: CC: Russell King <rmk+kernel@armlinux.org.uk>
+    29	
+    30	/* Map from cpu id to sequential logical cpu number.  This will only
+    31	   not be idempotent when cpus failed to come on-line.	*/
+  > 32	extern int __cpu_number_map[CONFIG_MIPS_NR_CPU_NR_MAP];
+    33	#define cpu_number_map(cpu)  __cpu_number_map[cpu]
+    34	
 
 -- 
 0-DAY CI Kernel Test Service
