@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797939001;
-	b=NNnynY5hR0JIiwqjCi7VsfQNQQjI261yhGf9aBSlRsgYuN/7Lf3ACko04KRDlv6o1rri
-	 0Bh4IhBzk+886vnuVM0chTAVz761Naku143LlcsnaW281BHl/3nz9YgdapNWquuz29GwR
-	 b5CrN+TFY0CWM3YZADAEQav3wVpoARCgntHTL95CC+/ZY6r61BHvl/oJDPFJuP7f+JXLA
-	 HLiirxnj5PkX44KBT96TSzuj1FV1CMHx9RP9L0ASG+ou8zp0sM1ZN4MUdueD+x1+PKJBK
-	 RH3P3+6hfwrbBL0oxt3OrSaLBT/z0t2ZexQQFwn1BeUifc/UOKE1ohgi8hpEfSLLVyw==
+	t=1797940863;
+	b=qY3diuV2aoI/lUTzCx8qQZSax8jvTsWJADyeTHitPP+k4Royt1nSSTzKvXxSwF3i2Gcc
+	 KKSFCaX9f1SlN7gxIIO67zsAo1xHAewh5uDq1bankfa7jFzzkq3rEZ5qN4yzPn4fgjeWJ
+	 coDVEL8jFBzATzpm2D1gFSJ2GixFo4fxNPmBfU0iBjsQJe7PRNfecRuVByhbKD8wAT/nP
+	 ExOLBSGg/sRNLXz7ouB+BNDUmuQCDFbk8u+lHpxrTUZ5e45fW4D0dlB6WQaXHdcxATcfL
+	 9Knbgzp4ZgM/DF2FN+urB2usfYRqdeKVOapjctpjsCLeTVxyXgTMv1Vuve6uvoiELrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940863;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=1ofXn2orpSB90Nt4KjoiIcnkU7AJghqtV7jVWWAHSnE=;
-	b=ddjUbX75LSnPwrmstHA6bLdqJ8saRyRH8SY0vLrB6mBLq/6n1uvgyHzMfIgwBL9Inq0i
-	 gZmGkTFQIczn6raHrxlWqtEIkJImhdryRElm45YRYmuM64BUzd4+7mRh2wqvu3ug0KuV+
-	 j3waLl7wAX5F5/RRH1jkRihaDLlIy7JmxsQZLncgX6uds9jLd0n4DiN3e/FyAnBRIWhmO
-	 h1L7eR0bFrp0rWZYc83OSqZtSDkDBc52NGNFx7JPLl2PGx08TU+9BK39+3awXXSeNINZU
-	 pcRvOD3rCDLSutTrpsqgn0XGdlVP5SpvRXuSQSRsTgphiCqR8qlPfQGxBfBxeWMTpkw==
+	bh=DGHzY3acWJOyoCQwq7eFHETSRYZrKIs5W5sb9Q9PnGE=;
+	b=j9dAfmMMv+Nw9hKXiCjIRqbZrLyUHSqCDq1PGLDRhpPaC++NBZlpE0fTHfW0ckDtOpRy
+	 QskEltOwCYLkKpBCoCEW94Io6cX/USCWxAjU4CEIFi2VnqBLFVD3vnNHf6d3L5zS4zpnn
+	 s126uyju81PBaZIFiwVv6uJNWPJYc4e/rZC8t6CZn1jgKFcuo89IVsHdEyH6XUIj3x/bl
+	 L4FdDV5E/MW5KXgh28aI5Db3LGnHWArc6JILKh1L9Hz6Mp20Dc7fueuAkIzqOjgjRBjl8
+	 UYG0ZAsCUkbcjxfvRq/21sltydu3fOZF5iqXzwxlmsgeOH68/AHDInBQ0JlBaLkmiwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dYiHJgJf;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jCLIAZPa;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D806E606A338
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 22 Dec 2026 11:30:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D806E606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E3B606A336
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 22 Dec 2026 12:01:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E3B606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dYiHJgJf
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jCLIAZPa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797939001; x=1829475001;
+  t=1797940863; x=1829476863;
   h=date:from:to:cc:subject:message-id;
-  bh=1ofXn2orpSB90Nt4KjoiIcnkU7AJghqtV7jVWWAHSnE=;
-  b=dYiHJgJfzSyI11cvOd5eQD7v0lIHiQKe8wjz0W2/ircWfFfPx+bbKY80
-   CNvI79Ta/c7jVqQ58qFynB9VJgCUwIekBOeQ53YKCzYtCtvE6s7b92qSp
-   iTpUob3D90nj+AKsocXKo8PHFQ9N9O08zVLd/vV1Fon+tawELlnWadTGb
-   NTxCqTqo9gfcP3lm8/SnxS/E6jERstMHT25x935RLxkwc+S5xrRpjLwb3
-   vk+kkBgTOD/qEm/F7BzQ2qgjV0rmrr319P3XaEf/B/3OdvVfZyi9zhyJU
-   xeBkRh7hx3EfquUJGwTdlnFoOsooF9dKeQezvHfe3y0B4Y1V1S9EsE9Aq
-   w==;
-X-CSE-ConnectionGUID: DFf5TNk2TpiZ7dUCeGxpdw==
-X-CSE-MsgGUID: nD3pe2LnRZSXA/aijs7CLw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6644727"
+  bh=DGHzY3acWJOyoCQwq7eFHETSRYZrKIs5W5sb9Q9PnGE=;
+  b=jCLIAZPadZ7F7WtESyKOoEu6o4Q6OOtr3EttIhSeZ8msukgEtAO7ESp2
+   oj6i92hqP0AxVtdSxR0Dg+eGXiQ6GdSEz6g9tbOCTXG7tvsukIxiGGqCW
+   ty1gv9+JzWLKOM5EuahQK9kkOQ9vkzAP9gGMClr+lxz1yvuOBRLYGFlH7
+   Rh/1LYeKrq7Bo5s0Ma3nPaJD+r2iIGqUXAu6oXCXCxP1b2vhORNEGf8zm
+   zeH0ZuwqEDuWIE1tGktw55a7iNjWPwJhQAu4wpwHv/dLrq7WSVXHzBPYo
+   uDjOXUb4uB32BpcTA10vbuxb+WbC7wsxSIIhD608lUh259VU8b2kHoYWL
+   g==;
+X-CSE-ConnectionGUID: 1jwXOg+lSUi1CChWaIXj6g==
+X-CSE-MsgGUID: FuJR1fwfSM2Qe7mXsFuxMA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6945879"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6644727"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 03:30:01 -0800
-X-CSE-ConnectionGUID: HatF8DiKTBy9uh2+/YcsrQ==
-X-CSE-MsgGUID: 5f0sxIGXQiaEXM286mpeww==
+   d="scan'208";a="6945879"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 04:01:02 -0800
+X-CSE-ConnectionGUID: 1F7vgWCXQUajtNA3Tb6fFw==
+X-CSE-MsgGUID: cHAEMVuDSASrWmKGnPGpQQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="18737223"
+   d="scan'208";a="20682611"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa005.jf.intel.com with ESMTP; 22 Dec 2026 03:29:58 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 22 Dec 2026 04:01:00 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfy44-000000000oH-0ieh;
-	Tue, 22 Dec 2026 11:29:56 +0000
-Date: Tue, 22 Dec 2026 12:29:54 +0100
+	id 1xfyY5-000000000p1-3ukA;
+	Tue, 22 Dec 2026 12:00:57 +0000
+Date: Tue, 22 Dec 2026 13:00:38 +0100
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android15-6.6 1/1] kismet: WARNING: unmet
- direct dependencies detected for DRM_MIPI_DSI when selected by
- GKI_HIDDEN_DRM_CONFIGS
-Message-ID: <20261222122901.nwv2Gwnq-lkp@intel.com>
+To: Greg Ungerer <gerg@uclinux.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
+ uclinux-dev@uclinux.org
+Subject: [gerg-m68knommu:armnommu 3/3]
+ arch/arm/mm/alignment.c:799:25: sparse: sparse: incorrect type in argument 1
+ (different address spaces)
+Message-ID: <20261222125208.LLovKOhB-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,38 +82,66 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://android.googlesource.com/kernel/common android15-6.6
-head:   83e61af78a91f6739c14cd2eb99dffe1daeead00
-commit: f7fba40921f00bc7b43021aee0efa8c7cef35601 [1/1] ANDROID: init: GKI: enable hidden configs for DRM
-config: arm64-kismet-CONFIG_DRM_MIPI_DSI-CONFIG_GKI_HIDDEN_DRM_CONFIGS-0-0 (https://download.01.org/0day-ci/archive/20261222/20261222122901.nwv2Gwnq-lkp@intel.com/config)
-reproduce: (https://download.01.org/0day-ci/archive/20261222/20261222122901.nwv2Gwnq-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/gerg/m68knommu.git armnommu
+head:   656cac8a17e47e4bb9bf74d10c9b45d5297f455a
+commit: 656cac8a17e47e4bb9bf74d10c9b45d5297f455a [3/3] ARM: versatile: support configuring versatile machine for no-MMU
+config: arm-randconfig-r2310-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222125208.LLovKOhB-lkp@intel.com/config)
+compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222125208.LLovKOhB-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261222122901.nwv2Gwnq-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261222125208.LLovKOhB-lkp@intel.com/
 
-kismet warnings: (new ones prefixed by >>)
->> kismet: WARNING: unmet direct dependencies detected for DRM_MIPI_DSI when selected by GKI_HIDDEN_DRM_CONFIGS
-   WARNING: unmet direct dependencies detected for DRM_MIPI_DSI
-     Depends on [n]: HAS_IOMEM [=y] && DRM [=n]
-     Selected by [y]:
-     - GKI_HIDDEN_DRM_CONFIGS [=y]
-   
-   WARNING: unmet direct dependencies detected for PINCTRL_EXYNOS
-     Depends on [n]: PINCTRL [=y] && OF [=y] && GPIOLIB [=n] && (ARCH_EXYNOS [=y] || ARCH_S5PV210)
-     Selected by [y]:
-     - ARCH_EXYNOS [=y]
-   
-   WARNING: unmet direct dependencies detected for DRM_KMS_CMA_HELPER
-     Depends on [n]: HAS_IOMEM [=y] && DRM [=n]
-     Selected by [y]:
-     - GKI_HIDDEN_DRM_CONFIGS [=y]
-   
-   WARNING: unmet direct dependencies detected for DRM_GEM_CMA_HELPER
-     Depends on [n]: HAS_IOMEM [=y] && DRM [=n]
-     Selected by [y]:
-     - GKI_HIDDEN_DRM_CONFIGS [=y]
+sparse warnings: (new ones prefixed by >>)
+>> arch/arm/mm/alignment.c:799:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __user *ptr @@     got unsigned int [usertype] *ip @@
+   arch/arm/mm/alignment.c:799:25: sparse:     expected void const volatile [noderef] __user *ptr
+   arch/arm/mm/alignment.c:799:25: sparse:     got unsigned int [usertype] *ip
+>> arch/arm/mm/alignment.c:814:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const volatile [noderef] __user *ptr @@     got unsigned short [usertype] *ip @@
+   arch/arm/mm/alignment.c:814:25: sparse:     expected void const volatile [noderef] __user *ptr
+   arch/arm/mm/alignment.c:814:25: sparse:     got unsigned short [usertype] *ip
+
+vim +799 arch/arm/mm/alignment.c
+
+c2860d43f5dfab5 George G. Davis   2009-06-04  792  
+1bb9fb0a147f9db Russell King      2019-09-06  793  static int alignment_get_arm(struct pt_regs *regs, u32 *ip, u32 *inst)
+67e15fa5b487adb Russell King      2019-08-31  794  {
+67e15fa5b487adb Russell King      2019-08-31  795  	u32 instr = 0;
+67e15fa5b487adb Russell King      2019-08-31  796  	int fault;
+67e15fa5b487adb Russell King      2019-08-31  797  
+67e15fa5b487adb Russell King      2019-08-31  798  	if (user_mode(regs))
+67e15fa5b487adb Russell King      2019-08-31 @799  		fault = get_user(instr, ip);
+67e15fa5b487adb Russell King      2019-08-31  800  	else
+25f12ae45fc1931 Christoph Hellwig 2020-06-17  801  		fault = get_kernel_nofault(instr, ip);
+67e15fa5b487adb Russell King      2019-08-31  802  
+67e15fa5b487adb Russell King      2019-08-31  803  	*inst = __mem_to_opcode_arm(instr);
+67e15fa5b487adb Russell King      2019-08-31  804  
+67e15fa5b487adb Russell King      2019-08-31  805  	return fault;
+67e15fa5b487adb Russell King      2019-08-31  806  }
+67e15fa5b487adb Russell King      2019-08-31  807  
+67e15fa5b487adb Russell King      2019-08-31  808  static int alignment_get_thumb(struct pt_regs *regs, u16 *ip, u16 *inst)
+67e15fa5b487adb Russell King      2019-08-31  809  {
+67e15fa5b487adb Russell King      2019-08-31  810  	u16 instr = 0;
+67e15fa5b487adb Russell King      2019-08-31  811  	int fault;
+67e15fa5b487adb Russell King      2019-08-31  812  
+67e15fa5b487adb Russell King      2019-08-31  813  	if (user_mode(regs))
+67e15fa5b487adb Russell King      2019-08-31 @814  		fault = get_user(instr, ip);
+67e15fa5b487adb Russell King      2019-08-31  815  	else
+25f12ae45fc1931 Christoph Hellwig 2020-06-17  816  		fault = get_kernel_nofault(instr, ip);
+67e15fa5b487adb Russell King      2019-08-31  817  
+67e15fa5b487adb Russell King      2019-08-31  818  	*inst = __mem_to_opcode_thumb16(instr);
+67e15fa5b487adb Russell King      2019-08-31  819  
+67e15fa5b487adb Russell King      2019-08-31  820  	return fault;
+67e15fa5b487adb Russell King      2019-08-31  821  }
+67e15fa5b487adb Russell King      2019-08-31  822  
+
+:::::: The code at line 799 was first introduced by commit
+:::::: 67e15fa5b487adb9b78a92789eeff2d6ec8f5cee ARM: mm: fix alignment handler faults under memory pressure
+
+:::::: TO: Russell King <rmk+kernel@armlinux.org.uk>
+:::::: CC: Russell King <rmk+kernel@armlinux.org.uk>
 
 -- 
 0-DAY CI Kernel Test Service
