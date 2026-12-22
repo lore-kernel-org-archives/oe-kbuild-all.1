@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797958602;
-	b=l9r1pAUGA25nzuiT1ZwPBeAMLXyZ3dyPUrFoYklaS70WBQphWWSHu3BZAoqoytmWCdgt
-	 Oc2UNB3GXYAomLkbAdahnsE2L4m4zsqou4+1XAf35Xm6cXbPQDOm5+IGPr7tgMVXDyxGq
-	 5GPxXOBlkb9L2pIMALbK9q9eBK0U09NOi2li+e6VLkJkJ8X3h5j74xUeYD2XzfQk387i0
-	 jtxs8GHr14tZ3bW9inxQDZXRK7RVg2wvoaLvo/YFFgvSL/FC88ybAjSGAlQtTKnEapYJN
-	 reF5167Jk+gOwySOaxUDpDSf1D2bfGR/bSUrewilyft9dDalZFlm0KfjuhsxWz94jbA==
+	t=1797976520;
+	b=mog666gud8/T9J+y6scH3aEEDbeV/qiSHkDMq5ZZnphvLCo8PjiD+3g5Q7M0VuzJG1oC
+	 NaHezMielUVteWNb/ZNHUWvpm8DrwotEzQlwdObBjmVkwS/1TLrFJPATbTyUZZsAEUb5d
+	 qMhWEIjY+z2OEExFFzQPEGhpO6tEGQYIPMJeferOvGiIJh1PUo4weLBI7sWHgsAs7NRHw
+	 aH6Vr0prJquejJRu5wJjRAQyu0Dabbf27gDI5XNcGlvfsMYJWjUMswYH1xbBBdq9AjSWl
+	 25uWohxgYSxoxKxKo2Uo6fdwJ+vo4m7QybsvYJ64mpT4iV8RmSozhL/uMKSApJwH4Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797958602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976520;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=06p6dDvCEVo/SfbPDjUN/mzfQvZP7dauqLeC3UTpxLE=;
-	b=QeFRxEB1m7Prp++/G4J3AZFcu6gqqSN9CA8+EqXwRR+tJh8obFhMu4idAzD2oVr2OZ9W
-	 yFB6fnM0cFWjfY5WBj7qFvswZL38b37f+0UfNBnjz101o8QrLM7LHBxcjvEisHfV6c2W0
-	 oH4lk57XJWUbLDAztUoJJN2h0un5k/Kf7YzTELbhaSnWxGT7zJ77mpJ1qlLBm+EHmlHBz
-	 +bq+saw/VxFAM0t8hFHfaEU9QIrPBXu4BgroACtGKCOpLKE7bdT8Wd6TCAs6ysdCodxRz
-	 wDOIcVInNHu6IGAL9DUB+EYDrJB22K6A9/MhqBkwDqO/Sjq9PXX5i+VEVL3ZF6qfGPg==
+	bh=b8YMXljQwkeGkGfGghBY2hjFiVLWG1RmD1DglPRL6Rw=;
+	b=q+D2HW+v03hAFVD2B5raUwstOtRCHvEVDAFk8oMr5QetXJeM9LiT85nrZADsjguv6VaF
+	 jVokpS9Z/eRMfaWao8JoY7S6T7VVTf0RPLDWBHhD2WYtde82rQI3uStNq+p1fEErqkgQH
+	 3OZD/sGe0GC1lSg9IZDAyJa9u36pG1lmr/4R8tC6KFPOy3EpPzS6WS++U/NuPeWa/FWw8
+	 /DaBLDOMoJFJhf0Mc2RpVU4Q2WM2nqP6vV12HXV2uND0LvLGr6K2usG4xbbNgAtaONoiC
+	 dawMhuWWbizAGOtEgIUCxr+mdt9KjWzuc8+zyRrMbBPkst5WEGjpV73hrgbJC5zYLpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G87HKSZk;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GGXgm9f1;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4157A606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 22 Dec 2026 16:56:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4157A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 928B5606A6A5
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 22 Dec 2026 21:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 928B5606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G87HKSZk
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GGXgm9f1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797958602; x=1829494602;
+  t=1797976520; x=1829512520;
   h=date:from:to:cc:subject:message-id;
-  bh=06p6dDvCEVo/SfbPDjUN/mzfQvZP7dauqLeC3UTpxLE=;
-  b=G87HKSZkcB5LN9YY8dZly+xGtpfUOTO1ntWGcAf+P5otTbqhS1YwNYPr
-   hoZz3XI9GGtjXHhMqvfeL4FAclrax7+taGcLe6NDIjQfZPNg/ubefWxd+
-   0JFx4DHwfXCN9PGujWLQ09w65WWod19jXdQJ8rmZbzFavMb2R0piWG5aj
-   OZxLpbBLUkI0KDSUhqUNaj6ZNBLVunhhOlUsbaTP1v11LnqclKVSct3ub
-   HyqGV0KAoxGipGMhHl4YWDrtxmCT58o/ZaR7XYh7gW6Nec81XfQ7nsuoh
-   PLNbMOPrZYBtS9xe5iWKDGM7Ny4A6Ekk6+TlEuOp7TdaUY4JugtMtMjtr
-   Q==;
-X-CSE-ConnectionGUID: Dh712EyQTdeIeC7r0UPrtQ==
-X-CSE-MsgGUID: EW/tTEvfT+yJ2vpnlNcZJA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6953877"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6953877"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 08:56:39 -0800
-X-CSE-ConnectionGUID: 2w3Qt95GQVaUaKyVAr4UnA==
-X-CSE-MsgGUID: sDPqJTE/Rzy83xgZQGHkYQ==
+  bh=b8YMXljQwkeGkGfGghBY2hjFiVLWG1RmD1DglPRL6Rw=;
+  b=GGXgm9f1hkTeiV+M6kzx0eFdRFSpYxB3umPv6bUIAlKyoU/tbS78pGOc
+   e8EqAN+pB9U+8tBuepTgJwp+uAU6oIgp7C6UsWEriIKzPtJBvAF4XAMan
+   Q0qmLhIGNii69DBeS7WE9fVNm6GB9JMpR3gwqJXvmAC5LdFASjmoLN/S1
+   ZPMV+20t70r0UJgnLGhV7PhqhmWfCV4Yikg6eily5+0mJR8BhXffp7xz0
+   0PNsDkmfy4b74oEn8jIS7IS3Qzi7huacywTif0NfLcAUy7An8s32uLWwO
+   Yvh8emJYP8z1/pFZiRY65Y1a8GaMzQfzXLvWfef2LPnp2DUV+MHMCg8L1
+   A==;
+X-CSE-ConnectionGUID: 9Pyif8M+TGmiavq7Odxvzw==
+X-CSE-MsgGUID: Jjh/Pb/BRe2RyC1Cqbbleg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7092038"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7092038"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 13:55:19 -0800
+X-CSE-ConnectionGUID: OiL9LgTyTxGjVowJeUgLYw==
+X-CSE-MsgGUID: bwFvg9WfRj+DWPe3obnyJQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="19184388"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="18877616"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 22 Dec 2026 08:56:38 -0800
+  by orviesa005.jf.intel.com with ESMTP; 22 Dec 2026 13:55:18 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xg3AB-000000000xj-0dUb;
-	Tue, 22 Dec 2026 16:56:35 +0000
-Date: Tue, 22 Dec 2026 17:56:21 +0100
+	id 1xg7pD-0000000013L-21zg;
+	Tue, 22 Dec 2026 21:55:15 +0000
+Date: Tue, 22 Dec 2026 22:54:05 +0100
 From: kernel test robot <lkp@intel.com>
-To: Ingo Molnar <mingo@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Mark Brown <broonie@kernel.org>
-Subject: [himanshujha199640-next:pr/1 6445/6703]
- arch/s390/include/asm/spinlock.h:38:39: error: implicit declaration of
- function 'arch_spin_relax'; did you mean 'arch_spin_unlock'?
-Message-ID: <20261222175040.rANlpwvi-lkp@intel.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android15-6.6 1/1] kismet: WARNING: unmet
+ direct dependencies detected for NET_PTP_CLASSIFY when selected by
+ GKI_HIDDEN_NET_CONFIGS
+Message-ID: <20261222224441.lOwhdMaP-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,49 +81,28 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://github.com/himanshujha199640/linux-next pr/1
-head:   84e5773cd09bf48a2960f0e8372e9eb8e18a307a
-commit: 4ce477e33891481581b6c934c7304ae3fbddbe54 [6445/6703] Merge remote-tracking branch 'tip/auto-latest'
-config: s390-randconfig-2005-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222175040.rANlpwvi-lkp@intel.com/config)
-compiler: s390-linux-gcc (GCC) 7.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222175040.rANlpwvi-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android15-6.6
+head:   83e61af78a91f6739c14cd2eb99dffe1daeead00
+commit: 30f31797fe80307598bc2502bfe2eb19b9bf13fe [1/1] ANDROID: GKI: enable networking; add hidden network configs
+config: arm64-kismet-CONFIG_NET_PTP_CLASSIFY-CONFIG_GKI_HIDDEN_NET_CONFIGS-0-0 (https://download.01.org/0day-ci/archive/20261222/20261222224441.lOwhdMaP-lkp@intel.com/config)
+reproduce: (https://download.01.org/0day-ci/archive/20261222/20261222224441.lOwhdMaP-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261222175040.rANlpwvi-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261222224441.lOwhdMaP-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
-
-   In file included from include/linux/spinlock.h:87:0,
-                    from kernel/locking/spinlock.c:19:
-   kernel/locking/spinlock.c: In function '__raw_spin_lock':
->> arch/s390/include/asm/spinlock.h:38:39: error: implicit declaration of function 'arch_spin_relax'; did you mean 'arch_spin_unlock'? [-Werror=implicit-function-declaration]
-    #define arch_spin_relax               arch_spin_relax
-                                          ^
-   kernel/locking/spinlock.c:70:4: note: in expansion of macro 'arch_spin_relax'
-       arch_##op##_relax(&lock->raw_lock);  \
-       ^~~~~
-   kernel/locking/spinlock.c:124:1: note: in expansion of macro 'BUILD_LOCK_OPS'
-    BUILD_LOCK_OPS(spin, raw_spinlock);
-    ^~~~~~~~~~~~~~
-   cc1: some warnings being treated as errors
-
-
-vim +38 arch/s390/include/asm/spinlock.h
-
-    28	
-    29	/*
-    30	 * Simple spin lock operations.  There are two variants, one clears IRQ's
-    31	 * on the local processor, one does not.
-    32	 *
-    33	 * We make no fairness assumptions. They have a cost.
-    34	 *
-    35	 * (the type definitions are in asm/spinlock_types.h)
-    36	 */
-    37	
-  > 38	#define arch_spin_relax               arch_spin_relax
-    39	
+kismet warnings: (new ones prefixed by >>)
+>> kismet: WARNING: unmet direct dependencies detected for NET_PTP_CLASSIFY when selected by GKI_HIDDEN_NET_CONFIGS
+   WARNING: unmet direct dependencies detected for NET_PTP_CLASSIFY
+     Depends on [n]: NET [=n]
+     Selected by [y]:
+     - GKI_HIDDEN_NET_CONFIGS [=y]
+   
+   WARNING: unmet direct dependencies detected for PAGE_POOL
+     Depends on [n]: NET [=n]
+     Selected by [y]:
+     - GKI_HIDDEN_NET_CONFIGS [=y]
 
 -- 
 0-DAY CI Kernel Test Service
