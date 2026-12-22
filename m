@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797885966;
-	b=M8W/icNDNOrh0T3nntBYKT6pCzzRtxdhvr1kL+vn8c+0A80pFtxpzDsYaLNTmTHZDTHv
-	 YH4YjAFimk9rMZgdgznUQYx2W8IjkPx1YkTIuW7VziFL8YuoyKmpbNOVm6HY+KLLkdFqb
-	 wne0Gv8obqn3hDjynCpbGubpX9DLv/vM4pP2FO9zLUFot6zK+JsyHlwzMBNAP8ROgsd9A
-	 SHn4BL6dW6vn3H2FJZlpTnM/emiNm5vAULYhTlyjMW63acCS6vJD437PBd7yMMNhgJwLA
-	 1hGG3eH06m+h1iBPMQhvHn9RmBwW0sqdlqmhFmtedQLWSRdEMwYT5JSqDcJZRtDgjAg==
+	t=1797902461;
+	b=hbdTXGlqLxjGHgEtPsawSrAvoXLk/fZ+A38uh0FtqsJ27EowNpSOTpLMAkFTfCoWba7K
+	 y503S8wbbhDSIMm6iMxG6/qR/dxiS9tz0GJIpDLGBJ3Njxka5RnxFPRRh8tG1EoSLP4wT
+	 GU1NBy2SIvhlqYRrjwON3V1/PM5V86jEZgyIIZBjdQQXELURKm+xbmO0R3RMBtzzmio+q
+	 RtxGOAh188l47YjCutS+/uDj5c8g/0cxi25h2hlVD841GlUwhbrtLjM9QFE7Fe/gL/SSU
+	 YWBk3D5XOnxQOg+iX8U1RAHzWgRk+AZ4s4D1itWSuiVT3ValQSDUVJBAhigtL23ejcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797885966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797902461;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=3rJ/vDIxL+3aVAuffDczarsAcnSKETuvYhIdAhB6iXo=;
-	b=TK2xhQ6tUMT3pMvWCuKItI6Biftfh6pTWTJEVwTq00Lm34mRky1qa1nMdBQFM75clSSw
-	 IG7PrmTMiIhUQn0kZMO70x3EYt5/TbqoKLYDJ8a3LUKnQQ5efdt3SrLRmE5+gRxOTCmsZ
-	 nFtsPFPzoofbhs3tncsmmLC1pqvFX0FALpvBBhQsnM2r8OryydodmMAsfXy/EMc/M+aes
-	 BLpM5+ksf6VKV+x2QswAeZGn4eoWEwH+SOVt32XjlZHtJFkbx1lTOLTq4rsc64VauzRR1
-	 riNpQWEgpM7LXU2o52nT2ib48X1MP+yFeDpCHV86Eprz2l8uYGIJ1Mv7qUsPBTAMGoA==
+	bh=y4NxwmrFSdLTxNj8RWW7YTyXCb9S8ZEgYqWl5ilzXxY=;
+	b=drMaYZ186qtqd7Sq3feBK6EM5FdrE+rzk1x9qZ138Te9YmcCsQOowCr6C/OyYogQxhQl
+	 aGbLWYmngXuW7uahZNOTdteHC4b+2rDzJgVMOHS6r/+sHIEQyKURrNMqtDZ69I7g7PLjI
+	 99edAsOZ5rrx7RVtCg5G+bGzvuW0sKO+dImG5YB53fUlqLm04CyCfVtNjfrLOYnf3gIzc
+	 YVh1JFW8LMZIcFfMWmee+tIZ56wP6McpIHvg2qlfQJpdsDPPAhoyhwCT2yKspvrEdOgvp
+	 Ddfm1O1Hg/J56fzXM0Kq7YToxbFgCMMS1AWeD5zdAR3edbE0SZMnbFfx8PGL009K7eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nRkkos1A;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bKWCw3Pu;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D799B606A330
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 21 Dec 2026 20:46:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D799B606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE198606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 22 Dec 2026 01:20:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE198606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nRkkos1A
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bKWCw3Pu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797885967; x=1829421967;
+  t=1797902460; x=1829438460;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=3rJ/vDIxL+3aVAuffDczarsAcnSKETuvYhIdAhB6iXo=;
-  b=nRkkos1ALRFl2vIhgfL8D4/fbxwryAWnMf2G+YUtuc7TYgAzFkaaiZdl
-   R0aXoXj9jbemzpjfCc7P+iyxph16kbN0W0E8uwcsE2GHOGPlUoQ7wPGnP
-   8XdPo3oJPMDr0+Wff7f2rwZ8Q9FLapntYOmVVrrCaFmgc2+H3QXdNBa+/
-   aITwkQ4a2DB/UcYeHWi9SI4M7PWDGS9Sg7h3H+jv227ZidXpbz2T8IZYT
-   h5yXNyOB4UFqWra+dLI0L+d0XuCNVZ5W4LgDx+H9xltlwxCFExJGsDFqe
-   ViUPyzUt+7Jp8lL29+2i9EURylcH1Jj05T2TCnyDMFXfSwY0E1Yaol9tP
-   Q==;
-X-CSE-ConnectionGUID: GmUKjf3sR8SeU8cnNmGx/w==
-X-CSE-MsgGUID: a+/QMOqCQqi1k9RxwX9isA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6846806"
+  bh=y4NxwmrFSdLTxNj8RWW7YTyXCb9S8ZEgYqWl5ilzXxY=;
+  b=bKWCw3PulBvk5AzhHsB6wt0y/Dl2NMXc8VethKNOaLTKOBbao/0e78i3
+   6rzdvRxlmMLfVJESPSKfBrD4WCywhCoW72lyUOzhucYw+jV/6LnCUuqIQ
+   Zllgd0ArNgdelzsAdiYiWZRzNecRYLB1TmqK5PeU8BLS1tcn1fw3dkjzZ
+   FDq51YHSSV/JJTSmIi30Ht351q0/0RO/5AsNSM2DFFoFlksHW+RI/6PlW
+   uRA1ZGCtpkn+y85riywCQKku7Y53i66M23vUR0S2ijJVzu0y/b0FhcASD
+   I6YXVBV2HsYiON4pqikuOc9OQN2vXKmkOoEoJ0BLXriJlF7sXyT1Xn+yS
+   w==;
+X-CSE-ConnectionGUID: OwF8IES8SWqeqOAAUqd1Ng==
+X-CSE-MsgGUID: l2kzpoXCQN6MnUwxuskjLA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6935431"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6846806"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 12:46:06 -0800
-X-CSE-ConnectionGUID: afyBER+5RFSctHdklUMDJA==
-X-CSE-MsgGUID: XF+FjwIdQRuVB8cQ1ry2ww==
+   d="scan'208";a="6935431"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 17:20:59 -0800
+X-CSE-ConnectionGUID: fs0NyZ79Qrq5JSoAGwLXPg==
+X-CSE-MsgGUID: 2dcWRFAYRHyCLsLv+2sWZg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19079921"
-Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
-  by orviesa001.jf.intel.com with ESMTP; 21 Dec 2026 12:46:04 -0800
-Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
+   d="scan'208";a="10466412"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa010.jf.intel.com with ESMTP; 21 Dec 2026 17:20:58 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xfkGe-000000002pL-2L2R;
-	Mon, 21 Dec 2026 20:46:00 +0000
-Date: Tue, 22 Dec 2026 04:45:11 +0800
+	id 1xfoYh-000000000bd-0VpG;
+	Tue, 22 Dec 2026 01:20:55 +0000
+Date: Tue, 22 Dec 2026 02:20:48 +0100
 From: kernel test robot <lkp@intel.com>
-To: Jan Engelhardt <jengelh@inai.de>, sparclinux@vger.kernel.org
+To: Victor Chernyakin <chernyakin.victor.j@outlook.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Waiman Long <longman@redhat.com>
 Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
-	glaubitz@physik.fu-berlin.de, stian@itx.no, davem@davemloft.net,
-	unixpro1970@gmail.com, andreas@gaisler.com
-Subject: Re: [PATCH v4] sparc: populate sysfs cache topology information on
- sun4v
-Message-ID: <20261222044143.Xf13tVqp-lkp@intel.com>
-References: <20261221153658.13967-1-jengelh@inai.de>
+	Victor Chernyakin <chernyakin.victor.j@outlook.com>
+Subject: Re: [PATCH] locking/mutex: remove unused 'pos' parameter in
+ __mutex_add_waiter
+Message-ID: <20261222021623.TFb33AlB-lkp@intel.com>
+References: <SN1PR12MB2528A7B7804A845EE763183CA5592@SN1PR12MB2528.namprd12.prod.outlook.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -86,35 +88,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221153658.13967-1-jengelh@inai.de>
+In-Reply-To: <SN1PR12MB2528A7B7804A845EE763183CA5592@SN1PR12MB2528.namprd12.prod.outlook.com>
 
-Hi Jan,
+Hi Victor,
 
-kernel test robot noticed the following build warnings:
+kernel test robot noticed the following build errors:
 
-[auto build test WARNING on v7.4]
-[also build test WARNING on linus/master next-20261221]
+[auto build test ERROR on tip/locking/core]
+[also build test ERROR on tip/master arm-perf/for-next/perf linus/master v7.4 next-20261221]
+[cannot apply to tip/auto-latest]
 [If your patch is applied to the wrong git tree, kindly drop us a note.
 And when submitting patch, we suggest to use '--base' as documented in
 https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jan-Engelhardt/sparc-populate-sysfs-cache-topology-information-on-sun4v/20261221-163548
-base:   v7.4
-patch link:    https://lore.kernel.org/r/20261221153658.13967-1-jengelh%40inai.de
-patch subject: [PATCH v4] sparc: populate sysfs cache topology information on sun4v
-config: sparc-allnoconfig (https://download.01.org/0day-ci/archive/20261222/20261222044143.Xf13tVqp-lkp@intel.com/config)
-compiler: sparc-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222044143.Xf13tVqp-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Victor-Chernyakin/locking-mutex-remove-unused-pos-parameter-in-__mutex_add_waiter/20261221-122518
+base:   tip/locking/core
+patch link:    https://lore.kernel.org/r/SN1PR12MB2528A7B7804A845EE763183CA5592%40SN1PR12MB2528.namprd12.prod.outlook.com
+patch subject: [PATCH] locking/mutex: remove unused 'pos' parameter in __mutex_add_waiter
+config: m68k-m5475evb_defconfig (https://download.01.org/0day-ci/archive/20261222/20261222021623.TFb33AlB-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222021623.TFb33AlB-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261222044143.Xf13tVqp-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261222021623.TFb33AlB-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
->> Warning: arch/sparc/kernel/prom_common.c:118 This comment starts with '/**', but isn't a kernel-doc comment. Refer to Documentation/doc-guide/kernel-doc.rst
-    * Called from from drivers/base/cacheinfo.c meant to set
+   In file included from kernel/locking/mutex.c:307:
+   kernel/locking/ww_mutex.h: In function '__ww_waiter_add':
+>> kernel/locking/ww_mutex.h:83:9: error: too many arguments to function '__mutex_add_waiter'; expected 2, have 3
+      83 |         __mutex_add_waiter(lock, waiter, pos);
+         |         ^~~~~~~~~~~~~~~~~~               ~~~
+   kernel/locking/mutex.c:205:1: note: declared here
+     205 | __mutex_add_waiter(struct mutex *lock, struct mutex_waiter *waiter)
+         | ^~~~~~~~~~~~~~~~~~
+
+
+vim +/__mutex_add_waiter +83 kernel/locking/ww_mutex.h
+
+23d599eb237740 Peter Zijlstra          2021-08-15  78  
+843dac28f90ef8 Peter Zijlstra          2021-08-15  79  static inline void
+843dac28f90ef8 Peter Zijlstra          2021-08-15  80  __ww_waiter_add(struct mutex *lock, struct mutex_waiter *waiter, struct mutex_waiter *pos)
+5c4326231cde36 Peter Zijlstra          2026-01-20  81  	__must_hold(&lock->wait_lock)
+843dac28f90ef8 Peter Zijlstra          2021-08-15  82  {
+25500ba7e77ce9 Matthew Wilcox (Oracle  2026-03-05 @83) 	__mutex_add_waiter(lock, waiter, pos);
+843dac28f90ef8 Peter Zijlstra          2021-08-15  84  }
+843dac28f90ef8 Peter Zijlstra          2021-08-15  85  
 
 -- 
 0-DAY CI Kernel Test Service
