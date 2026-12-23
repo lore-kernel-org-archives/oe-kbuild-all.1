@@ -1,80 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798032212;
-	b=ToNn7z/3ew0ZmnbFzrKg6lN2j/f4QdC7kt6Dhwr+I5x3Frvo1b9xeG5/dvMiCpY0ZXo5
-	 M0PE+UtVT6G4VskWE10q3yLzhfDt+j6eq6tgJawvJUE4eICC6NaT9Oi/iIrOh3kDRPSyT
-	 Hsg9YX0rrZplPz3OE2hw0F5jYi+ApcPZbxKhMBjwYTUhIVTwvlEwykG7kO8kJkE0qP6ku
-	 7faO5Gerrup7SsnF5dCSoI5wU4Iv2ZfpZ18qAyI00q5J7AU+W0G79kfED0oBZDcsoni9p
-	 YQ2WIhqGw6lbsf8Ggt/tpeTaDOSWlBMO6+n3tiMSazNUkHyMvaWHx+1DfKLs9SMF25w==
+	t=1798034011;
+	b=CCDFx+1su9Uw0+xNqnbKMzXdnVMpInKrrBC9NAqSok59ehD15GFnxROXios9n3lTUiMe
+	 LnWXkRM+BxErz+FWmUAfb7ut4I67V5q8Ty8ZYPWvfRETQ+A+38fTshCNw2nHRMe+x9yQq
+	 K4wKADiA9RezSpzkRtY7sSFi1Bsj8FPVKYlACrtvEFaXm8NoXL23Vq2R2K30u/rEEJyux
+	 qS5NQPpGyQ5bVjA1IPrzkS5fWnz/cKZ/aJAnUTSUV+9OLQU02y+3o2qUVtcYRtxDN3Uyy
+	 haLwkAsEHdyPayojGZwehM0k1JF08zW7X7JKrx111oihrI76GB6sjovbnLKf4eytlQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034011;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=XEE8L5z7Vmu54uJlvdyrToc8VAPrXemoF8Pa6xbQPr4=;
-	b=Jhuy4S7Is5nKhCFCCGF6d8zT456YUffRbiZPmKTn8MpMe0jwXFWXefQLet5FKdPtw6AP
-	 eRG3WkA4z4Dg6M5Uh3SWTJ+Bw4qoBZohDBHBIUtvKe/8KchE8zsf9r50VZj2MkSPcCtPZ
-	 h+kJ1BlgKEpa921spq5WJfVFdHOJUXtskVfUgd3DvQin53bnf/BXxGDVxuT8KoEzKOCLh
-	 /Ozdxav1QwmrkNITG5RpMggJduPao+OSkz5qywOK48zjsP112LFd7X/n0zUDJ6LQsWP7F
-	 C9FP/t7L+VI563AkGdyytlU7t1mjQ/RgjzI/lojDWA18KSri88PXz1Po7AsxgWTNKDg==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=L9bsd0/8dLeNJtTXhYf6IKBtCLssxWb6TsdW3+IIjhw=;
+	b=HiPl94haHnKjiQOjdLIicql/Lk9mIhoyXOKeDk416+i1LlXb0ucOuY57+DcCeP+V7dLf
+	 Bdr11AM2+byCudzMBTpd85Vcj9VSBs2OiMz6ZjqFWRTtY67ylSSdEx/fybdyUaLJfS7qO
+	 3Ql0jIbTLhzAn9ZP0fOcCXNbiYm+gPq2tS8VpsbXPmyzBtUeMikYjK+6JrJMN/v/DoEVs
+	 /srQeOcHKnCXYc4z313pfwtCzd7rI7TnQjlT/bIlqWJ53x/5o2PgZpXlW/5Co0ckTzb/R
+	 RlJBTKWNaMSIWh98dIWmq7UrMYM0oIlk1CzZxynhYziTjhp3FNdMpsaxWTZjCQyOXqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NGuiXP1R;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hn12VutX;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07ADD606A33C;
-	Wed, 23 Dec 2026 13:23:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07ADD606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4425606A333
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 23 Dec 2026 13:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4425606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NGuiXP1R
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hn12VutX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798032212; x=1829568212;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=XEE8L5z7Vmu54uJlvdyrToc8VAPrXemoF8Pa6xbQPr4=;
-  b=NGuiXP1RsJ+VsAvzXO8BFxtFge6tSHA/TrtF2b6Xz8pvTccvGa2Vol0r
-   DYSL2XjKPJER8C1PFQ+2+AlfnZLNjWccWIj/GvSzhXUC5OQlGGGfks0EP
-   4enqd3c8kVYqdMdC1F0dpbUUaQNw4DZtQxzaGLAVnkHXMjxrGc4glTiWd
-   OlAvIhy7lyG/3LOLm+foSgPuiFCYXT2s1P0wB3jsfnHYY8lrvrX1JiC8s
-   Hd9uF3Pl3etltrb/lqbVOgoZUezre/ureICdiSN23gewkjkSFYv4KHExD
-   vy8u19R2k2sIxRgI5CgFYtob867aOfVG1JdX1GziyQO/hzbH7vHmftDnA
-   Q==;
-X-CSE-ConnectionGUID: NQSLRVDATc+9xAp8ohNN7Q==
-X-CSE-MsgGUID: 8XPJr5ATQfi/JrYcD/ZNAg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7121056"
+  t=1798034011; x=1829570011;
+  h=date:from:to:cc:subject:message-id;
+  bh=L9bsd0/8dLeNJtTXhYf6IKBtCLssxWb6TsdW3+IIjhw=;
+  b=hn12VutXIRn/eEJD6Ckl5oTeCxpYRT7joqYii6tcr+5bFVZplTXmx0hC
+   oEKNFwPxnnbuOW0tmPeeDNw7Jk4fZs5HObK2OmCLvsiDX4RACxgqJPdQa
+   +tpOS9xYcFLVAfxu9yxXunkJcOz32rld5vzXpFs+epIMwrrJJczvFUvwM
+   KxzNRgvoOg6/8zDUVRcXThmlqdkUe4ZU782mpVQqdbPwmTRkrM9+E+W8c
+   Ec7vZq8K4PCzE1O3cE1UO4ed4GGn2WySttqqto6DnK73qrzE6aOR20SwL
+   RPuGmnIqQi0nDOC20xwMG3ZobNiMlpYiPf2YT9Q4fI2Ice2/yoYTe2tPB
+   g==;
+X-CSE-ConnectionGUID: Lc+qPNnhR822jAzwt3Vmvg==
+X-CSE-MsgGUID: vHo3tobASsKHGq8VPXCJrQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7152643"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7121056"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 05:23:30 -0800
-X-CSE-ConnectionGUID: F/wsufqKQOmIZ0QfHTIm9w==
-X-CSE-MsgGUID: YNIJIiCvTcOYQghS0WjfhA==
+   d="scan'208";a="7152643"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 05:53:31 -0800
+X-CSE-ConnectionGUID: YIS2lNKHQ3GbGMZK2Qqhbw==
+X-CSE-MsgGUID: 5qgYYPrSSm+ZcjVza+FZEA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19620860"
+   d="scan'208";a="19601126"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa007.fm.intel.com with ESMTP; 23 Dec 2026 05:23:28 -0800
+  by fmviesa009.fm.intel.com with ESMTP; 23 Dec 2026 05:53:29 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgMJS-000000001Jt-38iX;
-	Wed, 23 Dec 2026 13:23:26 +0000
-Date: Wed, 23 Dec 2026 14:22:41 +0100
+	id 1xgMmV-000000001KJ-0MZU;
+	Wed, 23 Dec 2026 13:53:27 +0000
+Date: Wed, 23 Dec 2026 14:53:26 +0100
 From: kernel test robot <lkp@intel.com>
-To: Mike Snitzer <snitzer@kernel.org>, Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-nfs@vger.kernel.org
-Subject: Re: [PATCH] NFS: Commit O_DIRECT writes to the DS when the layout
- came late
-Message-ID: <20261223141737.D1d2KWph-lkp@intel.com>
-References: <20261223025404.99246-1-snitzer@kernel.org>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android15-6.6 1/1] kismet: WARNING: unmet
+ direct dependencies detected for ASYNC_TX_ENABLE_CHANNEL_SWITCH when selected
+ by GKI_HIDDEN_DMA_CONFIGS
+Message-ID: <20261223145016.hgxgsqU1-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -83,98 +80,24 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223025404.99246-1-snitzer@kernel.org>
 
-Hi Mike,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on 089be476fb959ce5a348be492fbb8b707e976f7e]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Mike-Snitzer/NFS-Commit-O_DIRECT-writes-to-the-DS-when-the-layout-came-late/20261222-215403
-base:   089be476fb959ce5a348be492fbb8b707e976f7e
-patch link:    https://lore.kernel.org/r/20261223025404.99246-1-snitzer%40kernel.org
-patch subject: [PATCH] NFS: Commit O_DIRECT writes to the DS when the layout came late
-config: hexagon-defconfig (https://download.01.org/0day-ci/archive/20261223/20261223141737.D1d2KWph-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223141737.D1d2KWph-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android15-6.6
+head:   24ed9ed6cd5a870ca1d9053c5df39830c31aa767
+commit: 194fc9ea8a50fa11e9b03bf04449614fc79be59a [1/1] ANDROID: GKI: enable hidden configs for DMA
+config: arm64-kismet-CONFIG_ASYNC_TX_ENABLE_CHANNEL_SWITCH-CONFIG_GKI_HIDDEN_DMA_CONFIGS-0-0 (https://download.01.org/0day-ci/archive/20261223/20261223145016.hgxgsqU1-lkp@intel.com/config)
+reproduce: (https://download.01.org/0day-ci/archive/20261223/20261223145016.hgxgsqU1-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261223141737.D1d2KWph-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261223145016.hgxgsqU1-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
-
->> fs/nfs/direct.c:790:35: error: no member named 'ops' in 'struct pnfs_ds_commit_info'
-     790 |         if (hdr->lseg && !dreq->ds_cinfo.ops)
-         |                           ~~~~~~~~~~~~~~ ^
-   1 error generated.
-
-
-vim +790 fs/nfs/direct.c
-
-   765	
-   766	static void nfs_direct_write_completion(struct nfs_pgio_header *hdr)
-   767	{
-   768		struct nfs_direct_req *dreq = hdr->dreq;
-   769		struct nfs_commit_info cinfo;
-   770		struct inode *inode = dreq->inode;
-   771		int flags = NFS_ODIRECT_DONE;
-   772	
-   773		trace_nfs_direct_write_completion(dreq);
-   774	
-   775		nfs_init_cinfo_from_dreq(&cinfo, dreq);
-   776	
-   777		spin_lock(&dreq->lock);
-   778		if (test_bit(NFS_IOHDR_REDO, &hdr->flags)) {
-   779			spin_unlock(&dreq->lock);
-   780			goto out_put;
-   781		}
-   782	
-   783		nfs_direct_count_bytes(dreq, hdr);
-   784		if (test_bit(NFS_IOHDR_UNSTABLE_WRITES, &hdr->flags) &&
-   785		    !test_bit(NFS_IOHDR_ERROR, &hdr->flags)) {
-   786			if (!dreq->flags)
-   787				dreq->flags = NFS_ODIRECT_DO_COMMIT;
-   788			flags = dreq->flags;
-   789		}
- > 790		if (hdr->lseg && !dreq->ds_cinfo.ops)
-   791			pnfs_init_ds_commit_info_ops(&dreq->ds_cinfo, inode);
-   792		spin_unlock(&dreq->lock);
-   793	
-   794		spin_lock(&inode->i_lock);
-   795		nfs_direct_file_adjust_size_locked(inode, dreq->io_start, dreq->count);
-   796		nfs_update_delegated_mtime_locked(dreq->inode);
-   797		spin_unlock(&inode->i_lock);
-   798	
-   799		while (!list_empty(&hdr->pages)) {
-   800			struct nfs_page *req;
-   801	
-   802			req = nfs_list_entry(hdr->pages.next);
-   803			nfs_list_remove_request(req);
-   804			if (flags == NFS_ODIRECT_DO_COMMIT) {
-   805				kref_get(&req->wb_kref);
-   806				memcpy(&req->wb_verf, &hdr->verf.verifier,
-   807				       sizeof(req->wb_verf));
-   808				nfs_mark_request_commit(req, hdr->lseg, &cinfo,
-   809					hdr->ds_commit_idx);
-   810			} else if (flags == NFS_ODIRECT_RESCHED_WRITES) {
-   811				kref_get(&req->wb_kref);
-   812				nfs_mark_request_commit(req, NULL, &cinfo, 0);
-   813			}
-   814			nfs_unlock_and_release_request(req);
-   815		}
-   816	
-   817	out_put:
-   818		if (put_dreq(dreq))
-   819			nfs_direct_write_complete(dreq);
-   820		hdr->release(hdr);
-   821	}
-   822	
+kismet warnings: (new ones prefixed by >>)
+>> kismet: WARNING: unmet direct dependencies detected for ASYNC_TX_ENABLE_CHANNEL_SWITCH when selected by GKI_HIDDEN_DMA_CONFIGS
+   WARNING: unmet direct dependencies detected for ASYNC_TX_ENABLE_CHANNEL_SWITCH
+     Depends on [n]: DMADEVICES [=n]
+     Selected by [y]:
+     - GKI_HIDDEN_DMA_CONFIGS [=y]
 
 -- 
 0-DAY CI Kernel Test Service
