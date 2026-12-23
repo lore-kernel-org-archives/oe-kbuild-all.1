@@ -1,100 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797996881;
-	b=Hu/gpGG67QNdVbzm3tRQDNr72t4WmF8gh4GWPGwM1y8u6osj+36GPg0Zuu/jJwdS32S/
-	 I0dHujhiOr0Ev4R8d1Uk+IE+7Yzyr3rDLryaGK+GzqqHGGGHOxtgu92Sqka3EV+5GQNAF
-	 OBwaVsVn71EwwtrJdOjVz44QssPbhp9X71RAPvtYyrY69JVv65tgdIuThMBFGSBgoPe3z
-	 5DUtddBpY0MIm/PKN4iavk8qa4kVqlVWTs4U0jxeYh4+KhHWZbSWJy/WJx7josTkjUMnF
-	 C1zsx+oJTS976j4AA/MB4AsZyx1Xk+JEfLyW7HK9pFr/Xj2X2d9qae9aFgWexjI1eLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996881;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=5Ml61SaoE4R75gi8+4e7PCMLHuRLR3om4m8TOB4rnLU=;
-	b=V3c83TPU8vYGXXpAWsS7/a3IjRHKif4b9QPscv6RK6tbLyGk0daFxpUh6i6Lt8+ISVuK
-	 8QmWHq9FGC18RcxMXfu0a+BXDROvoFIcoWIGzuEkERHZvUra9TplxEzIfa0ZypJoI7Zde
-	 jBpFBq1TFRyZnvMaG64tfc64WH6GvLupebQVs445JT4YAmETuqtENMq4e233EBPPoQjFn
-	 /gfpYupmXahYwPl4Mhxc4c+iSWEo6hINedVf4Z7dKsuMpZoD/1ZZ7VPbeRPKs8l/v+xgE
-	 y9dNsRYZs2/Syx2uf75CoIOS5G1NfZIdBjicaQDiTKL3wkP7YLuvxhd0zL14uEBrKdA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e01YDW1X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798001842;
+	b=eCRdW9aeJEqvV8sp1IecKDVZS8iKQnLMJ4r94zwS/ZqwgQdRz0UXSIQsven0OjBf/1Am
+	 X9qaBZIqoTS+vfHITtPlC9/Y6JQytmZ4/4q24Y0UCDp8E4jE4f+zOXETsgl/5vdptqGbZ
+	 zkh9Ey0RRVIEbqFkfhwrMXohQD/oI4xWB1hgEiStrXuRKwxXKYTzZUUFy1Jm3CWD9RUMJ
+	 tLzfPius9YBpOTxUcb76tYnIKABZgurU8nLy8WrS/h9GkdRESINAZDzsp6YZGtIM9+OFJ
+	 DGrW3vonTVFzAqokdnLRLZ38erFzoXFJpgd6ri8aBWyHdycGb7rUOiTBDLZ5FP1pSOw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001842;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+22e8rMOOR0K5b9gsWsF0gADHm81mua8Ga5/UlQ8YN8=;
+	b=Gxz3ccUZPfyCIB00pgSBeWZgwErOzAVFpaeutL9aM9zsERkOE0KmyDf4ZDbu3sSZvqyL
+	 nRH01Z2dsGws5xiTcJkClt3p9HV623tQwBZj03aw2F4G7VtISDht6aCy3UuZA/Njxig1f
+	 GqAS8KnriBs2tQJAs1UdQx7B4kiyBoF56420RHEIQCjHFYsrTLw/DZPwZt0o8kvhSOkkc
+	 E2c9aaQzauTBQC0YVQAjT8xTMdwhqThVHhTi2gpxpvROQrBgZbkL67V3FeO9SzTPwLiNr
+	 tjxAefXxsSC9tZH+iUPa8MSvgFd6HiUY/JEZVHIt+LoPBwy/UyparnKMxQ4ruZbm3iA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SudVSqAY;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C76606A682
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 23 Dec 2026 03:34:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C76606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 448C5606A33F;
+	Wed, 23 Dec 2026 04:57:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 448C5606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e01YDW1X
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so1241405a12.3
-        for <oe-kbuild-all@lists.linux.dev>; Tue, 22 Dec 2026 19:34:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797996881; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hFr+mGoGotrs53WPBVEg6w3NmZWDZmjapNiC7uWfft6xtYF0QJp3z0Z1Cw3V0MSokx
-         Hd6SY0vHX6UMLwjL/JEaHsG9BQMwis7CiS4/A333CkruWmLsJgZDfy2sx5yJUFE3+uzA
-         qJGBoZKRjIKtAKAS950FCrPfo9gSJZBv75VXT1pbtf2ikxRHTNCU0gl9Tv+ldH4nOcIP
-         5rOa7cJUJoKFtBDfQv2ADoQCRbfVrjK5dzOGgiqE5yaHPUH/5uvqVnIbgYRfIfWe1iWk
-         y6PjgGLzw50aRlSk3SnU9l8J3E4GtOjL3a+uxbJDUABif/YZ4P9Uk/uFzQzJ+jSk9pdl
-         M4JA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=5Ml61SaoE4R75gi8+4e7PCMLHuRLR3om4m8TOB4rnLU=;
-        fh=gtSJKUUQ17f+NDJgkzmzbYHMDhCJSwVsnkjtirlE/JE=;
-        b=QBQb5lzzAVtp2g9EXHAPOuflOT2OWP4OIr2cHkgYfMqnpjTODuw+DDqw+Rzi3rKFL0
-         +bTLBJanEndU733UIsEt0HVqRjZH1+KzKK8XwzP/DDVA1QAO5voyyNkJDqER10d7A3bG
-         9lRdYgr2De1CUCcJro9B1kjVIiVl2L1EpmFSFVvZPE9cC3lWSK0XCf5Muuvu4vbWUe3A
-         mABpkoMwTBnhbNY0GyhROOzaaTh+JmfxsaPF6ElWGaTepmal7LcpvJB8MLqpo4sAAwAP
-         63OYaJwOAOccluPAxYJkvmgx9Usg9jWccoQ8RXlwqA/73mhA2nN9XgtohUWFoN0TI2f6
-         adDQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996881; x=1798601681; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5Ml61SaoE4R75gi8+4e7PCMLHuRLR3om4m8TOB4rnLU=;
-        b=e01YDW1X6NbgSQ0QSptr7RBNbKmCIt6GXwHd0iJKR7Xek4Ig3Cu56v3GsyY/YAa+KL
-         kV1JLEKX/TuiKWakH04pzyZW+6P43s2Y3Hc77ool6Zyt8IyTJqYXtqKigHtXqBc/htym
-         HkwjxaZJImzyUtVWYvoI/52E5mi5N/D29fIFhhAJLhmNbLS+z6w7QkiZZmQAyzWpITh6
-         nL/l1Tirir+mFYUycmbDUWes+g81vEAqj6ml9fcdX+yGUAHkfKX8M23n99snWLlKt0Qh
-         P2jm5cT25CQ7es8xWozlCv2x+wTeEMA0Jp0xSFR5vhbaGUM2KzXrWeuSdLW02zM6btSP
-         v28A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996881; x=1798601681;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5Ml61SaoE4R75gi8+4e7PCMLHuRLR3om4m8TOB4rnLU=;
-        b=bUcEpCoJ8wX5qf8FPsAAB1bJqo3DjJKodd53J1u8fGTb394F3Bxyw+u3qqANYuRA9+
-         FKaoeP4Enp3qNCkrlcKD3XZMW1Se/JJ2hryXaO78pVCFwMERxZVeV+Qs0VRjZ4KvGxuI
-         JsIFZVxUCFALDzhG53QtFOCNJPiNthvxc7qJyAU6oKiwyh0iYUCEQD2KWcTB44ucZVG2
-         S77NwCbPYhV3yyz+Q8Qb1jEt1JfOE7X7Cs0knWDX7i/j2aLAOvN0v2LTwVSvzSDvrRXx
-         oUOiKKZrZdkkdU6a4TFTWQlHm2oIAGUvLh+jja0tHoBsZRW9qn4Tfotq4oLXizQ0ZO9M
-         wC6A==
-X-Forwarded-Encrypted: i=1; AL+hErHOvxtXI+L44jRqR1DOTZRdE5xsxcpgpbzt8rAXFiGu2OEa88rAxqRx3jT8xUWNKK8l+6g6owJk3LpfeEEE@lists.linux.dev
-X-Gm-Message-State: AB4q+uFJTuVj4/LSb+9Ej+I1wH0BDmCTNSc5FDDsKzlm5SU1+pATh2N9
-	J99dxWP51PUT7FcN2s/azMD06nUvkSuR64GZnVgFMLiOOv+a1Quy+H6fdW2SEjLCcwEHbKrGNLK
-	n/vrl/Hzv3ExQW4BXyerOJ8NzberjePk=
-X-Gm-Gg: AZFdTZeyaoZF5jlZnlZzFX7PquPwA2mnuoarkaY5bkddDHZPbgPgR9LJvhAfgBKTWVG
-	Oj2njM0Cx0foGdkFTfrMzTwjRVNQguVY8bTRlz2piq2mSvjYLa6sFe24bMQDThmK2qdLOnm9Tyk
-	3NUQMAGH/E9+JdD4zY6yANMagV5nFZ6D64CMxeQ+0bXmFuhs/aL9+kQzejKzteTO/wDSkAizJ06
-	wzPB+wCI0rXF9nun/+NmSexjjQtfCog8jSb7zGAQT8QF/7WccQnGMidAnEdNQ6mVa83EAS0euou
-	pQuGwJmj2THAVbQVgAZCQlLRiPO1nQceaplDPLU9K4+1HplnnWT5URNCfXK/jWC+jvVRMW5IBa2
-	OczJSY7ZiB1ffq6UmP9crroy1D62bdCL7dbMelWJRR9cKThKOJzOP2VhpmYiltx3rlfoQA1l2Xw
-	glshzTpBcnLa0O9tmCkKIJ1EhENgv1TJ8zfanRS0eNV1PAouNw0QBrU+x1a8U/
-X-Received: by 2002:a05:6a20:3c8d:b0:42a:1a1e:7ca0 with SMTP id
- adf61e73a8af0-430de8e4591mr3831480637.74.1797996880581; Tue, 22 Dec 2026
- 19:34:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SudVSqAY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798001843; x=1829537843;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=+6u2AoAtCiryqBgyUZGOevzWpx4uGaep0dueKUX+nsg=;
+  b=SudVSqAYRhHfNFeQqRWSEsVGIdBHhYnumdX/mO4qVbnsdS3N97v50Mui
+   KmlwOKjhrFiD45OeG2pGjAqQhPWqFB6yXmAs/xuM5rv7orbsKv6qahIBY
+   jQNBZ6kvZ3odszurtebGyIhb5Zxm35clMJNQqOIkktbbE3wnS9toUfjb8
+   qJgWZY3emubM4hkQZdwiMI71+k8SAvjk6YW0iSuYTQjvVDnn3vZghAg3G
+   OU61/qHOSt8/zVnXRgt0NWtBduIXV8EhyPBqOFWuWddxMy2uDzM4yTgE0
+   /AV6ZJSW6LpwaHwwl79x7Cs27BF/Gss1KCJXS1t6iwhIOyEMdH+9ocoGP
+   w==;
+X-CSE-ConnectionGUID: ItCcDJNLTA2vpeQMnu97Hw==
+X-CSE-MsgGUID: +7c+e/OPRTyBdz7gLn+Hqg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="1871711"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="1871711"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 20:57:22 -0800
+X-CSE-ConnectionGUID: rDl36RitReWJilFKl6z64g==
+X-CSE-MsgGUID: RPzMOJRUTkarVdi5QpN5Yw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="15860552"
+Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
+  by fmviesa002.fm.intel.com with ESMTP; 22 Dec 2026 20:57:17 -0800
+Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgEPZ-000000005Vp-3QZT;
+	Wed, 23 Dec 2026 04:57:13 +0000
+Date: Wed, 23 Dec 2026 12:56:52 +0800
+From: kernel test robot <lkp@intel.com>
+To: Georgios Androutsopoulos <georgeandrout13@gmail.com>, dakr@kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
+	stable@vger.kernel.org, abdiel.janulgue@gmail.com,
+	daniel.almeida@collabora.com, robin.murphy@arm.com,
+	a.hindborg@kernel.org, ojeda@kernel.org, boqun@kernel.org,
+	gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
+	aliceryhl@google.com, tmgross@umich.edu, tamird@kernel.org,
+	acourbot@nvidia.com, work@onurozkan.dev, lyude.paul@maintainer.cc,
+	Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Subject: Re: [PATCH v2] rust: dma: remove DataDirection::None
+Message-ID: <20261223124723.rMASdPER-lkp@intel.com>
+References: <20261222160254.2340035-1-georgeandrout13@gmail.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -104,41 +89,49 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222145312.54636-1-soovwv@gmail.com> <20261223102019.SUy93zSk-lkp@intel.com>
-In-Reply-To: <20261223102019.SUy93zSk-lkp@intel.com>
-From: soovwv <soovwv@gmail.com>
-Date: Wed, 23 Dec 2026 12:34:31 +0900
-X-Gm-Features: Aa3M54pFOE28nImt-aAro0VzLlTNEPKprsme7ru9jLWkx9rOkOI7xDccMvEyeLY
-Message-ID: <CAHt6fQOM3Cawq5eVL1wNdO-OQ3M4oc4a-HMW1HySQdD=URvTTg@mail.gmail.com>
-Subject: Re: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid namespace
-To: kernel test robot <lkp@intel.com>
-Cc: Christian Brauner <brauner@kernel.org>, oe-kbuild-all@lists.linux.dev, 
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222160254.2340035-1-georgeandrout13@gmail.com>
 
-Hi,
+Hi Georgios,
 
-On Wed, Dec 23, 2026, kernel test robot wrote:
-> kernel/nsproxy.c:413:14: error: implicit declaration of function
-> 'pid_in_current_pidns'
+kernel test robot noticed the following build errors:
 
-This is a base mismatch rather than a problem in the patch. The robot
-applied it on top of its linux-review branch for the pidfd_getfd() patch
-from November. In that tree pid_in_current_pidns() is still a static
-inline in fs/pidfs.c.
+[auto build test ERROR on linux-review/Georgios-Androutsopoulos/rust-scatterlist-reject-DataDirection-None/20261219-144137]
 
-The patch is against mainline at c912c0c963de. Commit 4348bb983c0c
-("pid: move pid_in_current_pidns() into kernel/pid.c") is in that tree,
-so the helper is declared in include/linux/pid.h. With the patch applied
-there, kernel/nsproxy.o builds with nios2 allmodconfig, W=1 and gcc
-11.5.0.
+url:    https://github.com/intel-lab-lkp/linux/commits/Georgios-Androutsopoulos/rust-dma-remove-DataDirection-None/20261222-110254
+base:   https://github.com/intel-lab-lkp/linux Georgios-Androutsopoulos/rust-scatterlist-reject-DataDirection-None/20261219-144137
+patch link:    https://lore.kernel.org/r/20261222160254.2340035-1-georgeandrout13%40gmail.com
+patch subject: [PATCH v2] rust: dma: remove DataDirection::None
+config: x86_64-rhel-9.9-rust (https://download.01.org/0day-ci/archive/20261223/20261223124723.rMASdPER-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223124723.rMASdPER-lkp@intel.com/reproduce)
 
-4348bb983c0c is not in v7.4, so a stable backport needs it or an
-equivalent first.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261223124723.rMASdPER-lkp@intel.com/
 
-I did not add a base-commit line, sorry for the noise.
+All errors (new ones prefixed by >>):
 
-Thanks,
-soovwv
+>> error[E0599]: no variant, associated function, or constant named `None` found for enum `DataDirection` in the current scope
+   --> rust/kernel/scatterlist.rs:208:39
+   |
+   208 |         if dir == dma::DataDirection::None {
+   |                                       ^^^^ variant, associated function, or constant not found in `DataDirection`
+   |
+   ::: rust/kernel/dma.rs:307:1
+   |
+   307 | pub enum DataDirection {
+   | ---------------------- variant, associated function, or constant `None` not found for this enum
+   |
+   help: there is a method `ne` with a similar name
+   --> /opt/cross/rustc-1.96.0-bindgen-0.72.1/rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:263:5
+   |
+   263 |     fn ne(&self, other: &Rhs) -> bool {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
