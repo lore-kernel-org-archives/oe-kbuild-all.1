@@ -1,91 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068770;
-	b=OUWeJXhWkYoE8QP7tQawMvwHYrH+fhXVWlW8HIUiKb1sYU9ZEyMQJ/HnJMJ9JinDDK6y
-	 Wq+9Kmcto0vydAoWvQSuBUVh6H+rbkDGCW3B1btpvRTMtubRE8MPm69jAFaDKDQoyJtdZ
-	 2Ighr1NFJKjwwMppMcmfx8x/oe+cWVJRTMGDMLtC3k79qzjfAJ+Y9hAqT2M0/nvU1sWZ7
-	 bSY+mEW/JrvVO7lkvgmHDNUxNIo8WpsbotZocjluH69vyIk9rNoaFhWw4CkzyPo0C/fVg
-	 VZVXlGKhdu0TKKZ8jHdMRGIFjdssdI1fMDUpcwp6HGy+1Plx0o67Q1YSq5fb5xSXP1g==
+	t=1798070028;
+	b=PWZd9bKdku90vN9bElE6DDd35IGm7Ji035teRR90OrPGDVFZgDUB364r2R7MbC4dNty8
+	 Ry8jEzGXeKWAs5vxXVEF473zpOjUPvEii7J6+15oleMRmV3iM6RnAcy/VD1z4WaK+/zK0
+	 qM4YjwLWqlkkMJecy9xYyvD0BKxaf256Ft3yEFDOuCHUlBKFRDsRWtBzlRFZwIfNHkA0g
+	 WFLYb9g23BhH6h5NZABRue8jcLdJiaoaIY0xw/agaSVmhKiaJcbZ3vHbAI75VsIDgo9fQ
+	 6HOApXknCu+Y105Q4lbiA0AtG+htF0/nC4uxtwogdj5fRa0eYpO5B823dk0b5MiI+ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798070028;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=q0B9f54eS47Riu56cOfyl8nqR7mkxZ32K2mZrQQizeg=;
-	b=mljhr7n5M6VUzt6CV0uIJaq57bqRL0yATp+quCkWfWj3Vg41Qq/J8WHcxZC9AVo8rNgi
-	 q4eW9G+XIYmbxOwUXsyissbl81MMQnnXZEYI4gma+P8ClLNLuUM6hvmQUuhPDnt9ObXiO
-	 v0KTpesx3E0jeGM4b1ZUACFMrlX98X2e+YfrV8s7Aj+MSa7zWCbcpDP5eHJNjvDnKBOHZ
-	 46uV8WzlZWL1PxPB4vehWGfoHu/41wlALquQVkzZ0evT996ifGLilxTaxmHPb3T1pd0XV
-	 kKBQgdZm3J6g7SevXqy8S4BKfvAyfF15dYH6R5Nw2Ua/tmp2Xni8IRN0surfwrKx4WQ==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=8QqU4eFJIObLfiSS4JmRvzvnuV7/UL52MnASd0N7enw=;
+	b=cbnEc/vbzFS7A/80M/oTx2UBupWs9/Z4fw0plNJm1ktw5nXuOrRzp/MvP+BfKoEkmir7
+	 FAHB+ZTfl2154vcn3ZsZQC6WWYEeHKj1dJXeOY0TGu9f03tELLqWqF3GADsK/+KlvSrXT
+	 nE+A2XJHkmR9KpI88ZAl98vc4Cm2MoBsCflmewsDQtQJxw37dfkCCUVeFmj4PPlXQdWfM
+	 ZkImn9OgFw+OYB6l4adgF982qflEK+HNngEKkx5uPLWTxLnx8h7WdwaR9LhRphOM9E/+q
+	 3B5KiSUpceWPcrP5MiROUV1dVm+PJAhnyEaflIOLvaFPnotNF3fWltdAeDTqD8SzmsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R3aHtrFD;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R67aYAau;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE7C606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 23 Dec 2026 23:32:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE7C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 353F1606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 23 Dec 2026 23:53:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 353F1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R3aHtrFD
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R67aYAau
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798068770; x=1829604770;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=q0B9f54eS47Riu56cOfyl8nqR7mkxZ32K2mZrQQizeg=;
-  b=R3aHtrFDuuw6zJcQKYECLQydLpgJYk01/fINx4sWy6YzY99WKkB4+/UE
-   BNi8WiO2/LGY/CxYHwZDOX9Ku1kIoHIn7+5RAAjS9qpElz04MeVQLJgDD
-   JUr9uyxiAQDoPoenKQNY8IBGOq7458aG8S9MxvpIvhhLFDVrvmL4zKNJt
-   qFvoKmR+OgNwFibEUMgCsw3xkHlD6x89Y2oyiDIMWeFTcr27dYGM1BqLB
-   8sjNnIiUvsGzDIlYet+NglII/NiFI4G+iMQ7W2kiXRjbeUS+veS47kNkk
-   O0UNn9yt9/LSROqouc5baMA+hy2Cw7bvmfyMFmZ6PprQxFvZ3gE5JgKPy
-   A==;
-X-CSE-ConnectionGUID: OLU9U5rDQQmWV37DVRlNDA==
-X-CSE-MsgGUID: +TAxIjjaTDS5P2eLBhtTAA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7083860"
+  t=1798070027; x=1829606027;
+  h=date:from:to:cc:subject:message-id;
+  bh=8QqU4eFJIObLfiSS4JmRvzvnuV7/UL52MnASd0N7enw=;
+  b=R67aYAau7984AHn7bCr/vGeWadQq4ilQehBLwWiQLmdYz8DzSdvBvp5Y
+   qdlmn5fvIy2uPyu8xifrcoWUv/ltAiIEr+8pAFXmA7i2I6n8CiHo9C+ul
+   ZhbBucRI5MqJe9LGBLnhs700MwkD37bnb6YvvBzI0frE4OpRw7e7SRs+z
+   pGKxguvYMC3FoLM54JFgcBsqgJAIP1HowMRMZzs4hIQgkFsrxXYlNANcj
+   SlvFZ+zR6kGirrGSucAgZwlNhm7/fu8m1QwrA5lE+cZKb8pqF5Hko1tSh
+   ZUacZrzfQizSzjdOKLWOA5hfC/uJOk3PaOTFyRYa0dIK/iRMTZkcC7kvK
+   w==;
+X-CSE-ConnectionGUID: Dq+2NAI8T4OBz30+OpBmMg==
+X-CSE-MsgGUID: Of3TAWheRYSIJuda9huhHQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7251814"
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7083860"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:32:49 -0800
-X-CSE-ConnectionGUID: 0mv6PSN/SK2GJB1WNLip7g==
-X-CSE-MsgGUID: VH8twePkRsuUmUGj+qLRlA==
+   d="scan'208";a="7251814"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:53:47 -0800
+X-CSE-ConnectionGUID: CIYS8QTSRaitlWMYizn38Q==
+X-CSE-MsgGUID: pg++ZtV3Q9eFiSSvmK4Y1g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19166537"
+   d="scan'208";a="19124577"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 23 Dec 2026 15:32:44 -0800
+  by orviesa005.jf.intel.com with ESMTP; 23 Dec 2026 15:53:45 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgVp4-000000001Yt-0WFp;
-	Wed, 23 Dec 2026 23:32:42 +0000
-Date: Thu, 24 Dec 2026 00:32:19 +0100
+	id 1xgW9O-000000001Zb-3ZMM;
+	Wed, 23 Dec 2026 23:53:42 +0000
+Date: Thu, 24 Dec 2026 00:52:57 +0100
 From: kernel test robot <lkp@intel.com>
-To: Wenjie Qiao via B4 Relay <devnull+wenjie.qiao.amlogic.com@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	Wenjie Qiao <wenjie.qiao@amlogic.com>
-Subject: Re: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
-Message-ID: <20261224002602.nQiOEdhd-lkp@intel.com>
-References: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android17-6.18-2026-09 1/1]
+ drivers/virt/gunyah/vm_mgr_mem.c:43:22: sparse: sparse: incorrect type in
+ assignment (different base types)
+Message-ID: <20261224004255.ORjebAU8-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -94,85 +80,83 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
 
-Hi Wenjie,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on 204d9a62039b78714199e4e77b03d07618af1f3e]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Wenjie-Qiao-via-B4-Relay/drm-meson-add-IVCS-HDMI-TX-bridge-support-1-3/20261223-075224
-base:   204d9a62039b78714199e4e77b03d07618af1f3e
-patch link:    https://lore.kernel.org/r/20261223-ivcs-bridge-v1-1-fafd18e39de8%40amlogic.com
-patch subject: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
-config: m68k-randconfig-r2109-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224002602.nQiOEdhd-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 9.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224002602.nQiOEdhd-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android17-6.18-2026-09
+head:   82eee82057d8cc5988b3526b36ff144a09e31883
+commit: 72fead00db10b0ef65952020297ebb71fb7f5b79 [1/1] ANDROID: gunyah: vm_mgr: Coalesce folios being shared with the VM
+config: arm64-randconfig-r2303-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224004255.ORjebAU8-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 8.5.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224004255.ORjebAU8-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224002602.nQiOEdhd-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224004255.ORjebAU8-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+>> drivers/virt/gunyah/vm_mgr_mem.c:43:22: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned long long [usertype] size @@     got restricted __le64 [usertype] size @@
+   drivers/virt/gunyah/vm_mgr_mem.c:43:22: sparse:     expected unsigned long long [usertype] size
+   drivers/virt/gunyah/vm_mgr_mem.c:43:22: sparse:     got restricted __le64 [usertype] size
+>> drivers/virt/gunyah/vm_mgr_mem.c:567:20: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned long entry_size @@     got restricted __le64 [usertype] @@
+   drivers/virt/gunyah/vm_mgr_mem.c:567:20: sparse:     expected unsigned long entry_size
+   drivers/virt/gunyah/vm_mgr_mem.c:567:20: sparse:     got restricted __le64 [usertype]
+>> drivers/virt/gunyah/vm_mgr_mem.c:573:44: sparse: sparse: invalid assignment: +=
+   drivers/virt/gunyah/vm_mgr_mem.c:573:44: sparse:    left side has type unsigned long
+   drivers/virt/gunyah/vm_mgr_mem.c:573:44: sparse:    right side has type restricted __le64
+>> drivers/virt/gunyah/vm_mgr_mem.c:576:67: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __le64 [usertype] size @@     got unsigned long entry_size @@
+   drivers/virt/gunyah/vm_mgr_mem.c:576:67: sparse:     expected restricted __le64 [usertype] size
+   drivers/virt/gunyah/vm_mgr_mem.c:576:67: sparse:     got unsigned long entry_size
+   drivers/virt/gunyah/vm_mgr_mem.c:579:44: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned long entry_size @@     got restricted __le64 [usertype] @@
+   drivers/virt/gunyah/vm_mgr_mem.c:579:44: sparse:     expected unsigned long entry_size
+   drivers/virt/gunyah/vm_mgr_mem.c:579:44: sparse:     got restricted __le64 [usertype]
+   drivers/virt/gunyah/vm_mgr_mem.c:587:43: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __le64 [usertype] size @@     got unsigned long entry_size @@
+   drivers/virt/gunyah/vm_mgr_mem.c:587:43: sparse:     expected restricted __le64 [usertype] size
+   drivers/virt/gunyah/vm_mgr_mem.c:587:43: sparse:     got unsigned long entry_size
 
-   m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.o: in function `meson_ivcs_hdmi_audio_set_acr':
->> drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1499: undefined reference to `__udivdi3'
->> m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1497: undefined reference to `__udivdi3'
-   m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1504: undefined reference to `__udivdi3'
+vim +43 drivers/virt/gunyah/vm_mgr_mem.c
 
-
-vim +1499 drivers/gpu/drm/meson/meson_ivcs_hdmi.c
-
-  1473	
-  1474	/*
-  1475	 * ACR configuration, ports the vendor set_aud_acr_pkt(). The N tables
-  1476	 * are keyed by the pixel clock: it equals the TMDS char rate for
-  1477	 * YUV422, is scaled by 16/bpc for YUV420 and by 8/bpc for RGB/YUV444.
-  1478	 * N must be a multiple of 4 for Dolby Digital Plus, but the audio
-  1479	 * codec type is not conveyed by the DRM bridge audio API, so that
-  1480	 * case is skipped.
-  1481	 */
-  1482	static void meson_ivcs_hdmi_audio_set_acr(struct meson_ivcs_hdmi *priv,
-  1483						  unsigned int sample_rate,
-  1484						  enum drm_output_color_format cs,
-  1485						  unsigned int bpc,
-  1486						  unsigned long long tmds_char_rate)
-  1487	{
-  1488		unsigned long long pixel_freq = tmds_char_rate;
-  1489		u32 n;
-  1490	
-  1491		/* CTS is generated from the measured TMDS clock, no FRL */
-  1492		regmap_clear_bits(priv->regmap_core, ACR_CTS_CLK_DIV_IVCTX,
-  1493				  ACR_CTS_CLK_DIV_IVCTX_FRL_SEL);
-  1494	
-  1495		if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR420)
-  1496			/* half of the pixels are carried by the TMDS link */
-> 1497			pixel_freq = tmds_char_rate * 16 / bpc;
-  1498		else if (cs != DRM_OUTPUT_COLOR_FORMAT_YCBCR422)
-> 1499			pixel_freq = tmds_char_rate * 8 / bpc;
-  1500	
-  1501		if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR422)
-  1502			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate,
-  1503							      COLORDEPTH_24B,
-  1504							      pixel_freq / 1000);
-  1505		else if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR420)
-  1506			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate, bpc,
-  1507							      pixel_freq / 2 / 1000);
-  1508		else
-  1509			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate, bpc,
-  1510							      pixel_freq / 1000);
-  1511	
-  1512		/* reg_aud_n is a 24 bits value, programmed as 3 bytes, little endian */
-  1513		regmap_write(priv->regmap_core, N_SVAL1_IVCTX, n & 0xff);
-  1514		regmap_write(priv->regmap_core, N_SVAL2_IVCTX, (n >> 8) & 0xff);
-  1515		regmap_write(priv->regmap_core, N_SVAL3_IVCTX, (n >> 16) & 0xff);
-  1516	}
-  1517	
+    24	
+    25	int gunyah_vm_parcel_to_paged(struct gunyah_vm *ghvm,
+    26				      struct gunyah_rm_mem_parcel *parcel, u64 gfn,
+    27				      u64 nr)
+    28	{
+    29		struct gunyah_rm_mem_entry *entry;
+    30		unsigned long i, tag = 0;
+    31		struct folio *folio;
+    32		pgoff_t off = 0;
+    33		u64 size;
+    34		int ret;
+    35	
+    36		if (parcel->n_acl_entries > 1)
+    37			tag |= SHARE_TAG;
+    38		if (parcel->acl_entries[0].perms & GUNYAH_RM_ACL_W)
+    39			tag |= WRITE_TAG;
+    40	
+    41		for (i = 0; i < parcel->n_mem_entries; i++) {
+    42			entry = &parcel->mem_entries[i];
+  > 43			size = entry->size;
+    44			folio = pfn_folio(PHYS_PFN(le64_to_cpu(entry->phys_addr)));
+    45			while (size > 0) {
+    46				ret = mtree_insert_range(&ghvm->mm, gfn + off,
+    47							 gfn + off + folio_nr_pages(folio) - 1,
+    48							 xa_tag_pointer(folio, tag),
+    49							 GFP_KERNEL);
+    50				if (ret) {
+    51					WARN_ON(ret != -ENOMEM);
+    52					gunyah_vm_mm_erase_range(ghvm, gfn, off - 1);
+    53					return ret;
+    54				}
+    55				off += folio_nr_pages(folio);
+    56				size -= folio_size(folio);
+    57				folio = folio_next(folio);
+    58			}
+    59		}
+    60		BUG_ON(off != nr);
+    61	
+    62		return 0;
+    63	}
+    64	
 
 -- 
 0-DAY CI Kernel Test Service
