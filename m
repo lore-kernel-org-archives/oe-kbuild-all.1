@@ -1,77 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798038994;
-	b=v7T1jihvB3QraqXylKQcBHCJcdRU+DP5dp8RiPji37rfSqShhaT34U2CsH9IL97Q5IrY
-	 B870v1WiFLFz3+Am0wngIA+C+XzcjJROPKN1KddTXvlQzencMWo7pg3nuvXF+d8zbLtjQ
-	 IKsfg2qyq4IG8Ouy7h2UHdwg96Q9f/o3byGmB1iJ9LEGLi75aPaznTcqY7vtD4fssXWLK
-	 c3ZJjreLV2fjNMZXXBcm/DCj1L95r+su3DW1NO770we7m44GvmffOmtWcr5gfTVAY3rgB
-	 I92r3lpgOu0tFQIT1cIS7G1scxbANicoYhPKlOUc6Ipqub0moJkP4APV2jDZVpcDI2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038994;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=C41DPQLtnpx+ohOkSHS+ORINMCmmfz+AL2fIB/CgNX8=;
-	b=RMGf4sDtQeS8N8631wGrAeU2Th7B2E7HdjC35grjhceCxr4ebIzdVkUnyRAm44JEJSfp
-	 WgsBCJH6hGYx7lMv6/T6QapKqXAaBOvL6FwXaqohIus+qoufvPPrl7nFhrRmyL3+zKEtu
-	 NrFiO5zoXY0lOqGfZREzK5juFZw3TOY+1GsFyT0zE+1GbyxpaQtnrDFrJDacGx1cQY70d
-	 e3//kQOnrvBds/JneqVaR5Nf5D/SY1UiCmpPA5eKUW3YMBKQEYH41ZeW5oPzPPIN+hoP2
-	 F9UKei2L0L+iQYzniwa0ru+EpmduNIv2ZHJZhNJr4oOpeUHaBZOia5+jRyPnUNCXZfA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mlwDCc2J;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.161
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798041033;
+	b=0YyEtQngjLUQZnpdy1SEzfuTMPzTHbbXa/YkO/yI80UVwL35Ebco7yRQXfy8s7auNA5f
+	 ktTgQwcNdtWZxBDTSm7wMfGehRRYkOhVHtS9abzLjzO3pJgbALo2E04DHHpdo7r6PJU9X
+	 io23RjJTS5G7sQwej/+9fjGjX3Jtux7U5eiGTwyeW1ZFKKo9k2KVj3E5H+OZsaVJXzBI9
+	 bdQ0cTaCOHQZG9TGT7uKU+gu3OhhVNc8wk01eFHAhTF1+kKHjsnulPLaB2kX+JKbArnXe
+	 IPhT/BtnsyDOnZE95GqsGmZTCCf039LKIUiqPySpO1a390AFoC8pt08Hjm6I7RKzzLg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798041033;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JMbMsl9dmy2lP6lP2TOpeUw3yic0b5VAHDNxyYcdvYc=;
+	b=YNVfoD86STH6d917Vc+GurGg1qviEWLPTbNG6xqzztSjCvVgVdirTadZiGP1bPwAEUW5
+	 Cm/0qeQx/B3/SlY9+QLGv/QDkq+ysWlWdl2CIX7uExJYIQ0RZVRiV4XSirjZykGVJ05Uy
+	 zDE+tXCl4ocLntDPS0g/o8gPPnQYQB1rIw58i7Gn9OREIEODtF00j2lLHKKByr00BWRDZ
+	 6XREDSkSM+AblqpUCSxZR1LKIZ0pV/IeK7Zni7+ydFbmoBZGHX2Ga5l2jzBIyyD7k2212
+	 R7bqKMx3SCd1MSy4iv39Q0mHOK8ISSDd+LiBKvzF/1fGpR54T50R7ucee5wsCPRI2VQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=Llq2SvIF;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="fD/c7iGA";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.161
+Received: from mo4-p00-ob.smtp.rzone.de (mo4-p00-ob.smtp.rzone.de [81.169.146.161])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C81606A333
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 23 Dec 2026 15:16:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76C81606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B64606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 23 Dec 2026 15:50:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B64606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mlwDCc2J
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798038994; x=1829574994;
-  h=date:from:to:cc:subject:message-id;
-  bh=C41DPQLtnpx+ohOkSHS+ORINMCmmfz+AL2fIB/CgNX8=;
-  b=mlwDCc2JbgPzrt0O1lAUIvmeMCw17uvOyG7nl5cbw3RuQIQlb7/7Y19C
-   H6l239g0pUqFbu3k0QBuRb9JYJjw/Z3kJrdqsgpER3VaiEuRn1Z9dNQJC
-   Ydn64ziZISTlrMr2hxfHszTlSKr42Dy+atiu8bkh+1+4o1+yCvh//sI2A
-   EPYpLGPHP8GdvElZSNyPLudrNARnnd1IQSA4E28OjveaSy3mVYzI4gGCu
-   O6+SlMAtgk/8pLZXE8/sZQwXdOwORJmL2bpm5emcHAixNF0KnRGLPS7aY
-   tMxbScVdnK2+uPCF1xdsNTdqGP+1QT++D9NsPJwssVUSzy+5KF1CPUJUN
-   A==;
-X-CSE-ConnectionGUID: YOHsuk53QmmUr/zKlLFOoA==
-X-CSE-MsgGUID: qrOKV+GqSpay1ixihVKYag==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7130029"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7130029"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 07:16:32 -0800
-X-CSE-ConnectionGUID: //lmdW28Tg68GWy6Uss6PA==
-X-CSE-MsgGUID: COuZWMACQRqkinGhj20/CA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19616910"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 23 Dec 2026 07:16:32 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgO4r-000000001Md-1mzE;
-	Wed, 23 Dec 2026 15:16:29 +0000
-Date: Wed, 23 Dec 2026 16:16:16 +0100
-From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android15-6.6 18/18]
- kernel/workqueue.c:371:13: warning: variable 'wq_topo_initialized' set but
- not used
-Message-ID: <20261223161554.V3WxeCK8-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=Llq2SvIF;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=fD/c7iGA
+ARC-Seal: i=1; a=rsa-sha256; t=1798041011; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=q1p3aN8Jqa11/UrFaeUxcPtU26itb/yk7IkFf4yabXJes2cBlGJ8dzneDYaWkLVYTO
+    NxWK/ixGGA57TBZtn2zJ0sBeqD7Tekhg+C/kLVS7o6GG9gWoJrW6mrqT/L5gIO7d2xm2
+    eNIP8RcGPjqgcquY9F6HvhPZpss03MMot9X9AVFeedweb3aOVIwcQvlFqxBBPeyqWrQa
+    kjrSmhJ9xe6uub5vBT1nuTInXYlImdzvxC/v9aUqShQYM/l40VSXJBSGeHa7gJb4Qqpx
+    JIe4edFOizrEveRPR3fSgTLYKxT/p9F35WJckaLWkcq0pN23Lg7ytx9EtqdwZzF58PYp
+    dNsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1798041011;
+    s=strato-dkim-0002; d=strato.com;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=JMbMsl9dmy2lP6lP2TOpeUw3yic0b5VAHDNxyYcdvYc=;
+    b=WRoyHYGlCX5BYfaFAcjz36qII1dU6ky8TttUfRtu1fSTlVmfgTdGqoIpvHvMxzoVo4
+    t6rUovMob+5nufk94WSlNpSTraQeW/x8L7tYMaqwDoqLnHKUutJrQhUzNfpxnFnbEHW0
+    YsViDt4uYZVl6eZpBxHW8+YCFnMbU1+XhSB6NIR+KxG7fhQ6TKiJnaf3qInHZtLRdikK
+    M584zFVgRMG7lSJw0stvO04M8waGOq6BFMIRcp0df0bp5TBLP6FXZp4hyl5AV4GBzEf/
+    Yc0NaFiZae7M5+9HuCDjyw1pq6N7PJ41g7KisnSPjdkjF9EixxrHoz4PShPbGoU5AHO3
+    umUA==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo00
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798041011;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=JMbMsl9dmy2lP6lP2TOpeUw3yic0b5VAHDNxyYcdvYc=;
+    b=Llq2SvIFHGCLb7YHjHh2OJbAkfkw+jFFyRw225XTQHM68xe/mWQbCXdCumP3Mtf4Sz
+    YFamVN5OKi0Dvg0lAHezUb2tYsdBoNluKFbv6Yy+I6+pAOiieqOVwr7QekNY91vz51Js
+    /FrSTmR0wYE+otzlmiC/NR7DW6A6ebRq3ic5DXUlyjYs7Y0C70ybfPQcWMHWez7GxL/z
+    sOQIkaiunzRddEyFl1H2/bCPRVmjiaz5IefexeXS82On3F0yZGAorM1+NpX9dxjf3UTX
+    m1dNFrzQg2AZVXpxeucqt8oLjDJ6bqc4LE5iHKgrjuU9SW6TNGfFOuLPRl1NKMAyIq9E
+    fucQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798041011;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=JMbMsl9dmy2lP6lP2TOpeUw3yic0b5VAHDNxyYcdvYc=;
+    b=fD/c7iGA86Mg1kjtz+zYC36ABEKJfi43SupwMx7hrWjJ24qsCoKZm62WPw62e550+H
+    A2KOBaqlwQXmSn2IZzDQ==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tRkI16oOSW1Ti/f4Kp38="
+Received: from [192.168.20.111]
+    by smtp.strato.de (RZmta 55.6.9 DYNA|AUTH)
+    with ESMTPSA id K2124d2BNFoB7xi
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Wed, 23 Dec 2026 16:50:11 +0100 (CET)
+Message-ID: <170a17b1-b1d3-43f4-a401-71bb79d94917@hartkopp.net>
+Date: Wed, 23 Dec 2026 16:50:05 +0100
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,34 +94,135 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: sound/hda/controllers/intel.c:104:12: warning: 'index' defined
+ but not used
+To: kernel test robot <lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Takashi Iwai <tiwai@suse.de>
+References: <20261223141343.ctYqiRIq-lkp@intel.com>
+Content-Language: en-US
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+In-Reply-To: <20261223141343.ctYqiRIq-lkp@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-tree:   https://android.googlesource.com/kernel/common android15-6.6
-head:   24ed9ed6cd5a870ca1d9053c5df39830c31aa767
-commit: 4b667807deb0dfae3aa33429e50ee0431dddc7a0 [18/18] workqueue: Skip redundant unbound updates during CPU bringup
-config: arm-imxrt_defconfig (https://download.01.org/0day-ci/archive/20261223/20261223161554.V3WxeCK8-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 64c41754d504403311cc333e8aa322736fb3e8c3)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223161554.V3WxeCK8-lkp@intel.com/reproduce)
+Hi test robot,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261223161554.V3WxeCK8-lkp@intel.com/
+this is a false positive and not caused by the reported commit.
 
-All warnings (new ones prefixed by >>):
+The root cause is the first error in the log:
 
->> kernel/workqueue.c:371:13: warning: variable 'wq_topo_initialized' set but not used [-Wunused-but-set-global]
-     371 | static bool wq_topo_initialized __read_mostly;
-         |             ^
-   1 warning generated.
+   arch/loongarch/include/asm/percpu.h:20:4: error: #error compiler support
+   for the model attribute is necessary when a recent assembler is used
 
+The config uses GCC 12.5.0 with binutils 2.44. GCC 12.5.0 does not support
+the 'model' attribute, and this combination is intentionally unsupported,
+see the comment in arch/loongarch/Makefile. The static assertion error and
+the unused 'index' warning are only follow-up errors.
 
-vim +/wq_topo_initialized +371 kernel/workqueue.c
+The config has SND_PCI=n, so intel.c was simply not built before this 
+commit,
+which now allows SND_HDA_INTEL without SND_PCI as intended. cix-ipbloq.c in
+the same directory is enabled with and without this commit and hits the same
+#error when the attribute is missing.
 
-   369	
-   370	static bool wq_online;			/* can kworkers be created yet? */
- > 371	static bool wq_topo_initialized __read_mostly;
-   372	
+A test build with GCC 13.3 and the provided config (after olddefconfig)
+compiles sound/hda/controllers/ without warnings (AI-assisted test build).
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Please use GCC >= 13 or older binutils for loongarch module builds.
+
+Best regards,
+Oliver
+
+On 23.12.26 14:22, kernel test robot wrote:
+> Hi Oliver,
+> 
+> First bad commit (maybe != root cause):
+> 
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+> head:   204d9a62039b78714199e4e77b03d07618af1f3e
+> commit: 1516134cb65526aba5319bb446c296fc8a192f84 ALSA: hda: fix Kconfig dependency of HD Audio PCI
+> date:   7 months ago
+> config: loongarch-randconfig-r2304-20261223 (https://download.01.org/0day-ci/archive/20261223/20261223141343.ctYqiRIq-lkp@intel.com/config)
+> compiler: loongarch64-linux-gcc (GCC) 12.5.0
+> sparse: v0.6.5-rc1-360-g56b9aef7
+> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223141343.ctYqiRIq-lkp@intel.com/reproduce)
+> 
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Fixes: 1516134cb655 ("ALSA: hda: fix Kconfig dependency of HD Audio PCI")
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261223141343.ctYqiRIq-lkp@intel.com/
+> 
+> All warnings (new ones prefixed by >>):
+> 
+>     In file included from include/linux/irqflags.h:19,
+>                      from include/linux/spinlock.h:59,
+>                      from include/linux/sched.h:37,
+>                      from include/linux/delay.h:13,
+>                      from sound/hda/controllers/intel.c:23:
+>     arch/loongarch/include/asm/percpu.h:20:4: error: #error compiler support for the model attribute is necessary when a recent assembler is used
+>        20 | #  error compiler support for the model attribute is necessary when a recent assembler is used
+>           |    ^~~~~
+>     In file included from include/asm-generic/div64.h:27,
+>                      from ./arch/loongarch/include/generated/asm/div64.h:1,
+>                      from include/linux/math.h:6,
+>                      from include/linux/delay.h:12:
+>     include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+>       200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+>           |                                                                                  ^
+>     include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+>       205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+>           |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+>     include/linux/array_size.h:11:59: note: in expansion of macro '__must_be_array'
+>        11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+>           |                                                           ^~~~~~~~~~~~~~~
+>     include/linux/moduleparam.h:544:20: note: in expansion of macro 'ARRAY_SIZE'
+>       544 |         = { .max = ARRAY_SIZE(array), .num = nump,                      \
+>           |                    ^~~~~~~~~~
+>     include/linux/moduleparam.h:528:9: note: in expansion of macro 'module_param_array_named'
+>       528 |         module_param_array_named(name, name, type, nump, perm)
+>           |         ^~~~~~~~~~~~~~~~~~~~~~~~
+>     sound/hda/controllers/intel.c:125:1: note: in expansion of macro 'module_param_array'
+>       125 | module_param_array(index, int, NULL, 0444);
+>           | ^~~~~~~~~~~~~~~~~~
+>>> sound/hda/controllers/intel.c:104:12: warning: 'index' defined but not used [-Wunused-variable]
+>       104 | static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;
+>           |            ^~~~~
+> 
+> 
+> vim +/index +104 sound/hda/controllers/intel.c
+> 
+> 33124929a23c5b5 sound/pci/hda/hda_intel.c Takashi Iwai      2014-06-26  102
+> ^1da177e4c3f415 sound/pci/hda/hda_intel.c Linus Torvalds    2005-04-16  103
+> 5aba4f8ec72b2b8 sound/pci/hda/hda_intel.c Takashi Iwai      2008-01-07 @104  static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;
+> 5aba4f8ec72b2b8 sound/pci/hda/hda_intel.c Takashi Iwai      2008-01-07  105  static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;
+> a67ff6a54095e27 sound/pci/hda/hda_intel.c Rusty Russell     2011-12-15  106  static bool enable[SNDRV_CARDS] = SNDRV_DEFAULT_ENABLE_PNP;
+> 5aba4f8ec72b2b8 sound/pci/hda/hda_intel.c Takashi Iwai      2008-01-07  107  static char *model[SNDRV_CARDS];
+> 1dac6695c683c66 sound/pci/hda/hda_intel.c Takashi Iwai      2012-09-13  108  static int position_fix[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS-1)] = -1};
+> 5c0d7bc103dd1ae sound/pci/hda/hda_intel.c Takashi Iwai      2008-06-10  109  static int bdl_pos_adj[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS-1)] = -1};
+> 5aba4f8ec72b2b8 sound/pci/hda/hda_intel.c Takashi Iwai      2008-01-07  110  static int probe_mask[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS-1)] = -1};
+> d4d9cd0338892e7 sound/pci/hda/hda_intel.c Takashi Iwai      2008-12-19  111  static int probe_only[SNDRV_CARDS];
+> 26a6cb6cca225f6 sound/pci/hda/hda_intel.c David Henningsson 2012-10-09  112  static int jackpoll_ms[SNDRV_CARDS];
+> 41438f1314b0f6f sound/pci/hda/hda_intel.c Takashi Iwai      2017-01-12  113  static int single_cmd = -1;
+> 71623855e20c3fe sound/pci/hda/hda_intel.c Takashi Iwai      2009-09-28  114  static int enable_msi = -1;
+> 4ea6fbc8eb23c3a sound/pci/hda/hda_intel.c Takashi Iwai      2009-06-17  115  #ifdef CONFIG_SND_HDA_PATCH_LOADER
+> 4ea6fbc8eb23c3a sound/pci/hda/hda_intel.c Takashi Iwai      2009-06-17  116  static char *patch[SNDRV_CARDS];
+> 4ea6fbc8eb23c3a sound/pci/hda/hda_intel.c Takashi Iwai      2009-06-17  117  #endif
+> 2dca0bba70ce3c2 sound/pci/hda/hda_intel.c Jaroslav Kysela   2009-11-13  118  #ifdef CONFIG_SND_HDA_INPUT_BEEP
+> 0920c9b4c4d8960 sound/pci/hda/hda_intel.c Takashi Iwai      2012-07-03  119  static bool beep_mode[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS-1)] =
+> 2dca0bba70ce3c2 sound/pci/hda/hda_intel.c Jaroslav Kysela   2009-11-13  120  					CONFIG_SND_HDA_INPUT_BEEP_MODE};
+> 2dca0bba70ce3c2 sound/pci/hda/hda_intel.c Jaroslav Kysela   2009-11-13  121  #endif
+> 7fba6aea4472f01 sound/pci/hda/hda_intel.c Takashi Iwai      2020-01-09  122  static bool dmic_detect = 1;
+> d045bceff5a904b sound/pci/hda/hda_intel.c Jaroslav Kysela   2023-02-02  123  static bool ctl_dev_id = IS_ENABLED(CONFIG_SND_HDA_CTL_DEV_ID) ? 1 : 0;
+> ^1da177e4c3f415 sound/pci/hda/hda_intel.c Linus Torvalds    2005-04-16  124
+> 
+> :::::: The code at line 104 was first introduced by commit
+> :::::: 5aba4f8ec72b2b880c694b5ce58e67be508f7b7a [ALSA] hda-intel - Support multiple devices
+> 
+> :::::: TO: Takashi Iwai <tiwai@suse.de>
+> :::::: CC: Jaroslav Kysela <perex@perex.cz>
+> 
+
