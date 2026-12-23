@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798053819;
-	b=XACrkdj+UTznCIqZG44jjV7WSWHIRVHHiIgRT8I0qyovWENxJjrJWTKnl5ige+RQesi+
-	 +Jiq7uAJy67Fhj5xI8OQhxEMaQaDGfKyipc4qWgciYPWIEGhEGkWOFCw/All2e6qV9GJs
-	 cfA9YpOrlAe517cv8oOfDn+MpBa3cwLC4cvdMg1iXRqILBmpjMX0GOFcxKZfeMR3GbhQ8
-	 sSH7pcrSJbf9VqrfziujrtUG5ghLPHaUsK1JUT0fwZQ3485YB9APoadRHajf7R4zNiyOO
-	 +7ZnLXgU4qzchtS4s9Kj5Jf+aSUIysfVZtFWg6NaKE54nAB+GgpxbopgirZRd+sQVsg==
+	t=1798055079;
+	b=KWFJtpZl6i2FCJKMuPzMWvibwB8giAf5iXIXSDAqRS9k+1gTXCGTxTc92IQspIHr8g9c
+	 gCeTD8J5do3OB57RzaBUS8HrGRewz8quZ/1+QUryrTK2PLUt6vdpZLMwYISpeqWTmBxa/
+	 ir2n8C6wLu/F7EqVtZAsf+FYy5w+5gEEE1htXwpbIZy50zBaTOHtMzAKoPCCb17CSugmy
+	 /pzwlX7is/p7EAetWe5tvy2VDenZkOT82vSJEy8cPu4LwWhFdIf9yHPntbyRa0G1QTaQ1
+	 y4FyOS5/dUK4z6hZ9vD6l3jCNexdVen/F9F33cnHOx9nUvLJVWh9cUrKa8cPwgNB+RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798053819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798055079;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=r++rVI6oCMzMDNiWwxcEWcMOufwtj4hORLjoHDZ+iu8=;
-	b=uQclPjqAVPsomjS+LIKo20O/LXMZisWrF6Tt8qhPUn10Lp7kIL0H0QBkuHQSsfbdy+U3
-	 KrLAxia6jDdUO5OAT3hyLhdDH3TdZjdf6+rBME84yOAMzJKlH7OIEjS7cWZWlJzvundMy
-	 dOdLEkY9JtJP30445YBk0FXrFbv9rIkytB8li7htLNxbiVAX8CmYP746FzmBUM5eTVeDi
-	 0vI5E4t+r4DhYUtZGz7Cs7FtEpddnQvlrIg0m1AF4jYO+JRJFGEByYDGlV4yJmI6SE9VH
-	 MHZ5y4rIKyuvWK7XLK5TyABZb0p7TvzW8dnk/2xoAMACdC6PJmrIkplcwtV4byshClA==
+	bh=DcuwdE/7rEYbhp2jxC2+BokRBfqRcI+izlGnXdDming=;
+	b=uVFrgOW3XD9rh0UskdvcdB9qVAJ3OKIGXiZnxhDI30+FU6cbnhOE8/8FwTw5bP9e25+B
+	 7+4GArjw3MFGLh47axUyUPtKi+2RAZACBo7maxiz6jvyelKlq+RsG+AiEbpzcZWpIphN9
+	 PafugmsWCupwjsLZnVg5i6I0sxsfb2jjzxzMdKqlBdHtEIGZsPRtZiD8cjYaXafnd0+ZJ
+	 TnjSPKwj6cqaayVnu2JmGf4HmPbt4jNO2nDhT4O3fvc8kBsfCAk7FYGD6O8LyiLS2LBlr
+	 oXNOtGRGygBnKCP1c/T/sIo5yuoY5LlHohv/5oV23ujjXrrlP+QtQq6kP4VNihTUQAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jf9y1QoI;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YL9rXvoQ;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D06606A333
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 23 Dec 2026 19:23:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D06606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925E5606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 23 Dec 2026 19:44:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 925E5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jf9y1QoI
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YL9rXvoQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798053819; x=1829589819;
+  t=1798055079; x=1829591079;
   h=date:from:to:cc:subject:message-id;
-  bh=Ry5zxaqdsvjbD2GKl7lBFvq2HfLDou1R6+tlZVR9pZE=;
-  b=jf9y1QoI7sXMCuEk5prp+X5qD8UNoReCjry1foXP/Jej15tTfL3ABk3j
-   AXrJpsoG8bTASu3QOzCeyvQ1hrP8jryOFFADRNK8yZBAiURejVb+HgI2+
-   MvZqedMLHw4fJsk75819rumt65nhOnx9UnGL2RLHzyGPpmXKJxB32JJe4
-   hu27ylNAHP6NsFZUXc09p9p0IjYsFzPb1Gypfodh0cm8rWrDojJUh26dd
-   g6bnc/voEDZM7kUZRTatzLu8wt0epIpSFkmoT2wF3KCIcbDmA68Avl50N
-   azd7C5azlPOP7BsslUnV6A5P5RL/1iykpGDok7NZaN3TEpCLyiA+cp9k5
-   A==;
-X-CSE-ConnectionGUID: 2FgjFXOxSam3e+i1bigBdA==
-X-CSE-MsgGUID: NVuQ2l1tSbiRVlT/p1RKGQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="1084969"
+  bh=OIbxeeJzGW7kvspxvgwsuiy5mfDSKJrJqxyA8YgZOy8=;
+  b=YL9rXvoQwvPx3Of8VnKOkotkH529sb4mIGQOI+qrD7VTgOzl6KI6nerh
+   3pbGRt8MIL+qvhHeTIOsKXQ95+Ojspn8vupPYssuk1Pi+FyuMOLkJfStz
+   znFV7AwguZsjlr851SvwP8yvW390TZMtpstrUYy0htgzOhEcd4qQqPkbL
+   7olE5/Hzl2Rggjzf8phFfphMgaXd0hp3EwiYRUmBmUlWWbqw6LuLo4yg+
+   4Ij5VaM8Vqi2nOt+zj6Mjn4Vb5CbpI11/YlcFn7t9/evD11McIaNdA9GY
+   NEVUNwn4ziUej7/friGIYJgsmsMqtheZnjz8IGL/UHCXEOPG77zDuo6/i
+   g==;
+X-CSE-ConnectionGUID: Lqy8kQwBSb+tTwTKxoDtIA==
+X-CSE-MsgGUID: qUyGpZXVS9W6x5shXcv9bA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="246141"
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="1084969"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 11:23:38 -0800
-X-CSE-ConnectionGUID: tWa6dpqISlyui6b9VQBIWQ==
-X-CSE-MsgGUID: cNLUj7blReCXou2WjS7rRA==
+   d="scan'208";a="246141"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 11:44:38 -0800
+X-CSE-ConnectionGUID: mmo9vK/KSi+1NTxDRXOuIw==
+X-CSE-MsgGUID: TiIl3wogRq+l7Wl0aCwlEw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="21083682"
+   d="scan'208";a="17145954"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 23 Dec 2026 11:23:37 -0800
+  by orviesa009.jf.intel.com with ESMTP; 23 Dec 2026 11:44:36 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgRvy-000000001RL-0FaT;
-	Wed, 23 Dec 2026 19:23:34 +0000
-Date: Wed, 23 Dec 2026 20:23:09 +0100
+	id 1xgSGI-000000001Rl-23W0;
+	Wed, 23 Dec 2026 19:44:34 +0000
+Date: Wed, 23 Dec 2026 20:43:54 +0100
 From: kernel test robot <lkp@intel.com>
 To: cros-kernel-buildreports@googlegroups.com
 Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android15-6.6 18/18] link.c:307:32: error:
- 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean
- 'kprobe_multi'?
-Message-ID: <20261223201744.EOVyGvxj-lkp@intel.com>
+Subject: [android-common:android15-6.6 18/18] fs/f2fs/super.c:2753:1:
+ warning: label 'restore_holder' defined but not used
+Message-ID: <20261223204004.hxKk43cr-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -83,120 +82,262 @@ Precedence: list
 
 tree:   https://android.googlesource.com/kernel/common android15-6.6
 head:   24ed9ed6cd5a870ca1d9053c5df39830c31aa767
-commit: 3a0a17156ebbb1ac83575dd9dbc78b4f15535ff2 [18/18] bpftool: Add support to display uprobe_multi links
-config: i386-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261223/20261223201744.EOVyGvxj-lkp@intel.com/config)
+commit: 6a1fe611bc8a41b78dba6496f50f22be372354fe [18/18] UPSTREAM: f2fs: quota: fix stale lock holder on remount failure
+config: x86_64-randconfig-2101-20261223 (https://download.01.org/0day-ci/archive/20261223/20261223204004.hxKk43cr-lkp@intel.com/config)
 compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223201744.EOVyGvxj-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223204004.hxKk43cr-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261223201744.EOVyGvxj-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261223204004.hxKk43cr-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
-   link.c: In function 'show_uprobe_multi_json':
->> link.c:307:32: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     307 |                          info->uprobe_multi.flags & BPF_F_UPROBE_MULTI_RETURN);
-         |                                ^~~~~~~~~~~~
-         |                                kprobe_multi
-   link.c:308:72: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     308 |         jsonw_string_field(json_wtr, "path", (char *) u64_to_ptr(info->uprobe_multi.path));
-         |                                                                        ^~~~~~~~~~~~
-         |                                                                        kprobe_multi
-   link.c:309:54: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     309 |         jsonw_uint_field(json_wtr, "func_cnt", info->uprobe_multi.count);
-         |                                                      ^~~~~~~~~~~~
-         |                                                      kprobe_multi
-   link.c:310:54: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     310 |         jsonw_int_field(json_wtr, "pid", (int) info->uprobe_multi.pid);
-         |                                                      ^~~~~~~~~~~~
-         |                                                      kprobe_multi
-   link.c:314:31: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     314 |         for (i = 0; i < info->uprobe_multi.count; i++) {
-         |                               ^~~~~~~~~~~~
-         |                               kprobe_multi
-   link.c:317:51: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     317 |                                  u64_to_arr(info->uprobe_multi.offsets)[i]);
-         |                                                   ^~~~~~~~~~~~
-         |                                                   kprobe_multi
-   link.c:319:51: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     319 |                                  u64_to_arr(info->uprobe_multi.ref_ctr_offsets)[i]);
-         |                                                   ^~~~~~~~~~~~
-         |                                                   kprobe_multi
-   link.c:321:51: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     321 |                                  u64_to_arr(info->uprobe_multi.cookies)[i]);
-         |                                                   ^~~~~~~~~~~~
-         |                                                   kprobe_multi
-   link.c: In function 'show_uprobe_multi_plain':
-   link.c:707:20: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     707 |         if (!info->uprobe_multi.count)
-         |                    ^~~~~~~~~~~~
-         |                    kprobe_multi
-   link.c:710:19: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     710 |         if (info->uprobe_multi.flags & BPF_F_UPROBE_MULTI_RETURN)
-         |                   ^~~~~~~~~~~~
-         |                   kprobe_multi
-   link.c:715:55: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     715 |         printf("path %s  ", (char *) u64_to_ptr(info->uprobe_multi.path));
-         |                                                       ^~~~~~~~~~~~
-         |                                                       kprobe_multi
-   link.c:716:39: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     716 |         printf("func_cnt %u  ", info->uprobe_multi.count);
-         |                                       ^~~~~~~~~~~~
-         |                                       kprobe_multi
-   link.c:718:19: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     718 |         if (info->uprobe_multi.pid)
-         |                   ^~~~~~~~~~~~
-         |                   kprobe_multi
-   link.c:719:42: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     719 |                 printf("pid %d  ", info->uprobe_multi.pid);
-         |                                          ^~~~~~~~~~~~
-         |                                          kprobe_multi
-   link.c:722:31: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     722 |         for (i = 0; i < info->uprobe_multi.count; i++) {
-         |                               ^~~~~~~~~~~~
-         |                               kprobe_multi
-   link.c:724:42: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     724 |                         u64_to_arr(info->uprobe_multi.offsets)[i],
-         |                                          ^~~~~~~~~~~~
-         |                                          kprobe_multi
-   link.c:725:42: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     725 |                         u64_to_arr(info->uprobe_multi.ref_ctr_offsets)[i],
-         |                                          ^~~~~~~~~~~~
-         |                                          kprobe_multi
-   link.c:726:42: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     726 |                         u64_to_arr(info->uprobe_multi.cookies)[i]);
-         |                                          ^~~~~~~~~~~~
-         |                                          kprobe_multi
-   link.c: In function 'do_show_link':
-   link.c:944:19: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     944 |             !info.uprobe_multi.offsets) {
-         |                   ^~~~~~~~~~~~
-         |                   kprobe_multi
-   link.c:945:30: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     945 |                 count = info.uprobe_multi.count;
-         |                              ^~~~~~~~~~~~
-         |                              kprobe_multi
-   link.c:953:30: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     953 |                         info.uprobe_multi.offsets = ptr_to_u64(offsets);
-         |                              ^~~~~~~~~~~~
-         |                              kprobe_multi
-   link.c:961:30: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     961 |                         info.uprobe_multi.ref_ctr_offsets = ptr_to_u64(ref_ctr_offsets);
-         |                              ^~~~~~~~~~~~
-         |                              kprobe_multi
-   link.c:970:30: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     970 |                         info.uprobe_multi.cookies = ptr_to_u64(cookies);
-         |                              ^~~~~~~~~~~~
-         |                              kprobe_multi
-   link.c:971:30: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     971 |                         info.uprobe_multi.path = ptr_to_u64(path_buf);
-         |                              ^~~~~~~~~~~~
-         |                              kprobe_multi
-   link.c:972:30: error: 'struct bpf_link_info' has no member named 'uprobe_multi'; did you mean 'kprobe_multi'?
-     972 |                         info.uprobe_multi.path_size = sizeof(path_buf);
-         |                              ^~~~~~~~~~~~
+   fs/f2fs/super.c: In function 'f2fs_remount':
+>> fs/f2fs/super.c:2753:1: warning: label 'restore_holder' defined but not used [-Wunused-label]
+    2753 | restore_holder:
+         | ^~~~~~~~~~~~~~
+
+
+vim +/restore_holder +2753 fs/f2fs/super.c
+
+  2522	
+  2523		/* flush outstanding errors before changing fs state */
+  2524		flush_work(&sbi->s_error_work);
+  2525	
+  2526		/*
+  2527		 * Previous and new state of filesystem is RO,
+  2528		 * so skip checking GC and FLUSH_MERGE conditions.
+  2529		 */
+  2530		if (f2fs_readonly(sb) && (*flags & SB_RDONLY))
+  2531			goto skip;
+  2532	
+  2533		if (f2fs_dev_is_readonly(sbi) && !(*flags & SB_RDONLY)) {
+  2534			err = -EROFS;
+  2535			goto restore_opts;
+  2536		}
+  2537	
+  2538	#ifdef CONFIG_QUOTA
+  2539		if (!f2fs_readonly(sb) && (*flags & SB_RDONLY)) {
+  2540			err = dquot_suspend(sb, -1);
+  2541			if (err < 0)
+  2542				goto restore_opts;
+  2543		} else if (f2fs_readonly(sb) && !(*flags & SB_RDONLY)) {
+  2544			/* dquot_resume needs RW */
+  2545			sb->s_flags &= ~SB_RDONLY;
+  2546			if (sb_any_quota_suspended(sb)) {
+  2547				dquot_resume(sb, -1);
+  2548			} else if (f2fs_sb_has_quota_ino(sbi)) {
+  2549				err = f2fs_enable_quotas(sb);
+  2550				if (err)
+  2551					goto restore_opts;
+  2552			}
+  2553		}
+  2554	#endif
+  2555		if (f2fs_lfs_mode(sbi) && !IS_F2FS_IPU_DISABLE(sbi)) {
+  2556			err = -EINVAL;
+  2557			f2fs_warn(sbi, "LFS is not compatible with IPU");
+  2558			goto restore_opts;
+  2559		}
+  2560	
+  2561		/* disallow enable atgc dynamically */
+  2562		if (no_atgc == !!test_opt(sbi, ATGC)) {
+  2563			err = -EINVAL;
+  2564			f2fs_warn(sbi, "switch atgc option is not allowed");
+  2565			goto restore_opts;
+  2566		}
+  2567	
+  2568		/* disallow enable/disable extent_cache dynamically */
+  2569		if (no_read_extent_cache == !!test_opt(sbi, READ_EXTENT_CACHE)) {
+  2570			err = -EINVAL;
+  2571			f2fs_warn(sbi, "switch extent_cache option is not allowed");
+  2572			goto restore_opts;
+  2573		}
+  2574		/* disallow enable/disable age extent_cache dynamically */
+  2575		if (no_age_extent_cache == !!test_opt(sbi, AGE_EXTENT_CACHE)) {
+  2576			err = -EINVAL;
+  2577			f2fs_warn(sbi, "switch age_extent_cache option is not allowed");
+  2578			goto restore_opts;
+  2579		}
+  2580	
+  2581		if (no_compress_cache == !!test_opt(sbi, COMPRESS_CACHE)) {
+  2582			err = -EINVAL;
+  2583			f2fs_warn(sbi, "switch compress_cache option is not allowed");
+  2584			goto restore_opts;
+  2585		}
+  2586	
+  2587		if (block_unit_discard != f2fs_block_unit_discard(sbi)) {
+  2588			err = -EINVAL;
+  2589			f2fs_warn(sbi, "switch discard_unit option is not allowed");
+  2590			goto restore_opts;
+  2591		}
+  2592	
+  2593		if ((*flags & SB_RDONLY) && test_opt(sbi, DISABLE_CHECKPOINT)) {
+  2594			err = -EINVAL;
+  2595			f2fs_warn(sbi, "disabling checkpoint not compatible with read-only");
+  2596			goto restore_opts;
+  2597		}
+  2598	
+  2599		/*
+  2600		 * We stop the GC thread if FS is mounted as RO
+  2601		 * or if background_gc = off is passed in mount
+  2602		 * option. Also sync the filesystem.
+  2603		 */
+  2604		if ((*flags & SB_RDONLY) ||
+  2605				(F2FS_OPTION(sbi).bggc_mode == BGGC_MODE_OFF &&
+  2606				!test_opt(sbi, GC_MERGE))) {
+  2607			if (sbi->gc_thread.f2fs_gc_task) {
+  2608				f2fs_stop_gc_thread(sbi);
+  2609				need_restart_gc = true;
+  2610			}
+  2611		} else if (!sbi->gc_thread.f2fs_gc_task) {
+  2612			err = f2fs_start_gc_thread(sbi);
+  2613			if (err)
+  2614				goto restore_opts;
+  2615			need_stop_gc = true;
+  2616		}
+  2617	
+  2618		if (*flags & SB_RDONLY) {
+  2619			sync_inodes_sb(sb);
+  2620	
+  2621			set_sbi_flag(sbi, SBI_IS_DIRTY);
+  2622			set_sbi_flag(sbi, SBI_IS_CLOSE);
+  2623			f2fs_sync_fs(sb, 1);
+  2624			clear_sbi_flag(sbi, SBI_IS_CLOSE);
+  2625		}
+  2626	
+  2627		/*
+  2628		 * We stop issue flush thread if FS is mounted as RO
+  2629		 * or if flush_merge is not passed in mount option.
+  2630		 */
+  2631		if ((*flags & SB_RDONLY) || !test_opt(sbi, FLUSH_MERGE)) {
+  2632			clear_opt(sbi, FLUSH_MERGE);
+  2633			f2fs_destroy_flush_cmd_control(sbi, false);
+  2634			need_restart_flush = true;
+  2635		} else {
+  2636			err = f2fs_create_flush_cmd_control(sbi);
+  2637			if (err)
+  2638				goto restore_gc;
+  2639			need_stop_flush = true;
+  2640		}
+  2641	
+  2642		if (no_discard == !!test_opt(sbi, DISCARD)) {
+  2643			if (test_opt(sbi, DISCARD)) {
+  2644				err = f2fs_start_discard_thread(sbi);
+  2645				if (err)
+  2646					goto restore_flush;
+  2647				need_stop_discard = true;
+  2648			} else {
+  2649				f2fs_stop_discard_thread(sbi);
+  2650				/*
+  2651				 * f2fs_ioc_fitrim() won't race w/ "remount ro"
+  2652				 * so it's safe to check discard_cmd_cnt in
+  2653				 * f2fs_issue_discard_timeout().
+  2654				 */
+  2655				f2fs_issue_discard_timeout(sbi, *flags & SB_RDONLY);
+  2656				need_restart_discard = true;
+  2657			}
+  2658		}
+  2659	
+  2660		adjust_unusable_cap_perc(sbi);
+  2661		if (enable_checkpoint == !!test_opt(sbi, DISABLE_CHECKPOINT)) {
+  2662			if (test_opt(sbi, DISABLE_CHECKPOINT)) {
+  2663				err = f2fs_disable_checkpoint(sbi);
+  2664				if (err)
+  2665					goto restore_discard;
+  2666				need_enable_checkpoint = true;
+  2667			} else {
+  2668				err = f2fs_enable_checkpoint(sbi);
+  2669				if (err)
+  2670					goto restore_discard;
+  2671				need_disable_checkpoint = true;
+  2672			}
+  2673		}
+  2674	
+  2675		/*
+  2676		 * Place this routine at the end, since a new checkpoint would be
+  2677		 * triggered while remount and we need to take care of it before
+  2678		 * returning from remount.
+  2679		 */
+  2680		if ((*flags & SB_RDONLY) || test_opt(sbi, DISABLE_CHECKPOINT) ||
+  2681				!test_opt(sbi, MERGE_CHECKPOINT)) {
+  2682			f2fs_stop_ckpt_thread(sbi);
+  2683		} else {
+  2684			/* Flush if the prevous checkpoint, if exists. */
+  2685			f2fs_flush_ckpt_thread(sbi);
+  2686	
+  2687			err = f2fs_start_ckpt_thread(sbi);
+  2688			if (err) {
+  2689				f2fs_err(sbi,
+  2690				    "Failed to start F2FS issue_checkpoint_thread (%d)",
+  2691				    err);
+  2692				goto restore_checkpoint;
+  2693			}
+  2694		}
+  2695	
+  2696	skip:
+  2697	#ifdef CONFIG_QUOTA
+  2698		/* Release old quota file names */
+  2699		for (i = 0; i < MAXQUOTAS; i++)
+  2700			kfree(org_mount_opt.s_qf_names[i]);
+  2701	#endif
+  2702		/* Update the POSIXACL Flag */
+  2703		sb->s_flags = (sb->s_flags & ~SB_POSIXACL) |
+  2704			(test_opt(sbi, POSIX_ACL) ? SB_POSIXACL : 0);
+  2705	
+  2706		f2fs_adjust_pinned_area_boundary(sbi);
+  2707		limit_reserve_root(sbi);
+  2708		*flags = (*flags & ~SB_LAZYTIME) | (sb->s_flags & SB_LAZYTIME);
+  2709	
+  2710		sbi->umount_lock_holder = NULL;
+  2711		return 0;
+  2712	restore_checkpoint:
+  2713		if (need_enable_checkpoint) {
+  2714			if (f2fs_enable_checkpoint(sbi))
+  2715				f2fs_warn(sbi, "checkpoint has not been enabled");
+  2716		} else if (need_disable_checkpoint) {
+  2717			if (f2fs_disable_checkpoint(sbi))
+  2718				f2fs_warn(sbi, "checkpoint has not been disabled");
+  2719		}
+  2720	restore_discard:
+  2721		if (need_restart_discard) {
+  2722			if (f2fs_start_discard_thread(sbi))
+  2723				f2fs_warn(sbi, "discard has been stopped");
+  2724		} else if (need_stop_discard) {
+  2725			f2fs_stop_discard_thread(sbi);
+  2726		}
+  2727	restore_flush:
+  2728		if (need_restart_flush) {
+  2729			if (f2fs_create_flush_cmd_control(sbi))
+  2730				f2fs_warn(sbi, "background flush thread has stopped");
+  2731		} else if (need_stop_flush) {
+  2732			clear_opt(sbi, FLUSH_MERGE);
+  2733			f2fs_destroy_flush_cmd_control(sbi, false);
+  2734		}
+  2735	restore_gc:
+  2736		if (need_restart_gc) {
+  2737			if (f2fs_start_gc_thread(sbi))
+  2738				f2fs_warn(sbi, "background gc thread has stopped");
+  2739		} else if (need_stop_gc) {
+  2740			f2fs_stop_gc_thread(sbi);
+  2741		}
+  2742	restore_opts:
+  2743	#ifdef CONFIG_QUOTA
+  2744		F2FS_OPTION(sbi).s_jquota_fmt = org_mount_opt.s_jquota_fmt;
+  2745		for (i = 0; i < MAXQUOTAS; i++) {
+  2746			kfree(F2FS_OPTION(sbi).s_qf_names[i]);
+  2747			F2FS_OPTION(sbi).s_qf_names[i] = org_mount_opt.s_qf_names[i];
+  2748		}
+  2749	#endif
+  2750		sbi->mount_opt = org_mount_opt;
+  2751		sb->s_flags = old_sb_flags;
+  2752	
+> 2753	restore_holder:
+  2754		sbi->umount_lock_holder = NULL;
+  2755		return err;
+  2756	}
+  2757	
 
 -- 
 0-DAY CI Kernel Test Service
