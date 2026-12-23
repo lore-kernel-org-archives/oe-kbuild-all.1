@@ -1,80 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068167;
-	b=l3SZv0ZicwAaTbtCk6UBMDEWmLMQRDzDeNfbmaci9K/ZuRzOOPWRDUkN5XIQvqZfnvDp
-	 Sb8C/18TLlNJw2L+nhINY8aYEuL5WgSJj5xraL9iGmnY3GEKpaltWEIBtLyBeMhdDGnNp
-	 1WNT40FOqv/4Lm9JIyYOB2N4V+PPwUOY7YsXeLDu/WnmFwguZeJ/xl7uKn123knyimIQM
-	 6MJvggQmE83vRdX4rQCUaYE+7DAPjD7OYUOY7QX+Yr6wVyOSrozUGjyJJ8Ujv1GiWMNoe
-	 r6hiKXabHE0ShlGGIT4bhRQ2cHo+SOt6G6IdqHUswJbRDEzLyDkQzy6eRXr8wcKY4Gg==
+	t=1798068770;
+	b=OUWeJXhWkYoE8QP7tQawMvwHYrH+fhXVWlW8HIUiKb1sYU9ZEyMQJ/HnJMJ9JinDDK6y
+	 Wq+9Kmcto0vydAoWvQSuBUVh6H+rbkDGCW3B1btpvRTMtubRE8MPm69jAFaDKDQoyJtdZ
+	 2Ighr1NFJKjwwMppMcmfx8x/oe+cWVJRTMGDMLtC3k79qzjfAJ+Y9hAqT2M0/nvU1sWZ7
+	 bSY+mEW/JrvVO7lkvgmHDNUxNIo8WpsbotZocjluH69vyIk9rNoaFhWw4CkzyPo0C/fVg
+	 VZVXlGKhdu0TKKZ8jHdMRGIFjdssdI1fMDUpcwp6HGy+1Plx0o67Q1YSq5fb5xSXP1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798068770;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ipFKu4YVUAM2YzG3+SlqCCsRlBasl82wHW8slE3ATFM=;
-	b=JXiYqrcoV7fpHPFvsZI7x7Dvz5tUXASh5f5qDbH3PRa02/CYhY0eOb+RKfTYkI5aPety
-	 WuOLacrumhzf/RTyAtweA05BxqTRM376C8iW6Q7Syb9HapDZjFYVFprV1jZc2rlE4AoDQ
-	 LdQSBqmHe62UMaLnA7kL+Wt+cd8g2Qmxq9LNwPNh0xlKFKw2dlJDTvygjvkc5hClXre/D
-	 MMHvgUBnIL6yS/0Uw0a/rfwX3TnT+NkHC9W7qRTMj9JbytTWpjSXkYZ4LnIGaOV/IvrOo
-	 aNFqlV9g0en7AHwM5lgqCHPbx+FmajzcUtJmKwQsr2DJZl9gQ+2yjjygSVRRtjtTq5w==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=q0B9f54eS47Riu56cOfyl8nqR7mkxZ32K2mZrQQizeg=;
+	b=mljhr7n5M6VUzt6CV0uIJaq57bqRL0yATp+quCkWfWj3Vg41Qq/J8WHcxZC9AVo8rNgi
+	 q4eW9G+XIYmbxOwUXsyissbl81MMQnnXZEYI4gma+P8ClLNLuUM6hvmQUuhPDnt9ObXiO
+	 v0KTpesx3E0jeGM4b1ZUACFMrlX98X2e+YfrV8s7Aj+MSa7zWCbcpDP5eHJNjvDnKBOHZ
+	 46uV8WzlZWL1PxPB4vehWGfoHu/41wlALquQVkzZ0evT996ifGLilxTaxmHPb3T1pd0XV
+	 kKBQgdZm3J6g7SevXqy8S4BKfvAyfF15dYH6R5Nw2Ua/tmp2Xni8IRN0surfwrKx4WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QXvxyGgw;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R3aHtrFD;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D036606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 23 Dec 2026 23:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D036606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE7C606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 23 Dec 2026 23:32:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE7C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QXvxyGgw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R3aHtrFD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798068166; x=1829604166;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=ipFKu4YVUAM2YzG3+SlqCCsRlBasl82wHW8slE3ATFM=;
-  b=QXvxyGgw0M6E1M/4JszqS1WLIAN3Cdol3GdNa33VW3A/yknBMiLKRlYJ
-   J2EoKCMa3WxOYPnRoEoHKkruUcx4iVvcPlldoB0okI7qYebpS5Kk0+z8N
-   W68CXtW9j0Yfc0gCjMsWLBlpgQXO2k9Z8/EJN9v0ohWiECmAiCCz+IqiK
-   gvhlBGQ/8G7IroU3EaU4vMizLBXCdy4B4OqWmmZ3yWEFY/VlJkVL0YJwZ
-   b0TlX9AV+FC0oUMRI4jd+gi1PFbiDfar/9+CVIGldjopax+W/B2IxjG/6
-   ZlwPuhcIUwrhN1/RsIHlFcZyt9bA4ov/9mv2L/93R+9PPI1iyE+X8qHzV
-   g==;
-X-CSE-ConnectionGUID: G9lxcvK5TvCGwoHvyo11Cw==
-X-CSE-MsgGUID: CSzbMlF1Sa2L+lEOLgbbuQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7188451"
+  t=1798068770; x=1829604770;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=q0B9f54eS47Riu56cOfyl8nqR7mkxZ32K2mZrQQizeg=;
+  b=R3aHtrFDuuw6zJcQKYECLQydLpgJYk01/fINx4sWy6YzY99WKkB4+/UE
+   BNi8WiO2/LGY/CxYHwZDOX9Ku1kIoHIn7+5RAAjS9qpElz04MeVQLJgDD
+   JUr9uyxiAQDoPoenKQNY8IBGOq7458aG8S9MxvpIvhhLFDVrvmL4zKNJt
+   qFvoKmR+OgNwFibEUMgCsw3xkHlD6x89Y2oyiDIMWeFTcr27dYGM1BqLB
+   8sjNnIiUvsGzDIlYet+NglII/NiFI4G+iMQ7W2kiXRjbeUS+veS47kNkk
+   O0UNn9yt9/LSROqouc5baMA+hy2Cw7bvmfyMFmZ6PprQxFvZ3gE5JgKPy
+   A==;
+X-CSE-ConnectionGUID: OLU9U5rDQQmWV37DVRlNDA==
+X-CSE-MsgGUID: +TAxIjjaTDS5P2eLBhtTAA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7083860"
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7188451"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:22:46 -0800
-X-CSE-ConnectionGUID: s6kCZdm9QMOaAAsgFk5vBQ==
-X-CSE-MsgGUID: a1n8tRoGTjqPa3/sO5BmAQ==
+   d="scan'208";a="7083860"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:32:49 -0800
+X-CSE-ConnectionGUID: 0mv6PSN/SK2GJB1WNLip7g==
+X-CSE-MsgGUID: VH8twePkRsuUmUGj+qLRlA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19298316"
+   d="scan'208";a="19166537"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 23 Dec 2026 15:22:44 -0800
+  by orviesa004.jf.intel.com with ESMTP; 23 Dec 2026 15:32:44 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgVfN-000000001YB-1SjE;
-	Wed, 23 Dec 2026 23:22:41 +0000
-Date: Thu, 24 Dec 2026 00:21:52 +0100
+	id 1xgVp4-000000001Yt-0WFp;
+	Wed, 23 Dec 2026 23:32:42 +0000
+Date: Thu, 24 Dec 2026 00:32:19 +0100
 From: kernel test robot <lkp@intel.com>
-To: Steffen Eiden <seiden@linux.ibm.com>
+To: Wenjie Qiao via B4 Relay <devnull+wenjie.qiao.amlogic.com@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
 Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Ilya Leoshkevich <iii@linux.ibm.com>
-Subject: drivers/mtd/devices/mtd_dataflash.c:640:34: warning:
- 'sprintf' may write a terminating nul past the end of the destination
-Message-ID: <20261224001953.pryeQyus-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	Wenjie Qiao <wenjie.qiao@amlogic.com>
+Subject: Re: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
+Message-ID: <20261224002602.nQiOEdhd-lkp@intel.com>
+References: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -84,226 +95,85 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
 
-Hi Steffen,
+Hi Wenjie,
 
-First bad commit (maybe !=3D root cause):
+kernel test robot noticed the following build errors:
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git =
-master
-head:   e6b0eb46651d498776aabd3d00e438187db6f289
-commit: b290b5bff8505b0eafa04684b10c50cccfc64013 s390/Kconfig: remove PCI d=
-ependency from HAS_IOMEM
-date:   2 months ago
-config: s390-randconfig-r2309-20261223 (https://download.01.org/0day-ci/arc=
-hive/20261224/20261224001953.pryeQyus-lkp@intel.com/config)
-compiler: s390-linux-gcc (GCC) 10.5.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
-/20261224/20261224001953.pryeQyus-lkp@intel.com/reproduce)
+[auto build test ERROR on 204d9a62039b78714199e4e77b03d07618af1f3e]
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
+url:    https://github.com/intel-lab-lkp/linux/commits/Wenjie-Qiao-via-B4-Relay/drm-meson-add-IVCS-HDMI-TX-bridge-support-1-3/20261223-075224
+base:   204d9a62039b78714199e4e77b03d07618af1f3e
+patch link:    https://lore.kernel.org/r/20261223-ivcs-bridge-v1-1-fafd18e39de8%40amlogic.com
+patch subject: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
+config: m68k-randconfig-r2109-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224002602.nQiOEdhd-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 9.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224002602.nQiOEdhd-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: b290b5bff850 ("s390/Kconfig: remove PCI dependency from HAS_IOMEM")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224001953.pryeQyus-lkp=
-@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224002602.nQiOEdhd-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
-   drivers/mtd/devices/mtd_dataflash.c: In function 'dataflash_probe':
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
->> drivers/mtd/devices/mtd_dataflash.c:640:34: warning: 'sprintf' may write=
- a terminating nul past the end of the destination [-Wformat-overflow=3D]
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |                                  ^
-   drivers/mtd/devices/mtd_dataflash.c:640:2: note: 'sprintf' output betwee=
-n 18 and 25 bytes into a destination of size 24
-     640 |  sprintf(priv->name, "spi%d.%d-%s",
-         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     641 |    spi->controller->bus_num, spi_get_chipselect(spi, 0),
-         |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     642 |    name);
-         |    ~~~~~
+   m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.o: in function `meson_ivcs_hdmi_audio_set_acr':
+>> drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1499: undefined reference to `__udivdi3'
+>> m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1497: undefined reference to `__udivdi3'
+   m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1504: undefined reference to `__udivdi3'
 
 
-vim +/sprintf +640 drivers/mtd/devices/mtd_dataflash.c
+vim +1499 drivers/gpu/drm/meson/meson_ivcs_hdmi.c
 
-34a82443b79dcda David Brownell      2008-07-30  617 =20
-1d6432fe10c3e72 David Brownell      2006-01-08  618  /*
-1d6432fe10c3e72 David Brownell      2006-01-08  619   * Register DataFlash =
-device with MTD subsystem.
-1d6432fe10c3e72 David Brownell      2006-01-08  620   */
-d89299428062708 Greg Kroah-Hartman  2012-12-21  621  static int add_datafla=
-sh_otp(struct spi_device *spi, char *name, int nr_pages,
-d89299428062708 Greg Kroah-Hartman  2012-12-21  622  			     int pagesize, =
-int pageoffset, char revision)
-1d6432fe10c3e72 David Brownell      2006-01-08  623  {
-1d6432fe10c3e72 David Brownell      2006-01-08  624  	struct dataflash		*pr=
-iv;
-1d6432fe10c3e72 David Brownell      2006-01-08  625  	struct mtd_info			*de=
-vice;
-0278fd3fa34fb02 Jingoo Han          2013-07-30  626  	struct flash_platform=
-_data	*pdata =3D dev_get_platdata(&spi->dev);
-34a82443b79dcda David Brownell      2008-07-30  627  	char				*otp_tag =3D =
-"";
-d4702669b0b64b8 H Hartley Sweeten   2009-10-07  628  	int				err =3D 0;
-1d6432fe10c3e72 David Brownell      2006-01-08  629 =20
-bf4afc53b77aeaa Linus Torvalds      2026-02-21  630  	priv =3D kzalloc_obj(=
-*priv);
-1d6432fe10c3e72 David Brownell      2006-01-08  631  	if (!priv)
-1d6432fe10c3e72 David Brownell      2006-01-08  632  		return -ENOMEM;
-1d6432fe10c3e72 David Brownell      2006-01-08  633 =20
-ec9ce52ef8f8496 Matthias Kaehlcke   2007-06-28  634  	mutex_init(&priv->loc=
-k);
-1d6432fe10c3e72 David Brownell      2006-01-08  635  	priv->spi =3D spi;
-1d6432fe10c3e72 David Brownell      2006-01-08  636  	priv->page_size =3D p=
-agesize;
-1d6432fe10c3e72 David Brownell      2006-01-08  637  	priv->page_offset =3D =
-pageoffset;
-1d6432fe10c3e72 David Brownell      2006-01-08  638 =20
-1d6432fe10c3e72 David Brownell      2006-01-08  639  	/* name must be usabl=
-e with cmdlinepart */
-1d6432fe10c3e72 David Brownell      2006-01-08 @640  	sprintf(priv->name, "=
-spi%d.%d-%s",
-44ee998db9eef84 Uwe Kleine-K=C3=B6nig    2024-02-07  641  			spi->controlle=
-r->bus_num, spi_get_chipselect(spi, 0),
-1d6432fe10c3e72 David Brownell      2006-01-08  642  			name);
-1d6432fe10c3e72 David Brownell      2006-01-08  643 =20
-1d6432fe10c3e72 David Brownell      2006-01-08  644  	device =3D &priv->mtd;
-1d6432fe10c3e72 David Brownell      2006-01-08  645  	device->name =3D (pda=
-ta && pdata->name) ? pdata->name : priv->name;
-1d6432fe10c3e72 David Brownell      2006-01-08  646  	device->size =3D nr_p=
-ages * pagesize;
-1d6432fe10c3e72 David Brownell      2006-01-08  647  	device->erasesize =3D =
-pagesize;
-17ffc7ba6d7ea68 Artem B. Bityutskiy 2006-06-22  648  	device->writesize =3D =
-pagesize;
-1d6432fe10c3e72 David Brownell      2006-01-08  649  	device->type =3D MTD_=
-DATAFLASH;
-6c33cafc794d07c Haavard Skinnemoen  2006-11-29  650  	device->flags =3D MTD=
-_WRITEABLE;
-3c3c10bba1e4ccb Artem Bityutskiy    2012-01-30  651  	device->_erase =3D da=
-taflash_erase;
-3c3c10bba1e4ccb Artem Bityutskiy    2012-01-30  652  	device->_read =3D dat=
-aflash_read;
-3c3c10bba1e4ccb Artem Bityutskiy    2012-01-30  653  	device->_write =3D da=
-taflash_write;
-1d6432fe10c3e72 David Brownell      2006-01-08  654  	device->priv =3D priv;
-1d6432fe10c3e72 David Brownell      2006-01-08  655 =20
-87f39f0493edf70 David Brownell      2009-03-26  656  	device->dev.parent =
-=3D &spi->dev;
-004b5e6031f4e9f Brian Norris        2015-10-30  657  	mtd_set_of_node(devic=
-e, spi->dev.of_node);
-87f39f0493edf70 David Brownell      2009-03-26  658 =20
-34a82443b79dcda David Brownell      2008-07-30  659  	if (revision >=3D 'c')
-34a82443b79dcda David Brownell      2008-07-30  660  		otp_tag =3D otp_setu=
-p(device, revision);
-34a82443b79dcda David Brownell      2008-07-30  661 =20
-5b7f3a500cd097d Artem Bityutskiy    2008-12-18  662  	dev_info(&spi->dev, "=
-%s (%lld KBytes) pagesize %d bytes%s\n",
-5b7f3a500cd097d Artem Bityutskiy    2008-12-18  663  			name, (long long)((=
-device->size + 1023) >> 10),
-34a82443b79dcda David Brownell      2008-07-30  664  			pagesize, otp_tag);
-5cacbfa9fe263b7 Jingoo Han          2013-04-06  665  	spi_set_drvdata(spi, =
-priv);
-1d6432fe10c3e72 David Brownell      2006-01-08  666 =20
-004b5e6031f4e9f Brian Norris        2015-10-30  667  	err =3D mtd_device_re=
-gister(device,
-3a8fb12ae9fdbb7 Dmitry Baryshkov    2011-06-02  668  			pdata ? pdata->part=
-s : NULL,
-3a8fb12ae9fdbb7 Dmitry Baryshkov    2011-06-02  669  			pdata ? pdata->nr_p=
-arts : 0);
-1d6432fe10c3e72 David Brownell      2006-01-08  670 =20
-d4702669b0b64b8 H Hartley Sweeten   2009-10-07  671  	if (!err)
-d4702669b0b64b8 H Hartley Sweeten   2009-10-07  672  		return 0;
-d4702669b0b64b8 H Hartley Sweeten   2009-10-07  673 =20
-d4702669b0b64b8 H Hartley Sweeten   2009-10-07  674  	kfree(priv);
-d4702669b0b64b8 H Hartley Sweeten   2009-10-07  675  	return err;
-1d6432fe10c3e72 David Brownell      2006-01-08  676  }
-1d6432fe10c3e72 David Brownell      2006-01-08  677 =20
+  1473	
+  1474	/*
+  1475	 * ACR configuration, ports the vendor set_aud_acr_pkt(). The N tables
+  1476	 * are keyed by the pixel clock: it equals the TMDS char rate for
+  1477	 * YUV422, is scaled by 16/bpc for YUV420 and by 8/bpc for RGB/YUV444.
+  1478	 * N must be a multiple of 4 for Dolby Digital Plus, but the audio
+  1479	 * codec type is not conveyed by the DRM bridge audio API, so that
+  1480	 * case is skipped.
+  1481	 */
+  1482	static void meson_ivcs_hdmi_audio_set_acr(struct meson_ivcs_hdmi *priv,
+  1483						  unsigned int sample_rate,
+  1484						  enum drm_output_color_format cs,
+  1485						  unsigned int bpc,
+  1486						  unsigned long long tmds_char_rate)
+  1487	{
+  1488		unsigned long long pixel_freq = tmds_char_rate;
+  1489		u32 n;
+  1490	
+  1491		/* CTS is generated from the measured TMDS clock, no FRL */
+  1492		regmap_clear_bits(priv->regmap_core, ACR_CTS_CLK_DIV_IVCTX,
+  1493				  ACR_CTS_CLK_DIV_IVCTX_FRL_SEL);
+  1494	
+  1495		if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR420)
+  1496			/* half of the pixels are carried by the TMDS link */
+> 1497			pixel_freq = tmds_char_rate * 16 / bpc;
+  1498		else if (cs != DRM_OUTPUT_COLOR_FORMAT_YCBCR422)
+> 1499			pixel_freq = tmds_char_rate * 8 / bpc;
+  1500	
+  1501		if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR422)
+  1502			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate,
+  1503							      COLORDEPTH_24B,
+  1504							      pixel_freq / 1000);
+  1505		else if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR420)
+  1506			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate, bpc,
+  1507							      pixel_freq / 2 / 1000);
+  1508		else
+  1509			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate, bpc,
+  1510							      pixel_freq / 1000);
+  1511	
+  1512		/* reg_aud_n is a 24 bits value, programmed as 3 bytes, little endian */
+  1513		regmap_write(priv->regmap_core, N_SVAL1_IVCTX, n & 0xff);
+  1514		regmap_write(priv->regmap_core, N_SVAL2_IVCTX, (n >> 8) & 0xff);
+  1515		regmap_write(priv->regmap_core, N_SVAL3_IVCTX, (n >> 16) & 0xff);
+  1516	}
+  1517	
 
-:::::: The code at line 640 was first introduced by commit
-:::::: 1d6432fe10c3e724e307dd7137cd293a0edcae80 [PATCH] spi: mtd dataflash =
-driver
-
-:::::: TO: David Brownell <david-b@pacbell.net>
-:::::: CC: Greg Kroah-Hartman <gregkh@suse.de>
-
---=20
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
