@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798060003;
-	b=FNtfFrNjrwRHx/i1U4xfo4EY249Ta6oslErBpRPFSSAgRLrXHM4aeKT/5PWdqmmIoqjU
-	 sil+9ccw3LvokyfJEERWsHPsTAzL/Xm1yQi14sK59/9RzJOggfXYTKjPTWJJ1yn8JVmya
-	 r80lDQ1u45IkYgXRejpGvmgjuP/WvXd+eWTbnBAUbHXOkTkXJ3O7W+n7kmlcP9wuMVRvy
-	 i8GXJ3b2h6UrhJWV3vEWrkjtM6RJ7+G8Wgg+aFwg4IplItWPEarXwHmjrDXlE0WxoiH3V
-	 n4HMYcXtlosD7VKvqISj53ET0B7MNQfrKK6p30QI5Y/4NPue0CFSNKfsT/4mry2yaqA==
+	t=1798061261;
+	b=d+sCQBeNhdDWQnug5OkRWZesc6mpmBaYf4F6z8WjlidbHJSgRCqS+rA+egyj9zYoaf4h
+	 Gfx4L55690Hv0jpMceo69zG9sXkdLpEVj9JbgVHBgQmCEfDH+aCVL0vqu38R+xZ9hkM92
+	 80P8rWKmT12q5+yJI/ruXYHVW/ly5B4PYr6IDgGc4GWIXGTYVskcbL7dqN0mh6yiPsmc3
+	 NfpTfcGawD7I5cN6nJIYBapNrA3ToMEGiW3W45uqyFWfA0G7S8QB88OY+DWbx+sZVIw3x
+	 XOT4Ty48BCzZ6V6bNdKtaVF4O4GBEdMYPTAR1QU3OeA8lMBAs5E+VT0P/kkILLbS7Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798060003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798061261;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=/gkj6PcHwugDP5UmiXWYboSdrp2rvzzXj/EseElgX9k=;
-	b=yNgJkbPCQibaN4YuZJPyEluQja5ECEisMUBtV/3qQxAls6f/CKac8cGK3EkleCh2tkMX
-	 MSyuM98uiX0AUPyWaZZkLyYZikr6cekUNfoBBvUfQJihLx8OrzGOmlBFds/1LitSQEF8W
-	 M9jVHlK7JvzdaYBWGCvAT2IwEcGoc2882+O2mYFHCiY3+8FyDZssVKaPuBtOIA9ga/9Jv
-	 5Cu08kB40WsOwjpRWf3KfVjXmKo+6NCkJet5YFIEvCigRdw7lCyjoIrFs7qjLTeotSdBm
-	 tSLXKD7UW8IN83ddmPK5Ux9bg7KpDVefOdV6spGOmeHH8arZRGBBSrNGyLWOc7/cc/Q==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dwWohyc0fEL5KB9C9CsH6ixhhU7dPJaL5ByxpkiOHKw=;
+	b=YiewQOzMfvXdTc2uCU4Vf0ir4wpHHPTc82yHabYGxiaOn8EWj7cpNhKXAjbMhJzmewoB
+	 dqoylVyh6XSfULaF8CHU/SWrQC3UbtyTX0uIwFQXVT+kJ9BFgS8wQ+6qk2QZMiHncJUOv
+	 j/swXNqZZXQg9ID6gOZNphkliFuIEgvY/ZYXg464bTy68J6pZgbGu+TkG9BmDUmPjdA34
+	 r7o0PyF/mNdSFaP2xqasbB2hgfqBRmE3k5WRt70JudD8Twp51ie1MZeH0VpVPqy3LkQth
+	 uaQ2aHODz+KVsA5qW3/i6EgEk+zlRxgSPAH9fsAtbt0Ci1YVNgZPHOOcotrRFWmtXZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="adadGq/o";
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BHvJKNO6;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE5BB606A68E
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 23 Dec 2026 21:06:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE5BB606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6053E606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 23 Dec 2026 21:27:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6053E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=adadGq/o
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BHvJKNO6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798060003; x=1829596003;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=/gkj6PcHwugDP5UmiXWYboSdrp2rvzzXj/EseElgX9k=;
-  b=adadGq/o8aNLegHZaUkfTj+w3CRNCNEtw85Ycl2K7wMZj5ifvxz4u+HN
-   Jx0yYESNpIkBfdALOevzSxE3YWonJxw2cSftu/n0tWsuv23I9VGRjc2k6
-   pGsStKG/zBmzvn/bJxf2IRev6ZQlcs+mKO1MH8AdUrHlv6MBd9jq9gYdd
-   K3QkiaFg54n81Ep+SxdXnYFX97NSgZv63KHN+KNhYpvTH7+KNG9Cctk0a
-   IdwEfJTPqyLXRsvljXWUCPgEX3fJOZeBBnEhWzUBGPCbqEd9wMrfIy7cz
-   rUFjiHkGC7tRma6T9qoQ4gu6xBqwvNfHTvGeoJr7SEBzrMqmF+t2mXAuL
-   A==;
-X-CSE-ConnectionGUID: PiRYZY1hQDaCR+2ELDY4AQ==
-X-CSE-MsgGUID: CpOkZNocQfKbBWg1Hx07mw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7064935"
+  t=1798061260; x=1829597260;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=bEM3pBZzp3igaAVKXf3wyapODzANSjD2yNDw2fUrDks=;
+  b=BHvJKNO6XOjmYIYWvVhIaZwseHPOD3f2g+DVqcsDsMRVGXMgvmhI7Hdu
+   diNnnIMQXCmiYrMKx33diF3yj7PJmm5I++A13TbzINbEHe2fnIPYXuwgP
+   9TbYM1etFy5AC++jMCMu8KYD/DjdXHdglr7DZpBtImvI/In88KFQDN3es
+   Zk1cHFoAlbTQZJqsm1ormMBXyAhRx3ezu2zNYxb72E/5ETYe+oDFdfT44
+   nGtr+NtNZhBmK83hqZ4XdNKmniXvl5hQng6M3xWysFOfDbYF2x4VjAnmH
+   GfMK9FSksPM6WA6SWkySejne7wBD5sSLdMyUND59jl9axUadTeStKgtPe
+   w==;
+X-CSE-ConnectionGUID: bGsJKo9HRY2rY75e1ce2nQ==
+X-CSE-MsgGUID: SWxgf7+/RbuqDpyi7K7cQw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="1934213"
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7064935"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 13:06:43 -0800
-X-CSE-ConnectionGUID: TVStX+w6SGine63FQAkDsA==
-X-CSE-MsgGUID: pr1zp4SBRdmWlXEZvl/z8w==
+   d="scan'208";a="1934213"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 13:27:40 -0800
+X-CSE-ConnectionGUID: V6FNNg3FS5ix/49aATJzyw==
+X-CSE-MsgGUID: yuJQGW98S/OZbyXK1rdu0w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19141486"
+   d="scan'208";a="19324640"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 23 Dec 2026 13:06:38 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 23 Dec 2026 13:27:38 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgTXg-000000001TP-07XI;
-	Wed, 23 Dec 2026 21:06:36 +0000
-Date: Wed, 23 Dec 2026 22:06:16 +0100
+	id 1xgTs0-000000001Tx-2f03;
+	Wed, 23 Dec 2026 21:27:36 +0000
+Date: Wed, 23 Dec 2026 22:27:06 +0100
 From: kernel test robot <lkp@intel.com>
-To: Robert Marko <robimarko@gmail.com>, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
-	abelvesa@kernel.org, ilia.lin@kernel.org, rafael@kernel.org,
-	viresh.kumar@linaro.org, zhongqiu.han@oss.qualcomm.com,
-	ulfh@kernel.org, lgirdwood@gmail.com, broonie@kernel.org,
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Robert Marko <robimarko@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>,
-	Konrad Dybcio <konrad.dybcio@linaro.org>,
-	Julius Bairaktaris <julius@bairaktaris.de>
-Subject: Re: [PATCH v2 2/6] pmdomain: qcom: add CPRv4 power domain driver for
- IPQ8074
-Message-ID: <20261223215718.NUrEVVR9-lkp@intel.com>
-References: <20261222191825.1086039-3-robimarko@gmail.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android15-6.6 0/18]
+ drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.c:68:34: warning: unused variable
+ 'i2c_hid_acpi_prp0001_of_match'
+Message-ID: <20261223222105.oVVJdotg-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -91,328 +83,52 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222191825.1086039-3-robimarko@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Robert,
+Hi =E8=B0=A2=E8=87=B4=E9=82=A6,
 
-kernel test robot noticed the following build errors:
+FYI, the error/warning still remains.
 
-[auto build test ERROR on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
+tree:   https://android.googlesource.com/kernel/common android15-6.6
+head:   24ed9ed6cd5a870ca1d9053c5df39830c31aa767
+commit: f54c3219db759d3f0eb70172be5c50a080ff784d [0/18] HID: i2c-hid: Refac=
+tor _DSM helper and add i2c-hid-acpi-prp0001 driver
+config: x86_64-randconfig-2001-20261223 (https://download.01.org/0day-ci/ar=
+chive/20261223/20261223222105.oVVJdotg-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7=
+f0e77138b8a5a310dd1d74e74510aa32a3)
+reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
+/20261223/20261223222105.oVVJdotg-lkp@intel.com/reproduce)
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Robert-Marko/dt-bindings-power-document-Qualcomm-CPRv4/20261222-201704
-base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
-patch link:    https://lore.kernel.org/r/20261222191825.1086039-3-robimarko%40gmail.com
-patch subject: [PATCH v2 2/6] pmdomain: qcom: add CPRv4 power domain driver for IPQ8074
-config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261223/20261223215718.NUrEVVR9-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223215718.NUrEVVR9-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
+If you fix the issue in a separate patch/commit (i.e. not just a new versio=
+n of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261223215718.NUrEVVR9-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261223222105.oVVJdotg-lkp=
+@intel.com/
 
-All error/warnings (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
-   In file included from ./arch/sh/include/generated/asm/div64.h:1,
-                    from include/linux/math.h:6,
-                    from include/linux/kernel.h:26,
-                    from include/linux/clk.h:13,
-                    from drivers/pmdomain/qcom/cpr4.c:10:
-   drivers/pmdomain/qcom/cpr4.c: In function 'cpr_configure':
-   include/asm-generic/div64.h:183:35: warning: comparison of distinct pointer types lacks a cast [-Wcompare-distinct-pointer-types]
-     183 |         (void)(((typeof((n)) *)0) == ((uint64_t *)0));  \
-         |                                   ^~
-   drivers/pmdomain/qcom/cpr4.c:1078:9: note: in expansion of macro 'do_div'
-    1078 |         do_div(drv->gcnt, 1000);
-         |         ^~~~~~
-   In file included from include/linux/build_bug.h:5,
-                    from include/linux/bits.h:30,
-                    from include/linux/bitops.h:6,
-                    from drivers/pmdomain/qcom/cpr4.c:9:
->> include/asm-generic/div64.h:195:32: warning: right shift count >= width of type [-Wshift-count-overflow]
-     195 |         } else if (likely(((n) >> 32) == 0)) {          \
-         |                                ^~
-   include/linux/compiler.h:76:45: note: in definition of macro 'likely'
-      76 | # define likely(x)      __builtin_expect(!!(x), 1)
-         |                                             ^
-   drivers/pmdomain/qcom/cpr4.c:1078:9: note: in expansion of macro 'do_div'
-    1078 |         do_div(drv->gcnt, 1000);
-         |         ^~~~~~
->> include/asm-generic/div64.h:199:36: error: passing argument 1 of '__div64_32' from incompatible pointer type [-Wincompatible-pointer-types]
-     199 |                 __rem = __div64_32(&(n), __base);       \
-         |                                    ^~~~
-         |                                    |
-         |                                    u32 * {aka unsigned int *}
-   drivers/pmdomain/qcom/cpr4.c:1078:9: note: in expansion of macro 'do_div'
-    1078 |         do_div(drv->gcnt, 1000);
-         |         ^~~~~~
-   include/asm-generic/div64.h:174:38: note: expected 'uint64_t *' {aka 'long long unsigned int *'} but argument is of type 'u32 *' {aka 'unsigned int *'}
-     174 | extern uint32_t __div64_32(uint64_t *dividend, uint32_t divisor);
-         |                            ~~~~~~~~~~^~~~~~~~
-   include/asm-generic/div64.h:183:35: warning: comparison of distinct pointer types lacks a cast [-Wcompare-distinct-pointer-types]
-     183 |         (void)(((typeof((n)) *)0) == ((uint64_t *)0));  \
-         |                                   ^~
-   drivers/pmdomain/qcom/cpr4.c:1082:9: note: in expansion of macro 'do_div'
-    1082 |         do_div(val, 1000);
-         |         ^~~~~~
->> include/asm-generic/div64.h:195:32: warning: right shift count >= width of type [-Wshift-count-overflow]
-     195 |         } else if (likely(((n) >> 32) == 0)) {          \
-         |                                ^~
-   include/linux/compiler.h:76:45: note: in definition of macro 'likely'
-      76 | # define likely(x)      __builtin_expect(!!(x), 1)
-         |                                             ^
-   drivers/pmdomain/qcom/cpr4.c:1082:9: note: in expansion of macro 'do_div'
-    1082 |         do_div(val, 1000);
-         |         ^~~~~~
->> include/asm-generic/div64.h:199:36: error: passing argument 1 of '__div64_32' from incompatible pointer type [-Wincompatible-pointer-types]
-     199 |                 __rem = __div64_32(&(n), __base);       \
-         |                                    ^~~~
-         |                                    |
-         |                                    u32 * {aka unsigned int *}
-   drivers/pmdomain/qcom/cpr4.c:1082:9: note: in expansion of macro 'do_div'
-    1082 |         do_div(val, 1000);
-         |         ^~~~~~
-   include/asm-generic/div64.h:174:38: note: expected 'uint64_t *' {aka 'long long unsigned int *'} but argument is of type 'u32 *' {aka 'unsigned int *'}
-     174 | extern uint32_t __div64_32(uint64_t *dividend, uint32_t divisor);
-         |                            ~~~~~~~~~~^~~~~~~~
-   drivers/pmdomain/qcom/cpr4.c: In function 'cpr4_corner_init':
->> drivers/pmdomain/qcom/cpr4.c:1362:13: warning: variable 'ring_osc_mask' set but not used [-Wunused-but-set-variable=]
-    1362 |         u32 ring_osc_mask = CPR4_RO_MASK, min_quotient = U32_MAX;
-         |             ^~~~~~~~~~~~~
-   drivers/pmdomain/qcom/cpr4.c: In function 'cpr4_init_parameters':
-   include/asm-generic/div64.h:183:35: warning: comparison of distinct pointer types lacks a cast [-Wcompare-distinct-pointer-types]
-     183 |         (void)(((typeof((n)) *)0) == ((uint64_t *)0));  \
-         |                                   ^~
-   drivers/pmdomain/qcom/cpr4.c:1556:9: note: in expansion of macro 'do_div'
-    1556 |         do_div(drv->ref_clk_khz, 1000);
-         |         ^~~~~~
->> include/asm-generic/div64.h:195:32: warning: right shift count >= width of type [-Wshift-count-overflow]
-     195 |         } else if (likely(((n) >> 32) == 0)) {          \
-         |                                ^~
-   include/linux/compiler.h:76:45: note: in definition of macro 'likely'
-      76 | # define likely(x)      __builtin_expect(!!(x), 1)
-         |                                             ^
-   drivers/pmdomain/qcom/cpr4.c:1556:9: note: in expansion of macro 'do_div'
-    1556 |         do_div(drv->ref_clk_khz, 1000);
-         |         ^~~~~~
->> include/asm-generic/div64.h:199:36: error: passing argument 1 of '__div64_32' from incompatible pointer type [-Wincompatible-pointer-types]
-     199 |                 __rem = __div64_32(&(n), __base);       \
-         |                                    ^~~~
-         |                                    |
-         |                                    unsigned int *
-   drivers/pmdomain/qcom/cpr4.c:1556:9: note: in expansion of macro 'do_div'
-    1556 |         do_div(drv->ref_clk_khz, 1000);
-         |         ^~~~~~
-   include/asm-generic/div64.h:174:38: note: expected 'uint64_t *' {aka 'long long unsigned int *'} but argument is of type 'unsigned int *'
-     174 | extern uint32_t __div64_32(uint64_t *dividend, uint32_t divisor);
-         |                            ~~~~~~~~~~^~~~~~~~
+>> drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.c:68:34: warning: unused variab=
+le 'i2c_hid_acpi_prp0001_of_match' [-Wunused-const-variable]
+      68 | static const struct of_device_id i2c_hid_acpi_prp0001_of_match[]=
+ =3D {
+         |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   1 warning generated.
 
 
-vim +/ring_osc_mask +1362 drivers/pmdomain/qcom/cpr4.c
+vim +/i2c_hid_acpi_prp0001_of_match +68 drivers/hid/i2c-hid/i2c-hid-acpi-pr=
+p0001.c
 
-  1337	
-  1338	/**
-  1339	 * cpr4_corner_init() - Calculate and set-up corners for the CPR HW
-  1340	 * @thread: Structure holding CPR thread-specific parameters
-  1341	 *
-  1342	 * This function calculates all the corner parameters by comparing
-  1343	 * and interpolating the values read from the various set-points
-  1344	 * read from the fuses (also called "fuse corners") to generate and
-  1345	 * program to the CPR a lookup table that describes each voltage
-  1346	 * step, mapped to a performance level (or corner number).
-  1347	 *
-  1348	 * Return: Zero for success, negative number on error
-  1349	 */
-  1350	static int cpr4_corner_init(struct cpr_thread *thread, struct device *cpu_dev)
-  1351	{
-  1352		struct cpr_drv *drv = thread->drv;
-  1353		const struct cpr_desc *desc = drv->desc;
-  1354		const struct cpr_thread_desc *tdesc = thread->desc;
-  1355		int i, level;
-  1356		unsigned int fnum;
-  1357		const struct fuse_corner_data *fdata;
-  1358		struct fuse_corner *fuse, *prev_fuse;
-  1359		struct corner *corner, *prev_corner, *end;
-  1360		struct corner_data *cdata __free(kfree) = NULL;
-  1361		struct dev_pm_opp *opp;
-> 1362		u32 ring_osc_mask = CPR4_RO_MASK, min_quotient = U32_MAX;
-  1363		u64 freq;
-  1364	
-  1365		if (thread->num_corners > tdesc->num_corner_levels)
-  1366			return dev_err_probe(drv->dev, -EINVAL,
-  1367					     "too many CPR performance levels\n");
-  1368	
-  1369		corner = thread->corners;
-  1370		prev_corner = &thread->corners[0];
-  1371	
-  1372		cdata = kcalloc(thread->num_corners, sizeof(*cdata), GFP_KERNEL);
-  1373		if (!cdata)
-  1374			return -ENOMEM;
-  1375	
-  1376		/*
-  1377		 * Interpolate towards the frequency a fuse corner was characterised
-  1378		 * at, also on a variant that does not run that frequency.
-  1379		 */
-  1380		for (i = 0; i < tdesc->num_fuse_corners; i++)
-  1381			thread->fuse_corners[i].max_freq =
-  1382				tdesc->fuse_corner_data[i].max_freq;
-  1383	
-  1384		for (level = 1; level <= thread->num_corners; level++) {
-  1385			opp = dev_pm_opp_find_level_exact(&thread->pd.dev, level);
-  1386			if (IS_ERR(opp))
-  1387				return -EINVAL;
-  1388	
-  1389			fnum = tdesc->fuse_corner_map[level - 1];
-  1390	
-  1391			freq = cpr_get_opp_hz_for_req(opp, cpu_dev, drv->supported_hw);
-  1392			if (!freq) {
-  1393				thread->num_corners = level - 1;
-  1394				dev_pm_opp_put(opp);
-  1395				break;
-  1396			}
-  1397	
-  1398			cdata[level - 1].fuse_corner = fnum;
-  1399			cdata[level - 1].freq = freq;
-  1400	
-  1401			fuse = &thread->fuse_corners[fnum];
-  1402			dev_dbg(drv->dev, "freq: %llu level: %u fuse level: %u\n",
-  1403				freq, dev_pm_opp_get_level(opp) - 1, fnum);
-  1404			if (freq > fuse->max_freq)
-  1405				fuse->max_freq = freq;
-  1406			dev_pm_opp_put(opp);
-  1407	
-  1408			/*
-  1409			 * Make sure that the frequencies in the table are in ascending
-  1410			 * order, as this is critical for the algorithm to work.
-  1411			 */
-  1412			if (level > 1 && cdata[level - 2].freq > freq) {
-  1413				dev_err(drv->dev, "Frequency table not in ascending order.\n");
-  1414				return -EINVAL;
-  1415			}
-  1416		}
-  1417	
-  1418		if (thread->num_corners < 2) {
-  1419			dev_err(drv->dev, "need at least 2 OPPs to use CPR\n");
-  1420			return -EINVAL;
-  1421		}
-  1422	
-  1423		end = &thread->corners[thread->num_corners - 1];
-  1424	
-  1425		/*
-  1426		 * Interpolate each corner's open-loop voltage and target quotient
-  1427		 * between the fuse corner below it and its own fuse corner:
-  1428		 *
-  1429		 *     +                           +
-  1430		 *     |                         v |
-  1431		 *   q |           f c           o |           f c
-  1432		 *   u |         c               l |         c
-  1433		 *   o |       f                 t |       f
-  1434		 *   t |     c                   a |     c
-  1435		 *     | c f                     g | c f
-  1436		 *     |                         e |
-  1437		 *     +---------------            +----------------
-  1438		 *       0 1 2 3 4 5 6               0 1 2 3 4 5 6
-  1439		 *          corner                      corner
-  1440		 *
-  1441		 *    c = corner
-  1442		 *    f = fuse corner
-  1443		 *
-  1444		 */
-  1445		for (i = 0; corner <= end; corner++, i++) {
-  1446			int prev_quot;
-  1447	
-  1448			fnum = cdata[i].fuse_corner;
-  1449			fdata = &tdesc->fuse_corner_data[fnum];
-  1450			fuse = &thread->fuse_corners[fnum];
-  1451			ring_osc_mask &= (u16)(~BIT(fuse->ring_osc_idx));
-  1452			if (fnum)
-  1453				prev_fuse = &thread->fuse_corners[fnum - 1];
-  1454			else
-  1455				prev_fuse = NULL;
-  1456	
-  1457			corner->fuse_corner = fuse;
-  1458			corner->freq = cdata[i].freq;
-  1459			corner->uV = fuse->uV;
-  1460	
-  1461			if (prev_fuse) {
-  1462				corner->quot_adjust = cpr_quot_adjust(corner);
-  1463	
-  1464				/*
-  1465				 * Do not let the target quotient of a ring oscillator
-  1466				 * fall below that of the previous corner. Quotients of
-  1467				 * different ring oscillators are not comparable.
-  1468				 */
-  1469				prev_quot = prev_corner->fuse_corner->quot;
-  1470				prev_quot -= prev_corner->quot_adjust;
-  1471				if (prev_corner->fuse_corner->ring_osc_idx ==
-  1472				    fuse->ring_osc_idx &&
-  1473				    fuse->quot - corner->quot_adjust < prev_quot) {
-  1474					int new_adj = fuse->quot - prev_quot;
-  1475	
-  1476					dev_vdbg(drv->dev, "Monotonic increase forced: %d->%d\n",
-  1477						 corner->quot_adjust, new_adj);
-  1478					corner->quot_adjust = new_adj;
-  1479				}
-  1480	
-  1481				corner->uV = cpr_interpolate(corner, drv->vreg_step);
-  1482			}
-  1483			/* Negative fuse quotients are nonsense. */
-  1484			if (fuse->quot < corner->quot_adjust)
-  1485				return -EINVAL;
-  1486	
-  1487			min_quotient = min(min_quotient,
-  1488					   (u32)(fuse->quot - corner->quot_adjust));
-  1489	
-  1490			corner->max_uV = fuse->max_uV;
-  1491			if (desc->corner_max_uV)
-  1492				corner->max_uV = min_t(int, corner->max_uV,
-  1493							 desc->corner_max_uV[i]);
-  1494			corner->min_uV = fuse->min_uV;
-  1495			if (desc->corner_min_uV)
-  1496				corner->min_uV = max_t(int, corner->min_uV,
-  1497							 desc->corner_min_uV[i]);
-  1498			corner->uV = clamp(corner->uV, corner->min_uV, corner->max_uV);
-  1499			dev_vdbg(drv->dev, "Clamped after interpolation: [%d %d %d]\n",
-  1500				 corner->min_uV, corner->uV, corner->max_uV);
-  1501	
-  1502			/* Make sure that we scale monotonically here, too. */
-  1503			if (corner->uV < prev_corner->uV)
-  1504				corner->uV = prev_corner->uV;
-  1505	
-  1506			corner->last_uV = corner->uV;
-  1507	
-  1508			/* The open-loop voltage is the ceiling of the closed loop. */
-  1509			if (desc->reduce_to_corner_uV && corner->uV < corner->max_uV)
-  1510				corner->max_uV = corner->uV;
-  1511	
-  1512			if (fdata->range_uV)
-  1513				corner->min_uV = max(corner->max_uV - fdata->range_uV,
-  1514						     corner->min_uV);
-  1515	
-  1516			if (corner->min_uV > corner->max_uV)
-  1517				return -EINVAL;
-  1518			corner->uV = clamp(corner->uV, corner->min_uV,
-  1519					   corner->max_uV);
-  1520			/* Without the loop, the corner runs at its open-loop voltage. */
-  1521			if (drv->loop_disabled) {
-  1522				corner->min_uV = corner->uV;
-  1523				corner->max_uV = corner->uV;
-  1524			}
-  1525			corner->last_uV = corner->uV;
-  1526	
-  1527			prev_corner = corner;
-  1528			dev_dbg(drv->dev, "corner %d: [%d %d %d] quot %d\n", i,
-  1529				corner->min_uV, corner->uV, corner->max_uV,
-  1530				fuse->quot - corner->quot_adjust);
-  1531		}
-  1532	
-  1533		return 0;
-  1534	}
-  1535	
+    67=09
+  > 68	static const struct of_device_id i2c_hid_acpi_prp0001_of_match[] =3D {
+    69		{ .compatible =3D "hid-over-i2c" },
+    70		{},
+    71	};
+    72	MODULE_DEVICE_TABLE(of, i2c_hid_acpi_prp0001_of_match);
+    73=09
 
--- 
+--=20
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
