@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798148714;
-	b=DhkiNsuPFDcy1rS6QkZJ9i8rWyHevhpBZ9OUNrgiiBsd6lHiLJpimXx8//Q/lgooVLd8
-	 LAtkVlBfG2L8tTyjaikyZbhsn2JSjTfL99Dxu28EZlZ0seBRj3KfuRH7heGZJDWG4ELzQ
-	 OrO0At3VH3EG4PPbap5yYHv7hAVMHBGwGspWhpeYG+s82lFvgMrcrI77w3aDVGj67ibXX
-	 cp2KxpYG7LDQHAgmmTdfuC9zQOHmr5gX0BSXjeYTOrgUYCXxjqkMx0VsdAgvTQCsfX39D
-	 YDT3OowKC78eNZ6hmeTwqtuIx/OLlBtXnSGA+Do4D/Vg6ZpHdqJfxWjXlxvsA6c38lw==
+	t=1798151173;
+	b=gBjg/AsLpxkHyaJ6vTCcoIRLmDnViaFwzalauWTQjR048jG8o+3uTw4no1adOwcd+kiw
+	 FmHuJ4kxp+uO7t727/r9XWtvns+72hF6X9SRb/peHmknu3P+Ew80nPkozJc41yLqqyA6h
+	 QoYQ4v+85MAkjzduEmrsKlQO65Y2rI3yA5Bim3/FBZ1mPB4PU8je4JiekepANhcD2iqIO
+	 VVuq1A4kZwXyim39h8tKcpFKVq/okCkUcLBHCR8HMENRaARy+ijXAV4djr7KttJGCn18q
+	 O35rFNflEvV6vxfTgibJObQzCi6Y2Z6y+Fuftar7Z2U1CB8Eyv+dGZgfivyEMgV/fBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798148714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798151173;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=4YMwD4i8EcgZhjwjXpVcDUu4DlNmXqFxIU4qn0sKAvw=;
-	b=Ho0wDPkn3o5denZVAuBDZTuFVEJif918N7H2QiJiqZN5uzQuS7guzfldtkDDgCOqYJSW
-	 +VKUiV1kvrGsdZReOA8ydazRXrXCsnoexQb6w1By19uRGI4ASvPzYgamz62CrrdjNkj8x
-	 65kOHUs9Wur+AHSwEXnIeSOv98qftSZQpHBmy3xYmBngENg4Pm3fv2vcEn0d1kW9Aqiqe
-	 0y3+JcE9r1FYUE+C/1KtMT1o6bZOCr/oN246Bg40yfNWlbRyB6AD9n4PmXHyJrf+Q0lei
-	 9KPVAI1CHpA2dZPFPt3vGF1ReiWauZurmOwQI7oVSeaj4nMvMn+WS3FO/24wCPoyy1w==
+	bh=w+9SmUvo4lAMF+Ttqw6efw6lgUIoM4lYz0rwH6tnUh0=;
+	b=FQghNBxgQR7ENqBuX7gO/lMJXmmrqaz8g4V6nLhM90izW7cI/AkeTnfdpL3xGi0WXpe8
+	 h00ckqo0t1wh4yrqOu7EtUx6iOUxkh8I/hXxrKm0L7WMCWxhXkWNeGg3FyI2GTlvEzBvG
+	 oBGaF/Ie6TX7IR4ZLfyu3RYLWPkxospPDvQxjOomyuNJHZ/hJxvej5GTqBcf2Q0svd+eZ
+	 vd81J5PN2KeXqh2FAPtUiGbSr+reIlMKxQ2mutqIPJQWwJKR0Q67x/tP86U+CyiSCECl1
+	 cnQ0qQOaL4UkP3m7SVls5SO5RxdnAzG93vqNtyZ5jgJxyZInQwW9mGbAR0neD98SjaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fz2cZ4rl;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DOYC+Okf;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38019606A33A
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 24 Dec 2026 21:45:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38019606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D2A7606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 24 Dec 2026 22:26:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D2A7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fz2cZ4rl
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DOYC+Okf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798148712; x=1829684712;
+  t=1798151173; x=1829687173;
   h=date:from:to:cc:subject:message-id;
-  bh=4YMwD4i8EcgZhjwjXpVcDUu4DlNmXqFxIU4qn0sKAvw=;
-  b=fz2cZ4rlvb9RS5JwAl5VFvHZS2coZ6GFuzDYAfCyVWjVJDOu8XC1DTk8
-   6HOVir+UVAC99l6wuSdAewryp07370zWNOgdv5a3K93+ajZLQaOaFPf/P
-   6GaeI8lXS5nScI6GI/lwK00mAxUW9PXlwlAFYvsxHRZ2hq1xjhQVGanS3
-   0EFnJ2GwvlnOw3oFwTn7Jd+H4ommAEgEoRvZTUTVANCAS5AgTxTKuioVe
-   XQr8PUofyJU2Vfbr7WRUklXU/hXTlA5iUlOvzPhnV7kAr5k9Jy6I2fIiE
-   DxksJ4jBmRWAqYAOZ79ZuhKvCt39aiRi9ZHOpXJiktptOz4gdBj+fAlow
-   g==;
-X-CSE-ConnectionGUID: YpqfTySeTI+gNW7oo8xcEw==
-X-CSE-MsgGUID: bhHJFG/URSqVh/0/Ky1nbw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7115446"
+  bh=w+9SmUvo4lAMF+Ttqw6efw6lgUIoM4lYz0rwH6tnUh0=;
+  b=DOYC+Okfx550Jj9cjC/SiHiWpob5R2GOIyA3DJxLUKaHN2e4b/Rtxn15
+   cx2M6XW3DuoxzfgP+gYi1o0aCsKXurxJcVMrH+1VbEGtMW7pLn8ebfP20
+   ujD5YIV7AA0PCtpKkX+tU1MnVz3QBh9ChpMwGJFGck6D592FULaRLqG8i
+   OLS7F281OfUv9QfpSNRjoXa08GOaqLgf6h+9PPFqjFBxubMqobwyJ/4Vw
+   mGeq/k01uLLde1i6rh1pd7WkdpbmqrYBnny+di+/gm+aAiU+e45dj71+O
+   oRTcS7XjPP9rgOh7gA/JbMjduf6CSWaOua14fMpluPGd3Ah4s9hQZlDO/
+   Q==;
+X-CSE-ConnectionGUID: /hugP7fQQBuhv927BPp9PA==
+X-CSE-MsgGUID: hqUxGObnSIKAsiPra7j/ow==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7274232"
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7115446"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 13:45:11 -0800
-X-CSE-ConnectionGUID: HlN1aRDMTy6JdxzfDV7cvw==
-X-CSE-MsgGUID: p4Td1dKkRpuWzA3GdVREjQ==
+   d="scan'208";a="7274232"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 14:26:12 -0800
+X-CSE-ConnectionGUID: //4DkYLbTpmwSU8sWHK1Aw==
+X-CSE-MsgGUID: 4eFdhiqfTEidObtKh8IwyQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="21266458"
+   d="scan'208";a="19925554"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 13:45:11 -0800
+  by fmviesa009.fm.intel.com with ESMTP; 24 Dec 2026 14:26:10 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgqcW-000000001z9-0Bd4;
-	Thu, 24 Dec 2026 21:45:08 +0000
-Date: Thu, 24 Dec 2026 22:44:23 +0100
+	id 1xgrGC-000000001zv-3Dgq;
+	Thu, 24 Dec 2026 22:26:08 +0000
+Date: Thu, 24 Dec 2026 23:25:36 +0100
 From: kernel test robot <lkp@intel.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
+To: cros-kernel-buildreports@googlegroups.com
 Cc: oe-kbuild-all@lists.linux.dev
-Subject: [miquelraynal:macronix/upstreaming/spi-mem-cycles 33/84]
- drivers/spi/spi-dw-core.c:774:undefined reference to
- `spi_mem_compat_dummy_nbytes'
-Message-ID: <20261224223900.cUJg8920-lkp@intel.com>
+Subject: [android-common:android15-6.6 1/1] kismet: WARNING: unmet
+ direct dependencies detected for USB_PHY when selected by
+ GKI_HIDDEN_USB_CONFIGS
+Message-ID: <20261224231758.OsocWGqi-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,83 +81,23 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://github.com/miquelraynal/linux-0day.git macronix/upstreaming/spi-mem-cycles
-head:   f3ae4ecf33642ae2cfbdf230fab1a66d39f74d44
-commit: e9afd83c342cc120318521fb53f182df9b16e17e [33/84] spi: dw-core: Consume dummy cycles directly
-config: sh-randconfig-2200-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224223900.cUJg8920-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224223900.cUJg8920-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android15-6.6
+head:   c0a5051a72853684b8d1badb447b68bed00a3f92
+commit: adb016dd5328f53cccfabd3af74fd1be9ca02fad [1/1] ANDROID: GKI: Enable CONFIG_USB_PHY for usb drivers like dwc3
+config: arm64-kismet-CONFIG_USB_PHY-CONFIG_GKI_HIDDEN_USB_CONFIGS-0-0 (https://download.01.org/0day-ci/archive/20261224/20261224231758.OsocWGqi-lkp@intel.com/config)
+reproduce: (https://download.01.org/0day-ci/archive/20261224/20261224231758.OsocWGqi-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224223900.cUJg8920-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224231758.OsocWGqi-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
-
-   sh4-linux-ld: drivers/spi/spi-dw-core.o: in function `dw_spi_supports_mem_op':
->> drivers/spi/spi-dw-core.c:774:(.text+0x56c): undefined reference to `spi_mem_compat_dummy_nbytes'
-   sh4-linux-ld: drivers/spi/spi-dw-core.o: in function `dw_spi_supports_enh_mem_op':
->> drivers/spi/spi-dw-core.c:761:(.text+0x5ec): undefined reference to `spi_mem_op_is_dtr'
-   sh4-linux-ld: drivers/spi/spi-dw-core.o: in function `dw_spi_init_mem_buf':
-   drivers/spi/spi-dw-core.c:825:(.text+0x13f8): undefined reference to `spi_mem_compat_dummy_nbytes'
-
-
-vim +774 drivers/spi/spi-dw-core.c
-
-ed1e4b288e575d6 Changhuang Liang 2026-10-28  730  
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  731  static bool dw_spi_supports_enh_mem_op(struct spi_mem *mem,
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  732  				       const struct spi_mem_op *op)
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  733  {
-012c1b04f528c86 Changhuang Liang 2026-08-03  734  	struct dw_spi *dws = spi_controller_get_devdata(mem->spi->controller);
-012c1b04f528c86 Changhuang Liang 2026-08-03  735  
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  736  	if (op->addr.nbytes != 0 && op->addr.buswidth != 1 &&
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  737  	    op->addr.buswidth != op->data.buswidth)
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  738  		return false;
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  739  
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  740  	if (op->addr.nbytes >= 8)
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  741  		return false;
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  742  
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  743  	if (op->cmd.buswidth != 1 && op->cmd.buswidth != op->addr.buswidth &&
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  744  	    op->cmd.buswidth != op->data.buswidth)
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  745  		return false;
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  746  
-e9afd83c342cc12 Miquel Raynal    2026-12-10  747  	if (spi_mem_op_is_dtr(op) && !dw_spi_supports_enh_ddr_op(op))
-ed1e4b288e575d6 Changhuang Liang 2026-10-28  748  		return false;
-ed1e4b288e575d6 Changhuang Liang 2026-10-28  749  
-e9afd83c342cc12 Miquel Raynal    2026-12-10  750  	if (op->dummy.ncycles && op->data.dir == SPI_MEM_DATA_OUT)
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  751  		return false;
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  752  
-ed1e4b288e575d6 Changhuang Liang 2026-10-28  753  	if (dw_spi_enh_wait_cycles(op) > FIELD_MAX(DW_SPI_ENH_CTRLR0_WAIT_CYCLE_MASK))
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  754  		return false;
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  755  
-012c1b04f528c86 Changhuang Liang 2026-08-03  756  	if ((dws->quirk_flags & DW_SPI_QUIRK_JHB100) && op->addr.nbytes &&
-012c1b04f528c86 Changhuang Liang 2026-08-03  757  	    op->addr.nbytes != 3 && op->addr.nbytes != 4)
-012c1b04f528c86 Changhuang Liang 2026-08-03  758  		return false;
-012c1b04f528c86 Changhuang Liang 2026-08-03  759  
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  760  	return spi_mem_default_supports_op(mem, op);
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03 @761  }
-f6b36efcbe01c88 Sudip Mukherjee  2026-08-03  762  
-6423207e57ea538 Serge Semin      2020-10-08  763  static bool dw_spi_supports_mem_op(struct spi_mem *mem,
-6423207e57ea538 Serge Semin      2020-10-08  764  				   const struct spi_mem_op *op)
-6423207e57ea538 Serge Semin      2020-10-08  765  {
-6423207e57ea538 Serge Semin      2020-10-08  766  	if (op->data.buswidth > 1 || op->addr.buswidth > 1 ||
-e9afd83c342cc12 Miquel Raynal    2026-12-10  767  	    op->cmd.buswidth > 1)
-e9afd83c342cc12 Miquel Raynal    2026-12-10  768  		return false;
-e9afd83c342cc12 Miquel Raynal    2026-12-10  769  
-e9afd83c342cc12 Miquel Raynal    2026-12-10  770  	if (spi_mem_compat_dummy_nbytes(op) < 0)
-6423207e57ea538 Serge Semin      2020-10-08  771  		return false;
-6423207e57ea538 Serge Semin      2020-10-08  772  
-6423207e57ea538 Serge Semin      2020-10-08  773  	return spi_mem_default_supports_op(mem, op);
-6423207e57ea538 Serge Semin      2020-10-08 @774  }
-6423207e57ea538 Serge Semin      2020-10-08  775  
-
-:::::: The code at line 774 was first introduced by commit
-:::::: 6423207e57ea53826eaae1a14c14fd6d22561b06 spi: dw: Add memory operations support
-
-:::::: TO: Serge Semin <Sergey.Semin@baikalelectronics.ru>
-:::::: CC: Mark Brown <broonie@kernel.org>
+kismet warnings: (new ones prefixed by >>)
+>> kismet: WARNING: unmet direct dependencies detected for USB_PHY when selected by GKI_HIDDEN_USB_CONFIGS
+   WARNING: unmet direct dependencies detected for USB_PHY
+     Depends on [n]: USB_SUPPORT [=n]
+     Selected by [y]:
+     - GKI_HIDDEN_USB_CONFIGS [=y]
 
 -- 
 0-DAY CI Kernel Test Service
