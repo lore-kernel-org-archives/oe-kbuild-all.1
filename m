@@ -1,77 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798099801;
-	b=oWBBxuzZz0k5fbRkpV7Swuu9It1p41x+OWpxRm/ssiKGF2Ro/aXwgBMgyy9+8DtuTutJ
-	 2GCGRO+N790ohdUBZAMyFQKa0JS4Il3FHIOJWKpGFym5/rmF0XPZ8RzTN6YVRbvH7hpyf
-	 UJxZeRDgkgobgiXIdC9g+pcttM2BVsW35CEyC8HFOzwnf1r9safpYKOaI4qcbw6r9AuaW
-	 K8s7o8JYv6NbVhuSpzcB2gbJPY9EQ8ptg63LSuS6svHiuMetUmE8NKrUsU80/muS/OzuW
-	 1XWD3jPmKsJDwTvcnTGs8nzo744YMG8Wg5qCY+OQl9YFfD2wsTgSlh5CTsvTT+jW7+g==
+	t=1798102860;
+	b=o3jR/4TZIM4AyydEAJL+AWDkNuUVnLkIuRP6zCZ0LZg9AYpOJ1O8Fq6LhKz6NG94rr1J
+	 JVzKHtNqQ9R0D3fZ8P+5Rh9UBle+s4dnGTKTvLhLF17btm2bWusiDsOFm6bTvb8zbI0Gc
+	 FVejgsNnSy1S2HfVnhokrLaphXnQfMG//opyL88ccWCsCcivCy/r/0OoSHchdeLjcxV40
+	 vBtSrL+HhIzsoxNcBVX2Bjeh7i1P6GOIVfhQh8rf8V0cKAJlG50PoWh5W7leROVc++tQy
+	 EfT1E59aNqjfwi7MtZiTeU6A4AyOCK95UmablqXzlrzmjjpqKClhm+i2X2I542NhH1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102860;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=FkuuwOyKc2tRQKjqIS99/vLXQAIlJ5GaGMK3X03oVz8=;
-	b=GiQE6UC838GoZ0Y+RCMrEpEBUl5N0pGtuUHPb2UAsOavwIxSX19Z9ps4SYFSB+uJ/nTm
-	 hfE1IdZS6up+wcemgRvT0gqfpFvDar5HYNnXbuuaOk6m4t9dC7kg0aLhJSPKb1GVXsig/
-	 W3ACiSxY/ELfBBkiCmt4m8fbszIbRsuB0xK+RwxHi/RXZKovq6kMp+wupgK8I69n3yF8E
-	 w97DAXSvENc2gncOq7sEpHvfg1LyPSzuP7AssMMBZLoaZttgr6UEmL7wInDPhwb3Q/Q/e
-	 2Nm4/NfcE9Gb6oEx3g4Ya4pbPgNQPQk0d65E3XLHlfWilgJtjwh0RC74+GgFPi432rg==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dWGEltL3tk3bhp1v3fKRsWrr9swNwms1Hr8vy8E2cOI=;
+	b=kg1SmnYatJE3Rd4OLiyBxFhM2c9KYU7KC58XxxcRYXCBZRMK1HLz5zg5RvKlch/ohveO
+	 kYxVkxnG8mWtPBanWv0fqi8wlXFEBRouA5teUbvOB8PhI9nlgzGs3cmBOxSNzRC+ebc2C
+	 cYz+gh3S5kpytGccxrRNvygpfdhqJkjC3JUQkh9jZtx1KQo3aD4EXuUi0tHVobfOEDc8U
+	 EJVwzqFL76R4j31n8EPgirQoCNPolas20dn9hAMEW2xNSso2qFoYpMSMoly4t1bEA5gK+
+	 9Rp27jwYx1p1F0k8dz6+qrEYFUTa5ljDhYLQn4dk4CZXdTgwUV7sMa/qByKIxS6Qv9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n95Ju0Az;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T5CdqEuL;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B28F606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 24 Dec 2026 08:09:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B28F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48998606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 24 Dec 2026 09:01:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48998606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n95Ju0Az
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T5CdqEuL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798099799; x=1829635799;
-  h=date:from:to:cc:subject:message-id;
-  bh=FkuuwOyKc2tRQKjqIS99/vLXQAIlJ5GaGMK3X03oVz8=;
-  b=n95Ju0AzMbBGsE5trQVCeyZosxmWaknfD1TXRlx5I5ytIkoQ/xSSkoXY
-   7oKx5pgKxccMS/o6md1zISzhBUd0ThyFgj1ZECUqbZkDg+stlmm742lPN
-   WfAuCRJVe2qJ+UP4/Zat7lSsuMLz3r8wNdsEOMjC0HockBdz9JlQP1qB+
-   IhUVnv5wnxohNpjtNMTtZIlvveZW6v3mIO8Avy3uo11m+FXjzFRLTAOY8
-   crmHn3ciPNZlbhw8AMH9aEMTp3isRZ3ZEdO+i6PXyKINYHIU/ZCzksF9Q
-   an9FxOCABYHuYVH8QXd5awbiHehJ91txx+XHAQ6CGEAPjad4XkIJLKfcZ
-   A==;
-X-CSE-ConnectionGUID: 5J60V8D2QU+jgmQ8bL9H3g==
-X-CSE-MsgGUID: nWZxxanSSTyuvCL5usz7dA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7128660"
+  t=1798102860; x=1829638860;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dWGEltL3tk3bhp1v3fKRsWrr9swNwms1Hr8vy8E2cOI=;
+  b=T5CdqEuLm4kbshhRf26fw+kr17IJhmkLPlpDxPfCpk1haOQQG9eAtWp9
+   NHMA9zd0uigHxLLzGJcya+Mmq/My56+H72+M3zPYn09FVJPSChgAQS0WP
+   ///wpQ3vVj6r1MMXqx+wIk5uXtx/sfKZDyqaxinRmo5t8AyZD/7m6jh2i
+   eyVlZwN+g7PngZG2916v3QzRGgsJU+pbTx1ETMc+fYMKfLXS3b6era8lm
+   DElEVLIOL8TCrWrrH3UqIcGJcnoTunPhZ8ofdhdhlgFslcfWEoL9XTXaA
+   J+naULDuB3kPY7c1or6fCQQbLcC9NWloLoBEk8Rxpv3MH4M4q4wMfMRC4
+   g==;
+X-CSE-ConnectionGUID: pW9Sc43HT4qHeNi0mTz1rw==
+X-CSE-MsgGUID: 4TLo203CSiGVELaKntoA8w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="6824953"
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7128660"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 00:09:58 -0800
-X-CSE-ConnectionGUID: HTktAEYwS3idSTu4g+moAg==
-X-CSE-MsgGUID: IrysV1cnSJKyrggUiiwp6Q==
+   d="scan'208";a="6824953"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 01:01:00 -0800
+X-CSE-ConnectionGUID: pBFfHK2IT3mu/l4Oag6aQg==
+X-CSE-MsgGUID: SWuio9cWQnKdLUDHOb/i1g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="19379272"
+   d="scan'208";a="19204088"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 24 Dec 2026 00:09:57 -0800
+  by orviesa005.jf.intel.com with ESMTP; 24 Dec 2026 01:00:58 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgdta-000000001kx-2ZKE;
-	Thu, 24 Dec 2026 08:09:54 +0000
-Date: Thu, 24 Dec 2026 09:08:55 +0100
+	id 1xgegx-000000001lj-1Q7D;
+	Thu, 24 Dec 2026 09:00:55 +0000
+Date: Thu, 24 Dec 2026 09:59:58 +0100
 From: kernel test robot <lkp@intel.com>
-To: Josef Bacik <josef@toxicpanda.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jakub Kicinski <kuba@kernel.org>, Mina Almasry <almasrymina@google.com>
-Subject: drivers/net/ethernet/sun/sunvnet_common.c:1184:46: sparse:
- sparse: incorrect type in assignment (different base types)
-Message-ID: <20261224090814.GBiQyJXd-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Frieder Schrempf <frieder@fris.de>, Jean Delvare <jdelvare@suse.com>
+Cc: oe-kbuild-all@lists.linux.dev, Adriana Nicolae <adriana@arista.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Rob Herring <robh@kernel.org>, linux-efi@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Frieder Schrempf <frieder.schrempf@kontron.com>
+Subject: Re: [PATCH v7] firmware: dmi: Add support for reading the SMBIOS3
+ entry point from DT
+Message-ID: <20261224095009.5RvjjkMN-lkp@intel.com>
+References: <20261223-dmi-smbios-from-dt-v7-1-6195c162e1cc@kontron.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,158 +86,108 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223-dmi-smbios-from-dt-v7-1-6195c162e1cc@kontron.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   19ccdec18fd37b0d8444f1eccf231f2e344450a2
-commit: 23fe6ac2e97a932cff1472f81498e2c42810125c net: skbuff: make skb_copy_and_csum_bits() report unreadable frags
-date:   6 weeks ago
-config: sparc-randconfig-r2302-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224090814.GBiQyJXd-lkp@intel.com/config)
-compiler: sparc64-linux-gcc (GCC) 16.2.0
+Hi Frieder,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 204d9a62039b78714199e4e77b03d07618af1f3e]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Frieder-Schrempf/firmware-dmi-Add-support-for-reading-the-SMBIOS3-entry-point-from-DT/20261223-141258
+base:   204d9a62039b78714199e4e77b03d07618af1f3e
+patch link:    https://lore.kernel.org/r/20261223-dmi-smbios-from-dt-v7-1-6195c162e1cc%40kontron.com
+patch subject: [PATCH v7] firmware: dmi: Add support for reading the SMBIOS3 entry point from DT
+config: i386-randconfig-2302-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224095009.5RvjjkMN-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
 sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224090814.GBiQyJXd-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224095009.5RvjjkMN-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 23fe6ac2e97a ("net: skbuff: make skb_copy_and_csum_bits() report unreadable frags")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224090814.GBiQyJXd-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224095009.5RvjjkMN-lkp@intel.com/
 
 sparse warnings: (new ones prefixed by >>)
-   drivers/net/ethernet/sun/sunvnet_common.c:420:32: sparse: sparse: restricted __be16 degrades to integer
->> drivers/net/ethernet/sun/sunvnet_common.c:1184:46: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __wsum [addressable] [usertype] csum @@     got restricted __sum16 @@
-   drivers/net/ethernet/sun/sunvnet_common.c:1184:46: sparse:     expected restricted __wsum [addressable] [usertype] csum
-   drivers/net/ethernet/sun/sunvnet_common.c:1184:46: sparse:     got restricted __sum16
-   drivers/net/ethernet/sun/sunvnet_common.c:1195:46: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __wsum [addressable] [usertype] csum @@     got restricted __sum16 @@
-   drivers/net/ethernet/sun/sunvnet_common.c:1195:46: sparse:     expected restricted __wsum [addressable] [usertype] csum
-   drivers/net/ethernet/sun/sunvnet_common.c:1195:46: sparse:     got restricted __sum16
->> drivers/net/ethernet/sun/sunvnet_common.c:1204:59: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __sum16 [usertype] @@     got restricted __wsum [addressable] [usertype] csum @@
-   drivers/net/ethernet/sun/sunvnet_common.c:1204:59: sparse:     expected restricted __sum16 [usertype]
-   drivers/net/ethernet/sun/sunvnet_common.c:1204:59: sparse:     got restricted __wsum [addressable] [usertype] csum
+>> drivers/firmware/dmi_scan.c:712:11: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void [noderef] __iomem *p @@     got void * @@
+   drivers/firmware/dmi_scan.c:712:11: sparse:     expected void [noderef] __iomem *p
+   drivers/firmware/dmi_scan.c:712:11: sparse:     got void *
+>> drivers/firmware/dmi_scan.c:717:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *addr @@     got void [noderef] __iomem *p @@
+   drivers/firmware/dmi_scan.c:717:25: sparse:     expected void *addr
+   drivers/firmware/dmi_scan.c:717:25: sparse:     got void [noderef] __iomem *p
+   drivers/firmware/dmi_scan.c:742:27: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected char [noderef] __iomem *p @@     got void * @@
+   drivers/firmware/dmi_scan.c:742:27: sparse:     expected char [noderef] __iomem *p
+   drivers/firmware/dmi_scan.c:742:27: sparse:     got void *
+   drivers/firmware/dmi_scan.c:746:41: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *addr @@     got char [noderef] __iomem *p @@
+   drivers/firmware/dmi_scan.c:746:41: sparse:     expected void *addr
+   drivers/firmware/dmi_scan.c:746:41: sparse:     got char [noderef] __iomem *p
+   drivers/firmware/dmi_scan.c:760:19: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected char [noderef] __iomem *p @@     got void * @@
+   drivers/firmware/dmi_scan.c:760:19: sparse:     expected char [noderef] __iomem *p
+   drivers/firmware/dmi_scan.c:760:19: sparse:     got void *
+   drivers/firmware/dmi_scan.c:764:33: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *addr @@     got char [noderef] __iomem *p @@
+   drivers/firmware/dmi_scan.c:764:33: sparse:     expected void *addr
+   drivers/firmware/dmi_scan.c:764:33: sparse:     got char [noderef] __iomem *p
+   drivers/firmware/dmi_scan.c:778:19: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected char [noderef] __iomem *p @@     got void * @@
+   drivers/firmware/dmi_scan.c:778:19: sparse:     expected char [noderef] __iomem *p
+   drivers/firmware/dmi_scan.c:778:19: sparse:     got void *
+   drivers/firmware/dmi_scan.c:791:49: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *addr @@     got char [noderef] __iomem *p @@
+   drivers/firmware/dmi_scan.c:791:49: sparse:     expected void *addr
+   drivers/firmware/dmi_scan.c:791:49: sparse:     got char [noderef] __iomem *p
+   drivers/firmware/dmi_scan.c:809:49: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *addr @@     got char [noderef] __iomem *p @@
+   drivers/firmware/dmi_scan.c:809:49: sparse:     expected void *addr
+   drivers/firmware/dmi_scan.c:809:49: sparse:     got char [noderef] __iomem *p
+   drivers/firmware/dmi_scan.c:814:33: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *addr @@     got char [noderef] __iomem *p @@
+   drivers/firmware/dmi_scan.c:814:33: sparse:     expected void *addr
+   drivers/firmware/dmi_scan.c:814:33: sparse:     got char [noderef] __iomem *p
 
-vim +1184 drivers/net/ethernet/sun/sunvnet_common.c
+vim +712 drivers/firmware/dmi_scan.c
 
-31762eaa0d0804d Aaron Young    2016-03-15  1108  
-31762eaa0d0804d Aaron Young    2016-03-15  1109  static inline struct sk_buff *vnet_skb_shape(struct sk_buff *skb, int ncookies)
-31762eaa0d0804d Aaron Young    2016-03-15  1110  {
-31762eaa0d0804d Aaron Young    2016-03-15  1111  	struct sk_buff *nskb;
-31762eaa0d0804d Aaron Young    2016-03-15  1112  	int i, len, pad, docopy;
-31762eaa0d0804d Aaron Young    2016-03-15  1113  
-31762eaa0d0804d Aaron Young    2016-03-15  1114  	len = skb->len;
-31762eaa0d0804d Aaron Young    2016-03-15  1115  	pad = 0;
-31762eaa0d0804d Aaron Young    2016-03-15  1116  	if (len < ETH_ZLEN) {
-31762eaa0d0804d Aaron Young    2016-03-15  1117  		pad += ETH_ZLEN - skb->len;
-31762eaa0d0804d Aaron Young    2016-03-15  1118  		len += pad;
-31762eaa0d0804d Aaron Young    2016-03-15  1119  	}
-31762eaa0d0804d Aaron Young    2016-03-15  1120  	len += VNET_PACKET_SKIP;
-31762eaa0d0804d Aaron Young    2016-03-15  1121  	pad += 8 - (len & 7);
-31762eaa0d0804d Aaron Young    2016-03-15  1122  
-31762eaa0d0804d Aaron Young    2016-03-15  1123  	/* make sure we have enough cookies and alignment in every frag */
-31762eaa0d0804d Aaron Young    2016-03-15  1124  	docopy = skb_shinfo(skb)->nr_frags >= ncookies;
-31762eaa0d0804d Aaron Young    2016-03-15  1125  	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
-31762eaa0d0804d Aaron Young    2016-03-15  1126  		skb_frag_t *f = &skb_shinfo(skb)->frags[i];
-31762eaa0d0804d Aaron Young    2016-03-15  1127  
-b54c9d5bd6e38ed Jonathan Lemon 2019-07-30  1128  		docopy |= skb_frag_off(f) & 7;
-31762eaa0d0804d Aaron Young    2016-03-15  1129  	}
-31762eaa0d0804d Aaron Young    2016-03-15  1130  	if (((unsigned long)skb->data & 7) != VNET_PACKET_SKIP ||
-31762eaa0d0804d Aaron Young    2016-03-15  1131  	    skb_tailroom(skb) < pad ||
-31762eaa0d0804d Aaron Young    2016-03-15  1132  	    skb_headroom(skb) < VNET_PACKET_SKIP || docopy) {
-31762eaa0d0804d Aaron Young    2016-03-15  1133  		int start = 0, offset;
-31762eaa0d0804d Aaron Young    2016-03-15  1134  		__wsum csum;
-31762eaa0d0804d Aaron Young    2016-03-15  1135  
-31762eaa0d0804d Aaron Young    2016-03-15  1136  		len = skb->len > ETH_ZLEN ? skb->len : ETH_ZLEN;
-31762eaa0d0804d Aaron Young    2016-03-15  1137  		nskb = alloc_and_align_skb(skb->dev, len);
-dc153f850daba6e Aaron Young    2016-03-15  1138  		if (!nskb) {
-31762eaa0d0804d Aaron Young    2016-03-15  1139  			dev_kfree_skb(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1140  			return NULL;
-31762eaa0d0804d Aaron Young    2016-03-15  1141  		}
-31762eaa0d0804d Aaron Young    2016-03-15  1142  		skb_reserve(nskb, VNET_PACKET_SKIP);
-31762eaa0d0804d Aaron Young    2016-03-15  1143  
-31762eaa0d0804d Aaron Young    2016-03-15  1144  		nskb->protocol = skb->protocol;
-31762eaa0d0804d Aaron Young    2016-03-15  1145  		offset = skb_mac_header(skb) - skb->data;
-31762eaa0d0804d Aaron Young    2016-03-15  1146  		skb_set_mac_header(nskb, offset);
-80bfab79b8351c8 Eric Dumazet   2024-02-29  1147  		offset = skb_network_offset(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1148  		skb_set_network_header(nskb, offset);
-80bfab79b8351c8 Eric Dumazet   2024-02-29  1149  		offset = skb_transport_offset(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1150  		skb_set_transport_header(nskb, offset);
-31762eaa0d0804d Aaron Young    2016-03-15  1151  
-31762eaa0d0804d Aaron Young    2016-03-15  1152  		offset = 0;
-31762eaa0d0804d Aaron Young    2016-03-15  1153  		nskb->csum_offset = skb->csum_offset;
-31762eaa0d0804d Aaron Young    2016-03-15  1154  		nskb->ip_summed = skb->ip_summed;
-31762eaa0d0804d Aaron Young    2016-03-15  1155  
-31762eaa0d0804d Aaron Young    2016-03-15  1156  		if (skb->ip_summed == CHECKSUM_PARTIAL)
-31762eaa0d0804d Aaron Young    2016-03-15  1157  			start = skb_checksum_start_offset(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1158  		if (start) {
-31762eaa0d0804d Aaron Young    2016-03-15  1159  			int offset = start + nskb->csum_offset;
-31762eaa0d0804d Aaron Young    2016-03-15  1160  
-98524e04e0500a0 Shannon Nelson 2017-07-06  1161  			/* copy the headers, no csum here */
-31762eaa0d0804d Aaron Young    2016-03-15  1162  			if (skb_copy_bits(skb, 0, nskb->data, start)) {
-31762eaa0d0804d Aaron Young    2016-03-15  1163  				dev_kfree_skb(nskb);
-31762eaa0d0804d Aaron Young    2016-03-15  1164  				dev_kfree_skb(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1165  				return NULL;
-31762eaa0d0804d Aaron Young    2016-03-15  1166  			}
-98524e04e0500a0 Shannon Nelson 2017-07-06  1167  
-98524e04e0500a0 Shannon Nelson 2017-07-06  1168  			/* copy the rest, with csum calculation */
-31762eaa0d0804d Aaron Young    2016-03-15  1169  			*(__sum16 *)(skb->data + offset) = 0;
-23fe6ac2e97a932 Josef Bacik    2026-11-04  1170  			if (skb_copy_and_csum_bits(skb, start,
-31762eaa0d0804d Aaron Young    2016-03-15  1171  						   nskb->data + start,
-23fe6ac2e97a932 Josef Bacik    2026-11-04  1172  						   skb->len - start, &csum)) {
-23fe6ac2e97a932 Josef Bacik    2026-11-04  1173  				dev_kfree_skb(nskb);
-23fe6ac2e97a932 Josef Bacik    2026-11-04  1174  				dev_kfree_skb(skb);
-23fe6ac2e97a932 Josef Bacik    2026-11-04  1175  				return NULL;
-23fe6ac2e97a932 Josef Bacik    2026-11-04  1176  			}
-98524e04e0500a0 Shannon Nelson 2017-07-06  1177  
-98524e04e0500a0 Shannon Nelson 2017-07-06  1178  			/* add in the header checksums */
-98524e04e0500a0 Shannon Nelson 2017-07-06  1179  			if (skb->protocol == htons(ETH_P_IP)) {
-98524e04e0500a0 Shannon Nelson 2017-07-06  1180  				struct iphdr *iph = ip_hdr(nskb);
-98524e04e0500a0 Shannon Nelson 2017-07-06  1181  
-31762eaa0d0804d Aaron Young    2016-03-15  1182  				if (iph->protocol == IPPROTO_TCP ||
-31762eaa0d0804d Aaron Young    2016-03-15  1183  				    iph->protocol == IPPROTO_UDP) {
-98524e04e0500a0 Shannon Nelson 2017-07-06 @1184  					csum = csum_tcpudp_magic(iph->saddr,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1185  								 iph->daddr,
-31762eaa0d0804d Aaron Young    2016-03-15  1186  								 skb->len - start,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1187  								 iph->protocol,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1188  								 csum);
-31762eaa0d0804d Aaron Young    2016-03-15  1189  				}
-98524e04e0500a0 Shannon Nelson 2017-07-06  1190  			} else if (skb->protocol == htons(ETH_P_IPV6)) {
-98524e04e0500a0 Shannon Nelson 2017-07-06  1191  				struct ipv6hdr *ip6h = ipv6_hdr(nskb);
-98524e04e0500a0 Shannon Nelson 2017-07-06  1192  
-98524e04e0500a0 Shannon Nelson 2017-07-06  1193  				if (ip6h->nexthdr == IPPROTO_TCP ||
-98524e04e0500a0 Shannon Nelson 2017-07-06  1194  				    ip6h->nexthdr == IPPROTO_UDP) {
-98524e04e0500a0 Shannon Nelson 2017-07-06  1195  					csum = csum_ipv6_magic(&ip6h->saddr,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1196  							       &ip6h->daddr,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1197  							       skb->len - start,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1198  							       ip6h->nexthdr,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1199  							       csum);
-98524e04e0500a0 Shannon Nelson 2017-07-06  1200  				}
-98524e04e0500a0 Shannon Nelson 2017-07-06  1201  			}
-98524e04e0500a0 Shannon Nelson 2017-07-06  1202  
-98524e04e0500a0 Shannon Nelson 2017-07-06  1203  			/* save the final result */
-31762eaa0d0804d Aaron Young    2016-03-15 @1204  			*(__sum16 *)(nskb->data + offset) = csum;
-31762eaa0d0804d Aaron Young    2016-03-15  1205  
-31762eaa0d0804d Aaron Young    2016-03-15  1206  			nskb->ip_summed = CHECKSUM_NONE;
-31762eaa0d0804d Aaron Young    2016-03-15  1207  		} else if (skb_copy_bits(skb, 0, nskb->data, skb->len)) {
-31762eaa0d0804d Aaron Young    2016-03-15  1208  			dev_kfree_skb(nskb);
-31762eaa0d0804d Aaron Young    2016-03-15  1209  			dev_kfree_skb(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1210  			return NULL;
-31762eaa0d0804d Aaron Young    2016-03-15  1211  		}
-31762eaa0d0804d Aaron Young    2016-03-15  1212  		(void)skb_put(nskb, skb->len);
-31762eaa0d0804d Aaron Young    2016-03-15  1213  		if (skb_is_gso(skb)) {
-31762eaa0d0804d Aaron Young    2016-03-15  1214  			skb_shinfo(nskb)->gso_size = skb_shinfo(skb)->gso_size;
-31762eaa0d0804d Aaron Young    2016-03-15  1215  			skb_shinfo(nskb)->gso_type = skb_shinfo(skb)->gso_type;
-31762eaa0d0804d Aaron Young    2016-03-15  1216  		}
-31762eaa0d0804d Aaron Young    2016-03-15  1217  		nskb->queue_mapping = skb->queue_mapping;
-31762eaa0d0804d Aaron Young    2016-03-15  1218  		dev_kfree_skb(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1219  		skb = nskb;
-31762eaa0d0804d Aaron Young    2016-03-15  1220  	}
-31762eaa0d0804d Aaron Young    2016-03-15  1221  	return skb;
-31762eaa0d0804d Aaron Young    2016-03-15  1222  }
-31762eaa0d0804d Aaron Young    2016-03-15  1223  
-
-:::::: The code at line 1184 was first introduced by commit
-:::::: 98524e04e0500a04fc461195c99e4385001fc18f sunvnet: add support for IPv6 checksum offloads
-
-:::::: TO: Shannon Nelson <shannon.nelson@oracle.com>
-:::::: CC: David S. Miller <davem@davemloft.net>
+   679	
+   680	/**
+   681	 * dmi_scan_from_dt - Find the SMBIOS3 entry point via the device tree
+   682	 *
+   683	 * Non-EFI bootloaders can pass the physical address of the SMBIOS3 entry
+   684	 * point structure in the "smbios3-entrypoint" property of the /chosen node.
+   685	 * The property is encoded as one or two cells.
+   686	 *
+   687	 * Return: true if a valid SMBIOS3 entry point was found, false otherwise.
+   688	 */
+   689	static bool __init dmi_scan_from_dt(void)
+   690	{
+   691		char buf[SMBIOS3_ENTRY_POINT_SIZE];
+   692		const void *prop;
+   693		void __iomem *p;
+   694		u64 addr;
+   695		int len;
+   696	
+   697		if (!IS_ENABLED(CONFIG_OF) || !of_chosen)
+   698			return false;
+   699	
+   700		prop = of_get_property(of_chosen, "smbios3-entrypoint", &len);
+   701		if (!prop || (len != sizeof(u32) && len != sizeof(u64)))
+   702			return false;
+   703	
+   704		if (len == sizeof(u64))
+   705			addr = get_unaligned_be64(prop);
+   706		else
+   707			addr = get_unaligned_be32(prop);
+   708	
+   709		if (addr > PHYS_ADDR_MAX - SMBIOS3_ENTRY_POINT_SIZE)
+   710			return false;
+   711	
+ > 712		p = dmi_early_remap(addr, SMBIOS3_ENTRY_POINT_SIZE);
+   713		if (!p)
+   714			return false;
+   715	
+   716		memcpy_fromio(buf, p, sizeof(buf));
+ > 717		dmi_early_unmap(p, SMBIOS3_ENTRY_POINT_SIZE);
+   718	
+   719		return !dmi_smbios3_present(buf);
+   720	}
+   721	
 
 -- 
 0-DAY CI Kernel Test Service
