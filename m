@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798088638;
-	b=aklhKi5sATUF8mX+UjIqUT55Ba96ebVCo+uIQj0VT4abeLGPhj9Jn/5iliN9tlN3Hrjs
-	 qFP+z0OQxUEJ5cv6PCwHJP4nZ1ZwVfw6a5PvE/SWHDB5LPj6LyC88mzb0zW5YyI/ZFnr0
-	 ugmxYguM8PExNHNn1y6FOW4C+G+jQo6ac0F2mGDmik3JLK1N6Ndnfai5d/TSpY9dX97I9
-	 dBXAqMoekR4gxFQmEn43vX1fBRGtkSSf7cAVExOW9eDk6cYkOSPzLe3Wd9Av6ccz4UB5p
-	 WZZHuxnezUJdh/K1aBGMV4VdjNt1TTK3mPRx8T9mPDI43asJGat8YlFWUDbGP0wVz9A==
+	t=1798093562;
+	b=f+J4qayaKIV71uX9nbp39ZXPe0oqOJ3J0m2z9uRItESunGkYEzmbeuDu293LDupXeFqB
+	 G8ZHx0KCvt3I9ne5BBa3X+nwX/hMAanodtSCZNnGPCxStaQ/X16qB+tpc7h89iJDka8cF
+	 suyrJ9qkVPq/d9ZL44ScEiRsQznceJw5d2P/uNl4xGf/AN2/7gdkhjnpY0cOWGLmeJLfQ
+	 eT8MFONwuIsF+y/C0Y8gOUtt9lfV3yVdRzhPYzyCzADWI+g8jbEw4/wL+jLQa0aVbmn1W
+	 cJuQmaj6HMfF1obtxXIwhJUniJjl11pEYF+oM0YPNnTobF7WqsLvfWdzotUWZH68QVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798088638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798093562;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=dO3A2z3oFbItbUAJfEy60BCXazxyurUyPqXem0Mf7J8=;
-	b=pmnw4gkj4mus99IDqb+Kw2Zg6TIplf4C99EWXd1oZKY7MVbEqWYaQSXeFk7kDqgpVln+
-	 6elY8I7NKma9HKo7SOUt/sxw+6LoMdXZWorSs8dC/jRstP4CeGRSq/nDqQLiFe0KJ85Ic
-	 pF3FvJKZFMgQSenZM9kOGNIndclDf5tGmhhFgGo2DQnYlMYc7BwBKf9X5vTtOVh+BLFyh
-	 n72RI09Lg/EH2B4hNGa8YLnVaThhIXvMexHBsjj4eVxN89iCsc8ommCENfhPYOhK5GJSm
-	 gJcURajPARTKemYYkGVcEGBxgWqDGJzNcgTsNBAQzZtku91fIL1yeoDZw6dqzaVk1dw==
+	bh=h2I5DkshFfDZ4cAq61zVAcrEuTftHvRJP+MevvapHME=;
+	b=oEZM4v2VUpzyuk3JibeuEn12NwVWlz7r4IXiAVDP3X8QZktpQR7VfQKw8yt0B2Y/vwpT
+	 MfdJfgmA8wVE/ITMuT4OB9jH+TrFa0M0keEJ3E1sai3PdVCW2Rvi3bwp/RVi9VmSWDnsM
+	 ej3ilOtBm7A1dDjqekqXhTOADOli+qlXW7eolSdctXK85wao6mzE9XdPIwhkgSAgGInpB
+	 JpasJX/Z2jgCM4+Ygw4oABdnRyuNOVpww1+TaJkSfBkN4nlDxab6+nXJW68Fl+uuT9KWC
+	 sf2e2DGXgBHkTGa2cdRnron2GF9wAg0Ln3QtFGbtcTbdDCDM70tvXaAsFBQv1A6Vo6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZTiwD9mO;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VTMCZWUa;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACBBE606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 24 Dec 2026 05:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACBBE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6C9606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 24 Dec 2026 06:25:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E6C9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZTiwD9mO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VTMCZWUa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798088636; x=1829624636;
+  t=1798093561; x=1829629561;
   h=date:from:to:cc:subject:message-id;
-  bh=dO3A2z3oFbItbUAJfEy60BCXazxyurUyPqXem0Mf7J8=;
-  b=ZTiwD9mOU+fKvaBUNOaYPMci4Z8xH76+46xgp8scQevWrkZNNKE6P/2n
-   6GCuuVOSUTQfZly/K3iV3Nmg+QDYpv44e3GuaZ9TbkzmbIyh5N+5q4wud
-   hMkJ8Ap7SNS1uiUai1s3R2AyluhYLBHhIye9+swIaYMVKYc0Pe3WI+vta
-   jC+g3b/1TngGo7VwIx1Zg2sfe2H/jsKVn1NZcGcfUFPbRIRV01EVfmdUC
-   q0Uk9w9Ja3LMLSXthPPnFRH3oWxl31ssWS5HON7pPikkOzk7iDcbXAJ++
-   vFotIg1QzKt7rD4xWy1UpflB6FtmZ23wjMlc+PSZ4Pp9HrvLPLEBtT8xD
-   g==;
-X-CSE-ConnectionGUID: P+pfxT3bSiiTGynn43KKtg==
-X-CSE-MsgGUID: lDtFfbPRQIyR3jFyI9zRQw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7204512"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7204512"
+  bh=h2I5DkshFfDZ4cAq61zVAcrEuTftHvRJP+MevvapHME=;
+  b=VTMCZWUaxXs0pu3L/chv4gVb6RIXjCWPlIoTQWrMxsy0kYGD4A3OBHni
+   uqYmpkClLjErlrA0Npl/WKayLejfFlhBqfVCmHDp8fK7cFCSlsdHNs6/B
+   ZnzFp1JrYASIID0K9BD5EUf3wqIylk0PJ578v4hVxgpz9/co1u778YPAW
+   2MGk4f7ctly/wxHoCfLfqT/Msnp6Uhfm8sZIOZJZyIusqm5HIgVOPvTqf
+   HCoFmAIYkS+8vtDJvjSKswDP6W7kw+Nac17E2pJJtoSHmRru2gTxzDGKp
+   mC6box2iJLe2Fx4SAL6JgBTd6IYAQ7XVfD+9dlviE9+7aHkkqpZNyNgko
+   A==;
+X-CSE-ConnectionGUID: EhQEYXULQsO1+UPL1TgW4w==
+X-CSE-MsgGUID: PhuIxxzjSEOOEtEjM2zmCw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7343864"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
+   d="scan'208";a="7343864"
 Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 21:03:56 -0800
-X-CSE-ConnectionGUID: RhFUzrOzQiucrduEYaThVg==
-X-CSE-MsgGUID: lx2Gp+xrRT2XvBjhBvxcPw==
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 22:25:57 -0800
+X-CSE-ConnectionGUID: VfOykawgQ9yVVhqrmtCwyg==
+X-CSE-MsgGUID: eyNq5nfKSjGj4JTRnudGdA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19751187"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
+   d="scan'208";a="19761216"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 23 Dec 2026 21:03:54 -0800
+  by fmviesa009.fm.intel.com with ESMTP; 23 Dec 2026 22:25:55 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgazX-000000001hn-2mCi;
-	Thu, 24 Dec 2026 05:03:51 +0000
-Date: Thu, 24 Dec 2026 06:03:23 +0100
+	id 1xgcGu-000000001j1-3tky;
+	Thu, 24 Dec 2026 06:25:52 +0000
+Date: Thu, 24 Dec 2026 07:25:39 +0100
 From: kernel test robot <lkp@intel.com>
-To: Imre Kaloz <kaloz@kernel.org>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Subject: Kernel image exceeds maximum size for relocation!
-Message-ID: <20261224055836.Ee5GVjet-lkp@intel.com>
+ Mark Brown <broonie@kernel.org>
+Subject: drivers/regulator/mt6373-regulator.c:382:2-3: Unneeded
+ semicolon
+Message-ID: <20261224071552.FbbhGGLr-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -82,21 +83,55 @@ Precedence: list
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   902b6b938e50b59e47d86d701f9ad36f24d57a48
-commit: 4694258579888ea1e17707b0acab29423b104748 MIPS: vmlinux.lds.S: Keep .sbss in every vmlinux link
-date:   13 days ago
-config: mips-randconfig-2002-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224055836.Ee5GVjet-lkp@intel.com/config)
-compiler: mips64-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224055836.Ee5GVjet-lkp@intel.com/reproduce)
+commit: 688326acd545a315ea95c1fdecce9e8663a648d5 regulator: Add support for MediaTek MT6373 SPMI PMIC Regulators
+date:   9 days ago
+config: um-randconfig-r2103-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224071552.FbbhGGLr-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 64c41754d504403311cc333e8aa322736fb3e8c3)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 469425857988 ("MIPS: vmlinux.lds.S: Keep .sbss in every vmlinux link")
+| Fixes: 688326acd545 ("regulator: Add support for MediaTek MT6373 SPMI PMIC Regulators")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224055836.Ee5GVjet-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224071552.FbbhGGLr-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+>> drivers/regulator/mt6373-regulator.c:382:2-3: Unneeded semicolon
 
->> Kernel image exceeds maximum size for relocation!
+vim +382 drivers/regulator/mt6373-regulator.c
+
+   364	
+   365	static unsigned int mt6373_regulator_get_mode(struct regulator_dev *rdev)
+   366	{
+   367		struct mt6373_regulator_info *info = rdev_get_drvdata(rdev);
+   368		unsigned int val;
+   369		int ret;
+   370	
+   371		if (info->modeset_reg) {
+   372			ret = regmap_read(rdev->regmap, info->modeset_reg, &val);
+   373			if (ret) {
+   374				dev_err(&rdev->dev, "Failed to get mt6373 mode: %d\n", ret);
+   375				return ret;
+   376			}
+   377	
+   378			if (val & info->modeset_mask)
+   379				return REGULATOR_MODE_FAST;
+   380		} else {
+   381			val = 0;
+ > 382		};
+   383	
+   384		ret = regmap_read(rdev->regmap, info->lp_mode_reg, &val);
+   385		val &= info->lp_mode_mask;
+   386		if (ret) {
+   387			dev_err(&rdev->dev, "Failed to get lp mode: %d\n", ret);
+   388			return ret;
+   389		}
+   390	
+   391		if (val)
+   392			return REGULATOR_MODE_IDLE;
+   393		else
+   394			return REGULATOR_MODE_NORMAL;
+   395	}
+   396	
 
 -- 
 0-DAY CI Kernel Test Service
