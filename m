@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108983;
-	b=S0vYljPzzdRhPqof+sBHZddfbSV3QloqtIM0t6ySzdj2VFKThuqCWWFpGrgRHaAypCAP
-	 NDTrU0Hfii/JkTlrGBKmgHMbDjlYqucXhxC+NpT5Djj7xnDLq0RX2GYAE0c4cVfw+3bfz
-	 ktXif/h7wEiymLFFsvHIsVgxM3aPh5lo7LSI1JoJNoYVV1mnrfdHkpxSug6I4whxnmdFg
-	 MOJPJeujnt2fLDPGzPPcSC4qENy9yEbcpOrX4V7hRjpftC94d4jFHZj+/fIzxJJUA8WFD
-	 YihM3JpiPzVndyWeZ5fqTvzC3EnCiNN2GnlvdR081SrF03GuFHIIBUv2mU0oNETBwBA==
+	t=1798112644;
+	b=dDze43gOGBsRnfZSR8/94u3QjOIjWo3OQaEV9VMFSxj74JV9YbNW4ax8lGB+VcQNMYx4
+	 0wYs6oN+n66jqwyeMH0WDly3q5ez7cmmyUIhELLBZDjJPuIijlfL4q6PKW1esFDMk+gEC
+	 MvrYFHdBoVErUjbsEOvJ8918Gp93ymgBxxl/eK0twV936vEMwec5OJIyWcDEIaNTbOp9s
+	 Gk1Hf7/ySIiMGHesOBVkqGB0jsJhp0xr6pYRKMn2pKZ95M8HAwARnrNUpM8n9PKXCgqMn
+	 tOhUyZZPJ4ky04tH9NS7paeI8hed+xqBjsQMLM6ExR7FLj55/FgVLZf7hX8vnV2uB4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798112644;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=5fcC4Vq3dQqCo+2owfk2bmR2aCH8/a+6Qoq33HsHYFo=;
-	b=Y8F1e3Pju1eYtuJx2vKUA0V26q+r5hAbq7FCZV1ZUyYlL2QfE7xmzzK4h/E1tcluMtY7
-	 b+H/nEBjf6J9jaJoCkT1w29HdbEnkbtxH+igetmVJoXs4dOpOFCJbGzCLZz+4PSSyHlRk
-	 HbFqTU57dTa1LdbczRcbPxX2cEx8DvACfvdji1h717yah38N9jpAB0RJseQ6mOz03te6n
-	 C9vYgx77Mo2QRN6dPMzOVaer79JWnBmUPX9dNny+pIFj/Ga5/tMHmJH5Zne7JiNO5oJN8
-	 dJIsYHwr20J94Zi1G+CXNDpPa2zNMWNPONSmqWhzMUkEC8DAzWCKDMxFYCNzNFWD14w==
+	bh=sz5P8HhJQI/hRZI1a17vJkIxCUMmP0/O2ry2/+GoQEc=;
+	b=kEPlKO9GVZIZton+KLc+V+5J6iAAvr5eLN5HxrW3gIVcRAb5D5d5jn95Y1QUU+xrP0kH
+	 L6Zz9qYUKpUb5gD3CSet9cIdzpYvDSE8cLF4y4uJV81yG4ON7fT7YLmx+3yq3A9fWvBnt
+	 B/u7VEQTrkVWDJK185PmA+Cz5aiZ6R9bScim/eKxwM4CsclslQ4Biyf75YS2tax1Q6vwa
+	 zBo4mTZgetSL1xg+dB/lYrXBDLi0WLnhWcFgmoeRm051laE+AKQBr7CSffafZ0QilEq9A
+	 f8+Nf9UDfEoX8UQD2mKP65cdkL5/rCtauOIaaLBWuizMq0Pt8fxg3BPbKUyYd/tKjsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JYrL6qE7;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cuRqDCLN;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3187606A33A
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 24 Dec 2026 10:43:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3187606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D04606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 24 Dec 2026 11:44:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64D04606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JYrL6qE7
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cuRqDCLN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798108981; x=1829644981;
+  t=1798112643; x=1829648643;
   h=date:from:to:cc:subject:message-id;
-  bh=5fcC4Vq3dQqCo+2owfk2bmR2aCH8/a+6Qoq33HsHYFo=;
-  b=JYrL6qE7woG8zbHZq6TEdZBFk73TB0oBYCzRryVeNdyTV0SH8Ruynf7v
-   IavlLLsRzkH5IiwpyvSZ7deoiS4kBkzWkh/3gmZIxuVMGKAJjJEu2c5pP
-   UODsNiFdWpqtC3syNODBS2Fp5a5lMtEYIdnIRo+kLyny5KzZct3u9kKcN
-   tG2Oub1g8kOAO6qE/3jO0+pfJAF3Wltm7pSROoARt0hkT+sRGDM3QhjMj
-   O276gZXQ6Lv3sVsLrYAheRlXdd2p+2l7JPdOa4sEpWali95B8FPLatmti
-   vSUHMjCOrzcyTVs97BwPuaJXjDVbTqh2d+gSamJKeWW+LlpovabnSBl50
-   Q==;
-X-CSE-ConnectionGUID: pKT7XVA8Sy+s/DszBtWCqA==
-X-CSE-MsgGUID: H2fg/QGkQl2shqj5iTTXTg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7084233"
+  bh=sz5P8HhJQI/hRZI1a17vJkIxCUMmP0/O2ry2/+GoQEc=;
+  b=cuRqDCLNAVFvtusxcC47JuPhyWFm1D+8aP1HX+rLDTuqte+JOclJkZ1A
+   IQEQpCvnJxcp/UO9xPMRTsiKeXWoD3/UHLAWn925Q9E+02YZwkhbVv/Kn
+   9L0dsmvqBwVreTG2WN8KqKevW02hhEd+a0TGS4HFJ5zDS4OyS8qy1ueO4
+   Og8DXs9ei/9fHDvKEhxhQOcAVu1cvwHcFJ66u4a47/4+86aRYbcR3QYXp
+   U4dw0Q/BO+FpA8EgM2Ak/pEIYD/66Q96hJrMWOvAvMQtU1OKnfIMVwg/t
+   5WNzXYcuuJUUAvY0m2EebUq+uRtnsf++sqhj/WNCFlL2+tQPt0Gxghk+L
+   g==;
+X-CSE-ConnectionGUID: nTXqOTQ7RyWCX9QTYJUl/Q==
+X-CSE-MsgGUID: FnFw1MfHRE63Ly9cQqZI/g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7229788"
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7084233"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 02:43:01 -0800
-X-CSE-ConnectionGUID: w6mDMIpgRz20BvzOn6L9/w==
-X-CSE-MsgGUID: FO2uN83YQnivZ9LZKvn06w==
+   d="scan'208";a="7229788"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 03:44:02 -0800
+X-CSE-ConnectionGUID: l/LwcZ9zSJyzvR7/GJ+Z7Q==
+X-CSE-MsgGUID: NLudVPWdTc+6gt2PPd+DTw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="11095624"
+   d="scan'208";a="20209920"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 24 Dec 2026 02:43:00 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 24 Dec 2026 03:44:00 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xggHh-000000001nZ-0OUa;
-	Thu, 24 Dec 2026 10:42:57 +0000
-Date: Thu, 24 Dec 2026 11:42:53 +0100
+	id 1xghEk-000000001ol-1BSv;
+	Thu, 24 Dec 2026 11:43:58 +0000
+Date: Thu, 24 Dec 2026 12:43:52 +0100
 From: kernel test robot <lkp@intel.com>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Peter Zijlstra <peterz@infradead.org>,
- Hongyan Xia <hongyan.xia@transsion.com>
-Subject: hppa-linux-ld: fs/xfs/xfs_trace.o(.text+0x46ae8): cannot
- handle R_PARISC_PCREL17F for preempt_count_add_notrace
-Message-ID: <20261224113926.wS3zJ46M-lkp@intel.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android15-6.6 18/18]
+ arch/arm64/boot/dts/qcom/sc8180x-lenovo-flex-5g.dtb: pci@1c08000
+ (qcom,pcie-sc8180x): Unevaluated properties are not allowed ('perst-gpio',
+ 'reset-names', 'wake-gpio' were unexpected)
+Message-ID: <20261224123739.pAtqLLjC-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -82,25 +82,63 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   19ccdec18fd37b0d8444f1eccf231f2e344450a2
-commit: 3100839ff10eb9e50296c110c284930650ddd951 sched/preempt: Check preempt counts in notrace helpers
-date:   2 weeks ago
-config: parisc-randconfig-2002-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224113926.wS3zJ46M-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224113926.wS3zJ46M-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android15-6.6
+head:   24ed9ed6cd5a870ca1d9053c5df39830c31aa767
+commit: a331e43e9b78f2db1530ef3afe882f3a7f0ca247 [18/18] arm64: dts: qcom: sc8180x: drop duplicated PCI iommus property
+config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261224/20261224123739.pAtqLLjC-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+dtschema: 2026.13.dev3+g7f5e7dc51
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224123739.pAtqLLjC-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 3100839ff10e ("sched/preempt: Check preempt counts in notrace helpers")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224113926.wS3zJ46M-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224123739.pAtqLLjC-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
-
->> hppa-linux-ld: fs/xfs/xfs_trace.o(.text+0x46ae8): cannot reach 000048c5_preempt_count_add_notrace+0, recompile with -ffunction-sections
->> hppa-linux-ld: fs/xfs/xfs_trace.o(.text+0x46ae8): cannot handle R_PARISC_PCREL17F for preempt_count_add_notrace
-   hppa-linux-ld: final link failed: bad value
+dtcheck warnings: (new ones prefixed by >>)
+   	'tbu' was expected
+   	'ddrss_sf_tbu' was expected
+   	[[44, 54], [44, 50], [44, 52], [44, 53], [44, 55], [44, 56], [44, 233], [44, 0]] is too short
+   	from schema $id: http://devicetree.org/schemas/pci/qcom,pcie.yaml
+   arch/arm64/boot/dts/qcom/sc8180x-lenovo-flex-5g.dtb: pci@1c08000 (qcom,pcie-sc8180x): 'oneOf' conditional failed, one must be fixed:
+   	['pipe', 'aux', 'cfg', 'bus_master', 'bus_slave', 'slave_q2a', 'ref', 'tbu'] is too short
+   	'tbu' was expected
+   	'ddrss_sf_tbu' was expected
+   	[[44, 75], [44, 71], [44, 73], [44, 74], [44, 76], [44, 77], [44, 236], [44, 0]] is too short
+   	from schema $id: http://devicetree.org/schemas/pci/qcom,pcie.yaml
+>> arch/arm64/boot/dts/qcom/sc8180x-lenovo-flex-5g.dtb: pci@1c08000 (qcom,pcie-sc8180x): Unevaluated properties are not allowed ('perst-gpio', 'reset-names', 'wake-gpio' were unexpected)
+   	from schema $id: http://devicetree.org/schemas/pci/qcom,pcie.yaml
+   arch/arm64/boot/dts/qcom/sc8180x-lenovo-flex-5g.dtb: pci@1c10000 (qcom,pcie-sc8180x): 'oneOf' conditional failed, one must be fixed:
+   	['pipe', 'aux', 'cfg', 'bus_master', 'bus_slave', 'slave_q2a', 'ref', 'tbu'] is too short
+   	'tbu' was expected
+   	'ddrss_sf_tbu' was expected
+   	[[44, 61], [44, 57], [44, 59], [44, 60], [44, 62], [44, 63], [44, 234], [44, 0]] is too short
+   	from schema $id: http://devicetree.org/schemas/pci/qcom,pcie.yaml
+   arch/arm64/boot/dts/qcom/sc8180x-lenovo-flex-5g.dtb: pci@1c18000 (qcom,pcie-sc8180x): 'oneOf' conditional failed, one must be fixed:
+   	['pipe', 'aux', 'cfg', 'bus_master', 'bus_slave', 'slave_q2a', 'ref', 'tbu'] is too short
+   	'tbu' was expected
+--
+   	'tbu' was expected
+   	'ddrss_sf_tbu' was expected
+   	[[44, 75], [44, 71], [44, 73], [44, 74], [44, 76], [44, 77], [44, 236], [44, 0]] is too short
+   	from schema $id: http://devicetree.org/schemas/pci/qcom,pcie.yaml
+   arch/arm64/boot/dts/qcom/sc8180x-primus.dtb: pci@1c10000 (qcom,pcie-sc8180x): 'oneOf' conditional failed, one must be fixed:
+   	['pipe', 'aux', 'cfg', 'bus_master', 'bus_slave', 'slave_q2a', 'ref', 'tbu'] is too short
+   	'tbu' was expected
+   	'ddrss_sf_tbu' was expected
+   	[[44, 61], [44, 57], [44, 59], [44, 60], [44, 62], [44, 63], [44, 234], [44, 0]] is too short
+   	from schema $id: http://devicetree.org/schemas/pci/qcom,pcie.yaml
+>> arch/arm64/boot/dts/qcom/sc8180x-primus.dtb: pci@1c10000 (qcom,pcie-sc8180x): Unevaluated properties are not allowed ('perst-gpio', 'reset-names', 'wake-gpio' were unexpected)
+   	from schema $id: http://devicetree.org/schemas/pci/qcom,pcie.yaml
+   arch/arm64/boot/dts/qcom/sc8180x-primus.dtb: pci@1c18000 (qcom,pcie-sc8180x): 'oneOf' conditional failed, one must be fixed:
+   	['pipe', 'aux', 'cfg', 'bus_master', 'bus_slave', 'slave_q2a', 'ref', 'tbu'] is too short
+   	'tbu' was expected
+   	'ddrss_sf_tbu' was expected
+   	[[44, 68], [44, 64], [44, 66], [44, 67], [44, 69], [44, 70], [44, 235], [44, 0]] is too short
+   	from schema $id: http://devicetree.org/schemas/pci/qcom,pcie.yaml
+   arch/arm64/boot/dts/qcom/sc8180x-primus.dtb: /soc@0/ufshc@1d84000: failed to match any schema with compatible: ['qcom,sc8180x-ufshc', 'qcom,ufshc', 'jedec,ufs-2.0']
+   arch/arm64/boot/dts/qcom/sc8180x-primus.dtb: ufshc@1d84000 (qcom,sc8180x-ufshc): compatible:0: 'qcom,sc8180x-ufshc' is not one of ['qcom,msm8994-ufshc', 'qcom,msm8996-ufshc', 'qcom,msm8998-ufshc', 'qcom,sa8775p-ufshc', 'qcom,sc8280xp-ufshc', 'qcom,sdm845-ufshc', 'qcom,sm6115-ufshc', 'qcom,sm6350-ufshc', 'qcom,sm8150-ufshc', 'qcom,sm8250-ufshc', 'qcom,sm8350-ufshc', 'qcom,sm8450-ufshc', 'qcom,sm8550-ufshc']
+   	from schema $id: http://devicetree.org/schemas/ufs/qcom,ufs.yaml
 
 -- 
 0-DAY CI Kernel Test Service
