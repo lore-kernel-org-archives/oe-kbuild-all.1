@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798167324;
-	b=knqspOaPgiC0ilT+aGcYyE5gPr6RN6rHgHfNLHx7j9kWEz9tz5Y3zgHEnXEVriNr5DgX
-	 qHgFeFefZxMCLAwC1/C5daNf2uvNkNZCAvve+Y+IBIMcg2Zv9ldxOPM1gq0nTUt307/+b
-	 kt/lCFaL8zWcOsU4e1ztstDWL7iKUbHGZd4e4lfJiAhpnPSQH52/i7RlldkFr3ZO26wkz
-	 RhpWSqxqM0UmwTsNoc6BUP/d0aiA32A0ZY1abJSPXgsTbbQ9QDqgSfH+/7W5Kaiq2ln1t
-	 jqz+dnZAsnszw/PJWMQscpqKfIbN0lIwATziR3meiIEPtNYGXWJHLlKVBO0f7kXdIEA==
+	t=1798168525;
+	b=CYVf65lfIJkuCl3/YchPgrk9QF/D6Y23I/vz7gJdQcCsx8HgXrNxfBznn5ObFNvweDiE
+	 0svqnDmCUxWO+/DbtGye361qwaiAu4TgMpj7Coc7ostVh75RnHushLF6maSvN5VsZoKqS
+	 rma4q+IQF8QFSBiE46Sq8WQMBYFl3KSVQNHWzagFj6AX0R06/+kITS2P5sVwLOPvNZhr+
+	 tHwuFEA9j6DWfIrpDtKDTz1+xOLG/yL01sxqFcMax96GyY+J1PNUp/HqIq5IX3nkd5Qz3
+	 mBycODVX6VFK9tm+/CFTtwnSGL2tddC3NjSuI2C5o/EtjuQQ0CdbHE4dv8q6YkaHtEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798167324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798168525;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=DdQ4ENnChUsTFBB8HkM+oIp/FvJ+3bUIJDX+ud5MKiw=;
-	b=orQ14zfp+X9hlZY1czHOx9Uha4x0UP7GBKs04oEoaDI5qpw8AB7py7NoIm+aSBMiNeJ0
-	 VMRvq9tHYF5ejvkwzp7EqiW+MSbihwQ5Ghfhh6SWvafFOtHGGRJJlXfRnhXjQAcieW8od
-	 P/pEZPIwaiISBIyiuMJ0zQkf+ImQlKzuJ3jQMXaoxzeOY39tUwOpVQYcigAUkaWxy5O9C
-	 Ry3+K9wFUTUw/JluBNbS5kN5rYjfCA9M+SO7Zj4Wd/Uazjyk+M/Ohmm375B0F5GwFj1zX
-	 oR0Q/lam0LhGnK14v2UVw6quafnf3qGbd9z3LfRfRnzN/1TAMhd/+qfRr21rhZ/lUsw==
+	bh=m35smH5Mx+R+c09plv20VBTQByMzu/Axjb9lBrCAMiQ=;
+	b=l8eEJJggfUeAlP7rRQ3+wJuimobXoi0icrq/mdVWQgP0EKYPXMAybzSbrvrsQjwW7Rek
+	 qtrg3ok6PRCF1f0MgdHnUyIbegq89TpCe8swr9vN65+/VqYHlc7f84Bd1Ghy8yaSSvKU6
+	 asnz1UFrZrP8ywt4FyrczIiqx2WK8qy75ZqMVEXKVObB+HzkZHF33XLG6Jl79FuuSrz8B
+	 Eg21i/cnmL8C6t6YLkP+Y2sCbsCLIKofENo1ycGXUGu3AYR7u8hpGe+cZ6ZeY1q/ShsO6
+	 k0x9scy68ydttR9WoHAs+BYmsMrJE4NrjYxHv47sllHoFCRVDO4+myiuDK71MI0LbpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MD9Ua7zj;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Cwg4tXCE;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F448606A321
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 25 Dec 2026 02:55:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F448606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D6F606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 25 Dec 2026 03:15:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03D6F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MD9Ua7zj
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Cwg4tXCE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798167323; x=1829703323;
+  t=1798168524; x=1829704524;
   h=date:from:to:cc:subject:message-id;
-  bh=DdQ4ENnChUsTFBB8HkM+oIp/FvJ+3bUIJDX+ud5MKiw=;
-  b=MD9Ua7zjHROYBtmk5JQpANkbzVCL9782wBqbg5hiJhBxN8+WpsH1qpRS
-   hoTX3FLQnPex+RpbByKNpjRP3EU32ohuC8uPDDpFCIJ6xUsACQeuHbGFV
-   8RCIacjnUvyp4IZJT9LR8TfUg6iWp3Cx9B8Dlo5puIE4cs6sJTpCuvDfT
-   cQMb5gOza4lYf/8zotmI5rCRgBkV2ZkI3Htdumz3J3D5it7d3cKuz1560
-   4XWvsktejbXd1ik9RoG2I7gAvsIkZoIU6iqx1aQrZmo19NjVq0qKBqxiM
-   a5QDbFsmq/lW1lYoVkGuPklcZWqI5VqeX9//An5ph8MB2Vn4JCbIpl/5f
-   w==;
-X-CSE-ConnectionGUID: AhRcPf+XR/uPvFFQ9daWRw==
-X-CSE-MsgGUID: 0pY+JjlXSRayYn2Z7My3LA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7192436"
+  bh=m35smH5Mx+R+c09plv20VBTQByMzu/Axjb9lBrCAMiQ=;
+  b=Cwg4tXCEM/BQY032H/3rFALfA2l0MJNmnS/tJv3DBmSlUw9F7ZhVrzuL
+   IC0uHfE6lySv3gTSWYbcfMeapriav26sON0YjoJhrpAVSV33OiYtecelB
+   bkOZKIngoz0OXDplXixRIbPHQ+bs75e9Az7sj4Mdvnpm8qwgMBuBbw0m5
+   fj+XQRZsiMx8N6ZladnocWXUKEABaPDLNH+xtXuSOnf8JVlyTtf90r4nN
+   uSn9vd0PvAGbc5nac6vnZnoXFR/2qkByTb4/3dvRLqMNHJ5FvL3+QEAf/
+   rok8vtDpijCmj4z3envxbVE9URAI0Zh7tGNaRLa7JiaM86kCmfXYUyMYc
+   A==;
+X-CSE-ConnectionGUID: DJaoeuwqRee9NFubX5Vz8w==
+X-CSE-MsgGUID: frekfemLT5GHAqs4q4buQg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7152249"
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7192436"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 18:55:22 -0800
-X-CSE-ConnectionGUID: 02eK2N9aRZWu7k+RYETlXg==
-X-CSE-MsgGUID: lFdROTLoSgmjf3AJ1b0pJw==
+   d="scan'208";a="7152249"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 19:15:23 -0800
+X-CSE-ConnectionGUID: BHwbRBIiRY2PlK0eRvlXJg==
+X-CSE-MsgGUID: 6jOOmcpGQdS3zB3QWWIV6w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="19733051"
+   d="scan'208";a="19814195"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 24 Dec 2026 18:55:21 -0800
+  by orviesa007.jf.intel.com with ESMTP; 24 Dec 2026 19:15:22 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgvSh-0000000028t-0C9K;
-	Fri, 25 Dec 2026 02:55:19 +0000
-Date: Fri, 25 Dec 2026 03:54:34 +0100
+	id 1xgvm3-0000000029b-2npc;
+	Fri, 25 Dec 2026 03:15:19 +0000
+Date: Fri, 25 Dec 2026 04:15:13 +0100
 From: kernel test robot <lkp@intel.com>
-To: Thorsten Blum <blum@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Subject: include/linux/decompress/mm.h:undefined reference to
- `__ashldi3'
-Message-ID: <20261225034402.UtVcIBZy-lkp@intel.com>
+To: cros-kernel-buildreports@googlegroups.com
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [android-common:android17-6.18 2/2] ld.lld: error:
+ -plugin-opt=-: ld.lld: Unknown command line argument
+ '-split-machine-functions'.  Try: 'ld.lld --help'
+Message-ID: <20261225040511.HYcutlRi-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,25 +81,44 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: 1fc8ecaa6ac2d93549242abb4685fa9f84caecb3 MIPS: decompress: Mark error() and __stack_chk_fail() as __noreturn
-date:   2 weeks ago
-config: mips-randconfig-r2107-20261224 (https://download.01.org/0day-ci/archive/20261225/20261225034402.UtVcIBZy-lkp@intel.com/config)
-compiler: mips-linux-gcc (GCC) 9.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225034402.UtVcIBZy-lkp@intel.com/reproduce)
+tree:   https://android.googlesource.com/kernel/common android17-6.18
+head:   48a0ac47d03ce38abba8ab9322d634389ab8a71c
+commit: 7e1e70c42a88799b5cd626fdca863f639e2d3a63 [2/2] FROMLIST: AutoFDO: Remove the architecture specific config
+config: arm64-randconfig-2004-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225040511.HYcutlRi-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225040511.HYcutlRi-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 1fc8ecaa6ac2 ("MIPS: decompress: Mark error() and __stack_chk_fail() as __noreturn")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261225034402.UtVcIBZy-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261225040511.HYcutlRi-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   mips-linux-ld: arch/mips/boot/compressed/decompress.o: in function `get_bits':
->> include/linux/decompress/mm.h:(.text+0xf8): undefined reference to `__ashldi3'
->> mips-linux-ld: include/linux/decompress/mm.h:(.text+0x16c): undefined reference to `__ashldi3'
+   scripts/dtc/dtc-lexer.lex.c:641:12: warning: variable 'dts_version' set but not used [-Wunused-but-set-global]
+     641 | static int dts_version = 1;
+         |            ^
+   1 warning generated.
+   scripts/sorttable.c:452:12: warning: variable 'long_size' set but not used [-Wunused-but-set-global]
+     452 | static int long_size;
+         |            ^
+   1 warning generated.
+   scripts/mod/modpost.c:61:13: warning: variable 'extra_warn' set but not used [-Wunused-but-set-global]
+      61 | static bool extra_warn;
+         |             ^
+   1 warning generated.
+>> ld.lld: error: -plugin-opt=-: ld.lld: Unknown command line argument '-split-machine-functions'.  Try: 'ld.lld --help'
+   ld.lld: Did you mean '--align-all-functions'?
+   make[3]: *** [arch/arm64/kernel/vdso/Makefile:65: arch/arm64/kernel/vdso/vdso.so.dbg] Error 1 shuffle=4205571385
+   make[3]: Target 'include/generated/vdso-offsets.h' not remade because of errors.
+   make[3]: Target 'arch/arm64/kernel/vdso/vdso.so' not remade because of errors.
+   make[2]: *** [arch/arm64/Makefile:212: vdso_prepare] Error 2 shuffle=4205571385
+   make[2]: Target 'prepare' not remade because of errors.
+   make[1]: *** [Makefile:266: __sub-make] Error 2 shuffle=4205571385
+   make[1]: Target 'prepare' not remade because of errors.
+   make: *** [Makefile:266: __sub-make] Error 2 shuffle=4205571385
+   make: Target 'prepare' not remade because of errors.
 
 -- 
 0-DAY CI Kernel Test Service
