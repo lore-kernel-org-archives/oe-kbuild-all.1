@@ -1,75 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798212472;
-	b=MzuMHsgORisMdZ9wkGfYfYq1yHtvA+7SWExEx5HBhjqf6dJdJ4Dv6nyj+s+47c+JqtsB
-	 Q6iO9y5oDM9Y/EWA5l8wC1TV9wX1sa556iJZ3Ycy6qDy2OJ+pKDK8PSvatfVoCDoOvKTe
-	 nDYtx39dPK1zdD15B7BLmjme0EnXkKL9rwv9Oc7Lkw7lwRuhB4/xtT2i6BeWNQcdLoOf0
-	 ZgtD2i2X6JIrFju96jDBTBV0DmsT1Hr7Pvh/VuhPkIMBi5GYrwAG5YAdBLTJepkTuOBpc
-	 /e5xo10prIrgAOnVM7SS35fQr9K/YmLTSVhLMNnHHBm+5RBX9u9+V5+rcoQVJ44S+PA==
+	t=1798213072;
+	b=U6P34h2pRvBTopLxeF4PPVR5kxM0w+X586aC9M5xmfrwxGz8eH+64r+AKR2tQapReJjl
+	 YV5SMrU3pqHOmAHowol0GzjHq9j7igw8bNuxf9TRCChxSkUwGcXECrvJY9e2FgXA731N5
+	 784LkhB9jtEwcG1jAuHJFTTHakmbI0VgeiJMJ3BWYcZ5ZZzr6lcEtOYMzGVECS0cnIcWU
+	 d7M+3M8EjKaC35lOs4hhYndKDyCawwYVwoPBn4H5DUy+psPF7bbo1oYDTBkpPYDQwOanv
+	 kAJ4bbIU/o7y085IFcZ6gkx8Cue/PNXexoztYwiSl6993G4iQU3v6fN/eiZcvgIUTWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798212472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798213072;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=UWnyjHBx87GcDHMIWPZlrawLs2TBgNd8lzc8n9Tsswc=;
-	b=3pVaxbQR5nssrWIdvezPmFYEjS1IkQk8kbf0pDmeBmhphacxHVFOcNFNhn3Q4tfTiVN2
-	 j/0MqjCImP0O5nz6wsihJhe409BmOOxbQXQZyzQ/6EsGgdcvfl7GsTE9CW3dy2C3QNCPN
-	 uUIhh0koCCfQgT3uAu7RG7APUPdUh7KOXHH+rZSkOkzSSOMy5trAqejxc2RwztQZddIlZ
-	 nLhT37A1hIn9DzsHxh9hLPeHJ1RHxuhzRZQ0NSYgcD9iemLWZmz/01Tub1g3w3XgrOLOQ
-	 69rGMH+JcZjEJ7EexLyqFqXWODHKiWRwQve25tYZH9MiBj6b+YOz3AZEKsVG4ySfkyg==
+	bh=kQES8weB/eVKNuVPvoFaTKEHRt6RFHYyIXonxRMdZ/A=;
+	b=UW6Riz3N3Koh3eUMwLkOc1ozyQWxRJcifCdYm+rLVOQU7iJHy45j88k/lY2Ojlx2MCsU
+	 pN9tCzgyJZ/fQR/1FOZx4IRVdzqf3wdL323eaUTKQ0o6cLeQWd6OwD9ZlRRE1V+SjHd8I
+	 Kq1+lQABf5C+MRrrQo+2vRfhrvl9Nk/mLM1Rswt3Y0vw10fp6QOqyVjcd5NltFOwAcIxm
+	 uh38cl1h3Obleno9y0Y/2H8DkjtDnzUOu6Ppxhv2KR+F9WR1RVBn7LMkhbTNZ/b6YDY0T
+	 ZKoBxCSL5yt0EsP3mAyYv1E7Pozox06tV1TC97H9AyDiZtRtW0cMPqvszUKcgCXAQig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D2Bm1EPG;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="DFR/O0e8";
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A38606A329
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 25 Dec 2026 15:27:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4A38606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E886606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 25 Dec 2026 15:37:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E886606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D2Bm1EPG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DFR/O0e8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798212472; x=1829748472;
+  t=1798213072; x=1829749072;
   h=date:from:to:cc:subject:message-id;
-  bh=U9sN0zp+Z0i/KFpcYtJPPWSr7o5v13WKlaNb+2KdWQ0=;
-  b=D2Bm1EPGzu71NLAvTNxy8tFyjV9eopN/xtx0KCaF3NTEycRDiCyv0Qq3
-   W9wr2i8PyxHljWowvHaRtNbASpifo0P4mdZHARdapjPoglCaXfkh79l55
-   bbYuDBdYf4gCTPe6jWmC5GzhubnlTMueLYj+jsd8JBb3o6RLHYVawK+tx
-   JmULpTDE+ZdeRMIr8/Kdyd0p0Hv0APjeYvxKNFpNbtvPhUOcQ33rqMKkp
-   jtmv4691mp217mwkuM3AhVW3eHm5QM4+GGdB9g7rbnSeAheDMcGmOPEZT
-   QipZ/pb+Cd74EX/1DrCl6GmdfjAxCzPL9bRFvxjI2lOjYW8Ka0Bsa9zzl
-   A==;
-X-CSE-ConnectionGUID: qKLJ0EooQH2BpxB5M0RTRQ==
-X-CSE-MsgGUID: fIGrEKumRYi5DbLfDgzghQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="274743"
+  bh=kQES8weB/eVKNuVPvoFaTKEHRt6RFHYyIXonxRMdZ/A=;
+  b=DFR/O0e8FiTbJnt4pomnDjezfOZvK2lXIcay176i8K/Wk3e3QMXCCkLA
+   2D1udpXi5jIkLmSuuKf+5Ogb0Ua7nEYWkxi3G+ihhs0sMesJqJ1GoFngD
+   zF0/b2ircgUyi7Xt+mAU/0fUJIppke7ZbggEyxX/ALVFlfCh+SshxaXux
+   Xk5aEzLvXn2y/09jDLG0+33DoixUDzvhJh+WLAiMDBhE8S/ZtcxBDq6UT
+   z1uePoc7kjcbPAzLQLEbJNk+NDZWM1O7hS6Q7BYRftOW00symxjZeV6EV
+   VxbU9cZDyrKcH3WcluoU542tqiZ68I2yWn66VMhKAUbkAVoR5JSlCs32O
+   w==;
+X-CSE-ConnectionGUID: 3hjWWrkyTC2K/jh1FZskiA==
+X-CSE-MsgGUID: 5BJ1h8+XSymyc1KKr1E37Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7173293"
 X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="274743"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 07:27:50 -0800
-X-CSE-ConnectionGUID: qdqvm/MGSQ6nRWI95+hn5g==
-X-CSE-MsgGUID: Vrz+SPStRCu0yhF35d4XFA==
+   d="scan'208";a="7173293"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 07:37:51 -0800
+X-CSE-ConnectionGUID: UwXFjWLBS7CHlYN1wXbCAA==
+X-CSE-MsgGUID: cMZr1CudRFmDqeYLvajLpg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="21471391"
+   d="scan'208";a="16389121"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 25 Dec 2026 07:27:50 -0800
+  by fmviesa002.fm.intel.com with ESMTP; 25 Dec 2026 07:37:49 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xh7Cs-000000002SV-3ej1;
-	Fri, 25 Dec 2026 15:27:46 +0000
-Date: Fri, 25 Dec 2026 16:26:50 +0100
+	id 1xh7MZ-000000002Sl-05aP;
+	Fri, 25 Dec 2026 15:37:47 +0000
+Date: Fri, 25 Dec 2026 16:37:25 +0100
 From: kernel test robot <lkp@intel.com>
-To: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [kkdwivedi:typed-arena 7/41] kernel/bpf/core.c:4532:12:
- warning: cast from pointer to integer of different size
-Message-ID: <20261225161711.4jH1iOS4-lkp@intel.com>
+To: "Levin, Alexander (Sasha Levin)" <alexander.levin@verizon.com>
+Cc: oe-kbuild-all@lists.linux.dev, Mark Brown <broonie@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Linux Memory Management List <linux-mm@kvack.org>
+Subject: [himanshujha199640-next:pr/1 6598/6703] warning:
+ (FAULT_INJECTION_STACKTRACE_FILTER && ..) selects FRAME_POINTER which has
+ unmet direct dependencies (DEBUG_KERNEL && ..) || ..)
+Message-ID: <20261225163101.W8MRlSvk-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -80,105 +83,22 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://github.com/kkdwivedi/linux typed-arena
-head:   49f1a12d4c27bbe247ca29895ca9d3d16fbee74a
-commit: dc6d5593cf97d02b518d1e47ebb6c17b632d2c6b [7/41] bpf: Cancel the program when kernel code it called faults in arena
-config: parisc-randconfig-2200-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225161711.4jH1iOS4-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
+tree:   https://github.com/himanshujha199640/linux-next pr/1
+head:   84e5773cd09bf48a2960f0e8372e9eb8e18a307a
+commit: 6f5a8511fec16b9e6a9c19f2017015407e391ad1 [6598/6703] kmemcheck: rip it out
+config: sparc64-randconfig-2200-20261222 (https://download.01.org/0day-ci/archive/20261225/20261225163101.W8MRlSvk-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 7.5.0
 smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225161711.4jH1iOS4-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225163101.W8MRlSvk-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261225161711.4jH1iOS4-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261225163101.W8MRlSvk-lkp@intel.com/
 
 All warnings (new ones prefixed by >>):
 
-   In file included from include/linux/ctype.h:5,
-                    from kernel/bpf/core.c:21:
-   kernel/bpf/core.c: In function 'arena_caller_cb':
->> kernel/bpf/core.c:4532:12: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
-     if (ip >= (u64)__softirqentry_text_start && ip < (u64)__softirqentry_text_end)
-               ^
-   include/linux/compiler.h:57:52: note: in definition of macro '__trace_if_var'
-    #define __trace_if_var(cond) (__builtin_constant_p(cond) ? (cond) : __trace_if_value(cond))
-                                                       ^~~~
-   kernel/bpf/core.c:4532:2: note: in expansion of macro 'if'
-     if (ip >= (u64)__softirqentry_text_start && ip < (u64)__softirqentry_text_end)
-     ^~
-   kernel/bpf/core.c:4532:51: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
-     if (ip >= (u64)__softirqentry_text_start && ip < (u64)__softirqentry_text_end)
-                                                      ^
-   include/linux/compiler.h:57:52: note: in definition of macro '__trace_if_var'
-    #define __trace_if_var(cond) (__builtin_constant_p(cond) ? (cond) : __trace_if_value(cond))
-                                                       ^~~~
-   kernel/bpf/core.c:4532:2: note: in expansion of macro 'if'
-     if (ip >= (u64)__softirqentry_text_start && ip < (u64)__softirqentry_text_end)
-     ^~
->> kernel/bpf/core.c:4532:12: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
-     if (ip >= (u64)__softirqentry_text_start && ip < (u64)__softirqentry_text_end)
-               ^
-   include/linux/compiler.h:57:61: note: in definition of macro '__trace_if_var'
-    #define __trace_if_var(cond) (__builtin_constant_p(cond) ? (cond) : __trace_if_value(cond))
-                                                                ^~~~
-   kernel/bpf/core.c:4532:2: note: in expansion of macro 'if'
-     if (ip >= (u64)__softirqentry_text_start && ip < (u64)__softirqentry_text_end)
-     ^~
-   kernel/bpf/core.c:4532:51: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
-     if (ip >= (u64)__softirqentry_text_start && ip < (u64)__softirqentry_text_end)
-                                                      ^
-   include/linux/compiler.h:57:61: note: in definition of macro '__trace_if_var'
-    #define __trace_if_var(cond) (__builtin_constant_p(cond) ? (cond) : __trace_if_value(cond))
-                                                                ^~~~
-   kernel/bpf/core.c:4532:2: note: in expansion of macro 'if'
-     if (ip >= (u64)__softirqentry_text_start && ip < (u64)__softirqentry_text_end)
-     ^~
->> kernel/bpf/core.c:4532:12: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
-     if (ip >= (u64)__softirqentry_text_start && ip < (u64)__softirqentry_text_end)
-               ^
-   include/linux/compiler.h:68:3: note: in definition of macro '__trace_if_value'
-     (cond) ?     \
-      ^~~~
-   include/linux/compiler.h:55:28: note: in expansion of macro '__trace_if_var'
-    #define if(cond, ...) if ( __trace_if_var( !!(cond , ## __VA_ARGS__) ) )
-                               ^~~~~~~~~~~~~~
-   kernel/bpf/core.c:4532:2: note: in expansion of macro 'if'
-     if (ip >= (u64)__softirqentry_text_start && ip < (u64)__softirqentry_text_end)
-     ^~
-   kernel/bpf/core.c:4532:51: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
-     if (ip >= (u64)__softirqentry_text_start && ip < (u64)__softirqentry_text_end)
-                                                      ^
-   include/linux/compiler.h:68:3: note: in definition of macro '__trace_if_value'
-     (cond) ?     \
-      ^~~~
-   include/linux/compiler.h:55:28: note: in expansion of macro '__trace_if_var'
-    #define if(cond, ...) if ( __trace_if_var( !!(cond , ## __VA_ARGS__) ) )
-                               ^~~~~~~~~~~~~~
-   kernel/bpf/core.c:4532:2: note: in expansion of macro 'if'
-     if (ip >= (u64)__softirqentry_text_start && ip < (u64)__softirqentry_text_end)
-     ^~
-
-
-vim +4532 kernel/bpf/core.c
-
-  4526	
-  4527	static bool arena_caller_cb(void *cookie, u64 ip, u64 sp, u64 bp)
-  4528	{
-  4529		struct bpf_arena_caller *caller = cookie;
-  4530		struct bpf_prog *prog;
-  4531	
-> 4532		if (ip >= (u64)__softirqentry_text_start && ip < (u64)__softirqentry_text_end)
-  4533			caller->softirq = true;
-  4534		scoped_guard(rcu)
-  4535			prog = bpf_prog_ksym_find(ip);
-  4536		/* kernel code, a trampoline, or a program that has nothing to do with the arena */
-  4537		if (!prog || prog->aux->arena != caller->arena)
-  4538			return true;
-  4539		*caller = (struct bpf_arena_caller){ caller->arena, prog, ip, sp, bp, caller->softirq };
-  4540		return false;
-  4541	}
-  4542	
+>> warning: (FAULT_INJECTION_STACKTRACE_FILTER && LATENCYTOP && LOCKDEP) selects FRAME_POINTER which has unmet direct dependencies (DEBUG_KERNEL && (CRIS || M68K || FRV || UML || SUPERH || BLACKFIN || MN10300 || METAG) || ARCH_WANT_FRAME_POINTERS || MCOUNT)
 
 -- 
 0-DAY CI Kernel Test Service
