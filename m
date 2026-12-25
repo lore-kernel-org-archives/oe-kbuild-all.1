@@ -1,92 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798224241;
-	b=Yltme1EsYOUNnxsLFzxVecV6DfRQw3X3NoX1nGV/uPmZrOyPG/K2TZ1dwLAbROzWlxR/
-	 /makoBcQCHe3/LpOeZLbV+p+pXMffby2C1coxRW+GZok4t5OjtkDlUiR1cJK+Y0Xno5cz
-	 LxVAugM7NwUUB3Dhi6thgajWIy34Yfe5qowoOIH5juqlIUG+NMBMB86llbJrUhoreAnWa
-	 cSwvSEgcu+4phOrNXUVqt688Ah7nfzg/vN4IFOeMYy8FT/hzzbosqfzwsb2btsMUE4rFF
-	 CcTxZNUejaO3yKmREjjGAPGk1B8c3i5J0sTbz44syN0D0ZAN00fY5utvABt2UQCE15A==
+	t=1798232761;
+	b=ectJ0N421tRUk5XLzcDGB+GTxDnMP+UytfKzJbejeKpXUfaW1RvEqGQI/8Wf8n4rPMwm
+	 Afz7ONwbLVWSp16Yw5O03+YWGyargHGp/u1xFpmusOkU020oGPLn5nbzNFWxVKwSz2NyM
+	 QNDlHJS17XKe4oD7fa+Dq84guYyJ/8P4FzE20MpBXSXr4MnTi1K5XO+4aSqcz9Zv6+gCn
+	 tMfwXk6sDf7QhdjyArNt9qboSHjbdLGopni0se3dybMlE863+Ix4ig37zJ09VWxR591IE
+	 ouaKvFXPS1uOusmoax4KQ+gnvdP+vDZxMtx/v5lo8iyRq9vq6ITJcQk5QsH/2+EY2Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798224241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798232761;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VYKnZACxHRb50tP/QUWJFogAKozDktQYfLDbkOSvznA=;
-	b=nmKmId71gg3AvpVaBaFmLaeTvbYdpezFSBhD5wnvwUT9hhJS2cOCtz8Fcoxvlbk8tztZ
-	 Kutna527L/SVl1OTCGTupQLIj5gvGT4aO0vUvd+6oVsz8rNpN/y+890BG+O8MIf9nPfIw
-	 a+0MknrzASnxdTeGPoaVe/AN9igIBY/oph+FLV83A03PBj+8HkVC2vH4297ldoTIzii1r
-	 Xd1kKBUNkI9tcWF4bB8aCCk/zuI63tgzs8gNdulvSEVyGE5fRQe+dH82Z1uVi5RlrsfCj
-	 ufdTqemlt+v/O0g/DNHBi4fLoKbsVtjQuuzgFlrS7d+a7HyII4G/Y8BDDjIGfvxoAvw==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=PW22NTMx4OECG5FHccme9agVqsgawTya0e9ImVI2d0I=;
+	b=zgbKSEgr+UzpggYgP5ehuVnaNF2aCPG2hPAwHLL/gM5+kKfNGKnYqygF3ErEd2AkAZC/
+	 DVJqAZZT5SQZWogPKMgUzGQcVPDTM3HteawS5DXXY4HuvQXHe1HrlLaqKJUYc4TOrX2jL
+	 xGHu9B+828+07oBlj6A9f4h85NQtMciQ7ejBPvvy0Yabi8XFsBPs0HE9FPLVA7l2hNJ4O
+	 jzAlxifab08a9UzPZUPQOIOZC8f+wF1Ps/izFuiuU8w8EZyhi0JfjX0zBHfZhFi/4G4dj
+	 O/sTa8U+2ViCwVRjEzZtQ2dtP3QWEWu4cEla6M11XYWo+qdx6DEZn0Q3JRnkp7GgFQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eS1yuMGa;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QYQmRM+F;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E507D606A321
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 25 Dec 2026 18:43:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E507D606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E25C606A31A;
+	Fri, 25 Dec 2026 21:05:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E25C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eS1yuMGa
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QYQmRM+F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798224240; x=1829760240;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=VYKnZACxHRb50tP/QUWJFogAKozDktQYfLDbkOSvznA=;
-  b=eS1yuMGaKu1qgSFmSjVRE7xDHkXd1ZQhZ2xdPXb9UJ0TxgoRdTrwrU3d
-   sZ/e6ZD0jmiNTEytFv1wP9e0NlXZVlCE6YASSQVYQ198HCMRbJGvoWHxL
-   CsLTGUZGeAr+zlf4/yPYS1ModoZF7GX4kv7CyETDUyHFo2DfDi3AZofF5
-   H3cDdOYbKXTU9eBfDZwG6EKvP2vmlXnX4LaHiReQCtJpKU4y4IBOm48SW
-   0LsebcUKZUSl+4MCFllsHe/7Q5XA9lIsPP7MB5yWOKhNx0+G7eC/29MyA
-   cE5nX1c8GS6hiBravjqTWMya2QWuNL0GcBGZptViciPqgPEh0tLgkBDz2
-   w==;
-X-CSE-ConnectionGUID: TRgB5FchTSSOLL7zwH4Pzg==
-X-CSE-MsgGUID: kE1AFBCnTzCsjCef+cAOIA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7259275"
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="7259275"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 10:44:00 -0800
-X-CSE-ConnectionGUID: RUpbMYRnSfGI0Y14onLSAw==
-X-CSE-MsgGUID: fEx3cS5vRr2UqrhGTIeRjg==
+  t=1798232760; x=1829768760;
+  h=date:from:to:cc:subject:message-id;
+  bh=PW22NTMx4OECG5FHccme9agVqsgawTya0e9ImVI2d0I=;
+  b=QYQmRM+FGz0Ih1OfrY94ytal8RHliWmGe6lEgBUooZFlb0EcLZlVpObv
+   PFfXDIpGBME/Vvlqeq5aXcmG4dZku6uCOQXnEVw465Ldod5Ozh4PHyaPc
+   kkMSkUJXJuOR8w833iaocgqG/8W+OiJmNX1tdEtEjiiNB6OtJ9gOsFybd
+   p53y6eUx47cXA3BCAJemhNDpzMwP0X8+ij9/wMxwhhi90hNO8ewZd5cYb
+   Zw43TKvi8L86TZ53D9qy7Y6hxHa8lMpGm/9Vqo6RQjxIO2DTPzIn1vPWE
+   eCoCTu+B5AogVOn/HDzVOIcJ/dkcHPRmGwV4ssnh2eK3cWXUFVNMXY+Yi
+   Q==;
+X-CSE-ConnectionGUID: P1cAm8ZTSw69Uww3VcSp3g==
+X-CSE-MsgGUID: uxFFTCw/Q/Sl8Fp/PjScMQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7290774"
+X-IronPort-AV: E=Sophos;i="6.29,127,1794902400"; 
+   d="scan'208";a="7290774"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 13:05:59 -0800
+X-CSE-ConnectionGUID: aYPc5Au2RzyK8yUp3zN/gw==
+X-CSE-MsgGUID: NJP0eMZPQJSDZWSTIrxdpA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="19840259"
+X-IronPort-AV: E=Sophos;i="6.29,127,1794902400"; 
+   d="scan'208";a="21703227"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 25 Dec 2026 10:43:55 -0800
+  by fmviesa013.fm.intel.com with ESMTP; 25 Dec 2026 13:05:58 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xhAGe-000000002YR-2D8n;
-	Fri, 25 Dec 2026 18:43:52 +0000
-Date: Fri, 25 Dec 2026 19:43:42 +0100
+	id 1xhCU7-000000002bT-2qzV;
+	Fri, 25 Dec 2026 21:05:55 +0000
+Date: Fri, 25 Dec 2026 22:05:54 +0100
 From: kernel test robot <lkp@intel.com>
-To: Cheng Li <cheng.li@amlogic.com>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: oe-kbuild-all@lists.linux.dev, linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, Cheng Li <cheng.li@amlogic.com>
-Subject: Re: [PATCH 4/6] drm/meson: cvbs: switch to PHY consumer API
-Message-ID: <20261225193234.dEWXXS03-lkp@intel.com>
-References: <20261225-cvbs-community-v1-4-d672929ce26f@amlogic.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
+Subject: [miquelraynal:macronix/upstreaming/spi-mem-cycles 48/84]
+ ERROR: modpost: drivers/spi/spi-nxp-fspi.ko: symbol 'spi_mem_op_is_full_dtr'
+ undefined!
+Message-ID: <20261225220054.QGlZyvpQ-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -95,58 +80,31 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225-cvbs-community-v1-4-d672929ce26f@amlogic.com>
 
-Hi Cheng,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Cheng-Li/dt-bindings-phy-Add-bindings-for-the-Amlogic-Meson-CVBS-DAC/20261225-044153
-base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
-patch link:    https://lore.kernel.org/r/20261225-cvbs-community-v1-4-d672929ce26f%40amlogic.com
-patch subject: [PATCH 4/6] drm/meson: cvbs: switch to PHY consumer API
-config: arm64-randconfig-2200-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225193234.dEWXXS03-lkp@intel.com/config)
+tree:   https://github.com/miquelraynal/linux-0day.git macronix/upstreaming/spi-mem-cycles
+head:   f3ae4ecf33642ae2cfbdf230fab1a66d39f74d44
+commit: 6de9f8ada0b3aa13f43fa961a8f2ec88beddb4aa [48/84] spi: nxp-fspi: Consume dummy cycles directly
+config: riscv-randconfig-2000-20261224 (https://download.01.org/0day-ci/archive/20261225/20261225220054.QGlZyvpQ-lkp@intel.com/config)
 compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225193234.dEWXXS03-lkp@intel.com/reproduce)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225220054.QGlZyvpQ-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261225193234.dEWXXS03-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261225220054.QGlZyvpQ-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
->> drivers/gpu/drm/meson/meson_encoder_cvbs.c:225:20: error: use of undeclared identifier 'priv'
-     225 |         writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
-         |                           ^~~~
-   drivers/gpu/drm/meson/meson_encoder_cvbs.c:226:2: error: use of undeclared identifier 'priv'
-     226 |         priv->venc.current_mode = MESON_VENC_MODE_NONE;
-         |         ^~~~
-   2 errors generated.
-
-
-vim +/priv +225 drivers/gpu/drm/meson/meson_encoder_cvbs.c
-
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  215  
-318ba02cd8a8ba drivers/gpu/drm/meson/meson_encoder_cvbs.c Neil Armstrong     2021-10-20  216  static void meson_encoder_cvbs_atomic_disable(struct drm_bridge *bridge,
-5164f7e7ff8ec7 drivers/gpu/drm/meson/meson_encoder_cvbs.c Maxime Ripard      2026-04-27  217  					      struct drm_atomic_commit *state)
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  218  {
-94356b48fe63d5 drivers/gpu/drm/meson/meson_encoder_cvbs.c Cheng Li           2026-12-25  219  	struct meson_encoder_cvbs *encoder_cvbs = bridge_to_meson_encoder_cvbs(bridge);
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  220  
-318ba02cd8a8ba drivers/gpu/drm/meson/meson_encoder_cvbs.c Neil Armstrong     2021-10-20  221  	/* Disable CVBS VDAC */
-94356b48fe63d5 drivers/gpu/drm/meson/meson_encoder_cvbs.c Cheng Li           2026-12-25  222  	if (encoder_cvbs->phy)
-94356b48fe63d5 drivers/gpu/drm/meson/meson_encoder_cvbs.c Cheng Li           2026-12-25  223  		phy_power_off(encoder_cvbs->phy);
-031cb26cef4940 drivers/gpu/drm/meson/meson_encoder_cvbs.c Guillaume La Roque 2026-12-07  224  
-031cb26cef4940 drivers/gpu/drm/meson/meson_encoder_cvbs.c Guillaume La Roque 2026-12-07 @225  	writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
-031cb26cef4940 drivers/gpu/drm/meson/meson_encoder_cvbs.c Guillaume La Roque 2026-12-07  226  	priv->venc.current_mode = MESON_VENC_MODE_NONE;
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  227  }
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  228  
+ERROR: modpost: drivers/spi/spi-amlogic-spifc-a1.ko: symbol 'spi_mem_compat_dummy_buswidth' undefined!
+ERROR: modpost: drivers/spi/spi-bcm-qspi.ko: symbol 'spi_mem_compat_dummy_nbytes' undefined!
+ERROR: modpost: drivers/spi/spi-dw.ko: symbol 'spi_mem_op_is_dtr' undefined!
+ERROR: modpost: drivers/spi/spi-dw.ko: symbol 'spi_mem_compat_dummy_nbytes' undefined!
+ERROR: modpost: drivers/spi/spi-hisi-sfc-v3xx.ko: symbol 'spi_mem_compat_dummy_nbytes' undefined!
+ERROR: modpost: drivers/spi/spi-mt65xx.ko: symbol 'spi_mem_compat_dummy_nbytes' undefined!
+ERROR: modpost: drivers/spi/spi-mt65xx.ko: symbol 'spi_mem_compat_dummy_buswidth' undefined!
+>> ERROR: modpost: drivers/spi/spi-nxp-fspi.ko: symbol 'spi_mem_op_is_full_dtr' undefined!
+>> ERROR: modpost: drivers/spi/spi-nxp-fspi.ko: symbol 'spi_mem_op_uses_mixed_dtr' undefined!
 
 -- 
 0-DAY CI Kernel Test Service
