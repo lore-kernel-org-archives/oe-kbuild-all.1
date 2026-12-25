@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798204369;
-	b=l0lXc6xXhmqCJbp6dnuzP2oBdiCJS9hXWPNpNEOCbI+/DkHSE1S8VjETBbRJffeg+I8a
-	 HZ7rlMnLLX1K3fAGfLYJFa1D/qj9xl/wESQDV/QsnQGrOv0NrvgSyWZ7sQL8Q14HPtA4P
-	 6orn3LtyRTBQrAD7LVyADPGeUC0TykKVwoVR2LLxvOi5CfDkDWxe9Z76SLXvD83qi6Hoe
-	 r2KYhb2hq/0BGuVGibHzwE0qL6e9RgHcHptxcydhu//K9JTvX6a4LpaUKBwPQkPWLSRLM
-	 iukn/f7dDgR0k4RrSiihGc0o8QMU9LEvV4EzXtYbcYQ68BmmFdPpSViFWnULrocEePQ==
+	t=1798205027;
+	b=aNxEogKTbmsHfinCNZMcbLYyXJStVXBKgJJ9SC7mfHYzlcfxuFaO06U/iFIa+ny05guB
+	 /eK9t0tGXSzXff+WjxMzsEXURHG4TgknKjnBfSF/nW6Zj6U8cktJ4NfXVutPZ+Om1vCDo
+	 F6HN8xl6Qv2IhRmY6RE7qG0CH1xEXpqBri+1exAck9gJlivBQ1lrk6ub7Nsqo/sM9vopK
+	 dycKORswcW0Sl9pesxgyyiOpxcUuvBp9ADagE+oPklJB9hhOYJqgpgJwDrTnMwQRgllgE
+	 FQF0xELuaPzx4pL71EoB6EwH/LyRiAxORIKRAAQi7iT1JOO4K4jrSdDWbv4kn4Et6+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798204369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798205027;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=HboxY+EF6BOQHB0axFClJ0NjXG2yyc28gVzaqmmkT8U=;
-	b=3iSFsOKKCNub/H9ECAQzY432cuedkZ+pqsOJpz2wre/uRwqJDbWt6+7iVoG0OYH1DpL2
-	 bpwM7RmZjZSz1bUsJoi79sEtvEr+qQjRGtiL36Ha9ZyoL93B0tKcRWFMyrIehI7Cx6c+T
-	 bfMhYDjKMYYhSrNUKkV3KDacev+y1urIpdRDJMY8mOPEJ6/W0bIbc0pHdRAs5EWtpIcY1
-	 lYtY3rcQdH/HtNzicEk/Acy9ahPQtApDsioccZXGmizO0sIn/H4cClWGjyf0uiJ4MrR3C
-	 N8DdT4nGjr30sSX/moYcYg44WCEFfAbB5UpFwjfWBNue9YjKMxWl9VeVl5xDZPinUCg==
+	bh=qUdFObKn5xvFKb/AynQYb7dOt0xzXS0QrCFmO1ERTsE=;
+	b=P2K5w4ITdTPwu+DQBQs8U2CZIo5Nsa69FMsXcfVc7Mcze6LDhZlpBLX7A0D3VKWpOQLh
+	 jSUcK8TW0thm8/00yvCnXXLU1MzoAlP7eenITIO7Ad8g8QXWzp/xYCHGvptmmv5HCKZ2p
+	 JrDtgtjYcQhYMGvrPaTSs7jPahLA0TdePo8urgIIATBFOXsor7hOjuTT0/zijtXXKfYQu
+	 KbDMjn65/30DuRT2kNNKuW1gccWrBGt4p29TrEbhVyizg2M1ZuPnW43ank6Hde1xgtrEq
+	 xXtP0dvtlKPRo2+3+G6PJVOjC8Uw7PusQ5zTdso9qidbDWWl5d/TGTuvxr0KIiUeKxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lv22FFBo;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=egrJKvD9;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2495606A31A;
-	Fri, 25 Dec 2026 13:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2495606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E882606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Fri, 25 Dec 2026 13:23:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E882606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lv22FFBo
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=egrJKvD9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798204369; x=1829740369;
+  t=1798205028; x=1829741028;
   h=date:from:to:cc:subject:message-id;
-  bh=HboxY+EF6BOQHB0axFClJ0NjXG2yyc28gVzaqmmkT8U=;
-  b=lv22FFBokjKjZ/upK2GTwbnrg0CQBb3bGP+F4jpP7IBGF/xokSzEMmEw
-   qr5ZFzo9maAwlgsonHV8FyDyjna/c5e8psCTqASjLHdaqeyEisQtOVP57
-   Z521EHg0vhfx7pAFJ0YgDT0xQtjRYiX8qnnRSLPgtDBh2PTIFKMvYLg6y
-   F+SGIZggsCFhkHY0pe/4sdAk6gP3Q6YNAvHsaGcjotsGzErXO38CFGMFV
-   sl+eE1nzeDlI6g9sKTyScY97tncldjfdQHI0vvdz+k4rf1hf38nEmf+GE
-   uNFCQM7X7NU61nXlzjvHgns++WbztwDjFx5yaFFMc6j7P2As9e0bcYfr1
-   Q==;
-X-CSE-ConnectionGUID: JZLqJY/WQje14X3CifhXmw==
-X-CSE-MsgGUID: jfUdRPUFTeOPC5IVX0Onuw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7169059"
+  bh=qUdFObKn5xvFKb/AynQYb7dOt0xzXS0QrCFmO1ERTsE=;
+  b=egrJKvD98H4Sz7922TaviDA4ZoxZ9nW0EnAXFJSM7gEWL548/y1JDxV3
+   F55p/fyW/s1QeZhwzqoTwJ3s+c9yOGWNZrxnKGKbzaZ7MbQ/d88qwf1Kf
+   ACxVIcGHW0UlvEs8wOVX8SBkKGzpNk3NGlLHB2DQBgGil+P5MCEOI/asx
+   XofIK0cwn7I18A5hOHiJz6DwVC9sqq45MDZg0G1vjqLT64ulWeoAvv/yw
+   toVGLfKSlGpYiAO0bR72hu5XobMggw1i2++L4RP8fLgTyaVUd5sAdU48I
+   zJZKONKEdDMs/UhjoBdf5YFEMU+nmmx0okn44L9gSJFW6sDsYhyNNMqyE
+   w==;
+X-CSE-ConnectionGUID: KRJ2tZ5hTSGDny3lss6duQ==
+X-CSE-MsgGUID: zgCD8H5vRJi4ZRfhU7uXlg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7216289"
 X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="7169059"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 05:12:48 -0800
-X-CSE-ConnectionGUID: /NZl0gJnQ16Y72xMYtVZsA==
-X-CSE-MsgGUID: kbbhuSXVQISuTszOpgrCNw==
+   d="scan'208";a="7216289"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 05:23:47 -0800
+X-CSE-ConnectionGUID: 8u9bnWcsRFKPwGwAJmp4Yw==
+X-CSE-MsgGUID: MaEDNICLQzmYbmm4/TXFtw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="19880373"
+   d="scan'208";a="11306348"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 25 Dec 2026 05:12:46 -0800
+  by orviesa010.jf.intel.com with ESMTP; 25 Dec 2026 05:23:46 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xh56B-000000002ON-02YI;
-	Fri, 25 Dec 2026 13:12:43 +0000
-Date: Fri, 25 Dec 2026 14:12:35 +0100
+	id 1xh5Gp-000000002Op-1EjZ;
+	Fri, 25 Dec 2026 13:23:43 +0000
+Date: Fri, 25 Dec 2026 14:23:11 +0100
 From: kernel test robot <lkp@intel.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
-Subject: [miquelraynal:macronix/upstreaming/spi-mem-cycles 35/84]
- ERROR: modpost: drivers/spi/spi-hisi-sfc-v3xx.ko: symbol
- 'spi_mem_compat_dummy_nbytes' undefined!
-Message-ID: <20261225141148.Lzm0VzJk-lkp@intel.com>
+To: steven@liquorix.net
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [zen:7.4/zen-sauce 2/30] drivers/scsi/vhba/vhba.c:192:23:
+ error: variable 'vhost' set but not used
+Message-ID: <20261225142141.QjRXS5b9-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,26 +80,58 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://github.com/miquelraynal/linux-0day.git macronix/upstreaming/spi-mem-cycles
-head:   f3ae4ecf33642ae2cfbdf230fab1a66d39f74d44
-commit: dee325b7353f08a390a6f0912f09d53587aae497 [35/84] spi: hisi-sfc-v3xx: Consume dummy cycles directly
-config: riscv-randconfig-2000-20261224 (https://download.01.org/0day-ci/archive/20261225/20261225141148.Lzm0VzJk-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225141148.Lzm0VzJk-lkp@intel.com/reproduce)
+tree:   https://github.com/zen-kernel/zen-kernel 7.4/zen-sauce
+head:   753a56fe8d8b703c2ab62468d1553dd569d18249
+commit: de942230c8e81b3f7c20a8a5cf5221690685d344 [2/30] ZEN: Add VHBA driver
+config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261225/20261225142141.QjRXS5b9-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225142141.QjRXS5b9-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261225141148.Lzm0VzJk-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261225142141.QjRXS5b9-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+All errors (new ones prefixed by >>):
 
-ERROR: modpost: drivers/spi/spi-amlogic-spifc-a1.ko: symbol 'spi_mem_compat_dummy_buswidth' undefined!
-ERROR: modpost: drivers/spi/spi-bcm-qspi.ko: symbol 'spi_mem_compat_dummy_nbytes' undefined!
-ERROR: modpost: drivers/spi/spi-dw.ko: symbol 'spi_mem_op_is_dtr' undefined!
-ERROR: modpost: drivers/spi/spi-dw.ko: symbol 'spi_mem_compat_dummy_nbytes' undefined!
->> ERROR: modpost: drivers/spi/spi-hisi-sfc-v3xx.ko: symbol 'spi_mem_compat_dummy_nbytes' undefined!
+>> drivers/scsi/vhba/vhba.c:192:23: error: variable 'vhost' set but not used [-Werror,-Wunused-but-set-variable]
+     192 |     struct vhba_host *vhost;
+         |                       ^
+   1 error generated.
+
+
+vim +/vhost +192 drivers/scsi/vhba/vhba.c
+
+   189	
+   190	static int vhba_device_queue (struct vhba_device *vdev, struct scsi_cmnd *cmd)
+   191	{
+ > 192	    struct vhba_host *vhost;
+   193	    struct vhba_command *vcmd;
+   194	    unsigned long flags;
+   195	
+   196	    vhost = platform_get_drvdata(&vhba_platform_device);
+   197	
+   198	    vcmd = vhba_alloc_command();
+   199	    if (!vcmd) {
+   200	        return SCSI_MLQUEUE_HOST_BUSY;
+   201	    }
+   202	
+   203	    vcmd->cmd = cmd;
+   204	
+   205	    spin_lock_irqsave(&vdev->cmd_lock, flags);
+   206	#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 15, 0)
+   207	    vcmd->metatag = scsi_cmd_to_rq(vcmd->cmd)->tag;
+   208	#else
+   209	    vcmd->metatag = vcmd->cmd->request->tag;
+   210	#endif
+   211	    list_add_tail(&vcmd->entry, &vdev->cmd_list);
+   212	    spin_unlock_irqrestore(&vdev->cmd_lock, flags);
+   213	
+   214	    wake_up_interruptible(&vdev->cmd_wq);
+   215	
+   216	    return 0;
+   217	}
+   218	
 
 -- 
 0-DAY CI Kernel Test Service
