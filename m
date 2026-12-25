@@ -1,80 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798178549;
-	b=hFe8DaO+WSagiKFXN1tXfvX6tu5b9VXhf9glxeY5lb22eDAXzFb0lzVOj3bG/Hy4vMj2
-	 wR5JPvn8qieUitsoEaVuljKFkjPbxhPyTLt75oOhCd7S5wVtdwCn0kwK9LtTIN3EXI7OD
-	 zKPOYJdl9SC5EzPeg8658OJ6rOISDprGHyMO6LegsUjG6jHVQQdhwvawI9hGqalWb4h9S
-	 daNwibe3z1Pv3M5xZldy+D8EShsNTs5lemgNuegElOX3zyox2UzipDgXeWimE/k+qxiF6
-	 kv2JGUAerYVo4byIVaCwmoH7TwY2gyM7PLXLwr3qncEKPElWst2BXtDxcyS+jXBnTdg==
+	t=1798181609;
+	b=m6DVDZnbYUN36qTOLjv/DV94xmXSdd89lAARkZXQAC3hgd4mMMEkJaGo0tD1Kj/Bzj1y
+	 m2p+Z2n5OkSGSP37uL6MzEMYOcnKFLfe2yhOkbLNVaWYXiY5SPYmbeUEfr4KzGpl+mMSV
+	 oddYqt1ZTqXiNYG3ZPrf0MR5FzRQ288sQToywgezhi9GNG2Qt8VF4eOLItJEI36XGa1SF
+	 fjZIFaSpHRBXb3KNG7U+vr5UeKkVXtmkGeTIXP0iDMI1+2wGnFBdQrdKK13TFE5T1Zhgw
+	 u8JuQ5+YjetuKfHdVJVSx9RFaeQknagzeuVTIPmmm/mF2BTiPcCdBkV4zjvy7nz5Fsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798178549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798181609;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=vB5OlIIy/5XF2WiCOCowuuwdUf5W9goqJfEmbEFfxo8=;
-	b=ANrYGLxob39/1EyXUyK7ueZoAec0Vppi6OR1tEQdPnDjjBB+aPjWlWCfwnllS1W2hrda
-	 iv8czs3eCjjWLcVf5hSTmAJXBLCjEGiS1mMSASZlMexBCfy6qptFDffPaGH2JcClrKgNQ
-	 HaTCTEcZFpY2cUjKN+Wq7lwH55QktmopEf1x1ylVRcMJZns+shbJOGDm9lgKPYbIi7oFE
-	 E/EiFhWsXjjnuFanTQvBaCLcD6Crn6bBQOo0NeVnnrgLav94GmtpJ6oiP0zhXYPSFEN+q
-	 on0HIJzr/jvS/NCmVffxFdDJUdzBogkNi3b6pxljZE1CHNc5Y4uW3IUM2LW7VIAig1w==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=ni9LgMpAM5hK7l8ev1DLGtu0g64piEcK06xlbvBRabs=;
+	b=vlhBFTToBWzekgF1oqzk9BCEngU/4IyATRqFbrUKBM0H39hD0jDxr430Z+94k8o5YT8L
+	 fu1wietTpHgq15n5jJaHPxYVPWi/YagPdfTAzGnbCwtNm5RHXQ6TxYA/euANfCBJ1MHil
+	 9Uviu//kjG8Z8ZMiZqkc4/6JaCYxTerbw/HHe1ttru2uFlH8tk6ua4+4g3ATGEdJFhnme
+	 iCArAMkzh0ugVPsvt0Hv7xDUE8XcWg4od71deVk3OnUieLaFfCJnSl44hmEUt3ikX+WMl
+	 paH3K0uhmW70DrVHQ5VnXyCD+D52EoKXpXPdPE0PuoTCFA7k4dgL6ZmLPTJbdBEwCGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RMf6mzeG;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gzFfW3Tw;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B08DA606A321
-	for <oe-kbuild-all@lists.linux.dev>; Fri, 25 Dec 2026 06:02:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B08DA606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40A69606A31A;
+	Fri, 25 Dec 2026 06:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40A69606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RMf6mzeG
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gzFfW3Tw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798178549; x=1829714549;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Tr7h8yf0CfXJQJIDRnPl/yDt9Lci2XHyWjSYtBebrKA=;
-  b=RMf6mzeGO+MhaEbeRS9RIvmZdV2idIqNgDX14i5I8BzJoLpZ3vPBjtVA
-   1Yn2pGQyfyabPvRcZ8qRliYH4R7sA+7IBhpATaWZP++HlyQQHmoRPcBPz
-   WrbYCv3wfpJ3LGduOCargosKzX6JRMqi+RssOAUmRpPxjgNJgRf1DZ09B
-   hSy89766sHTMrxrWlp7FoEvf8Wsi6vPHCcjS4Uo0BYYy/ThAstcVkRcIZ
-   c+ySReN043tBIW43Dmq87QVwE7xj4tGiy2ohRoN5XyUR0gti/6oiJR2Iv
-   nmUBEaoDeg6Cf4tWRWKJ2DEiTJbANln4HOYDLEcHmZNP5ytKZdV0J3+cG
-   Q==;
-X-CSE-ConnectionGUID: oeqzzZxrTtuWHNZGmzatvA==
-X-CSE-MsgGUID: m79EGkCLTP2ONEDP5XtpNw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="266904"
+  t=1798181610; x=1829717610;
+  h=date:from:to:cc:subject:message-id;
+  bh=OeHMZAP6m6jHvJgdIJOhlvq0vwjyPZRCXFGe8QOW1r8=;
+  b=gzFfW3Twh+JI9xl95KIlepnfvUmbBufx07Sdws956/UfqD8wqj0pBh6C
+   d5SU+QxXkrbOocsgi2kKC9gHi6zIuuEF9gL0qr+l0r0xnsByFadJOmAQs
+   Dj8+9JPs9DpQFQXL6FF9+BRby7/D60QoDAP6uhlA0tapSK/B4LpzHHAam
+   YTisbCButV3fPNIV57nHhV8Zdls9Us8LU6XssG5aQuaM10/yCSCpHs6lk
+   8z8OeIRtdVEMErEdehxIR4L4BvMSI2uot74V0j43Xms/0UZtemHOumUnC
+   tuNz1R0NaJu8kaApD9x3WW8KKwPGO648fG2XlLGEePy/MmXh6EO84dPlu
+   A==;
+X-CSE-ConnectionGUID: D2oz/D99Q9e9iGzYymAFPg==
+X-CSE-MsgGUID: w2EXPgqmSJuaKf4fOirLYg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="2021128"
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="266904"
+   d="scan'208";a="2021128"
 Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 22:02:28 -0800
-X-CSE-ConnectionGUID: eU8s5SvjRriDmGHlQF6MVw==
-X-CSE-MsgGUID: /oK9x42qRLGoEbtiXBMV0Q==
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 22:53:29 -0800
+X-CSE-ConnectionGUID: B+M3pkIrS4Oo7ZGGzZshmw==
+X-CSE-MsgGUID: gdQIVEa2QEivB3XZlpu/yA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="19981614"
+   d="scan'208";a="19987275"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 24 Dec 2026 22:02:26 -0800
+  by fmviesa009.fm.intel.com with ESMTP; 24 Dec 2026 22:53:27 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgyNj-000000002Dd-1T7h;
-	Fri, 25 Dec 2026 06:02:23 +0000
-Date: Fri, 25 Dec 2026 07:01:48 +0100
+	id 1xgzB6-000000002Ep-1u0T;
+	Fri, 25 Dec 2026 06:53:24 +0000
+Date: Fri, 25 Dec 2026 07:53:07 +0100
 From: kernel test robot <lkp@intel.com>
-To: Shawn Shao <shawnq1@163.com>, aconole@ovn.org, echaudro@ovn.org,
-	netdev@vger.kernel.org, dev@openvswitch.org
-Cc: oe-kbuild-all@lists.linux.dev, pabeni@redhat.com, i.maximets@ovn.org,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	willemb@google.com, horms@kernel.org
-Subject: Re: [PATCH net v2 2/2] openvswitch: test IPv6 extension-header limit
-Message-ID: <20261225065140.yTxaALlw-lkp@intel.com>
-References: <20261223070252.727921-1-shawnq1@163.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
+Subject: [miquelraynal:macronix/upstreaming/spi-mem-cycles 14/84]
+ ERROR: modpost: drivers/spi/spi-airoha-snfi.ko: symbol
+ 'spi_mem_compat_dummy_buswidth' undefined!
+Message-ID: <20261225074546.6xT4mG0b-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -83,43 +80,23 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223070252.727921-1-shawnq1@163.com>
 
-Hi Shawn,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on net/main]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Shawn-Shao/openvswitch-reject-over-limit-IPv6-header-chains/20261223-070240
-base:   net/main
-patch link:    https://lore.kernel.org/r/20261223070252.727921-1-shawnq1%40163.com
-patch subject: [PATCH net v2 2/2] openvswitch: test IPv6 extension-header limit
-config: m68k-randconfig-r2109-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225065140.yTxaALlw-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225065140.yTxaALlw-lkp@intel.com/reproduce)
+tree:   https://github.com/miquelraynal/linux-0day.git macronix/upstreaming/spi-mem-cycles
+head:   f3ae4ecf33642ae2cfbdf230fab1a66d39f74d44
+commit: 5d1cb6ededb2702c3e77ea7e9b18d33e82034723 [14/84] spi: airoha-snfi: Consume dummy cycles directly
+config: hexagon-randconfig-2000-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225074546.6xT4mG0b-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225074546.6xT4mG0b-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261225065140.yTxaALlw-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261225074546.6xT4mG0b-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
-   m68k-linux-ld: net/openvswitch/flow_test.o: in function `ovs_ipv6_ext_hdr_limit_test':
->> flow_test.c:(.text.ovs_ipv6_ext_hdr_limit_test+0xec): undefined reference to `kunit_binary_assert_format'
->> m68k-linux-ld: flow_test.c:(.text.ovs_ipv6_ext_hdr_limit_test+0x114): undefined reference to `__kunit_do_failed_assertion'
->> m68k-linux-ld: flow_test.c:(.text.ovs_ipv6_ext_hdr_limit_test+0x128): undefined reference to `kunit_binary_assert_format'
-   m68k-linux-ld: flow_test.c:(.text.ovs_ipv6_ext_hdr_limit_test+0x15a): undefined reference to `__kunit_do_failed_assertion'
->> m68k-linux-ld: flow_test.c:(.text.ovs_ipv6_ext_hdr_limit_test+0x182): undefined reference to `kunit_binary_ptr_assert_format'
-   m68k-linux-ld: flow_test.c:(.text.ovs_ipv6_ext_hdr_limit_test+0x1a2): undefined reference to `__kunit_do_failed_assertion'
->> m68k-linux-ld: flow_test.c:(.text.ovs_ipv6_ext_hdr_limit_test+0x1aa): undefined reference to `__kunit_abort'
-   m68k-linux-ld: flow_test.c:(.text.ovs_ipv6_ext_hdr_limit_test+0x1b8): undefined reference to `kunit_binary_ptr_assert_format'
-   m68k-linux-ld: flow_test.c:(.text.ovs_ipv6_ext_hdr_limit_test+0x1d8): undefined reference to `__kunit_do_failed_assertion'
-   m68k-linux-ld: flow_test.c:(.text.ovs_ipv6_ext_hdr_limit_test+0x1e0): undefined reference to `__kunit_abort'
+>> ERROR: modpost: drivers/spi/spi-airoha-snfi.ko: symbol 'spi_mem_compat_dummy_buswidth' undefined!
+>> ERROR: modpost: drivers/spi/spi-airoha-snfi.ko: symbol 'spi_mem_compat_dummy_nbytes' undefined!
 
 -- 
 0-DAY CI Kernel Test Service
