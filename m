@@ -1,76 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798299087;
-	b=wBHQxH5ADm5m0QRaAGEKsHHaDO4zwJnTjbhslj7J6yoXN1ns9h9d8oV1Iv8m5V+aJgk4
-	 /f6xdh9Q5d9E+Sxf9mNyPUYAgOIEa/mLNMEbjwdbfUSIWM+Ec2cfUvp8PPYnLz0J95m8S
-	 xshAyluE39Gw139NbjAH7bWtSSl0YIEe3iDJ4QRa19AG7nQRNpa2E8f3DgbS79ZfbnQCi
-	 97lGtmyOR7cNgImVAc24glDn9af+H35TAweUbMO3Dl4Rp3oArORKRLtK2v+v+KTRHCWVV
-	 WhbVDRBanmwRQeRZ0b/kAaVPcBMYq3g253m83MkyH4XrZQE6ueWyPk7zQQiC2kz1vHQ==
+	t=1798302149;
+	b=Oh97M5f2Qjg90p27hMioSk9s99TocCYOjiQJWdYXvAbclU8l0qOirzMLoPEpv48R8pXf
+	 Z0hlmw+QUrbBisFMmOFG8wrNUPVJRxi68rRONNHenVHS81ygofv6eAT4oBZ6UiEc9TXcE
+	 fD1BbacngA9SXtVz23zauy8IJm8OKGJCYkxMcDMi/wa5BVogJgiLqjhwF+mZIZh+YmaRB
+	 5TLgT5yrbxZVGnjWcMuv1Mrq9vd90p/IwnlwLzK8qNHLaNbewuDq4bzAhxjW12QW5qRBT
+	 V6+zYH3MrlwtBA+4e5BLQx2ezz/+kXw3LdlBsqSwpIv63YcL9Mr7MNdD/hAM9usbG7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798299087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798302149;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=woImqF/NSLfMcKj9bkMRuJr3DtWfoSWCZZzOV+xxBbM=;
-	b=0t/M7QxpdYVZ6QT1uK8WjuBF/uN26cG+JeclFYhNrQcCAZorbUpdzjBLj8NWjw9dTpze
-	 gkQ7flsBONT35K6m6gtFNwuYuqMrM03VjLoiJQEpzcKhLerdVXOnKmbber4klwYRPG/XU
-	 Ct1vHGvNxzUfbnrINZVb4/ZD1kImJphrfRe0Mw2TCXx/HVOXpgW82l9XGVLKwjGsiLcKi
-	 wVzC2fhcG9XN3RS2REvyJBnaKn1lppuIRvlqZ/G1Jud+s8rM+NBhzj8+E0vDVXw81M9Ma
-	 3MdQIS9+7sYw40AWm2EX5VDV5dgmKTznmfi1lgW8iqqth3+MhLqomKrUcj0ahJGTzig==
+	 X-CSE-MsgGUID:X-Ironport-Invalid-End-Of-Message:X-ExtLoop1:
+	 X-IronPort-AV:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=K+4AnkoMBYeMxtjDX66ZHGSX6ZqQ25I0TTXWN40ZruM=;
+	b=rKYNDv56kLfG0YrUiBsqIu2+SSxkVC/yZRD7sX/9SeO1EAM920mRypOFl6S2jBw9p2wM
+	 6y3Dr+/4CZQZH3stVSatsZ8Mq7mG49srw4PlA1SiB/1C7AjxWB9tg2gzUVqpr+eltdFOd
+	 zP5EMe9UkvrzjvjQBGNytrUkHjy9Y6SW/u7IUTOb4giwl0leenw25lcv2fjhV3oEEPLN5
+	 DgQqfPuk2bgbcxIH3Rb3kyUt1cFNR/BkYiqy/IkTNW2dvzXGgqfmEsFWH7hXIV2jzoLUu
+	 HaamGZ9u6m+lV0g2UfMV1l7Mnn4k5vI0Rr+Co96LPdkOcsUMQUbhQ+TdKL+A1wCf8vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="M/HSGkqS";
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=irwVVtYM;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90054606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Sat, 26 Dec 2026 15:31:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90054606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B27606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Sat, 26 Dec 2026 16:22:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61B27606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M/HSGkqS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=irwVVtYM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798299086; x=1829835086;
-  h=date:from:to:cc:subject:message-id;
-  bh=woImqF/NSLfMcKj9bkMRuJr3DtWfoSWCZZzOV+xxBbM=;
-  b=M/HSGkqSqrCfMWdvFh9SF0uRmVYNl+Nh3GIInuuBvkV+ZNXFx+ze1JpI
-   Nxa/ddkFRpHVK96UpzTMo1tTECtb9wzvvoKAZcdCYjwcpMXhJvVys3naO
-   KFS0DzjsANvdl+rHBSvSjlQnFQdibGh8Zmrp2toA+r48TvsR2fg8yZNmm
-   Y9jfviQsoDdXdQTnwUxXQkSgVZvsrTF31yIdlKfI5lciBSje9zExYlhNq
-   YaC+M6XGBkmWUHMYhRivOr7Mfwvbe3x5o5CkBmjQFXeSYt8J0QWkDjgnA
-   eYqFa7Up5Ji+X66i/P1uTjzWOdyV4QPkHma+zl+i1wcF7EjXuVaK8mWTt
-   Q==;
-X-CSE-ConnectionGUID: DS+jPYSGTL6Uhc/LfKeE9w==
-X-CSE-MsgGUID: t5+KEC2WSHiqrvAxmIYAfg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7250531"
+  t=1798302147; x=1829838147;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=K+4AnkoMBYeMxtjDX66ZHGSX6ZqQ25I0TTXWN40ZruM=;
+  b=irwVVtYMLKH+0tJ/VQL7A3Xl8oDznSToMgHIM8nouGDv9tMrUeA1slfR
+   sKCXawwggKvN2fpqBjk2dCyGBirFhUev2p+HtJXYXkjXHarrpQfG+2pOe
+   ZtDVJiJlJpPZyuUtfYvhy62CgMpzoXn6oN0v8jrMSm/etRq8171OYDbZb
+   vaNh+kZqHJwfkXjq2UqUgkMAizuye9Iy5wsqEUslXflXCzbcCYyDRCPFG
+   EmPhMKJJ0qTuub00nsz6OhkoPIR1zw65+r04w9myKEDoRvodLL+S5N9Ko
+   fmVK5nvezUrvPqiwNcHER5UP92D6P8TmVyM7d/K3gBg/jXRNNb38dcG8j
+   A==;
+X-CSE-ConnectionGUID: aPyXUwshQjyQrBzWRCfcxg==
+X-CSE-MsgGUID: mRMm82d+TwC899S1Gu2/XQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7318884"
 X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
-   d="scan'208";a="7250531"
+   d="scan'208";a="7318884"
 Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 26 Dec 2026 07:31:25 -0800
-X-CSE-ConnectionGUID: 8W2qqppOQzi1jlz/LQw5Jg==
-X-CSE-MsgGUID: 4AxUZsOWRJWuFBCU7EohnQ==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 26 Dec 2026 08:22:27 -0800
+X-CSE-ConnectionGUID: GlEp3l6hRjiAzPctg96sxg==
+X-CSE-MsgGUID: IZUAypHUSaGOC1TCRGTHWg==
+X-Ironport-Invalid-End-Of-Message: True
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
-   d="scan'208";a="16538075"
+   d="scan'208";a="16542203"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 26 Dec 2026 07:31:24 -0800
+  by fmviesa002.fm.intel.com with ESMTP; 26 Dec 2026 08:22:25 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xhTjt-000000002zf-31rZ;
-	Sat, 26 Dec 2026 15:31:21 +0000
-Date: Sat, 26 Dec 2026 16:30:31 +0100
+	id 1xhUXG-0000000030l-3udG;
+	Sat, 26 Dec 2026 16:22:22 +0000
+Date: Sat, 26 Dec 2026 17:22:21 +0100
 From: kernel test robot <lkp@intel.com>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: vmlinux.o: warning: objtool: __efistub_efi_boot_kernel():
- unexpected end of section .init.text.efi_boot_kernel
-Message-ID: <20261226162116.MwfPtSr3-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Ibrahim Zein <zeroxjacks@gmail.com>, gregkh@linuxfoundation.org
+Cc: oe-kbuild-all@lists.linux.dev, linux-usb@vger.kernel.org,
+	Neill Kapron <nkapron@google.com>, stable@vger.kernel.org,
+	Rohith Kollalsi <rohithkollalsi@google.com>
+Subject: Re: [PATCH v8 1/4] usb: gadget: f_printer: keep the io requests
+ reachable across disable
+Message-ID: <20261226171505.3dbNC1tI-lkp@intel.com>
+References: <1798284044.7046-2-zeroxjacks@gmail.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -79,24 +84,216 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1798284044.7046-2-zeroxjacks@gmail.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: 3137ff4cb21e7fb34e685187674eb69e996a5fca efi/zboot: Eliminate unused code from the zboot executable
-date:   4 weeks ago
-config: loongarch-randconfig-r2101-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226162116.MwfPtSr3-lkp@intel.com/config)
-compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226162116.MwfPtSr3-lkp@intel.com/reproduce)
+Hi Ibrahim,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on usb/usb-testing]
+[also build test ERROR on usb/usb-next usb/usb-linus westeri-thunderbolt/next linus/master peter-chen-usb/for-usb-next v7.4 next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Ibrahim-Zein/usb-gadget-f_printer-keep-the-io-requests-reachable-across-disable/20261226-132044
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git usb-testing
+patch link:    https://lore.kernel.org/r/1798284044.7046-2-zeroxjacks%40gmail.com
+patch subject: [PATCH v8 1/4] usb: gadget: f_printer: keep the io requests reachable across disable
+config: arc-randconfig-2200-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226171505.3dbNC1tI-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 12.5.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226171505.3dbNC1tI-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 3137ff4cb21e ("efi/zboot: Eliminate unused code from the zboot executable")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261226162116.MwfPtSr3-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261226171505.3dbNC1tI-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
->> vmlinux.o: warning: objtool: __efistub_efi_boot_kernel(): unexpected end of section .init.text.efi_boot_kernel
+   drivers/usb/gadget/function/f_printer.c: In function 'set_interface':
+>> drivers/usb/gadget/function/f_printer.c:977:9: error: too many arguments to function 'printer_reset_interface'
+     977 |         printer_reset_interface(dev, false);
+         |         ^~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:923:13: note: declared here
+     923 | static void printer_reset_interface(struct printer_dev *dev)
+         |             ^~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:981:17: error: too many arguments to function 'printer_reset_interface'
+     981 |                 printer_reset_interface(dev, false);
+         |                 ^~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:923:13: note: declared here
+     923 | static void printer_reset_interface(struct printer_dev *dev)
+         |             ^~~~~~~~~~~~~~~~~~~~~~~
+   In file included from <command-line>:
+>> drivers/usb/gadget/function/f_printer.c:984:33: error: 'struct printer_dev' has no member named 'interface_gone'; did you mean 'interface'?
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                                 ^~~~~~~~~~~~~~
+   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
+     682 |                 if (!(condition))                                       \
+         |                       ^~~~~~~~~
+   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+         |         ^~~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |         ^~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |                            ^~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:60:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
+      60 |         compiletime_assert_rwonce_type(x);                              \
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:984:17: note: in expansion of macro 'WRITE_ONCE'
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                 ^~~~~~~~~~
+>> drivers/usb/gadget/function/f_printer.c:984:33: error: 'struct printer_dev' has no member named 'interface_gone'; did you mean 'interface'?
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                                 ^~~~~~~~~~~~~~
+   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
+     682 |                 if (!(condition))                                       \
+         |                       ^~~~~~~~~
+   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+         |         ^~~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |         ^~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |                            ^~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:60:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
+      60 |         compiletime_assert_rwonce_type(x);                              \
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:984:17: note: in expansion of macro 'WRITE_ONCE'
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                 ^~~~~~~~~~
+>> drivers/usb/gadget/function/f_printer.c:984:33: error: 'struct printer_dev' has no member named 'interface_gone'; did you mean 'interface'?
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                                 ^~~~~~~~~~~~~~
+   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
+     682 |                 if (!(condition))                                       \
+         |                       ^~~~~~~~~
+   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+         |         ^~~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |         ^~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |                            ^~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:60:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
+      60 |         compiletime_assert_rwonce_type(x);                              \
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:984:17: note: in expansion of macro 'WRITE_ONCE'
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                 ^~~~~~~~~~
+>> drivers/usb/gadget/function/f_printer.c:984:33: error: 'struct printer_dev' has no member named 'interface_gone'; did you mean 'interface'?
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                                 ^~~~~~~~~~~~~~
+   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
+     682 |                 if (!(condition))                                       \
+         |                       ^~~~~~~~~
+   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+         |         ^~~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |         ^~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |                            ^~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:60:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
+      60 |         compiletime_assert_rwonce_type(x);                              \
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:984:17: note: in expansion of macro 'WRITE_ONCE'
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                 ^~~~~~~~~~
+>> drivers/usb/gadget/function/f_printer.c:984:33: error: 'struct printer_dev' has no member named 'interface_gone'; did you mean 'interface'?
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                                 ^~~~~~~~~~~~~~
+   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
+     682 |                 if (!(condition))                                       \
+         |                       ^~~~~~~~~
+   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+         |         ^~~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |         ^~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:60:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
+      60 |         compiletime_assert_rwonce_type(x);                              \
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:984:17: note: in expansion of macro 'WRITE_ONCE'
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                 ^~~~~~~~~~
+   In file included from ./arch/arc/include/generated/asm/rwonce.h:1,
+                    from include/linux/compiler.h:394,
+                    from include/linux/build_bug.h:5,
+                    from include/linux/container_of.h:5,
+                    from include/linux/list.h:5,
+                    from include/linux/module.h:12,
+                    from drivers/usb/gadget/function/f_printer.c:14:
+>> drivers/usb/gadget/function/f_printer.c:984:33: error: 'struct printer_dev' has no member named 'interface_gone'; did you mean 'interface'?
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                                 ^~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:55:27: note: in definition of macro '__WRITE_ONCE'
+      55 |         *(volatile typeof(x) *)&(x) = (val);                            \
+         |                           ^
+   drivers/usb/gadget/function/f_printer.c:984:17: note: in expansion of macro 'WRITE_ONCE'
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                 ^~~~~~~~~~
+>> drivers/usb/gadget/function/f_printer.c:984:33: error: 'struct printer_dev' has no member named 'interface_gone'; did you mean 'interface'?
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                                 ^~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:55:34: note: in definition of macro '__WRITE_ONCE'
+      55 |         *(volatile typeof(x) *)&(x) = (val);                            \
+         |                                  ^
+   drivers/usb/gadget/function/f_printer.c:984:17: note: in expansion of macro 'WRITE_ONCE'
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                 ^~~~~~~~~~
+
+
+vim +/printer_reset_interface +977 drivers/usb/gadget/function/f_printer.c
+
+   969	
+   970	/* Change our operational Interface. */
+   971	static int set_interface(struct printer_dev *dev, unsigned number)
+   972	{
+   973		int			result = 0;
+   974		unsigned long		flags;
+   975	
+   976		/* Free the current interface */
+ > 977		printer_reset_interface(dev, false);
+   978	
+   979		result = set_printer_interface(dev);
+   980		if (result) {
+   981			printer_reset_interface(dev, false);
+   982		} else {
+   983			WRITE_ONCE(dev->interface, number);
+ > 984			WRITE_ONCE(dev->interface_gone, false);
+   985	
+   986			/*
+   987			 * The reset above disabled the endpoints, so the receive
+   988			 * requests that were queued are back on rx_reqs and nothing
+   989			 * has queued them again.  Do it here, or a reader that is
+   990			 * waiting for data waits forever.
+   991			 */
+   992			spin_lock_irqsave(&dev->lock, flags);
+   993			setup_rx_reqs(dev);
+   994			spin_unlock_irqrestore(&dev->lock, flags);
+   995		}
+   996	
+   997		if (!result)
+   998			INFO(dev, "Using interface %x\n", number);
+   999	
+  1000		return result;
+  1001	}
+  1002	
 
 -- 
 0-DAY CI Kernel Test Service
