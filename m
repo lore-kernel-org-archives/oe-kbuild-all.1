@@ -1,104 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798303414;
-	b=sjX0H9oWGTXII3O7SyZcEak+AO1/JIKgfDU4OysbtHMqsY/nZaqNuk0KA2kSRh3rsLRU
-	 chicWJQS39cAK1odM26sskrhX1vv56DG66hbedIZ8nwPHphhGFfK1/xlv+LTiE8WNmVjL
-	 BSb6fM5c666KL6E/OTWpL1bX5FDtKriEA6U9x4cnpyvF0CP13v3pKsZnSfQR6nXQncNlq
-	 fgZQ+u9m51gUfHHd6iAW8TeP9bUWjrVVKX5QUpWLt68wgkM26wQHQyTQOUlmldhb6VSrW
-	 Qe/KWy6LDqn1AzITi3RF3Pb60tcilNvXSw/nGhtMImne9GsntoyICldv9rd4V4FrFtg==
+	t=1798304069;
+	b=pmAZFsMTBJyUeprlNa1vXqpaSOW1T7P1VSKIcYo57w6BgvePXI42DeQoysHbiQtDqVmP
+	 MhDQzKnjcs50KmiaVVsoZuu7HJNAcQkbRULYqEOzlVp1fkQv3ryIOx+/zO494lhfi8U+i
+	 wDDtwXe2cMfhA09OBQYSj3r3vYYMXN0G7i9XmBnH99FZ5FvJxwxHbj509UTZz3Ex4fzJ8
+	 +9rB5cyzWXqOAjSxDQYyO0Y9Im+8/i6NMdObHtRMiDYcGYGTv2Zmgo65aH6q4N3dWLeYk
+	 yxOXGg+tLrFgglt5pdtrQcCqVcxEPQFAnOD93RD/kI2hfxrawBCzxDa3BpVLYxpSN1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798303414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798304069;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=7SmcdwQHmTSd3HbxukBXS4tb77d4pHxSYg/Et2FgToE=;
-	b=bU4O+p5/Ue1U6y9IhEBB5xod3hEbjFO+26tekaW91q8REpWVku4KgLGIwjdTstfX6sMg
-	 q/1v2R/JjGRQTqsqJMDJ950AB9Z2pIxzTFkZSc5TLGHfq7wDAIYo8/ZG7ViHj0SZ5TzOp
-	 LJCKXbxSm9Fd/vurla6L5JWqTwE3mgwLREk4K+q2hz8A3UIYZC8igkp2SBD0F6DU8xUr8
-	 YQ0s2VQkG7raLtYT12aWoVhmy9paYCXw8GpHjTdmP94U/TA2OUyvYsva5owFGYzZUM0UG
-	 Fx5L/UGVIyxj22MWiZYEP3eaq1gVR7GMPjPh1O/ApWfHgYalTEJ+x/6fMUYn5ztieIQ==
+	bh=A9PqIm4W1K/UHaw7dhixsX8wjayhVbh7CsLDLsMnOZQ=;
+	b=cTqkJMmdBa47dy9cstHsNujOfyv2G3HGA/EbaBcZwhIUo3BFGzVYc+s+hMO3ZUVERFk5
+	 RmVyjIW9UlktWSOcsduIPokfJDBF4iCX0dD8Z1WavNhUtFm48yMJ5XibS6f0MoTKQVqg0
+	 QRDyyqPbzHpaPps2O0ZiW4h/N6IMyn/BJnOOAauwAKnpUxwbKIqqJcygSyq2SuXkfdaiO
+	 pGJiwbmhwIWZ1Dxju5+7Yzkw9OOVeJexEn3Zx2pgbOBZY//XbQy0T30AQt1pcrRbaj7Y/
+	 8I58mKlJbSUK4xmRkEkPkzVTY89wJw9gigJwSZEzSFswaBtJtV7waHW+lsLW1HuLEBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DYfoSmj5;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kMpMgRDz;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E69606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Sat, 26 Dec 2026 16:43:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18E69606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3FB0606A320
+	for <oe-kbuild-all@lists.linux.dev>; Sat, 26 Dec 2026 16:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3FB0606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DYfoSmj5
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kMpMgRDz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798303414; x=1829839414;
+  t=1798304068; x=1829840068;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=7SmcdwQHmTSd3HbxukBXS4tb77d4pHxSYg/Et2FgToE=;
-  b=DYfoSmj56DP/b4j610G9yhQAv4M1EGUUT3rxRFod2R39/LAp8qEnaXZT
-   xq7apgfSslX8nxIdw4ncdTgAWQ9MqMfqhqXujBLwBQ80TY4PQHZsLGiK1
-   OVbqOF3ggd5+pRbRs9T5n1N0uiNsSdwmkL/3Zc4ylbZ9SF/j6Oh07DG8Q
-   evghVMCR7698xv4m17T7afJNPuluWUGJ+LLcc0PSG5wIkKiK6pkEkQ8DQ
-   meAqSzCclTh4/fBaw5aYSkqEZ1P5oP59UXC/w0+HxqJ3boTVIdz5SPllB
-   5RYVaTZNPMYzSCNZv5e0fKQU9aJRmNhU0wL7ZhzUkfvsq2SiRERWIoet3
+  bh=A9PqIm4W1K/UHaw7dhixsX8wjayhVbh7CsLDLsMnOZQ=;
+  b=kMpMgRDz5BJG2dQJtB8QURbsJ9gR8MhqpqNKqZKDohRzlLBqUvLKup+n
+   R3oY1M60Yypf8XoMbIPQsKoUnuMUxPbpvxuftTRdzScvh4ypGSrX8y+ke
+   8FTIPyWxDG88XryFFii89QaIUZ8gd8TC9I/yin3Z9fre/+r+rhKHWQt6a
+   NAKtItViYzrEV2Jw/PE+Jvo+Fi2HK0pUE8XxHoGoV9/uI4eUIQ9HjEOJI
+   enyH/m2F1p4o/OHbgKS2OI9D/+gooMyKCXY6zo0gUHDOo6y/KyvzQkpI7
+   vm1JwvYsLf6UcXl1RxxC7Fvfjh44GUyQa2pBewSjOvjGrscY1KS/zoFfg
    g==;
-X-CSE-ConnectionGUID: /UF8nQ6pS3y68IebdOi/Gg==
-X-CSE-MsgGUID: sk0sU87RQH6Mj+rXE1+kgQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7450718"
+X-CSE-ConnectionGUID: U/J3qBRtQcebz6gOe2pEZg==
+X-CSE-MsgGUID: /EBJpPVBRleSkQFGpgvSbg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="6920232"
 X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
-   d="scan'208";a="7450718"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 26 Dec 2026 08:43:33 -0800
-X-CSE-ConnectionGUID: NgUNWc0GSyK/WAvddYMpwA==
-X-CSE-MsgGUID: hKForjElQfy4/6IophmH0A==
+   d="scan'208";a="6920232"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 26 Dec 2026 08:54:28 -0800
+X-CSE-ConnectionGUID: kdLmk7EDTGeQcx++Z5V6/g==
+X-CSE-MsgGUID: pSzgLxj6QSaz5CuKXags7Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
-   d="scan'208";a="19987522"
+   d="scan'208";a="19984227"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 26 Dec 2026 08:43:26 -0800
+  by fmviesa005.fm.intel.com with ESMTP; 26 Dec 2026 08:54:26 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xhUrb-0000000030x-1lYK;
-	Sat, 26 Dec 2026 16:43:23 +0000
-Date: Sat, 26 Dec 2026 17:42:59 +0100
+	id 1xhV2F-0000000031H-2y10;
+	Sat, 26 Dec 2026 16:54:23 +0000
+Date: Sat, 26 Dec 2026 17:53:40 +0100
 From: kernel test robot <lkp@intel.com>
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
-	linux-pci@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Sourabh Jain <sourabhjain@linux.ibm.com>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Bjorn Helgaas <helgaas@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Niklas Schnelle <schnelle@linux.ibm.com>,
-	Gerd Bayer <gbayer@linux.ibm.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Suraj Kandpal <suraj.kandpal@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Kevin Tian <kevin.tian@intel.com>, Simon Song <xinmengs@nvidia.com>,
-	Manish Honap <mhonap@nvidia.com>
-Subject: Re: [PATCH v3 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
-Message-ID: <20261226173733.K9FjSZby-lkp@intel.com>
-References: <20261223074336.1022834-10-jiangtianfeng@linux.alibaba.com>
+To: Ibrahim Zein <zeroxjacks@gmail.com>, gregkh@linuxfoundation.org
+Cc: oe-kbuild-all@lists.linux.dev, linux-usb@vger.kernel.org,
+	Neill Kapron <nkapron@google.com>, stable@vger.kernel.org,
+	Rohith Kollalsi <rohithkollalsi@google.com>
+Subject: Re: [PATCH v8 1/4] usb: gadget: f_printer: keep the io requests
+ reachable across disable
+Message-ID: <20261226174359.WhQQRs3h-lkp@intel.com>
+References: <1798284044.7046-2-zeroxjacks@gmail.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -110,176 +86,173 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261223074336.1022834-10-jiangtianfeng@linux.alibaba.com>
+In-Reply-To: <1798284044.7046-2-zeroxjacks@gmail.com>
 
-Hi Jiangtian,
+Hi Ibrahim,
 
 kernel test robot noticed the following build errors:
 
-[auto build test ERROR on c912c0c963de8cfd561de2f7711a06eb3a623f6c]
+[auto build test ERROR on usb/usb-testing]
+[also build test ERROR on usb/usb-next usb/usb-linus westeri-thunderbolt/next linus/master peter-chen-usb/for-usb-next v7.4 next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jiangtian-Feng/IOMMU-Add-safe-group-handling-for-PCI-resets/20261223-154327
-base:   c912c0c963de8cfd561de2f7711a06eb3a623f6c
-patch link:    https://lore.kernel.org/r/20261223074336.1022834-10-jiangtianfeng%40linux.alibaba.com
-patch subject: [PATCH v3 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
-config: parisc-randconfig-r2109-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226173733.K9FjSZby-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226173733.K9FjSZby-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Ibrahim-Zein/usb-gadget-f_printer-keep-the-io-requests-reachable-across-disable/20261226-132044
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git usb-testing
+patch link:    https://lore.kernel.org/r/1798284044.7046-2-zeroxjacks%40gmail.com
+patch subject: [PATCH v8 1/4] usb: gadget: f_printer: keep the io requests reachable across disable
+config: csky-randconfig-2001-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226174359.WhQQRs3h-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226174359.WhQQRs3h-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261226173733.K9FjSZby-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261226174359.WhQQRs3h-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   In file included from include/linux/cleanup.h:5,
-                    from include/linux/acpi.h:11,
-                    from drivers/pci/pci.c:11:
-   drivers/pci/pci_kunit_test.c: In function 'reset_test_reentrant_lock':
->> drivers/pci/pci_kunit_test.c:415:70: error: 'LOCK_STATE_HELD' undeclared (first use in this function); did you mean 'CT_STATE_END'?
-     KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
-                                                                         ^~~~~~~~~~~~~~~
-   include/linux/compiler.h:57:52: note: in definition of macro '__trace_if_var'
-    #define __trace_if_var(cond) (__builtin_constant_p(cond) ? (cond) : __trace_if_value(cond))
-                                                       ^~~~
-   include/kunit/test.h:787:2: note: in expansion of macro 'if'
-     if (likely(!!(condition_) == !!expected_true_))          \
-     ^~
-   include/linux/compiler.h:44:22: note: in expansion of macro '__branch_check__'
-    #  define likely(x) (__branch_check__(x, 1, __builtin_constant_p(x)))
-                         ^~~~~~~~~~~~~~~~
-   include/kunit/test.h:787:6: note: in expansion of macro 'likely'
-     if (likely(!!(condition_) == !!expected_true_))          \
-         ^~~~~~
-   include/kunit/test.h:801:2: note: in expansion of macro 'KUNIT_UNARY_ASSERTION'
-     KUNIT_UNARY_ASSERTION(test,            \
-     ^~~~~~~~~~~~~~~~~~~~~
-   include/kunit/test.h:997:2: note: in expansion of macro 'KUNIT_TRUE_MSG_ASSERTION'
-     KUNIT_TRUE_MSG_ASSERTION(test,            \
-     ^~~~~~~~~~~~~~~~~~~~~~~~
-   include/kunit/test.h:994:2: note: in expansion of macro 'KUNIT_EXPECT_TRUE_MSG'
-     KUNIT_EXPECT_TRUE_MSG(test, condition, NULL)
-     ^~~~~~~~~~~~~~~~~~~~~
-   drivers/pci/pci_kunit_test.c:415:2: note: in expansion of macro 'KUNIT_EXPECT_TRUE'
-     KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
-     ^~~~~~~~~~~~~~~~~
-   drivers/pci/pci_kunit_test.c:415:70: note: each undeclared identifier is reported only once for each function it appears in
-     KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
-                                                                         ^~~~~~~~~~~~~~~
-   include/linux/compiler.h:57:52: note: in definition of macro '__trace_if_var'
-    #define __trace_if_var(cond) (__builtin_constant_p(cond) ? (cond) : __trace_if_value(cond))
-                                                       ^~~~
-   include/kunit/test.h:787:2: note: in expansion of macro 'if'
-     if (likely(!!(condition_) == !!expected_true_))          \
-     ^~
-   include/linux/compiler.h:44:22: note: in expansion of macro '__branch_check__'
-    #  define likely(x) (__branch_check__(x, 1, __builtin_constant_p(x)))
-                         ^~~~~~~~~~~~~~~~
-   include/kunit/test.h:787:6: note: in expansion of macro 'likely'
-     if (likely(!!(condition_) == !!expected_true_))          \
-         ^~~~~~
-   include/kunit/test.h:801:2: note: in expansion of macro 'KUNIT_UNARY_ASSERTION'
-     KUNIT_UNARY_ASSERTION(test,            \
-     ^~~~~~~~~~~~~~~~~~~~~
-   include/kunit/test.h:997:2: note: in expansion of macro 'KUNIT_TRUE_MSG_ASSERTION'
-     KUNIT_TRUE_MSG_ASSERTION(test,            \
-     ^~~~~~~~~~~~~~~~~~~~~~~~
-   include/kunit/test.h:994:2: note: in expansion of macro 'KUNIT_EXPECT_TRUE_MSG'
-     KUNIT_EXPECT_TRUE_MSG(test, condition, NULL)
-     ^~~~~~~~~~~~~~~~~~~~~
-   drivers/pci/pci_kunit_test.c:415:2: note: in expansion of macro 'KUNIT_EXPECT_TRUE'
-     KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
-     ^~~~~~~~~~~~~~~~~
-   drivers/pci/pci_kunit_test.c: In function 'reset_test_public_slot_prepare_failure':
-   drivers/pci/pci_kunit_test.c:443:60: error: 'LOCK_STATE_HELD' undeclared (first use in this function); did you mean 'CT_STATE_END'?
-     KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
-                                                               ^~~~~~~~~~~~~~~
-   include/linux/compiler.h:57:52: note: in definition of macro '__trace_if_var'
-    #define __trace_if_var(cond) (__builtin_constant_p(cond) ? (cond) : __trace_if_value(cond))
-                                                       ^~~~
-   include/kunit/test.h:787:2: note: in expansion of macro 'if'
-     if (likely(!!(condition_) == !!expected_true_))          \
-     ^~
-   include/linux/compiler.h:44:22: note: in expansion of macro '__branch_check__'
-    #  define likely(x) (__branch_check__(x, 1, __builtin_constant_p(x)))
-                         ^~~~~~~~~~~~~~~~
-   include/kunit/test.h:787:6: note: in expansion of macro 'likely'
-     if (likely(!!(condition_) == !!expected_true_))          \
-         ^~~~~~
-   include/kunit/test.h:809:2: note: in expansion of macro 'KUNIT_UNARY_ASSERTION'
-     KUNIT_UNARY_ASSERTION(test,            \
-     ^~~~~~~~~~~~~~~~~~~~~
-   include/kunit/test.h:1016:2: note: in expansion of macro 'KUNIT_FALSE_MSG_ASSERTION'
-     KUNIT_FALSE_MSG_ASSERTION(test,            \
-     ^~~~~~~~~~~~~~~~~~~~~~~~~
-   include/kunit/test.h:1013:2: note: in expansion of macro 'KUNIT_EXPECT_FALSE_MSG'
-     KUNIT_EXPECT_FALSE_MSG(test, condition, NULL)
-     ^~~~~~~~~~~~~~~~~~~~~~
-   drivers/pci/pci_kunit_test.c:443:2: note: in expansion of macro 'KUNIT_EXPECT_FALSE'
-     KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
-     ^~~~~~~~~~~~~~~~~~
-   drivers/pci/pci_kunit_test.c: In function 'reset_test_public_bus_entry':
-   drivers/pci/pci_kunit_test.c:497:60: error: 'LOCK_STATE_HELD' undeclared (first use in this function); did you mean 'CT_STATE_END'?
-     KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
-                                                               ^~~~~~~~~~~~~~~
-   include/linux/compiler.h:57:52: note: in definition of macro '__trace_if_var'
-    #define __trace_if_var(cond) (__builtin_constant_p(cond) ? (cond) : __trace_if_value(cond))
-                                                       ^~~~
-   include/kunit/test.h:787:2: note: in expansion of macro 'if'
-     if (likely(!!(condition_) == !!expected_true_))          \
-     ^~
-   include/linux/compiler.h:44:22: note: in expansion of macro '__branch_check__'
-    #  define likely(x) (__branch_check__(x, 1, __builtin_constant_p(x)))
-                         ^~~~~~~~~~~~~~~~
-   include/kunit/test.h:787:6: note: in expansion of macro 'likely'
-     if (likely(!!(condition_) == !!expected_true_))          \
-         ^~~~~~
-   include/kunit/test.h:809:2: note: in expansion of macro 'KUNIT_UNARY_ASSERTION'
-     KUNIT_UNARY_ASSERTION(test,            \
-     ^~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c: In function 'set_interface':
+>> drivers/usb/gadget/function/f_printer.c:977:9: error: too many arguments to function 'printer_reset_interface'; expected 1, have 2
+     977 |         printer_reset_interface(dev, false);
+         |         ^~~~~~~~~~~~~~~~~~~~~~~      ~~~~~
+   drivers/usb/gadget/function/f_printer.c:923:13: note: declared here
+     923 | static void printer_reset_interface(struct printer_dev *dev)
+         |             ^~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:981:17: error: too many arguments to function 'printer_reset_interface'; expected 1, have 2
+     981 |                 printer_reset_interface(dev, false);
+         |                 ^~~~~~~~~~~~~~~~~~~~~~~      ~~~~~
+   drivers/usb/gadget/function/f_printer.c:923:13: note: declared here
+     923 | static void printer_reset_interface(struct printer_dev *dev)
+         |             ^~~~~~~~~~~~~~~~~~~~~~~
+   In file included from <command-line>:
+   drivers/usb/gadget/function/f_printer.c:984:33: error: 'struct printer_dev' has no member named 'interface_gone'; did you mean 'interface'?
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                                 ^~~~~~~~~~~~~~
+   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
+     682 |                 if (!(condition))                                       \
+         |                       ^~~~~~~~~
+   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+         |         ^~~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |         ^~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |                            ^~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:60:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
+      60 |         compiletime_assert_rwonce_type(x);                              \
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:984:17: note: in expansion of macro 'WRITE_ONCE'
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                 ^~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:984:33: error: 'struct printer_dev' has no member named 'interface_gone'; did you mean 'interface'?
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                                 ^~~~~~~~~~~~~~
+   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
+     682 |                 if (!(condition))                                       \
+         |                       ^~~~~~~~~
+   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+         |         ^~~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |         ^~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |                            ^~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:60:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
+      60 |         compiletime_assert_rwonce_type(x);                              \
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:984:17: note: in expansion of macro 'WRITE_ONCE'
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                 ^~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:984:33: error: 'struct printer_dev' has no member named 'interface_gone'; did you mean 'interface'?
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                                 ^~~~~~~~~~~~~~
+   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
+     682 |                 if (!(condition))                                       \
+         |                       ^~~~~~~~~
+   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+         |         ^~~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |         ^~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |                            ^~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:60:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
+      60 |         compiletime_assert_rwonce_type(x);                              \
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:984:17: note: in expansion of macro 'WRITE_ONCE'
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                 ^~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:984:33: error: 'struct printer_dev' has no member named 'interface_gone'; did you mean 'interface'?
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                                 ^~~~~~~~~~~~~~
+   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
+     682 |                 if (!(condition))                                       \
+         |                       ^~~~~~~~~
+   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
+     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+         |         ^~~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |         ^~~~~~~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
+      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
+         |                            ^~~~~~~~~~~~~
+   include/asm-generic/rwonce.h:60:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
+      60 |         compiletime_assert_rwonce_type(x);                              \
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:984:17: note: in expansion of macro 'WRITE_ONCE'
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                 ^~~~~~~~~~
+   drivers/usb/gadget/function/f_printer.c:984:33: error: 'struct printer_dev' has no member named 'interface_gone'; did you mean 'interface'?
+     984 |                 WRITE_ONCE(dev->interface_gone, false);
+         |                                 ^~~~~~~~~~~~~~
+   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
 
 
-vim +415 drivers/pci/pci_kunit_test.c
+vim +/printer_reset_interface +977 drivers/usb/gadget/function/f_printer.c
 
-   390	
-   391	static void reset_test_reentrant_lock(struct kunit *test)
-   392	{
-   393		static const u16 expected[] = {
-   394			RESET_EVENT('S', 0), RESET_EVENT('S', 2),
-   395			RESET_EVENT('S', 4), RESET_EVENT('S', 5),
-   396			RESET_EVENT('S', 3),
-   397			RESET_EVENT('P', 0), RESET_EVENT('P', 2),
-   398			RESET_EVENT('P', 4), RESET_EVENT('P', 5),
-   399			RESET_EVENT('P', 3), RESET_EVENT('H', 0),
-   400			RESET_EVENT('I', 0), RESET_EVENT('R', 0),
-   401			RESET_EVENT('I', 2), RESET_EVENT('R', 2),
-   402			RESET_EVENT('I', 4), RESET_EVENT('R', 4),
-   403			RESET_EVENT('I', 5), RESET_EVENT('R', 5),
-   404			RESET_EVENT('I', 3), RESET_EVENT('R', 3),
-   405			RESET_EVENT('C', 0), RESET_EVENT('C', 2),
-   406			RESET_EVENT('C', 4), RESET_EVENT('C', 5),
-   407			RESET_EVENT('C', 3),
-   408		};
-   409		struct reset_test_fixture *fx = test->priv;
-   410		int rc;
-   411	
-   412		reset_test_activate_stubs(test);
-   413		fx->recovery_remaining = 5;
-   414		pci_lock_rescan_remove();
- > 415		KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
-   416		rc = pci_reset_bus(&fx->dev[0]);
-   417		KUNIT_EXPECT_EQ(test, rc, 0);
-   418		KUNIT_EXPECT_EQ(test, fx->hotplug_probes, 2);
-   419		KUNIT_EXPECT_EQ(test, fx->physical_resets, 1);
-   420		KUNIT_EXPECT_EQ(test, fx->recovery_remaining, 0);
-   421		KUNIT_EXPECT_EQ(test, fx->callback_failures, 0);
-   422		KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
-   423		reset_test_expect_events(test, expected, ARRAY_SIZE(expected));
-   424		pci_unlock_rescan_remove();
-   425		reset_test_deactivate_stubs(test);
-   426	}
-   427	
+   969	
+   970	/* Change our operational Interface. */
+   971	static int set_interface(struct printer_dev *dev, unsigned number)
+   972	{
+   973		int			result = 0;
+   974		unsigned long		flags;
+   975	
+   976		/* Free the current interface */
+ > 977		printer_reset_interface(dev, false);
+   978	
+   979		result = set_printer_interface(dev);
+   980		if (result) {
+   981			printer_reset_interface(dev, false);
+   982		} else {
+   983			WRITE_ONCE(dev->interface, number);
+   984			WRITE_ONCE(dev->interface_gone, false);
+   985	
+   986			/*
+   987			 * The reset above disabled the endpoints, so the receive
+   988			 * requests that were queued are back on rx_reqs and nothing
+   989			 * has queued them again.  Do it here, or a reader that is
+   990			 * waiting for data waits forever.
+   991			 */
+   992			spin_lock_irqsave(&dev->lock, flags);
+   993			setup_rx_reqs(dev);
+   994			spin_unlock_irqrestore(&dev->lock, flags);
+   995		}
+   996	
+   997		if (!result)
+   998			INFO(dev, "Using interface %x\n", number);
+   999	
+  1000		return result;
+  1001	}
+  1002	
 
 -- 
 0-DAY CI Kernel Test Service
