@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798393685;
-	b=0MV0NpLqSUTqRbl5JsyXAZvJYoIp0w+ySNIkXr2RC3kGudcTzNS5S7GGBxTi8HPjDapz
-	 7j8rB/zmTEWRY0dN1Jl8nvBgk+CP8e43EVQei1lm5g4N0bCzYuoqDhF8rofPhY3GE5nQH
-	 6D/N6loRyo8U7Stoc+wi7kqyLpgi0WXfnVJwxkNc3mwjG3kuDxYhsf9idsWJUJ4ahJu2h
-	 Q/rwDf2QQXhtAkkD5jH8KczJwR2To3jZFkIL3Gpdku9px87XmUxhBx/slQ7tDsuTVC6vT
-	 mCNMFECY23ZL/FFK/f5oB5tsCOCkPhMtVC5gDY6LrRuJlIycOKiAZdSFGpYMpibkgmQ==
+	t=1798393843;
+	b=lep26lYiHtW6SwtspZmOgwkFCSeVVUSY63u0J8MywZGn809aFDdc1PDg+Nwue73bYClT
+	 3T6h0WswePOWurjkd/8ErREwIU6iGyGuI0eTcEPXtwCMYu9uWcTwteVxerBws6pBNhNgD
+	 tgJY1iUGHyVHI5y8pCgRGV4ulmWC6IG4uLhZUggT41BZTPRLZuJRiREBi/PElG406D8H/
+	 8uTez+YU/+8c8vTaksMN4wI3IimAaehoxSyz/hkM0S1mRZMBRKB7DflVPttcIvh2mYI4Y
+	 xjlX5BBRVOFSo7S/+Ll7Kyqe0ph7SHzwnkZyEY6VTROYhTja2P+sHPeps1Mv/WQse2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798393685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798393843;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=TOQsIykpsf+iVJq4l5NNNRKsryym6nPQalMtdouRm6g=;
-	b=j8ihUpPsufefDvrGtbaEGxv1FKklgZImn5kk6uyF+ME0oHuWgW8dXhDSAa7dBATBMXel
-	 xkEAniuSx4e+Q5dAWTWOikr6tfHfOgtsW/MRmC5uwBfw+ao4dUi6fKkNg7U+4m6YvNONZ
-	 +a+ZXJarG7LV1xNq6rS1/yEJ9U8Zx9UdozLS7UJE8pSWZ2zJ6YpecPKjWvb0vUiZi77LK
-	 wa6ruFeVNTpk6P5IqkK4CirOjClrt30GTcbaq4CvGiJeyUcQ0KBT7/c6kmK1Wznx50+Gg
-	 7Tm3SUVY3zpfdCKgRn7dm7efyUduniv+6HApOkn2gDJl6oUp+ygadqmAYige/jfam+g==
+	bh=Zub+JFGYutpGFkxqU+8NQOY6oFGnSVOrevOLnW/9qx8=;
+	b=weq5ulHOS0kVdKgq0sEul5RlQIoghe7IfXsqDED3VuZOxd1IVTFoookhy6Jxb4NaVi4w
+	 6RdpoNIynvTIGagge1yvhbOKgPM1U7n8zPFuttQdYVX6vbiVk44oERK7FnHgmfp3kOK9z
+	 CyDAuFlKY6HYyMgAfxsVOHAKKRGuxxnxOwVCYHdBjyF/f19Aj+uDiCThNqpBgiMnLsO5o
+	 lWhcM9aa/dK5Wjx0/OOGWczwZH7aZMQ2gvjWO7v3WfB5FOwj5Gnbb5IBRF/RR69SjBoct
+	 MOkQEana4cCLgTMsJ5HpU/htUeN95X+y8l1CMh/02uDRonus+ie1MEe9vQ/s+JYS43A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oe3J4u8b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VILzQMPf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2933D606A31A;
-	Sun, 27 Dec 2026 17:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9EF606A31A;
+	Sun, 27 Dec 2026 17:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oe3J4u8b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0C0E1F000D9;
-	Sun, 27 Dec 2026 17:48:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VILzQMPf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEA3D1F000D9;
+	Sun, 27 Dec 2026 17:50:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798393685;
-	bh=TOQsIykpsf+iVJq4l5NNNRKsryym6nPQalMtdouRm6g=;
+	s=k20260515; t=1798393843;
+	bh=Zub+JFGYutpGFkxqU+8NQOY6oFGnSVOrevOLnW/9qx8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Oe3J4u8bnn3q/iIHqOQygVSIWlZwv9MGOWoDBgJ1AYcmjB/HHkhR07XLUjVI0Xs1p
-	 zpyO9WZBqq+CUzCP0FCE4/r7vCumcvOZ/m7LWGcz8cPyWpv03yXBo30ndv4ow82NT/
-	 OEiEjgA0LEHLL6+lkqx+p1pu8THs/NTC/EKz/k8TmxFB/S2ONM0syhsoUQPd6GJsUs
-	 javE+x0G+PviUphnRS7dZHi1eFs40dnjX5ezr7JfjTPCCedu/FS8HtGJspiSmlrk3D
-	 o2IGQAUS0lTSKqnrU5kVJ82i3w/XVoxI8VDqBkdBKbfQVMpRGSZeLk1yzJul0g5/s/
-	 ha2RxdkJrCCZQ==
+	b=VILzQMPfjvJ+apfhhnlYu9Uy2fi1lM8xboKfrH/oX3Q/07TJFSBfPh6QEvkyYYjB8
+	 +cYokJx7FdxoiwDjgOqAJ2nl0LkfXDi5RJ+/EbLofHFAcXUCuvW20f2R3US8WyGVHZ
+	 tasc8FelX/AnVR6syeTwCpPQP8hV3RSQgEI3uoxnAcjCQlQjPMDHeMqwtYZeXKwevB
+	 zZoyrtkFBOQn90x9gDCsHJEEx2dG9hMINIPG1m84Wg2SvJitvmelcOLxchSmRLmZ7b
+	 xB57CFu4YQC5BZdeHoTcqdWw/02r9ENfotQRRdq+4SHJ9MrMNumQzuJXULj1McnYhz
+	 XF3Q2ZUazpOHw==
 From: SJ Park <sj@kernel.org>
 To: kernel test robot <lkp@intel.com>
 Cc: SJ Park <sj@kernel.org>,
 	oe-kbuild-all@lists.linux.dev,
 	damon@lists.linux.dev
-Subject: Re: [sj:damon-hack 226/241] Warning: mm/damon/core.c:870 function parameter 'c' not described in 'damon_schemes'
-Date: Sun, 27 Dec 2026 09:47:56 -0800
-Message-ID: <20261227174757.156580-1-sj@kernel.org>
+Subject: Re: [sj:damon-hack 228/241] mm/damon/core.c:51 damon_rand() warn: always true condition '(span <= (~0)) => (0-u32max <= u32max)'
+Date: Sun, 27 Dec 2026 09:50:35 -0800
+Message-ID: <20261227175035.156738-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261227092659.T9QB2KrQ-lkp@intel.com>
+In-Reply-To: <20261227095235.I1TMYylU-lkp@intel.com>
 References: 
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -61,27 +61,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, 27 Dec 2026 09:27:38 +0100 kernel test robot <lkp@intel.com> wrote:
+On Sun, 27 Dec 2026 09:58:31 +0100 kernel test robot <lkp@intel.com> wrote:
 
 > tree:   https://git.kernel.org/pub/scm/linux/kernel/git/sj/linux.git damon-hack
 > head:   3d77c109a9a184c4e0a94c8407243eccf2a391e0
-> commit: 44125a32e7fbb0a5c12ed2a3898abbe3254f238a [226/241] mm/damon/api: introduce damon_schemes()
-> config: csky-randconfig-2200-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227092659.T9QB2KrQ-lkp@intel.com/config)
+> commit: b8b36dd6276488dd526bc28ff998e32fb2eebd58 [228/241] mm/damon: set damon_rand() not static inline
+> config: csky-randconfig-2200-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227095235.I1TMYylU-lkp@intel.com/config)
 > compiler: csky-linux-gcc (GCC) 13.5.0
 > smatch: v0.5.0-9187-g5189e3fb
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261227/20261227092659.T9QB2KrQ-lkp@intel.com/reproduce)
 > 
 > If you fix the issue in a separate patch/commit (i.e. not just a new version of
 > the same patch/commit), kindly add following tags
 > | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261227092659.T9QB2KrQ-lkp@intel.com/
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261227095235.I1TMYylU-lkp@intel.com/
 > 
-> All warnings (new ones prefixed by >>):
-> 
-> >> Warning: mm/damon/core.c:870 function parameter 'c' not described in 'damon_schemes'
-> >> Warning: mm/damon/core.c:870 Excess function parameter 'ctx' description in 'damon_schemes'
+> smatch warnings:
+> mm/damon/core.c:51 damon_rand() warn: always true condition '(span <= (~0)) => (0-u32max <= u32max)'
 
-Thank you for reporting.  I fixed it on the tree.
+Thank you for reporting this.
+
+> 
+> vim +51 mm/damon/core.c
+> 
+>     43	
+>     44	/* Get a random number in [@l, @r) using @ctx's lockless PRNG. */
+>     45	unsigned long damon_rand(struct damon_ctx *ctx,
+>     46			unsigned long l, unsigned long r)
+>     47	{
+>     48		unsigned long span = r - l;
+>     49		u64 rnd;
+>     50	
+>   > 51		if (span <= U32_MAX) {
+
+Apparently the warning is for 32bit systems, while this code is for 64bit
+systems.  I will keep this as is for now, and try to find a way to make the
+warning disappears in future.
 
 
 Thanks,
