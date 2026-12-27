@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798389321;
-	b=GEBiF5YYN1K5lEDOammSxa3No85BsD6N5NVdkzCJbzpo+BpnBRUf7e6rOQH91sktWh40
-	 RSrckju9Wy0N4ataE4rnmcDcdK12TEJduyi4fNZyZe/VVqbb1yEQsVT8O0iisURLf24Pw
-	 LmHBCrpjVLzMCtlBRM3tFcqQNJcrG8mqu5490hIfVKzepnHRVx7f+ilQopurC5XYKoWOG
-	 yiFOpcejwwX/zcqXzVJ0Uls2hsgOjSs2NIwHCrW38FGDtcnzm9qtpKay0py8CEQK1PxJd
-	 m9J3KZwXSJMxfe4A2faP+zv+D26zPnNmSN7QIZ3d1MgupNAu4pxx2T3J31YgYPnJhMg==
+	t=1798389436;
+	b=1/gvnkrbdBorsGGybPYtAXE+4oxdN/jW/b9DHQNgXRpD5dT3xzfhR6Xgzk7HDZa/XlBF
+	 AJTDieqHWL7s0EJgsgmPm7mIUsbuGp70tGQV6ndMKYOLT5e7Wh6ZJpFinTBkf9zNUVfh9
+	 6fhH4rFmP99q8/57o05U/gEiVXzQEBY2Xd7MHvYoTiB0Vk454pku5lEWhxp4LhTgBV++P
+	 bjVd22ho+YN/iueNIlZTHcU0hDf52l53rJdQmr3awIVEPx6FTsvNtdd1RBAlGb7YJ43uh
+	 x/GRqB5V6dhGcHSG1ihRpgyYFwUUPytk5YWIcEZwBPWTvS8x6doKI9sBn0HQKZKPsSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798389321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798389436;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:Subject:Message-ID:MIME-Version:
-	 Content-Type;
-	bh=Zg9doiSiVGeTTMSzhsIl4VC6R90bxuHzWAPecs/7/Os=;
-	b=TcNf6xu610uTJM12EoOz5Qi54TeBoOY8RIb82ljKTXkWEsPpQppzmdDAcSWY6s7//50T
-	 pFSdpW1eqf0hC2x09vIjpndfVyiSWcd33X9NRA+vMV39BDPRl/oZTFLJcbnbaGPLUpq5G
-	 OOWiswHtEnbv8vLvtVeFxkEb4Yk+FIKQwrkojgLwXgg49r4keiJwtyAIKodTKbX2A/tPQ
-	 u6TaFaD13RDwZllZWW9WbqQV3fI3ngN1xSRt5sAB5Lj/HfbYTIbn/BqaYWoJwLCzIOaul
-	 6uUoxTP8lxJVcxw9ywLU1IjksIXgL02xDQugm81JncToh6lgxyAZ3iWxVwlj9YYp1jA==
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=xmk1Iapr4IPpdNqV/nz/gmDDaTQ03VSrF8UH4vkj9Mg=;
+	b=3iJ37IymqrHwZ1tzIGnDowffuFbE6N/4BPjb7rXrCsbIz0Y4uq0FP/cRf8XBYjZuw3z9
+	 fnznOYACuHyshrGDaiSYfU9eFWJTAzu1vqDouTN9c2XyH2GPsc1LEQGfp4y7ttgKZP5YK
+	 xLZv3pQEAgEATfOQhhgRUy5LppHhkOSPptaZA+OPMe+/RH9nKzQUAQ+WhUg0MpIixzcFu
+	 PL+jrXyJnkzmykSnOpc+ZwB4Dz0/niTqOmSLS5lsiNehCi9p8PrKEqIj0s8E5Iv8O1pLy
+	 VJkq0HozCE5/EMqNnTirSCwmTJOJY/1+4SseVrtgPMmUwbG0K61q8sZclpcBhc69gXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=EKAJFcE1;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="MAT9/LuM";
 	arc=none smtp.remote-ip=192.134.164.104
 Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6FAD606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 27 Dec 2026 16:35:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6FAD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045A9606A31A;
+	Sun, 27 Dec 2026 16:37:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 045A9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=EKAJFcE1
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=MAT9/LuM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
-  h=date:from:to:subject:message-id:mime-version;
-  bh=Zg9doiSiVGeTTMSzhsIl4VC6R90bxuHzWAPecs/7/Os=;
-  b=EKAJFcE1WdLnU7AJtOsb2peRGL4xwUWasxduByoYNkPfTVNSfWr9SBYQ
-   t/DK10a8ctf6oF3iU4nHdoj7qYnuG/XlaE90FixmFEWBf5C5/LvAydA/W
-   YM/Zo8ROJzcGValuQ1tnZy7UMURQ9yR3abOgx0R+2sw/ZbV8lPi1wgJCn
-   s=;
-X-CSE-ConnectionGUID: QkmpRuiZTwmV9jeTtO7afw==
-X-CSE-MsgGUID: fgi4Ayd4S3en4lKEeYhhpg==
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=xmk1Iapr4IPpdNqV/nz/gmDDaTQ03VSrF8UH4vkj9Mg=;
+  b=MAT9/LuMm4h83TPvrXLCdFIWiRqXAE0Ak6/BK6sDbqOCozB8gn1YQP4U
+   ze61bwhFbhRpCq68x+QNJ/0XUDCAa8V6ibw0iuQ8dXNUrj42p0+hdQ/0n
+   V9BuoCTZkX+zAcPHJd2umqrXNhx/1LrcbbeDW87lWF4L5HCy045CWb5zS
+   0=;
+X-CSE-ConnectionGUID: lYBdDU2jSqWUClIIzAfR+A==
+X-CSE-MsgGUID: 0pMe50YlQBWfGDXbxYqHbA==
 Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,130,1794870000"; 
-   d="scan'208";a="166582178"
+   d="scan'208";a="166582255"
 Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 17:35:17 +0100
-Date: Sun, 27 Dec 2026 17:35:16 +0100 (CET)
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 17:37:14 +0100
+Date: Sun, 27 Dec 2026 17:37:13 +0100 (CET)
 From: Julia Lawall <julia.lawall@inria.fr>
-To: Ahmad Byagowi <ahmadexp@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
-    James Clark <jjc@jclark.com>, Vadim Fedorenko <vadim.fedorenko@linux.dev>, 
-    netdev@vger.kernel.org, oe-kbuild-all@lists.linux.dev
-Subject: [net:main 91/117] drivers/ptp/ptp_chardev.c:27:1-20: ptp_extts_enable()
- asserts &ptp->pincfg_mux is held but lacks __must_hold(&ptp->pincfg_mux) or
- __must_hold_shared(&ptp->pincfg_mux); check prototype (fwd)
-Message-ID: <276f2d4-ee8f-83ab-b10-b568535c48a@inria.fr>
+To: Ralf Lici <ralf@mandelbit.com>
+cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
+    Antonio Quartulli <antonio@openvpn.net>
+Subject: drivers/net/ovpn/udp.c:196:1-20: ovpn_dst_cache_current() asserts
+ &peer->lock is held but lacks __must_hold(&peer->lock) or __must_hold_shared(&peer->lock)
+ (fwd)
+Message-ID: <5ae4700-c9d3-f649-e663-3c46b2420aa@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -72,60 +72,71 @@ Using __must_hold causes clang to check the call sites.
 julia
 
 ---------- Forwarded message ----------
-Date: Sun, 27 Dec 2026 17:26:08 +0100
+Date: Sun, 27 Dec 2026 14:53:52 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: [net:main 91/117] drivers/ptp/ptp_chardev.c:27:1-20: ptp_extts_enable()
-     asserts &ptp->pincfg_mux is held but lacks __must_hold(&ptp->pincfg_mux) or
-     __must_hold_shared(&ptp->pincfg_mux); check prototype
+Subject: drivers/net/ovpn/udp.c:196:1-20: ovpn_dst_cache_current() asserts
+    &peer->lock is held but lacks __must_hold(&peer->lock) or
+    __must_hold_shared(&peer->lock)
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: netdev@vger.kernel.org
-TO: Ahmad Byagowi <ahmadexp@gmail.com>
-CC: Jakub Kicinski <kuba@kernel.org>
-CC: James Clark <jjc@jclark.com>
-CC: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+CC: linux-kernel@vger.kernel.org
+TO: Ralf Lici <ralf@mandelbit.com>
+CC: Antonio Quartulli <antonio@openvpn.net>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/davem/net.git main
-head:   38541e1876059ae879107224d2e9e86d11bb7504
-commit: 23f8efe639dd6bcae3097b6c66dadb43d7ab58b8 [91/117] ptp: shut down enabled unassigned EXTTS channels on unregister
-:::::: branch date: 16 hours ago
-:::::: commit date: 18 hours ago
-config: csky-randconfig-r2103-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227172245.sc1M5gsN-lkp@intel.com/config)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+commit: fa603710bdb9aea33c0d9cc2c05ed24d84f58753 ovpn: validate peer state before caching UDP dst
+date:   3 months ago
+:::::: branch date: 3 days ago
+:::::: commit date: 3 months ago
+config: csky-randconfig-r2103-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227145158.bDJHC9qb-lkp@intel.com/config)
 compiler: csky-linux-gcc (GCC) 16.2.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: fa603710bdb9 ("ovpn: validate peer state before caching UDP dst")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261227172245.sc1M5gsN-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261227145158.bDJHC9qb-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> drivers/ptp/ptp_chardev.c:27:1-20: ptp_extts_enable() asserts &ptp->pincfg_mux is held but lacks __must_hold(&ptp->pincfg_mux) or __must_hold_shared(&ptp->pincfg_mux); check prototype
+>> drivers/net/ovpn/udp.c:196:1-20: ovpn_dst_cache_current() asserts &peer->lock is held but lacks __must_hold(&peer->lock) or __must_hold_shared(&peer->lock)
 
-vim +27 drivers/ptp/ptp_chardev.c
+vim +196 drivers/net/ovpn/udp.c
 
-d94ba80ebbea17 Richard Cochran 2011-04-22  19
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  20  int ptp_extts_enable(struct ptp_clock *ptp, struct ptp_clock_request *req,
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  21  		     bool enable)
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  22  {
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  23  	struct ptp_clock_info *info = ptp->info;
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  24  	unsigned int chan = req->extts.index;
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  25  	int err;
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  26
-23f8efe639dd6b Ahmad Byagowi   2026-12-19 @27  	lockdep_assert_held(&ptp->pincfg_mux);
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  28  	if (info->n_ext_ts <= 0 || chan >= info->n_ext_ts)
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  29  		return -EINVAL;
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  30
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  31  	err = info->enable(info, req, enable);
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  32  	if (!err)
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  33  		__assign_bit(chan, ptp->extts_enabled, enable);
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  34
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  35  	return err;
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  36  }
-23f8efe639dd6b Ahmad Byagowi   2026-12-19  37
+7c66b7a4ae80a93 Ralf Lici 2026-08-28  175
+fa603710bdb9aea Ralf Lici 2026-08-28  176  /**
+fa603710bdb9aea Ralf Lici 2026-08-28  177   * ovpn_dst_cache_current - check whether a route lookup matches peer state
+fa603710bdb9aea Ralf Lici 2026-08-28  178   * @peer: the peer owning the bind and dst cache
+fa603710bdb9aea Ralf Lici 2026-08-28  179   * @bind: the RCU bind used for the route lookup
+fa603710bdb9aea Ralf Lici 2026-08-28  180   * @key: the route key used for the route lookup
+fa603710bdb9aea Ralf Lici 2026-08-28  181   *
+fa603710bdb9aea Ralf Lici 2026-08-28  182   * Check that @bind is still the current peer bind and that @key still matches
+fa603710bdb9aea Ralf Lici 2026-08-28  183   * the peer route key. The caller must hold @peer->lock. The TX path keeps
+fa603710bdb9aea Ralf Lici 2026-08-28  184   * @bind inside an RCU read-side critical section, so pointer identity is enough
+fa603710bdb9aea Ralf Lici 2026-08-28  185   * to detect whether the bind was replaced while the route lookup was running.
+fa603710bdb9aea Ralf Lici 2026-08-28  186   *
+fa603710bdb9aea Ralf Lici 2026-08-28  187   * Return: true if the lookup result still matches the current peer state and
+fa603710bdb9aea Ralf Lici 2026-08-28  188   * may update the dst cache.
+fa603710bdb9aea Ralf Lici 2026-08-28  189   */
+fa603710bdb9aea Ralf Lici 2026-08-28  190  static bool ovpn_dst_cache_current(const struct ovpn_peer *peer,
+fa603710bdb9aea Ralf Lici 2026-08-28  191  				   const struct ovpn_bind *bind,
+fa603710bdb9aea Ralf Lici 2026-08-28  192  				   const struct ovpn_route_key *key)
+fa603710bdb9aea Ralf Lici 2026-08-28  193  {
+fa603710bdb9aea Ralf Lici 2026-08-28  194  	const struct ovpn_bind *curr_bind;
+fa603710bdb9aea Ralf Lici 2026-08-28  195
+fa603710bdb9aea Ralf Lici 2026-08-28 @196  	lockdep_assert_held(&peer->lock);
+fa603710bdb9aea Ralf Lici 2026-08-28  197
+fa603710bdb9aea Ralf Lici 2026-08-28  198  	curr_bind = rcu_dereference_protected(peer->bind,
+fa603710bdb9aea Ralf Lici 2026-08-28  199  					      lockdep_is_held(&peer->lock));
+fa603710bdb9aea Ralf Lici 2026-08-28  200
+fa603710bdb9aea Ralf Lici 2026-08-28  201  	return curr_bind == bind &&
+fa603710bdb9aea Ralf Lici 2026-08-28  202  	       ovpn_route_key_equal(key, &peer->route_key);
+fa603710bdb9aea Ralf Lici 2026-08-28  203  }
+fa603710bdb9aea Ralf Lici 2026-08-28  204
 
 -- 
 0-DAY CI Kernel Test Service
