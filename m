@@ -1,76 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798361930;
-	b=Jh7Z5pKPZQyx4fdnH6KQUqRXDvbsSuOhZXBXuQm0fsB47cwtBuyQItayP658q8WCaZ9M
-	 SMf9IU4b8qdmASZgrqryYtWIwo4gizoqHgPCs5SCUR22p200gc5otekouA2H3nuvZd0rG
-	 ojqz+ICi6ofw21VtXNmj+IhzsBn7Q1RMCaxkO/k4DhE+gktQAdd13nvf9Ry9cYEEpXW/T
-	 QMSkU29LKZqg2BO7jsTGGMzQEMNjHdX/pZrtydCGRRG11ouKkdgO8iFmcIWRhasfoyfoj
-	 lFnRjpb5AZa6xFevGofpczqIwKwoaq3gaOADknzWv3Ggk/IcJN3b/Q0fAkQkMyIuBzw==
+	t=1798363476;
+	b=OCKfficXGiT6iFBNU9ZXvZXCF/AuTQtpHWJHRei79OXh0c85XmSrbk6eSi1gsfYVosfn
+	 KDA8RKuOBaGFhccOe4/g89wSmSvXFobEgG1r45vy+OwfH5bbBipSSrFInTBx5IpGYxSdr
+	 crJDsUczy0YRthpTGtDhNu/E2xwMpOHA2PHPElTo2GMqKQ30YQwf6uEYoPXJ6hM8OYHBw
+	 miWNMZ2bpnYsAsW1bko7in1c0q/wPsBKhQvNNJ8kkjSLIYBndXhwz09dtEP/M1e/VOeiw
+	 4jn5KpKhxLicb+gE8KHmKUSv8HXiaCNc2MV6OP+VnFgACNsAj5Ru5MCv34Ou4suEJFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798361930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798363476;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=OIqngHzAAWklyoyexCIAGNpMszbGl6ZYCbaacxtpWPQ=;
-	b=fHvIthmebpb05//F5o6nQsNw9b6HFYko+u5df1Qzl0XvJDrSTornL7Qo1rSWjKN8i0Om
-	 d2k9YHk66+mKCmxyELUdnEGKm4WhkCMcB6R0YVETygjIGVVakpzWLX2paAQRV2BB9Is+1
-	 y+TaKRBxfU5438S7urUXutb8Ia+LZc8acl/h0ZhVmqWGql5Y3q1PigmHurVrRookL8cgB
-	 B0LNsQ5cJnSxikD2GOLHQKHeEsTr5NrzAcYzHCPr5PKr9CmXaaOel4xLa2GUxR1L6ba0W
-	 SZoh9XNAyAQ/hjN4x7LqTCOMgvBXPcpC57PBNwMX6ScEz9vehqeFv1rsF7mZDguAxzA==
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=pAZM7N76gTw2vdXmysPtTRs3GC4yJeMcrvNVMUATAUU=;
+	b=xdHj7lMqLO4fXXTrHqWi/1HsKQWN65vNuLHAyVPjZJ2PmV252IB1LwzamxfWmeiRXD6i
+	 rmJjC9ooOADtvnDg8xCh6VqwPQknNEjujP1h0L16psHbFJueaLWljPKy98ocQqU2Mvm1r
+	 PclYkxBXWbOvWbatFqJHRBrhRRYSZv2CFxHPWuBhlba2Upy2oUgQSOZRfvKWoziSRQpJc
+	 O3igNyVKwgTv06PdjPU6GWzsbgtI7XMlKOMuaxinFRP++QnW28t4jGzxYhqAeq8BDb21o
+	 fNSDP6yPDBgdMzrDW+KECdqP9v6QvWGBS/5lFKtMs7KsaGBeG8GbnYnzvCWJ7arB6Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LBmnm9MN;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=QCPE8GjM;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC0A2606A320
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 27 Dec 2026 08:58:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC0A2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD36E606A31A
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 27 Dec 2026 09:24:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD36E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LBmnm9MN
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=QCPE8GjM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798361929; x=1829897929;
-  h=date:from:to:cc:subject:message-id;
-  bh=OIqngHzAAWklyoyexCIAGNpMszbGl6ZYCbaacxtpWPQ=;
-  b=LBmnm9MNwXLxf7fQklFUUBeNN68tPurHKy8RDCogK8fwFs7mcWeSm81Q
-   A7qWi5iFCJUOQvHC1iC/4MMDn7yvZNjoH1vc+Ok/0NSEW7VSPIy/yfHv5
-   D/o8UyEPUaNv5PfVis5YbealtkkzCC0CuWus+pF4YzbCd7fGMjaL9VlWk
-   7VF0jzCxCowy8ReC26cZBPlCGmnLRtk7T6mgQdNFZw2ew2UwMk6Qzy9nl
-   69j4qHzMsr5vTgs3ijIEPnqhUy0zKdJpKFO79M9hKHrDRHm2ndQKXoxOo
-   RERoK7pfssKZPUTMFhIcDU4r1CKFrFlRx2oTHbtarcvjzJsasp39KA6ES
-   Q==;
-X-CSE-ConnectionGUID: KVvesUWDSCuS5MRZ6wleGQ==
-X-CSE-MsgGUID: dsZCICrWQsavB0h38l5wmw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7253831"
-X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
-   d="scan'208";a="7253831"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 00:58:48 -0800
-X-CSE-ConnectionGUID: Av8C0bXmSfOSiVZHuF2tvA==
-X-CSE-MsgGUID: ARsF5TaZRoywr2GOK/gtsw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
-   d="scan'208";a="17819008"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 27 Dec 2026 00:58:47 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xhk5U-000000003Jl-3V7p;
-	Sun, 27 Dec 2026 08:58:44 +0000
-Date: Sun, 27 Dec 2026 09:58:31 +0100
-From: kernel test robot <lkp@intel.com>
-To: SJ Park <sj@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [sj:damon-hack 228/241] mm/damon/core.c:51 damon_rand()
- warn: always true condition '(span <= (~0)) => (0-u32max <= u32max)'
-Message-ID: <20261227095235.I1TMYylU-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=pAZM7N76gTw2vdXmysPtTRs3GC4yJeMcrvNVMUATAUU=;
+  b=QCPE8GjMZUWQwCB2gL+i4GhSWYQrS1hIOaEhmsacQOCRbyhyUehEuPWX
+   BN5HVgYRQGMccnOqY+7W9nQi8ntrq0h4TRZL5EtHm77WcDSxsD6f5sB0w
+   YVHb9QsMmKm81v6PauyXK9xnjAkazwqWCEz+KJlXrz4fgpjuOezX5kH79
+   4=;
+X-CSE-ConnectionGUID: hQkV648ETICJkGiQF9MfTA==
+X-CSE-MsgGUID: gtCRczkbRUGtxfG5gioa/Q==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,129,1794870000"; 
+   d="scan'208";a="166570827"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 10:24:26 +0100
+Date: Sun, 27 Dec 2026 10:24:23 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Miroslav Cimerman <mc@raidlab.org>, Jens Axboe <axboe@kernel.dk>, 
+    Damien Le Moal <dlemoal@kernel.org>
+cc: oe-kbuild-all@lists.linux.dev
+Subject: [axboe:block-7.5 12/12] block/blk-zoned.c:951:1-20:
+ disk_mark_zone_wplug_need_wp_update() asserts &zwplug->lock is held but
+ lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
+ (fwd)
+Message-ID: <1da2a155-5f99-7175-c25a-47befe2bce13@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -79,41 +65,66 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/sj/linux.git damon-hack
-head:   3d77c109a9a184c4e0a94c8407243eccf2a391e0
-commit: b8b36dd6276488dd526bc28ff998e32fb2eebd58 [228/241] mm/damon: set damon_rand() not static inline
-config: csky-randconfig-2200-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227095235.I1TMYylU-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 13.5.0
-smatch: v0.5.0-9187-g5189e3fb
+Adding __must_hold will cause clang to check callers.
+
+julia
+
+---------- Forwarded message ----------
+Date: Sun, 27 Dec 2026 03:01:54 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: [axboe:block-7.5 12/12] block/blk-zoned.c:951:1-20:
+    disk_mark_zone_wplug_need_wp_update() asserts &zwplug->lock is held but
+    lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
+
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+TO: Miroslav Cimerman <mc@raidlab.org>
+CC: Jens Axboe <axboe@kernel.dk>
+CC: Damien Le Moal <dlemoal@kernel.org>
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git block-7.5
+head:   09c6a57ac580dd4af6bcfb46911f120db68167d3
+commit: 09c6a57ac580dd4af6bcfb46911f120db68167d3 [12/12] block: handle zone write plug errors when the bio fails
+:::::: branch date: 12 hours ago
+:::::: commit date: 12 hours ago
+config: sparc64-randconfig-r2111-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227025139.DKJJEP7R-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 8.5.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261227095235.I1TMYylU-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261227025139.DKJJEP7R-lkp@intel.com/
 
-smatch warnings:
-mm/damon/core.c:51 damon_rand() warn: always true condition '(span <= (~0)) => (0-u32max <= u32max)'
+cocci warnings: (new ones prefixed by >>)
+   block/blk-zoned.c:796:1-20: disk_zone_wplug_abort() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
+   block/blk-zoned.c:830:1-20: disk_mark_zone_wplug_dead() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
+   block/blk-zoned.c:935:1-20: disk_zone_wplug_update_cond() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
+>> block/blk-zoned.c:951:1-20: disk_mark_zone_wplug_need_wp_update() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
+   block/blk-zoned.c:967:1-20: disk_zone_wplug_set_wp_offset() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
+   block/blk-zoned.c:1389:1-20: disk_zone_wplug_schedule_work() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
+   block/blk-zoned.c:1567:1-20: blk_zone_wplug_prepare_bio() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
 
-vim +51 mm/damon/core.c
+vim +951 block/blk-zoned.c
 
-    43	
-    44	/* Get a random number in [@l, @r) using @ctx's lockless PRNG. */
-    45	unsigned long damon_rand(struct damon_ctx *ctx,
-    46			unsigned long l, unsigned long r)
-    47	{
-    48		unsigned long span = r - l;
-    49		u64 rnd;
-    50	
-  > 51		if (span <= U32_MAX) {
-    52			rnd = prandom_u32_state(&ctx->rnd_state);
-    53			return l + (unsigned long)((rnd * span) >> 32);
-    54		}
-    55		rnd = ((u64)prandom_u32_state(&ctx->rnd_state) << 32) |
-    56		      prandom_u32_state(&ctx->rnd_state);
-    57		return l + mul_u64_u64_shr(rnd, span, 64);
-    58	}
-    59	
+0bf0e2e4666822b Damien Le Moal    2025-11-05  944
+09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  945  /*
+09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  946   * After a failed write, abort all plugged BIOs of a zone write plug and mark
+09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  947   * the plug as needing a write pointer update.
+09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  948   */
+09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  949  static void disk_mark_zone_wplug_need_wp_update(struct blk_zone_wplug *zwplug)
+09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  950  {
+09c6a57ac580dd4 Miroslav Cimerman 2026-12-24 @951  	lockdep_assert_held(&zwplug->lock);
+09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  952
+09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  953  	disk_zone_wplug_abort(zwplug);
+09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  954  	zwplug->flags |= BLK_ZONE_WPLUG_NEED_WP_UPDATE;
+09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  955  }
+09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  956
 
 -- 
 0-DAY CI Kernel Test Service
