@@ -1,62 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798363476;
-	b=OCKfficXGiT6iFBNU9ZXvZXCF/AuTQtpHWJHRei79OXh0c85XmSrbk6eSi1gsfYVosfn
-	 KDA8RKuOBaGFhccOe4/g89wSmSvXFobEgG1r45vy+OwfH5bbBipSSrFInTBx5IpGYxSdr
-	 crJDsUczy0YRthpTGtDhNu/E2xwMpOHA2PHPElTo2GMqKQ30YQwf6uEYoPXJ6hM8OYHBw
-	 miWNMZ2bpnYsAsW1bko7in1c0q/wPsBKhQvNNJ8kkjSLIYBndXhwz09dtEP/M1e/VOeiw
-	 4jn5KpKhxLicb+gE8KHmKUSv8HXiaCNc2MV6OP+VnFgACNsAj5Ru5MCv34Ou4suEJFg==
+	t=1798364991;
+	b=14vv8tHGM5wW+pJr6Xkt6YqWTdPA9nPUJEYku0mpYQXWnHP6rv6nohKF8xmB/1I0RsZi
+	 fiIbXdJ2icAEhKTLlU2JwIj0Ql5XGRYBwNuRbPVFnMZRx9LcA5dez6tpX8qy2V1juDVy2
+	 wzQ5HMFSI0Oz7OL7zlQe51b4Pz3BvxEKq3bIzditIztEidKsLUIUWNW0WlPupmi7OKWr4
+	 OlgEVx9uYONQOwl6Zg0rpKR3fyfXHDl0QtUg9Jn24H7bcaOwAWvVxUwtV8+jjobxGkHMx
+	 Po44ope58OTrrS5inG9LiHMErOzY1+E6+2cEUAR9EU4uFJEgjOYDp55835VRjy5b6WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798363476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798364991;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=pAZM7N76gTw2vdXmysPtTRs3GC4yJeMcrvNVMUATAUU=;
-	b=xdHj7lMqLO4fXXTrHqWi/1HsKQWN65vNuLHAyVPjZJ2PmV252IB1LwzamxfWmeiRXD6i
-	 rmJjC9ooOADtvnDg8xCh6VqwPQknNEjujP1h0L16psHbFJueaLWljPKy98ocQqU2Mvm1r
-	 PclYkxBXWbOvWbatFqJHRBrhRRYSZv2CFxHPWuBhlba2Upy2oUgQSOZRfvKWoziSRQpJc
-	 O3igNyVKwgTv06PdjPU6GWzsbgtI7XMlKOMuaxinFRP++QnW28t4jGzxYhqAeq8BDb21o
-	 fNSDP6yPDBgdMzrDW+KECdqP9v6QvWGBS/5lFKtMs7KsaGBeG8GbnYnzvCWJ7arB6Ag==
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BS/4wTFG+ewhl90q++WFI0uPC3e7YzVDQvr6aph+4Zc=;
+	b=dOJB7J/Ui563xmzJ6USSKFvA5Do5tYumeHb2xptaGoyZHyFcGDfb9Q+HtaSNaR7BrZDP
+	 ntdUOz3Ed8F5Yr9oX9WZ9AdspYbLMB2P3D0yWhlcC/eNwPS2vHB2jMwhuZ+0jW6ZW99ui
+	 F112SUqA0FRfqg24WL33gbQ4u+IALR2GUpfWe6eZsJCgOEB5d4z1Xhs3+8TLQbukdn8Qo
+	 qqLeij7k9c54CMfvNeJp2+0IWs6i7k3HIE3KOjtoAI20c0ZqPycBpACJvhDaAi0hn4S86
+	 N3gGS1ou9KqOed80wz3y42urp6I+IIt3+lli+/lBTmb9Aspg9TLOgFEqrpofGunpyqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=QCPE8GjM;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Irz+Xbqk;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD36E606A31A
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 27 Dec 2026 09:24:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD36E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6FF606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 27 Dec 2026 09:49:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6FF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=QCPE8GjM
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Irz+Xbqk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=pAZM7N76gTw2vdXmysPtTRs3GC4yJeMcrvNVMUATAUU=;
-  b=QCPE8GjMZUWQwCB2gL+i4GhSWYQrS1hIOaEhmsacQOCRbyhyUehEuPWX
-   BN5HVgYRQGMccnOqY+7W9nQi8ntrq0h4TRZL5EtHm77WcDSxsD6f5sB0w
-   YVHb9QsMmKm81v6PauyXK9xnjAkazwqWCEz+KJlXrz4fgpjuOezX5kH79
-   4=;
-X-CSE-ConnectionGUID: hQkV648ETICJkGiQF9MfTA==
-X-CSE-MsgGUID: gtCRczkbRUGtxfG5gioa/Q==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,129,1794870000"; 
-   d="scan'208";a="166570827"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 10:24:26 +0100
-Date: Sun, 27 Dec 2026 10:24:23 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Miroslav Cimerman <mc@raidlab.org>, Jens Axboe <axboe@kernel.dk>, 
-    Damien Le Moal <dlemoal@kernel.org>
-cc: oe-kbuild-all@lists.linux.dev
-Subject: [axboe:block-7.5 12/12] block/blk-zoned.c:951:1-20:
- disk_mark_zone_wplug_need_wp_update() asserts &zwplug->lock is held but
- lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
- (fwd)
-Message-ID: <1da2a155-5f99-7175-c25a-47befe2bce13@inria.fr>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798364990; x=1829900990;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BS/4wTFG+ewhl90q++WFI0uPC3e7YzVDQvr6aph+4Zc=;
+  b=Irz+Xbqk8kD1Q+B22cCYBmWr/tWcO9mLyMz9NHPgRlP/XMB7U3DmuG2N
+   Eu0X5mF0qC1mi2BzUVku6mGluOmodq6BPF91shCivRKrYQzsBZby2Bnb0
+   nnJUhKLeviqhtS4VGZLDP/BbFiwu0eY9ocNGR1dwf2X09MHDLn3tYBxOR
+   bK8eskukC+bM/spXsDvK8CJaEj+CTPD2RGsWFWKfXSN08D0544XTouiF8
+   g06EqOl+n9vCbdiieyeNciVU+ZSBfZ5JkTRvtx3JP74ohdUswt0aCymUM
+   VT65O783nWpZ3kZxiCi8wcZTRHn1NWIC4ykpmz9coePxhaVowIiq42CP3
+   g==;
+X-CSE-ConnectionGUID: If5E6P8RQg+K30qLpnSM1Q==
+X-CSE-MsgGUID: qXSwrN0IQnqXgdHZ8mirgg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7354053"
+X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
+   d="scan'208";a="7354053"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 01:49:49 -0800
+X-CSE-ConnectionGUID: b/tKFdd9Q5C+zYctK3aAIA==
+X-CSE-MsgGUID: ZeaSPSFoQI2RL1LrvT/ENQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
+   d="scan'208";a="19904168"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa008.jf.intel.com with ESMTP; 27 Dec 2026 01:49:48 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xhksr-000000003KZ-3LiH;
+	Sun, 27 Dec 2026 09:49:45 +0000
+Date: Sun, 27 Dec 2026 10:49:26 +0100
+From: kernel test robot <lkp@intel.com>
+To: Gabriel Aguiar <gabrielaguiar96@gmail.com>,
+	Guillaume Casal <guillaume.casal.42@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Input: xpad - support the trigger motors of Xbox One
+ controllers
+Message-ID: <20261227104707.ExAjZ8Qj-lkp@intel.com>
+References: <20261226-ff-trigger-rumble-xpad-1@gmail.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -66,65 +85,158 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261226-ff-trigger-rumble-xpad-1@gmail.com>
 
-Adding __must_hold will cause clang to check callers.
+Hi Gabriel,
 
-julia
+kernel test robot noticed the following build errors:
 
----------- Forwarded message ----------
-Date: Sun, 27 Dec 2026 03:01:54 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: [axboe:block-7.5 12/12] block/blk-zoned.c:951:1-20:
-    disk_mark_zone_wplug_need_wp_update() asserts &zwplug->lock is held but
-    lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
+[auto build test ERROR on dtor-input/next]
+[also build test ERROR on dtor-input/for-linus linus/master v7.4 next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-TO: Miroslav Cimerman <mc@raidlab.org>
-CC: Jens Axboe <axboe@kernel.dk>
-CC: Damien Le Moal <dlemoal@kernel.org>
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git block-7.5
-head:   09c6a57ac580dd4af6bcfb46911f120db68167d3
-commit: 09c6a57ac580dd4af6bcfb46911f120db68167d3 [12/12] block: handle zone write plug errors when the bio fails
-:::::: branch date: 12 hours ago
-:::::: commit date: 12 hours ago
-config: sparc64-randconfig-r2111-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227025139.DKJJEP7R-lkp@intel.com/config)
-compiler: sparc64-linux-gcc (GCC) 8.5.0
+url:    https://github.com/intel-lab-lkp/linux/commits/Gabriel-Aguiar/Input-xpad-support-the-trigger-motors-of-Xbox-One-controllers/20261226-201304
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/dtor/input.git next
+patch link:    https://lore.kernel.org/r/20261226-ff-trigger-rumble-xpad-1%40gmail.com
+patch subject: [PATCH] Input: xpad - support the trigger motors of Xbox One controllers
+config: i386-randconfig-2103-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227104707.ExAjZ8Qj-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261227/20261227104707.ExAjZ8Qj-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261227025139.DKJJEP7R-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261227104707.ExAjZ8Qj-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
-   block/blk-zoned.c:796:1-20: disk_zone_wplug_abort() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
-   block/blk-zoned.c:830:1-20: disk_mark_zone_wplug_dead() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
-   block/blk-zoned.c:935:1-20: disk_zone_wplug_update_cond() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
->> block/blk-zoned.c:951:1-20: disk_mark_zone_wplug_need_wp_update() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
-   block/blk-zoned.c:967:1-20: disk_zone_wplug_set_wp_offset() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
-   block/blk-zoned.c:1389:1-20: disk_zone_wplug_schedule_work() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
-   block/blk-zoned.c:1567:1-20: blk_zone_wplug_prepare_bio() asserts &zwplug->lock is held but lacks __must_hold(&zwplug->lock) or __must_hold_shared(&zwplug->lock)
+All errors (new ones prefixed by >>):
 
-vim +951 block/blk-zoned.c
+>> drivers/input/joystick/xpad.c:1561:7: error: use of undeclared identifier 'FF_TRIGGER_RUMBLE'
+    1561 |         case FF_TRIGGER_RUMBLE:
+         |              ^~~~~~~~~~~~~~~~~
+   drivers/input/joystick/xpad.c:1625:23: error: use of undeclared identifier 'FF_TRIGGER_RUMBLE'
+    1625 |                 if (effect->type == FF_TRIGGER_RUMBLE) {
+         |                                     ^~~~~~~~~~~~~~~~~
+>> drivers/input/joystick/xpad.c:1626:32: error: no member named 'trigger_rumble' in 'union ff_effect::(unnamed at include/uapi/linux/input.h:480:2)'
+    1626 |                         packet->data[6] = effect->u.trigger_rumble.left_magnitude / 512;
+         |                                           ~~~~~~~~~ ^
+   drivers/input/joystick/xpad.c:1627:32: error: no member named 'trigger_rumble' in 'union ff_effect::(unnamed at include/uapi/linux/input.h:480:2)'
+    1627 |                         packet->data[7] = effect->u.trigger_rumble.right_magnitude / 512;
+         |                                           ~~~~~~~~~ ^
+   drivers/input/joystick/xpad.c:1656:42: error: use of undeclared identifier 'FF_TRIGGER_RUMBLE'
+    1656 |                 input_set_capability(xpad->dev, EV_FF, FF_TRIGGER_RUMBLE);
+         |                                                        ^~~~~~~~~~~~~~~~~
+   5 errors generated.
 
-0bf0e2e4666822b Damien Le Moal    2025-11-05  944
-09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  945  /*
-09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  946   * After a failed write, abort all plugged BIOs of a zone write plug and mark
-09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  947   * the plug as needing a write pointer update.
-09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  948   */
-09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  949  static void disk_mark_zone_wplug_need_wp_update(struct blk_zone_wplug *zwplug)
-09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  950  {
-09c6a57ac580dd4 Miroslav Cimerman 2026-12-24 @951  	lockdep_assert_held(&zwplug->lock);
-09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  952
-09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  953  	disk_zone_wplug_abort(zwplug);
-09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  954  	zwplug->flags |= BLK_ZONE_WPLUG_NEED_WP_UPDATE;
-09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  955  }
-09c6a57ac580dd4 Miroslav Cimerman 2026-12-24  956
+
+vim +/FF_TRIGGER_RUMBLE +1561 drivers/input/joystick/xpad.c
+
+  1546	
+  1547	#ifdef CONFIG_JOYSTICK_XPAD_FF
+  1548	static int xpad_play_effect(struct input_dev *dev, void *data, struct ff_effect *effect)
+  1549	{
+  1550		struct usb_xpad *xpad = input_get_drvdata(dev);
+  1551		struct xpad_output_packet *packet = &xpad->out_packets[XPAD_OUT_FF_IDX];
+  1552		__u16 strong = 0;
+  1553		__u16 weak = 0;
+  1554	
+  1555		switch (effect->type) {
+  1556		case FF_RUMBLE:
+  1557			strong = effect->u.rumble.strong_magnitude;
+  1558			weak = effect->u.rumble.weak_magnitude;
+  1559			break;
+  1560	
+> 1561		case FF_TRIGGER_RUMBLE:
+  1562			if (xpad->xtype != XTYPE_XBOXONE)
+  1563				return 0;
+  1564			break;
+  1565	
+  1566		default:
+  1567			return 0;
+  1568		}
+  1569	
+  1570		guard(spinlock_irqsave)(&xpad->odata_lock);
+  1571	
+  1572		switch (xpad->xtype) {
+  1573		case XTYPE_XBOX:
+  1574			packet->data[0] = 0x00;
+  1575			packet->data[1] = 0x06;
+  1576			packet->data[2] = 0x00;
+  1577			packet->data[3] = strong / 256;	/* left actuator */
+  1578			packet->data[4] = 0x00;
+  1579			packet->data[5] = weak / 256;	/* right actuator */
+  1580			packet->len = 6;
+  1581			packet->pending = true;
+  1582			break;
+  1583	
+  1584		case XTYPE_XBOX360:
+  1585			packet->data[0] = 0x00;
+  1586			packet->data[1] = 0x08;
+  1587			packet->data[2] = 0x00;
+  1588			packet->data[3] = strong / 256;  /* left actuator? */
+  1589			packet->data[4] = weak / 256;	/* right actuator? */
+  1590			packet->data[5] = 0x00;
+  1591			packet->data[6] = 0x00;
+  1592			packet->data[7] = 0x00;
+  1593			packet->len = 8;
+  1594			packet->pending = true;
+  1595			break;
+  1596	
+  1597		case XTYPE_XBOX360W:
+  1598			packet->data[0] = 0x00;
+  1599			packet->data[1] = 0x01;
+  1600			packet->data[2] = 0x0F;
+  1601			packet->data[3] = 0xC0;
+  1602			packet->data[4] = 0x00;
+  1603			packet->data[5] = strong / 256;
+  1604			packet->data[6] = weak / 256;
+  1605			packet->data[7] = 0x00;
+  1606			packet->data[8] = 0x00;
+  1607			packet->data[9] = 0x00;
+  1608			packet->data[10] = 0x00;
+  1609			packet->data[11] = 0x00;
+  1610			packet->len = 12;
+  1611			packet->pending = true;
+  1612			break;
+  1613	
+  1614		case XTYPE_XBOXONE:
+  1615			packet->data[0] = GIP_CMD_RUMBLE; /* activate rumble */
+  1616			packet->data[1] = 0x00;
+  1617			packet->data[2] = xpad->odata_serial++;
+  1618			packet->data[3] = GIP_PL_LEN(9);
+  1619			packet->data[4] = 0x00;
+  1620			packet->data[5] = GIP_MOTOR_ALL;
+  1621			/*
+  1622			 * The packet sets all motors, but an effect only has the main
+  1623			 * ones or the triggers: keep the last values of the others.
+  1624			 */
+  1625			if (effect->type == FF_TRIGGER_RUMBLE) {
+> 1626				packet->data[6] = effect->u.trigger_rumble.left_magnitude / 512;
+  1627				packet->data[7] = effect->u.trigger_rumble.right_magnitude / 512;
+  1628			} else {
+  1629				packet->data[8] = strong / 512;	/* left actuator */
+  1630				packet->data[9] = weak / 512;	/* right actuator */
+  1631			}
+  1632			packet->data[10] = 0xFF; /* on period */
+  1633			packet->data[11] = 0x00; /* off period */
+  1634			packet->data[12] = 0xFF; /* repeat count */
+  1635			packet->len = 13;
+  1636			packet->pending = true;
+  1637			break;
+  1638	
+  1639		default:
+  1640			dev_dbg(&xpad->dev->dev,
+  1641				"%s - rumble command sent to unsupported xpad type: %d\n",
+  1642				__func__, xpad->xtype);
+  1643			return -EINVAL;
+  1644		}
+  1645	
+  1646		return xpad_try_sending_next_out_packet(xpad);
+  1647	}
+  1648	
 
 -- 
 0-DAY CI Kernel Test Service
