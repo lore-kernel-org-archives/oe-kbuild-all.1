@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798393950;
-	b=K1vhaUuxqfR2Xx+eEe58fgbuDS+MgRfs7FhRoceQnpowUyfYJSgtsFXNa9ROT21fXzuB
-	 MkapItUe7+qWEngs+QZnMPgacndbHizJWBi+1+f89uVv86eyp//pK8JZNHG5nqFM4pjeL
-	 2/Ynt8ma13NPgBwa57xEZiylpThxKx8i9YDh7JsbnWNu/0YNfkSsv5Ws1Cl16nm01Gcgw
-	 zSIVgo1kad976cECR8joFDI4E6EvyIL0McHEw6uYMQCA20zkjPSe6acrykqM/m+T0woL7
-	 2rYWp50JIe83HduiXsiutgPjamYGb8CH1vGjd6zZicO4bU3H3cyEoH1IZ+RWlKRK5mg==
+	t=1798399947;
+	b=qYwHZNOf+YkoFBLEXLwFKVlD2ERYFgUYtWmgBusGXkxDHXF3WkL9Oi4bk5qJK5TDkIqI
+	 venbi5gB1etX5dem/EmbFvi+EaUptbAv2DsO++rjQ8WI5GGi4aZMYVN8uzsn+s1U8lieg
+	 YexYQGqsANx2+aADJwMJyfbi9GfTvaVgCXG3sRZOgIBX27DYmUE/CNC1VE3+YU+AJRZpQ
+	 dFFCgUJvbT3k/ksFrBxUqI9C/oBRxea0AAWS/EQOp53sdEN4bYIG6aR/IrwtZGLWYMx3y
+	 rSFsnMLpyb1dv5SxZC7ZyHsmQ3EBYzECU+0QBp1QeQddyiVd+7l/RxIfc8fgugnVfcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798393950;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mRh0HvD/5OKCUCFfcchJzJT1a4vskASn6zTqlLIt4Lk=;
-	b=gDyWnJwnWFe7kEuor6yIlFU0LgvpSdK1noLublno8n4nmO43pzhIYdr6RbrSvB4/323l
-	 gH+8lpCL92vVX2rLYU9cCgHa+rSCq35mEI9I4TNs9vrZwHUtlP1eygnpIy4PD8BMb1/Og
-	 tC3REoeYjJUJTntMpWfQvrjtWESrFp3Bo+XWOVh9Yb0MGvjT3IFEti0KU7z1Maw9BU9OH
-	 OGO4doKR+IAxE+W7K16XT8j2b/MdbFyzSQ1JoraAwY8budYRhGuBYbjPg1Lp/VHI/BVhT
-	 HN/9vbGlxvz4Kh94ESpByrqKRGigdYCXgurS3pqDphpKKTScSSrr0v9LzgCPcmOvtrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798399947;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=RH4B1Hs58qkrTkzsIxf7DneJ/RXdNgQq+KMCaEIsle8=;
+	b=gb1RQl22LUcMZu941SvSUsQgLcEKZR71fv2I/HPQgLWG89t3XO6lrsDOVEfCtE5Y2HZx
+	 b4Ek/XLO8m+MXgdJxJWkExfJ5y9FiyPoXjnC170prP/ojquVvZA+aSNhpfy4dOZ6zE2R4
+	 c0cIlmo8dJJXMdo874moLa0cwr4ddZ4zM+FHCAdtnjsmoJHU4SqmWqjEA3Ph3Fmsd4gxl
+	 pLWGimPmME7ViYg4oRgZ/VK/iPRLkPGNxuT+C/AMkqEttvvwAKgb5dpDuaul6o14aKTja
+	 TE4bT4VqxgLcYEPenifYjry0TLyk5HKlDgH+3Ubx8rx34LFkc2MDQ4R0MB6MAgCqEqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtc60xOG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=oOoIKmUm;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66DEC606A31A;
-	Sun, 27 Dec 2026 17:52:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E56606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 27 Dec 2026 19:32:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45E56606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtc60xOG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7821F000D9;
-	Sun, 27 Dec 2026 17:52:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798393950;
-	bh=mRh0HvD/5OKCUCFfcchJzJT1a4vskASn6zTqlLIt4Lk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mtc60xOGZClJnVpD94fuuAtSiMGvNYR8CYSX5YkNI9kXDcUmVt9kr9re8sWMaXhlo
-	 9n97dG6PxWXfC5Iaugi/Fz19JjmF7MR8IiWkpr4WlPtTgJ8aXUZxUML+ZRP50SS5Ek
-	 5T6SpONz59tBHLkj8LmJ6KUBsEPFRF4yOeSnpt9lSY4qg7owEqvS5FJQal8IGf09em
-	 Ou8cXWJOv7T/6qOG2HqSNLkCG7V11doNJPHHb+beqUixSmIa4RTBd2B0cTwvsO8IY8
-	 3QyFV5iSrME6tfPsMH8NfjVA8eIu70edmTwvICgjr+DAO9MB+CcPGxjKL1QTXvRFIn
-	 dEGT+Im8YQmcQ==
-From: SJ Park <sj@kernel.org>
-To: kernel test robot <lkp@intel.com>
-Cc: SJ Park <sj@kernel.org>,
-	oe-kbuild-all@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	damon@lists.linux.dev
-Subject: Re: [sj:damon-hack 239/241] htmldocs: Documentation/admin-guide/mm/damon/index.rst:7: WARNING: unknown document: 'mm/damon/index' [ref.doc]
-Date: Sun, 27 Dec 2026 09:52:22 -0800
-Message-ID: <20261227175223.156903-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261227125839.g1S13pLU-lkp@intel.com>
-References: 
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=oOoIKmUm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=RH4B1Hs58qkrTkzsIxf7DneJ/RXdNgQq+KMCaEIsle8=;
+  b=oOoIKmUmWZWmZgx/bQ55/2lUTsGXiPJiBeyCenHXFaLxD6nYIxsVpauw
+   Nd2rDbAsCpwdSNKsMwaP/hZ0EPhdikSoxEmjYZjhKy0icEmBsvMiSrGeP
+   6aSlWHJix3KpXwfGtA53WroSh+EKG/crBUGg+MmjVIZedAer2z51RxpMZ
+   E=;
+X-CSE-ConnectionGUID: 0SRH3/48SrSgUuojV/2rbw==
+X-CSE-MsgGUID: 7vteVJpyTlaO4qLLeJ/t/w==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,130,1794870000"; 
+   d="scan'208";a="312030917"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 20:32:17 +0100
+Date: Sun, 27 Dec 2026 20:32:17 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Ricardo Ribalda <ribalda@chromium.org>
+cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
+    Hans Verkuil <hverkuil@kernel.org>
+Subject: drivers/media/dvb-core/dvb_frontend.c:2853:1-20: wait_dvb_frontend()
+ asserts &adapter->mfe_lock is held but lacks __must_hold(&adapter->mfe_lock)
+ or __must_hold_shared(&adapter->mfe_lock) (fwd)
+Message-ID: <79f21843-fcfb-5851-2de4-64ae26f8ee73@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -60,36 +65,78 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-On Sun, 27 Dec 2026 13:01:59 +0100 kernel test robot <lkp@intel.com> wrote:
+Using __must_held allows clang to check callsites.
 
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/sj/linux.git damon-hack
-> head:   3d77c109a9a184c4e0a94c8407243eccf2a391e0
-> commit: 5884e8c2ee4bb27cfe66116d3f083d64d895955a [239/241] Docs/admin-guide/mm/damon/index: rename DAMON to Data Attr Mon/Op eNgine
-> compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-> docutils: docutils (Docutils 0.23.2, Python 3.13.5, on linux)
-> sphinx: sphinx-build 9.2.0
-> reproduce: (https://download.01.org/0day-ci/archive/20261227/20261227125839.g1S13pLU-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261227125839.g1S13pLU-lkp@intel.com/
-> 
-> All warnings (new ones prefixed by >>):
-[...]
-> >> Documentation/admin-guide/mm/damon/index.rst:7: WARNING: unknown document: 'mm/damon/index' [ref.doc]
-[...]
-> vim +7 Documentation/admin-guide/mm/damon/index.rst
-> 
->      6	
->    > 7	:doc:`DAMON <mm/damon/index>` is a Linux kernel subsystem for automating
+julia
 
-Thank you for reporting this.  I fixed it on the tree.
+---------- Forwarded message ----------
+Date: Sun, 27 Dec 2026 20:08:29 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/media/dvb-core/dvb_frontend.c:2853:1-20: wait_dvb_frontend()
+    asserts &adapter->mfe_lock is held but lacks __must_hold(&adapter->mfe_lock)
+     or __must_hold_shared(&adapter->mfe_lock)
 
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Ricardo Ribalda <ribalda@chromium.org>
+CC: Hans Verkuil <hverkuil@kernel.org>
 
-Thanks,
-SJ
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+commit: 245019a0836cb5f24efae05cb7b3b0d9c10519d9 media: drivers/media/dvb-core: Refactor dvb_frontend_open locking
+date:   6 months ago
+:::::: branch date: 3 days ago
+:::::: commit date: 6 months ago
+config: arm-randconfig-r2108-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227200109.m3scG8ZC-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
 
-[...]
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 245019a0836c ("media: drivers/media/dvb-core: Refactor dvb_frontend_open locking")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261227200109.m3scG8ZC-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+>> drivers/media/dvb-core/dvb_frontend.c:2853:1-20: wait_dvb_frontend() asserts &adapter->mfe_lock is held but lacks __must_hold(&adapter->mfe_lock) or __must_hold_shared(&adapter->mfe_lock)
+
+vim +2853 drivers/media/dvb-core/dvb_frontend.c
+
+e8123c85a6fd15 Ricardo Ribalda 2026-06-29  2844
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2845  static int wait_dvb_frontend(struct dvb_adapter *adapter,
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2846  			     struct dvb_device *mfedev)
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2847  {
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2848  	struct dvb_frontend *mfe = mfedev->priv;
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2849  	struct dvb_frontend_private *mfepriv = mfe->frontend_priv;
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2850  	int mferetry = (dvb_mfe_wait_time << 1);
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2851  	int ret = 0;
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2852
+245019a0836cb5 Ricardo Ribalda 2026-06-29 @2853  	lockdep_assert_held(&adapter->mfe_lock);
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2854
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2855  	if (mfedev->users == -1 && !mfepriv->thread)
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2856  		return 0;
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2857
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2858  	mutex_unlock(&adapter->mfe_lock);
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2859
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2860  	while (mferetry-- && (mfedev->users != -1 || mfepriv->thread)) {
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2861  		if (msleep_interruptible(500))
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2862  			if (signal_pending(current)) {
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2863  				ret = -EINTR;
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2864  				break;
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2865  			}
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2866  	}
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2867
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2868  	mutex_lock(&adapter->mfe_lock);
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2869
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2870  	return ret;
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2871  }
+245019a0836cb5 Ricardo Ribalda 2026-06-29  2872
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
