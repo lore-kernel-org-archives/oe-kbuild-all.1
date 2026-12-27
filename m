@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798374420;
-	b=hdFbfGYHTgxQYHRC3Zl7GrDUrTm+QT3QjKjLakgGSgdJfYTTln/NZfCXmUDR4zG8OM4f
-	 xRF5vNnbT+hTZkJlCnXfAOLinCvNdkieuuBZWDZZXig7TADVJlqZyYFPpMuFCJaaeBOUD
-	 oBhbdXjatsBTHHINWftmOodiKIJb+g6Ag8Ykt64IyHUhvWgPuxilyJmJp8UTK0PuMvyuY
-	 vl5Tw/BYP0zc8q8VOeMD9UOtQQ0wIXFxhLedAFUym30Zjcdk3/9GDk0UpBWa+ZIYKrJJi
-	 aLnRMV5SKhy4WH6axM32N1yMFdM3a4U+FjdlHnYB2cvqoED/BsRfHH3fWYV8H8A1kTA==
+	t=1798389321;
+	b=GEBiF5YYN1K5lEDOammSxa3No85BsD6N5NVdkzCJbzpo+BpnBRUf7e6rOQH91sktWh40
+	 RSrckju9Wy0N4ataE4rnmcDcdK12TEJduyi4fNZyZe/VVqbb1yEQsVT8O0iisURLf24Pw
+	 LmHBCrpjVLzMCtlBRM3tFcqQNJcrG8mqu5490hIfVKzepnHRVx7f+ilQopurC5XYKoWOG
+	 yiFOpcejwwX/zcqXzVJ0Uls2hsgOjSs2NIwHCrW38FGDtcnzm9qtpKay0py8CEQK1PxJd
+	 m9J3KZwXSJMxfe4A2faP+zv+D26zPnNmSN7QIZ3d1MgupNAu4pxx2T3J31YgYPnJhMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798374420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798389321;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=neiVC70heSl3EQm16ys4NUoKvbEkmUlXuJB0/cBXJvY=;
-	b=p5GbeoVEbinc6REoOtDXeJL52O/58fwQjw0wWjubRvBZh9n42M39wBoEVTtW9VMIriY3
-	 OIW1ZrbCtG/M/lnKLpRWy9UwCjqT2Br+sDG3kI5Q5o9BJRamH4qZw5fIPsyp3ebDKKG17
-	 UMyJDDv4vNgxsOLwPAUUL5YK7MMuUMN+M5VcQ1/84hPHdOHcf5eGJJ8uSh5YJJfGvtgu9
-	 xnHd95Awa9upSI+AQsiPINqxEJglW692a0gtH04Fj7mSPO5thOwpTZ9UnZctyzHAQeD8v
-	 oKGfB+4iTbjErAgXYUApNvlWaOJSgL8Km+5eMSCOobonm47J23uz8JwSHSa+6CDoaow==
+	 X-IronPort-AV:Received:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type;
+	bh=Zg9doiSiVGeTTMSzhsIl4VC6R90bxuHzWAPecs/7/Os=;
+	b=TcNf6xu610uTJM12EoOz5Qi54TeBoOY8RIb82ljKTXkWEsPpQppzmdDAcSWY6s7//50T
+	 pFSdpW1eqf0hC2x09vIjpndfVyiSWcd33X9NRA+vMV39BDPRl/oZTFLJcbnbaGPLUpq5G
+	 OOWiswHtEnbv8vLvtVeFxkEb4Yk+FIKQwrkojgLwXgg49r4keiJwtyAIKodTKbX2A/tPQ
+	 u6TaFaD13RDwZllZWW9WbqQV3fI3ngN1xSRt5sAB5Lj/HfbYTIbn/BqaYWoJwLCzIOaul
+	 6uUoxTP8lxJVcxw9ywLU1IjksIXgL02xDQugm81JncToh6lgxyAZ3iWxVwlj9YYp1jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=QuJgsq8F;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=EKAJFcE1;
 	arc=none smtp.remote-ip=192.134.164.104
 Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 992D3606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 27 Dec 2026 12:26:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 992D3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6FAD606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Sun, 27 Dec 2026 16:35:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6FAD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=QuJgsq8F
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=EKAJFcE1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=neiVC70heSl3EQm16ys4NUoKvbEkmUlXuJB0/cBXJvY=;
-  b=QuJgsq8FF81ILoUmt6Ik/9QWJHmHo5F3neNFnQUsaFzanb30FB74t4A7
-   2G0gAEfXjijoYFKfVdGlZumUY15KGizP7gWxH5wf4/qrXQDpVGkB5ag4B
-   Y3KuQzMO6y6ytEOYLri8kBbE2seJAB5pa+1kiBnJqNbr1T1E6efLkkZzs
-   M=;
-X-CSE-ConnectionGUID: DfyVT0DASNapfVdP6HQ8Vg==
-X-CSE-MsgGUID: Gk0R/s7jQOGNkw9f+LKvhQ==
+  h=date:from:to:subject:message-id:mime-version;
+  bh=Zg9doiSiVGeTTMSzhsIl4VC6R90bxuHzWAPecs/7/Os=;
+  b=EKAJFcE1WdLnU7AJtOsb2peRGL4xwUWasxduByoYNkPfTVNSfWr9SBYQ
+   t/DK10a8ctf6oF3iU4nHdoj7qYnuG/XlaE90FixmFEWBf5C5/LvAydA/W
+   YM/Zo8ROJzcGValuQ1tnZy7UMURQ9yR3abOgx0R+2sw/ZbV8lPi1wgJCn
+   s=;
+X-CSE-ConnectionGUID: QkmpRuiZTwmV9jeTtO7afw==
+X-CSE-MsgGUID: fgi4Ayd4S3en4lKEeYhhpg==
 Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,129,1794870000"; 
-   d="scan'208";a="166575602"
+X-IronPort-AV: E=Sophos;i="6.29,130,1794870000"; 
+   d="scan'208";a="166582178"
 Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 13:26:56 +0100
-Date: Sun, 27 Dec 2026 13:26:55 +0100 (CET)
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 17:35:17 +0100
+Date: Sun, 27 Dec 2026 17:35:16 +0100 (CET)
 From: Julia Lawall <julia.lawall@inria.fr>
-To: Antonio Quartulli <antonio@openvpn.net>
-cc: linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
-Subject: drivers/net/ovpn/peer.c:896:1-20: __ovpn_peer_hash_transp_addr()
- asserts &peer->lock is held but lacks __must_hold(&peer->lock) or
- __must_hold_shared(&peer->lock) (fwd)
-Message-ID: <789b5fdd-44df-de4e-7fe7-75c290f163d3@inria.fr>
+To: Ahmad Byagowi <ahmadexp@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
+    James Clark <jjc@jclark.com>, Vadim Fedorenko <vadim.fedorenko@linux.dev>, 
+    netdev@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: [net:main 91/117] drivers/ptp/ptp_chardev.c:27:1-20: ptp_extts_enable()
+ asserts &ptp->pincfg_mux is held but lacks __must_hold(&ptp->pincfg_mux) or
+ __must_hold_shared(&ptp->pincfg_mux); check prototype (fwd)
+Message-ID: <276f2d4-ee8f-83ab-b10-b568535c48a@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -66,115 +67,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-__must_held will enable caller checking by clang.
+Using __must_hold causes clang to check the call sites.
 
 julia
 
 ---------- Forwarded message ----------
-Date: Sun, 27 Dec 2026 13:12:34 +0100
+Date: Sun, 27 Dec 2026 17:26:08 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/net/ovpn/peer.c:896:1-20: __ovpn_peer_hash_transp_addr()
-    asserts &peer->lock is held but lacks __must_hold(&peer->lock) or
-    __must_hold_shared(&peer->lock)
+Subject: [net:main 91/117] drivers/ptp/ptp_chardev.c:27:1-20: ptp_extts_enable()
+     asserts &ptp->pincfg_mux is held but lacks __must_hold(&ptp->pincfg_mux) or
+     __must_hold_shared(&ptp->pincfg_mux); check prototype
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Antonio Quartulli <antonio@openvpn.net>
+CC: netdev@vger.kernel.org
+TO: Ahmad Byagowi <ahmadexp@gmail.com>
+CC: Jakub Kicinski <kuba@kernel.org>
+CC: James Clark <jjc@jclark.com>
+CC: Vadim Fedorenko <vadim.fedorenko@linux.dev>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: cc12f7240c8c4dee557749d33237542613992f14 ovpn: rehash peer in by_transp_addr table on CMD_PEER_SET
-date:   5 months ago
-:::::: branch date: 3 days ago
-:::::: commit date: 5 months ago
-config: csky-randconfig-r2103-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227131149.gsT2QYPJ-lkp@intel.com/config)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/davem/net.git main
+head:   38541e1876059ae879107224d2e9e86d11bb7504
+commit: 23f8efe639dd6bcae3097b6c66dadb43d7ab58b8 [91/117] ptp: shut down enabled unassigned EXTTS channels on unregister
+:::::: branch date: 16 hours ago
+:::::: commit date: 18 hours ago
+config: csky-randconfig-r2103-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227172245.sc1M5gsN-lkp@intel.com/config)
 compiler: csky-linux-gcc (GCC) 16.2.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: cc12f7240c8c ("ovpn: rehash peer in by_transp_addr table on CMD_PEER_SET")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261227131149.gsT2QYPJ-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261227172245.sc1M5gsN-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
-   drivers/net/ovpn/peer.c:1361:1-20: ovpn_peer_keepalive_work_mp() asserts &ovpn->lock is held but lacks __must_hold(&ovpn->lock) or __must_hold_shared(&ovpn->lock)
-   drivers/net/ovpn/peer.c:1386:1-20: ovpn_peer_keepalive_work_p2p() asserts &ovpn->lock is held but lacks __must_hold(&ovpn->lock) or __must_hold_shared(&ovpn->lock)
-   drivers/net/ovpn/peer.c:150:1-20: ovpn_peer_reset_sockaddr() asserts &peer->lock is held but lacks __must_hold(&peer->lock) or __must_hold_shared(&peer->lock); check prototype
->> drivers/net/ovpn/peer.c:896:1-20: __ovpn_peer_hash_transp_addr() asserts &peer->lock is held but lacks __must_hold(&peer->lock) or __must_hold_shared(&peer->lock)
-   drivers/net/ovpn/peer.c:674:1-20: ovpn_peer_remove() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
->> drivers/net/ovpn/peer.c:895:1-20: __ovpn_peer_hash_transp_addr() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
->> drivers/net/ovpn/peer.c:931:1-20: ovpn_peer_hash_transp_addr() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock); check prototype
-   drivers/net/ovpn/peer.c:948:1-20: ovpn_peer_hash_vpn_ip() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock); check prototype
-   drivers/net/ovpn/peer.c:1130:1-20: ovpn_peer_del_mp() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
-   drivers/net/ovpn/peer.c:1158:1-20: ovpn_peer_del_p2p() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
+>> drivers/ptp/ptp_chardev.c:27:1-20: ptp_extts_enable() asserts &ptp->pincfg_mux is held but lacks __must_hold(&ptp->pincfg_mux) or __must_hold_shared(&ptp->pincfg_mux); check prototype
 
-vim +896 drivers/net/ovpn/peer.c
+vim +27 drivers/ptp/ptp_chardev.c
 
-05003b408c201a Antonio Quartulli 2025-04-15  883
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  884  /* Move @peer to the by_transp_addr bucket matching its current bind.
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  885   *
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  886   * Caller must hold both peer->ovpn->lock and peer->lock, and must have
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  887   * already dereferenced a valid (non-NULL) peer->bind, passed in as @bind.
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  888   */
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  889  static void __ovpn_peer_hash_transp_addr(struct ovpn_peer *peer,
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  890  					 const struct ovpn_bind *bind)
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  891  {
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  892  	struct hlist_nulls_head *nhead;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  893  	size_t salen;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  894
-cc12f7240c8c4d Antonio Quartulli 2026-07-28 @895  	lockdep_assert_held(&peer->ovpn->lock);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28 @896  	lockdep_assert_held(&peer->lock);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  897
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  898  	if (WARN_ON_ONCE(!bind))
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  899  		return;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  900
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  901  	/* peer may have been concurrently removed between the caller's
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  902  	 * initial lookup and our acquisition of ovpn->lock; skip the
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  903  	 * rehash so we don't re-insert a removed peer
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  904  	 */
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  905  	if (unlikely(hlist_unhashed(&peer->hash_entry_id)))
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  906  		return;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  907
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  908  	switch (bind->remote.in4.sin_family) {
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  909  	case AF_INET:
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  910  		salen = sizeof(struct sockaddr_in);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  911  		break;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  912  	case AF_INET6:
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  913  		salen = sizeof(struct sockaddr_in6);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  914  		break;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  915  	default:
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  916  		return;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  917  	}
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  918
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  919  	/* remove old hashing (no-op if entry is not currently linked) */
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  920  	hlist_nulls_del_init_rcu(&peer->hash_entry_transp_addr);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  921  	/* re-add with current transport address */
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  922  	nhead = ovpn_get_hash_head(peer->ovpn->peers->by_transp_addr,
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  923  				   &bind->remote, salen);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  924  	hlist_nulls_add_head_rcu(&peer->hash_entry_transp_addr, nhead);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  925  }
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  926
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  927  void ovpn_peer_hash_transp_addr(struct ovpn_peer *peer)
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  928  {
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  929  	struct ovpn_bind *bind;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  930
-cc12f7240c8c4d Antonio Quartulli 2026-07-28 @931  	lockdep_assert_held(&peer->ovpn->lock);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  932
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  933  	/* rehashing makes sense only in multipeer mode */
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  934  	if (peer->ovpn->mode != OVPN_MODE_MP)
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  935  		return;
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  936
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  937  	spin_lock_bh(&peer->lock);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  938  	bind = rcu_dereference_protected(peer->bind,
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  939  					 lockdep_is_held(&peer->lock));
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  940  	__ovpn_peer_hash_transp_addr(peer, bind);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  941  	spin_unlock_bh(&peer->lock);
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  942  }
-cc12f7240c8c4d Antonio Quartulli 2026-07-28  943
+d94ba80ebbea17 Richard Cochran 2011-04-22  19
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  20  int ptp_extts_enable(struct ptp_clock *ptp, struct ptp_clock_request *req,
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  21  		     bool enable)
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  22  {
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  23  	struct ptp_clock_info *info = ptp->info;
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  24  	unsigned int chan = req->extts.index;
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  25  	int err;
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  26
+23f8efe639dd6b Ahmad Byagowi   2026-12-19 @27  	lockdep_assert_held(&ptp->pincfg_mux);
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  28  	if (info->n_ext_ts <= 0 || chan >= info->n_ext_ts)
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  29  		return -EINVAL;
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  30
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  31  	err = info->enable(info, req, enable);
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  32  	if (!err)
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  33  		__assign_bit(chan, ptp->extts_enabled, enable);
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  34
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  35  	return err;
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  36  }
+23f8efe639dd6b Ahmad Byagowi   2026-12-19  37
 
 -- 
 0-DAY CI Kernel Test Service
