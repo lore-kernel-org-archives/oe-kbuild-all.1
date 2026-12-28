@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798413311;
-	b=NdH0hHYr5sEQRQN3niRmTQOds9lToYWtfndjAjjeU2zL6azpXdpU+2b8yQS6C5SqLKTn
-	 +JJJnxfZrSQ15v9va2lUed4QYrjJJcb+EzediCLPBZqaOR0bbgF6FjcPeE19CmFiRqk3C
-	 U8fqhpnc08+R0v2pJIO/SCCDwFQH7Q3X6GLXESsd0SoiyfE6+tBq3+frRsIQCbpjRzMJV
-	 izuf3lZ0+MvOIAdCnbyAlPufCCwi0Tfd7idaqsdXmKfiw9NPAwPlQLFBViRruZgAO4xqK
-	 3UOuSxiomiz67+Kb/SCk8vkcRwn0sGtrKHMmlaYeQhTxjDICy/3PHDj63bbGotfOceQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798413311;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=xsqWintYFpZYw+4FKKz6fuzCtgI5tRNs+AaKdyVj/Qc=;
-	b=M1COaSQpScD9goWMOvtSvOonw5Fj3a2nwFau+klGrrhp/KMFMtR6yYtP53LXaqk7cwM/
-	 dVsCODEci2HWLsrKbVt9dW/Y8LcF6i4+vF4ZiUrRBG0mwtxHCpJUjmgcyp4fXeTZwFho+
-	 jquxTFj7ahTD4ht+iKs2efimIJnnHxD6lu4deYMfAgSdlnjVOU/SO8QviAl5gl+AFJWhr
-	 KFHoj6voP7EUCaj0GqwVdPeLE90jWK8Daby1j00IjayTx6kpmcQ9b7Nl3aJkqsyQR9qLI
-	 JnwfPj12ilOl4yWHAWXQ6N1GGtkMGJSUJg1a3ijd36F6LhwcUQ3n9J5PehFw0TrvDzg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TvlQZ208;
-	arc=fail smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798426998;
+	b=cNtNaNktTPLFQ/quT96R63lxxdJYADXGPmU7S8dPyddq+9H5/hOOpFSzP68LMOOPnk2y
+	 ER4k9UDLClXIWMPJMM/17uU9WIXGgosoZk/TpgOB4mJPmkB1ecAd2bNtrSjz2RHVxDkcF
+	 fpn9stlOiqayoLGXfDmECBSTau/ekDNDe47y4MdkaikckjKOylMvzsaeRzYb+t0otXsuA
+	 rS+W7EkZG79Zb+0kj0BwPlk+38y61IpAYaOEXzaz+JZMMDqXY7tnYMd5pRTdtkbatwnR4
+	 r1UdpIrT2ic8AZloe6cDBQmJXV6pcvFsI09+qYtPtTmPu29a8SymgqHMbRow3GEiLlA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426998;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=6lYFQsd30C42Bm/fU3xCtnOiyNNa12s4qiEgzDJ/ZVo=;
+	b=MD96ctc6jKidpDgtS5ZPqpPWrOzKapcNNLw6EdlYue7IBAvzrt659vdWVk/79pQhLMbz
+	 xAnerrsf3mQehncns/BbGqgsp1dIi5hfmCPFBga8Xkg0VP3Klii7LQDO69ks54/7Y4xvx
+	 Qsg7+w9FwLKbi5afCkiJzoqeZFSPvC84Fu75Ag/6ZWtYHVkYZLiiahTydnJnC85EvPkB2
+	 5LKd6fUIDlKKyakadBflgxhQw6/ZJ1n6d/wgAtydaXZld9PGrlYi+vh9B4vf9NCj8/XI7
+	 yi/ZK0u9osojpsYK8kz7Z7t5JBiiJQB4yh47QqVyJ6CzJOOMVctWJwBlBwwc6/48Kjg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="a/+LliOK";
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C9E606A32A
-	for <oe-kbuild-all@lists.linux.dev>; Sun, 27 Dec 2026 23:15:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C9E606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 933D9606A682
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 28 Dec 2026 03:03:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 933D9606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TvlQZ208
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3c48b25e077so29279461fa.3
-        for <oe-kbuild-all@lists.linux.dev>; Sun, 27 Dec 2026 15:15:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798413309; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MPQfIX7nzbZD7GjTBvCfG10JEei02NCbszkC2qJ+RenVpGKXUDRW0FSbt2x7Idq0wj
-         LVGi33kiD9r3net2VcnqMFJHk7lYnezHn6YnToKyelYwDGKN3tDVJtHUV6F1r7L4AIV8
-         ycXc6McmUwxAJLGljVSCWiHBpq207w0U0mCz0u0uxGxtoBF1TkhoZVcDyRpZfMVofJQ/
-         m3lSmhfi74uaWARy50lPAJSMZH5qsQqWM38FdQLvOVGXt/ZQwXB6fpQf0cKjutzkN+Dq
-         wyQHZLz8XiDEkONL1T6z/5xF3NlVm154GNjHsQjjCsaCWEgyj829yxqPsnwS9XRk5+BA
-         4rTA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=xsqWintYFpZYw+4FKKz6fuzCtgI5tRNs+AaKdyVj/Qc=;
-        fh=o/S7Zms8K4OY+Q9n8fBa7uYiF1VcfpbGnTQcX7+xhEI=;
-        b=kko9x1VaaHRZyxzE9oAoL2ui0ZM9KR23krCNBf453TihdP4PXiG12DKgD87vmKyDEN
-         e9SK5awbCTpQmPdkaldKnasyFvbR5O3T7xTiuO8O9xJlaXS/TLq0uDZES9Jrf3OMX/IT
-         sc4WRqODp1xAmHvYwfzfNDEBtxOaoIgphABgkyFVdqUTM/iZioMf+K9/85aP1ueZrNbO
-         VgRp+jzgQyo6QxO7EklBcu0QLiD1Fhe1oSKTdy5L8CAde6PRUrppLOi0jc7bZWgwtFfr
-         wxZY3gM8IP8+TAiGUpMcuTXsInEVI0pQH/B8heHcP46nHQARya6rB0tNuxSzLtdR7rk1
-         mglQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a/+LliOK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798413309; x=1799018109; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xsqWintYFpZYw+4FKKz6fuzCtgI5tRNs+AaKdyVj/Qc=;
-        b=TvlQZ208B/1eMU58STIzVyx+/CcMcYHNq/pLr2EcNcc2dcDJk716wjOiSn72ApR5Uj
-         7NLBE0CuelZceWGsXKnlqYEM9J2yv+XMy3X4YwUjnlEYIMvrFH6s2vgEdVnGudQSNZc+
-         l0HFO/FifPVq3P7HG0ve7fCcIVyqIwj9oy0qSxc2UILpiQu86QONze2gTHAe1eUrUBq+
-         20B1TU6Mfyy0YCjyLoKW7a8zgLT+P9nbSIa6j3WRO+sFzlWmirO5mCp75BZXZYsYK31R
-         CyOCCPdtOTZrV95reo1YxP3thZSwDX18NM3fPVx0lO8zIi6PjS7SwoEWmzaOS8Etg42n
-         lDbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798413309; x=1799018109;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xsqWintYFpZYw+4FKKz6fuzCtgI5tRNs+AaKdyVj/Qc=;
-        b=bp9EOQ89SHRgPqEnozYAvzk7jNCixoezbIKYlEuUx7/IpYHuPVu95mksmckq2ygSwO
-         9Y6AHsfhuH9fDaN4d/G4lmcz0u2Z3NP6DpKi8yLEgv5Lbtl48IG8KnxoNann18rs20Hf
-         IfacP+I6O1ayuS47wKF1vp6UT1LQbqXGT1p33pzIVR+AdlokT6KkULs8O83vcpALSBl5
-         e6aLF+j55q3cABksQc0q2dNEAVXLj6xTwoVqMNh8RmrIkW1RtwfXG1dk1NXpryasLfqs
-         mv98j1IrO8n/k6U1OJAHFh1SKoQiqF7oC4mx1xKZmIXEpB2ehN0zTWQWFY5XEFeuImW+
-         JQ3A==
-X-Forwarded-Encrypted: i=1; AL+hErHSW+v8uRMLgYlZGQR8k3c7a+EfwqU2HN/PZkT3vZLlfHDmXjlgiox5dXxzj8Oa8UwSd0BNfVhCsqv/3TSX@lists.linux.dev
-X-Gm-Message-State: AB4q+uGdfdgRPNrkYLtgb8AY9t8L0wC7Qz4M7t9Fq7kLftPwp0JJTEHC
-	WoHD+pJUvp8mCPa2LQdEWZEzSPasf9CiCJ/zFhnpnP1fjv0JYpJHOw84iGRPIXvvPbye+POW0U2
-	c6p4NTT6O9dNVZ4HH7xlbxcTuH/E2XX0=
-X-Gm-Gg: AZFdTZdLPrB7rYoMDPHWCcnCrbjud2OATOQKBuWUQ52xOILyekH72HBLmXzWndcF4FX
-	YcMrc21juxNBWYi7w0ADDEJB5aBLk2j8fi2nP2hU5DTx/4rY5HRohctVEoLJGzgK9lV27qzq5Jn
-	kkgyheJ0vphkoLJ+bqLn8lMHsNYJGWZGPA982u3aghcmPEYDGURU701ex1vCqXmIHtI2MJmuP9s
-	A1hwaA0xR//oaQ24ZZ6bjfAYO9TqcFSGWhsdjJhF/MU5SNONXCHilkeyucmOX8wLRphIJO48G/8
-	+6I7rQDcxJs6WxZbrOq8VfpMC8I9dlgUUZDJCq3rC+vRpEa03FTYkONrVMqfzohgOUva7Fn+QEq
-	DP+LQlx3CIGpAOZEqcslN7nCA4cnlFnDdGc/3c7QNyyKn9bMOlXZEhI/BMR0caxYQxPMJ3Ehyky
-	C4nC5AJQEPk64QrAVMF678yiLE05PGI/hW62DdyjjXBfn6L6mwjq5CD1VTrqhWDJxqlZezgkzc
-X-Received: by 2002:a2e:9a10:0:b0:3b0:298d:3b56 with SMTP id
- 38308e7fff4ca-3c25413f2bemr38805401fa.18.1798413308627; Sun, 27 Dec 2026
- 15:15:08 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798426997; x=1829962997;
+  h=date:from:to:cc:subject:message-id;
+  bh=6lYFQsd30C42Bm/fU3xCtnOiyNNa12s4qiEgzDJ/ZVo=;
+  b=a/+LliOKLwPPWxBHKBuDvs4VLTkngbw4B/ZGthI9OdS/wW4wX5qnT9t5
+   f6YoWrAvi94QEPBIjd4rcVz8xD9VQT10W33EBBqaxevBsACaOyu6RJJ2U
+   mrK4hdTasXP5sItPU/FYAHrkaFZZRwF5vmskYd8g1WYrwNYAug5o2iBU5
+   ulpnR08lJCtlIzpzThoFjoZEDQIijhOw3SCEfnoyTIv2S680w7al+U967
+   Uyth8+CRM8OzlQEGOjbS8Wbbwnd9aS3ZtwtB8Z2c4eDLzC52ynUTf7mpn
+   UEx2gwY9ddU+mLXKoaHu3UJALbsJmtO4wCPWzj8RX1kkuBkB9RHTYWPyY
+   Q==;
+X-CSE-ConnectionGUID: fZ/bmzmgQRWW5n+NsHckqw==
+X-CSE-MsgGUID: B0KCpbPoRweqHMwEjSxStg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7336250"
+X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
+   d="scan'208";a="7336250"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 19:03:16 -0800
+X-CSE-ConnectionGUID: YdjgHRMpTVScqFXJ6Gem9g==
+X-CSE-MsgGUID: /Fs8Z6BfS7umQaFS12+Uxg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
+   d="scan'208";a="20206688"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa005.fm.intel.com with ESMTP; 27 Dec 2026 19:03:14 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xi10x-000000003c9-363M;
+	Mon, 28 Dec 2026 03:03:11 +0000
+Date: Mon, 28 Dec 2026 04:02:27 +0100
+From: kernel test robot <lkp@intel.com>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Martin K. Petersen" <martin.petersen@oracle.com>,
+ Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Subject: drivers/scsi/advansys.c:4261:9: sparse: sparse: incorrect
+ type in assignment (different base types)
+Message-ID: <20261228035939.14JsAVDn-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -103,43 +81,257 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <276f2d4-ee8f-83ab-b10-b568535c48a@inria.fr>
-In-Reply-To: <276f2d4-ee8f-83ab-b10-b568535c48a@inria.fr>
-From: Ahmad Byagowi <ahmadexp@gmail.com>
-Date: Sun, 27 Dec 2026 15:14:57 -0800
-X-Gm-Features: Aa3M54rWI1n_r5Lurg-9C1RbfnH-KPLZTfkZZOgZI48WJtOEKiIVbhc-JWRm46g
-Message-ID: <CAOQiBWMxNbA9oqUpbs3Z9TsonVwQ88PLg77Q2O6bKfps_4cA8w@mail.gmail.com>
-Subject: Re: [net:main 91/117] drivers/ptp/ptp_chardev.c:27:1-20:
- ptp_extts_enable() asserts &ptp->pincfg_mux is held but lacks
- __must_hold(&ptp->pincfg_mux) or __must_hold_shared(&ptp->pincfg_mux); check
- prototype (fwd)
-To: Julia Lawall <julia.lawall@inria.fr>
-Cc: Jakub Kicinski <kuba@kernel.org>, James Clark <jjc@jclark.com>, 
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>, netdev@vger.kernel.org, 
-	oe-kbuild-all@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Dec 27, 2026, Julia Lawall wrote:
-> Using __must_hold causes clang to check the call sites.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+commit: c7233b3d99db9760daf07c4e95daa9675c6c0cba scsi: advansys: Drop ISA_DMA_API remnants
+date:   8 months ago
+config: m68k-randconfig-r2307-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228035939.14JsAVDn-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 12.5.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228035939.14JsAVDn-lkp@intel.com/reproduce)
 
-Thanks, Julia. Clang 23 confirmed that annotating ptp_extts_enable()
-also requires passing the lock contract through ptp_disable_pinfunc()
-and ptp_set_pinfunc(). The caller paths already take pincfg_mux, so
-the follow-up leaves runtime locking and the lockdep assertion alone.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: c7233b3d99db ("scsi: advansys: Drop ISA_DMA_API remnants")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261228035939.14JsAVDn-lkp@intel.com/
 
-The PTP core objects built cleanly with context analysis enabled on
-net at 38541e187605. Compile-only controls that omitted the lock were
-rejected at all five entry points: sysfs and ioctl for EXTTS and pin
-configuration, plus event teardown.
+sparse warnings: (new ones prefixed by >>)
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned short [usertype] val @@     got restricted __le16 [usertype] @@
+   drivers/scsi/advansys.c:4261:9: sparse:     expected unsigned short [usertype] val
+   drivers/scsi/advansys.c:4261:9: sparse:     got restricted __le16 [usertype]
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: cast from restricted __le16
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: cast from restricted __le16
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+>> drivers/scsi/advansys.c:4261:9: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned short volatile [usertype] @@     got restricted __le16 [usertype] @@
+   drivers/scsi/advansys.c:4261:9: sparse:     expected unsigned short volatile [usertype]
+   drivers/scsi/advansys.c:4261:9: sparse:     got restricted __le16 [usertype]
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned short [usertype] val @@     got restricted __le16 [usertype] @@
+   drivers/scsi/advansys.c:4261:9: sparse:     expected unsigned short [usertype] val
+   drivers/scsi/advansys.c:4261:9: sparse:     got restricted __le16 [usertype]
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: cast from restricted __le16
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: cast from restricted __le16
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4261:9: sparse: sparse: restricted __le32 degrades to integer
+>> drivers/scsi/advansys.c:4261:9: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned short volatile [usertype] @@     got restricted __le16 [usertype] @@
+   drivers/scsi/advansys.c:4261:9: sparse:     expected unsigned short volatile [usertype]
+   drivers/scsi/advansys.c:4261:9: sparse:     got restricted __le16 [usertype]
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned short [usertype] val @@     got restricted __le16 [usertype] @@
+   drivers/scsi/advansys.c:4719:9: sparse:     expected unsigned short [usertype] val
+   drivers/scsi/advansys.c:4719:9: sparse:     got restricted __le16 [usertype]
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: cast from restricted __le16
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: cast from restricted __le16
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned short volatile [usertype] @@     got restricted __le16 [usertype] @@
+   drivers/scsi/advansys.c:4719:9: sparse:     expected unsigned short volatile [usertype]
+   drivers/scsi/advansys.c:4719:9: sparse:     got restricted __le16 [usertype]
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned short [usertype] val @@     got restricted __le16 [usertype] @@
+   drivers/scsi/advansys.c:4719:9: sparse:     expected unsigned short [usertype] val
+   drivers/scsi/advansys.c:4719:9: sparse:     got restricted __le16 [usertype]
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: cast from restricted __le16
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: cast from restricted __le16
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4719:9: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned short volatile [usertype] @@     got restricted __le16 [usertype] @@
+   drivers/scsi/advansys.c:4719:9: sparse:     expected unsigned short volatile [usertype]
+   drivers/scsi/advansys.c:4719:9: sparse:     got restricted __le16 [usertype]
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned short [usertype] val @@     got restricted __le16 [usertype] @@
+   drivers/scsi/advansys.c:4733:9: sparse:     expected unsigned short [usertype] val
+   drivers/scsi/advansys.c:4733:9: sparse:     got restricted __le16 [usertype]
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: cast from restricted __le16
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: cast from restricted __le16
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned short volatile [usertype] @@     got restricted __le16 [usertype] @@
+   drivers/scsi/advansys.c:4733:9: sparse:     expected unsigned short volatile [usertype]
+   drivers/scsi/advansys.c:4733:9: sparse:     got restricted __le16 [usertype]
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned short [usertype] val @@     got restricted __le16 [usertype] @@
+   drivers/scsi/advansys.c:4733:9: sparse:     expected unsigned short [usertype] val
+   drivers/scsi/advansys.c:4733:9: sparse:     got restricted __le16 [usertype]
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
+   drivers/scsi/advansys.c:4733:9: sparse: sparse: restricted __le32 degrades to integer
 
-GCC 13.3 also built the three PTP objects with warnings treated as
-errors, and 100 modeled teardown and shared-PPS runs passed. No
-physical hardware was tested.
+vim +4261 drivers/scsi/advansys.c
 
-The separate PTP core patch is now posted, with both Reported-by
-tags and links to the reports:
-https://lore.kernel.org/r/20261227-ptp-extts-lock-annotation-ahmadexp@gmail.com/
+4b47e464510c524 Hannes Reinecke 2015-04-24  4224  
+512193588db0d38 Matthew Wilcox  2007-10-02  4225  /*
+512193588db0d38 Matthew Wilcox  2007-10-02  4226   * Send an idle command to the chip and wait for completion.
+512193588db0d38 Matthew Wilcox  2007-10-02  4227   *
+512193588db0d38 Matthew Wilcox  2007-10-02  4228   * Command completion is polled for once per microsecond.
+512193588db0d38 Matthew Wilcox  2007-10-02  4229   *
+512193588db0d38 Matthew Wilcox  2007-10-02  4230   * The function can be called from anywhere including an interrupt handler.
+512193588db0d38 Matthew Wilcox  2007-10-02  4231   * But the function is not re-entrant, so it uses the DvcEnter/LeaveCritical()
+512193588db0d38 Matthew Wilcox  2007-10-02  4232   * functions to prevent reentrancy.
+512193588db0d38 Matthew Wilcox  2007-10-02  4233   *
+512193588db0d38 Matthew Wilcox  2007-10-02  4234   * Return Values:
+512193588db0d38 Matthew Wilcox  2007-10-02  4235   *   ADV_TRUE - command completed successfully
+512193588db0d38 Matthew Wilcox  2007-10-02  4236   *   ADV_FALSE - command failed
+512193588db0d38 Matthew Wilcox  2007-10-02  4237   *   ADV_ERROR - command timed out
+512193588db0d38 Matthew Wilcox  2007-10-02  4238   */
+512193588db0d38 Matthew Wilcox  2007-10-02  4239  static int
+512193588db0d38 Matthew Wilcox  2007-10-02  4240  AdvSendIdleCmd(ADV_DVC_VAR *asc_dvc,
+95cfab6c11180f1 Hannes Reinecke 2015-04-24  4241  	       ushort idle_cmd, u32 idle_cmd_parameter)
+512193588db0d38 Matthew Wilcox  2007-10-02  4242  {
+95cfab6c11180f1 Hannes Reinecke 2015-04-24  4243  	int result, i, j;
+512193588db0d38 Matthew Wilcox  2007-10-02  4244  	AdvPortAddr iop_base;
+512193588db0d38 Matthew Wilcox  2007-10-02  4245  
+512193588db0d38 Matthew Wilcox  2007-10-02  4246  	iop_base = asc_dvc->iop_base;
+512193588db0d38 Matthew Wilcox  2007-10-02  4247  
+512193588db0d38 Matthew Wilcox  2007-10-02  4248  	/*
+512193588db0d38 Matthew Wilcox  2007-10-02  4249  	 * Clear the idle command status which is set by the microcode
+512193588db0d38 Matthew Wilcox  2007-10-02  4250  	 * to a non-zero value to indicate when the command is completed.
+512193588db0d38 Matthew Wilcox  2007-10-02  4251  	 * The non-zero result is one of the IDLE_CMD_STATUS_* values
+512193588db0d38 Matthew Wilcox  2007-10-02  4252  	 */
+512193588db0d38 Matthew Wilcox  2007-10-02  4253  	AdvWriteWordLram(iop_base, ASC_MC_IDLE_CMD_STATUS, (ushort)0);
+512193588db0d38 Matthew Wilcox  2007-10-02  4254  
+512193588db0d38 Matthew Wilcox  2007-10-02  4255  	/*
+512193588db0d38 Matthew Wilcox  2007-10-02  4256  	 * Write the idle command value after the idle command parameter
+512193588db0d38 Matthew Wilcox  2007-10-02  4257  	 * has been written to avoid a race condition. If the order is not
+512193588db0d38 Matthew Wilcox  2007-10-02  4258  	 * followed, the microcode may process the idle command before the
+512193588db0d38 Matthew Wilcox  2007-10-02  4259  	 * parameters have been written to LRAM.
+512193588db0d38 Matthew Wilcox  2007-10-02  4260  	 */
+512193588db0d38 Matthew Wilcox  2007-10-02 @4261  	AdvWriteDWordLramNoSwap(iop_base, ASC_MC_IDLE_CMD_PARAMETER,
+512193588db0d38 Matthew Wilcox  2007-10-02  4262  				cpu_to_le32(idle_cmd_parameter));
+512193588db0d38 Matthew Wilcox  2007-10-02  4263  	AdvWriteWordLram(iop_base, ASC_MC_IDLE_CMD, idle_cmd);
+512193588db0d38 Matthew Wilcox  2007-10-02  4264  
+512193588db0d38 Matthew Wilcox  2007-10-02  4265  	/*
+512193588db0d38 Matthew Wilcox  2007-10-02  4266  	 * Tickle the RISC to tell it to process the idle command.
+512193588db0d38 Matthew Wilcox  2007-10-02  4267  	 */
+512193588db0d38 Matthew Wilcox  2007-10-02  4268  	AdvWriteByteRegister(iop_base, IOPB_TICKLE, ADV_TICKLE_B);
+512193588db0d38 Matthew Wilcox  2007-10-02  4269  	if (asc_dvc->chip_type == ADV_CHIP_ASC3550) {
+512193588db0d38 Matthew Wilcox  2007-10-02  4270  		/*
+512193588db0d38 Matthew Wilcox  2007-10-02  4271  		 * Clear the tickle value. In the ASC-3550 the RISC flag
+512193588db0d38 Matthew Wilcox  2007-10-02  4272  		 * command 'clr_tickle_b' does not work unless the host
+512193588db0d38 Matthew Wilcox  2007-10-02  4273  		 * value is cleared.
+512193588db0d38 Matthew Wilcox  2007-10-02  4274  		 */
+512193588db0d38 Matthew Wilcox  2007-10-02  4275  		AdvWriteByteRegister(iop_base, IOPB_TICKLE, ADV_TICKLE_NOP);
+512193588db0d38 Matthew Wilcox  2007-10-02  4276  	}
+512193588db0d38 Matthew Wilcox  2007-10-02  4277  
+512193588db0d38 Matthew Wilcox  2007-10-02  4278  	/* Wait for up to 100 millisecond for the idle command to timeout. */
+512193588db0d38 Matthew Wilcox  2007-10-02  4279  	for (i = 0; i < SCSI_WAIT_100_MSEC; i++) {
+512193588db0d38 Matthew Wilcox  2007-10-02  4280  		/* Poll once each microsecond for command completion. */
+512193588db0d38 Matthew Wilcox  2007-10-02  4281  		for (j = 0; j < SCSI_US_PER_MSEC; j++) {
+512193588db0d38 Matthew Wilcox  2007-10-02  4282  			AdvReadWordLram(iop_base, ASC_MC_IDLE_CMD_STATUS,
+512193588db0d38 Matthew Wilcox  2007-10-02  4283  					result);
+512193588db0d38 Matthew Wilcox  2007-10-02  4284  			if (result != 0)
+512193588db0d38 Matthew Wilcox  2007-10-02  4285  				return result;
+512193588db0d38 Matthew Wilcox  2007-10-02  4286  			udelay(1);
+512193588db0d38 Matthew Wilcox  2007-10-02  4287  		}
+512193588db0d38 Matthew Wilcox  2007-10-02  4288  	}
+512193588db0d38 Matthew Wilcox  2007-10-02  4289  
+512193588db0d38 Matthew Wilcox  2007-10-02  4290  	BUG();		/* The idle command should never timeout. */
+512193588db0d38 Matthew Wilcox  2007-10-02  4291  	return ADV_ERROR;
+512193588db0d38 Matthew Wilcox  2007-10-02  4292  }
+512193588db0d38 Matthew Wilcox  2007-10-02  4293  
 
-Thanks,
-Ahmad
+:::::: The code at line 4261 was first introduced by commit
+:::::: 512193588db0d38ae6aa78802bb15f3ef3104a00 [SCSI] advansys: Eliminate prototypes
+
+:::::: TO: Matthew Wilcox <matthew@wil.cx>
+:::::: CC: James Bottomley <jejb@mulgrave.localdomain>
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
