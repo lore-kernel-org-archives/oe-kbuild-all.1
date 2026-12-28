@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475667;
-	b=Lky7UrZW527KreOpjTvsTENpi9o4NtVCgSM6POm52fwesm6ikItn+Zv9MxCQrfBa/00k
-	 DBwnbUX8+QvQWxWx8TgIh7XA3ILXB9aihzO6L0WO2YK3dwTVoNyVP6G7PUyuJe3t0p5tw
-	 m0+WFvhoWnCkn1wwKGKFlWBeiQw5EW8E8E4vjgyFIHQsDztz/sVS6Ca5M4lWyvmdDuvm4
-	 OELEFgXrgtgJK38mRzzUiNMvu5fnAdAabIJYYrNkA3azljpbyAckDJPhpvyjBsoqkqQhB
-	 W9a36d5ZDIg7++zuBdQkMp5IerMMh0v4fTjGf+iqlisJI4Jk0tczSMfxdwHkjeVE/NA==
+	t=1798475757;
+	b=sfiq/5do/Tud/GT/aLT4rDlyFDW2JciMXZn27MoGzgki/vdKn6YswwuvKvwsBcKYLXgg
+	 kiciVHQwlFBDrkCQQmPazH/pCIvkm8dPzVT4RDTHI28eUnayvH578+Pr4yMtn+f+G2EDR
+	 IuhvcugudVllhNo+3BJc66thCvlUKY7lHAdEu1FA3Lo/to0EivXcr6cGTXSeHYXRsmNvr
+	 2RChIk4zlvGNeWmtgsOdV4Tg3ZfRMnCtiP1E1oq9StnmZkWVCbs/OF2LAvG5IYlrieYHr
+	 U5+WMihcKFI7GoWB0pln+B9tYS1+DShCHVGOSV4qgemJXsZwRMCqA7YXYsl6emKxSfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475757;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
 	 MIME-Version:Content-Type;
-	bh=VmyLxUNIcwES0VGLmPw2ejO5zCZl6/2WSwoy1LCFP3Q=;
-	b=xrmWBMDzKG2IwbrCaE8mUJI9dLiLosz0zwPQbWqHLq9c94pDFg0F/qOBRn1rTEKvzUnc
-	 utDTv4Ydgnlb3ov4ZGrtWkvzo9sNeN5ZBiZkCEoHfOisReQFfW8RN9QPrxDWnLmAcLnX9
-	 d6SuQwWWo1B+9BPyDyjfYCPzB93CazY3uBidHzsVBCW5m9qrj7UYp4D91vfpWgFdigylR
-	 NGYWnNiyogOPMlFFobzvgXBV5Jo9VO9JWpfVNI8gYCvevdMyruHlf1dtFHJ8gTSjhsmvD
-	 RYBMRaBr75ZDLt8P6j83sSf2I5KynRz4DI82EiosIj1MChamXV5n1ar2KN24z9ewjJA==
+	bh=q3JmfKLe/ORjVfQMeiTDdNB05eoTcLuGoS/kDvxvW4k=;
+	b=5Hl2cunYl01ekjeBCrBIjMds7S9iwm95IQ+WaC7gD8TwOh34dVsIZdMNRjWOoapD29Ll
+	 Or+0Trl/HX1lUzAlOnXDU251Sh8EYhJzbx/37ftwjnxsPPqFvDNnJPEVJIZKmzLuBz15/
+	 wZxZFce+Sn2ai9RLGSwDa00ndtsMIezDuERmb4PmDTdoxEdLIJ8C9+mvMcum854bU6nKd
+	 CLhr7bd5TSyAGbqn5E330GS87PwX2AtRfH8Z6ZscJjlEwjKv4XSI9Q7XdYRm5Zho7q58q
+	 EFP5D+YRCt3VeoYOR0JHaSEJPxiiI0ejifo1HE51BV1U7uTvins+AStlSITpKIX009A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=FOw2L7zu;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=X1n64pmr;
 	arc=none smtp.remote-ip=192.134.164.83
 Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81508606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 28 Dec 2026 16:34:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81508606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D77606A335
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 28 Dec 2026 16:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21D77606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=FOw2L7zu
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=X1n64pmr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=VmyLxUNIcwES0VGLmPw2ejO5zCZl6/2WSwoy1LCFP3Q=;
-  b=FOw2L7zuIa11VSOu6N26i9Xo0AfWFm9vs/cm0HDQoouHEOHMKjqcgHJ+
-   56NGOQUesinsnIXuBjw/QE4tXxfs6QHgMFdEpgo6joYwZwzMHcbCgKMdX
-   vaCnrnAsbAsPXKZoR4v2zzjATA9B6rKKvZExxWbGtaZryWlxStKFwI0/G
-   Q=;
-X-CSE-ConnectionGUID: WjrQZg5WQfmQRRoBpoSC6A==
-X-CSE-MsgGUID: HyqsL9iDRneG0+2iIBvFzg==
+  bh=q3JmfKLe/ORjVfQMeiTDdNB05eoTcLuGoS/kDvxvW4k=;
+  b=X1n64pmrLmAiWPcISXsOPM8tW4T0oqUgGZdU9oOJCdzQAsDhlHjggXwO
+   SBpyffrRSrMK/P6lDEMrsjOVfvYLUQ+m9I9137hfK2WneAwQhcLpGY7ax
+   X/XkHpaevfztSNevvj+aFR7dNMovMJvZgtsUc+vjtpxMgd1DtulZuQBvA
+   I=;
+X-CSE-ConnectionGUID: LDG+Zl7IQr+AU4SiK68WDg==
+X-CSE-MsgGUID: Y/MBOor7QQithLuit5LH5g==
 Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,132,1794870000"; 
-   d="scan'208";a="312115730"
+   d="scan'208";a="312115847"
 Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 17:34:23 +0100
-Date: Mon, 28 Dec 2026 17:34:23 +0100 (CET)
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 17:35:54 +0100
+Date: Mon, 28 Dec 2026 17:35:54 +0100 (CET)
 From: Julia Lawall <julia.lawall@inria.fr>
-To: =?ISO-8859-15?Q?Thomas_Wei=DFschuh?= <thomas.weissschuh@linutronix.de>
-cc: oe-kbuild-all@lists.linux.dev
-Subject: [thomas-weissschuh:b4/timekeeping-tz-update 3/8]
- kernel/time/timekeeping.c:1796:1-20: update_sys_tz() asserts &tk_core.lock
- is held but lacks __must_hold(&tk_core.lock) or __must_hold_shared(&tk_core.lock)
- (fwd)
-Message-ID: <629565ff-f38f-4ee6-6f45-672b3519ba30@inria.fr>
+To: Sascha Bischoff <Sascha.Bischoff@arm.com>
+cc: Marc Zyngier <maz@kernel.org>, linux-kernel@vger.kernel.org, 
+    oe-kbuild-all@lists.linux.dev
+Subject: arch/arm64/kvm/vgic/vgic-v5.c:621:1-20: vgic_v5_teardown() asserts
+ &kvm->arch.config_lock is held but lacks __must_hold(&kvm->arch.config_lock)
+ or __must_hold_shared(&kvm->arch.config_lock); check prototype (fwd)
+Message-ID: <f6e75651-b3dc-3516-719a-156429634b98@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -65,222 +65,207 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323329-677533820-1798475663=:35561"
-
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
-
---8323329-677533820-1798475663=:35561
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8BIT
+Content-Type: text/plain; charset=US-ASCII
 
 Using __must_hold allows clang to check callers.
 
 julia
 
 ---------- Forwarded message ----------
-Date: Mon, 28 Dec 2026 17:26:58 +0100
+Date: Sun, 27 Dec 2026 23:12:10 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: [thomas-weissschuh:b4/timekeeping-tz-update 3/8]
-    kernel/time/timekeeping.c:1796:1-20: update_sys_tz() asserts &tk_core.lock
-    is held but lacks __must_hold(&tk_core.lock) or
-    __must_hold_shared(&tk_core.lock)
+Subject: arch/arm64/kvm/vgic/vgic-v5.c:621:1-20: vgic_v5_teardown() asserts
+    &kvm->arch.config_lock is held but lacks __must_hold(&kvm->arch.config_lock)
+     or __must_hold_shared(&kvm->arch.config_lock); check prototype
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-TO: "Thomas Weißschuh" <thomas.weissschuh@linutronix.de>
+CC: linux-kernel@vger.kernel.org
+TO: Sascha Bischoff <Sascha.Bischoff@arm.com>
+CC: Marc Zyngier <maz@kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/thomas.weissschuh/linux.git b4/timekeeping-tz-update
-head:   988002a84c0d63512b59f5e4c7fdac60c8fe8eee
-commit: 0554825219191f0690ef3cbe8bac7f6d20326c1e [3/8] time: Synchronize the settimeofday() timezone update
-:::::: branch date: 10 hours ago
-:::::: commit date: 10 hours ago
-config: sparc-randconfig-r2108-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228172228.VdzzTpMf-lkp@intel.com/config)
-compiler: sparc-linux-gcc (GCC) 16.2.0
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+commit: 5c3966b2ecebcaef1c40f54e2c0b87b1deafb051 KVM: arm64: gic-v5: Set up VMTEs and VPE doorbells
+date:   4 months ago
+:::::: branch date: 3 days ago
+:::::: commit date: 4 months ago
+config: arm64-randconfig-r2111-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227230703.98VH6ZIU-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 5c3966b2eceb ("KVM: arm64: gic-v5: Set up VMTEs and VPE doorbells")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261228172228.VdzzTpMf-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261227230703.98VH6ZIU-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> kernel/time/timekeeping.c:1796:1-20: update_sys_tz() asserts &tk_core.lock is held but lacks __must_hold(&tk_core.lock) or __must_hold_shared(&tk_core.lock)
->> kernel/time/timekeeping.c:1943:1-20: timekeeping_warp_clock() asserts &tk_core.lock is held but lacks __must_hold(&tk_core.lock) or __must_hold_shared(&tk_core.lock)
-   kernel/time/timekeeping.c:763:1-20: tk_update_leap_state_all() asserts &tkd->lock is held but lacks __must_hold(&tkd->lock) or __must_hold_shared(&tkd->lock)
-   kernel/time/timekeeping.c:842:1-20: timekeeping_restore_shadow() asserts &tkd->lock is held but lacks __must_hold(&tkd->lock) or __must_hold_shared(&tkd->lock)
-   kernel/time/timekeeping.c:850:1-20: timekeeping_update_from_shadow() asserts &tkd->lock is held but lacks __must_hold(&tkd->lock) or __must_hold_shared(&tkd->lock)
+   arch/arm64/kvm/vgic/vgic-v5.c:225:1-20: vgic_v5_irs_write_vm_mmio_reg() asserts &vgic_v5_irs_lock is held but lacks __must_hold(&vgic_v5_irs_lock) or __must_hold_shared(&vgic_v5_irs_lock)
+   arch/arm64/kvm/vgic/vgic-v5.c:335:1-20: vgic_v5_irs_set_up_vpe() asserts &vgic_v5_irs_lock is held but lacks __must_hold(&vgic_v5_irs_lock) or __must_hold_shared(&vgic_v5_irs_lock)
+>> arch/arm64/kvm/vgic/vgic-v5.c:621:1-20: vgic_v5_teardown() asserts &kvm->arch.config_lock is held but lacks __must_hold(&kvm->arch.config_lock) or __must_hold_shared(&kvm->arch.config_lock); check prototype
+>> arch/arm64/kvm/vgic/vgic-v5.c:686:1-20: vgic_v5_init() asserts &kvm->arch.config_lock is held but lacks __must_hold(&kvm->arch.config_lock) or __must_hold_shared(&kvm->arch.config_lock); check prototype
+   arch/arm64/kvm/vgic/vgic-v5.c:884:1-20: vgic_v5_set_ppi_dvi() asserts &irq->irq_lock is held but lacks __must_hold(&irq->irq_lock) or __must_hold_shared(&irq->irq_lock); check prototype
 
-vim +1796 kernel/time/timekeeping.c
+vim +621 arch/arm64/kvm/vgic/vgic-v5.c
 
-0554825219191f Thomas Weißschuh   2026-12-22  1791
-0554825219191f Thomas Weißschuh   2026-12-22  1792  static void update_sys_tz(const struct timezone *tz, bool warp)
-0554825219191f Thomas Weißschuh   2026-12-22  1793  {
-0554825219191f Thomas Weißschuh   2026-12-22  1794  	static int firsttime = 1;
-0554825219191f Thomas Weißschuh   2026-12-22  1795
-0554825219191f Thomas Weißschuh   2026-12-22 @1796  	lockdep_assert_held(&tk_core.lock);
-0554825219191f Thomas Weißschuh   2026-12-22  1797
-0554825219191f Thomas Weißschuh   2026-12-22  1798  	sys_tz = *tz;
-0554825219191f Thomas Weißschuh   2026-12-22  1799  	update_vsyscall_tz();
-0554825219191f Thomas Weißschuh   2026-12-22  1800  	if (firsttime) {
-0554825219191f Thomas Weißschuh   2026-12-22  1801  		firsttime = 0;
-0554825219191f Thomas Weißschuh   2026-12-22  1802  		if (warp)
-0554825219191f Thomas Weißschuh   2026-12-22  1803  			timekeeping_warp_clock();
-0554825219191f Thomas Weißschuh   2026-12-22  1804  	}
-0554825219191f Thomas Weißschuh   2026-12-22  1805  }
-0554825219191f Thomas Weißschuh   2026-12-22  1806
-8524070b7982d7 John Stultz        2007-05-08  1807  /**
-0554825219191f Thomas Weißschuh   2026-12-22  1808   * timekeeping_settimeofday64 - Sets the time of day.
-21f7eca555ad14 pang.xunlei        2014-11-18  1809   * @ts:     pointer to the timespec64 variable containing the new time
-0554825219191f Thomas Weißschuh   2026-12-22  1810   * @tz:     pointer to the new timezone
-8524070b7982d7 John Stultz        2007-05-08  1811   *
-8524070b7982d7 John Stultz        2007-05-08  1812   * Sets the time of day to the new time and update NTP and notify hrtimers
-8524070b7982d7 John Stultz        2007-05-08  1813   */
-0554825219191f Thomas Weißschuh   2026-12-22  1814  int timekeeping_settimeofday64(const struct timespec64 *ts, const struct timezone *tz)
-8524070b7982d7 John Stultz        2007-05-08  1815  {
-21f7eca555ad14 pang.xunlei        2014-11-18  1816  	struct timespec64 ts_delta, xt;
-8524070b7982d7 John Stultz        2007-05-08  1817
-0554825219191f Thomas Weißschuh   2026-12-22  1818  	if (!ts && !tz)
-0554825219191f Thomas Weißschuh   2026-12-22  1819  		return 0;
-0554825219191f Thomas Weißschuh   2026-12-22  1820
-0554825219191f Thomas Weißschuh   2026-12-22  1821  	if (ts && !timespec64_valid_settod(ts))
-0554825219191f Thomas Weißschuh   2026-12-22  1822  		return -EINVAL;
-0554825219191f Thomas Weißschuh   2026-12-22  1823
-0554825219191f Thomas Weißschuh   2026-12-22  1824  	/* Verify we're within the +-15 hrs range */
-0554825219191f Thomas Weißschuh   2026-12-22  1825  	if (tz && (tz->tz_minuteswest > 15*60 || tz->tz_minuteswest < -15*60))
-8524070b7982d7 John Stultz        2007-05-08  1826  			return -EINVAL;
-8524070b7982d7 John Stultz        2007-05-08  1827
-bba9898ef39966 Anna-Maria Behnsen 2024-10-09  1828  	scoped_guard (raw_spinlock_irqsave, &tk_core.lock) {
-bba9898ef39966 Anna-Maria Behnsen 2024-10-09  1829  		struct timekeeper *tks = &tk_core.shadow_timekeeper;
-8524070b7982d7 John Stultz        2007-05-08  1830
-0554825219191f Thomas Weißschuh   2026-12-22  1831  		if (tz)
-0554825219191f Thomas Weißschuh   2026-12-22  1832  			update_sys_tz(tz, /* warp= */!ts);
-0554825219191f Thomas Weißschuh   2026-12-22  1833
-0554825219191f Thomas Weißschuh   2026-12-22  1834  		if (!ts)
-0554825219191f Thomas Weißschuh   2026-12-22  1835  			break;
-0554825219191f Thomas Weißschuh   2026-12-22  1836
-bba9898ef39966 Anna-Maria Behnsen 2024-10-09  1837  		timekeeping_forward_now(tks);
-8524070b7982d7 John Stultz        2007-05-08  1838
-bba9898ef39966 Anna-Maria Behnsen 2024-10-09  1839  		xt = tk_xtime(tks);
-4e8c11b6b3f0b6 Yu Liao            2021-12-13  1840  		ts_delta = timespec64_sub(*ts, xt);
-1e75fa8be9fb61 John Stultz        2012-07-13  1841
-bba9898ef39966 Anna-Maria Behnsen 2024-10-09  1842  		if (timespec64_compare(&tks->wall_to_monotonic, &ts_delta) > 0) {
-bba9898ef39966 Anna-Maria Behnsen 2024-10-09  1843  			timekeeping_restore_shadow(&tk_core);
-bba9898ef39966 Anna-Maria Behnsen 2024-10-09  1844  			return -EINVAL;
-e1d7ba8735551e Wang YanQing       2015-06-23  1845  		}
-e1d7ba8735551e Wang YanQing       2015-06-23  1846
-bba9898ef39966 Anna-Maria Behnsen 2024-10-09  1847  		tk_set_wall_to_mono(tks, timespec64_sub(tks->wall_to_monotonic, ts_delta));
-bba9898ef39966 Anna-Maria Behnsen 2024-10-09  1848  		tk_set_xtime(tks, ts);
-bba9898ef39966 Anna-Maria Behnsen 2024-10-09  1849  		timekeeping_update_from_shadow(&tk_core, TK_UPDATE_ALL);
-bba9898ef39966 Anna-Maria Behnsen 2024-10-09  1850  	}
-8524070b7982d7 John Stultz        2007-05-08  1851
-17a1b8826b451c Thomas Gleixner    2021-07-13  1852  	/* Signal hrtimers about time change */
-17a1b8826b451c Thomas Gleixner    2021-07-13  1853  	clock_was_set(CLOCK_SET_WALL);
-8524070b7982d7 John Stultz        2007-05-08  1854
-0554825219191f Thomas Weißschuh   2026-12-22  1855  	if (ts) {
-2d87a0674bd60d Ondrej Mosnáček    2019-04-10  1856  		audit_tk_injoffset(ts_delta);
-b8ac29b40183a6 Jason A. Donenfeld 2022-07-17  1857  		add_device_randomness(ts, sizeof(*ts));
-0554825219191f Thomas Weißschuh   2026-12-22  1858  	}
-0554825219191f Thomas Weißschuh   2026-12-22  1859
-bba9898ef39966 Anna-Maria Behnsen 2024-10-09  1860  	return 0;
-8524070b7982d7 John Stultz        2007-05-08  1861  }
-0554825219191f Thomas Weißschuh   2026-12-22  1862
-0554825219191f Thomas Weißschuh   2026-12-22  1863  int do_settimeofday64(const struct timespec64 *ts)
-0554825219191f Thomas Weißschuh   2026-12-22  1864  {
-0554825219191f Thomas Weißschuh   2026-12-22  1865  	return timekeeping_settimeofday64(ts, NULL);
-0554825219191f Thomas Weißschuh   2026-12-22  1866  }
-21f7eca555ad14 pang.xunlei        2014-11-18  1867  EXPORT_SYMBOL(do_settimeofday64);
-8524070b7982d7 John Stultz        2007-05-08  1868
-c528f7c6c208f1 John Stultz        2011-02-01  1869  /**
-7e55b6ba1fe698 Thomas Gleixner    2025-05-19  1870   * __timekeeping_inject_offset - Adds or subtracts from the current time.
-e8db3a55798d70 Thomas Gleixner    2025-06-25  1871   * @tkd:	Pointer to the timekeeper to modify
-6e5a91901c2dff Alex Shi           2020-11-13  1872   * @ts:		Pointer to the timespec variable containing the offset
-c528f7c6c208f1 John Stultz        2011-02-01  1873   *
-c528f7c6c208f1 John Stultz        2011-02-01  1874   * Adds or subtracts an offset value from the current time.
-c528f7c6c208f1 John Stultz        2011-02-01  1875   */
-e8db3a55798d70 Thomas Gleixner    2025-06-25  1876  static int __timekeeping_inject_offset(struct tk_data *tkd, const struct timespec64 *ts)
-c528f7c6c208f1 John Stultz        2011-02-01  1877  {
-e8db3a55798d70 Thomas Gleixner    2025-06-25  1878  	struct timekeeper *tks = &tkd->shadow_timekeeper;
-7e55b6ba1fe698 Thomas Gleixner    2025-05-19  1879  	struct timespec64 tmp;
-7e55b6ba1fe698 Thomas Gleixner    2025-05-19  1880
-1572fa03784831 Arnd Bergmann      2017-10-19  1881  	if (ts->tv_nsec < 0 || ts->tv_nsec >= NSEC_PER_SEC)
-c528f7c6c208f1 John Stultz        2011-02-01  1882  		return -EINVAL;
-c528f7c6c208f1 John Stultz        2011-02-01  1883
-82214756d35f48 Anna-Maria Behnsen 2024-10-09  1884  	timekeeping_forward_now(tks);
-c528f7c6c208f1 John Stultz        2011-02-01  1885
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1886  	if (timekeeper_is_core_tk(tks)) {
-4e8b14526ca7fb John Stultz        2012-08-08  1887  		/* Make sure the proposed value is valid */
-82214756d35f48 Anna-Maria Behnsen 2024-10-09  1888  		tmp = timespec64_add(tk_xtime(tks), *ts);
-82214756d35f48 Anna-Maria Behnsen 2024-10-09  1889  		if (timespec64_compare(&tks->wall_to_monotonic, ts) > 0 ||
-7a8e61f8478639 Thomas Gleixner    2019-03-23  1890  		    !timespec64_valid_settod(&tmp)) {
-e8db3a55798d70 Thomas Gleixner    2025-06-25  1891  			timekeeping_restore_shadow(tkd);
-82214756d35f48 Anna-Maria Behnsen 2024-10-09  1892  			return -EINVAL;
-4e8b14526ca7fb John Stultz        2012-08-08  1893  		}
-1e75fa8be9fb61 John Stultz        2012-07-13  1894
-82214756d35f48 Anna-Maria Behnsen 2024-10-09  1895  		tk_xtime_add(tks, ts);
-82214756d35f48 Anna-Maria Behnsen 2024-10-09  1896  		tk_set_wall_to_mono(tks, timespec64_sub(tks->wall_to_monotonic, *ts));
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1897  	} else {
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1898  		struct tk_read_base *tkr_mono = &tks->tkr_mono;
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1899  		ktime_t now, offs;
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1900
-c1b96ba87e3caa Avi Weiss          2026-11-03  1901  		tk_update_ktime_data(tks);
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1902  		/* Get the current time */
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1903  		now = ktime_add_ns(tkr_mono->base, timekeeping_get_ns(tkr_mono));
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1904  		/* Add the relative offset change */
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1905  		offs = ktime_add(tks->offs_aux, timespec64_to_ktime(*ts));
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1906
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1907  		/* Prevent that the resulting time becomes negative */
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1908  		if (ktime_add(now, offs) < 0) {
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1909  			timekeeping_restore_shadow(tkd);
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1910  			return -EINVAL;
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1911  		}
-762af5a2aa0ad1 Thomas Weißschuh   2025-08-25  1912  		tk_update_aux_offs(tks, offs);
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1913  	}
-2c8aea59c206b1 Thomas Gleixner    2025-06-25  1914
-e8db3a55798d70 Thomas Gleixner    2025-06-25  1915  	timekeeping_update_from_shadow(tkd, TK_UPDATE_ALL);
-7e55b6ba1fe698 Thomas Gleixner    2025-05-19  1916  	return 0;
-82214756d35f48 Anna-Maria Behnsen 2024-10-09  1917  }
-c528f7c6c208f1 John Stultz        2011-02-01  1918
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1919  /*
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1920   * Indicates if there is an offset between the system clock and the hardware
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1921   * clock/persistent clock/rtc.
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1922   */
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1923  int persistent_clock_is_local;
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1924
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1925  /*
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1926   * Adjust the time obtained from the CMOS to be UTC time instead of
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1927   * local time.
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1928   *
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1929   * This is ugly, but preferable to the alternatives.  Otherwise we
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1930   * would either need to write a program to do it in /etc/rc (and risk
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1931   * confusion if the program gets run more than once; it would also be
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1932   * hard to make the program warp the clock precisely n hours)  or
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1933   * compile in the timezone information into the kernel.  Bad, bad....
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1934   *
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1935   *						- TYT, 1992-01-01
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1936   *
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1937   * The best thing to do is to keep the CMOS clock in universal time (UTC)
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1938   * as real UNIX machines always do it. This avoids all headaches about
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1939   * daylight saving times and warping kernel clocks.
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1940   */
-0554825219191f Thomas Weißschuh   2026-12-22  1941  static void timekeeping_warp_clock(void)
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1942  {
-0554825219191f Thomas Weißschuh   2026-12-22 @1943  	lockdep_assert_held(&tk_core.lock);
-0554825219191f Thomas Weißschuh   2026-12-22  1944
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1945  	if (sys_tz.tz_minuteswest != 0) {
-1572fa03784831 Arnd Bergmann      2017-10-19  1946  		struct timespec64 adjust;
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1947
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1948  		persistent_clock_is_local = 1;
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1949  		adjust.tv_sec = sys_tz.tz_minuteswest * 60;
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1950  		adjust.tv_nsec = 0;
-0554825219191f Thomas Weißschuh   2026-12-22  1951  		__timekeeping_inject_offset(&tk_core, &adjust);
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1952  	}
-e0956dcc4ba74e Arnd Bergmann      2017-10-19  1953  }
-c528f7c6c208f1 John Stultz        2011-02-01  1954
+a3ca7cf9b31715a Sascha Bischoff 2026-03-19  612
+b3a40e812322daa Sascha Bischoff 2026-09-04  613  void vgic_v5_teardown(struct kvm *kvm)
+b3a40e812322daa Sascha Bischoff 2026-09-04  614  {
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  615  	struct vgic_dist *dist = &kvm->arch.vgic;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  616  	struct kvm_vcpu *vcpu, *vcpu0;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  617  	bool release_vm_id = true;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  618  	unsigned long i;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  619  	int rc;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  620
+5c3966b2ecebcae Sascha Bischoff 2026-09-04 @621  	lockdep_assert_held(&kvm->arch.config_lock);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  622
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  623  	/*
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  624  	 * If the VM's ID isn't valid, then we either failed init very early or
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  625  	 * we've been called a second time. Nothing to do here in either case.
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  626  	 */
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  627  	if (kvm->arch.vgic.gicv5_vm.vm_id == VGIC_V5_VM_ID_INVAL)
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  628  		return;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  629
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  630  	if (kvm->arch.vgic.gicv5_vm.vmte_allocated) {
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  631  		/* Make the VM invalid  */
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  632  		vcpu0 = kvm_get_vcpu(kvm, 0);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  633  		rc = vgic_v5_send_command(vcpu0, VMTE_MAKE_INVALID);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  634  		if (rc) {
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  635  			kvm_err("could not make VMTE invalid\n");
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  636  			release_vm_id = false;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  637  			goto out_free_doorbells;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  638  		}
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  639
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  640  		kvm_for_each_vcpu(i, vcpu, kvm) {
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  641  			if (vgic_v5_vmte_free_vpe(vcpu)) {
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  642  				kvm_err("Failed to free VPE\n");
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  643  				release_vm_id = false;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  644  				goto out_free_doorbells;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  645  			}
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  646  		}
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  647
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  648  		if (vgic_v5_vmte_release(kvm)) {
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  649  			kvm_err("Failed to release VM 0x%x\n", dist->gicv5_vm.vm_id);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  650  			release_vm_id = false;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  651  		}
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  652  	}
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  653
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  654  out_free_doorbells:
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  655  	vgic_v5_free_doorbells(kvm, atomic_read(&kvm->online_vcpus));
+b3a40e812322daa Sascha Bischoff 2026-09-04  656  	vgic_v5_teardown_per_vm_domain(&kvm->arch.vgic.gicv5_vm);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  657
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  658  	/*
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  659  	 * We only release the VM ID itself if we didn't fail earlier. It does
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  660  	 * mean that we might lose the VM ID (and associated VMTE, etc), but
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  661  	 * given that we've failed to tear them down correctly there's no way to
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  662  	 * safely reuse them. The VM ID allocating IDA will make sure we don't
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  663  	 * accidentally reuse this partially torn down state.
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  664  	 */
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  665  	if (release_vm_id)
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  666  		vgic_v5_release_vm_id(kvm);
+b3a40e812322daa Sascha Bischoff 2026-09-04  667  }
+b3a40e812322daa Sascha Bischoff 2026-09-04  668
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  669  /*
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  670   * Claim and populate a VMTE (optionally making a new L2 VMT valid), create VPE
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  671   * doorbells, allocate VPET and populate for each VPE.
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  672   *
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  673   * Note: We do need to put the cart before the horse here. The VPE doorbells are
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  674   * our conduit for communication with the IRS, which means we need to have those
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  675   * before making the VMTE valid.
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  676   *
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  677   * On failure, we clean up in the teardown path (vgic_v5_teardown()).
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  678   */
+f4d37c7c3576957 Sascha Bischoff 2026-03-19  679  int vgic_v5_init(struct kvm *kvm)
+f4d37c7c3576957 Sascha Bischoff 2026-03-19  680  {
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  681  	struct kvm_vcpu *vcpu, *vcpu0;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  682  	int nr_vcpus, ret = 0;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  683  	unsigned int db_virq;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  684  	unsigned long i;
+f4d37c7c3576957 Sascha Bischoff 2026-03-19  685
+5c3966b2ecebcae Sascha Bischoff 2026-09-04 @686  	lockdep_assert_held(&kvm->arch.config_lock);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  687
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  688  	nr_vcpus = atomic_read(&kvm->online_vcpus);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  689  	if (nr_vcpus == 0)
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  690  		return -ENODEV;
+f4d37c7c3576957 Sascha Bischoff 2026-03-19  691
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  692  	kvm_for_each_vcpu(i, vcpu, kvm) {
+f4d37c7c3576957 Sascha Bischoff 2026-03-19  693  		if (vcpu_has_nv(vcpu)) {
+f4d37c7c3576957 Sascha Bischoff 2026-03-19  694  			kvm_err("Nested GICv5 VMs are currently unsupported\n");
+f4d37c7c3576957 Sascha Bischoff 2026-03-19  695  			return -EINVAL;
+f4d37c7c3576957 Sascha Bischoff 2026-03-19  696  		}
+f4d37c7c3576957 Sascha Bischoff 2026-03-19  697  	}
+f4d37c7c3576957 Sascha Bischoff 2026-03-19  698
+d51c978b7d3e143 Sascha Bischoff 2026-03-19  699  	/* We only allow userspace to drive the SW_PPI, if it is implemented. */
+d51c978b7d3e143 Sascha Bischoff 2026-03-19  700  	bitmap_zero(kvm->arch.vgic.gicv5_vm.userspace_ppis,
+d51c978b7d3e143 Sascha Bischoff 2026-03-19  701  		    VGIC_V5_NR_PRIVATE_IRQS);
+2295f5eca95d86b Marc Zyngier    2026-05-20  702  	__set_bit(GICV5_ARCH_PPI_SW_PPI, kvm->arch.vgic.gicv5_vm.userspace_ppis);
+d51c978b7d3e143 Sascha Bischoff 2026-03-19  703  	bitmap_and(kvm->arch.vgic.gicv5_vm.userspace_ppis,
+d51c978b7d3e143 Sascha Bischoff 2026-03-19  704  		   kvm->arch.vgic.gicv5_vm.userspace_ppis,
+d51c978b7d3e143 Sascha Bischoff 2026-03-19  705  		   ppi_caps.impl_ppi_mask, VGIC_V5_NR_PRIVATE_IRQS);
+d51c978b7d3e143 Sascha Bischoff 2026-03-19  706
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  707  	ret = vgic_v5_allocate_vm_id(kvm);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  708  	if (ret)
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  709  		return ret;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  710
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  711  	/*
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  712  	 * Stash a backpointer to struct kvm. It is required to resolve the VPE
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  713  	 * ID from the doorbell index, which matches the flat vcpu_idx and not
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  714  	 * the vcpu_id.
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  715  	 */
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  716  	kvm->arch.vgic.gicv5_vm.kvm = kvm;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  717
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  718  	ret = vgic_v5_create_per_vm_domain(kvm);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  719  	if (ret)
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  720  		goto err;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  721
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  722  	db_virq = kvm->arch.vgic.gicv5_vm.vpe_db_base;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  723  	kvm_for_each_vcpu(i, vcpu, kvm) {
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  724  		ret = request_irq(db_virq + i, db_handler, 0, "vcpu", vcpu);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  725  		if (ret)
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  726  			goto err;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  727
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  728  		/* Stash it with the VCPU for easy retrieval */
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  729  		vcpu->arch.vgic_cpu.vgic_v5.gicv5_vpe.db = db_virq + i;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  730  	}
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  731
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  732  	/* Populate VMTE (with VPET and VM descriptor) */
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  733  	ret = vgic_v5_vmte_init(kvm);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  734  	if (ret)
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  735  		goto err;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  736
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  737  	/* We pick the first vcpu to make the VMTE valid - any would do */
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  738  	vcpu0 = kvm_get_vcpu(kvm, 0);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  739  	ret = vgic_v5_send_command(vcpu0, VMTE_MAKE_VALID);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  740  	if (ret)
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  741  		goto err;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  742
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  743  	/* Populate the VPETE for each VPE. */
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  744  	kvm_for_each_vcpu(i, vcpu, kvm) {
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  745  		ret = vgic_v5_vmte_alloc_vpe(vcpu);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  746  		if (ret)
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  747  			goto err;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  748  	}
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  749
+f4d37c7c3576957 Sascha Bischoff 2026-03-19  750  	return 0;
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  751
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  752  err:
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  753  	/*
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  754  	 * Explicitly tear everything down on failure. The teardown function is
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  755  	 * written to handle any partial state we might have, so we don't need
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  756  	 * to do any clean-up first. Teardown will be called a second time on VM
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  757  	 * destruction, but that's fine - it is better to leave things in a
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  758  	 * clean state now, and doubly so because userspace could actually go
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  759  	 * and retry init.
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  760  	 */
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  761  	vgic_v5_teardown(kvm);
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  762
+5c3966b2ecebcae Sascha Bischoff 2026-09-04  763  	return ret;
+f4d37c7c3576957 Sascha Bischoff 2026-03-19  764  }
+f4d37c7c3576957 Sascha Bischoff 2026-03-19  765
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
---8323329-677533820-1798475663=:35561--
