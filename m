@@ -1,62 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798452604;
-	b=zFef8f64EkNEco2ttSDF6Q62D9/C5CQXu3h7vg6meq6F+hKhE3tDM79ORMUwzfxMrwJb
-	 NgLIrnrJvvIzN4j48lBi/Jc315B+C8ic/igoKDAtjHUR1kFH4cnF02m9H02gelOvyskwk
-	 LzlwR0WEnbLZC+2BkHS1BxXhDlK3lG0/elx/dqSaaWHz3QNqdIop8MHBOnY9EcHbc5EM8
-	 BI5MZBZ4D+LaU1oheCAd1iLVp89z1FNM6quBkr9w3ZYsU9DE65idf6bIHZd58jOwQ/LUO
-	 7c+TrcXRjS/3ASisYnBKiaoOHUI5GS1zvhs6A5BBtIlrOEITw0w3OgT9dqM73izx9YQ==
+	t=1798456150;
+	b=gf10N5VOUWkKMa6w0puCxg+fc1SkSZH+v1yefPINbc1I28kd1Fjh3zYSd8Ujb1rDyXmb
+	 LV2K9T8R/x0iceA8VBZC7Or5rsWueh0sW7b6si054AnenIbkPWkvU2KFrDPMM21OiXknM
+	 cbVnFSWLYYPtR9T5G42LK/aZdnHzLqFpCB1y9+aDtqMC/AZ1TI7TlvTCWH/CgEhIy6CVW
+	 zaIp6pd4oBuogw0Tz/ptKwRyGiro+eAwmnULkM6q/PXW6WSl4j/P4v0z1oCdREYcA0Ou+
+	 hPlGxpKmCptCQ2k/8rIciNTBCsuGbgCrQ74vG8uzrPerSiXk0D5W3A+BFYq7LlIovMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798452604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456150;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
 	 MIME-Version:Content-Type;
-	bh=I6Q5EhCfv1q7Jnx7tbEgDpUdbXLVYtqXnm+4VecCIHo=;
-	b=Ib2mNgWy5ONcAkthOK5gAiEJ3bPWAlb1B90MsUts27JchgZbcITWal95JWFBooTOvH5C
-	 d8yrLoc9VwEN9N96j0ISE6kFP7WDFwD5YJ+7nJl84JhUDV7laK2kunLyZ7Fu/kiboTuTZ
-	 lN7r8/iVQJ2JQp6MujZxvUXClGD/AruziV1if9NIztw+WLPa4Go01kaQfL1C51jP/MYyW
-	 f5cCNbQgmbjbiCGUAIs1/n8PPe+bKLGFDjXRQtHUdema5u9pkWcrDGAa18aKyzy3gy8ZY
-	 SZL7RA9Sy9I/WTcrBHin4nWOb26vZle9E7a5qGencKxf5aJnCH64alrvMPa2m9ri3Bw==
+	bh=5xGHcoJimDNuH7gOePDhxJATaLzpRg32szNq6Rp9Z4k=;
+	b=b1JIBc9asJp+kDhYIFjoFzoJlB3EKXBl7QaqbwXLStF0QghSgHr/CU1yrSTLu8rlV5Wg
+	 drjoZCcCf/mwUgOEYxU8A748vB7YQdKC+ucwH3iqw0n1qnGT787BbdA67mMtlBFtUX5Ed
+	 WggpyieNKCYm2HuhQ1mIdPGoKwvn1smuLM/+7RMWsHEEHGWvkyOCDz0FM9QASNIgmqVgT
+	 fGbh+dnDc4EpMLDsZlmJGoaMwfNqEe/4PEBBEFI/sg55RTnFJzV1j3fhg5JNp/KtNohrg
+	 oRHyBVNiERjSyZvlXTK3i9EqnKbv8qu05sub7jOebE2Ra5tJc8Ah8nTVrXbOYstM6ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=ElLvrveT;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="FL/RJXAF";
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181F0606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 28 Dec 2026 10:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 181F0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4322606A6A5
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 28 Dec 2026 11:09:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4322606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=ElLvrveT
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=FL/RJXAF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=I6Q5EhCfv1q7Jnx7tbEgDpUdbXLVYtqXnm+4VecCIHo=;
-  b=ElLvrveTxTlwPMK+jyeFB/TCQL9loT0xNsN9K37MV/iHKlYi9YOW6NmP
-   R4HHXVqIRcTy9E3cuxVUFcDuR1j7T+a/mnqceDygdfhnkWmlpf4hQC2+S
-   mF1KBO/70pzyvx31zWLNbkWZcmy6hlGcj33fGDJzeH1R2B8vUNKosjzj4
-   I=;
-X-CSE-ConnectionGUID: Vz4qP+gDQ6Gu8/JDQVRFJg==
-X-CSE-MsgGUID: BbzVVWTaSiKuupQJxdU/Cw==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+  bh=5xGHcoJimDNuH7gOePDhxJATaLzpRg32szNq6Rp9Z4k=;
+  b=FL/RJXAF7v0EsvVrJ14k+7Imo4bv28jUMeGj5eIQcRGVbE2WU0W5Kf6n
+   Vjxb53doLeM9TtgIxIKSVeyA9FUxU6y3uya8HTXswlaJo0AzymJGP6ymz
+   Fs0FL698GBgmpqJgYGTcz3OEoLPNyDXv9NF31zfl741lU3JvxWc9/1oyl
+   8=;
+X-CSE-ConnectionGUID: VtDPicGoS4Klg03mTVve7w==
+X-CSE-MsgGUID: 0FXtMir8SeyEmGezrSaUtw==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,131,1794870000"; 
-   d="scan'208";a="312075010"
+   d="scan'208";a="166620606"
 Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 11:09:59 +0100
-Date: Mon, 28 Dec 2026 11:09:59 +0100 (CET)
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:08:59 +0100
+Date: Mon, 28 Dec 2026 12:08:58 +0100 (CET)
 From: Julia Lawall <julia.lawall@inria.fr>
-To: Zhenzhong Duan <zhenzhong.duan@intel.com>
-cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
-    Joerg Roedel <joerg.roedel@amd.com>, Yi Liu <yi.l.liu@intel.com>, 
-    Kevin Tian <kevin.tian@intel.com>, Lu Baolu <baolu.lu@linux.intel.com>
-Subject: drivers/iommu/intel/iommu.c:3693:1-20: domain_set_dirty_tracking()
- asserts &domain->lock is held but lacks __must_hold(&domain->lock) or
- __must_hold_shared(&domain->lock) (fwd)
-Message-ID: <28691899-3848-3ff1-5ffa-37d4d49fac49@inria.fr>
+To: Dongdong Hao <doubled@leap-io-kernel.com>
+cc: "Martin K. Petersen (Oracle)" <mkp@kernel.org>, 
+    Damien Le Moal <dlemoal@kernel.org>, Hannes Reinecke <hare@kernel.org>, 
+    linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: drivers/scsi/leapraid/leapraid_func.c:976:1-19:
+ leapraid_hold_lock_get_sas_dev_from_tgt() asserts &adapter->dev_topo.sas_dev_lock
+ is held but lacks __must_hold(&adapter->dev_topo.sas_dev_lock); check
+ prototype (fwd)
+Message-ID: <ffed0ee8-d11c-c315-24d6-2d0087f12512@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -68,74 +69,230 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-Using __must_hold allows clang to check the call sites.
+Using __must_hold will cause clang to check the callers.
 
 julia
 
 ---------- Forwarded message ----------
-Date: Mon, 28 Dec 2026 10:38:33 +0100
+Date: Mon, 28 Dec 2026 12:00:19 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/iommu/intel/iommu.c:3693:1-20: domain_set_dirty_tracking()
-    asserts &domain->lock is held but lacks __must_hold(&domain->lock) or
-    __must_hold_shared(&domain->lock)
+Subject: drivers/scsi/leapraid/leapraid_func.c:976:1-19:
+    leapraid_hold_lock_get_sas_dev_from_tgt() asserts
+    &adapter->dev_topo.sas_dev_lock is held but lacks
+    __must_hold(&adapter->dev_topo.sas_dev_lock); check prototype
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Zhenzhong Duan <zhenzhong.duan@intel.com>
-CC: Joerg Roedel <joerg.roedel@amd.com>
-CC: Yi Liu <yi.l.liu@intel.com>
-CC: Kevin Tian <kevin.tian@intel.com>
-CC: Lu Baolu <baolu.lu@linux.intel.com>
-
-Hi Zhenzhong,
-
-FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
+TO: Dongdong Hao <doubled@leap-io-kernel.com>
+CC: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
+CC: Damien Le Moal <dlemoal@kernel.org>
+CC: Hannes Reinecke <hare@kernel.org>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: 922e2598a40f1851620144b3997aeefe066bd4de iommu/vt-d: Rename device_set_dirty_tracking() and pass dmar_domain pointer
-date:   9 months ago
+commit: 5597088c9e79c94905367c580bb3ff21136b084a scsi: leapraid: Add new SCSI driver
+date:   5 months ago
 :::::: branch date: 4 days ago
-:::::: commit date: 9 months ago
-config: i386-randconfig-2104-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228103747.VToMWwIl-lkp@intel.com/config)
+:::::: commit date: 5 months ago
+config: i386-randconfig-2104-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228115505.Ap0ylG3X-lkp@intel.com/config)
 compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 922e2598a40f ("iommu/vt-d: Rename device_set_dirty_tracking() and pass dmar_domain pointer")
+| Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261228103747.VToMWwIl-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261228115505.Ap0ylG3X-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
-   drivers/iommu/intel/iommu.c:3160:1-19: domain_support_force_snooping() asserts &domain->lock is held but lacks __must_hold(&domain->lock)
->> drivers/iommu/intel/iommu.c:3693:1-20: domain_set_dirty_tracking() asserts &domain->lock is held but lacks __must_hold(&domain->lock) or __must_hold_shared(&domain->lock)
-   drivers/iommu/intel/iommu.c:1105:1-19: copied_context_tear_down() asserts &iommu->lock is held but lacks __must_hold(&iommu->lock)
+>> drivers/scsi/leapraid/leapraid_func.c:976:1-19: leapraid_hold_lock_get_sas_dev_from_tgt() asserts &adapter->dev_topo.sas_dev_lock is held but lacks __must_hold(&adapter->dev_topo.sas_dev_lock); check prototype
+>> drivers/scsi/leapraid/leapraid_func.c:1059:1-19: leapraid_hold_lock_get_sas_dev_by_addr_and_rphy() asserts &adapter->dev_topo.sas_dev_lock is held but lacks __must_hold(&adapter->dev_topo.sas_dev_lock); check prototype
+>> drivers/scsi/leapraid/leapraid_func.c:1089:1-19: leapraid_hold_lock_get_sas_dev_by_addr() asserts &adapter->dev_topo.sas_dev_lock is held but lacks __must_hold(&adapter->dev_topo.sas_dev_lock); check prototype
+>> drivers/scsi/leapraid/leapraid_func.c:1132:1-19: leapraid_hold_lock_get_sas_dev_by_hdl() asserts &adapter->dev_topo.sas_dev_lock is held but lacks __must_hold(&adapter->dev_topo.sas_dev_lock); check prototype
 
-vim +3693 drivers/iommu/intel/iommu.c
+vim +976 drivers/scsi/leapraid/leapraid_func.c
 
-55243393b06ced Yi Liu         2023-08-18  3686
-922e2598a40f18 Zhenzhong Duan 2026-04-02  3687  /* Set dirty tracking for the devices that the domain has been attached. */
-922e2598a40f18 Zhenzhong Duan 2026-04-02  3688  static int domain_set_dirty_tracking(struct dmar_domain *domain, bool enable)
-0c7f2497b39da4 Yi Liu         2024-02-19  3689  {
-0c7f2497b39da4 Yi Liu         2024-02-19  3690  	struct device_domain_info *info;
-0c7f2497b39da4 Yi Liu         2024-02-19  3691  	int ret = 0;
-0c7f2497b39da4 Yi Liu         2024-02-19  3692
-922e2598a40f18 Zhenzhong Duan 2026-04-02 @3693  	lockdep_assert_held(&domain->lock);
-922e2598a40f18 Zhenzhong Duan 2026-04-02  3694
-922e2598a40f18 Zhenzhong Duan 2026-04-02  3695  	list_for_each_entry(info, &domain->devices, link) {
-0c7f2497b39da4 Yi Liu         2024-02-19  3696  		ret = intel_pasid_setup_dirty_tracking(info->iommu, info->dev,
-0c7f2497b39da4 Yi Liu         2024-02-19  3697  						       IOMMU_NO_PASID, enable);
-0c7f2497b39da4 Yi Liu         2024-02-19  3698  		if (ret)
-0c7f2497b39da4 Yi Liu         2024-02-19  3699  			break;
-0c7f2497b39da4 Yi Liu         2024-02-19  3700  	}
-0c7f2497b39da4 Yi Liu         2024-02-19  3701
-0c7f2497b39da4 Yi Liu         2024-02-19  3702  	return ret;
-0c7f2497b39da4 Yi Liu         2024-02-19  3703  }
-0c7f2497b39da4 Yi Liu         2024-02-19  3704
+5597088c9e79c94 Dongdong Hao 2026-08-04   971
+5597088c9e79c94 Dongdong Hao 2026-08-04   972  struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_from_tgt(
+5597088c9e79c94 Dongdong Hao 2026-08-04   973  		struct leapraid_adapter *adapter,
+5597088c9e79c94 Dongdong Hao 2026-08-04   974  		struct leapraid_starget_priv *tgt_priv)
+5597088c9e79c94 Dongdong Hao 2026-08-04   975  {
+5597088c9e79c94 Dongdong Hao 2026-08-04  @976  	assert_spin_locked(&adapter->dev_topo.sas_dev_lock);
+5597088c9e79c94 Dongdong Hao 2026-08-04   977  	if (tgt_priv->sas_dev)
+5597088c9e79c94 Dongdong Hao 2026-08-04   978  		leapraid_sdev_get(tgt_priv->sas_dev);
+5597088c9e79c94 Dongdong Hao 2026-08-04   979
+5597088c9e79c94 Dongdong Hao 2026-08-04   980  	return tgt_priv->sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04   981  }
+5597088c9e79c94 Dongdong Hao 2026-08-04   982
+5597088c9e79c94 Dongdong Hao 2026-08-04   983  struct leapraid_sas_dev *leapraid_get_sas_dev_from_tgt(
+5597088c9e79c94 Dongdong Hao 2026-08-04   984  		struct leapraid_adapter *adapter,
+5597088c9e79c94 Dongdong Hao 2026-08-04   985  		struct leapraid_starget_priv *tgt_priv)
+5597088c9e79c94 Dongdong Hao 2026-08-04   986  {
+5597088c9e79c94 Dongdong Hao 2026-08-04   987  	struct leapraid_sas_dev *sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04   988  	unsigned long flags;
+5597088c9e79c94 Dongdong Hao 2026-08-04   989
+5597088c9e79c94 Dongdong Hao 2026-08-04   990  	spin_lock_irqsave(&adapter->dev_topo.sas_dev_lock, flags);
+5597088c9e79c94 Dongdong Hao 2026-08-04   991  	sas_dev = leapraid_hold_lock_get_sas_dev_from_tgt(adapter, tgt_priv);
+5597088c9e79c94 Dongdong Hao 2026-08-04   992  	spin_unlock_irqrestore(&adapter->dev_topo.sas_dev_lock, flags);
+5597088c9e79c94 Dongdong Hao 2026-08-04   993  	return sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04   994  }
+5597088c9e79c94 Dongdong Hao 2026-08-04   995
+5597088c9e79c94 Dongdong Hao 2026-08-04   996  static struct leapraid_card_port *leapraid_get_port_by_id(
+5597088c9e79c94 Dongdong Hao 2026-08-04   997  		struct leapraid_adapter *adapter,
+5597088c9e79c94 Dongdong Hao 2026-08-04   998  		u8 port_id, bool skip_dirty)
+5597088c9e79c94 Dongdong Hao 2026-08-04   999  {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1000  	struct leapraid_card_port *port;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1001  	struct leapraid_card_port *dirty_port = NULL;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1002
+5597088c9e79c94 Dongdong Hao 2026-08-04  1003  	if (!adapter->adapter_attr.enable_mp)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1004  		port_id = LEAPRAID_DISABLE_MP_PORT_ID;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1005
+5597088c9e79c94 Dongdong Hao 2026-08-04  1006  	list_for_each_entry(port, &adapter->dev_topo.card_port_list, list) {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1007  		if (port->port_id != port_id)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1008  			continue;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1009
+5597088c9e79c94 Dongdong Hao 2026-08-04  1010  		if (!(port->flg & LEAPRAID_CARD_PORT_FLG_DIRTY))
+5597088c9e79c94 Dongdong Hao 2026-08-04  1011  			return port;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1012
+5597088c9e79c94 Dongdong Hao 2026-08-04  1013  		if (skip_dirty && !dirty_port)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1014  			dirty_port = port;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1015  	}
+5597088c9e79c94 Dongdong Hao 2026-08-04  1016
+5597088c9e79c94 Dongdong Hao 2026-08-04  1017  	if (dirty_port)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1018  		return dirty_port;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1019
+5597088c9e79c94 Dongdong Hao 2026-08-04  1020  	if (unlikely(!adapter->adapter_attr.enable_mp)) {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1021  		port = kzalloc_obj(*port, GFP_ATOMIC);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1022  		if (!port) {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1023  			dev_warn(&adapter->pdev->dev,
+5597088c9e79c94 Dongdong Hao 2026-08-04  1024  				 "%s: Failed to alloc port\n", __func__);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1025  			return NULL;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1026  		}
+5597088c9e79c94 Dongdong Hao 2026-08-04  1027
+5597088c9e79c94 Dongdong Hao 2026-08-04  1028  		port->port_id = LEAPRAID_DISABLE_MP_PORT_ID;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1029  		list_add_tail(&port->list, &adapter->dev_topo.card_port_list);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1030  		return port;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1031  	}
+5597088c9e79c94 Dongdong Hao 2026-08-04  1032
+5597088c9e79c94 Dongdong Hao 2026-08-04  1033  	return NULL;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1034  }
+5597088c9e79c94 Dongdong Hao 2026-08-04  1035
+5597088c9e79c94 Dongdong Hao 2026-08-04  1036  struct leapraid_vphy *leapraid_get_vphy_by_phy(struct leapraid_card_port *port,
+5597088c9e79c94 Dongdong Hao 2026-08-04  1037  					       u32 phy_seq_num)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1038  {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1039  	struct leapraid_vphy *vphy;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1040
+5597088c9e79c94 Dongdong Hao 2026-08-04  1041  	if (!port || !port->vphys_mask)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1042  		return NULL;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1043
+5597088c9e79c94 Dongdong Hao 2026-08-04  1044  	list_for_each_entry(vphy, &port->vphys_list, list) {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1045  		if (vphy->phy_mask & BIT(phy_seq_num))
+5597088c9e79c94 Dongdong Hao 2026-08-04  1046  			return vphy;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1047  	}
+5597088c9e79c94 Dongdong Hao 2026-08-04  1048
+5597088c9e79c94 Dongdong Hao 2026-08-04  1049  	return NULL;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1050  }
+5597088c9e79c94 Dongdong Hao 2026-08-04  1051
+5597088c9e79c94 Dongdong Hao 2026-08-04  1052  struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_by_addr_and_rphy(
+5597088c9e79c94 Dongdong Hao 2026-08-04  1053  		struct leapraid_adapter *adapter,
+5597088c9e79c94 Dongdong Hao 2026-08-04  1054  		u64 sas_address,
+5597088c9e79c94 Dongdong Hao 2026-08-04  1055  		struct sas_rphy *rphy)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1056  {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1057  	struct leapraid_sas_dev *sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1058
+5597088c9e79c94 Dongdong Hao 2026-08-04 @1059  	assert_spin_locked(&adapter->dev_topo.sas_dev_lock);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1060  	list_for_each_entry(sas_dev, &adapter->dev_topo.sas_dev_list, list)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1061  		if (sas_dev->sas_addr == sas_address &&
+5597088c9e79c94 Dongdong Hao 2026-08-04  1062  		    sas_dev->rphy == rphy) {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1063  			leapraid_sdev_get(sas_dev);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1064  			return sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1065  		}
+5597088c9e79c94 Dongdong Hao 2026-08-04  1066
+5597088c9e79c94 Dongdong Hao 2026-08-04  1067  	list_for_each_entry(sas_dev, &adapter->dev_topo.sas_dev_init_list,
+5597088c9e79c94 Dongdong Hao 2026-08-04  1068  			    list)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1069  		if (sas_dev->sas_addr == sas_address &&
+5597088c9e79c94 Dongdong Hao 2026-08-04  1070  		    sas_dev->rphy == rphy) {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1071  			leapraid_sdev_get(sas_dev);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1072  			return sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1073  		}
+5597088c9e79c94 Dongdong Hao 2026-08-04  1074
+5597088c9e79c94 Dongdong Hao 2026-08-04  1075  	return NULL;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1076  }
+5597088c9e79c94 Dongdong Hao 2026-08-04  1077
+5597088c9e79c94 Dongdong Hao 2026-08-04  1078  struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_by_addr(
+5597088c9e79c94 Dongdong Hao 2026-08-04  1079  		struct leapraid_adapter *adapter,
+5597088c9e79c94 Dongdong Hao 2026-08-04  1080  		u64 sas_address, struct leapraid_card_port *port)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1081  {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1082  	struct leapraid_sas_dev *sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1083
+5597088c9e79c94 Dongdong Hao 2026-08-04  1084  	if (!port) {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1085  		dev_warn(&adapter->pdev->dev, "%s: Invalid port\n", __func__);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1086  		return NULL;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1087  	}
+5597088c9e79c94 Dongdong Hao 2026-08-04  1088
+5597088c9e79c94 Dongdong Hao 2026-08-04 @1089  	assert_spin_locked(&adapter->dev_topo.sas_dev_lock);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1090  	list_for_each_entry(sas_dev, &adapter->dev_topo.sas_dev_list, list)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1091  		if (sas_dev->sas_addr == sas_address &&
+5597088c9e79c94 Dongdong Hao 2026-08-04  1092  		    sas_dev->card_port == port) {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1093  			leapraid_sdev_get(sas_dev);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1094  			return sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1095  		}
+5597088c9e79c94 Dongdong Hao 2026-08-04  1096
+5597088c9e79c94 Dongdong Hao 2026-08-04  1097  	list_for_each_entry(sas_dev, &adapter->dev_topo.sas_dev_init_list,
+5597088c9e79c94 Dongdong Hao 2026-08-04  1098  			    list)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1099  		if (sas_dev->sas_addr == sas_address &&
+5597088c9e79c94 Dongdong Hao 2026-08-04  1100  		    sas_dev->card_port == port) {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1101  			leapraid_sdev_get(sas_dev);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1102  			return sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1103  		}
+5597088c9e79c94 Dongdong Hao 2026-08-04  1104
+5597088c9e79c94 Dongdong Hao 2026-08-04  1105  	return NULL;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1106  }
+5597088c9e79c94 Dongdong Hao 2026-08-04  1107
+5597088c9e79c94 Dongdong Hao 2026-08-04  1108  struct leapraid_sas_dev *leapraid_get_sas_dev_by_addr(
+5597088c9e79c94 Dongdong Hao 2026-08-04  1109  		struct leapraid_adapter *adapter,
+5597088c9e79c94 Dongdong Hao 2026-08-04  1110  		u64 sas_address, struct leapraid_card_port *port)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1111  {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1112  	struct leapraid_sas_dev *sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1113  	unsigned long flags;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1114
+5597088c9e79c94 Dongdong Hao 2026-08-04  1115  	if (!port) {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1116  		dev_warn(&adapter->pdev->dev, "%s: Invalid port\n", __func__);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1117  		return NULL;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1118  	}
+5597088c9e79c94 Dongdong Hao 2026-08-04  1119
+5597088c9e79c94 Dongdong Hao 2026-08-04  1120  	spin_lock_irqsave(&adapter->dev_topo.sas_dev_lock, flags);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1121  	sas_dev = leapraid_hold_lock_get_sas_dev_by_addr(adapter, sas_address,
+5597088c9e79c94 Dongdong Hao 2026-08-04  1122  							 port);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1123  	spin_unlock_irqrestore(&adapter->dev_topo.sas_dev_lock, flags);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1124  	return sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1125  }
+5597088c9e79c94 Dongdong Hao 2026-08-04  1126
+5597088c9e79c94 Dongdong Hao 2026-08-04  1127  struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_by_hdl(
+5597088c9e79c94 Dongdong Hao 2026-08-04  1128  		struct leapraid_adapter *adapter, u16 hdl)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1129  {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1130  	struct leapraid_sas_dev *sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1131
+5597088c9e79c94 Dongdong Hao 2026-08-04 @1132  	assert_spin_locked(&adapter->dev_topo.sas_dev_lock);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1133  	list_for_each_entry(sas_dev, &adapter->dev_topo.sas_dev_list, list)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1134  		if (sas_dev->hdl == hdl) {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1135  			leapraid_sdev_get(sas_dev);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1136  			return sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1137  		}
+5597088c9e79c94 Dongdong Hao 2026-08-04  1138
+5597088c9e79c94 Dongdong Hao 2026-08-04  1139  	list_for_each_entry(sas_dev, &adapter->dev_topo.sas_dev_init_list,
+5597088c9e79c94 Dongdong Hao 2026-08-04  1140  			    list)
+5597088c9e79c94 Dongdong Hao 2026-08-04  1141  		if (sas_dev->hdl == hdl) {
+5597088c9e79c94 Dongdong Hao 2026-08-04  1142  			leapraid_sdev_get(sas_dev);
+5597088c9e79c94 Dongdong Hao 2026-08-04  1143  			return sas_dev;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1144  		}
+5597088c9e79c94 Dongdong Hao 2026-08-04  1145
+5597088c9e79c94 Dongdong Hao 2026-08-04  1146  	return NULL;
+5597088c9e79c94 Dongdong Hao 2026-08-04  1147  }
+5597088c9e79c94 Dongdong Hao 2026-08-04  1148
 
 -- 
 0-DAY CI Kernel Test Service
