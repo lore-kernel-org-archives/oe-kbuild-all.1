@@ -1,64 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475940;
-	b=UxhAoQoxlJF2nVKhc4zWGwrlqdjwlPxrxtj/xtl3n6Ggl0/6hvvhsyFBpvHXKG7t6OJg
-	 zZpVWA+jwINg9v+TWzDYbaK4QYIZUVjBhUggZbk/4jy+BiRwylonW592IAYem1gu0eSQZ
-	 XMwUF7GZTacRGG1z8TiKeMAL6SdIMbpZVR8mjuhVHpyq4tFkq2Ys/gc7pft0E1OzWqPR1
-	 wLO2kX/5dqCI6LzFbJnC9wyOSqt6jwD622Q1mBRxYbabKIWglTUzB9oM8AFNznyITWdCH
-	 WyJYnyFx9c7Xg5OvZoZ1UzlOpldxb2INxXbS8cn6LR6dpPHsfmsUpUUNYLDM9YG4ZPg==
+	t=1798476514;
+	b=RacvXX6Jzkm2d21nA7xSUuxxlar5ZN5ovBPUgxEOsKOkakBVGPtr9du7XGzUXXpJXzSg
+	 6c6dyf31HBKAMmemX7kQFxqEQe8bWmmnLupEGTEjjuZ1X6hODrNmCeuQvHy+xGvm/JMMe
+	 5GxQpmo/hAUqkzZYQ5fwteVPYJ/+Epij7I8XlzdwnbrJrT8OdYe+09nbkQX5mQrMgz0HS
+	 z73zGu1S4TecgOzoA3kiXp3Zj7+v6vyX0ihllYYAp270EZR2fzIHxGXIQ5qphRIbtF/hF
+	 wKGR+1UZ2MEowv5AgaOeWmeqzOAvWt9N+ABVqR6G/HLMExSEyTDqphDuXv2iryn71mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798476514;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=skXIC1IGD0t391IJ5qnTyLmPZirYO7GGW7tZ2JkTwTQ=;
-	b=sAtI+y7lcswf6K3c/jCUR/oz20MLzgN7UWEbCb9X3IzAYaURndndeX6PHuCoHo1r/FDP
-	 jUQ3Lz9n6QP+5X1Q9WJu2swRIbTQYJ+HS0KYrTU6ei5fXOsO01dVX36tpRZO6qEk0AbsY
-	 KofVR54fTFuthXBq9Eg7g/dbjYErMpK9fuql5J/z35Q7GdmKkYBcR0Dqo0p2cTjRRN+ni
-	 UkWionRDuR0PLDXq9hcubWvpgeFVqQc2fr4m+PIEWyuyjzM2qyflu8tJ50haeE+CHfrzt
-	 9nNs3l3fEl77fta3kvx9KfOlVeT91k7IbV/R9jTrwSbxSEMijeokKPgUYYD7zUBkcaQ==
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=zWXc8vG2MUDU3Ozlo/mEWU0jkhGodfPV2wHmRRPb1d8=;
+	b=jV+zrziRTAfhpmil6PNMeKzPWXx4OAO5BICX8i1qIR4aZayThcu9LNmuDPewoNScjQUL
+	 jG1PJQdUNSFgLlYy/wnRG9EUiBsn/3BZY6jWyvuTM3nXMxn8PlTboVdan7cPyvSE/srgP
+	 2kBoSawL79BlY+ugzkRuG0wf4sfU9jZ5xDpWgocvJgg9G3WCYQN0PtjzAkgLBoND6jSJR
+	 /54b2nuqFa7mg2jk8dd9+kUc7HHnnVQYnO7VIocvRi7PhaeUC//TfQOOpAWAv+C8Bf1eh
+	 i5tsnRtr1RKG/lj21GI3mjoPyFYnc0m0pIZz2q+WWi0OYQRM5/R9zhX0Z63oCd2iD7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=SJOnHS3x;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Tz/eCqhQ";
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7FD7606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Mon, 28 Dec 2026 16:38:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7FD7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B499606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Mon, 28 Dec 2026 16:48:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B499606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=SJOnHS3x
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tz/eCqhQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=skXIC1IGD0t391IJ5qnTyLmPZirYO7GGW7tZ2JkTwTQ=;
-  b=SJOnHS3x30z9petVRN5bg13RPcU2BkvRSoyIh9r1cbQnhQ76FbaPSfqw
-   Mb73DcTCzoOPUih7W3C9AIyNczsRWQ8lq4uQNbHVI02t1SlZvIh60mIP2
-   YafCqB/Q55zKzocaxF3dYm8xAZ5b2j40Wh1EdPZbkqSwz+aMGhIiTOSu1
-   E=;
-X-CSE-ConnectionGUID: ar+Spq4gRyOAT+rB4nAVbg==
-X-CSE-MsgGUID: +mVytX28TRC2Nn1Nucx6/A==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,132,1794870000"; 
-   d="scan'208";a="166637996"
-Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 17:38:58 +0100
-Date: Mon, 28 Dec 2026 17:38:57 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Dongdong Hao <doubled@leap-io-kernel.com>
-cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
-    "Martin K. Petersen (Oracle)" <mkp@kernel.org>, 
-    Damien Le Moal <dlemoal@kernel.org>, Hannes Reinecke <hare@kernel.org>
-Subject: drivers/scsi/leapraid/leapraid_os.c:185:1-20: leapraid_issue_tm()
- asserts &adapter->driver_cmds.tm_cmd.mutex is held but lacks
- __must_hold(&adapter->driver_cmds.tm_cmd.mutex) or
- __must_hold_shared(&adapter->driver_cmds.tm_cmd.mutex); check prototype
- (fwd)
-Message-ID: <cfb0c1ee-bbb8-222b-d8b9-e691f8540e14@inria.fr>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798476513; x=1830012513;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=zWXc8vG2MUDU3Ozlo/mEWU0jkhGodfPV2wHmRRPb1d8=;
+  b=Tz/eCqhQNcRcDjbUenUrMfqA+tCon2NLeTGq4fWlBOAeDdhp7xVkL+eZ
+   LlzAInGC1mT6bk9L/WYD83Dvy03/spq30a5ZY6Sz42l1S1y+hUSriZ4IB
+   zhVvlEe2AK9e/5zgQMIb1JaaetWnngeGMNvPt7SxMZxOQGL+box7xNB74
+   v+lewajrokl16y2oAM0Bmu5eBe7V/a1Km5pb2BpoW70BV/OpWNbuQow01
+   CHDqiC0ufRCmwl+8ZRoRLXOnD9a80F8siFTXzd5j/E5zClNr1t9mVzVw8
+   dCgxXGy9lYMl6Sd7L666em6E6ThPeqUh6wTIXX+v++/bylZGtv39XIME/
+   g==;
+X-CSE-ConnectionGUID: Be8l+p5sT4uSpPh0T96VcQ==
+X-CSE-MsgGUID: Mk9olPfXTyWaZo1tppuN2Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7376513"
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="7376513"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 08:48:32 -0800
+X-CSE-ConnectionGUID: DP0weGVCSD26VR5mIUXTZQ==
+X-CSE-MsgGUID: +bLzgKNyTaev7i56g9726w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="20141972"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa006.jf.intel.com with ESMTP; 28 Dec 2026 08:48:26 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xiDtY-000000003mN-0r9C;
+	Mon, 28 Dec 2026 16:48:24 +0000
+Date: Mon, 28 Dec 2026 17:47:38 +0100
+From: kernel test robot <lkp@intel.com>
+To: Andreas Kemnade <andreas@kemnade.info>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Marek Vasut <marex@denx.de>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+	hns@goldelico.com
+Cc: oe-kbuild-all@lists.linux.dev, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Andreas Kemnade <andreas@kemnade.info>
+Subject: Re: [PATCH v2 07/11] drm/bridge: tc358762: read back ID register
+Message-ID: <20261228174405.tt6h1vXF-lkp@intel.com>
+References: <20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5@kemnade.info>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -68,169 +103,78 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5@kemnade.info>
 
-Using __must_hold allows clang to check callers.
+Hi Andreas,
 
-julia
+kernel test robot noticed the following build warnings:
 
----------- Forwarded message ----------
-Date: Mon, 28 Dec 2026 07:55:50 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/scsi/leapraid/leapraid_os.c:185:1-20: leapraid_issue_tm()
-    asserts &adapter->driver_cmds.tm_cmd.mutex is held but lacks
-    __must_hold(&adapter->driver_cmds.tm_cmd.mutex) or
-    __must_hold_shared(&adapter->driver_cmds.tm_cmd.mutex); check prototype
+[auto build test WARNING on 9ca8ec2d657977718af097b914509fa4fe7e482a]
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Dongdong Hao <doubled@leap-io-kernel.com>
-CC: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-CC: Damien Le Moal <dlemoal@kernel.org>
-CC: Hannes Reinecke <hare@kernel.org>
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: 5597088c9e79c94905367c580bb3ff21136b084a scsi: leapraid: Add new SCSI driver
-date:   5 months ago
-:::::: branch date: 4 days ago
-:::::: commit date: 5 months ago
-config: arm-randconfig-r2111-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228075211.y6nyHgxo-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 14.4.0
+url:    https://github.com/intel-lab-lkp/linux/commits/Andreas-Kemnade/dt-bindings-display-panel-Add-panel-for-Epson-Moverio-BT-200/20261228-120954
+base:   9ca8ec2d657977718af097b914509fa4fe7e482a
+patch link:    https://lore.kernel.org/r/20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5%40kemnade.info
+patch subject: [PATCH v2 07/11] drm/bridge: tc358762: read back ID register
+config: sparc64-randconfig-2001-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228174405.tt6h1vXF-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228174405.tt6h1vXF-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261228075211.y6nyHgxo-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261228174405.tt6h1vXF-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/scsi/leapraid/leapraid_os.c:185:1-20: leapraid_issue_tm() asserts &adapter->driver_cmds.tm_cmd.mutex is held but lacks __must_hold(&adapter->driver_cmds.tm_cmd.mutex) or __must_hold_shared(&adapter->driver_cmds.tm_cmd.mutex); check prototype
+All warnings (new ones prefixed by >>):
 
-vim +185 drivers/scsi/leapraid/leapraid_os.c
+   In file included from include/linux/device.h:15,
+                    from include/linux/blk_types.h:11,
+                    from include/linux/writeback.h:13,
+                    from include/linux/memcontrol.h:23,
+                    from include/linux/swap.h:9,
+                    from include/linux/suspend.h:5,
+                    from include/linux/regulator/consumer.h:35,
+                    from drivers/gpu/drm/bridge/tc358762.c:20:
+   drivers/gpu/drm/bridge/tc358762.c: In function 'tc358762_read':
+>> drivers/gpu/drm/bridge/tc358762.c:140:21: warning: format '%d' expects argument of type 'int', but argument 3 has type 'ssize_t' {aka 'long int'} [-Wformat=]
+      dev_err(ctx->dev, "gen read failed: %d\n", ret);
+                        ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/dev_printk.h:110:16: note: in definition of macro 'dev_printk_index_wrap'
+      _p_func(dev, fmt, ##__VA_ARGS__);   \
+                   ^~~
+   include/linux/dev_printk.h:154:49: note: in expansion of macro 'dev_fmt'
+     dev_printk_index_wrap(_dev_err, KERN_ERR, dev, dev_fmt(fmt), ##__VA_ARGS__)
+                                                    ^~~~~~~
+   drivers/gpu/drm/bridge/tc358762.c:140:3: note: in expansion of macro 'dev_err'
+      dev_err(ctx->dev, "gen read failed: %d\n", ret);
+      ^~~~~~~
 
-5597088c9e79c94 Dongdong Hao 2026-08-04  171
-5597088c9e79c94 Dongdong Hao 2026-08-04  172  int leapraid_issue_tm(struct leapraid_adapter *adapter, u16 hdl, uint channel,
-5597088c9e79c94 Dongdong Hao 2026-08-04  173  		      uint id, uint lun, u8 type,
-5597088c9e79c94 Dongdong Hao 2026-08-04  174  		      u16 target_taskid, u8 tr_method)
-5597088c9e79c94 Dongdong Hao 2026-08-04  175  {
-5597088c9e79c94 Dongdong Hao 2026-08-04  176  	struct leapraid_scsi_tm_req *scsi_tm_req;
-5597088c9e79c94 Dongdong Hao 2026-08-04  177  	struct leapraid_scsiio_req *scsiio_req;
-5597088c9e79c94 Dongdong Hao 2026-08-04  178  	struct leapraid_io_req_tracker *io_req_tracker = NULL;
-5597088c9e79c94 Dongdong Hao 2026-08-04  179  	u16 msix_task;
-5597088c9e79c94 Dongdong Hao 2026-08-04  180  	u16 taskid;
-5597088c9e79c94 Dongdong Hao 2026-08-04  181  	bool issue_reset = false;
-5597088c9e79c94 Dongdong Hao 2026-08-04  182  	u32 db;
-5597088c9e79c94 Dongdong Hao 2026-08-04  183  	int rc;
-5597088c9e79c94 Dongdong Hao 2026-08-04  184
-5597088c9e79c94 Dongdong Hao 2026-08-04 @185  	lockdep_assert_held(&adapter->driver_cmds.tm_cmd.mutex);
-5597088c9e79c94 Dongdong Hao 2026-08-04  186
-5597088c9e79c94 Dongdong Hao 2026-08-04  187  	if (adapter->access_ctrl.shost_recovering ||
-5597088c9e79c94 Dongdong Hao 2026-08-04  188  	    adapter->access_ctrl.host_removing ||
-5597088c9e79c94 Dongdong Hao 2026-08-04  189  	    adapter->access_ctrl.pcie_recovering) {
-5597088c9e79c94 Dongdong Hao 2026-08-04  190  		dev_info(&adapter->pdev->dev,
-5597088c9e79c94 Dongdong Hao 2026-08-04  191  			 "%s %s: Host is recovering, skip tm command!\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  192  			 __func__, adapter->adapter_attr.name);
-5597088c9e79c94 Dongdong Hao 2026-08-04  193  		return FAILED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  194  	}
-5597088c9e79c94 Dongdong Hao 2026-08-04  195
-5597088c9e79c94 Dongdong Hao 2026-08-04  196  	db = leapraid_readl(&adapter->iomem_base->db);
-5597088c9e79c94 Dongdong Hao 2026-08-04  197  	if (db & LEAPRAID_DB_USED) {
-5597088c9e79c94 Dongdong Hao 2026-08-04  198  		dev_info(&adapter->pdev->dev,
-5597088c9e79c94 Dongdong Hao 2026-08-04  199  			 "%s Unexpected db status, issuing hard reset!\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  200  			 adapter->adapter_attr.name);
-5597088c9e79c94 Dongdong Hao 2026-08-04  201  		dev_info(&adapter->pdev->dev, "%s:%d: call hard_reset\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  202  			 __func__, __LINE__);
-5597088c9e79c94 Dongdong Hao 2026-08-04  203  		rc = leapraid_hard_reset_handler(adapter, FULL_RESET);
-5597088c9e79c94 Dongdong Hao 2026-08-04  204  		return !rc ? SUCCESS : FAILED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  205  	}
-5597088c9e79c94 Dongdong Hao 2026-08-04  206
-5597088c9e79c94 Dongdong Hao 2026-08-04  207  	if ((db & LEAPRAID_DB_MASK) == LEAPRAID_DB_FAULT) {
-5597088c9e79c94 Dongdong Hao 2026-08-04  208  		dev_info(&adapter->pdev->dev, "%s:%d: call hard_reset\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  209  			 __func__, __LINE__);
-5597088c9e79c94 Dongdong Hao 2026-08-04  210  		rc = leapraid_hard_reset_handler(adapter, FULL_RESET);
-5597088c9e79c94 Dongdong Hao 2026-08-04  211  		return !rc ? SUCCESS : FAILED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  212  	}
-5597088c9e79c94 Dongdong Hao 2026-08-04  213
-5597088c9e79c94 Dongdong Hao 2026-08-04  214  	if (type == LEAPRAID_TM_TASKTYPE_ABORT_TASK)
-5597088c9e79c94 Dongdong Hao 2026-08-04  215  		io_req_tracker =
-5597088c9e79c94 Dongdong Hao 2026-08-04  216  			leapraid_get_io_tracker_from_taskid(adapter,
-5597088c9e79c94 Dongdong Hao 2026-08-04  217  							    target_taskid);
-5597088c9e79c94 Dongdong Hao 2026-08-04  218
-5597088c9e79c94 Dongdong Hao 2026-08-04  219  	adapter->driver_cmds.tm_cmd.status = LEAPRAID_CMD_PENDING;
-5597088c9e79c94 Dongdong Hao 2026-08-04  220  	scsi_tm_req =
-5597088c9e79c94 Dongdong Hao 2026-08-04  221  		leapraid_get_task_desc(adapter,
-5597088c9e79c94 Dongdong Hao 2026-08-04  222  				       adapter->driver_cmds.tm_cmd.hp_taskid);
-5597088c9e79c94 Dongdong Hao 2026-08-04  223  	leapraid_build_tm_req(scsi_tm_req, hdl, lun, type, tr_method,
-5597088c9e79c94 Dongdong Hao 2026-08-04  224  			      target_taskid);
-5597088c9e79c94 Dongdong Hao 2026-08-04  225  	memset(&adapter->driver_cmds.tm_cmd.reply, 0,
-5597088c9e79c94 Dongdong Hao 2026-08-04  226  	       sizeof(struct leapraid_scsi_tm_rep));
-5597088c9e79c94 Dongdong Hao 2026-08-04  227  	leapraid_set_tm_flg(adapter, hdl);
-5597088c9e79c94 Dongdong Hao 2026-08-04  228  	init_completion(&adapter->driver_cmds.tm_cmd.done);
-5597088c9e79c94 Dongdong Hao 2026-08-04  229  	if (type == LEAPRAID_TM_TASKTYPE_ABORT_TASK &&
-5597088c9e79c94 Dongdong Hao 2026-08-04  230  	    io_req_tracker &&
-5597088c9e79c94 Dongdong Hao 2026-08-04  231  	    io_req_tracker->msix_io < adapter->adapter_attr.rq_cnt)
-5597088c9e79c94 Dongdong Hao 2026-08-04  232  		msix_task = io_req_tracker->msix_io;
-5597088c9e79c94 Dongdong Hao 2026-08-04  233  	else
-5597088c9e79c94 Dongdong Hao 2026-08-04  234  		msix_task = 0;
-5597088c9e79c94 Dongdong Hao 2026-08-04  235  	taskid = adapter->driver_cmds.tm_cmd.hp_taskid;
-5597088c9e79c94 Dongdong Hao 2026-08-04  236  	leapraid_fire_hpr_task(adapter, taskid, msix_task);
-5597088c9e79c94 Dongdong Hao 2026-08-04  237  	wait_for_completion_timeout(&adapter->driver_cmds.tm_cmd.done,
-5597088c9e79c94 Dongdong Hao 2026-08-04  238  				    LEAPRAID_TM_CMD_TIMEOUT * HZ);
-5597088c9e79c94 Dongdong Hao 2026-08-04  239  	if (!(adapter->driver_cmds.tm_cmd.status & LEAPRAID_CMD_DONE)) {
-5597088c9e79c94 Dongdong Hao 2026-08-04  240  		dev_err(&adapter->pdev->dev,
-5597088c9e79c94 Dongdong Hao 2026-08-04  241  			"%s: TM cmd timeout, status=0x%x\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  242  			__func__, adapter->driver_cmds.tm_cmd.status);
-5597088c9e79c94 Dongdong Hao 2026-08-04  243  		leapraid_log_req_context(adapter, taskid, scsi_tm_req);
-5597088c9e79c94 Dongdong Hao 2026-08-04  244  		issue_reset =
-5597088c9e79c94 Dongdong Hao 2026-08-04  245  			leapraid_check_reset(
-5597088c9e79c94 Dongdong Hao 2026-08-04  246  				adapter->driver_cmds.tm_cmd.status);
-5597088c9e79c94 Dongdong Hao 2026-08-04  247  		if (issue_reset) {
-5597088c9e79c94 Dongdong Hao 2026-08-04  248  			dev_info(&adapter->pdev->dev,
-5597088c9e79c94 Dongdong Hao 2026-08-04  249  				 "%s:%d: call hard_reset\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  250  				 __func__, __LINE__);
-5597088c9e79c94 Dongdong Hao 2026-08-04  251  			rc = leapraid_hard_reset_handler(adapter, FULL_RESET);
-5597088c9e79c94 Dongdong Hao 2026-08-04  252  			rc = !rc ? SUCCESS : FAILED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  253  			goto out_cleanup;
-5597088c9e79c94 Dongdong Hao 2026-08-04  254  		}
-5597088c9e79c94 Dongdong Hao 2026-08-04  255  	}
-5597088c9e79c94 Dongdong Hao 2026-08-04  256
-5597088c9e79c94 Dongdong Hao 2026-08-04  257  	leapraid_sync_irqs(adapter, false);
-5597088c9e79c94 Dongdong Hao 2026-08-04  258
-5597088c9e79c94 Dongdong Hao 2026-08-04  259  	switch (type) {
-5597088c9e79c94 Dongdong Hao 2026-08-04  260  	case LEAPRAID_TM_TASKTYPE_TARGET_RESET:
-5597088c9e79c94 Dongdong Hao 2026-08-04  261  	case LEAPRAID_TM_TASKTYPE_ABRT_TASK_SET:
-5597088c9e79c94 Dongdong Hao 2026-08-04  262  	case LEAPRAID_TM_TASKTYPE_LOGICAL_UNIT_RESET:
-5597088c9e79c94 Dongdong Hao 2026-08-04  263  		rc = leapraid_tm_post_processing(adapter, hdl, channel, id,
-5597088c9e79c94 Dongdong Hao 2026-08-04  264  						 lun, type, target_taskid);
-5597088c9e79c94 Dongdong Hao 2026-08-04  265  		break;
-5597088c9e79c94 Dongdong Hao 2026-08-04  266  	case LEAPRAID_TM_TASKTYPE_ABORT_TASK:
-5597088c9e79c94 Dongdong Hao 2026-08-04  267  		rc = SUCCESS;
-5597088c9e79c94 Dongdong Hao 2026-08-04  268  		scsiio_req = leapraid_get_task_desc(adapter, target_taskid);
-5597088c9e79c94 Dongdong Hao 2026-08-04  269  		if (le16_to_cpu(scsiio_req->dev_hdl) != hdl)
-5597088c9e79c94 Dongdong Hao 2026-08-04  270  			break;
-5597088c9e79c94 Dongdong Hao 2026-08-04  271  		dev_err(&adapter->pdev->dev, "%s: Abort failed, hdl=0x%04x\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  272  			adapter->adapter_attr.name, hdl);
-5597088c9e79c94 Dongdong Hao 2026-08-04  273  		rc = FAILED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  274  		break;
-5597088c9e79c94 Dongdong Hao 2026-08-04  275  	case LEAPRAID_TM_TASKTYPE_QUERY_TASK:
-5597088c9e79c94 Dongdong Hao 2026-08-04  276  		rc = SUCCESS;
-5597088c9e79c94 Dongdong Hao 2026-08-04  277  		break;
-5597088c9e79c94 Dongdong Hao 2026-08-04  278  	default:
-5597088c9e79c94 Dongdong Hao 2026-08-04  279  		rc = FAILED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  280  		break;
-5597088c9e79c94 Dongdong Hao 2026-08-04  281  	}
-5597088c9e79c94 Dongdong Hao 2026-08-04  282
-5597088c9e79c94 Dongdong Hao 2026-08-04  283  out_cleanup:
-5597088c9e79c94 Dongdong Hao 2026-08-04  284  	leapraid_clear_tm_flg(adapter, hdl);
-5597088c9e79c94 Dongdong Hao 2026-08-04  285  	adapter->driver_cmds.tm_cmd.status = LEAPRAID_CMD_NOT_USED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  286  	return rc;
-5597088c9e79c94 Dongdong Hao 2026-08-04  287  }
-5597088c9e79c94 Dongdong Hao 2026-08-04  288
+
+vim +140 drivers/gpu/drm/bridge/tc358762.c
+
+   128	
+   129	static int tc358762_read(struct tc358762 *ctx, u16 addr, u32 *val)
+   130	{
+   131		struct mipi_dsi_device *dsi = to_mipi_dsi_device(ctx->dev);
+   132		ssize_t ret;
+   133		u8 addr_buf[2];
+   134		u8 buf[4];
+   135	
+   136		put_unaligned_le16(addr, addr_buf);
+   137	
+   138		ret = mipi_dsi_generic_read(dsi, addr_buf, 2, buf, sizeof(buf));
+   139		if (ret < 0) {
+ > 140			dev_err(ctx->dev, "gen read failed: %d\n", ret);
+   141			return ret;
+   142		}
+   143		dev_dbg(ctx->dev, "read return %02x %02x %02x %02x\n",
+   144			buf[0], buf[1], buf[2], buf[3]);
+   145	
+   146		*val = get_unaligned_le32(buf);
+   147		return ret;
+   148	}
+   149	
 
 -- 
 0-DAY CI Kernel Test Service
