@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546819;
-	b=199FR/NNuQvtikXsktHkocyUl0TmJSc1HWS8n3eTBT7hsdN74I0Jh4Y8tVZboJj+3zp3
-	 mGFl9EueSqU6diUR8UNOMXgeq8SxRw3Sim58NYXcBufk1HcCZhbvkXhh2OEtiYkN7hrMp
-	 tliPSocDHnWCPczczRvcjTWHdxizYcwYFdGnOtXevtSOMbBByeZ/XPUTKJ1gtmclnM7i1
-	 fD4DZ1URV3a0E/edD3rt/2k+Vqlq2WapnT3nHQ9RbApTjgvPAxOQMWkk1D9KUMLK9rvH7
-	 t/8Q5VOjg4uzQoRbJDyAezEVofPiAaizaa9677z27qs2BV1JPhLGAZLD0TWXoql8qHg==
+	t=1798547415;
+	b=2UCykZOVroWT3TW89ifN9T0kXNiYwgv/P/IPhlAWKbx9R84WT0NoHM/rKi+TWyfbdPub
+	 vtHwCZs/JbaWl+0rbh8S0CF76LBTREB+cGNQLbEy8boKVjU2z4PSrX7NA4CIC6ptHsSnE
+	 9kRUIJufcgLfhZjw6QYE7YzSTtbNNntFz7zofqoU7e1otD/9y5sKInVB2CnLe2cVcB1xc
+	 tMz2PVikpDlfkJrsnZsUpV58bBCbbNEd8mBc/aiXSfigeDXTF+IWnciXthXF1kKsG+Xy2
+	 PS42MOLo88wIWo7ts/xV3ZA6sUnD75oXyisL0a7vKfryvtqKTR4Lvl/koNxrqA32+8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547415;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
 	 MIME-Version:Content-Type;
-	bh=hQEWRKlDWe3mlWfOHNC8OmyTv8fV7MOU3qcAAxfCZjU=;
-	b=tHxKjqmLvmuE5qyuYFBHfdAvC+UATJ56jyI7T5nsm9zJYRvOtuCFPnZbId4UPrffV1uO
-	 s7oRRUO6wbNXb/dMgaXSbVl6eP8J9POLzAwopsZmX/e+4Nu8b0rMokpXCxwPPEFzOhcSS
-	 yS/pxAyqAO0Tw6R/RSYkXxD9MNBjMgTRxuM5AH6WFhku46u0Qc9iWH3WaAsOyOEigTaOL
-	 m3dUDnmGzw0wfx1uYLD0Y6qpGCyB5XXo9FBkAXVzXKeD5tZfszamNGWQUxBBC1+RvQfDY
-	 Gf7y90oaNFjASOGa2jUseUvPNoJVX7JissMtAezkDHICFZA5pZ5QWSZ8iXZCf0aO+yA==
+	bh=dXBWJLGyBe/mkepBh172QfNtxRWV7eQRZmbaH5HO+VQ=;
+	b=Zto1iBM8eKliWkkPgMfFaIvzpb+Y66qaUg5iIKGS2/3+jBufLUIOCw5tfmTjJYtZSHRy
+	 YLE+o6b4h/SAO46VpKMh0OdIxaHM21dJ7LwwbC4ErqgLEKLbHeXXPy7mi5HAT9rTlgPZG
+	 /KbSnHFKmSj4ucwYHl13JcHE7IPYGgiigSjwQxQHR9n8ewIAXhchw9NC69dG+D3AUhWa/
+	 P+OeWblx20axAiA1f/hNijJ/6M4svKKMiOkFkvhXtiRh6fxtnuFnZb7DPCQO0CeIHuOnA
+	 TStmJSYfoolRzZ3oNSf9MUT1s/T91MVdBzZ1efeop8PDLK6HhBFgy0WnUt8VWYyRmGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=RYkqgqsE;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Ut58NKZQ;
 	arc=none smtp.remote-ip=192.134.164.83
 Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B62E606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 12:20:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B62E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF1F4606A687
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 12:30:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF1F4606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=RYkqgqsE
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Ut58NKZQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=hQEWRKlDWe3mlWfOHNC8OmyTv8fV7MOU3qcAAxfCZjU=;
-  b=RYkqgqsEiOZisCLB73co4hOpAuAdxxKgOLB7PyN/KyoZIJ/X/i6gepGN
-   CovZBH3w1u2G6M3swhelUPPbOM6xkqBirg4rF8WDHXOO8Tb249asGImdP
-   Ph67Nql5XQTds1zd6fJkJ7N/NPPjDBTGNBYDcip+vttjPj2PjS9VeX1TZ
-   8=;
-X-CSE-ConnectionGUID: nNqID5GPQJOTNozLHF2DOA==
-X-CSE-MsgGUID: v7Ewq522QiOf1Go7iklIMA==
+  bh=dXBWJLGyBe/mkepBh172QfNtxRWV7eQRZmbaH5HO+VQ=;
+  b=Ut58NKZQr2Ka4VOX+txSFfXI94716whgxnwVwJZ1xOht2aLMHc2qOwWY
+   qUgAa8FnC/w8dNHxDl2g4m1UqNW8kfrS8Bag3JGpGVbLwndsljo1Kx/y+
+   V7YHddEt+4Cdw30TSlkGDZKy+GAT1OOx3srywRkCp++nYCIu0or12TZkz
+   k=;
+X-CSE-ConnectionGUID: stUQi9l2TAqLnqTtLeljdA==
+X-CSE-MsgGUID: D9BIJWnQRaaTBdrPle3uZw==
 Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
-   d="scan'208";a="312174859"
+   d="scan'208";a="312175649"
 Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 13:20:16 +0100
-Date: Tue, 29 Dec 2026 13:20:16 +0100 (CET)
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 13:30:13 +0100
+Date: Tue, 29 Dec 2026 13:30:12 +0100 (CET)
 From: Julia Lawall <julia.lawall@inria.fr>
-To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+To: =?ISO-8859-15?Q?Piotr_Pi=F3rkowski?= <piotr.piorkowski@intel.com>
 cc: linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
-Subject: drivers/net/wireless/intel/iwlwifi/pcie/rx.c:172:1-20:
- iwl_pcie_rxq_inc_wr_ptr() asserts &rxq->lock is held but lacks
- __must_hold(&rxq->lock) or __must_hold_shared(&rxq->lock) (fwd)
-Message-ID: <514620a7-471f-330-1e90-83f0662ee51d@inria.fr>
+Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1136:1-20:
+ xe_gt_sriov_pf_config_bulk_set_ctxs_locked() asserts xe_gt_sriov_pf_master_mutex(gt)
+ is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+ __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)... (fwd)
+Message-ID: <407d97f6-8ee8-3dae-9084-cd93b4eb2337@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -64,103 +65,119 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: multipart/mixed; boundary="8323329-1381045184-1798547412=:4079"
 
-Using __must_hold allows clang to check the callers.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+--8323329-1381045184-1798547412=:4079
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8BIT
+
+Using __must_hold allows clang to check callers.
 
 julia
 
 ---------- Forwarded message ----------
-Date: Tue, 29 Dec 2026 13:09:31 +0100
+Date: Tue, 29 Dec 2026 13:20:03 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/net/wireless/intel/iwlwifi/pcie/rx.c:172:1-20:
-    iwl_pcie_rxq_inc_wr_ptr() asserts &rxq->lock is held but lacks
-    __must_hold(&rxq->lock) or __must_hold_shared(&rxq->lock)
+Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1136:1-20:
+    xe_gt_sriov_pf_config_bulk_set_ctxs_locked() asserts
+    xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+    __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+    __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)...
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-
-Hi Miri,
-
-First bad commit (maybe != root cause):
+CC: "Piotr Piórkowski" <piotr.piorkowski@intel.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-commit: fb15d5e1141511f93fc730fd8c721c501c2b420c wifi: iwlwifi: Revert "wifi: iwlwifi: pcie: move generation specific files to a folder"
-date:   3 months ago
+commit: 9147b754f0a64bfbb468bb0f840ab11e71c42947 drm/xe/pf: Add _locked variant of the contexts bulk config function
+date:   5 months ago
 :::::: branch date: 18 hours ago
-:::::: commit date: 3 months ago
-config: x86_64-randconfig-2102-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229130716.pzuD5ntI-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+:::::: commit date: 5 months ago
+config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261229/20261229131545.LU2TlcuN-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: fb15d5e11415 ("wifi: iwlwifi: Revert "wifi: iwlwifi: pcie: move generation specific files to a folder"")
+| Fixes: 9147b754f0a6 ("drm/xe/pf: Add _locked variant of the contexts bulk config function")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229130716.pzuD5ntI-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261229131545.LU2TlcuN-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> drivers/net/wireless/intel/iwlwifi/pcie/rx.c:172:1-20: iwl_pcie_rxq_inc_wr_ptr() asserts &rxq->lock is held but lacks __must_hold(&rxq->lock) or __must_hold_shared(&rxq->lock)
->> drivers/net/wireless/intel/iwlwifi/pcie/rx.c:621:1-20: iwl_pcie_rx_allocator_get() asserts &rxq->lock is held but lacks __must_hold(&rxq->lock) or __must_hold_shared(&rxq->lock)
->> drivers/net/wireless/intel/iwlwifi/pcie/rx.c:990:1-20: iwl_pcie_rx_init_rxb_lists() asserts &rxq->lock is held but lacks __must_hold(&rxq->lock) or __must_hold_shared(&rxq->lock); check prototype
->> drivers/net/wireless/intel/iwlwifi/pcie/rx.c:1726:1-20: iwl_pcie_int_cause_non_ict() asserts &IWL_TRANS_GET_PCIE_TRANS(trans)->irq_lock is held but lacks __must_hold(&IWL_TRANS_GET_PCIE_TRANS(trans)->irq_lock) or __must_hold_shared(&IWL_TRANS_GET_PCIE_TRANS(trans)->irq_lock)
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:254:1-20: pf_pick_vf_config() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:427:1-20: pf_push_vf_cfg() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:462:1-20: pf_get_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:474:1-20: pf_set_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:689:1-20: xe_gt_sriov_pf_config_bulk_set_ggtt_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:879:1-20: pf_get_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:890:1-20: pf_set_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:922:1-20: pf_release_config_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1136:1-20: xe_gt_sriov_pf_config_bulk_set_ctxs_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1244:1-20: pf_get_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1255:1-20: pf_set_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1286:1-20: pf_release_config_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1515:1-20: pf_get_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1526:1-20: pf_set_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1657:1-20: pf_release_vf_config_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1800:1-20: xe_gt_sriov_pf_config_bulk_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1850:1-20: xe_gt_sriov_pf_config_get_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1869:1-20: xe_gt_sriov_pf_config_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2170:1-20: xe_gt_sriov_pf_config_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2209:1-20: xe_gt_sriov_pf_config_get_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2236:1-20: pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2403:1-20: xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2441:1-20: xe_gt_sriov_pf_config_get_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2468:1-20: pf_bulk_set_preempt_timeout() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2668:1-20: xe_gt_sriov_pf_config_force_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2684:1-20: pf_reset_config_sched() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2869:1-20: pf_reset_config_thresholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
 
-vim +172 drivers/net/wireless/intel/iwlwifi/pcie/rx.c
+vim +1136 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
 
-9805c4460ae37aa drivers/net/wireless/iwlwifi/pcie/rx.c           Emmanuel Grumbach 2012-11-14  163
-990aa6d7b28d26b drivers/net/wireless/iwlwifi/pcie/rx.c           Emmanuel Grumbach 2012-11-14  164  /*
-990aa6d7b28d26b drivers/net/wireless/iwlwifi/pcie/rx.c           Emmanuel Grumbach 2012-11-14  165   * iwl_pcie_rxq_inc_wr_ptr - Update the write pointer for the RX queue
-ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  166   */
-7848505416be4e9 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Sara Sharon       2015-12-14  167  static void iwl_pcie_rxq_inc_wr_ptr(struct iwl_trans *trans,
-7848505416be4e9 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Sara Sharon       2015-12-14  168  				    struct iwl_rxq *rxq)
-ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  169  {
-ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  170  	u32 reg;
-ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  171
-5d63f926d119ff2 drivers/net/wireless/iwlwifi/pcie/rx.c           Johannes Berg     2014-02-27 @172  	lockdep_assert_held(&rxq->lock);
-ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  173
-5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  174  	/*
-5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  175  	 * explicitly wake up the NIC if:
-5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  176  	 * 1. shadow registers aren't enabled
-5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  177  	 * 2. there is a chance that the NIC is asleep
-5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  178  	 */
-264e744fec0171f drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Johannes Berg     2025-05-08  179  	if (!trans->mac_cfg->base->shadow_reg_enable &&
-5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  180  	    test_bit(STATUS_TPOWER_PMI, &trans->status)) {
-1042db2af183b96 drivers/net/wireless/iwlwifi/iwl-trans-pcie-rx.c Emmanuel Grumbach 2012-01-03  181  		reg = iwl_read32(trans, CSR_UCODE_DRV_GP1);
-ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  182
-ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  183  		if (reg & CSR_UCODE_DRV_GP1_BIT_MAC_SLEEP) {
-5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  184  			IWL_DEBUG_INFO(trans, "Rx queue requesting wakeup, GP1 = 0x%x\n",
-5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  185  				       reg);
-1042db2af183b96 drivers/net/wireless/iwlwifi/iwl-trans-pcie-rx.c Emmanuel Grumbach 2012-01-03  186  			iwl_set_bit(trans, CSR_GP_CNTRL,
-6dece0e99faa2ae drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Luca Coelho       2019-10-10  187  				    CSR_GP_CNTRL_REG_FLAG_MAC_ACCESS_REQ);
-5d63f926d119ff2 drivers/net/wireless/iwlwifi/pcie/rx.c           Johannes Berg     2014-02-27  188  			rxq->need_update = true;
-5d63f926d119ff2 drivers/net/wireless/iwlwifi/pcie/rx.c           Johannes Berg     2014-02-27  189  			return;
-ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  190  		}
-ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  191  	}
-5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  192
-5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  193  	rxq->write_actual = round_down(rxq->write, 8);
-c96a36491003d7a drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Johannes Berg     2025-05-08  194  	if (!trans->mac_cfg->mq_rx_supported)
-fba58d376910638 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Matti Gottlieb    2022-02-04  195  		iwl_write32(trans, FH_RSCSR_CHNL0_WPTR, rxq->write_actual);
-c96a36491003d7a drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Johannes Berg     2025-05-08  196  	else if (trans->mac_cfg->device_family >= IWL_DEVICE_FAMILY_BZ)
-fba58d376910638 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Matti Gottlieb    2022-02-04  197  		iwl_write32(trans, HBUS_TARG_WRPTR, rxq->write_actual |
-fba58d376910638 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Matti Gottlieb    2022-02-04  198  			    HBUS_TARG_WRPTR_RX_Q(rxq->id));
-fba58d376910638 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Matti Gottlieb    2022-02-04  199  	else
-1554ed20882798b drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Sara Sharon       2016-04-17  200  		iwl_write32(trans, RFH_Q_FRBDCB_WIDX_TRG(rxq->id),
-96a6497bc3ed1c1 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Sara Sharon       2015-12-23  201  			    rxq->write_actual);
-5d63f926d119ff2 drivers/net/wireless/iwlwifi/pcie/rx.c           Johannes Berg     2014-02-27  202  }
-5d63f926d119ff2 drivers/net/wireless/iwlwifi/pcie/rx.c           Johannes Berg     2014-02-27  203
-
-:::::: The code at line 172 was first introduced by commit
-:::::: 5d63f926d119ff2394514ade4d489566a575f897 iwlwifi: pcie: clarify RX queue need_update handling and locking
-
-:::::: TO: Johannes Berg <johannes.berg@intel.com>
-:::::: CC: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1117
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1118  /**
+9147b754f0a64bf Michal Wajdeczko 2026-08-05  1119   * xe_gt_sriov_pf_config_bulk_set_ctxs_locked() - Provision many VFs with GuC context IDs.
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1120   * @gt: the &xe_gt
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1121   * @vfid: starting VF identifier
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1122   * @num_vfs: number of VFs to provision
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1123   * @num_ctxs: requested number of GuC contexts IDs (0 to release)
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1124   *
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1125   * This function can only be called on PF.
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1126   *
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1127   * Return: 0 on success or a negative error code on failure.
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1128   */
+9147b754f0a64bf Michal Wajdeczko 2026-08-05  1129  int xe_gt_sriov_pf_config_bulk_set_ctxs_locked(struct xe_gt *gt, unsigned int vfid,
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1130  					       unsigned int num_vfs, u32 num_ctxs)
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1131  {
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1132  	unsigned int n;
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1133  	int err = 0;
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1134
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1135  	xe_gt_assert(gt, vfid);
+9147b754f0a64bf Michal Wajdeczko 2026-08-05 @1136  	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1137
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1138  	if (!num_vfs)
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1139  		return 0;
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1140
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1141  	for (n = vfid; n < vfid + num_vfs; n++) {
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1142  		err = pf_provision_vf_ctxs(gt, n, num_ctxs);
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1143  		if (err)
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1144  			break;
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1145  	}
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1146
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1147  	return pf_config_bulk_set_u32_done(gt, vfid, num_vfs, num_ctxs,
+9147b754f0a64bf Michal Wajdeczko 2026-08-05  1148  					   pf_get_vf_config_ctxs,
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1149  					   "GuC context IDs", no_unit, n, err);
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1150  }
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1151
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
+--8323329-1381045184-1798547412=:4079--
