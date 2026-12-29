@@ -1,83 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798530235;
-	b=HXkO37JP+GCKkpTUoqZY2qadFwYwPLyESHO8ze3TG2vgquTMkAZJXbWB+1dpjYpM7Dib
-	 wQz89O16T384gzYVpyC9PFcyqCUVCCwSAtfDe42iT52sv/xoB1XUm6RnKL+BklDiwinuA
-	 KPYZ3yn9ePNZ8lRLCK4n36dnBJ2Vm7uBPW1IdU3fuOnwgIbg4VeDb7+kHBXXGfvmpiTEX
-	 9zhE28dvYyCtbz9lV4bRBVoahxLwcqn+BQrk5jZSUa5TWil3H5PjOkNssTB88zgH8L3S1
-	 mGSwExInuSzo2iqjbQc6Ba3vRlUbQcHss/gDF0xeXAwtS2deNx00yE9Ovm5pgSLbbiQ==
+	t=1798530465;
+	b=cwJbmAdzsrFMsKvoUq2xU/nrXd4qEOzfzS8ho0uBXR9hd6VmGy97jbBePNLxGJRDsJp6
+	 nCHhX0o8dipq1sxyRXE3/r26jtl9Mfhoxce5MHded+Upjj52UBTCex6C2K3VtA9oPVURa
+	 D3eP6R1mF5UcUXJLj3C+SgZzQrHen6vsyzS2aVLQX/cRwVeGdJ4RFlULhASviNO1auKrK
+	 0uNiL2MyMFKD/bTaIqv4Gg39X0Psh6iwabGQQcItbRVTcJFD8sQn9CaA7Dx5LZGB3x0zo
+	 BGDjhWbaP839Y99NYPRczi2poj5N2TzvDr+CJXzq+eM345xrVIIUvyGVtRoSbgzwkow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798530235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798530465;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=bRw3bXtQKOcXv1YKcdhfpPWQintzyAhJpUAqnEB4nQ4=;
-	b=u+33mbbtmOPBFBX++03FclU3xckNQ0JzcRlXSYjulDoiiOjXxtFqzrwLRgYbEKz1Sjsx
-	 D4prmi/4NKBB3dxiYmWiwt/FIHftTXjNRbR9KyC0OB4vWKUO8DiogagT/Jw6C7DeqpLKz
-	 3YbEue+IBo6sVyYrHRHO+Ir1PqIe49LMISnvBbeBlfZ8gI3YcukMF+23c3UVxNWqFh1Pk
-	 gMDLxfsigHOO2U6Mqs5hifH5N2aj7xHk2jWemPbzBUNWSuJ5+48xL7EX9e9HTipLuOuP6
-	 /MlYP281ZmlVJJNxJZCWbQlMb0QrM5HGBgOP2j7mwfYH8fBC+HmVONPOG3UMHl8miCg==
+	 X-IronPort-AV:Received:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type;
+	bh=zfbYBFSy0jTymYl3XKbe8VRblqdzS8R3UWBtQ5IU+2o=;
+	b=qqZ+CwFgHt3KAAJfzWKcC7IdG+Vc56O6t0c71AvoGOzsFTJgrdkJp8iVDb8iGqtTMqi3
+	 qVv2HsbrLKp/1Dr+Filn2J8lqPRA3KenUimbOt/UDqmRoPklyxrxHC1ULMwiK1AN57coX
+	 7wTzpiRyLoHaHITb64KSVVPupx58LYgjquVf0QXSVrp/CcOwq7b70xsAe9JGA9KEC76E+
+	 cxCWSgyl/hzRBge0vdIgcNAcqHLydxraCU+BzCfW52iJfA1Vp2LGz/82GnX6EgYVeI57Y
+	 Mkm17N6zSVFUEpayA3mSxN3COTXpEO5Fs3tJGuozwnnGnHaxoyUp/9G9wxD07/MsJTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jUNcsrf8;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=ZSaTBlOn;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BD7A606A68B
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 07:43:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BD7A606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09377606A330
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 07:47:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09377606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jUNcsrf8
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=ZSaTBlOn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798530234; x=1830066234;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=bRw3bXtQKOcXv1YKcdhfpPWQintzyAhJpUAqnEB4nQ4=;
-  b=jUNcsrf8j9zOWX2AmGWTwE/VI6xpDFIXvqo/Le6J7Ta2URY9KgKAbjJi
-   KsY28FntDRx79QPbjbRWTEwXdqQOCvOoU6HSPnBC3WaRjZ1zqpPt9NF/R
-   EB18m2yxNdIa6ARCpOZsdGtX+hWShzW4QOa9wOWC6TFBkxVvm5Ik2WHmG
-   bSpXXfRwGQzZTh2znajgFgNzl+DA0oFKighnWlFHIiY5g/GS5RBeJGCP/
-   tmc8Cx5ndSAug0rOZ/RLwJdDLP+wF1cUOjvt0LBMX3q3Y1vcIJpiySVRW
-   6pLTg08PUcwXvLRKWbuiY1e1Zo4MuI3UweHO8wozX17Qp96IReSLyS8Li
-   g==;
-X-CSE-ConnectionGUID: 3qoRyHPIRJiYqm9YR+BXrw==
-X-CSE-MsgGUID: J7nG6kZATO+Pj3ZLjTvkfw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7357722"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7357722"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 23:43:53 -0800
-X-CSE-ConnectionGUID: pdzo1lsgREij9wzd3WOA2w==
-X-CSE-MsgGUID: ADQCGuKbQsKbqvmE3KgrgQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="21098445"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 28 Dec 2026 23:43:51 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiRs5-0000000047z-1337;
-	Tue, 29 Dec 2026 07:43:49 +0000
-Date: Tue, 29 Dec 2026 08:43:37 +0100
-From: kernel test robot <lkp@intel.com>
-To: Shawn Shao <shawnq1@163.com>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org, Heiko Stuebner <heiko@sntech.de>,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH] media: verisilicon: validate AV1 input tile ranges
-Message-ID: <20261229084026.41S7g2xL-lkp@intel.com>
-References: <20261224073554.1581766-1-shawnq1@163.com>
+  d=inria.fr; s=dc;
+  h=date:from:to:subject:message-id:mime-version;
+  bh=zfbYBFSy0jTymYl3XKbe8VRblqdzS8R3UWBtQ5IU+2o=;
+  b=ZSaTBlOnQ01SYlF1Ldwn9CTlSo3DU6FwoSWDnu2Q4KHA4O/5flhfw2bX
+   0jcrnPF7Egk+s6/ZXtgCFyDdNIvLVexbiUFWqBBUq261qhVqsPytqD4p1
+   kM5oyEJPXcexlOS8aaQZFeOpcV1NdlQYItHwn8l8Akh3e7/XqHekO2H29
+   I=;
+X-CSE-ConnectionGUID: G81vQvpASE+g2vo8YMFaFg==
+X-CSE-MsgGUID: 9NESMzr6S9271+XST671ZQ==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
+   d="scan'208";a="166661437"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:47:42 +0100
+Date: Tue, 29 Dec 2026 08:47:41 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Huisong Li <lihuisong@huawei.com>, "Rafael J. Wysocki" <rjw@rjwysocki.net>, 
+    linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: drivers/cpuidle/cpuidle.c:722:1-20: cpuidle_unregister_device_no_lock()
+ asserts &cpuidle_lock is held but lacks __must_hold(&cpuidle_lock) or
+ __must_hold_shared(&cpuidle_lock); check prototype (fwd)
+Message-ID: <597438d5-62ae-4d32-ce5d-c1915de277a@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -87,58 +64,66 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224073554.1581766-1-shawnq1@163.com>
+Content-Type: text/plain; charset=US-ASCII
 
-Hi Shawn,
+Using __must_hold allows clang to check the callers.
 
-kernel test robot noticed the following build errors:
+julia
 
-[auto build test ERROR on linus/master]
-[also build test ERROR on next-20261221]
-[cannot apply to rockchip/for-next pza/reset/next pza/imx-drm/next v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+---------- Forwarded message ----------
+Date: Tue, 29 Dec 2026 08:43:34 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/cpuidle/cpuidle.c:722:1-20: cpuidle_unregister_device_no_lock()
+     asserts &cpuidle_lock is held but lacks __must_hold(&cpuidle_lock) or
+    __must_hold_shared(&cpuidle_lock); check prototype
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Shawn-Shao/media-verisilicon-validate-AV1-input-tile-ranges/20261224-073554
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261224073554.1581766-1-shawnq1%40163.com
-patch subject: [PATCH] media: verisilicon: validate AV1 input tile ranges
-config: riscv-randconfig-r2306-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229084026.41S7g2xL-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229084026.41S7g2xL-lkp@intel.com/reproduce)
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Huisong Li <lihuisong@huawei.com>
+CC: "Rafael J. Wysocki" <rjw@rjwysocki.net>
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+commit: a4c6c18e93a1d24df9ab95794cef471c89daefe4 cpuidle: Extract and export no-lock variants of cpuidle_unregister_device()
+date:   9 months ago
+:::::: branch date: 14 hours ago
+:::::: commit date: 9 months ago
+config: riscv-randconfig-r2109-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229083734.gniPqOyK-lkp@intel.com/config)
+compiler: riscv32-linux-gcc (GCC) 8.5.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: a4c6c18e93a1 ("cpuidle: Extract and export no-lock variants of cpuidle_unregister_device()")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229084026.41S7g2xL-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261229083734.gniPqOyK-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+>> drivers/cpuidle/cpuidle.c:722:1-20: cpuidle_unregister_device_no_lock() asserts &cpuidle_lock is held but lacks __must_hold(&cpuidle_lock) or __must_hold_shared(&cpuidle_lock); check prototype
 
->> ld.lld: error: undefined symbol: kunit_binary_assert_format
-   >>> referenced by hantro_av1_test.c
-   >>>               drivers/media/platform/verisilicon/hantro_av1_test.o:(hantro_av1_input_buffer_params_test) in archive vmlinux.a
-   >>> referenced by hantro_av1_test.c
-   >>>               drivers/media/platform/verisilicon/hantro_av1_test.o:(hantro_av1_input_buffer_params_test) in archive vmlinux.a
-   >>> referenced by hantro_av1_test.c
-   >>>               drivers/media/platform/verisilicon/hantro_av1_test.o:(hantro_av1_input_buffer_params_test) in archive vmlinux.a
-   >>> referenced 19 more times
---
->> ld.lld: error: undefined symbol: __kunit_do_failed_assertion
-   >>> referenced by hantro_av1_test.c
-   >>>               drivers/media/platform/verisilicon/hantro_av1_test.o:(hantro_av1_input_buffer_params_test) in archive vmlinux.a
-   >>> referenced by hantro_av1_test.c
-   >>>               drivers/media/platform/verisilicon/hantro_av1_test.o:(hantro_av1_input_buffer_params_test) in archive vmlinux.a
-   >>> referenced by hantro_av1_test.c
-   >>>               drivers/media/platform/verisilicon/hantro_av1_test.o:(hantro_av1_input_buffer_params_test) in archive vmlinux.a
-   >>> referenced 8 more times
---
->> ld.lld: error: undefined symbol: __kunit_abort
-   >>> referenced by hantro_av1_test.c
-   >>>               drivers/media/platform/verisilicon/hantro_av1_test.o:(hantro_av1_input_buffer_params_test) in archive vmlinux.a
+vim +722 drivers/cpuidle/cpuidle.c
+
+4f86d3a8e29720 Len Brown             2007-10-03  716
+a4c6c18e93a1d2 Huisong Li            2026-04-07  717  void cpuidle_unregister_device_no_lock(struct cpuidle_device *dev)
+4f86d3a8e29720 Len Brown             2007-10-03  718  {
+813e8e3d6aaa0b Konrad Rzeszutek Wilk 2013-12-03  719  	if (!dev || dev->registered == 0)
+dcb84f335bee9c Venkatesh Pallipadi   2008-05-19  720  		return;
+dcb84f335bee9c Venkatesh Pallipadi   2008-05-19  721
+a4c6c18e93a1d2 Huisong Li            2026-04-07 @722  	lockdep_assert_held(&cpuidle_lock);
+4f86d3a8e29720 Len Brown             2007-10-03  723
+4f86d3a8e29720 Len Brown             2007-10-03  724  	cpuidle_disable_device(dev);
+4f86d3a8e29720 Len Brown             2007-10-03  725
+1aef40e288acfb Daniel Lezcano        2012-10-26  726  	cpuidle_remove_sysfs(dev);
+f6bb51a53a7535 Daniel Lezcano        2013-06-12  727
+f6bb51a53a7535 Daniel Lezcano        2013-06-12  728  	__cpuidle_unregister_device(dev);
+4f86d3a8e29720 Len Brown             2007-10-03  729
+4126c0197bc8c5 Colin Cross           2012-05-07  730  	cpuidle_coupled_unregister_device(dev);
+a4c6c18e93a1d2 Huisong Li            2026-04-07  731  }
+a4c6c18e93a1d2 Huisong Li            2026-04-07  732  EXPORT_SYMBOL_GPL(cpuidle_unregister_device_no_lock);
+a4c6c18e93a1d2 Huisong Li            2026-04-07  733
 
 -- 
 0-DAY CI Kernel Test Service
