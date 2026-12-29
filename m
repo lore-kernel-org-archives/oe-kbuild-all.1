@@ -1,66 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561765;
-	b=XKgEGNHr5ANks9yP6mXPtlQAa2ak91GWLRwd4zH4HHK4WoAPsPQst0oQHfxeliskZ1oP
-	 BngTOe8ee4j3OD5CpYOXloRoN5OafI4FMZG2UI7bAECjlbNy8rwCu8JTchJkkBMryb8Jh
-	 f5MMXySrI2qQA0PPFfKZDE7K1v49iiv41fVgmM916dz4aa4NrMep/wrhEqAexKjYk31JJ
-	 99uTNytMtaNyFEr7gYZRn4aTLRUol4LCVdiGly08pC0TTr1kxQ1m11K0eVDicrf/FqQZu
-	 8TJgaiBaiXlcAaRLhYBJGog8T7X4MQkM3oW4PwTBDsJPExM2Q9X5OGsOMIEAcNaD2Lg==
+	t=1798563261;
+	b=ZlVoFkkEgxydfGGcjmasvIyHXE5Fy+U2L7fkPbWGRwl5MIOOsLBjsKjtmPIzDDVed9QD
+	 V+jinRNyVqAWw8RjMcQD4plCMmNP0rpiGqoVjaMC2bZPapWRQDxp4pQSBsko7R2RbZm2X
+	 5FQarY2tbMurs02ngS2DVoEOt+H6A/Zy1wlJKRZVUsbt9qLvqhit5+caWgaoCGTZbBjhY
+	 N+PmV9+yvZBer2G5/QNwGk2pSQAYhQ5e2+urLLyd1he07FnO1X5pWzpUsoa6510kcpE1o
+	 il6eL8uIRPA5gvWZ82GuT3Aq3TriiJZlrm/BXzfwdJ14nP0LdJJZmmwZM2r7Fd/cTfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563261;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
 	 MIME-Version:Content-Type;
-	bh=Dzv38suha1ium9kZvWf6R0gQ7hkqjf6dCK8V8848wUQ=;
-	b=ZeYF/PyR2k3hsq2Xaq+nHVBmcx/FjE7nyKPHc5e+Uj/T5rzJUEHjUh+jYjIgsF0KvvVB
-	 ws65QR+0ehzoOPa/G09RIL+W3aWI4NbA87fby4HpusWS49sokkkyuQtG2YAf/TnA4eQoO
-	 1X12Bv0bD8ESwODKs+BBgGnb5ReWUo3+lq6pud8A0sDQMItDXfBVu5UccRJo5KAZM4dq5
-	 04EigUNn//HMBhC4PXR11BY1H4QtQ3XpThwXbd+rHp5In44pWA/zoQnK9vfo+wUmqL59o
-	 aqwrE5vD0SjMTB7dmN88DHjtIgEqWFI0rEPiQeP07rbI0b2abqP6eDxgIzKPusQHt3g==
+	bh=QzIIHQSUwDAxK56vVCPRJaSmUl5ApAaw68r0zXxrO6c=;
+	b=LKUkT+t30ax0rQZOEaDBrBxxcpgdB2vXc4vF4F1VNHDrkiKvIRWgBcSQaWsFXmiF9pMY
+	 GTxM7BP1uYHqv8A4IjCfnHUfVag5imenYrfyYdVMwmhDzxN9OdGjXvrrpzfv8aUM7jh9P
+	 E3Y5HArcYOYsJotonbBZT6P/7AhBGKeHJB/zC92+EUccKpyRmSvNhT7ot1HHL7SLjd9pQ
+	 Mwx2PlHPJ5lSIgYoq6bgxmzeZPkfII9V7Ql/1rTCyuNV11VjuqO1c5vGzfm+tX3DY/Dwb
+	 rtuGMXxJnme2VANJCoQzgtxID0EXbxQuqhIKNU6RnF7fISi86mt0AhzjOT3zV9rdBSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=uWpWk6Sq;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=YUYaSHve;
 	arc=none smtp.remote-ip=192.134.164.83
 Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B793A606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 16:29:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B793A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B46B2606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 16:54:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B46B2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=uWpWk6Sq
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=YUYaSHve
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=Dzv38suha1ium9kZvWf6R0gQ7hkqjf6dCK8V8848wUQ=;
-  b=uWpWk6Sq7Oa4TRpFUnmJilRUDeWocswMQH0FCpta45ZgyKXYY3hdt8Ov
-   yC1vMXCYVR3WGLALrjbCTLySJkADOkU+D80zrzl4OZE0w8PAYP1giaRvB
-   /4RoKsBJee3WUCLE6hY2rIcRab/Mfzuh2E4nN3l1AdDz7U/26Di9i4mGx
-   s=;
-X-CSE-ConnectionGUID: jJjtTAuiQ4+O7dZcBz5wEQ==
-X-CSE-MsgGUID: gu0ILhJ2RsOYQWmQWdE0LQ==
+  bh=QzIIHQSUwDAxK56vVCPRJaSmUl5ApAaw68r0zXxrO6c=;
+  b=YUYaSHver3uGraAHeFN0a9mj2KbxBHPect9XBE/reIQ8cwdPJAsdG+Hl
+   vo9z7txDxhT8EefW1qyx09R1/BfVSNBBlKx82PoVxyqjsI7UB9JS3Eo9q
+   CbwsKSOORNDj04Eakdf60XshmBvGrZIfPz6bIiYLCjgT6mqc9c6ksh9OW
+   k=;
+X-CSE-ConnectionGUID: SMvss+4tQ4qqDXX6GvYf7w==
+X-CSE-MsgGUID: i2NBWTAeSB+txB2JrQC/1w==
 Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,134,1794870000"; 
-   d="scan'208";a="312194913"
+   d="scan'208";a="312197622"
 Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 17:29:23 +0100
-Date: Tue, 29 Dec 2026 17:29:22 +0100 (CET)
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 17:54:13 +0100
+Date: Tue, 29 Dec 2026 17:54:13 +0100 (CET)
 From: Julia Lawall <julia.lawall@inria.fr>
-To: James Hilliard <james.hilliard1@gmail.com>, 
-    Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-    Jerome Brunet <jbrunet+clk@baylibre.com>
-cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
-    James Hilliard <james.hilliard1@gmail.com>, 
-    Thomas Gleixner <tglx@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
-    Russell King <linux@armlinux.org.uk>, 
-    Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+To: Tejas Upadhyay <tejas.upadhyay@intel.com>
+cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>, 
+    Matthew Brost <matthew.brost@intel.com>, linux-kernel@vger.kernel.org, 
     oe-kbuild-all@lists.linux.dev
-Subject: Re: [PATCH v6 19/25] clk: send abort notifications when a parent
- change is vetoed (fwd)
-Message-ID: <c554dc43-3d2c-d971-b03a-2790c09786cd@inria.fr>
+Subject: drivers/gpu/drm/xe/xe_ttm_vram_mgr.c:232:1-20: xe_ttm_vram_retry_queued_pages()
+ asserts &mgr->lock is held but lacks __must_hold(&mgr->lock) or
+ __must_hold_shared(&mgr->lock) (fwd)
+Message-ID: <aeed19b4-cae0-8a6b-fc3c-50541af1ea9@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -72,113 +68,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-Using __must_hold allows clang to check the callers.
 
-julia
 
 ---------- Forwarded message ----------
-Date: Tue, 29 Dec 2026 16:46:59 +0100
+Date: Tue, 29 Dec 2026 16:15:04 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: Re: [PATCH v6 19/25] clk: send abort notifications when a parent change
-     is vetoed
+Subject: drivers/gpu/drm/xe/xe_ttm_vram_mgr.c:232:1-20:
+    xe_ttm_vram_retry_queued_pages() asserts &mgr->lock is held but lacks
+    __must_hold(&mgr->lock) or __must_hold_shared(&mgr->lock)
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-19-711ca1c55cfa@gmail.com>
-References: <20261228-submit-clk-parent-abort-v1-v6-19-711ca1c55cfa@gmail.com>
-TO: James Hilliard <james.hilliard1@gmail.com>
-TO: Stephen Boyd <sboyd@kernel.org>
-TO: Brian Masney <bmasney+clk@redhat.com>
-TO: Jerome Brunet <jbrunet+clk@baylibre.com>
-CC: linux-clk@vger.kernel.org
 CC: linux-kernel@vger.kernel.org
-CC: James Hilliard <james.hilliard1@gmail.com>
-CC: Thomas Gleixner <tglx@kernel.org>
-CC: Arnd Bergmann <arnd@arndb.de>
-CC: Russell King <linux@armlinux.org.uk>
-CC: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+TO: Tejas Upadhyay <tejas.upadhyay@intel.com>
+CC: Matthew Brost <matthew.brost@intel.com>
+CC: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 
-Hi James,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on b8fd42bc9aa0277d658e13ec485df7eabf04772e]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/James-Hilliard/clk-tegra-do-not-stop-clock-change-completion-notifications/20261228-180108
-base:   b8fd42bc9aa0277d658e13ec485df7eabf04772e
-patch link:    https://lore.kernel.org/r/20261228-submit-clk-parent-abort-v1-v6-19-711ca1c55cfa%40gmail.com
-patch subject: [PATCH v6 19/25] clk: send abort notifications when a parent change is vetoed
-:::::: branch date: 15 hours ago
-:::::: commit date: 15 hours ago
-config: m68k-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229163828.Nkdw7Pxn-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 8.5.0
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+commit: 7737f819e9f1a0cbd653e1a58bda4be18e0306b8 drm/xe/vram: Add VRAM page offline fault handler
+date:   4 months ago
+:::::: branch date: 21 hours ago
+:::::: commit date: 4 months ago
+config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261229/20261229160656.plK5xWXo-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 7737f819e9f1 ("drm/xe/vram: Add VRAM page offline fault handler")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229163828.Nkdw7Pxn-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261229160656.plK5xWXo-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
-   drivers/clk/clk.c:1264:1-20: clk_core_disable() asserts &enable_lock is held but lacks __must_hold(&enable_lock) or __must_hold_shared(&enable_lock)
-   drivers/clk/clk.c:1323:1-20: clk_core_enable() asserts &enable_lock is held but lacks __must_hold(&enable_lock) or __must_hold_shared(&enable_lock)
-   drivers/clk/clk.c:850:1-20: clk_core_get_boundaries() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:884:1-20: clk_core_check_boundaries() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:970:1-20: clk_core_rate_unprotect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:989:1-20: clk_core_rate_nuke_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1045:1-20: clk_core_rate_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1058:1-20: clk_core_rate_restore_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1123:1-20: clk_core_unprepare() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1185:1-20: clk_core_prepare() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1530:1-20: clk_unprepare_unused_subtree() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1556:1-20: clk_disable_unused_subtree() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1644:1-20: clk_core_determine_round_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1765:1-20: clk_core_round_rate_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1904:1-20: clk_notifier_begin_change() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1918:1-20: clk_notifier_is_prepared() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock); check prototype
-   drivers/clk/clk.c:1943:1-20: clk_notifier_complete() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock); check prototype
-   drivers/clk/clk.c:2071:1-20: __clk_recalc_accuracies() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:2150:1-20: __clk_recalc_rates() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
->> drivers/clk/clk.c:2405:1-20: clk_notify_parent_change() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:2667:1-20: clk_core_req_round_rate_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:2843:1-20: clk_set_rate_range_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3088:1-20: clk_core_set_parent_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3202:1-20: clk_core_set_phase_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3275:1-20: clk_core_get_phase() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3366:1-20: clk_core_set_duty_cycle_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:4336:1-20: clk_core_unlink_consumer() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:4768:1-20: clk_core_evict_parent_cache() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+>> drivers/gpu/drm/xe/xe_ttm_vram_mgr.c:232:1-20: xe_ttm_vram_retry_queued_pages() asserts &mgr->lock is held but lacks __must_hold(&mgr->lock) or __must_hold_shared(&mgr->lock)
+>> drivers/gpu/drm/xe/xe_ttm_vram_mgr.c:682:1-20: xe_ttm_vram_page_already_processed() asserts &mgr->lock is held but lacks __must_hold(&mgr->lock) or __must_hold_shared(&mgr->lock)
 
-vim +2405 drivers/clk/clk.c
+vim +232 drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
 
-b2476490ef11134 Mike Turquette 2012-03-15  2398
-9113678c67916d2 James Hilliard 2026-12-28  2399  static int clk_notify_parent_change(struct clk_core *core, unsigned long parent_rate)
-b2476490ef11134 Mike Turquette 2012-03-15  2400  {
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2401  	struct clk_core *child;
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2402  	unsigned long new_rate;
-9113678c67916d2 James Hilliard 2026-12-28  2403  	int ret;
-b2476490ef11134 Mike Turquette 2012-03-15  2404
-4dff95dc9477a34 Stephen Boyd   2015-04-30 @2405  	lockdep_assert_held(&prepare_lock);
-864e160ae510f52 Dong Aisheng   2015-04-30  2406
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2407  	new_rate = clk_recalc(core, parent_rate);
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2408
-9113678c67916d2 James Hilliard 2026-12-28  2409  	if (core->notifier_count) {
-9113678c67916d2 James Hilliard 2026-12-28  2410  		ret = clk_notify_pre(core, new_rate);
-9113678c67916d2 James Hilliard 2026-12-28  2411  		if (ret)
-9113678c67916d2 James Hilliard 2026-12-28  2412  			return ret;
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2413  	}
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2414
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2415  	hlist_for_each_entry(child, &core->children, child_node) {
-9113678c67916d2 James Hilliard 2026-12-28  2416  		ret = clk_notify_parent_change(child, new_rate);
-9113678c67916d2 James Hilliard 2026-12-28  2417  		if (ret)
-9113678c67916d2 James Hilliard 2026-12-28  2418  			return ret;
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2419  	}
-b2476490ef11134 Mike Turquette 2012-03-15  2420
-9113678c67916d2 James Hilliard 2026-12-28  2421  	return 0;
-b2476490ef11134 Mike Turquette 2012-03-15  2422  }
-b2476490ef11134 Mike Turquette 2012-03-15  2423
+afc588a89015f55 Tejas Upadhyay 2026-09-03  216
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  217  /*
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  218   * Retry pending page-offline reservations.
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  219   *
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  220   * A reservation can fail because the blocks backing the bad page are still
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  221   * allocated: either the owning BO could not be purged, or the purge was
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  222   * pipelined and TTM handed the resource to a ghost object which frees it
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  223   * only once the move fences signal. Rather than giving up, entries stay on
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  224   * @queued_pages and are retried here every time VRAM blocks come back.
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  225   *
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  226   * Called with @mgr->lock held.
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  227   */
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  228  static void xe_ttm_vram_retry_queued_pages(struct xe_ttm_vram_mgr *mgr)
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  229  {
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  230  	struct xe_ttm_vram_offline_resource *pos, *n;
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  231
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03 @232  	lockdep_assert_held(&mgr->lock);
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  233
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  234  	list_for_each_entry_safe(pos, n, &mgr->queued_pages, queued_link) {
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  235  		if (xe_ttm_vram_buddy_alloc(mgr, pos->addr, pos->addr + PAGE_SIZE,
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  236  					    PAGE_SIZE, PAGE_SIZE, &pos->blocks,
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  237  					    GPU_BUDDY_RANGE_ALLOCATION, NULL,
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  238  					    &pos->used_visible_size)) {
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  239  			pos->status = XE_PAGE_RESERVE_FAIL;
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  240  			continue;
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  241  		}
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  242  		--mgr->n_queued_pages;
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  243  		list_del_rcu(&pos->queued_link);
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  244  		++mgr->n_offlined_pages;
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  245  		list_add_rcu(&pos->offlined_link, &mgr->offlined_pages);
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  246  	}
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  247  }
+7737f819e9f1a0c Tejas Upadhyay 2026-09-03  248
 
 -- 
 0-DAY CI Kernel Test Service
