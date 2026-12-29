@@ -1,77 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798552984;
-	b=FtmG8vfagdeO5Rqg+cXBTdY25tNZTNG1LTpiS0Zu9sxvViyAEzTgqB8rWpRE8XKvPQa0
-	 f1nsjWskkAvPI7/I+qMy4fqG31NBKCqTP8vCLZDgK8YcnTh8q0eX9H7Ex/ubEAdi0V8x/
-	 Kr71/UCX7XmkpNrIxGB/xAOrsbChV0lGzrjcvh65aIYy8cOy3RHzjXis7cyiF/K19it9H
-	 5nE7u72pYiwH8JmuOK3uJ7cGKyLL/AZro1l3zK2smqPzBgIM571EwNq9eazqWNNh7KBGm
-	 tWUQoxDoum1DZXqREvzctDi38gzRwCiS2gz07rmaTFdzUtqMMqK0itmp8dZYeM2X2PQ==
+	t=1798553228;
+	b=s+N2cshcwTuflPmmGYZWOj7QzJKOcXW2xHrjmw/PFfNNxygBpm5Tdq23jwr79IhxS+iq
+	 CRS+f6zg7c9NR00rLUOWSlHSWAsyro5btVvTAIpWysdE/keCANKTWd9T3jNcjUjCJAT0z
+	 R3iHif0gweOr9mMOq9FBp/Z7w20tqyc9ZBIZJrkhEYIQcku3UOvEday89zBE/qJjxWXIY
+	 g1hxba4cGpIOMzRtIIjJLQW5xuppMiacRuHs5981qZLXDo/zsvZuTSVS/MsfbRlGIlujx
+	 wuNnOkKL68U3CuB/heLe+GXwWDwI+exbGzAluJTvcdCq05YCDmSZ41BCdoN7PnMyYwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798552984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798553228;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=VUhV8ldWe6zh7tC9xYWBYprLWBu51yrvRusSGj4kD0E=;
-	b=XWWvHIkvxgAyNLql2b2I5PJwdE9xsTUVwj91Tofuvm4/XAOlqhg1qkxX/3DRqGqAQP8x
-	 xFvXR4JUqBhpCmfJQEaA725rbbRV5sTpknpPn3+CX9APiZcQAFyIFX+uTfOUjhgp/57NI
-	 zxz+PBB6x5++ptRpyI10roWZ87E6CZzaDgNxn5i476YWZMfYRLXMjW4iFAru3lK3fGbcp
-	 d2FZkasuLeJzRi4psoXrXe6XZ0d0ZIg6QAei1Ciss4Yl3MdgDxwBJYUpN/CWpZ2a52prj
-	 xpeiR52+prv7fKxIRDqTkwbXdOn94whSxbonvyqbKUtERdEzZPsfG6SLvZUlqyuS6ww==
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=rZhrMxrcMAw3FnfhMpgERUaKU6dKvhf2XiyJLtfloOk=;
+	b=Ou5Q0FaPB7MeFLlcIgL+7Ep8UoQdQ93xoBfz4fH3MRldCzLJbQgUPKimhuJ7R2/Elxvq
+	 Ctpnqq1H8h2Qyeor4LIQ+XdHVzCioFwjHklzV/OaVtxbVYA8D1kgYHTCfYLri2vauINst
+	 opC6d+IcA9ZZIBzaskC/8/PqRkv8JQScwB0BPBBJRFsKooNs43leFTPdvuKqnycMXkz7a
+	 WP2tqb30pRG7+S5Y+J5Wc0u7HTJGhsqgxRZEf16f9Z5EyD34gz800zYgBq1tJLzjlaJRQ
+	 DSyiO1ncWqaD81K6eAV9tWD/fhj1i3EhdVvVinSOj/cM63/vFHtv1YCmmHOAkntkvvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QdOzMfE5;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=bFIOi3yV;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3927D606A335
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 14:03:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3927D606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AAB2606A6A1
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 14:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AAB2606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QdOzMfE5
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=bFIOi3yV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798552982; x=1830088982;
-  h=date:from:to:cc:subject:message-id;
-  bh=VUhV8ldWe6zh7tC9xYWBYprLWBu51yrvRusSGj4kD0E=;
-  b=QdOzMfE5/3gtTcLcQ/5u7aoleBuPN6ukU60zHF3ULBu1rd0Pkuxc75gp
-   c2xVYfJGLJIZgRa1joaC/RvatrfBXfx8JQPaguZkygWWqZx8zbpW/fbDj
-   yxhKCU1H1b1RIZ3VaRFp4ZAtfFVVeWpkAbD27RV7hdpScs/DY/rw+wxYN
-   iHWHUIQd0ePS1YeYqhygrjT9m5fe8U2YQjDo1+m9HwS7/kum8+kr4kCXv
-   t4bp5LugjZgOv3kSzU5SZHBCHs+ikyWsEtEY1OuGifwtZSHFTXPp90I21
-   zWgW5RNl6pOMpFfAWaEuJgYl85dWClyqYJI/3GcH5oiOgZLhv2owhSWIZ
-   A==;
-X-CSE-ConnectionGUID: kplvj71DRbG01mEhziZnVQ==
-X-CSE-MsgGUID: PsW0bpL1Qz6ezOyN9lG+iQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7416321"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7416321"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 06:03:01 -0800
-X-CSE-ConnectionGUID: q9c7n+yDQ5SnQ2MTuVgnCg==
-X-CSE-MsgGUID: le9yhrosSTGwLmJ9Lt5YlQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="18274782"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 29 Dec 2026 06:03:00 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiXn0-000000004EJ-0I7c;
-	Tue, 29 Dec 2026 14:02:58 +0000
-Date: Tue, 29 Dec 2026 15:02:57 +0100
-From: kernel test robot <lkp@intel.com>
-To: steven@liquorix.net
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [zen:7.4/prjc 636/745]
- kernel/trace/rv/monitors/deadline/deadline.h:67:13: error: implicit
- declaration of function 'dl_server'
-Message-ID: <20261229150000.iBF1mfbY-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=rZhrMxrcMAw3FnfhMpgERUaKU6dKvhf2XiyJLtfloOk=;
+  b=bFIOi3yVsSB+zTrgBR7J/vZku84b8kG+97lHaY/2kDk75p2NHAGTCY0p
+   A18E5JS9FmNjAZuySMu8u77dptoD3FFz8SkC1n+VC7kakHUnMY/k9t51l
+   XfRJNRukOloTFbuyJBhiGJx0pIHaPTGyaFDuY4EXm9D99yRPi39XzbMps
+   Y=;
+X-CSE-ConnectionGUID: ODcPeN1lRsqUnx5gnL08AQ==
+X-CSE-MsgGUID: EmZOOUqiSsmJ4CHOrS1vRQ==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
+   d="scan'208";a="312185339"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 15:07:02 +0100
+Date: Tue, 29 Dec 2026 15:07:02 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Karol Wachowski <karol.wachowski@linux.intel.com>
+cc: Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>, 
+    linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: drivers/accel/ivpu/ivpu_job.c:640:1-20: ivpu_job_signal() asserts
+ &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock)
+ or __must_hold_shared(&vdev->submitted_jobs_lock) (fwd)
+Message-ID: <174b33ca-815b-26bb-1786-453cea7f6f7@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,216 +64,103 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 
-tree:   https://github.com/zen-kernel/zen-kernel 7.4/prjc
-head:   4ca340032d74bf11958c056b8f2785b8029acefb
-commit: 6c03e7c00ebad6ab4da9de3198933b110afb473b [636/745] sched/alt: [Sync] deadline sync-up fix
-config: i386-randconfig-2103-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229150000.iBF1mfbY-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229150000.iBF1mfbY-lkp@intel.com/reproduce)
+Using __must_hold allows clang to check the callers.
+
+julia
+
+---------- Forwarded message ----------
+Date: Tue, 29 Dec 2026 15:02:56 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/accel/ivpu/ivpu_job.c:640:1-20: ivpu_job_signal() asserts
+    &vdev->submitted_jobs_lock is held but lacks
+    __must_hold(&vdev->submitted_jobs_lock) or
+    __must_hold_shared(&vdev->submitted_jobs_lock)
+
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Karol Wachowski <karol.wachowski@linux.intel.com>
+CC: Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+commit: 85c9cc2d25f80534c1623621264018a655869cb2 accel/ivpu: Use threaded IRQ for IPC callback processing
+date:   7 months ago
+:::::: branch date: 20 hours ago
+:::::: commit date: 7 months ago
+config: x86_64-randconfig-2102-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229145713.rtbDF34K-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 85c9cc2d25f8 ("accel/ivpu: Use threaded IRQ for IPC callback processing")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229150000.iBF1mfbY-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261229145713.rtbDF34K-lkp@intel.com/
 
-All error/warnings (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+   drivers/accel/ivpu/ivpu_job.c:166:1-20: ivpu_cmdq_create() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:270:1-20: ivpu_cmdq_register() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:295:1-20: ivpu_cmdq_unregister() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:328:1-20: ivpu_cmdq_destroy() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:339:1-20: ivpu_cmdq_acquire_legacy() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:360:1-20: ivpu_cmdq_acquire() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:376:1-20: ivpu_cmdq_release_all_locked() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock); check prototype
+   drivers/accel/ivpu/ivpu_job.c:425:1-20: ivpu_context_abort_locked() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock); check prototype
+   drivers/accel/ivpu/ivpu_job.c:586:1-20: ivpu_job_remove_from_submitted_jobs() asserts &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock) or __must_hold_shared(&vdev->submitted_jobs_lock)
+   drivers/accel/ivpu/ivpu_job.c:599:1-20: ivpu_job_handle_engine_error() asserts &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock) or __must_hold_shared(&vdev->submitted_jobs_lock); check prototype
+>> drivers/accel/ivpu/ivpu_job.c:640:1-20: ivpu_job_signal() asserts &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock) or __must_hold_shared(&vdev->submitted_jobs_lock)
 
-   In file included from kernel/trace/rv/monitors/deadline/deadline.c:10:
-   kernel/trace/rv/monitors/deadline/deadline.h: In function 'get_entity_id':
->> kernel/trace/rv/monitors/deadline/deadline.h:67:13: error: implicit declaration of function 'dl_server' [-Wimplicit-function-declaration]
-      67 |         if (dl_server(dl_se) && type != DL_TASK) {
-         |             ^~~~~~~~~
->> kernel/trace/rv/monitors/deadline/deadline.h:74:16: error: implicit declaration of function 'dl_task_of'; did you mean 'dl_task'? [-Wimplicit-function-declaration]
-      74 |         return dl_task_of(dl_se)->pid;
-         |                ^~~~~~~~~~
-         |                dl_task
->> kernel/trace/rv/monitors/deadline/deadline.h:74:33: error: invalid type argument of '->' (have 'int')
-      74 |         return dl_task_of(dl_se)->pid;
-         |                                 ^~
-   kernel/trace/rv/monitors/deadline/deadline.h: In function 'task_is_scx_enabled':
-   kernel/trace/rv/monitors/deadline/deadline.h:80:19: error: 'struct task_struct' has no member named 'sched_class'
-      80 |                tsk->sched_class == rv_ext_sched_class;
-         |                   ^~
---
-   In file included from kernel/trace/rv/monitors/nomiss/nomiss.c:25:
-   kernel/trace/rv/monitors/deadline/deadline.h: In function 'get_entity_id':
->> kernel/trace/rv/monitors/deadline/deadline.h:67:13: error: implicit declaration of function 'dl_server' [-Wimplicit-function-declaration]
-      67 |         if (dl_server(dl_se) && type != DL_TASK) {
-         |             ^~~~~~~~~
->> kernel/trace/rv/monitors/deadline/deadline.h:74:16: error: implicit declaration of function 'dl_task_of'; did you mean 'dl_task'? [-Wimplicit-function-declaration]
-      74 |         return dl_task_of(dl_se)->pid;
-         |                ^~~~~~~~~~
-         |                dl_task
->> kernel/trace/rv/monitors/deadline/deadline.h:74:33: error: invalid type argument of '->' (have 'int')
-      74 |         return dl_task_of(dl_se)->pid;
-         |                                 ^~
-   kernel/trace/rv/monitors/deadline/deadline.h: In function 'task_is_scx_enabled':
-   kernel/trace/rv/monitors/deadline/deadline.h:80:19: error: 'struct task_struct' has no member named 'sched_class'
-      80 |                tsk->sched_class == rv_ext_sched_class;
-         |                   ^~
-   kernel/trace/rv/monitors/deadline/deadline.h: In function 'get_server':
-   kernel/trace/rv/monitors/deadline/deadline.h:142:16: error: 'struct task_struct' has no member named 'dl_server'
-     142 |         if (tsk->dl_server && get_server_type(tsk) == type)
-         |                ^~
-   kernel/trace/rv/monitors/deadline/deadline.h:143:27: error: 'struct task_struct' has no member named 'dl_server'
-     143 |                 return tsk->dl_server;
-         |                           ^~
-   kernel/trace/rv/monitors/deadline/deadline.h: In function 'init_storage':
-   kernel/trace/rv/monitors/deadline/deadline.h:85:47: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                               ^~
-   kernel/trace/rv/monitors/deadline/deadline.h:176:48: note: in expansion of macro 'EXPAND_ID_TASK'
-     176 |                         if (!da_create_storage(EXPAND_ID_TASK(p), NULL)) {
-         |                                                ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/deadline/deadline.h:85:82: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                                                                  ^~
-   kernel/trace/rv/monitors/deadline/deadline.h:176:48: note: in expansion of macro 'EXPAND_ID_TASK'
-     176 |                         if (!da_create_storage(EXPAND_ID_TASK(p), NULL)) {
-         |                                                ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/deadline/deadline.h: In function 'handle_newtask':
-   kernel/trace/rv/monitors/deadline/deadline.h:85:47: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                               ^~
-   kernel/trace/rv/monitors/deadline/deadline.h:194:35: note: in expansion of macro 'EXPAND_ID_TASK'
-     194 |                 da_create_storage(EXPAND_ID_TASK(task), NULL);
-         |                                   ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/deadline/deadline.h:85:82: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                                                                  ^~
-   kernel/trace/rv/monitors/deadline/deadline.h:194:35: note: in expansion of macro 'EXPAND_ID_TASK'
-     194 |                 da_create_storage(EXPAND_ID_TASK(task), NULL);
-         |                                   ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/deadline/deadline.h: In function 'handle_exit':
-   kernel/trace/rv/monitors/deadline/deadline.h:200:52: error: 'struct task_struct' has no member named 'dl'
-     200 |                 da_destroy_storage(get_entity_id(&p->dl, DL_TASK, DL_TASK));
-         |                                                    ^~
-   kernel/trace/rv/monitors/nomiss/nomiss.c: In function 'ha_get_env':
->> kernel/trace/rv/monitors/nomiss/nomiss.c:43:25: error: implicit declaration of function 'dl_is_implicit' [-Wimplicit-function-declaration]
-      43 |                 return !dl_is_implicit(ha_get_target(ha_mon));
-         |                         ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/nomiss/nomiss.c: In function 'handle_sched_switch':
-   kernel/trace/rv/monitors/deadline/deadline.h:85:47: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                               ^~
-   kernel/trace/rv/monitors/nomiss/nomiss.c:165:33: note: in expansion of macro 'EXPAND_ID_TASK'
-     165 |                 da_handle_event(EXPAND_ID_TASK(prev), sched_switch_suspend_nomiss);
-         |                                 ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/deadline/deadline.h:85:82: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                                                                  ^~
-   kernel/trace/rv/monitors/nomiss/nomiss.c:165:33: note: in expansion of macro 'EXPAND_ID_TASK'
-     165 |                 da_handle_event(EXPAND_ID_TASK(prev), sched_switch_suspend_nomiss);
-         |                                 ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/deadline/deadline.h:85:47: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                               ^~
-   kernel/trace/rv/monitors/nomiss/nomiss.c:167:43: note: in expansion of macro 'EXPAND_ID_TASK'
-     167 |                 da_handle_start_run_event(EXPAND_ID_TASK(next), sched_switch_in_nomiss);
-         |                                           ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/deadline/deadline.h:85:82: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                                                                  ^~
-   kernel/trace/rv/monitors/nomiss/nomiss.c:167:43: note: in expansion of macro 'EXPAND_ID_TASK'
-     167 |                 da_handle_start_run_event(EXPAND_ID_TASK(next), sched_switch_in_nomiss);
-         |                                           ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/nomiss/nomiss.c:175:17: error: 'struct task_struct' has no member named 'dl_server'
-     175 |         if (next->dl_server)
-         |                 ^~
-   kernel/trace/rv/monitors/nomiss/nomiss.c:176:53: error: 'struct task_struct' has no member named 'dl_server'
-     176 |                 da_handle_start_event(EXPAND_ID(next->dl_server, cpu,
-         |                                                     ^~
-   kernel/trace/rv/monitors/deadline/deadline.h:84:51: note: in definition of macro 'EXPAND_ID'
-      84 | #define EXPAND_ID(dl_se, cpu, type) get_entity_id(dl_se, cpu, type), dl_se
-         |                                                   ^~~~~
-   kernel/trace/rv/monitors/nomiss/nomiss.c:176:53: error: 'struct task_struct' has no member named 'dl_server'
-     176 |                 da_handle_start_event(EXPAND_ID(next->dl_server, cpu,
-         |                                                     ^~
-   kernel/trace/rv/monitors/deadline/deadline.h:84:70: note: in definition of macro 'EXPAND_ID'
-      84 | #define EXPAND_ID(dl_se, cpu, type) get_entity_id(dl_se, cpu, type), dl_se
-         |                                                                      ^~~~~
-   kernel/trace/rv/monitors/nomiss/nomiss.c: In function 'handle_sys_enter':
-   kernel/trace/rv/monitors/deadline/deadline.h:85:47: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                               ^~
-   kernel/trace/rv/monitors/nomiss/nomiss.c:201:26: note: in expansion of macro 'EXPAND_ID_TASK'
-     201 |                 da_reset(EXPAND_ID_TASK(p));
-         |                          ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/deadline/deadline.h:85:82: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                                                                  ^~
-   kernel/trace/rv/monitors/nomiss/nomiss.c:201:26: note: in expansion of macro 'EXPAND_ID_TASK'
-     201 |                 da_reset(EXPAND_ID_TASK(p));
-         |                          ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/deadline/deadline.h:85:47: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                               ^~
-   kernel/trace/rv/monitors/nomiss/nomiss.c:203:34: note: in expansion of macro 'EXPAND_ID_TASK'
-     203 |                 da_create_or_get(EXPAND_ID_TASK(p));
-         |                                  ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/deadline/deadline.h:85:82: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                                                                  ^~
-   kernel/trace/rv/monitors/nomiss/nomiss.c:203:34: note: in expansion of macro 'EXPAND_ID_TASK'
-     203 |                 da_create_or_get(EXPAND_ID_TASK(p));
-         |                                  ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/nomiss/nomiss.c: In function 'handle_sched_wakeup':
-   kernel/trace/rv/monitors/deadline/deadline.h:85:47: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                               ^~
-   kernel/trace/rv/monitors/nomiss/nomiss.c:209:33: note: in expansion of macro 'EXPAND_ID_TASK'
-     209 |                 da_handle_event(EXPAND_ID_TASK(tsk), sched_wakeup_nomiss);
-         |                                 ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/deadline/deadline.h:85:82: error: 'struct task_struct' has no member named 'dl'
-      85 | #define EXPAND_ID_TASK(tsk) get_entity_id(&tsk->dl, task_cpu(tsk), DL_TASK), &tsk->dl
-         |                                                                                  ^~
-   kernel/trace/rv/monitors/nomiss/nomiss.c:209:33: note: in expansion of macro 'EXPAND_ID_TASK'
-     209 |                 da_handle_event(EXPAND_ID_TASK(tsk), sched_wakeup_nomiss);
-         |                                 ^~~~~~~~~~~~~~
-   kernel/trace/rv/monitors/deadline/deadline.h: In function 'get_entity_id':
->> kernel/trace/rv/monitors/deadline/deadline.h:75:1: warning: control reaches end of non-void function [-Wreturn-type]
-      75 | }
-         | ^
+vim +640 drivers/accel/ivpu/ivpu_job.c
 
+40527034d1d571 Andrzej Kacprowski 2025-10-08  635
+85c9cc2d25f805 Karol Wachowski    2026-06-11  636  static struct ivpu_job *ivpu_job_signal(struct ivpu_device *vdev, u32 job_id, u32 job_status)
+40527034d1d571 Andrzej Kacprowski 2025-10-08  637  {
+40527034d1d571 Andrzej Kacprowski 2025-10-08  638  	struct ivpu_job *job;
+40527034d1d571 Andrzej Kacprowski 2025-10-08  639
+40527034d1d571 Andrzej Kacprowski 2025-10-08 @640  	lockdep_assert_held(&vdev->submitted_jobs_lock);
+40527034d1d571 Andrzej Kacprowski 2025-10-08  641
+40527034d1d571 Andrzej Kacprowski 2025-10-08  642  	job = xa_load(&vdev->submitted_jobs_xa, job_id);
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  643  	if (!job)
+85c9cc2d25f805 Karol Wachowski    2026-06-11  644  		return NULL;
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  645
+40527034d1d571 Andrzej Kacprowski 2025-10-08  646  	ivpu_job_remove_from_submitted_jobs(vdev, job_id);
+40527034d1d571 Andrzej Kacprowski 2025-10-08  647
+40527034d1d571 Andrzej Kacprowski 2025-10-08  648  	if (job->job_status == VPU_JSM_STATUS_SUCCESS) {
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  649  		if (job->file_priv->has_mmu_faults)
+40527034d1d571 Andrzej Kacprowski 2025-10-08  650  			job->job_status = DRM_IVPU_JOB_STATUS_ABORTED;
+40527034d1d571 Andrzej Kacprowski 2025-10-08  651  		else
+40527034d1d571 Andrzej Kacprowski 2025-10-08  652  			job->job_status = job_status;
+40527034d1d571 Andrzej Kacprowski 2025-10-08  653  	}
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  654
+40527034d1d571 Andrzej Kacprowski 2025-10-08  655  	job->bos[CMD_BUF_IDX]->job_status = job->job_status;
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  656  	dma_fence_signal(job->done_fence);
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  657
+7cb8d38a068291 Jakub Pawlak       2024-09-30  658  	trace_job("done", job);
+31660b406d872b Karol Wachowski    2025-04-01  659  	ivpu_dbg(vdev, JOB, "Job complete:  id %3u ctx %2d cmdq_id %u engine %d status 0x%x\n",
+40527034d1d571 Andrzej Kacprowski 2025-10-08  660  		 job->job_id, job->file_priv->ctx.id, job->cmdq_id, job->engine_idx,
+40527034d1d571 Andrzej Kacprowski 2025-10-08  661  		 job->job_status);
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  662
+58cde80f45a2b1 Stanislaw Gruszka  2023-11-13  663  	ivpu_stop_job_timeout_detection(vdev);
+58cde80f45a2b1 Stanislaw Gruszka  2023-11-13  664
+5bbccadaf33eea Karol Wachowski    2025-01-07  665  	if (!xa_empty(&vdev->submitted_jobs_xa))
+5bbccadaf33eea Karol Wachowski    2025-01-07  666  		ivpu_start_job_timeout_detection(vdev);
+5bbccadaf33eea Karol Wachowski    2025-01-07  667
+85c9cc2d25f805 Karol Wachowski    2026-06-11  668  	return job;
+85c9cc2d25f805 Karol Wachowski    2026-06-11  669  }
+85c9cc2d25f805 Karol Wachowski    2026-06-11  670
 
-vim +/dl_server +67 kernel/trace/rv/monitors/deadline/deadline.h
+:::::: The code at line 640 was first introduced by commit
+:::::: 40527034d1d5719f9e87ccd4382a83c6865b3d8f accel/ivpu: Return correct job error status
 
-b133207deb72609 Gabriele Monaco 2026-03-30  48  
-b133207deb72609 Gabriele Monaco 2026-03-30  49  /*
-b133207deb72609 Gabriele Monaco 2026-03-30  50   * Use negative numbers for the server.
-b133207deb72609 Gabriele Monaco 2026-03-30  51   * Currently only one fair server per CPU, may change in the future.
-b133207deb72609 Gabriele Monaco 2026-03-30  52   */
-b133207deb72609 Gabriele Monaco 2026-03-30  53  #define fair_server_id(cpu) (-cpu)
-b133207deb72609 Gabriele Monaco 2026-03-30  54  #define ext_server_id(cpu) (-cpu - num_possible_cpus())
-b133207deb72609 Gabriele Monaco 2026-03-30  55  #define NO_SERVER_ID (-2 * num_possible_cpus())
-b133207deb72609 Gabriele Monaco 2026-03-30  56  /*
-b133207deb72609 Gabriele Monaco 2026-03-30  57   * Get a unique id used for dl entities
-b133207deb72609 Gabriele Monaco 2026-03-30  58   *
-b133207deb72609 Gabriele Monaco 2026-03-30  59   * The cpu is not required for tasks as the pid is used there, if this function
-b133207deb72609 Gabriele Monaco 2026-03-30  60   * is called on a dl_se that for sure corresponds to a task, DL_TASK can be
-b133207deb72609 Gabriele Monaco 2026-03-30  61   * used in place of cpu.
-b133207deb72609 Gabriele Monaco 2026-03-30  62   * We need the cpu for servers as it is provided in the tracepoint and we
-b133207deb72609 Gabriele Monaco 2026-03-30  63   * cannot easily retrieve it from the dl_se (requires the struct rq definition).
-b133207deb72609 Gabriele Monaco 2026-03-30  64   */
-b133207deb72609 Gabriele Monaco 2026-03-30  65  static inline int get_entity_id(struct sched_dl_entity *dl_se, int cpu, u8 type)
-b133207deb72609 Gabriele Monaco 2026-03-30  66  {
-b133207deb72609 Gabriele Monaco 2026-03-30 @67  	if (dl_server(dl_se) && type != DL_TASK) {
-b133207deb72609 Gabriele Monaco 2026-03-30  68  		if (type == DL_SERVER_FAIR)
-b133207deb72609 Gabriele Monaco 2026-03-30  69  			return fair_server_id(cpu);
-b133207deb72609 Gabriele Monaco 2026-03-30  70  		if (type == DL_SERVER_EXT)
-b133207deb72609 Gabriele Monaco 2026-03-30  71  			return ext_server_id(cpu);
-b133207deb72609 Gabriele Monaco 2026-03-30  72  		return NO_SERVER_ID;
-b133207deb72609 Gabriele Monaco 2026-03-30  73  	}
-b133207deb72609 Gabriele Monaco 2026-03-30 @74  	return dl_task_of(dl_se)->pid;
-b133207deb72609 Gabriele Monaco 2026-03-30 @75  }
-b133207deb72609 Gabriele Monaco 2026-03-30  76  
-
-:::::: The code at line 67 was first introduced by commit
-:::::: b133207deb72609ad4da40c4d50128a5e150677b rv: Add nomiss deadline monitor
-
-:::::: TO: Gabriele Monaco <gmonaco@redhat.com>
-:::::: CC: Gabriele Monaco <gmonaco@redhat.com>
+:::::: TO: Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>
+:::::: CC: Karol Wachowski <karol.wachowski@linux.intel.com>
 
 -- 
 0-DAY CI Kernel Test Service
