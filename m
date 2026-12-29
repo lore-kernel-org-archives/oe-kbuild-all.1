@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798540920;
-	b=xcbKBxjjdQnUM7Lje+W1EiX7jJCBQBAZTDybR3iAkr3MLuOq/Ul196paU3swDPnkGjPp
-	 6A9sYc0xLMSzejFCBwGsbdxAq1YUxndVlwXDFv4IbTMmj4W0AKQ9SEXI3CezjjX73Tdy1
-	 yFjDBmlgWOyw57N6pCfjjkUHlRbqIGN//Ob8VONA8pegqGVN/E083D1LXcJJ8CnQcXu4t
-	 5PesH10ToraTr4PYMwrYIuQtewi82ZptD86uoDl9LWeX1g3kGrwM5ymlmyv+b56esHbnL
-	 d4vZj5OIGb/9SgM5bXfm2jvMJYL4iefrvI7EqPOFU58+bnt8R0b+NMaC741dGB60SsA==
+	t=1798540984;
+	b=i03aejZt0KyR0Al1bDrb/j+q3sps60Hdnf7vWZ1uJwTTJOTmmcmtUY5+1/wnwG5C5xgc
+	 9bW0oZaV8LyVh8gFEfOIBCXB6nRDa007CoifH+BiNDQUSMmlOJcKQPlj4IPYdEEM7del8
+	 jHFRF7N412ai2ML3TxmPiMjIDxBK5pY6dYUZr4s2dFrefMQL4Ykjo8I7+I1VN6ZmWiiFE
+	 4f7zGFQfKhMiauvhCYT0jQg3duxbONtUNz/DgmVJ9j1lvQeOPYPLIPy1QZjAHpaETJnpQ
+	 bsHQq68MKciWU+MBKnU1FRaSgpMcAllpH/jjWJuhzsLrEV2dmIhdR1KeHOsyKXFyuwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798540920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798540984;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
 	 MIME-Version:Content-Type;
-	bh=KHMs+tC89DAJRg8KtLPdIIRr8DCHusMElaDgu1lPzSU=;
-	b=Epls/034LMcxy7a8Mnd1DTdDQu2+WiXQjna2a8mxhvev/1UWmhuDeIK1Br6jasz5/VlN
-	 6zyok26SbMMFrnrsotKxd0mdGx/GmH8eXVe1F71BHbz1d0+Ij1IidfpI/NxXo/20ZJDRa
-	 5OS1l9IQE49TMEx4Gz3M5cXZlI3lpI0XINMoCS1BAyjn+TD/fp94UXF1qA7iF1Ep6vLP0
-	 DtKzjMHMxY0Z39/a8qQScx+TzX5hMDF1m7zNzrGAMqh315nRhJbnHt+R46zL23BNmCkoG
-	 LignfxWcvoiyULWe7C2xcG4DxhcqfrRR0bL9kXBctC1UWjMBKvGhwHOJssxDU3yUYbw==
+	bh=6/v4pe41wWZfZ1squQZidsXl9QxkNsliBREMC50E6Z8=;
+	b=qft+pfbQ3qNd2Dyd1Z+wYP+VmEirGGxVgIbRteTkfuonqoRLGSGSysAVRg2XsPrJXqFF
+	 4o63RORkueWc4lPPpYjRec8+GjMtEx2chKQYCG9QOkqf9qzvIi3Ky2De/Gv9CF8ekGKMS
+	 9aqWXQHi9U82W9aUvnQZvormSlWT+Wjew2U//7K58NVTlr+A4JFim5WKl3UD43wjVGzQq
+	 m7FgbkGdcTfcn//kckwxp6WYnJrCOjeKtGe9ls4in87L5o8FQxdaTGS7UVF1EUPHhOLcE
+	 fRR7oPW6db6G6MBzma5+CLYN45pjYuwjEqDlR2Haq4qCWleJJveub+yRQ9jbYWVEVvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=PzHMcEGk;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=etEErcYR;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEE1606A330
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 10:41:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CEE1606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B820606A693
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 10:43:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B820606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=PzHMcEGk
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=etEErcYR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=KHMs+tC89DAJRg8KtLPdIIRr8DCHusMElaDgu1lPzSU=;
-  b=PzHMcEGkPNdybb7HehmDKQDTTCOLgEpbsOGhapJRX+pdAsJYxISgI950
-   pKZLPDM+Zmema6bzu9AnXScqHnnKwY8w0dKFscqlL9gGqtZV96VDQRtn1
-   CR2gQbDTHTqKxIp7pzCW9V+E4yGPDygeJOhuRLDLPx8YnQBCT/y8NOmdU
-   4=;
-X-CSE-ConnectionGUID: GpzQEClQQ8yFjEpSD5KlDQ==
-X-CSE-MsgGUID: HkUVP7SbSxyEJYncKr8jDA==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+  bh=6/v4pe41wWZfZ1squQZidsXl9QxkNsliBREMC50E6Z8=;
+  b=etEErcYRerVe2pUTF3Gsb+NUk5D+tQtUNf4x2UfD1mvBMuQwgBNAaBhC
+   FDe01geXrIo6ulNKvUetm7oec8zrO6ueXTxQd+s3hkgtpDQTPo6gAVETx
+   56rokTswDIEdhFeIOU4Vo3D2PugKGGOLQ9oJ0JkxStHeoEUmPEiCKxTIN
+   0=;
+X-CSE-ConnectionGUID: Iwp+splHTLWBA6KNMFdLDA==
+X-CSE-MsgGUID: Gu5SkfY5TpWBUPRUkXmTkw==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
-   d="scan'208";a="166670081"
+   d="scan'208";a="312166039"
 Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 11:41:56 +0100
-Date: Tue, 29 Dec 2026 11:41:55 +0100 (CET)
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 11:43:01 +0100
+Date: Tue, 29 Dec 2026 11:43:01 +0100 (CET)
 From: Julia Lawall <julia.lawall@inria.fr>
-To: =?ISO-8859-15?Q?Piotr_Pi=F3rkowski?= <piotr.piorkowski@intel.com>
-cc: linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
-Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2202:1-20:
- pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held
- but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
- __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)) (fwd)
-Message-ID: <477a4311-8b11-c212-7cc0-be86da92fe95@inria.fr>
+To: K Prateek Nayak <kprateek.nayak@amd.com>
+cc: "Mario Limonciello (AMD)" <superm1@kernel.org>, 
+    linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: drivers/cpufreq/amd-pstate.c:1710:1-20: amd_pstate_change_driver_mode()
+ asserts &amd_pstate_driver_lock is held but lacks __must_hold(&amd_pstate_driver_lock)
+ or __must_hold_shared(&amd_pstate_driver_lock) (fwd)
+Message-ID: <d6aabb3a-8d49-64bf-90de-2a16913637c@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -65,107 +65,68 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323329-1144099211-1798540916=:4079"
+Content-Type: text/plain; charset=US-ASCII
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
-
---8323329-1144099211-1798540916=:4079
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8BIT
-
-Using __must_hold allows clang to check callsites.
+Using __must_hold lets clang check callsites.
 
 julia
 
 ---------- Forwarded message ----------
-Date: Tue, 29 Dec 2026 10:46:46 +0100
+Date: Tue, 29 Dec 2026 10:46:47 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2202:1-20:
-    pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held
-    but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-    __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+Subject: drivers/cpufreq/amd-pstate.c:1710:1-20: amd_pstate_change_driver_mode()
+     asserts &amd_pstate_driver_lock is held but lacks
+    __must_hold(&amd_pstate_driver_lock) or
+    __must_hold_shared(&amd_pstate_driver_lock)
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-CC: "Piotr Piórkowski" <piotr.piorkowski@intel.com>
+TO: K Prateek Nayak <kprateek.nayak@amd.com>
+CC: "Mario Limonciello (AMD)" <superm1@kernel.org>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-commit: 4f91e3a5b79f3962acff8038dfb89394496faa7d drm/xe/pf: Extract helpers for bulk EQ/PT provisioning
-date:   9 months ago
+commit: 9228169d2ae055ed09a163887fc59a710a5eb73b cpufreq/amd-pstate: Grab "amd_pstate_driver_lock" when toggling dynamic_epp
+date:   8 months ago
 :::::: branch date: 16 hours ago
-:::::: commit date: 9 months ago
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261229/20261229104154.vl369Liz-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+:::::: commit date: 8 months ago
+config: i386-randconfig-2104-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229104207.4a40HmCI-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 4f91e3a5b79f ("drm/xe/pf: Extract helpers for bulk EQ/PT provisioning")
+| Fixes: 9228169d2ae0 ("cpufreq/amd-pstate: Grab "amd_pstate_driver_lock" when toggling dynamic_epp")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229104154.vl369Liz-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261229104207.4a40HmCI-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:254:1-20: pf_pick_vf_config() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:427:1-20: pf_push_vf_cfg() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:462:1-20: pf_get_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:474:1-20: pf_set_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:862:1-20: pf_get_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:873:1-20: pf_set_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:905:1-20: pf_release_config_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1210:1-20: pf_get_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1221:1-20: pf_set_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1252:1-20: pf_release_config_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1481:1-20: pf_get_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1492:1-20: pf_set_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1623:1-20: pf_release_vf_config_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1766:1-20: xe_gt_sriov_pf_config_bulk_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1816:1-20: xe_gt_sriov_pf_config_get_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1835:1-20: xe_gt_sriov_pf_config_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2136:1-20: xe_gt_sriov_pf_config_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2175:1-20: xe_gt_sriov_pf_config_get_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
->> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2202:1-20: pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2369:1-20: xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2407:1-20: xe_gt_sriov_pf_config_get_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
->> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2434:1-20: pf_bulk_set_preempt_timeout() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2634:1-20: xe_gt_sriov_pf_config_force_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2650:1-20: pf_reset_config_sched() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2744:1-20: pf_reset_config_thresholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>> drivers/cpufreq/amd-pstate.c:1710:1-20: amd_pstate_change_driver_mode() asserts &amd_pstate_driver_lock is held but lacks __must_hold(&amd_pstate_driver_lock) or __must_hold_shared(&amd_pstate_driver_lock)
 
-vim +2202 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+vim +1710 drivers/cpufreq/amd-pstate.c
 
-ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2195
-4f91e3a5b79f396 Michal Wajdeczko 2026-04-02  2196  static int pf_bulk_set_exec_quantum(struct xe_gt *gt, u32 exec_quantum,
-4f91e3a5b79f396 Michal Wajdeczko 2026-04-02  2197  				    unsigned int first_vf, unsigned int num_vfs)
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2198  {
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2199  	unsigned int n;
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2200  	int err = 0;
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2201
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30 @2202  	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2203
-4f91e3a5b79f396 Michal Wajdeczko 2026-04-02  2204  	for (n = first_vf; n < first_vf + num_vfs; n++) {
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2205  		err = pf_provision_exec_quantum(gt, VFID(n), exec_quantum);
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2206  		if (err)
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2207  			break;
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2208  	}
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2209
-4f91e3a5b79f396 Michal Wajdeczko 2026-04-02  2210  	return pf_config_bulk_set_u32_done(gt, first_vf, num_vfs, exec_quantum,
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2211  					   pf_get_exec_quantum, "execution quantum",
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2212  					   exec_quantum_unit, n, err);
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2213  }
-4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2214
-
-:::::: The code at line 2202 was first introduced by commit
-:::::: 4610da71fc3e3f3726dc19c9acaa054b003113d6 drm/xe/pf: Add functions to bulk configure EQ/PT on GT
-
-:::::: TO: Michal Wajdeczko <michal.wajdeczko@intel.com>
-:::::: CC: Michal Wajdeczko <michal.wajdeczko@intel.com>
+abd61c08ef349a Perry Yuan      2023-01-31  1705
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1706  static int amd_pstate_change_driver_mode(int mode)
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1707  {
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1708  	int ret;
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1709
+9228169d2ae055 K Prateek Nayak 2026-05-08 @1710  	lockdep_assert_held(&amd_pstate_driver_lock);
+9228169d2ae055 K Prateek Nayak 2026-05-08  1711
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1712  	ret = amd_pstate_unregister_driver(0);
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1713  	if (ret)
+abd61c08ef349a Perry Yuan      2023-01-31  1714  		return ret;
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1715
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1716  	ret = amd_pstate_register_driver(mode);
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1717  	if (ret)
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1718  		return ret;
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1719
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1720  	return 0;
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1721  }
+3ca7bc818d8ccf Wyes Karny      2023-03-07  1722
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
---8323329-1144099211-1798540916=:4079--
