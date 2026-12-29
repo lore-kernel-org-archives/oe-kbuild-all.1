@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798574949;
-	b=t2RwHclXmfR4KuJCt+qdWnnSxK54xxRckgLZM20pjfYHxkWP7KgikIdMBQOxJmjf7Zdi
-	 oV7w/SAKlaNepNJ62n2z7rVql97n9vzpATSndSCVnHrSoODqQY2SqifBPvJseAd+t/GSR
-	 bXP2GMzyXMX3R2Bj5reOYX31YMr4C70KFCdVzLHB3OKui9gjJNhJdON6t6XGv/QtTWYOB
-	 +bbqU58Vs8SPA4O2QGUisehV9Cmqo33ITk6+XsSv6fXkcLKvnfqU3BhQR4OigGkrVhtmg
-	 O1AvvRp4py5f0A0x2VP6ExC+UxmxcpcIE2GccNG4z2LTzGhmOMt0oZieGzpiKMe/qjg==
+	t=1798575549;
+	b=bpWb+Mpc9uz1I/rP4SEKFwZhFX5y7J5ktE5O0pM/JQzqgQNWLETZsJ+DiPpe2dF+B6az
+	 A52LVW04NL1p+6MYTRL1om5wX/n34q+n26wyGGKThRN9DfGeR8NCY1hVm8qf8DFIeahKo
+	 rhOKrQVnk1rg82mHIUv89Zt1doe2K5SmabuPxNIACSLqodFnJ4W1EZnbomrkGTwyKL80d
+	 S1kpsE0658UljUxYpZDa0U+luPJryLFmJKM6n5bnbNyN9NYnnZWirBmZjNF3zJjU6Iha9
+	 Kql4E21VPVAdkzOdkkaMRnm5YZ3r0x4Ccjn0q7CIOODHKpSvLCQR09D3PYpyOK9BN4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798574949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575549;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=02ZoE74v3vmbtqNTvN9lUeQHSh5Hh8UiCMBlfQNgLns=;
-	b=sc2IufT830wlVyHeSDY8ULxPandp7wx/I9lAgzpOM+XbD5xWEyCEADuOulK90pt8JTN1
-	 RRpw+4WIR6z4p9roVGY9OxF57jJMjrBfwHoU+2Vw3NEpWnyicvRBMzR6as6NKLLLjGR3H
-	 kcp8v+AVlUCNb6iFAZXu5CVJJQX+jdHEqRJ1sap7VREBU7BJCWWzY8xzo+vp8AccqkjZf
-	 3djzqa26Y9T82dGNCOrRUcaUaGiXBrWoiz0aZURjRic2ewRA5Y4bbWUkkq4wtHhBy9ZkC
-	 crD0DfnTSxtxsxShb4hWcIfoprwGixZqL3wwQlr2TS05iQobKGOO4/wzL8Q2b++GiLA==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=/Q8ut4fPF/OzSDTcpeurtmzJRreanzo8zMK/TrKChiM=;
+	b=ZClKivF/SguHpvtChSXNVcsz7y+u8X2Z8vxjjUrZy7VM2xPXs5YTjBBHeQYr02yNWTGG
+	 tS9wJHDazO4ibqPUtQrWJyDrewRmQtAi+m6Z5lxTMKJu3SKTYnKcHzpalILbu2r9kYPZh
+	 ZjmbnVJXvfLdt+zBmKiz0sH3gDQn07uXbMw6fKRkm+ZLQ7/Wg72K9s28/TOJkIb99xQT4
+	 SX+nyPLTrBsw145xhuY9xWIMEtrnShOf5j5YFxZi6Lx79JCuf6WQyYi+afBhK9useva7d
+	 Ui7UmJBSYD66leWDPURqAo33QL/32CzHK8Z9EQ2WHjimv6fJb2hzQzj89zTJByV9ixg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YpWbYLuP;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wynxrw6H;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0ACE606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 20:09:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0ACE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D7D2606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 20:19:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D7D2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YpWbYLuP
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wynxrw6H
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798574948; x=1830110948;
-  h=date:from:to:cc:subject:message-id;
-  bh=02ZoE74v3vmbtqNTvN9lUeQHSh5Hh8UiCMBlfQNgLns=;
-  b=YpWbYLuPSpmZCpuQqVI2quISHBmC4RwE9KZP9f9/sqfDEBQ+WlZOchQn
-   KNsbzGHu1gmyVZYIapJUWZyaJ/UXHD3SxRHH2gPI5i6cqMAR0fpsa6UAb
-   gsbHOjqnZjV8B2YVDt8XOGHanGGL4//UgIqoiAgWzjpv3hyH7q8ArJYx0
-   G23rP7XS/J1SnE8TrJADM5/blQcPrd17C82IzpUQie9UVuo86sikG/FhF
-   OrbnBq4eLHytkIW6em04dtJvRfj+Egt7m5of/uffUIj9yk/uK5VWSlIQ+
-   CZeAOXmjpE/qNawXmITq2e6PY9/EtTVXuhQNQX3gJEQpxCILCviEGKp9u
+  t=1798575549; x=1830111549;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=/Q8ut4fPF/OzSDTcpeurtmzJRreanzo8zMK/TrKChiM=;
+  b=Wynxrw6HSyxgmosHnIl+WW42b4KBNND4MWnmcHQbdfvitaZxLxHpT/dM
+   u82RuyP2ug4CtBttDZhxEFVLJlSa3UUdOHo6hh/aqa2TH2RlGR6m2QXa/
+   IqgsICzVlE3TIQtgp8qpAIhrJVMaTYxm0zPXrLbek3xFDPeN05qn5OvOR
+   aMbaC1er5x1EpzyXukb6enw2PVDDEzn1B/1WNA3ZUeOohtVpR/wUDyrpj
+   j6cn7S4nmJL1QWuGIKeti9BM7DGifMfdWfiEiaqJf/ZmSL2ZnR3oUkJwL
+   x8m4xZjWLbMpD+gVSaEeFsZtVbAKxEGAPdJQUt25a5dr6N0CqQ14ab6xQ
    g==;
-X-CSE-ConnectionGUID: cgryZflaS9Cj9S7tl0Z3lQ==
-X-CSE-MsgGUID: 9+/U3gLPRiucnBtwfAiJ3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7645861"
+X-CSE-ConnectionGUID: iqVQV4FGQsmKlLKl7eUHUw==
+X-CSE-MsgGUID: xAC7yNydQtaRHripBA9oBQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7522615"
 X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7645861"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 12:09:07 -0800
-X-CSE-ConnectionGUID: BLvzpW6KReuwrUIK0sK+sg==
-X-CSE-MsgGUID: C79vyX15TQ6EyEaXAZ1yOg==
+   d="scan'208";a="7522615"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 12:19:08 -0800
+X-CSE-ConnectionGUID: ZC/3n8tSQz2Iwdm8MHZilQ==
+X-CSE-MsgGUID: utTrCkIER8ecFWP81XGePA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="20383585"
+   d="scan'208";a="20807776"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 29 Dec 2026 12:09:06 -0800
+  by orviesa001.jf.intel.com with ESMTP; 29 Dec 2026 12:19:06 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xidVH-000000004Kd-3qCA;
-	Tue, 29 Dec 2026 20:09:03 +0000
-Date: Tue, 29 Dec 2026 21:08:34 +0100
+	id 1xidey-000000004Kt-0TLL;
+	Tue, 29 Dec 2026 20:19:04 +0000
+Date: Tue, 29 Dec 2026 21:19:01 +0100
 From: kernel test robot <lkp@intel.com>
-To: steven@liquorix.net
+To: "Thomas =?utf-8?Q?Wei=C3=9Fschuh?= (Schneider Electric)" <thomas.weissschuh@linutronix.de>
 Cc: oe-kbuild-all@lists.linux.dev
-Subject: [zen:7.4/bbr3 1/2] ERROR: modpost: net/ipv4/tcp_bbr3.ko:
- symbol '__udivdi3' undefined!
-Message-ID: <20261229210657.NLtHg2kA-lkp@intel.com>
+Subject: [thomas-weissschuh:b4/auxclock-nanosleep 64/64]
+ kernel/time/aux_clocks_kunit_test.c:226:16: warning: overflow in expression;
+ result is -1'857'093'632 with type 'long'
+Message-ID: <20261229211303.zgUI1GOS-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -79,30 +80,135 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 
-Hi Oleksandr,
-
-First bad commit (maybe != root cause):
-
-tree:   https://github.com/zen-kernel/zen-kernel 7.4/bbr3
-head:   0451bf49c4988fadfcb90b16b71e1fa5c6bb9a48
-commit: 10fbba8dbfc5d8663fcac470093c7062b55ffcc5 [1/2] tcp/bbr3: add BBRv3 congestion control
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261229/20261229210657.NLtHg2kA-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229210657.NLtHg2kA-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/thomas.weissschuh/linux.git b4/auxclock-nanosleep
+head:   e8acf6dc4eb09f34d55db1fa93a8945f75107db1
+commit: e8acf6dc4eb09f34d55db1fa93a8945f75107db1 [64/64] test
+config: arm-randconfig-r2109-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229211303.zgUI1GOS-lkp@intel.com/config)
+compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229211303.zgUI1GOS-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229210657.NLtHg2kA-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261229211303.zgUI1GOS-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+All warnings (new ones prefixed by >>):
 
-ERROR: modpost: drivers/net/mdio/mdio-cavium.ko: symbol '__delay' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_of_clk_add_hw_provider' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_clk_hw_register' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'of_clk_hw_simple_get' undefined!
->> ERROR: modpost: net/ipv4/tcp_bbr3.ko: symbol '__udivdi3' undefined!
+>> kernel/time/aux_clocks_kunit_test.c:226:16: warning: overflow in expression; result is -1'857'093'632 with type 'long' [-Winteger-overflow]
+     226 |                 24 * 60 * 60 * NSEC_PER_SEC,
+         |                 ~~~~~~~~~~~~~^~~~~~~~~~~~~~
+   kernel/time/aux_clocks_kunit_test.c:225:7: warning: overflow in expression; result is 611'373'568 with type 'long' [-Winteger-overflow]
+     225 |                 181 * NSEC_PER_SEC,
+         |                 ~~~~^~~~~~~~~~~~~~
+   kernel/time/aux_clocks_kunit_test.c:224:7: warning: overflow in expression; result is -388'626'432 with type 'long' [-Winteger-overflow]
+     224 |                 180 * NSEC_PER_SEC,
+         |                 ~~~~^~~~~~~~~~~~~~
+   kernel/time/aux_clocks_kunit_test.c:223:7: warning: overflow in expression; result is -1'388'626'432 with type 'long' [-Winteger-overflow]
+     223 |                 179 * NSEC_PER_SEC,
+         |                 ~~~~^~~~~~~~~~~~~~
+   kernel/time/aux_clocks_kunit_test.c:222:7: warning: overflow in expression; result is -259'084'288 with type 'long' [-Winteger-overflow]
+     222 |                 120 * NSEC_PER_SEC,
+         |                 ~~~~^~~~~~~~~~~~~~
+   kernel/time/aux_clocks_kunit_test.c:221:6: warning: overflow in expression; result is -129'542'144 with type 'long' [-Winteger-overflow]
+     221 |                 60 * NSEC_PER_SEC,
+         |                 ~~~^~~~~~~~~~~~~~
+   kernel/time/aux_clocks_kunit_test.c:246:20: warning: overflow in expression; result is -1'474'836'480 with type 'long' [-Winteger-overflow]
+     246 |                         if (delta <= 20 * NSEC_PER_SEC) {
+         |                                      ~~~^~~~~~~~~~~~~~
+   kernel/time/aux_clocks_kunit_test.c:255:54: warning: overflow in expression; result is 1'474'836'480 with type 'long' [-Winteger-overflow]
+     255 |                 KUNIT_EXPECT_LE(test, ktime_mono_to_aux(&conv, -20 * NSEC_PER_SEC), conv.aux_base);
+         |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/kunit/test.h:1187:28: note: expanded from macro 'KUNIT_EXPECT_LE'
+    1187 |         KUNIT_EXPECT_LE_MSG(test, left, right, NULL)
+         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+   include/kunit/test.h:1192:8: note: expanded from macro 'KUNIT_EXPECT_LE_MSG'
+    1190 |         KUNIT_BINARY_INT_ASSERTION(test,                                       \
+         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    1191 |                                    KUNIT_EXPECTATION,                          \
+         |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    1192 |                                    left, <=, right,                            \
+         |                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    1193 |                                    fmt,                                        \
+         |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    1194 |                                     ##__VA_ARGS__)
+         |                                     ~~~~~~~~~~~~~~
+   include/kunit/test.h:922:9: note: expanded from macro 'KUNIT_BINARY_INT_ASSERTION'
+     918 |         KUNIT_BASE_BINARY_ASSERTION(test,                                      \
+         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     919 |                                     kunit_binary_assert,                       \
+         |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     920 |                                     kunit_binary_assert_format,                \
+         |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     921 |                                     assert_type,                               \
+         |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     922 |                                     left, op, right,                           \
+         |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     923 |                                     fmt,                                       \
+         |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     924 |                                     ##__VA_ARGS__)
+         |                                     ~~~~~~~~~~~~~~
+   include/kunit/test.h:888:31: note: expanded from macro 'KUNIT_BASE_BINARY_ASSERTION'
+     888 |         const typeof(left) __left = (left);                                    \
+         |                                      ^~~~
+   8 warnings generated.
+
+
+vim +226 kernel/time/aux_clocks_kunit_test.c
+
+   208	
+   209	/*
+   210	 * Conversions with large rations must never overflow and wrap around.
+   211	 */
+   212	static void mono_conv_large_ratio(struct kunit *test)
+   213	{
+   214		static const s8 percentages[] = {
+   215			-60,
+   216			60,
+   217		};
+   218	
+   219		static const ktime_t deltas[] = {
+   220			0,
+   221			60 * NSEC_PER_SEC,
+   222			120 * NSEC_PER_SEC,
+   223			179 * NSEC_PER_SEC,
+   224			180 * NSEC_PER_SEC,
+   225			181 * NSEC_PER_SEC,
+ > 226			24 * 60 * 60 * NSEC_PER_SEC,
+   227			KTIME_MAX / 2,
+   228			KTIME_MAX,
+   229		};
+   230	
+   231		for (size_t i = 0; i < ARRAY_SIZE(percentages); i++) {
+   232			ktime_t last_mono = KTIME_MIN, last_aux = KTIME_MIN;
+   233			struct tk_aux_mono_conv conv;
+   234	
+   235			setup_aux_mono_conv(&conv, percentages[i], 0, 0);
+   236	
+   237			for (size_t j = 0; j < ARRAY_SIZE(deltas); j++) {
+   238				ktime_t delta = deltas[j];
+   239				ktime_t mono, aux;
+   240	
+   241				mono = ktime_aux_to_mono(&conv, delta);
+   242				KUNIT_EXPECT_GE_MSG(test, mono, conv.mono_base, "delta=%lld", delta);
+   243				KUNIT_EXPECT_GE_MSG(test, mono, last_mono, "delta=%lld", delta);
+   244				last_mono = mono;
+   245	
+   246				if (delta <= 20 * NSEC_PER_SEC) {
+   247					aux = ktime_mono_to_aux(&conv, delta);
+   248					KUNIT_EXPECT_GE_MSG(test, aux, conv.aux_base, "delta=%lld", delta);
+   249					KUNIT_EXPECT_GE_MSG(test, aux, last_aux, "delta=%lld", delta);
+   250					last_aux = aux;
+   251				}
+   252			}
+   253	
+   254			KUNIT_EXPECT_LE(test, ktime_aux_to_mono(&conv, KTIME_MIN), conv.mono_base);
+   255			KUNIT_EXPECT_LE(test, ktime_mono_to_aux(&conv, -20 * NSEC_PER_SEC), conv.aux_base);
+   256		}
+   257	}
+   258	
 
 -- 
 0-DAY CI Kernel Test Service
