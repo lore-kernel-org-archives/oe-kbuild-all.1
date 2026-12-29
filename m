@@ -1,82 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798525219;
-	b=OE9IIrTeCKWJxnEuuZgNtKVcIo/vPvPidihqCC4gW5JwFzFd3fLX3oAaJwczsPgoydPO
-	 i/aZIM1FNswAJRKYQz3s7O7YEz91p7ryWltxqzJ/Gz5OV2wFGopUt0i4dWVn+7JBfEZ6P
-	 SX+ran0c1tW453rrw3WcVJf8kOess1qOPKJUVWUWieg2XBavc3I+ak3GdiDR2dBhXu5OK
-	 k5lL0Fe/sQauJ8nLTHf2PZs2urd54TQzm3g65qt7Rc43q8nZG1lDqc/bdbZzWq/De77iD
-	 mo+wT1TCC/d+Jg/2wpE8+b/t8dhXdUlqN9/BsLlD7WEKprp/J3TdhFjFjBjFBCEEtiA==
+	t=1798529364;
+	b=3kjTgfZ7NwhSspeSFXS3w4RweA8ymYDy7p7m6wTxPy5CLyamas8Nz/Jg4j3oDKi8cAGS
+	 uKq3vTywfg+gzjgxXMS5h4xaqz/eLf7hmyQr9NzwEfmDFZVji7ClJam4KvIhGsrWoFdiN
+	 IEsVOY75+HwYq2ahR3F9aBc9C+0waa7tSyLolGVft1iW9tAxhgE0vTxf6NhA6qBun1/sT
+	 UHevhfWsVEIAqILAHQBCcMzZgwnvmRRs+zTOTN4oX1GXG0qN7PD6eK3R5pRmaHJxByUrc
+	 46hWdx/BgA1qe+5xHhxB+YpIxfZPNuppuP3iW/xa+AWJBeGuHSmuKCMDc9kxcUaIIXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798525219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529364;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=uFVv7MZPZhYGYjn7bCCpl2ugU7JjaIva9JVZLF4TZ+o=;
-	b=h4qz3PfEAgFVbncAI/eL01baqT46ZJQTR1lTXz0mqqs55BGgNxVp2PwtYUmYUOG5tMbD
-	 C7M5S4wb2bcJXzm5KiG6BgzVImZZx7fPtdDXBv26XvS5NQZOjZuaGDGNn3OkDjveXYuUf
-	 rKLEafoHPlRPqIubgXf2B/yDXs/qleOq/S2fpAloWWMTg+DpXZPCq1dybn2mQyqJQ1dC9
-	 16172zwszhvQq34IhSRUIipTD6lIYOqUov0LrJqBncWPTN+PowqSPVnSacjRv8Xaf2k1q
-	 7CPsm3ZIblhpMSUnvoTDAjinpULB3Swq/NSOZPDYR3Ze3iNrCSiYqwNvS05OevBjn3Q==
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=C9XL9ugaLxf+ZvFWgq0PXzah/nOcZm+6cdxYanv6qxo=;
+	b=3/EGFOdvK9axNuiDfD6Rt3ql2oeNhlQeexXHvo7FU4iMiHH2hrQGa/P8am0Me7NTY0or
+	 4NCUJqLfdwTxkM45D8jZahIp1S3UmfQabP9zAL1HVE8H30tgBcwiK29J+w8HWiwO2KPjP
+	 vNGtPr2gfAf7aTlWAvDUJJ3mOfpaiiqJC3cPXQyfarRKJ79nJ7ZcdIb9MN1PkznRwVOZk
+	 YDlEcC1BK8mgphvtQbUd9TGLFO4LLY7P82lAkE4jqxWN2PRFGBxMTyMJI2hG66U3enV7c
+	 BaCki3QGcaayFUJm/lWHfyeHvDQUKmUaNVBFk5YjmC4zucYqE8UKx/MANIbd22Mfiow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q5WoSkP1;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=gkPtE2PG;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63ACC606A31F;
-	Tue, 29 Dec 2026 06:20:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63ACC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C7E606A330
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 07:29:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08C7E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q5WoSkP1
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=gkPtE2PG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798525219; x=1830061219;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=uFVv7MZPZhYGYjn7bCCpl2ugU7JjaIva9JVZLF4TZ+o=;
-  b=Q5WoSkP1yGVwZ2qm/JPSf1UgiggurQoWEHnebvTyXHZ2rhGPBzd+XMYE
-   cb+TiEQKzInHClJdi+0238NWDzkgTZnW76oCpKw655flDO5MFyjEJij8r
-   j59WibT89WAPtI0YtynwuDwQnZez1KfNBoRc6VuTFlohKlA7hLovJVFdY
-   f/8ltgFLL954+lPP0Oh5sJ7O8pHK6nGFj55r3V3t2YMCYS0iUuyOQdbMt
-   XQI/7TbPMMoWrhSx+fTIt14kAQYCCOjcGz/KfFmpo9sag9WBY0qWu7jH8
-   jJVbR/nufWhFhasFAUwrRbEq64prTJ2UAEEhXkXUOjcHyaTToqUCRSfts
-   A==;
-X-CSE-ConnectionGUID: 9QgDg6gfQBuhcnA18Cj12A==
-X-CSE-MsgGUID: 16QT/34rS22edZpWkX9IEg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7493794"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7493794"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 22:20:18 -0800
-X-CSE-ConnectionGUID: yIBd2TaDQm2om3RteTXQUQ==
-X-CSE-MsgGUID: tXH3VCa3QcCMA+S0T4tCwg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20693987"
-Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
-  by fmviesa009.fm.intel.com with ESMTP; 28 Dec 2026 22:20:15 -0800
-Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiQZA-00000000GGk-3uOy;
-	Tue, 29 Dec 2026 06:20:12 +0000
-Date: Tue, 29 Dec 2026 14:19:30 +0800
-From: kernel test robot <lkp@intel.com>
-To: Cong Nguyen <congnt264@gmail.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] intel_th: Free IRQs before removing subdevices and
- on alloc error
-Message-ID: <20261229140900.oPGT9aN4-lkp@intel.com>
-References: <20261228151934.454791-1-congnt264@gmail.com>
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=C9XL9ugaLxf+ZvFWgq0PXzah/nOcZm+6cdxYanv6qxo=;
+  b=gkPtE2PGscdO5hSiviz9BzSdacvTx2oTvKwMKiGvWpVWXHuAfWGkc3T8
+   BFSdMP7SWtOhgpwW3okEnIwoEqJEw9lCOPym+L1fPNUqWRy/XJXGCJbeD
+   Pw3fOTJ3VX9DcrHZFRX9WOix9Bm6cbtz+7mpt9/KJcRdxRA47/eAMnz/W
+   E=;
+X-CSE-ConnectionGUID: 15Lg6Kf/QsSrNbDDNLyEjA==
+X-CSE-MsgGUID: BOfD/iBORySV/Kd44bgjPQ==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
+   d="scan'208";a="166660755"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:29:19 +0100
+Date: Tue, 29 Dec 2026 08:29:18 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Jeff Layton <jlayton@kernel.org>
+cc: Chuck Lever <cel@kernel.org>, linux-kernel@vger.kernel.org, 
+    oe-kbuild-all@lists.linux.dev
+Subject: fs/nfsd/nfssvc.c:275:1-20: __nfsd_startup_generic() asserts
+ &nfsd_global_mutex is held but lacks __must_hold(&nfsd_global_mutex) or
+ __must_hold_shared(&nfsd_global_mutex) (fwd)
+Message-ID: <5567399b-58ab-4f3c-ff26-a686c997c8fd@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -86,138 +65,78 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228151934.454791-1-congnt264@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
 
-Hi Cong,
+Using __must_hold allows clang to check the call sites.
 
-kernel test robot noticed the following build warnings:
+julia
 
-[auto build test WARNING on linus/master]
-[also build test WARNING on v7.4 next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+---------- Forwarded message ----------
+Date: Tue, 29 Dec 2026 08:03:17 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: fs/nfsd/nfssvc.c:275:1-20: __nfsd_startup_generic() asserts
+    &nfsd_global_mutex is held but lacks __must_hold(&nfsd_global_mutex) or
+    __must_hold_shared(&nfsd_global_mutex)
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Cong-Nguyen/intel_th-msu-Cancel-msc-work-on-remove/20261228-221934
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261228151934.454791-1-congnt264%40gmail.com
-patch subject: [PATCH 1/2] intel_th: Free IRQs before removing subdevices and on alloc error
-config: x86_64-rhel-9.9-rust (https://download.01.org/0day-ci/archive/20261229/20261229140900.oPGT9aN4-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229140900.oPGT9aN4-lkp@intel.com/reproduce)
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Jeff Layton <jlayton@kernel.org>
+CC: Chuck Lever <cel@kernel.org>
+
+Hi Jeff,
+
+FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+commit: b2e509c3a64c256625acb0b5387526427b55ee5c nfsd: rename nfsd_mutex to nfsd_global_mutex
+date:   2 weeks ago
+:::::: branch date: 13 hours ago
+:::::: commit date: 2 weeks ago
+config: sh-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229075333.FFM1QBbS-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: b2e509c3a64c ("nfsd: rename nfsd_mutex to nfsd_global_mutex")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229140900.oPGT9aN4-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261229075333.FFM1QBbS-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+>> fs/nfsd/nfssvc.c:275:1-20: __nfsd_startup_generic() asserts &nfsd_global_mutex is held but lacks __must_hold(&nfsd_global_mutex) or __must_hold_shared(&nfsd_global_mutex)
 
->> drivers/hwtracing/intel_th/core.c:949:1: warning: unused label 'err_chrdev' [-Wunused-label]
-     949 | err_chrdev:
-         | ^~~~~~~~~~~
-   1 warning generated.
+vim +275 fs/nfsd/nfssvc.c
 
-
-vim +/err_chrdev +949 drivers/hwtracing/intel_th/core.c
-
-aac8da65174a35 Alexander Shishkin 2019-05-03  869  
-39f4034693b7c7 Alexander Shishkin 2015-09-22  870  /**
-39f4034693b7c7 Alexander Shishkin 2015-09-22  871   * intel_th_alloc() - allocate a new Intel TH device and its subdevices
-39f4034693b7c7 Alexander Shishkin 2015-09-22  872   * @dev:	parent device
-73656a6ab6d428 Randy Dunlap       2025-01-10  873   * @drvdata:	data private to the driver
-db73a059de00ee Alexander Shishkin 2019-05-03  874   * @devres:	resources indexed by th_mmio_idx
-73656a6ab6d428 Randy Dunlap       2025-01-10  875   * @ndevres:	number of entries in the @devres resources
-39f4034693b7c7 Alexander Shishkin 2015-09-22  876   */
-39f4034693b7c7 Alexander Shishkin 2015-09-22  877  struct intel_th *
-a525ed1787abfc Alexander Shishkin 2021-04-14  878  intel_th_alloc(struct device *dev, const struct intel_th_drvdata *drvdata,
-62a593022c3238 Alexander Shishkin 2019-05-03  879  	       struct resource *devres, unsigned int ndevres)
-39f4034693b7c7 Alexander Shishkin 2015-09-22  880  {
-62a593022c3238 Alexander Shishkin 2019-05-03  881  	int err, r, nr_mmios = 0;
-39f4034693b7c7 Alexander Shishkin 2015-09-22  882  	struct intel_th *th;
-661b0df8489a35 Alexander Shishkin 2017-08-23  883  
-bf4afc53b77aea Linus Torvalds     2026-02-21  884  	th = kzalloc_obj(*th);
-39f4034693b7c7 Alexander Shishkin 2015-09-22  885  	if (!th)
-39f4034693b7c7 Alexander Shishkin 2015-09-22  886  		return ERR_PTR(-ENOMEM);
-39f4034693b7c7 Alexander Shishkin 2015-09-22  887  
-0f373e6d91b9dd Christophe JAILLET 2024-04-14  888  	th->id = ida_alloc(&intel_th_ida, GFP_KERNEL);
-39f4034693b7c7 Alexander Shishkin 2015-09-22  889  	if (th->id < 0) {
-39f4034693b7c7 Alexander Shishkin 2015-09-22  890  		err = th->id;
-39f4034693b7c7 Alexander Shishkin 2015-09-22  891  		goto err_alloc;
-39f4034693b7c7 Alexander Shishkin 2015-09-22  892  	}
-39f4034693b7c7 Alexander Shishkin 2015-09-22  893  
-39f4034693b7c7 Alexander Shishkin 2015-09-22  894  	th->major = __register_chrdev(0, 0, TH_POSSIBLE_OUTPUTS,
-39f4034693b7c7 Alexander Shishkin 2015-09-22  895  				      "intel_th/output", &intel_th_output_fops);
-39f4034693b7c7 Alexander Shishkin 2015-09-22  896  	if (th->major < 0) {
-39f4034693b7c7 Alexander Shishkin 2015-09-22  897  		err = th->major;
-39f4034693b7c7 Alexander Shishkin 2015-09-22  898  		goto err_ida;
-39f4034693b7c7 Alexander Shishkin 2015-09-22  899  	}
-62a593022c3238 Alexander Shishkin 2019-05-03  900  	th->irq = -1;
-39f4034693b7c7 Alexander Shishkin 2015-09-22  901  	th->dev = dev;
-3321371b5d6484 Alexander Shishkin 2017-08-18  902  	th->drvdata = drvdata;
-39f4034693b7c7 Alexander Shishkin 2015-09-22  903  
-db73a059de00ee Alexander Shishkin 2019-05-03  904  	for (r = 0; r < ndevres; r++)
-62a593022c3238 Alexander Shishkin 2019-05-03  905  		switch (devres[r].flags & IORESOURCE_TYPE_BITS) {
-62a593022c3238 Alexander Shishkin 2019-05-03  906  		case IORESOURCE_MEM:
-62a593022c3238 Alexander Shishkin 2019-05-03  907  			th->resource[nr_mmios++] = devres[r];
-62a593022c3238 Alexander Shishkin 2019-05-03  908  			break;
-62a593022c3238 Alexander Shishkin 2019-05-03  909  		case IORESOURCE_IRQ:
-aac8da65174a35 Alexander Shishkin 2019-05-03  910  			err = devm_request_irq(dev, devres[r].start,
-aac8da65174a35 Alexander Shishkin 2019-05-03  911  					       intel_th_irq, IRQF_SHARED,
-aac8da65174a35 Alexander Shishkin 2019-05-03  912  					       dev_name(dev), th);
-aac8da65174a35 Alexander Shishkin 2019-05-03  913  			if (err)
-988485d85937c4 Cong Nguyen        2026-12-28  914  				goto err_irq;
-aac8da65174a35 Alexander Shishkin 2019-05-03  915  
-62a593022c3238 Alexander Shishkin 2019-05-03  916  			if (th->irq == -1)
-62a593022c3238 Alexander Shishkin 2019-05-03  917  				th->irq = devres[r].start;
-ab832e38e4f0f4 Alexander Shishkin 2019-12-17  918  			th->num_irqs++;
-62a593022c3238 Alexander Shishkin 2019-05-03  919  			break;
-62a593022c3238 Alexander Shishkin 2019-05-03  920  		default:
-62a593022c3238 Alexander Shishkin 2019-05-03  921  			dev_warn(dev, "Unknown resource type %lx\n",
-62a593022c3238 Alexander Shishkin 2019-05-03  922  				 devres[r].flags);
-62a593022c3238 Alexander Shishkin 2019-05-03  923  			break;
-62a593022c3238 Alexander Shishkin 2019-05-03  924  		}
-62a593022c3238 Alexander Shishkin 2019-05-03  925  
-62a593022c3238 Alexander Shishkin 2019-05-03  926  	th->num_resources = nr_mmios;
-a753bfcfdb1f31 Alexander Shishkin 2017-08-10  927  
-d7b1787161b78a Alexander Shishkin 2016-02-15  928  	dev_set_drvdata(dev, th);
-d7b1787161b78a Alexander Shishkin 2016-02-15  929  
-142dfeb2020960 Alexander Shishkin 2016-06-22  930  	pm_runtime_no_callbacks(dev);
-142dfeb2020960 Alexander Shishkin 2016-06-22  931  	pm_runtime_put(dev);
-142dfeb2020960 Alexander Shishkin 2016-06-22  932  	pm_runtime_allow(dev);
-142dfeb2020960 Alexander Shishkin 2016-06-22  933  
-a753bfcfdb1f31 Alexander Shishkin 2017-08-10  934  	err = intel_th_populate(th);
-a753bfcfdb1f31 Alexander Shishkin 2017-08-10  935  	if (err) {
-a753bfcfdb1f31 Alexander Shishkin 2017-08-10  936  		/* free the subdevices and undo everything */
-a753bfcfdb1f31 Alexander Shishkin 2017-08-10  937  		intel_th_free(th);
-a753bfcfdb1f31 Alexander Shishkin 2017-08-10  938  		return ERR_PTR(err);
-a753bfcfdb1f31 Alexander Shishkin 2017-08-10  939  	}
-39f4034693b7c7 Alexander Shishkin 2015-09-22  940  
-39f4034693b7c7 Alexander Shishkin 2015-09-22  941  	return th;
-39f4034693b7c7 Alexander Shishkin 2015-09-22  942  
-988485d85937c4 Cong Nguyen        2026-12-28  943  err_irq:
-988485d85937c4 Cong Nguyen        2026-12-28  944  	while (--r >= 0) {
-988485d85937c4 Cong Nguyen        2026-12-28  945  		if ((devres[r].flags & IORESOURCE_TYPE_BITS) == IORESOURCE_IRQ)
-988485d85937c4 Cong Nguyen        2026-12-28  946  			devm_free_irq(dev, devres[r].start, th);
-988485d85937c4 Cong Nguyen        2026-12-28  947  	}
-988485d85937c4 Cong Nguyen        2026-12-28  948  
-aac8da65174a35 Alexander Shishkin 2019-05-03 @949  err_chrdev:
-aac8da65174a35 Alexander Shishkin 2019-05-03  950  	__unregister_chrdev(th->major, 0, TH_POSSIBLE_OUTPUTS,
-aac8da65174a35 Alexander Shishkin 2019-05-03  951  			    "intel_th/output");
-aac8da65174a35 Alexander Shishkin 2019-05-03  952  
-39f4034693b7c7 Alexander Shishkin 2015-09-22  953  err_ida:
-0f373e6d91b9dd Christophe JAILLET 2024-04-14  954  	ida_free(&intel_th_ida, th->id);
-39f4034693b7c7 Alexander Shishkin 2015-09-22  955  
-39f4034693b7c7 Alexander Shishkin 2015-09-22  956  err_alloc:
-39f4034693b7c7 Alexander Shishkin 2015-09-22  957  	kfree(th);
-39f4034693b7c7 Alexander Shishkin 2015-09-22  958  
-39f4034693b7c7 Alexander Shishkin 2015-09-22  959  	return ERR_PTR(err);
-39f4034693b7c7 Alexander Shishkin 2015-09-22  960  }
-39f4034693b7c7 Alexander Shishkin 2015-09-22  961  EXPORT_SYMBOL_GPL(intel_th_alloc);
-39f4034693b7c7 Alexander Shishkin 2015-09-22  962  
+4ad9a344be2291b Jeff Layton          2010-07-19  270
+0ffc313d018bbd0 Jeff Layton          2026-09-22  271  static int __nfsd_startup_generic(void)
+bda9cac1db8ab04 Stanislav Kinsbursky 2012-12-06  272  {
+bda9cac1db8ab04 Stanislav Kinsbursky 2012-12-06  273  	int ret;
+bda9cac1db8ab04 Stanislav Kinsbursky 2012-12-06  274
+b2e509c3a64c256 Jeff Layton          2026-09-22 @275  	lockdep_assert_held(&nfsd_global_mutex);
+0ffc313d018bbd0 Jeff Layton          2026-09-22  276
+4539f14981ce02d Stanislav Kinsbursky 2012-12-06  277  	if (nfsd_users++)
+bda9cac1db8ab04 Stanislav Kinsbursky 2012-12-06  278  		return 0;
+bda9cac1db8ab04 Stanislav Kinsbursky 2012-12-06  279
+65294c1f2c5e72b Jeff Layton          2019-08-18  280  	ret = nfsd_file_cache_init();
+65294c1f2c5e72b Jeff Layton          2019-08-18  281  	if (ret)
+65294c1f2c5e72b Jeff Layton          2019-08-18  282  		goto dec_users;
+d9499a95716db0d Kinglong Mee         2014-07-30  283
+bda9cac1db8ab04 Stanislav Kinsbursky 2012-12-06  284  	ret = nfs4_state_start();
+bda9cac1db8ab04 Stanislav Kinsbursky 2012-12-06  285  	if (ret)
+501cb1849f86596 Jeff Layton          2019-08-18  286  		goto out_file_cache;
+bda9cac1db8ab04 Stanislav Kinsbursky 2012-12-06  287  	return 0;
+bda9cac1db8ab04 Stanislav Kinsbursky 2012-12-06  288
+65294c1f2c5e72b Jeff Layton          2019-08-18  289  out_file_cache:
+65294c1f2c5e72b Jeff Layton          2019-08-18  290  	nfsd_file_cache_shutdown();
+d9499a95716db0d Kinglong Mee         2014-07-30  291  dec_users:
+d9499a95716db0d Kinglong Mee         2014-07-30  292  	nfsd_users--;
+bda9cac1db8ab04 Stanislav Kinsbursky 2012-12-06  293  	return ret;
+bda9cac1db8ab04 Stanislav Kinsbursky 2012-12-06  294  }
+bda9cac1db8ab04 Stanislav Kinsbursky 2012-12-06  295
 
 -- 
 0-DAY CI Kernel Test Service
