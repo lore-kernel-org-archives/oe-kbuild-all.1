@@ -1,60 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798531016;
-	b=ntVXOFyMVD6hnsr2XpqAfK0VWLd8sb+azOKZ6h91yWxNI2TJE9jnWUJljMILTcnJv/Do
-	 7gOAot8x3cYYLV+9jY6H+rqOFsDsNqPqCdljsYfBE+A8KonGtdIFnKj9BGkpolvLpgarE
-	 YfDuRAwOOEy8BHSv3dEVBiUpUJ93yAA55aA65Tss2UkWBZaQJTtPH4C8LR88ELMgJRbTb
-	 z4OXLU4/RDui2lmDOjAYBegh38OMFCO3v0SgrtIFgtj10BV1Fmu7O7vz7elWZL5gfN+nP
-	 sHlE2LyqiQA/njDkoSVy4VwTK7EXSy42m1FgkqvHdXl0QRnnH6WBUBAULa8gL2nyjmg==
+	t=1798532666;
+	b=gg3c1H9H8ODwkB2TMnP6KQhlpslh5OUKUQ3WAP+TsKBOx+LfDUR3mcEJTqCXgnAfjV3f
+	 WvCEqg6298YJzvHuiqBNuyrHqgUt9pNd7c0J7CwbRKhO+BATVaya/SRduAUJ/wOIT5gbb
+	 vDfY9dOnSUuHu6SohoWDhHOTHfMdS6k5uG8LX18PmKnhk4cvpS4aQabxCegToqliUXs1+
+	 mU9oQH4hBhGHEuOlBYVFFHP7SZsV7i0dBWgA192NS/NGPh9lTuB11Vx5wYpvpeGUqB7mc
+	 Lm2z4O0Jl3qfqokJD+L7jC0/jCUVPh1cGA60SniA0KAWyTGOjwo5rlZq8A6mYWdrJwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798531016;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=M6iWCjN1Cj6Fdxk61aTlvTcxh76xX7pEMBJdC+GXjsA=;
-	b=fr2Gl6soz9VD9LpsaO5V/LyyRJnfGm+CY6Ytayk3EeWXfCJXmtoXIm7HDUg6Bwj2L7zi
-	 4ELdPSTdmVFDkvzSWSNGWahn0glolOGtVrLySMlFSiUb+n7A1XYoglpdvjshET+1fEabN
-	 RsXVNhhDgqQU2ZZB1/t5bb1nIy16FjRJpKY3DQqmJqzp4KpPtc6iYQV4Ih/bfpqOjoGDq
-	 5tGetpGWUMe/jRoTW+EvNww99bLYrGY8+kxZt9fAGBQETD/DkCuMxdysLUANT6vaxriuI
-	 oFF3TCL0kGpsXuc4Y5XHuicBCbh9ZaEiJkBwCXcKfaD1sXtdJtOFisFvxWH17ilz4lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532666;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=AmHbTUsZSHWoeUluW6gm1XGXaRSoigntucOxidzyyN8=;
+	b=FtjTySQkvzthBfolZx4ZF9Fwzc/ZraMs6eDuyKk3ey45Puphw1ComNbTo6ZvJLKNxtfH
+	 RcyQBu6WAyZp0FUfvQVwsMarCsLRet9pdTvmZTFl4aPe6wBkwnd/rMNvuqk6g/1XERj0q
+	 Kk2P2IZONKc/7NmQpViVZfX8GasaGE9poaFDbi1XQtkQ8+DyynjBR4ZevipxnGq4gTuHx
+	 WPFbyFpotEGO0EgClQmKG0Gwn5gRTam4lJnPCFybODZVaGsPjlYy7o+ysxJ2ideqFh7ZN
+	 B0pEVqD4ZHn0jCw0W8+Xn82rBNbCAFwnxglqBN+UKpwm7JIO7hh+Abpq00gix0wZhjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=hjNxjyxC;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=leap-io-kernel.com;
+	spf=pass smtp.mailfrom=leap-io-kernel.com;
+	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=EHhpItZP;
+	arc=none smtp.remote-ip=103.209.128.189
+Received: from mail-m128189.netease.com (mail-m128189.netease.com [103.209.128.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50C7606A330
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 07:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A50C7606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA6F606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 08:24:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA6F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=hjNxjyxC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=M6iWCjN1Cj6Fdxk61aTlvTcxh76xX7pEMBJdC+GXjsA=;
-  b=hjNxjyxCZzM9m5/fV9Zpib5hNrWw1t5bM/fP5Jtk85YUe5iLMQMTwqNc
-   9dOkLfGRIWkOdZBm/5V/geYOY3cnC5bQ96xaG5HcXgTIjQTEDUmH1he06
-   x6l2SLr/ZGYrKvrGPUtqJq38+GrIqXFZqcZTyw9HPzJeITmOdDVlOUe1S
-   g=;
-X-CSE-ConnectionGUID: oCTZ4qSPRX6X1mZtAbevUw==
-X-CSE-MsgGUID: kQeRNK6rQ1iw8Wm/mQeMgw==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
-   d="scan'208";a="312150275"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:56:52 +0100
-Date: Tue, 29 Dec 2026 08:56:52 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Johannes Berg <johannes.berg@intel.com>
-cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: net/wireless/reg.c:3674:1-20: regulatory_hint_disconnect() asserts
- &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or
- __must_hold_shared(&cfg80211_mutex); check prototype (fwd)
-Message-ID: <f4fb7252-92e9-1d9c-35f9-d5b7e167ad1@inria.fr>
+	dkim=pass (2048-bit key, unprotected) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=EHhpItZP
+Received: from [10.0.103.19] (unknown [124.90.103.159])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7296af689;
+	Tue, 29 Dec 2026 16:24:12 +0800 (GMT+08:00)
+Message-ID: <d7a93ad3-bee1-459d-9965-e37ee0b683bf@leap-io-kernel.com>
+Date: Tue, 29 Dec 2026 16:24:10 +0800
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -64,94 +48,201 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: drivers/scsi/leapraid/leapraid_os.c:185:1-20: leapraid_issue_tm()
+ asserts &adapter->driver_cmds.tm_cmd.mutex is held but lacks
+ __must_hold(&adapter->driver_cmds.tm_cmd.mutex) or
+ __must_hold_shared(&adapter->driver_cmds.tm_cmd.mutex); check prototype (fwd)
+To: Julia Lawall <julia.lawall@inria.fr>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+ Damien Le Moal <dlemoal@kernel.org>, Hannes Reinecke <hare@kernel.org>
+References: <cfb0c1ee-bbb8-222b-d8b9-e691f8540e14@inria.fr>
+From: Dongdong Hao <doubled@leap-io-kernel.com>
+In-Reply-To: <cfb0c1ee-bbb8-222b-d8b9-e691f8540e14@inria.fr>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2c0e65e7f03aekunm9a696a8485ebf6
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSEJPVk5MSxpLQhlNT0IeGVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VQktVSktIVUpOQllXWRYaDxIVHRRZQVlLVUtVS1
+	VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=EHhpItZPCcVlOds2TtfnKk2XRYwbQt70hAnnV5/5/cxZlJj3c40b7o2yPhzIbIE7OfI8LOYCbLd3mlS2F/zQmMCVV9rZ2pePvCRe+ZleTpNDPqZ7LF+tMUbSLGAEbPiYw9RtzlTXG31D+4ffeSNHDt4ktvkanrSWDO4nrkOprInu3P8Mdbkzob2Ag+nIoqhG9MoQdOBsd89J6Vlt/Qqrph+FWGRhbcYQYJDf0sOC2o//oLIrERi3LmPEFhmO2KdqNQkbJJCBpncuO33+UOnLJIB1GZL9FxoRQLHER6RHXkToGwGbVIsj03krDKhsaOFkPGm/mYnPonTeQRWLQc2xnA==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
+	bh=AmHbTUsZSHWoeUluW6gm1XGXaRSoigntucOxidzyyN8=;
+	h=date:mime-version:subject:message-id:from;
 
-Using __must_hold allows clang to check the callers.
+在 2026/12/29 0:38, Julia Lawall 写道:
+> Using __must_hold allows clang to check callers.
+> 
+> julia
 
-julia
+Hi Julia,
 
----------- Forwarded message ----------
-Date: Tue, 29 Dec 2026 08:54:11 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: net/wireless/reg.c:3674:1-20: regulatory_hint_disconnect() asserts
-    &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or
-    __must_hold_shared(&cfg80211_mutex); check prototype
+Thanks for both reports. I'll add the __must_hold() annotations
+to all five functions right away and send a single patch covering
+both reports.
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Johannes Berg <johannes.berg@intel.com>
+Best regards,
+Dongdong
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-commit: 17090b50d8e7aa3c1acac65ff42c4486bd3af350 wifi: cfg80211: drop RTNL from disconnect_work
-date:   3 months ago
-:::::: branch date: 14 hours ago
-:::::: commit date: 3 months ago
-config: mips-randconfig-r2107-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229085014.61Cgn4zJ-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 17090b50d8e7 ("wifi: cfg80211: drop RTNL from disconnect_work")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229085014.61Cgn4zJ-lkp@intel.com/
-
-cocci warnings: (new ones prefixed by >>)
-   net/wireless/reg.c:318:1-20: reset_regdomains() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
-   net/wireless/reg.c:460:1-20: cfg80211_save_user_regdom() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
-   net/wireless/reg.c:1049:1-20: query_regdb_file() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
-   net/wireless/reg.c:2585:1-20: update_all_wiphy_regulatory() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
-   net/wireless/reg.c:3069:1-20: wiphy_all_share_dfs_chan_state() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
-   net/wireless/reg.c:3260:1-20: reg_process_self_managed_hints() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
-   net/wireless/reg.c:3556:1-20: restore_regulatory_settings() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
->> net/wireless/reg.c:3674:1-20: regulatory_hint_disconnect() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex); check prototype
-   net/wireless/reg.c:4196:1-20: wiphy_regulatory_deregister() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex); check prototype
-   net/wireless/reg.c:4336:1-20: regulatory_propagate_dfs_state() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex); check prototype
-   net/wireless/reg.c:2505:1-20: reg_leave_invalid_chans_wk() asserts &wiphy->mtx is held but lacks __must_hold(&wiphy->mtx) or __must_hold_shared(&wiphy->mtx); check prototype
-
-vim +3674 net/wireless/reg.c
-
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3671
-09d989d179d0c6 Luis R. Rodriguez           2010-01-29  3672  void regulatory_hint_disconnect(void)
-09d989d179d0c6 Luis R. Rodriguez           2010-01-29  3673  {
-17090b50d8e7aa Johannes Berg               2026-10-11 @3674  	lockdep_assert_held(&cfg80211_mutex);
-294e01e7ac92e4 Johannes Berg               2026-10-06  3675
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3676  	/* Restore of regulatory settings is not required when wiphy(s)
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3677  	 * ignore IE from connected access point but clearance of beacon hints
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3678  	 * is required when wiphy(s) supports beacon hints.
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3679  	 */
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3680  	if (is_wiphy_all_set_reg_flag(REGULATORY_COUNTRY_IE_IGNORE)) {
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3681  		struct reg_beacon *reg_beacon, *btmp;
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3682
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3683  		if (is_wiphy_all_set_reg_flag(REGULATORY_DISABLE_BEACON_HINTS))
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3684  			return;
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3685
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3686  		spin_lock_bh(&reg_pending_beacons_lock);
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3687  		list_for_each_entry_safe(reg_beacon, btmp,
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3688  					 &reg_pending_beacons, list) {
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3689  			list_del(&reg_beacon->list);
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3690  			kfree(reg_beacon);
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3691  		}
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3692  		spin_unlock_bh(&reg_pending_beacons_lock);
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3693
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3694  		list_for_each_entry_safe(reg_beacon, btmp,
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3695  					 &reg_beacon_list, list) {
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3696  			list_del(&reg_beacon->list);
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3697  			kfree(reg_beacon);
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3698  		}
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3699
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3700  		return;
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3701  	}
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3702
-c799ba6eab7a1b Johannes Berg               2015-12-11  3703  	pr_debug("All devices are disconnected, going to restore regulatory settings\n");
-e646a0257b64db Johannes Berg               2019-02-05  3704  	restore_regulatory_settings(false, true);
-09d989d179d0c6 Luis R. Rodriguez           2010-01-29  3705  }
-09d989d179d0c6 Luis R. Rodriguez           2010-01-29  3706
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> 
+> ---------- Forwarded message ----------
+> Date: Mon, 28 Dec 2026 07:55:50 +0100
+> From: kernel test robot <lkp@intel.com>
+> To: oe-kbuild@lists.linux.dev
+> Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+> Subject: drivers/scsi/leapraid/leapraid_os.c:185:1-20: leapraid_issue_tm()
+>     asserts &adapter->driver_cmds.tm_cmd.mutex is held but lacks
+>     __must_hold(&adapter->driver_cmds.tm_cmd.mutex) or
+>     __must_hold_shared(&adapter->driver_cmds.tm_cmd.mutex); check prototype
+> 
+> BCC: lkp@intel.com
+> CC: oe-kbuild-all@lists.linux.dev
+> CC: linux-kernel@vger.kernel.org
+> TO: Dongdong Hao <doubled@leap-io-kernel.com>
+> CC: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
+> CC: Damien Le Moal <dlemoal@kernel.org>
+> CC: Hannes Reinecke <hare@kernel.org>
+> 
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+> head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+> commit: 5597088c9e79c94905367c580bb3ff21136b084a scsi: leapraid: Add new SCSI driver
+> date:   5 months ago
+> :::::: branch date: 4 days ago
+> :::::: commit date: 5 months ago
+> config: arm-randconfig-r2111-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228075211.y6nyHgxo-lkp@intel.com/config)
+> compiler: arm-linux-gnueabi-gcc (GCC) 14.4.0
+> 
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Reported-by: Julia Lawall <julia.lawall@inria.fr>
+> | Closes: https://lore.kernel.org/r/20261228075211.y6nyHgxo-lkp@intel.com/
+> 
+> cocci warnings: (new ones prefixed by >>)
+>>> drivers/scsi/leapraid/leapraid_os.c:185:1-20: leapraid_issue_tm() asserts &adapter->driver_cmds.tm_cmd.mutex is held but lacks __must_hold(&adapter->driver_cmds.tm_cmd.mutex) or __must_hold_shared(&adapter->driver_cmds.tm_cmd.mutex); check prototype
+> 
+> vim +185 drivers/scsi/leapraid/leapraid_os.c
+> 
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  171
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  172  int leapraid_issue_tm(struct leapraid_adapter *adapter, u16 hdl, uint channel,
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  173  		      uint id, uint lun, u8 type,
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  174  		      u16 target_taskid, u8 tr_method)
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  175  {
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  176  	struct leapraid_scsi_tm_req *scsi_tm_req;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  177  	struct leapraid_scsiio_req *scsiio_req;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  178  	struct leapraid_io_req_tracker *io_req_tracker = NULL;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  179  	u16 msix_task;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  180  	u16 taskid;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  181  	bool issue_reset = false;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  182  	u32 db;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  183  	int rc;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  184
+> 5597088c9e79c94 Dongdong Hao 2026-08-04 @185  	lockdep_assert_held(&adapter->driver_cmds.tm_cmd.mutex);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  186
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  187  	if (adapter->access_ctrl.shost_recovering ||
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  188  	    adapter->access_ctrl.host_removing ||
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  189  	    adapter->access_ctrl.pcie_recovering) {
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  190  		dev_info(&adapter->pdev->dev,
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  191  			 "%s %s: Host is recovering, skip tm command!\n",
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  192  			 __func__, adapter->adapter_attr.name);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  193  		return FAILED;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  194  	}
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  195
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  196  	db = leapraid_readl(&adapter->iomem_base->db);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  197  	if (db & LEAPRAID_DB_USED) {
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  198  		dev_info(&adapter->pdev->dev,
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  199  			 "%s Unexpected db status, issuing hard reset!\n",
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  200  			 adapter->adapter_attr.name);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  201  		dev_info(&adapter->pdev->dev, "%s:%d: call hard_reset\n",
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  202  			 __func__, __LINE__);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  203  		rc = leapraid_hard_reset_handler(adapter, FULL_RESET);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  204  		return !rc ? SUCCESS : FAILED;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  205  	}
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  206
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  207  	if ((db & LEAPRAID_DB_MASK) == LEAPRAID_DB_FAULT) {
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  208  		dev_info(&adapter->pdev->dev, "%s:%d: call hard_reset\n",
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  209  			 __func__, __LINE__);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  210  		rc = leapraid_hard_reset_handler(adapter, FULL_RESET);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  211  		return !rc ? SUCCESS : FAILED;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  212  	}
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  213
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  214  	if (type == LEAPRAID_TM_TASKTYPE_ABORT_TASK)
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  215  		io_req_tracker =
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  216  			leapraid_get_io_tracker_from_taskid(adapter,
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  217  							    target_taskid);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  218
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  219  	adapter->driver_cmds.tm_cmd.status = LEAPRAID_CMD_PENDING;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  220  	scsi_tm_req =
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  221  		leapraid_get_task_desc(adapter,
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  222  				       adapter->driver_cmds.tm_cmd.hp_taskid);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  223  	leapraid_build_tm_req(scsi_tm_req, hdl, lun, type, tr_method,
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  224  			      target_taskid);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  225  	memset(&adapter->driver_cmds.tm_cmd.reply, 0,
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  226  	       sizeof(struct leapraid_scsi_tm_rep));
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  227  	leapraid_set_tm_flg(adapter, hdl);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  228  	init_completion(&adapter->driver_cmds.tm_cmd.done);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  229  	if (type == LEAPRAID_TM_TASKTYPE_ABORT_TASK &&
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  230  	    io_req_tracker &&
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  231  	    io_req_tracker->msix_io < adapter->adapter_attr.rq_cnt)
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  232  		msix_task = io_req_tracker->msix_io;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  233  	else
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  234  		msix_task = 0;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  235  	taskid = adapter->driver_cmds.tm_cmd.hp_taskid;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  236  	leapraid_fire_hpr_task(adapter, taskid, msix_task);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  237  	wait_for_completion_timeout(&adapter->driver_cmds.tm_cmd.done,
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  238  				    LEAPRAID_TM_CMD_TIMEOUT * HZ);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  239  	if (!(adapter->driver_cmds.tm_cmd.status & LEAPRAID_CMD_DONE)) {
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  240  		dev_err(&adapter->pdev->dev,
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  241  			"%s: TM cmd timeout, status=0x%x\n",
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  242  			__func__, adapter->driver_cmds.tm_cmd.status);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  243  		leapraid_log_req_context(adapter, taskid, scsi_tm_req);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  244  		issue_reset =
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  245  			leapraid_check_reset(
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  246  				adapter->driver_cmds.tm_cmd.status);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  247  		if (issue_reset) {
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  248  			dev_info(&adapter->pdev->dev,
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  249  				 "%s:%d: call hard_reset\n",
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  250  				 __func__, __LINE__);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  251  			rc = leapraid_hard_reset_handler(adapter, FULL_RESET);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  252  			rc = !rc ? SUCCESS : FAILED;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  253  			goto out_cleanup;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  254  		}
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  255  	}
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  256
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  257  	leapraid_sync_irqs(adapter, false);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  258
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  259  	switch (type) {
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  260  	case LEAPRAID_TM_TASKTYPE_TARGET_RESET:
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  261  	case LEAPRAID_TM_TASKTYPE_ABRT_TASK_SET:
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  262  	case LEAPRAID_TM_TASKTYPE_LOGICAL_UNIT_RESET:
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  263  		rc = leapraid_tm_post_processing(adapter, hdl, channel, id,
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  264  						 lun, type, target_taskid);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  265  		break;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  266  	case LEAPRAID_TM_TASKTYPE_ABORT_TASK:
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  267  		rc = SUCCESS;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  268  		scsiio_req = leapraid_get_task_desc(adapter, target_taskid);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  269  		if (le16_to_cpu(scsiio_req->dev_hdl) != hdl)
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  270  			break;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  271  		dev_err(&adapter->pdev->dev, "%s: Abort failed, hdl=0x%04x\n",
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  272  			adapter->adapter_attr.name, hdl);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  273  		rc = FAILED;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  274  		break;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  275  	case LEAPRAID_TM_TASKTYPE_QUERY_TASK:
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  276  		rc = SUCCESS;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  277  		break;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  278  	default:
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  279  		rc = FAILED;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  280  		break;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  281  	}
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  282
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  283  out_cleanup:
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  284  	leapraid_clear_tm_flg(adapter, hdl);
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  285  	adapter->driver_cmds.tm_cmd.status = LEAPRAID_CMD_NOT_USED;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  286  	return rc;
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  287  }
+> 5597088c9e79c94 Dongdong Hao 2026-08-04  288
+> 
