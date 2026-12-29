@@ -1,76 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798582449;
-	b=S2jrid/Cea1UGWD5AIMschYBgMRm+hexzOAKn35LTgk8UaKqpu6ZeruWfSDR2v51viuy
-	 UvMUy3VOszx/BoWa+Lo2BdTx+CZOjAiEAryLvLK964JZcrzE6sy2ZEP440BZaV3z6/Nx2
-	 BJKHSTLBvWH5J6Sez9x2fGGx/7pnH7zJ8MjQM8VyGIpza+lllNx/gsAMuUFLD0l7MaKvr
-	 d+ldW+4uF65rDG2b6k2+0nwcC1io0g0Mr13WuYR8DEWjqNaXR/6nzdbmtYtVlD9P+jNAs
-	 03SxYZ9wHBMmy+QaPa4LlIVYe7LclQ0Q1wVmh98Wfa1NJLnJ7dEjrHbZ8BlZSM7yVww==
+	t=1798584314;
+	b=clh1lvg85SH9w4MRYpZBz5Wo1QFWO8y6Dd/+jvx072NqBEposIfhX0z6oNuBnVvL0LMy
+	 DuS45mUpU9zSgSyZrRdfiL5v5v7uH6IAgW5E7RDF0/q1I/uyLefSl8FAsckbzsL/cE9vX
+	 ONKQJTvvTbY0K1LY6tpZZm/SOQK20ghO/C7/zFwk+I+Ioz2Y4+FOCUpdwV4TSs5o8sdaI
+	 W2IuAbxN52VQLR2aZ2z0Po4fh4jIvnFb89rC2rUf9B+C+gO3Mu7PIq4+FT0f1JsrKDZ2p
+	 oNkrMw+FJohVTqehMtzNT0r7iAIaqDPhEwlgIKJi9pwmNWUhe3ju0ko1Qi+nOs030Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798582449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584314;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=iRxepPPekQkbGGoK04E2AHrorzZCagHY2qbQHuz4KbQ=;
-	b=HUcfNRP7EA+idyM12er4TPcpfoooYj9PAwFjCfFPb592tGb/Zw7Fl260c+BP8skiEnd6
-	 tz/wgjFeGzfG7ZMeydc8xcHyMlQuXeHeHkT1pzKVAPKYPZ28FwG7a3JfCv6mG0hcmWufZ
-	 2l2IRT5ZTTrUMZD5kX7p3Yvwtcy2+Oug7/RdJ5t7rv3+ZG6RsW6FBa1Nu6ViGGM5VQlEc
-	 1XVD+eKylEOQxRlO/EYPV7cWTVjjbvO3JLDT212CyN30iAkMMquY2nKoGCRZFxmTtDh+R
-	 YWg3Ydk8hqg/3zIpbTNG2PQ8nCHbi05zny1eC9id6EvCx04Gv+AOAPFjWQMtydM5J1A==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=0NuxZ/+rl2vW1Q526J2fBSrsqirpQ9gZWCnhcZSEiDw=;
+	b=bsmlQjhmYpRQZEy/tFNJHsbUlLmcrtyqtXOYm/HlXh39LAGpTUqGSEi4vkyFlrBGKDZy
+	 HV2lVha+PZ712GdPCbu5Djc3WjdyKjUWysPw/EM1niMoFGIaQF2eVLV7xtYrwfM8oHlC0
+	 gqt8f2ga3WC3Ohi55CiQhpsv3e4KNU5K6sZgk6wPaXpa+QZaQOIKiJP8avO6s7KWGj4tY
+	 pAiEHU8NsQdFX+BozfcC6ji36zwESdcExX4+lhkte/KA61Fqqz966iY1nDPHJcdGv77fb
+	 vTVMJ5toLWk67ADAyozUhHhUVUwiPm0i4nt1i2Ur+r/oU84A7jDKX+NpclIWHYhgprg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NOtEda6i;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gcl7bGtR;
 	arc=none smtp.remote-ip=198.175.65.17
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 332F5606A335
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 22:14:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 332F5606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A922606A335
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 22:45:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A922606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NOtEda6i
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gcl7bGtR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798582449; x=1830118449;
-  h=date:from:to:cc:subject:message-id;
-  bh=iRxepPPekQkbGGoK04E2AHrorzZCagHY2qbQHuz4KbQ=;
-  b=NOtEda6is2r/lothT7YXED4RK8O7A4na408Ryf1UXaxjmetCQnL21QNH
-   Fp8s8lXwvCQpL70bSnj+TyKNyFsPKxEyqof6qrSHn2E+tcgGSMypGtGxM
-   AlSTKz8PxAbidx/D7+d+SxyE57RUhAS3wZHHGRbcMCgXCO/yULtn9BMDd
-   mD9am/Ut+vR0bFJhndAN2MqDUElNVkg8nG30csMkueDVuQPh9WoOy+n2S
-   Otx738jo0+1s99Xuhej8a21tijP+Mnb88P45OIMOOMY6ziXZ1s6vVV+W0
-   fZtIJQmFa/RK4a3qoM6HoxXHoJkRVOo6UYxdbCNtERMWydmEvJX3UDwmH
+  t=1798584312; x=1830120312;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=0NuxZ/+rl2vW1Q526J2fBSrsqirpQ9gZWCnhcZSEiDw=;
+  b=Gcl7bGtRDG8H+x21Zre9DYkBs+k0yPLjKor4Zw7PFsFwlEMWLrez2tld
+   XF177fCgdh18AaC4H222mXTSU7tgAfVOTcxri7MC7IUcGl2V6y0c3TZHR
+   PrykRGwnuUXgu9UHtLS4vSjzsQbSzHxvrHgplmPpxM2rEfEUjSyceqc01
+   Ue6e1EE6Z7aZsw9GRngldvCroPlV2zhHvdZrc5jx1pip8Qx8adEDiFp/w
+   6Y06xRvKADhL+HUkFOaDRDtmD3+76oS+HBL0cgNfbNdzMVD9/+LXhVtzA
+   By3VxRAPH9Qg7DmT7/AS5ILu7oiNmUJsJU7e815a1Z6T7jq/1D4/lYdf1
    w==;
-X-CSE-ConnectionGUID: W9py1rD3Tbqpq5KfPl3JAA==
-X-CSE-MsgGUID: tZXJVpE9QfCTiHLC7v9XgA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7515464"
+X-CSE-ConnectionGUID: Ioyx3togRMCX0exwmIB9Vg==
+X-CSE-MsgGUID: /ogmCMcfRKS9uUnihrKwgQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7516579"
 X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7515464"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 14:14:08 -0800
-X-CSE-ConnectionGUID: t6lfxPedS3GGVfc0fgJ9VA==
-X-CSE-MsgGUID: Ci+gsCDXQ8aPPXJDOWPwng==
+   d="scan'208";a="7516579"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 14:45:12 -0800
+X-CSE-ConnectionGUID: kaPBMwt0QxSNYYekhmC/Yw==
+X-CSE-MsgGUID: jOwa7G1hQgGAhweVFec8YQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="17358847"
+   d="scan'208";a="21074684"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 29 Dec 2026 14:14:07 -0800
+  by fmviesa006.fm.intel.com with ESMTP; 29 Dec 2026 14:45:09 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xifSH-000000004MZ-2aSP;
-	Tue, 29 Dec 2026 22:14:05 +0000
-Date: Tue, 29 Dec 2026 23:13:49 +0100
+	id 1xifwI-000000004N9-14cL;
+	Tue, 29 Dec 2026 22:45:06 +0000
+Date: Tue, 29 Dec 2026 23:44:57 +0100
 From: kernel test robot <lkp@intel.com>
-To: steven@liquorix.net
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [zen:7.4/bbr3 1/2] tcp_bbr3.c:undefined reference to
- `__udivdi3'
-Message-ID: <20261229230551.e33hZddH-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Mathesh Velayudan <123v.mathesh@gmail.com>, mchehab@kernel.org,
+	sakari.ailus@linux.intel.com, dan.scally@ideasonboard.com,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, git@apitzsch.eu,
+	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mathesh Velayudan <123v.mathesh@gmail.com>
+Subject: Re: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor
+ driver
+Message-ID: <20261229233418.eIGF6wCN-lkp@intel.com>
+References: <20261229091725.345469-6-123v.mathesh@gmail.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -79,31 +86,74 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229091725.345469-6-123v.mathesh@gmail.com>
 
-tree:   https://github.com/zen-kernel/zen-kernel 7.4/bbr3
-head:   0451bf49c4988fadfcb90b16b71e1fa5c6bb9a48
-commit: 10fbba8dbfc5d8663fcac470093c7062b55ffcc5 [1/2] tcp/bbr3: add BBRv3 congestion control
-config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261229/20261229230551.e33hZddH-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229230551.e33hZddH-lkp@intel.com/reproduce)
+Hi Mathesh,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on robh/for-next]
+[also build test WARNING on linuxtv-media-pending/master sailus-media-tree/master linus/master v7.4 next-20261229]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Mathesh-Velayudan/media-i2c-dw9719-Add-support-for-DW9800W/20261229-144719
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git for-next
+patch link:    https://lore.kernel.org/r/20261229091725.345469-6-123v.mathesh%40gmail.com
+patch subject: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor driver
+config: m68k-allmodconfig (https://download.01.org/0day-ci/archive/20261229/20261229233418.eIGF6wCN-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229233418.eIGF6wCN-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229230551.e33hZddH-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261229233418.eIGF6wCN-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
-   sh4-linux-ld: drivers/media/i2c/tc358746.o: in function `tc358746_probe':
-   tc358746.c:(.text+0x1d2c): undefined reference to `devm_clk_hw_register'
-   sh4-linux-ld: tc358746.c:(.text+0x1d38): undefined reference to `devm_of_clk_add_hw_provider'
-   sh4-linux-ld: tc358746.c:(.text+0x1d3c): undefined reference to `of_clk_hw_simple_get'
-   sh4-linux-ld: net/ipv4/tcp_bbr3.o: in function `bbr_packets_in_net_at_edt':
->> tcp_bbr3.c:(.text+0x9b0): undefined reference to `__udivdi3'
-   sh4-linux-ld: net/ipv4/tcp_bbr3.o: in function `bbr_quantization_budget':
-   tcp_bbr3.c:(.text+0xfe4): undefined reference to `__udivdi3'
-   sh4-linux-ld: net/ipv4/tcp_bbr3.o: in function `bbr_tso_segs':
-   tcp_bbr3.c:(.text+0x10cc): undefined reference to `__udivdi3'
+   drivers/media/i2c/ov13358.c:2746:20: error: initialization of 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' from incompatible pointer type 'int (*)(struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' [-Wincompatible-pointer-types]
+    2746 |         .set_fmt = ov13358_set_pad_format,
+         |                    ^~~~~~~~~~~~~~~~~~~~~~
+   drivers/media/i2c/ov13358.c:2746:20: note: (near initialization for 'ov13358_pad_ops.set_fmt')
+   drivers/media/i2c/ov13358.c:2505:12: note: 'ov13358_set_pad_format' declared here
+    2505 | static int ov13358_set_pad_format(struct v4l2_subdev *sd,
+         |            ^~~~~~~~~~~~~~~~~~~~~~
+>> drivers/media/i2c/ov13358.c:2718:12: warning: 'ov13358_runtime_suspend' defined but not used [-Wunused-function]
+    2718 | static int ov13358_runtime_suspend(struct device *dev)
+         |            ^~~~~~~~~~~~~~~~~~~~~~~
+>> drivers/media/i2c/ov13358.c:2709:12: warning: 'ov13358_runtime_resume' defined but not used [-Wunused-function]
+    2709 | static int ov13358_runtime_resume(struct device *dev)
+         |            ^~~~~~~~~~~~~~~~~~~~~~
+
+
+vim +/ov13358_runtime_suspend +2718 drivers/media/i2c/ov13358.c
+
+  2708	
+> 2709	static int ov13358_runtime_resume(struct device *dev)
+  2710	{
+  2711		struct i2c_client *client = to_i2c_client(dev);
+  2712		struct v4l2_subdev *sd = i2c_get_clientdata(client);
+  2713		struct ov13358 *ov13358 = to_ov13358(sd);
+  2714	
+  2715		return ov13358_power_on(ov13358);
+  2716	}
+  2717	
+> 2718	static int ov13358_runtime_suspend(struct device *dev)
+  2719	{
+  2720		struct i2c_client *client = to_i2c_client(dev);
+  2721		struct v4l2_subdev *sd = i2c_get_clientdata(client);
+  2722		struct ov13358 *ov13358 = to_ov13358(sd);
+  2723	
+  2724		ov13358_power_off(ov13358);
+  2725	
+  2726		return 0;
+  2727	}
+  2728	
 
 -- 
 0-DAY CI Kernel Test Service
