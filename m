@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798529623;
-	b=zWu7x83M6M+bFVg5tLyEdqiSy+2Ynlugi1ZyzWaeiYi6vm4g8vFy8JliHvZSjT5CknLw
-	 gzB93eItLp4IvKbvuaQ6C3S0rLR0kINvP+DceqwFts6jrB5Ir81R3hr+ki2KIwnkROi6U
-	 JC1dHOR9Hpqm6tqf2WKTgZs0xS8W56cok0WvB+K0hKd0lHJkJzzDBhpYSSsHbBipwS9Qh
-	 TCyFcNS2kOQ+/0ztWD4vzLqm8jeHyL1DIxCouOoF0JYl3pGiuSiaP6XVwSnYJshrpovGE
-	 GCCC3sFhhgZ+SYjDgEshkU5rt0A2U5idzDsGiVRD98atBvHwI79zZ9nS8J3IuhjmjHg==
+	t=1798529736;
+	b=CTg/TTmf1ZSH7RAmvICl8i0JQb19fsV8JPy4aUy3DqTg8S1P80mmLYKrGTtEy67U3c0X
+	 AgkUgxgjyD4f4Fv9iNvw8N6RRJuC2q7bVPZDZB5WPZVaI7Oi/TFXPvcYPl6xLKVQOOA0u
+	 eee7fh95JG5QLOHFRv/QQFoY2W2fpBGXrLZKhBmTEJuml4JJ6eMa0FJQjve/gB0+YZaUR
+	 NZDPYuFWGwOnvdD4eANDdwhKI2NehGlyZg8WJkAXRGfj4KlNxrd79FLyAu9g53suBctqM
+	 fdQAx/J8hza9ErZZw/zKCrbptnQDR3FMoRaRfSi1i4BJ7EzveuKafJm7hJWzPzkgLQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798529623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529736;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=2yDoU+RJbCNZLubO38Xwcwp3FaBVpMExFiZRGVNpybA=;
-	b=iYssbqwSgjVSpOhy9DDZNbhWzDk5Vatd7o5C+vfaunv0nu6J5DHQvGvV9EdBUnHVikNF
-	 kDg5+zAKP0+VDzPwyFdFCJGkU6XEKdebGPgNwFgCd0blYTZplDumD5W5MsEOKwmhbkhlC
-	 CDzeYpO3EKlrhCHrGD+OQTgqw3xea9WcSDTlDQRQSU2G69gOiY26BcCoVRhCedvjMlQ0O
-	 QpjcUkyFKzvTPeSc1TNnJ3mZ4D5EpsVQuIa4lBDZYaWa2+5ZaxgUivn0L3uLma8Zm04Iv
-	 UjiZ5JozrpY/okxCrTMRTiaJ3WloGsxT+xI7Z8lfsyiKXYAovp/B3FaDHhLhYvFkxXg==
+	 X-IronPort-AV:Received:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type;
+	bh=f+KiIVVgnTYo3RVWzorq+xgRjU/0Gfqu7885Iu5xo0g=;
+	b=3YmXSrmqlH9qqpXkTLGT1fxFJWhUPPymfqM/4J4fOXC2kY8yzmcL0G2JzMZ+5CPxSdxo
+	 RwL+GDe4HTcE3Hb8xvrFF5QJshPD7TnT3ndR8LAA6VSLH40V2grr+kMJ/fBUCxHMziiYD
+	 JKUuLwPWEE9zig4s8s30J73bYqWh21iBaJ8zFUd9iB8MdCu7ugFhmtqQ736V1qPMCBlH9
+	 8pbGWDw6tyds3HxdxjvKL/lln2LvBWYt0nsJJe4X11uDSGpallguEvWjiz1v4E96ko4K/
+	 YWyQRuSVmxy1l9WPWCQ7qn19bpiOP3vKNrAt2NSUlZPmrFP7O3WpZfwgnMppicg5krA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=mWp8yNMf;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="eHK3rt4/";
 	arc=none smtp.remote-ip=192.134.164.83
 Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB89606A68D
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 07:33:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCB89606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF29606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 07:35:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAF29606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=mWp8yNMf
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=eHK3rt4/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=2yDoU+RJbCNZLubO38Xwcwp3FaBVpMExFiZRGVNpybA=;
-  b=mWp8yNMfZUdj95chk0gTHqxFPmZToMZgBcHIvbRZHEhsjlU3R9dY6WtT
-   wJ1qVbufAnOvrn05ANZtoOFT+XZTU0tuyy6wt/FxqFf9/wIV2a8RGQeMv
-   uMZlCSY14mWrwmpy86SD2CcvDdPNZVCxdbvYsV70+gzSafJuAV79VL3dc
-   M=;
-X-CSE-ConnectionGUID: EqNdn9yOTGmH/aKqAsiHpA==
-X-CSE-MsgGUID: ftrfi5lpSo+BT3TZ00nQPA==
+  h=date:from:to:subject:message-id:mime-version;
+  bh=f+KiIVVgnTYo3RVWzorq+xgRjU/0Gfqu7885Iu5xo0g=;
+  b=eHK3rt4/x0IYtDs91RH0GXpM5XklddxtKbPireWYbCAojMXl1R5Xoisr
+   G2jhNW0aRXy3dJG4DrF7fpzKm8ghZ4pSy5mrzb4ZxwcSzH5m6lkdklRYr
+   l50E493Zqn0mNwvv22D7iH9EqejIKPQTLbUyPHi19lorl26cZ4l8Bw0D5
+   4=;
+X-CSE-ConnectionGUID: Dx+z9fCqRnm1o0EXg+feWQ==
+X-CSE-MsgGUID: aBkmumM6Q2uxACPhSQxLFQ==
 Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
-   d="scan'208";a="312149144"
+   d="scan'208";a="312149297"
 Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:33:39 +0100
-Date: Tue, 29 Dec 2026 08:33:39 +0100 (CET)
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:35:33 +0100
+Date: Tue, 29 Dec 2026 08:35:32 +0100 (CET)
 From: Julia Lawall <julia.lawall@inria.fr>
-To: Jeff Layton <jlayton@kernel.org>
-cc: Chuck Lever <cel@kernel.org>, linux-kernel@vger.kernel.org, 
-    oe-kbuild-all@lists.linux.dev
-Subject: fs/nfsd/nfsctl.c:2106:1-20: nfsd_nl_listener_set_msgsize() asserts
- &nn->nfsd_mutex is held but lacks __must_hold(&nn->nfsd_mutex) or
- __must_hold_shared(&nn->nfsd_mutex) (fwd)
-Message-ID: <733ad6ba-73f0-c9a9-57b5-fe8ba6c3a8b6@inria.fr>
+To: =?ISO-8859-15?Q?Piotr_Pi=F3rkowski?= <piotr.piorkowski@intel.com>, 
+    linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1754:1-20:
+ xe_gt_sriov_pf_config_bulk_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt)
+ is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+ __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)... (fwd)
+Message-ID: <2275c815-f63e-c8c0-923c-fa68f66d59bf@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -65,80 +65,181 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: multipart/mixed; boundary="8323329-1261662228-1798529733=:4079"
 
-Using __must_hold allows clang to check the callsites.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+--8323329-1261662228-1798529733=:4079
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8BIT
+
+Using __must_hold lets clang check the callsites.
 
 julia
 
 ---------- Forwarded message ----------
-Date: Tue, 29 Dec 2026 07:21:18 +0100
+Date: Tue, 29 Dec 2026 06:39:31 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: fs/nfsd/nfsctl.c:2106:1-20: nfsd_nl_listener_set_msgsize() asserts
-    &nn->nfsd_mutex is held but lacks __must_hold(&nn->nfsd_mutex) or
-    __must_hold_shared(&nn->nfsd_mutex)
+Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1754:1-20:
+    xe_gt_sriov_pf_config_bulk_set_lmem_locked() asserts
+    xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+    __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+    __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)...
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Jeff Layton <jlayton@kernel.org>
-CC: Chuck Lever <cel@kernel.org>
+CC: "Piotr Piórkowski" <piotr.piorkowski@intel.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-commit: 0ffc313d018bbd0b50ffa26ceae3ec04b104f201 nfsd: move the control plane to a per-namespace mutex
-date:   2 weeks ago
+commit: 146f25b40ce4b97b193ec19ae747629e44dfdce9 drm/xe/pf: Add locked variants of VRAM configuration functions
+date:   10 months ago
 :::::: branch date: 12 hours ago
-:::::: commit date: 2 weeks ago
-config: sh-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229071255.l0PMALfp-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
+:::::: commit date: 10 months ago
+config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261229/20261229063442.1aLxApbS-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 0ffc313d018b ("nfsd: move the control plane to a per-namespace mutex")
+| Fixes: 146f25b40ce4 ("drm/xe/pf: Add locked variants of VRAM configuration functions")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229071255.l0PMALfp-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261229063442.1aLxApbS-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> fs/nfsd/nfsctl.c:2106:1-20: nfsd_nl_listener_set_msgsize() asserts &nn->nfsd_mutex is held but lacks __must_hold(&nn->nfsd_mutex) or __must_hold_shared(&nn->nfsd_mutex)
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:254:1-20: pf_pick_vf_config() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:415:1-20: pf_push_vf_cfg() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:450:1-20: pf_get_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:462:1-20: pf_set_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:850:1-20: pf_get_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:861:1-20: pf_set_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:893:1-20: pf_release_config_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1198:1-20: pf_get_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1209:1-20: pf_set_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1240:1-20: pf_release_config_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1468:1-20: pf_get_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1479:1-20: pf_set_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1613:1-20: pf_release_vf_config_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1754:1-20: xe_gt_sriov_pf_config_bulk_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1804:1-20: xe_gt_sriov_pf_config_get_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1823:1-20: xe_gt_sriov_pf_config_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2013:1-20: xe_gt_sriov_pf_config_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2052:1-20: xe_gt_sriov_pf_config_get_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2088:1-20: xe_gt_sriov_pf_config_bulk_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2228:1-20: xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2266:1-20: xe_gt_sriov_pf_config_get_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2302:1-20: xe_gt_sriov_pf_config_bulk_set_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2473:1-20: pf_reset_config_sched() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2560:1-20: pf_reset_config_thresholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
 
-vim +2106 fs/nfsd/nfsctl.c
+vim +1754 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
 
-bdcc85c2b05a937 Jeff Layton 2026-06-15  2097
-0ffc313d018bbd0 Jeff Layton 2026-09-22  2098  static size_t nfsd_nl_listener_set_msgsize(struct nfsd_net *nn,
-0ffc313d018bbd0 Jeff Layton 2026-09-22  2099  					   struct svc_serv *serv)
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2100  {
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2101  	size_t size = GENL_HDRLEN +		    /* genlmsg_iput() */
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2102  		      nla_total_size(0);	    /* userspace-rpcbind */
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2103  	struct svc_xprt *xprt;
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2104  	unsigned int p;
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2105
-0ffc313d018bbd0 Jeff Layton 2026-09-22 @2106  	lockdep_assert_held(&nn->nfsd_mutex);
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2107
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2108  	for (p = 0; p < serv->sv_nprogs; p++)
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2109  		size += serv->sv_programs[p].pg_nvers *
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2110  			(nla_total_size(0) +		    /* rpcbind nest */
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2111  			 nla_total_size(sizeof(u32)) +	    /* program */
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2112  			 nla_total_size(sizeof(u32)) +	    /* version */
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2113  			 nla_total_size(sizeof(u32)));	    /* flags */
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2114
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2115  	spin_lock_bh(&serv->sv_lock);
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2116  	list_for_each_entry(xprt, &serv->sv_permsocks, xpt_list) {
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2117  		if (!test_bit(XPT_RPCB_UNREG, &xprt->xpt_flags))
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2118  			continue;
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2119  		size += nla_total_size(0) +		    /* addr nest */
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2120  			nla_total_size(strlen(xprt->xpt_class->xcl_name) + 1) +
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2121  			nla_total_size(sizeof(struct sockaddr_storage));
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2122  	}
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2123  	spin_unlock_bh(&serv->sv_lock);
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2124
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2125  	return size;
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2126  }
-95ac4b0c62f5374 Jeff Layton 2026-09-15  2127
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1736
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1737  /**
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1738   * xe_gt_sriov_pf_config_bulk_set_lmem_locked() - Provision many VFs with LMEM.
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1739   * @gt: the &xe_gt (can't be media)
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1740   * @vfid: starting VF identifier (can't be 0)
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1741   * @num_vfs: number of VFs to provision
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1742   * @size: requested LMEM size
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1743   *
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1744   * This function can only be called on PF.
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1745   *
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1746   * Return: 0 on success or a negative error code on failure.
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1747   */
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1748  int xe_gt_sriov_pf_config_bulk_set_lmem_locked(struct xe_gt *gt, unsigned int vfid,
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1749  					       unsigned int num_vfs, u64 size)
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1750  {
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1751  	unsigned int n;
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1752  	int err = 0;
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1753
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18 @1754  	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1755  	xe_gt_assert(gt, xe_device_has_lmtt(gt_to_xe(gt)));
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1756  	xe_gt_assert(gt, IS_SRIOV_PF(gt_to_xe(gt)));
+ffab82b062a8e75 Michal Wajdeczko 2025-07-13  1757  	xe_gt_assert(gt, xe_gt_is_main_type(gt));
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1758  	xe_gt_assert(gt, vfid);
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1759
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1760  	if (!num_vfs)
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1761  		return 0;
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1762
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1763  	for (n = vfid; n < vfid + num_vfs; n++) {
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1764  		err = pf_provision_vf_lmem(gt, n, size);
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1765  		if (err)
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1766  			break;
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1767  	}
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1768
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1769  	return pf_config_bulk_set_u64_done(gt, vfid, num_vfs, size,
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1770  					   pf_get_vf_config_lmem,
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1771  					   "LMEM", n, err);
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1772  }
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1773
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1774  /**
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1775   * xe_gt_sriov_pf_config_bulk_set_lmem() - Provision many VFs with LMEM.
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1776   * @gt: the &xe_gt (can't be media)
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1777   * @vfid: starting VF identifier (can't be 0)
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1778   * @num_vfs: number of VFs to provision
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1779   * @size: requested LMEM size
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1780   *
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1781   * This function can only be called on PF.
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1782   *
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1783   * Return: 0 on success or a negative error code on failure.
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1784   */
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1785  int xe_gt_sriov_pf_config_bulk_set_lmem(struct xe_gt *gt, unsigned int vfid,
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1786  					unsigned int num_vfs, u64 size)
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1787  {
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1788  	guard(mutex)(xe_gt_sriov_pf_master_mutex(gt));
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1789
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1790  	return xe_gt_sriov_pf_config_bulk_set_lmem_locked(gt, vfid, num_vfs, size);
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1791  }
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1792
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1793  /**
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1794   * xe_gt_sriov_pf_config_get_lmem_locked() - Get VF's LMEM quota.
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1795   * @gt: the &xe_gt
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1796   * @vfid: the VF identifier (can't be 0 == PFID)
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1797   *
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1798   * This function can only be called on PF.
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1799   *
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1800   * Return: VF's LMEM quota.
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1801   */
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1802  u64 xe_gt_sriov_pf_config_get_lmem_locked(struct xe_gt *gt, unsigned int vfid)
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1803  {
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18 @1804  	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1805  	xe_gt_assert(gt, IS_SRIOV_PF(gt_to_xe(gt)));
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1806  	xe_gt_assert(gt, vfid);
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1807
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1808  	return pf_get_vf_config_lmem(gt, vfid);
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1809  }
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1810
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1811  /**
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1812   * xe_gt_sriov_pf_config_set_lmem_locked() - Provision VF with LMEM.
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1813   * @gt: the &xe_gt (can't be media)
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1814   * @vfid: the VF identifier (can't be 0 == PFID)
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1815   * @size: requested LMEM size
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1816   *
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1817   * This function can only be called on PF.
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1818   */
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1819  int xe_gt_sriov_pf_config_set_lmem_locked(struct xe_gt *gt, unsigned int vfid, u64 size)
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1820  {
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1821  	int err;
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1822
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18 @1823  	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1824  	xe_gt_assert(gt, xe_device_has_lmtt(gt_to_xe(gt)));
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1825  	xe_gt_assert(gt, IS_SRIOV_PF(gt_to_xe(gt)));
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1826  	xe_gt_assert(gt, xe_gt_is_main_type(gt));
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1827  	xe_gt_assert(gt, vfid);
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1828
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1829  	err = pf_provision_vf_lmem(gt, vfid, size);
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1830
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1831  	return pf_config_set_u64_done(gt, vfid, size,
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1832  				      pf_get_vf_config_lmem(gt, vfid),
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1833  				      "LMEM", err);
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1834  }
+146f25b40ce4b97 Michal Wajdeczko 2026-02-18  1835
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
+--8323329-1261662228-1798529733=:4079--
