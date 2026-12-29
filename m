@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798529920;
-	b=kT/EfkM6fUs2RG/wEjSTHjGu1wzFffViaba7ary59oAs1qwx9bV9u9hLQWWRW2G3Zq4y
-	 jhEbvuh/rtXYB6VDUYfZkQcrUCtM96grcIkgTNqi/fDGjcf4IFIn3ZA+j2IlUPbfSY49K
-	 eJmH3pDAZpbR+HG6RSVdznLbjPQVc0SFdc3A8wcr6OIK2meJ+bRh957hmmgB1hSWJ1DiF
-	 M2eerTVqfsHpuIRGQ+Dgv0Xo1W4fYercyy4QshytqEbsGUAOnTLvAhuwr5OsHiOco2GIK
-	 +Ba8JzW6acLxA8+PIyNHsMff1sWbsgfOE9qyo8iJFhRMkyD9QtVeGFv6U4ejjPdGsAQ==
+	t=1798529991;
+	b=LepZidpRjOWAyXgWRaWOzcHzHY2niYrDe+/xiWXm2jlCZGRdmIwDedELLdxOVu2j4Bm3
+	 MIBoB612KDdZ0TPSoPCa+riiyPyJqQZFTqawlQRg69yHAJ/jDylCdOyxpM2i7yKwUgpCD
+	 wWSe4gcv7e7T90ZDi1EFvxeb9B2gy6Ufurb0IVFofwLjRlN98jkuGHh11h8b4VunvAitw
+	 uAFu/vUjLGNZG4dZDYePRnyVoTLDLMuras1o8q/VVFTF8CVEEpIATA58ZuF0RnLGojEa1
+	 9bRcE319DTQF5SKKcfNpEhnViAvzWq64TWGW5/T/8l7yLoXQaOz/XaCJyN7WcI0fJNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798529920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529991;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
 	 MIME-Version:Content-Type;
-	bh=r9nuPBs5mGilSRt3l5L2ER73NIlJrXfkTwPWMffqrSs=;
-	b=sHy+RDeXvWwlDGsXL7fDJu3+8pn9xAylaZI+5ph2XMnP733rRgjKyQxmfYCcTLU9O7jO
-	 r+97lYofvFFcWFcBDW4vFYYG8n4Awe0PiAbq3FLaC05eqI8eXtG2lDAOEhtVvsEKDHgbW
-	 KTzLAjqmGKsHMzH0efls4t8f3IhU41giCJmrfCkqgoX78WiPnFBvrHZRKss1Hj+k6nAjV
-	 mEFu6wOW/q8b5lVqONj6u4xQK71E+8vZD1AswHQ+MJJNJofv9ko/bsn9KHYwaVI83IGF0
-	 X1jkQ3p+eEafXvON97jSi/9qQhuM6zb9f2nEWIQj4VJEozKtPiw+P7ANDm9kd0ng6Eg==
+	bh=IJmVaCkN0jE0pjMf5IAVix3VB2iROgchOyYbdgEZ18g=;
+	b=Nyiev6XvSpa70pgYrsM+KyJGRtIYiTFYgMw8ghABkb3ZMq54FvArI9EifiXhUOtSHD0Y
+	 diohyPc6kOSQgFIPE32Cl4GB+oAosSJhhcKlQ4GEdDj8N7xFWhcmwW5BDCw601zODTPWw
+	 SsHmnKQTCwFTh3p6XXBjZHwOCq2fMTa1+KFcnPAJucICPOSv4bPJAqRHoEG4lXJw7vk8X
+	 LyU+ANbgDCnZthtFJtcwGMFh7Ij3QgDRQOurUzJ5Les/vFcNVsZEVLD54fQ4TDt7S1ZTN
+	 oeTjFVTodGHUShWcw6bjhGN1geEtr9jaa1oaEq5HzZBm1LwuKwXWvT8J0BqLxf53wbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Uszk7O+2;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=HALtYt3E;
 	arc=none smtp.remote-ip=192.134.164.104
 Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15023606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 07:38:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15023606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4FB606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 07:39:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC4FB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Uszk7O+2
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=HALtYt3E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=r9nuPBs5mGilSRt3l5L2ER73NIlJrXfkTwPWMffqrSs=;
-  b=Uszk7O+2Z3K/zbfQPoieedY4jbDMrYqqOXYYDZriJaKAm50BeAt887mH
-   qR9GJw6ZDRXDiswKJCcrNz8+wsR0j17+ZSW7W5EHtcNNMLgTGprd0FSzh
-   yxHRHx4FP1DXF1CLSut+g6LFUvkj3/qFeuq4dOd4Nd7TSNGJ6m+yy0ViZ
-   s=;
-X-CSE-ConnectionGUID: VMo+WPFFRTG61P/jxguLww==
-X-CSE-MsgGUID: w+0QdFIgSzyaBOLjdR8rhw==
+  bh=IJmVaCkN0jE0pjMf5IAVix3VB2iROgchOyYbdgEZ18g=;
+  b=HALtYt3Eq6JNdOan1lM11weGQjY+Nhzi0OxfOUcj9Nz3nlqqHbbgTzRX
+   3HRVVO+AvtU5Uxuo0TPvbGJ3Rw3JFJ6qbI675gEzQbV26iqHGZZ3krSLR
+   6nqP8ObdNrIH1ngNLuFp/trSggc86zLFrXfge+16ICiZGUo1MupLslpL5
+   A=;
+X-CSE-ConnectionGUID: w65lMUQxRR6xSrAgDjlLuQ==
+X-CSE-MsgGUID: +Snrqkv9Qj+9iRcqW6JqQg==
 Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
-   d="scan'208";a="166661217"
+   d="scan'208";a="166661242"
 Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:38:38 +0100
-Date: Tue, 29 Dec 2026 08:38:37 +0100 (CET)
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:39:49 +0100
+Date: Tue, 29 Dec 2026 08:39:48 +0100 (CET)
 From: Julia Lawall <julia.lawall@inria.fr>
-To: Johannes Berg <johannes.berg@intel.com>
-cc: linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
-Subject: net/wireless/reg.c:2480:1-20: reg_leave_invalid_chans_wk() asserts
- &wiphy->mtx is held but lacks __must_hold(&wiphy->mtx) or __must_hold_shared(&wiphy->mtx);
- check prototype (fwd)
-Message-ID: <504331c4-586d-de2f-51ae-4afde3aa979@inria.fr>
+To: Jeff Layton <jlayton@kernel.org>
+cc: Chuck Lever <cel@kernel.org>, linux-kernel@vger.kernel.org, 
+    oe-kbuild-all@lists.linux.dev
+Subject: fs/nfsd/filecache.c:445:1-20: nfsd_file_dispose_list_delayed()
+ asserts &nfsd_gc_lock is held but lacks __must_hold(&nfsd_gc_lock) or
+ __must_hold_shared(&nfsd_gc_lock) (fwd)
+Message-ID: <2173e4bc-33b-4d60-8c9d-a4bd61fc2a3f@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -66,68 +67,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-Using __must_hold allows clang to check the callsites.
+Using __must_hold lets clang check the callsites.
 
 julia
 
 ---------- Forwarded message ----------
-Date: Tue, 29 Dec 2026 05:58:15 +0100
+Date: Tue, 29 Dec 2026 05:26:27 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: net/wireless/reg.c:2480:1-20: reg_leave_invalid_chans_wk() asserts
-    &wiphy->mtx is held but lacks __must_hold(&wiphy->mtx) or
-    __must_hold_shared(&wiphy->mtx); check prototype
+Subject: fs/nfsd/filecache.c:445:1-20: nfsd_file_dispose_list_delayed() asserts
+    &nfsd_gc_lock is held but lacks __must_hold(&nfsd_gc_lock) or
+    __must_hold_shared(&nfsd_gc_lock)
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Johannes Berg <johannes.berg@intel.com>
+TO: Jeff Layton <jlayton@kernel.org>
+CC: Chuck Lever <cel@kernel.org>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-commit: f4e72e3758072d7b063e0d8b93419eb915b69c2c wifi: cfg80211: reduce RTNL holding in regulatory enforcement
-date:   4 months ago
-:::::: branch date: 11 hours ago
-:::::: commit date: 4 months ago
-config: mips-randconfig-r2107-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229055720.0s3z7il6-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+commit: 40162cfea79b9510380decfdd1795b754dc9f972 nfsd: close shrinker/GC/fsnotify vs per-net shutdown race in filecache
+date:   5 months ago
+:::::: branch date: 10 hours ago
+:::::: commit date: 5 months ago
+config: sh-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229052249.B2CfmVJE-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: f4e72e375807 ("wifi: cfg80211: reduce RTNL holding in regulatory enforcement")
+| Fixes: 40162cfea79b ("nfsd: close shrinker/GC/fsnotify vs per-net shutdown race in filecache")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229055720.0s3z7il6-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261229052249.B2CfmVJE-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> net/wireless/reg.c:2480:1-20: reg_leave_invalid_chans_wk() asserts &wiphy->mtx is held but lacks __must_hold(&wiphy->mtx) or __must_hold_shared(&wiphy->mtx); check prototype
+>> fs/nfsd/filecache.c:445:1-20: nfsd_file_dispose_list_delayed() asserts &nfsd_gc_lock is held but lacks __must_hold(&nfsd_gc_lock) or __must_hold_shared(&nfsd_gc_lock)
+   fs/nfsd/filecache.c:843:1-20: nfsd_file_cache_init() asserts &nfsd_mutex is held but lacks __must_hold(&nfsd_mutex) or __must_hold_shared(&nfsd_mutex); check prototype
+   fs/nfsd/filecache.c:978:1-20: nfsd_file_cache_purge() asserts &nfsd_mutex is held but lacks __must_hold(&nfsd_mutex) or __must_hold_shared(&nfsd_mutex); check prototype
+   fs/nfsd/filecache.c:1005:1-20: nfsd_file_cache_shutdown() asserts &nfsd_mutex is held but lacks __must_hold(&nfsd_mutex) or __must_hold_shared(&nfsd_mutex); check prototype
 
-vim +2480 net/wireless/reg.c
+vim +445 fs/nfsd/filecache.c
 
-f4e72e3758072d Johannes Berg  2026-09-04  2474
-f4e72e3758072d Johannes Berg  2026-09-04  2475  void reg_leave_invalid_chans_wk(struct wiphy *wiphy, struct wiphy_work *work)
-f4e72e3758072d Johannes Berg  2026-09-04  2476  {
-f4e72e3758072d Johannes Berg  2026-09-04  2477  	struct cfg80211_registered_device *rdev = wiphy_to_rdev(wiphy);
-f4e72e3758072d Johannes Berg  2026-09-04  2478  	struct wireless_dev *wdev;
-f4e72e3758072d Johannes Berg  2026-09-04  2479
-f4e72e3758072d Johannes Berg  2026-09-04 @2480  	lockdep_assert_held(&wiphy->mtx);
-f4e72e3758072d Johannes Berg  2026-09-04  2481
-f4e72e3758072d Johannes Berg  2026-09-04  2482  	list_for_each_entry(wdev, &rdev->wiphy.wdev_list, list) {
-f4e72e3758072d Johannes Berg  2026-09-04  2483  		if (reg_wdev_chan_valid(wiphy, wdev))
-f4e72e3758072d Johannes Berg  2026-09-04  2484  			continue;
-f4e72e3758072d Johannes Berg  2026-09-04  2485
-f4e72e3758072d Johannes Berg  2026-09-04  2486  		/*
-f4e72e3758072d Johannes Berg  2026-09-04  2487  		 * Tearing down NAN needs the RTNL for closing NAN_DATA
-f4e72e3758072d Johannes Berg  2026-09-04  2488  		 * interfaces, handle that separately.
-f4e72e3758072d Johannes Berg  2026-09-04  2489  		 */
-f4e72e3758072d Johannes Berg  2026-09-04  2490  		if (wdev->iftype == NL80211_IFTYPE_NAN)
-f4e72e3758072d Johannes Berg  2026-09-04  2491  			schedule_work(&rdev->reg_leave_nan_wk);
-f4e72e3758072d Johannes Berg  2026-09-04  2492  		else
-f4e72e3758072d Johannes Berg  2026-09-04  2493  			cfg80211_leave_locked(rdev, wdev, -1);
-f4e72e3758072d Johannes Berg  2026-09-04  2494  	}
-0e8ec738a71ee4 Miri Korenblit 2026-03-18  2495  }
-ad932f046fbe98 Arik Nemtsov   2014-11-27  2496
+65294c1f2c5e72b Jeff Layton     2019-08-18  429
+92e4a6733f922f0 Jeff Layton     2023-04-14  430  /**
+bbf13732f74351d Jeff Layton     2026-06-02  431   * nfsd_file_dispose_list_delayed - queue dead files for nfsd thread disposal
+92e4a6733f922f0 Jeff Layton     2023-04-14  432   * @dispose: list of nfsd_files to be disposed
+92e4a6733f922f0 Jeff Layton     2023-04-14  433   *
+bbf13732f74351d Jeff Layton     2026-06-02  434   * Transfers each file to the dispose list in its nfsd_net and wakes an nfsd
+bbf13732f74351d Jeff Layton     2026-06-02  435   * thread to do the actual close.  This keeps the cost of fput() in the nfsd
+bbf13732f74351d Jeff Layton     2026-06-02  436   * threads rather than in the shrinker or GC worker.
+40162cfea79b951 Jeff Layton     2026-06-04  437   *
+40162cfea79b951 Jeff Layton     2026-06-04  438   * All callers must hold nfsd_gc_lock, so that nfsd_file_cache_shutdown_net()
+40162cfea79b951 Jeff Layton     2026-06-04  439   * can synchronize against them before draining the per-net dispose list.
+40162cfea79b951 Jeff Layton     2026-06-04  440   * This guarantees nf_net is still live when we call net_generic().
+92e4a6733f922f0 Jeff Layton     2023-04-14  441   */
+9542e6a643fc69d Trond Myklebust 2020-01-06  442  static void
+92e4a6733f922f0 Jeff Layton     2023-04-14  443  nfsd_file_dispose_list_delayed(struct list_head *dispose)
+9542e6a643fc69d Trond Myklebust 2020-01-06  444  {
+40162cfea79b951 Jeff Layton     2026-06-04 @445  	lockdep_assert_held(&nfsd_gc_lock);
+40162cfea79b951 Jeff Layton     2026-06-04  446
+92e4a6733f922f0 Jeff Layton     2023-04-14  447  	while (!list_empty(dispose)) {
+92e4a6733f922f0 Jeff Layton     2023-04-14  448  		struct nfsd_file *nf = list_first_entry(dispose,
+8e6e2ffa6569a20 Youzhong Yang   2024-07-10  449  						struct nfsd_file, nf_gc);
+92e4a6733f922f0 Jeff Layton     2023-04-14  450  		struct nfsd_net *nn = net_generic(nf->nf_net, nfsd_net_id);
+b9382e29ca538b8 Jeff Layton     2025-01-25  451  		struct svc_serv *serv;
+9542e6a643fc69d Trond Myklebust 2020-01-06  452
+bbf13732f74351d Jeff Layton     2026-06-02  453  		spin_lock(&nn->fcache_dispose_lock);
+bbf13732f74351d Jeff Layton     2026-06-02  454  		list_move_tail(&nf->nf_gc, &nn->fcache_dispose_list);
+bbf13732f74351d Jeff Layton     2026-06-02  455  		spin_unlock(&nn->fcache_dispose_lock);
+b9382e29ca538b8 Jeff Layton     2025-01-25  456
+b9382e29ca538b8 Jeff Layton     2025-01-25  457  		/*
+b9382e29ca538b8 Jeff Layton     2025-01-25  458  		 * The filecache laundrette is shut down after the
+b9382e29ca538b8 Jeff Layton     2025-01-25  459  		 * nn->nfsd_serv pointer is cleared, but before the
+b9382e29ca538b8 Jeff Layton     2025-01-25  460  		 * svc_serv is freed.
+b9382e29ca538b8 Jeff Layton     2025-01-25  461  		 */
+b9382e29ca538b8 Jeff Layton     2025-01-25  462  		serv = nn->nfsd_serv;
+b9382e29ca538b8 Jeff Layton     2025-01-25  463  		if (serv)
+b9382e29ca538b8 Jeff Layton     2025-01-25  464  			svc_wake_up(serv);
+ffb402596147ac5 NeilBrown       2023-12-15  465  	}
+ffb402596147ac5 NeilBrown       2023-12-15  466  }
+ffb402596147ac5 NeilBrown       2023-12-15  467
 
 -- 
 0-DAY CI Kernel Test Service
