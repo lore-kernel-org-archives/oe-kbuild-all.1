@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546773;
-	b=gg5weIC8RPk7Zw19FzsvshWZplZCj161garVORih1Ew9+usChwCTAvAph6tjXifsNKyw
-	 uvWoO8oPNadDrUlTZHwW7WGa2UQ8izWq4y/unFJ/HJ01Ac5qPzc0hs0sHa7Y+N4+1dHkg
-	 IEiCERh7w2Qz0IO5OY6EyTFVLhrSJHB7IyT3LrBzEUXDybbSRBJ5iqLEc2OJ2dttkK+94
-	 TCKnraxZ35vNVacb+3HPIUjDxhgonK/5XSNzHyaxW2Len+c0Pg/nW+YEq3+H8YBpesElP
-	 xZZbxIK0WouLn00SlsaTu6mJ1V86U0TxfEPyC/1e4F9Qi+eu2xG8cxvY7A8Rt5bCqNw==
+	t=1798546819;
+	b=199FR/NNuQvtikXsktHkocyUl0TmJSc1HWS8n3eTBT7hsdN74I0Jh4Y8tVZboJj+3zp3
+	 mGFl9EueSqU6diUR8UNOMXgeq8SxRw3Sim58NYXcBufk1HcCZhbvkXhh2OEtiYkN7hrMp
+	 tliPSocDHnWCPczczRvcjTWHdxizYcwYFdGnOtXevtSOMbBByeZ/XPUTKJ1gtmclnM7i1
+	 fD4DZ1URV3a0E/edD3rt/2k+Vqlq2WapnT3nHQ9RbApTjgvPAxOQMWkk1D9KUMLK9rvH7
+	 t/8Q5VOjg4uzQoRbJDyAezEVofPiAaizaa9677z27qs2BV1JPhLGAZLD0TWXoql8qHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546819;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
 	 MIME-Version:Content-Type;
-	bh=2B2JgTbVChZZIKc8M6td/gNIU8lFTxFK/K503Kt0ayA=;
-	b=oMQpMzub0D5hI1/fiTOJF7K5wdEea2NP21Cg4i653jZ3HBlabjFWA3Iide6vmTu26jPS
-	 Q4XbPTCZKH7p9XdksPh6dV4AhGOAMcvWTWaNoXKqKoFbc3GLjYxaf6k880bR2HdnaNPFG
-	 F9bbZi3UpbS4heG7vrOEWE+ifygql0qjndcDK5bLEnIZynWTqGHaIHCmH9nJeMw8wFc/Z
-	 nk3iZqYPVBQfaL8aW8Qjz4HU4b+ydOySRsSzTT/tbuyVNNisgw47f9mXidt+G9J4qfkqm
-	 t9pB15Dp5dOIEu+uIPSn92wNeBiaBgqRdXJMf49C1cSin80fKxsISnG7ykdCUn5hSPA==
+	bh=hQEWRKlDWe3mlWfOHNC8OmyTv8fV7MOU3qcAAxfCZjU=;
+	b=tHxKjqmLvmuE5qyuYFBHfdAvC+UATJ56jyI7T5nsm9zJYRvOtuCFPnZbId4UPrffV1uO
+	 s7oRRUO6wbNXb/dMgaXSbVl6eP8J9POLzAwopsZmX/e+4Nu8b0rMokpXCxwPPEFzOhcSS
+	 yS/pxAyqAO0Tw6R/RSYkXxD9MNBjMgTRxuM5AH6WFhku46u0Qc9iWH3WaAsOyOEigTaOL
+	 m3dUDnmGzw0wfx1uYLD0Y6qpGCyB5XXo9FBkAXVzXKeD5tZfszamNGWQUxBBC1+RvQfDY
+	 Gf7y90oaNFjASOGa2jUseUvPNoJVX7JissMtAezkDHICFZA5pZ5QWSZ8iXZCf0aO+yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=poZEjMsr;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=RYkqgqsE;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B81E606A683
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 12:19:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B81E606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B62E606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 12:20:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B62E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=poZEjMsr
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=RYkqgqsE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
   h=date:from:to:cc:subject:message-id:mime-version;
-  bh=2B2JgTbVChZZIKc8M6td/gNIU8lFTxFK/K503Kt0ayA=;
-  b=poZEjMsreDjrBAn/SapstNErdj5vuiqgXwStgqBf1eZJeYY6rh6+IKxq
-   JC2NXhwpuxy6xHGAgSBT1G+HcogMJnw0Xw2l7Fh55XgzyPQ+PQBdJLmyC
-   6WXAwfDra5jSAsOoimzOaWmIk0D3XY+MS6Shw0lggeaJ73bjslSmZxJe0
-   U=;
-X-CSE-ConnectionGUID: cg0FvM6GSlWxr9FcvayP9A==
-X-CSE-MsgGUID: gGvQo0UERI+1Jvilb1SWBg==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+  bh=hQEWRKlDWe3mlWfOHNC8OmyTv8fV7MOU3qcAAxfCZjU=;
+  b=RYkqgqsEiOZisCLB73co4hOpAuAdxxKgOLB7PyN/KyoZIJ/X/i6gepGN
+   CovZBH3w1u2G6M3swhelUPPbOM6xkqBirg4rF8WDHXOO8Tb249asGImdP
+   Ph67Nql5XQTds1zd6fJkJ7N/NPPjDBTGNBYDcip+vttjPj2PjS9VeX1TZ
+   8=;
+X-CSE-ConnectionGUID: nNqID5GPQJOTNozLHF2DOA==
+X-CSE-MsgGUID: v7Ewq522QiOf1Go7iklIMA==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
-   d="scan'208";a="166675919"
+   d="scan'208";a="312174859"
 Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 13:19:23 +0100
-Date: Tue, 29 Dec 2026 13:19:23 +0100 (CET)
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 13:20:16 +0100
+Date: Tue, 29 Dec 2026 13:20:16 +0100 (CET)
 From: Julia Lawall <julia.lawall@inria.fr>
-To: Karol Wachowski <karol.wachowski@linux.intel.com>
-cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
-    Maciej Falkowski <maciej.falkowski@linux.intel.com>, 
-    Lizhi Hou <lizhi.hou@amd.com>
-Subject: drivers/accel/ivpu/ivpu_job.c:328:1-20: ivpu_cmdq_destroy() asserts
- &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or
- __must_hold_shared(&file_priv->lock) (fwd)
-Message-ID: <8c53d1d6-abf5-b73e-ec4f-bf4b236138d8@inria.fr>
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+cc: linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: drivers/net/wireless/intel/iwlwifi/pcie/rx.c:172:1-20:
+ iwl_pcie_rxq_inc_wr_ptr() asserts &rxq->lock is held but lacks
+ __must_hold(&rxq->lock) or __must_hold_shared(&rxq->lock) (fwd)
+Message-ID: <514620a7-471f-330-1e90-83f0662ee51d@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -73,62 +71,95 @@ Using __must_hold allows clang to check the callers.
 julia
 
 ---------- Forwarded message ----------
-Date: Tue, 29 Dec 2026 13:09:30 +0100
+Date: Tue, 29 Dec 2026 13:09:31 +0100
 From: kernel test robot <lkp@intel.com>
 To: oe-kbuild@lists.linux.dev
 Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/accel/ivpu/ivpu_job.c:328:1-20: ivpu_cmdq_destroy() asserts
-    &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or
-    __must_hold_shared(&file_priv->lock)
+Subject: drivers/net/wireless/intel/iwlwifi/pcie/rx.c:172:1-20:
+    iwl_pcie_rxq_inc_wr_ptr() asserts &rxq->lock is held but lacks
+    __must_hold(&rxq->lock) or __must_hold_shared(&rxq->lock)
 
 BCC: lkp@intel.com
 CC: oe-kbuild-all@lists.linux.dev
 CC: linux-kernel@vger.kernel.org
-TO: Karol Wachowski <karol.wachowski@linux.intel.com>
-CC: Maciej Falkowski <maciej.falkowski@linux.intel.com>
-CC: Lizhi Hou <lizhi.hou@amd.com>
+TO: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+
+Hi Miri,
+
+First bad commit (maybe != root cause):
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-commit: 86a14330bf0598ce89177cebcc19e2cf810abf44 accel/ivpu: Limit number of maximum contexts and doorbells per user
-date:   10 months ago
+commit: fb15d5e1141511f93fc730fd8c721c501c2b420c wifi: iwlwifi: Revert "wifi: iwlwifi: pcie: move generation specific files to a folder"
+date:   3 months ago
 :::::: branch date: 18 hours ago
-:::::: commit date: 10 months ago
-config: x86_64-randconfig-2102-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229130529.GBcQ4Ddz-lkp@intel.com/config)
+:::::: commit date: 3 months ago
+config: x86_64-randconfig-2102-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229130716.pzuD5ntI-lkp@intel.com/config)
 compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
 rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 86a14330bf05 ("accel/ivpu: Limit number of maximum contexts and doorbells per user")
+| Fixes: fb15d5e11415 ("wifi: iwlwifi: Revert "wifi: iwlwifi: pcie: move generation specific files to a folder"")
 | Reported-by: kernel test robot <lkp@intel.com>
 | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229130529.GBcQ4Ddz-lkp@intel.com/
+| Closes: https://lore.kernel.org/r/20261229130716.pzuD5ntI-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
-   drivers/accel/ivpu/ivpu_job.c:166:1-20: ivpu_cmdq_create() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
-   drivers/accel/ivpu/ivpu_job.c:270:1-20: ivpu_cmdq_register() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
-   drivers/accel/ivpu/ivpu_job.c:295:1-20: ivpu_cmdq_unregister() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
->> drivers/accel/ivpu/ivpu_job.c:328:1-20: ivpu_cmdq_destroy() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
-   drivers/accel/ivpu/ivpu_job.c:339:1-20: ivpu_cmdq_acquire_legacy() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
-   drivers/accel/ivpu/ivpu_job.c:360:1-20: ivpu_cmdq_acquire() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
-   drivers/accel/ivpu/ivpu_job.c:376:1-20: ivpu_cmdq_release_all_locked() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock); check prototype
-   drivers/accel/ivpu/ivpu_job.c:425:1-20: ivpu_context_abort_locked() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock); check prototype
-   drivers/accel/ivpu/ivpu_job.c:572:1-20: ivpu_job_remove_from_submitted_jobs() asserts &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock) or __must_hold_shared(&vdev->submitted_jobs_lock)
-   drivers/accel/ivpu/ivpu_job.c:585:1-20: ivpu_job_handle_engine_error() asserts &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock) or __must_hold_shared(&vdev->submitted_jobs_lock); check prototype
-   drivers/accel/ivpu/ivpu_job.c:625:1-20: ivpu_job_signal_and_destroy() asserts &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock) or __must_hold_shared(&vdev->submitted_jobs_lock)
+>> drivers/net/wireless/intel/iwlwifi/pcie/rx.c:172:1-20: iwl_pcie_rxq_inc_wr_ptr() asserts &rxq->lock is held but lacks __must_hold(&rxq->lock) or __must_hold_shared(&rxq->lock)
+>> drivers/net/wireless/intel/iwlwifi/pcie/rx.c:621:1-20: iwl_pcie_rx_allocator_get() asserts &rxq->lock is held but lacks __must_hold(&rxq->lock) or __must_hold_shared(&rxq->lock)
+>> drivers/net/wireless/intel/iwlwifi/pcie/rx.c:990:1-20: iwl_pcie_rx_init_rxb_lists() asserts &rxq->lock is held but lacks __must_hold(&rxq->lock) or __must_hold_shared(&rxq->lock); check prototype
+>> drivers/net/wireless/intel/iwlwifi/pcie/rx.c:1726:1-20: iwl_pcie_int_cause_non_ict() asserts &IWL_TRANS_GET_PCIE_TRANS(trans)->irq_lock is held but lacks __must_hold(&IWL_TRANS_GET_PCIE_TRANS(trans)->irq_lock) or __must_hold_shared(&IWL_TRANS_GET_PCIE_TRANS(trans)->irq_lock)
 
-vim +328 drivers/accel/ivpu/ivpu_job.c
+vim +172 drivers/net/wireless/intel/iwlwifi/pcie/rx.c
 
-950942b4813f8c4 Karol Wachowski 2025-01-07  325
-465a3914b254f82 Karol Wachowski 2025-01-07  326  static void ivpu_cmdq_destroy(struct ivpu_file_priv *file_priv, struct ivpu_cmdq *cmdq)
-950942b4813f8c4 Karol Wachowski 2025-01-07  327  {
-86a14330bf0598c Karol Wachowski 2026-03-02 @328  	lockdep_assert_held(&file_priv->lock);
-465a3914b254f82 Karol Wachowski 2025-01-07  329  	ivpu_cmdq_unregister(file_priv, cmdq);
-465a3914b254f82 Karol Wachowski 2025-01-07  330  	xa_erase(&file_priv->cmdq_xa, cmdq->id);
-465a3914b254f82 Karol Wachowski 2025-01-07  331  	ivpu_cmdq_free(file_priv, cmdq);
-950942b4813f8c4 Karol Wachowski 2025-01-07  332  }
-950942b4813f8c4 Karol Wachowski 2025-01-07  333
+9805c4460ae37aa drivers/net/wireless/iwlwifi/pcie/rx.c           Emmanuel Grumbach 2012-11-14  163
+990aa6d7b28d26b drivers/net/wireless/iwlwifi/pcie/rx.c           Emmanuel Grumbach 2012-11-14  164  /*
+990aa6d7b28d26b drivers/net/wireless/iwlwifi/pcie/rx.c           Emmanuel Grumbach 2012-11-14  165   * iwl_pcie_rxq_inc_wr_ptr - Update the write pointer for the RX queue
+ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  166   */
+7848505416be4e9 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Sara Sharon       2015-12-14  167  static void iwl_pcie_rxq_inc_wr_ptr(struct iwl_trans *trans,
+7848505416be4e9 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Sara Sharon       2015-12-14  168  				    struct iwl_rxq *rxq)
+ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  169  {
+ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  170  	u32 reg;
+ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  171
+5d63f926d119ff2 drivers/net/wireless/iwlwifi/pcie/rx.c           Johannes Berg     2014-02-27 @172  	lockdep_assert_held(&rxq->lock);
+ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  173
+5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  174  	/*
+5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  175  	 * explicitly wake up the NIC if:
+5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  176  	 * 1. shadow registers aren't enabled
+5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  177  	 * 2. there is a chance that the NIC is asleep
+5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  178  	 */
+264e744fec0171f drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Johannes Berg     2025-05-08  179  	if (!trans->mac_cfg->base->shadow_reg_enable &&
+5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  180  	    test_bit(STATUS_TPOWER_PMI, &trans->status)) {
+1042db2af183b96 drivers/net/wireless/iwlwifi/iwl-trans-pcie-rx.c Emmanuel Grumbach 2012-01-03  181  		reg = iwl_read32(trans, CSR_UCODE_DRV_GP1);
+ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  182
+ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  183  		if (reg & CSR_UCODE_DRV_GP1_BIT_MAC_SLEEP) {
+5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  184  			IWL_DEBUG_INFO(trans, "Rx queue requesting wakeup, GP1 = 0x%x\n",
+5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  185  				       reg);
+1042db2af183b96 drivers/net/wireless/iwlwifi/iwl-trans-pcie-rx.c Emmanuel Grumbach 2012-01-03  186  			iwl_set_bit(trans, CSR_GP_CNTRL,
+6dece0e99faa2ae drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Luca Coelho       2019-10-10  187  				    CSR_GP_CNTRL_REG_FLAG_MAC_ACCESS_REQ);
+5d63f926d119ff2 drivers/net/wireless/iwlwifi/pcie/rx.c           Johannes Berg     2014-02-27  188  			rxq->need_update = true;
+5d63f926d119ff2 drivers/net/wireless/iwlwifi/pcie/rx.c           Johannes Berg     2014-02-27  189  			return;
+ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  190  		}
+ab697a9f1e73ba8 drivers/net/wireless/iwlwifi/iwl-trans-rx-pcie.c Emmanuel Grumbach 2011-07-11  191  	}
+5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  192
+5045388ceec1997 drivers/net/wireless/iwlwifi/pcie/rx.c           Eliad Peller      2014-02-05  193  	rxq->write_actual = round_down(rxq->write, 8);
+c96a36491003d7a drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Johannes Berg     2025-05-08  194  	if (!trans->mac_cfg->mq_rx_supported)
+fba58d376910638 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Matti Gottlieb    2022-02-04  195  		iwl_write32(trans, FH_RSCSR_CHNL0_WPTR, rxq->write_actual);
+c96a36491003d7a drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Johannes Berg     2025-05-08  196  	else if (trans->mac_cfg->device_family >= IWL_DEVICE_FAMILY_BZ)
+fba58d376910638 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Matti Gottlieb    2022-02-04  197  		iwl_write32(trans, HBUS_TARG_WRPTR, rxq->write_actual |
+fba58d376910638 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Matti Gottlieb    2022-02-04  198  			    HBUS_TARG_WRPTR_RX_Q(rxq->id));
+fba58d376910638 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Matti Gottlieb    2022-02-04  199  	else
+1554ed20882798b drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Sara Sharon       2016-04-17  200  		iwl_write32(trans, RFH_Q_FRBDCB_WIDX_TRG(rxq->id),
+96a6497bc3ed1c1 drivers/net/wireless/intel/iwlwifi/pcie/rx.c     Sara Sharon       2015-12-23  201  			    rxq->write_actual);
+5d63f926d119ff2 drivers/net/wireless/iwlwifi/pcie/rx.c           Johannes Berg     2014-02-27  202  }
+5d63f926d119ff2 drivers/net/wireless/iwlwifi/pcie/rx.c           Johannes Berg     2014-02-27  203
+
+:::::: The code at line 172 was first introduced by commit
+:::::: 5d63f926d119ff2394514ade4d489566a575f897 iwlwifi: pcie: clarify RX queue need_update handling and locking
+
+:::::: TO: Johannes Berg <johannes.berg@intel.com>
+:::::: CC: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
 -- 
 0-DAY CI Kernel Test Service
