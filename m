@@ -1,77 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798504603;
-	b=pLR0PpCDrbLouNkVud5b02qKuFVSy3vcknNF05ZMr1FQC95nJKqat3rel1TnRBoNGrHH
-	 +NSs90rVRl9ugx74vOM33xMvJWrCoHVjE/0qYiJou8H6vbDOiAupiXzCHVpgHXeyfpxoL
-	 tS4Hxk1o1hgJS/ekaeSniYxx85qGN4tNkL1G6NAPuU0b7jOT1Pp38t0qBscQ/tFA5gtiW
-	 WoVCot1NCJ4qb7tuPHogVcgsYRdnKYeHLrnnzl2CWsINn9+ACXph7dQ9QDQW1WEVW6XPm
-	 kP1L9MK7beKBrkw8TqRMFnL1fh567z6OYmstD+uwxXCrGzk9TbZewD792q6pFo8Vbzw==
+	t=1798505225;
+	b=SHdv/8fvPF3VU1Lf7sLCs6mL6VnROu2J4K+nuN5Sgn+XwURMDuZMrShqOPNC8MJOGYIX
+	 wb8Ji1EQKf8SJHNsJO0YkjPzIUS2bSNO7y6nVTLw4DeuMYZB+lMBLgYc4sAP08yTV3j1S
+	 66QoDIQ2Y7wM4bTsqYoenmG7DZhr+0DjvL0YaXw1rvAFsW3vLtT0wYpYK6N+nym1W2UBj
+	 9A8yD3yStDtLp8b2jahjpligtJ/eodd9bqqucQo27Q/4U8iUH9CQcfh1GKxZ7wxVusO2H
+	 I56iTXSNkuh1BmsYBCQncA6sdTibO301AjNh8n6WIWkLHAu1Cer5ZiwZGYflU1lUhqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798504603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798505225;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=kAAYTjnDVfPpt4jLlPW1wQXIRzUQYWkteOwgCT/qxMU=;
-	b=O6AO0W37r/Z34eNf2cAlkrgeEwXRTvJSzIYnmBIacUN4ejFk6e1W/6mdEjsNWp4eXBvO
-	 tP5RwOiQ8rhXyIPyhvObgEDcI99OKMYIFRR2B0YucZQUD8L6EDZDg421y6AWoEjt52HRP
-	 Sv2MjUKjc13slyPuenjJCi9z/Ji9VRMSMMozd/cAt2XOcsKI8tmUBPkbUs1ABhay+s+2B
-	 6Bfz+6s3xWOp340SD06TJD9IeiQln7xTNoBTiennExpozfzacuHdrAQpH9TJXMBxa4qRg
-	 /jgap6NBG2wHLZDJGH5jH28MabFTWcDbSfnVqMH7WVFiIo5zUgoUPoAPLM/S+ChRTyw==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=CAw06Ix5oTHq+21J+AknT+p6bG1/vyTcPkzhaRzK9vY=;
+	b=Jr81SKEjePL0dX5LZiBTxUamhFBcujsLjthXYsRUGAk7J9u5MKXE3Irp3EHqDVWSsjdK
+	 Xaym5eeqhWuik8gKhjpTNGJScAGINHxyXI7FLI1yglTzcQLu9d8KxS9Un+gK6EQvHob3L
+	 yof2OSo/ZiyNT0c5dmqNeZ6IhMnmSDrOKQabrYXw2kh/2/ntObL79rvLXxF+3v/78gbCd
+	 v28dFyYFY9FmdGxZZtZigkJSZ1CyTIUmpKWHxMU11zQVATo1MDqepcHjUd01GHMU+W1R5
+	 DfLiFdhwIggXDiuSTSiRTE6BB4664EP3pPwetV1FWGhv2YVbTGUxJlCYs6jifNDy5wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ed4ZK+qi;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YJJLXJXl;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E84606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 00:36:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45E84606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FAFE606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 00:47:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FAFE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ed4ZK+qi
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YJJLXJXl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798504602; x=1830040602;
-  h=date:from:to:cc:subject:message-id;
-  bh=kAAYTjnDVfPpt4jLlPW1wQXIRzUQYWkteOwgCT/qxMU=;
-  b=Ed4ZK+qiZ9ncSfY1vT4v5QOz3ixEuDC+asjcsFFcIdScp96uj1Y5OWJB
-   LGotzzJjLUrfQqIdKHDOG51EXbAM92x2ICEOhm+e2pujFnNK0ePBOTIge
-   SM9J0S0gqwJxMrmLyeUvhvdplCmmSZWh5xVAGQ7oxxUpx2Ia2+MAu5Nfj
-   PaDH/Q+NrKhD+lteW3iCj/rVQ6g6+6KRtcE9jDt9VaMlb95SHdOGfdbgD
-   tNZn80sp0+aYY2NWEs97e1tIyR5p958YpG/ViCHCYgF5v1fGLPQxpE2lB
-   T8Wnk7fnzkHw1Lfiz9lpBGBQu+JWazqUKGpfiKGVneCyi6VZT100sVkCc
-   w==;
-X-CSE-ConnectionGUID: qrTM4WFfQfaCTJLmyGoCUQ==
-X-CSE-MsgGUID: qZMGOHLTSsCnbvljjARASg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7477632"
+  t=1798505225; x=1830041225;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=CAw06Ix5oTHq+21J+AknT+p6bG1/vyTcPkzhaRzK9vY=;
+  b=YJJLXJXl/vJQL4AOfR/GO9HhhRqVKzoY6GqB0UvjJEUTOcRS5i8euvuv
+   6f3tDQttDP9FPByU5QksC50wHXuWs54fTvFUxWimvof1fikJWRXtAKVRB
+   wGKG0IKGGP9sFVYHVBPzxO9Y0XUB/Sjn5XlTHb+koILW0xX83QTVasfHp
+   ogXf0qeBGtlFZqSiainoYrrUz+aUBqKck1McXshx9fiTFvj+FDAaBbodJ
+   i7HiZTlYPGnf0E0Yy9KHsLX+jUBNKbQbjwzHEF5OOeXTkexkW25LV8eFY
+   G9T9RBgUpUgK2xteEZ84K/T2I2BYBYHfcc+iW8coR8155OtHMJBFA5bnB
+   g==;
+X-CSE-ConnectionGUID: RdymGrNnTu2bo/SbJrJ1Ig==
+X-CSE-MsgGUID: hawM7Y4BSr+Ci2EHdUEqMw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7429830"
 X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7477632"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 16:36:41 -0800
-X-CSE-ConnectionGUID: F3jMrp3QSw6BBYfzVkZe1w==
-X-CSE-MsgGUID: GtYg0mypQWKCocDs//aP2w==
+   d="scan'208";a="7429830"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 16:47:04 -0800
+X-CSE-ConnectionGUID: D7CTL0HfTFqTY9G1Es8xOg==
+X-CSE-MsgGUID: eJv6gQTbQFS1zRT3VFxULA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="20645696"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 28 Dec 2026 16:36:40 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+   d="scan'208";a="20283262"
+Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 28 Dec 2026 16:47:02 -0800
+Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xiLCg-000000003z9-0h5D;
-	Tue, 29 Dec 2026 00:36:38 +0000
-Date: Tue, 29 Dec 2026 01:36:19 +0100
+	id 1xiLMh-00000000FwM-3fNB;
+	Tue, 29 Dec 2026 00:46:59 +0000
+Date: Tue, 29 Dec 2026 08:46:42 +0800
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android18-7.3]
- arch/arm64/kvm/hyp/nvhe/iommu.c:442:15: error: no member named 'pgsize' in
- 'struct iommu_iotlb_gather'
-Message-ID: <20261229013507.LUWSITIe-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Cong Nguyen <congnt264@gmail.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] intel_th: Free IRQs before removing subdevices and
+ on alloc error
+Message-ID: <20261229083442.gXlj5Z6l-lkp@intel.com>
+References: <20261228151934.454791-1-congnt264@gmail.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,67 +85,138 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228151934.454791-1-congnt264@gmail.com>
 
-tree:   https://android.googlesource.com/kernel/common android18-7.3
-head:   af63e347589d2845d9db5a2775388cdc966b2a12
-commit: c2486992b82129fa1e3d2d1441f3b73d8cf9f25d BACKPORT: ANDROID: KVM: arm64: iommu: support iommu_iotlb_gather
-date:   4 weeks ago
-config: arm64-randconfig-2005-20261228 (https://download.01.org/0day-ci/archive/20261229/20261229013507.LUWSITIe-lkp@intel.com/config)
-compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229013507.LUWSITIe-lkp@intel.com/reproduce)
+Hi Cong,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on linus/master]
+[also build test WARNING on v7.4 next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Cong-Nguyen/intel_th-msu-Cancel-msc-work-on-remove/20261228-221934
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261228151934.454791-1-congnt264%40gmail.com
+patch subject: [PATCH 1/2] intel_th: Free IRQs before removing subdevices and on alloc error
+config: x86_64-rhel-9.9 (https://download.01.org/0day-ci/archive/20261229/20261229083442.gXlj5Z6l-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229083442.gXlj5Z6l-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229013507.LUWSITIe-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261229083442.gXlj5Z6l-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
->> arch/arm64/kvm/hyp/nvhe/iommu.c:442:15: error: no member named 'pgsize' in 'struct iommu_iotlb_gather'
-     442 |         if ((gather->pgsize && gather->pgsize != size) ||
-         |              ~~~~~~  ^
-   arch/arm64/kvm/hyp/nvhe/iommu.c:442:33: error: no member named 'pgsize' in 'struct iommu_iotlb_gather'
-     442 |         if ((gather->pgsize && gather->pgsize != size) ||
-         |                                ~~~~~~  ^
->> arch/arm64/kvm/hyp/nvhe/iommu.c:443:6: error: call to undeclared function 'iommu_iotlb_gather_is_disjoint'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     443 |             iommu_iotlb_gather_is_disjoint(gather, iova, size))
-         |             ^
-   arch/arm64/kvm/hyp/nvhe/iommu.c:443:6: note: did you mean 'iommu_iotlb_gather_init'?
-   include/linux/iommu.h:1430:20: note: 'iommu_iotlb_gather_init' declared here
-    1430 | static inline void iommu_iotlb_gather_init(struct iommu_iotlb_gather *gather)
-         |                    ^
-   arch/arm64/kvm/hyp/nvhe/iommu.c:446:10: error: no member named 'pgsize' in 'struct iommu_iotlb_gather'
-     446 |         gather->pgsize = size;
-         |         ~~~~~~  ^
->> arch/arm64/kvm/hyp/nvhe/iommu.c:447:2: error: call to undeclared function 'iommu_iotlb_gather_add_range'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     447 |         iommu_iotlb_gather_add_range(gather, iova, size);
-         |         ^
-   arch/arm64/kvm/hyp/nvhe/iommu.c:447:2: note: did you mean 'iommu_iotlb_gather_add_page'?
-   include/linux/iommu.h:1434:20: note: 'iommu_iotlb_gather_add_page' declared here
-    1434 | static inline void iommu_iotlb_gather_add_page(struct iommu_domain *domain,
-         |                    ^
-   5 errors generated.
+   drivers/hwtracing/intel_th/core.c: In function 'intel_th_alloc':
+>> drivers/hwtracing/intel_th/core.c:949:1: warning: label 'err_chrdev' defined but not used [-Wunused-label]
+     949 | err_chrdev:
+         | ^~~~~~~~~~
 
 
-vim +442 arch/arm64/kvm/hyp/nvhe/iommu.c
+vim +/err_chrdev +949 drivers/hwtracing/intel_th/core.c
 
-   433	
-   434	void pkvm_iommu_iotlb_gather_add_page(struct kvm_hyp_iommu_domain *domain,
-   435					      struct iommu_iotlb_gather *gather,
-   436					      unsigned long iova, size_t size)
-   437	{
-   438		/*
-   439		 * As iommu_iotlb_gather_add_page(): a page disjoint from the gathered
-   440		 * range, or of another size, flushes it first.
-   441		 */
- > 442		if ((gather->pgsize && gather->pgsize != size) ||
- > 443		    iommu_iotlb_gather_is_disjoint(gather, iova, size))
-   444			pkvm_iommu_iotlb_sync(domain, gather);
-   445	
-   446		gather->pgsize = size;
- > 447		iommu_iotlb_gather_add_range(gather, iova, size);
-   448	}
-   449	
+aac8da65174a357 Alexander Shishkin 2019-05-03  869  
+39f4034693b7c7b Alexander Shishkin 2015-09-22  870  /**
+39f4034693b7c7b Alexander Shishkin 2015-09-22  871   * intel_th_alloc() - allocate a new Intel TH device and its subdevices
+39f4034693b7c7b Alexander Shishkin 2015-09-22  872   * @dev:	parent device
+73656a6ab6d4281 Randy Dunlap       2025-01-10  873   * @drvdata:	data private to the driver
+db73a059de00eed Alexander Shishkin 2019-05-03  874   * @devres:	resources indexed by th_mmio_idx
+73656a6ab6d4281 Randy Dunlap       2025-01-10  875   * @ndevres:	number of entries in the @devres resources
+39f4034693b7c7b Alexander Shishkin 2015-09-22  876   */
+39f4034693b7c7b Alexander Shishkin 2015-09-22  877  struct intel_th *
+a525ed1787abfc0 Alexander Shishkin 2021-04-14  878  intel_th_alloc(struct device *dev, const struct intel_th_drvdata *drvdata,
+62a593022c32380 Alexander Shishkin 2019-05-03  879  	       struct resource *devres, unsigned int ndevres)
+39f4034693b7c7b Alexander Shishkin 2015-09-22  880  {
+62a593022c32380 Alexander Shishkin 2019-05-03  881  	int err, r, nr_mmios = 0;
+39f4034693b7c7b Alexander Shishkin 2015-09-22  882  	struct intel_th *th;
+661b0df8489a35d Alexander Shishkin 2017-08-23  883  
+bf4afc53b77aeaa Linus Torvalds     2026-02-21  884  	th = kzalloc_obj(*th);
+39f4034693b7c7b Alexander Shishkin 2015-09-22  885  	if (!th)
+39f4034693b7c7b Alexander Shishkin 2015-09-22  886  		return ERR_PTR(-ENOMEM);
+39f4034693b7c7b Alexander Shishkin 2015-09-22  887  
+0f373e6d91b9dd7 Christophe JAILLET 2024-04-14  888  	th->id = ida_alloc(&intel_th_ida, GFP_KERNEL);
+39f4034693b7c7b Alexander Shishkin 2015-09-22  889  	if (th->id < 0) {
+39f4034693b7c7b Alexander Shishkin 2015-09-22  890  		err = th->id;
+39f4034693b7c7b Alexander Shishkin 2015-09-22  891  		goto err_alloc;
+39f4034693b7c7b Alexander Shishkin 2015-09-22  892  	}
+39f4034693b7c7b Alexander Shishkin 2015-09-22  893  
+39f4034693b7c7b Alexander Shishkin 2015-09-22  894  	th->major = __register_chrdev(0, 0, TH_POSSIBLE_OUTPUTS,
+39f4034693b7c7b Alexander Shishkin 2015-09-22  895  				      "intel_th/output", &intel_th_output_fops);
+39f4034693b7c7b Alexander Shishkin 2015-09-22  896  	if (th->major < 0) {
+39f4034693b7c7b Alexander Shishkin 2015-09-22  897  		err = th->major;
+39f4034693b7c7b Alexander Shishkin 2015-09-22  898  		goto err_ida;
+39f4034693b7c7b Alexander Shishkin 2015-09-22  899  	}
+62a593022c32380 Alexander Shishkin 2019-05-03  900  	th->irq = -1;
+39f4034693b7c7b Alexander Shishkin 2015-09-22  901  	th->dev = dev;
+3321371b5d64847 Alexander Shishkin 2017-08-18  902  	th->drvdata = drvdata;
+39f4034693b7c7b Alexander Shishkin 2015-09-22  903  
+db73a059de00eed Alexander Shishkin 2019-05-03  904  	for (r = 0; r < ndevres; r++)
+62a593022c32380 Alexander Shishkin 2019-05-03  905  		switch (devres[r].flags & IORESOURCE_TYPE_BITS) {
+62a593022c32380 Alexander Shishkin 2019-05-03  906  		case IORESOURCE_MEM:
+62a593022c32380 Alexander Shishkin 2019-05-03  907  			th->resource[nr_mmios++] = devres[r];
+62a593022c32380 Alexander Shishkin 2019-05-03  908  			break;
+62a593022c32380 Alexander Shishkin 2019-05-03  909  		case IORESOURCE_IRQ:
+aac8da65174a357 Alexander Shishkin 2019-05-03  910  			err = devm_request_irq(dev, devres[r].start,
+aac8da65174a357 Alexander Shishkin 2019-05-03  911  					       intel_th_irq, IRQF_SHARED,
+aac8da65174a357 Alexander Shishkin 2019-05-03  912  					       dev_name(dev), th);
+aac8da65174a357 Alexander Shishkin 2019-05-03  913  			if (err)
+988485d85937c41 Cong Nguyen        2026-12-28  914  				goto err_irq;
+aac8da65174a357 Alexander Shishkin 2019-05-03  915  
+62a593022c32380 Alexander Shishkin 2019-05-03  916  			if (th->irq == -1)
+62a593022c32380 Alexander Shishkin 2019-05-03  917  				th->irq = devres[r].start;
+ab832e38e4f0f45 Alexander Shishkin 2019-12-17  918  			th->num_irqs++;
+62a593022c32380 Alexander Shishkin 2019-05-03  919  			break;
+62a593022c32380 Alexander Shishkin 2019-05-03  920  		default:
+62a593022c32380 Alexander Shishkin 2019-05-03  921  			dev_warn(dev, "Unknown resource type %lx\n",
+62a593022c32380 Alexander Shishkin 2019-05-03  922  				 devres[r].flags);
+62a593022c32380 Alexander Shishkin 2019-05-03  923  			break;
+62a593022c32380 Alexander Shishkin 2019-05-03  924  		}
+62a593022c32380 Alexander Shishkin 2019-05-03  925  
+62a593022c32380 Alexander Shishkin 2019-05-03  926  	th->num_resources = nr_mmios;
+a753bfcfdb1f31d Alexander Shishkin 2017-08-10  927  
+d7b1787161b78a5 Alexander Shishkin 2016-02-15  928  	dev_set_drvdata(dev, th);
+d7b1787161b78a5 Alexander Shishkin 2016-02-15  929  
+142dfeb20209607 Alexander Shishkin 2016-06-22  930  	pm_runtime_no_callbacks(dev);
+142dfeb20209607 Alexander Shishkin 2016-06-22  931  	pm_runtime_put(dev);
+142dfeb20209607 Alexander Shishkin 2016-06-22  932  	pm_runtime_allow(dev);
+142dfeb20209607 Alexander Shishkin 2016-06-22  933  
+a753bfcfdb1f31d Alexander Shishkin 2017-08-10  934  	err = intel_th_populate(th);
+a753bfcfdb1f31d Alexander Shishkin 2017-08-10  935  	if (err) {
+a753bfcfdb1f31d Alexander Shishkin 2017-08-10  936  		/* free the subdevices and undo everything */
+a753bfcfdb1f31d Alexander Shishkin 2017-08-10  937  		intel_th_free(th);
+a753bfcfdb1f31d Alexander Shishkin 2017-08-10  938  		return ERR_PTR(err);
+a753bfcfdb1f31d Alexander Shishkin 2017-08-10  939  	}
+39f4034693b7c7b Alexander Shishkin 2015-09-22  940  
+39f4034693b7c7b Alexander Shishkin 2015-09-22  941  	return th;
+39f4034693b7c7b Alexander Shishkin 2015-09-22  942  
+988485d85937c41 Cong Nguyen        2026-12-28  943  err_irq:
+988485d85937c41 Cong Nguyen        2026-12-28  944  	while (--r >= 0) {
+988485d85937c41 Cong Nguyen        2026-12-28  945  		if ((devres[r].flags & IORESOURCE_TYPE_BITS) == IORESOURCE_IRQ)
+988485d85937c41 Cong Nguyen        2026-12-28  946  			devm_free_irq(dev, devres[r].start, th);
+988485d85937c41 Cong Nguyen        2026-12-28  947  	}
+988485d85937c41 Cong Nguyen        2026-12-28  948  
+aac8da65174a357 Alexander Shishkin 2019-05-03 @949  err_chrdev:
+aac8da65174a357 Alexander Shishkin 2019-05-03  950  	__unregister_chrdev(th->major, 0, TH_POSSIBLE_OUTPUTS,
+aac8da65174a357 Alexander Shishkin 2019-05-03  951  			    "intel_th/output");
+aac8da65174a357 Alexander Shishkin 2019-05-03  952  
+39f4034693b7c7b Alexander Shishkin 2015-09-22  953  err_ida:
+0f373e6d91b9dd7 Christophe JAILLET 2024-04-14  954  	ida_free(&intel_th_ida, th->id);
+39f4034693b7c7b Alexander Shishkin 2015-09-22  955  
+39f4034693b7c7b Alexander Shishkin 2015-09-22  956  err_alloc:
+39f4034693b7c7b Alexander Shishkin 2015-09-22  957  	kfree(th);
+39f4034693b7c7b Alexander Shishkin 2015-09-22  958  
+39f4034693b7c7b Alexander Shishkin 2015-09-22  959  	return ERR_PTR(err);
+39f4034693b7c7b Alexander Shishkin 2015-09-22  960  }
+39f4034693b7c7b Alexander Shishkin 2015-09-22  961  EXPORT_SYMBOL_GPL(intel_th_alloc);
+39f4034693b7c7b Alexander Shishkin 2015-09-22  962  
 
 -- 
 0-DAY CI Kernel Test Service
