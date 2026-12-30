@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798610340;
-	b=yuP87GirM35YhUeKj2TDhwqUw6jSIGbkmEkfkXGg+Y82oMsoNlW5z5luCRBm6Ca6096L
-	 wIKFVbwrBBYnNeUKRkIRM64AOzw5k7LaUWZbahpFTONbAPx0HxhfYqTN7lTy/Zk+q1cX1
-	 tXv0wmD41h+4ZWXX4Y8RZ7CbLfPc7G0ry/pURZ1JAZVIZPM8lGwfkxjgLp2gTmhWLoBIS
-	 1BsdLGXr0du2490Ye3dARUAUyD5wrznyUjd0e7MFifhY+5Oz1a0W8fqd2/8xyiZuSx4O7
-	 HLVdXp0GssIRXv7c0TcJ+Lra2O7BGRnan9xB06T59aOFUpaskWVgCxi6DGMUstaUqCA==
+	t=1798611950;
+	b=PfnV5Komxh0B1I5BXjC2vGVjbOjuNMAySKQVXfBN1MFaKhCSCSSFYPNYEFKDWtm18p1I
+	 09S18xnJlOiG7LdS9HA3Y0iaBjLlFef2VoTBgfE01ZS5bXbQlKEWhR0JEkRPOHhg0ULpb
+	 B+RMhyTE6l8vdJjEfAPLya29v/6gMhrc4jG1f2+FDrKne3YR7wgdj7QePo4LV/cvJQtKX
+	 XmHgUT+wmq10OJT1gKoIJ4jpR66oLklGxJiyC1ntE6cJsu1yx801Ino66SS3f+2K8rPH5
+	 r8iT5mfQbQmIIUIkipUN7ErUrziblG6uYXcxdOavax76APs1r7e2cIZ6wLmW0Hu9efA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798610340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798611950;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=Tb4/36K/qkTHaFDPJpx8+3o/+Mx6Kr/n+gEYweNU4EM=;
-	b=Go9p2imQuA3t51ckEIwTqZrYA/0MKpZqBhSmgUPl/nVwu78RJFASZj83uaP0ZjOEo//U
-	 FMLRzQSf66aQAmc3gx3mapsBSe+uPkliqagkHyeAgRBaGiacFepV8TGj2G1K+UIZ9htyZ
-	 5J6tBP39dc5irlD42yN3foyNayw9t/bhW7JRu6gVEPtx30IAH64c38uxl0sF9r0G2da4k
-	 1lnXjNNlVgz1ilTHwUOvw/d3pfWtGLY0pbszno3ttnwnk8YxgBRQOHuk31SxbcpVDhWfn
-	 a9WkyXTeV/QUrqi6DZEuoWmfrS1/3ZDulaP2jVPBKt49hCOyw1vjNwO3T42ujluJvCw==
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=v+7WVwwqMg8muk2hfEfN4+4p3m5YZvw53xvEviyMtNw=;
+	b=mcT/a7LeUDkcROBkyS4oeYImnvbBygUnFAnqBre4EwQBrNB51oY3YR4FSBXR+vOhWCtA
+	 romwkTamjTdRiP5pgPJcn4H2rpfzscc3Xtp1mcQr3mSbrhU/NddbpeI7TqtRGD/LRz35e
+	 U/8IXBTzArAKHwTxzHr95MH0j6IqvyLg8tplv2b2VfFhv5a8MRkPeUzJEyjTGO2Zxs48p
+	 DOZTSpvb218mxQbuZ6XN+NOYTMNpDPSjlAHZdVtXw+dfnrxdCS230H7vI8VI/+5seeujZ
+	 +KCzMBbw7iMDMezzAj1GMUvl7YujGVe7HTyUnK25Uo8FJBIwmpKPZcIMRdWmapfu7FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Y5aXrodu;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mmlJiDfz;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2471606A335
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 05:58:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2471606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB8C1606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 06:25:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB8C1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Y5aXrodu
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mmlJiDfz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=Tb4/36K/qkTHaFDPJpx8+3o/+Mx6Kr/n+gEYweNU4EM=;
-  b=Y5aXrodu1E3PmlyZijbM+IJlpTFkl6ZTLvq9biHHzcqH2/DD7Q1GOwSi
-   hISJChOFcWR2qsdk5ZIdKHz1aW8bVzVs+Ctyr3Rai4W5yzOQtiiR1ztAd
-   rkn27nmjxMb0Q2shJ+WOSUqmG7vzJ4oofQIbyYhtAJ30JiV0q15NPzm1v
-   Y=;
-X-CSE-ConnectionGUID: ax6tZv45SbyE6Owl5uF6pA==
-X-CSE-MsgGUID: bMXKGPplSSalpGoi4FTTeg==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,135,1794870000"; 
-   d="scan'208";a="312235358"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 06:58:58 +0100
-Date: Wed, 30 Dec 2026 06:58:57 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Ashutosh Dixit <ashutosh.dixit@intel.com>, 
-    =?ISO-8859-15?Q?Thomas_Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, 
-    Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-cc: linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
-Subject: drivers/gpu/drm/xe/xe_reg_whitelist.c:258:1-20: xe_reg_whitelist_oa_regs()
- asserts &gt->oa.gt_lock is held but lacks __must_hold(&gt->oa.gt_lock) or
- __must_hold_shared(&gt->oa.gt_lock); check prototype (fwd)
-Message-ID: <fb749485-43b2-423-733a-a584e17c92cb@inria.fr>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798611949; x=1830147949;
+  h=date:from:to:cc:subject:message-id;
+  bh=v+7WVwwqMg8muk2hfEfN4+4p3m5YZvw53xvEviyMtNw=;
+  b=mmlJiDfz1RumRZRrOpNbJ6avXhUHZ+CpM0XGljrFeY3E8RXF3i4r/Ax/
+   R97AtprW8uCkwB+Jgr7mwNpcdWI9ey92y7X0AX1IAdHeQunTS1J6kHFXP
+   h1UoBX+h1Hw7dprDFmIF8vwrLZ6YHGjWIPUQju90iesBJT9vwd2dQj+9O
+   e6eHLMPAVxczCoRoh5V/AR/+A3DNdKDMI9pNvbZkslR1CM+z7ndtjJo3E
+   VKpaoB7PwTvFgd+5hDWKMzP3U67Avq8kRTzALgPzEuS5VbcSSrCchGuRM
+   Vudly+6yZu746O82xfiUlZDu5YYWDvnKgUqyza15S/4PEbTw5lxpQm3rK
+   w==;
+X-CSE-ConnectionGUID: F21FXj0JR6i8yxZwKQbYWA==
+X-CSE-MsgGUID: JuNc2QP2Ts6WEJm1oWHu9A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7496672"
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="7496672"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 22:25:49 -0800
+X-CSE-ConnectionGUID: NqJNUPZWTKOi94nUSRiBgw==
+X-CSE-MsgGUID: 8o0bhvfUSLO2VtZufzlpqQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="20481487"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa008.jf.intel.com with ESMTP; 29 Dec 2026 22:25:47 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xin84-000000004X7-0Rui;
+	Wed, 30 Dec 2026 06:25:44 +0000
+Date: Wed, 30 Dec 2026 07:25:19 +0100
+From: kernel test robot <lkp@intel.com>
+To: Kairui Song <kasong@tencent.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ barry.song@csr.com, "Barry Song (Xiaomi)" <baohua@kernel.org>,
+ Chuanhua Han <hanchuanhua@xiaomi.com>
+Subject: [baohua:kairui_chuanhua_mglru_pagewalk 9/14]
+ include/linux/mmzone.h:665:9: error: unknown type name 'pmd_t'; did you mean
+ 'pgd_t'?
+Message-ID: <20261230071539.WVh9EBw9-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -65,101 +82,73 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323329-980684706-1798610338=:4147"
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Hi Kairui,
 
---8323329-980684706-1798610338=:4147
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8BIT
+FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
 
-Using __must_hold allows clang to check callers.
-
-julia
-
----------- Forwarded message ----------
-Date: Wed, 30 Dec 2026 04:21:52 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/gpu/drm/xe/xe_reg_whitelist.c:258:1-20:
-    xe_reg_whitelist_oa_regs() asserts &gt->oa.gt_lock is held but lacks
-    __must_hold(&gt->oa.gt_lock) or __must_hold_shared(&gt->oa.gt_lock); check
-    prototype
-
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Ashutosh Dixit <ashutosh.dixit@intel.com>
-CC: "Thomas Hellström" <thomas.hellstrom@linux.intel.com>
-CC: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: ef78e2a22f72c892fd6663f0760abd208d49a3e2 drm/xe/rtp: Ensure locking/ref counting for OA whitelists
-date:   6 months ago
-:::::: branch date: 2 hours ago
-:::::: commit date: 6 months ago
-config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230041132.9wYk29yS-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/baohua/linux.git kairui_chuanhua_mglru_pagewalk
+head:   b9dac2e2d5048d892de0bd39278602f181a769ab
+commit: dfd38cc94f1a9496d6769b3ab7f9639beda9ce7b [9/14] mm/vmscan: merge MGLRU page table walk into mm/pagewalk.c
+config: openrisc-randconfig-2200-20261230 (https://download.01.org/0day-ci/archive/20261230/20261230071539.WVh9EBw9-lkp@intel.com/config)
+compiler: or1k-linux-gcc (GCC) 15.3.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230071539.WVh9EBw9-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: ef78e2a22f72 ("drm/xe/rtp: Ensure locking/ref counting for OA whitelists")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261230041132.9wYk29yS-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261230071539.WVh9EBw9-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/xe/xe_reg_whitelist.c:258:1-20: xe_reg_whitelist_oa_regs() asserts &gt->oa.gt_lock is held but lacks __must_hold(&gt->oa.gt_lock) or __must_hold_shared(&gt->oa.gt_lock); check prototype
->> drivers/gpu/drm/xe/xe_reg_whitelist.c:277:1-20: xe_reg_dewhitelist_oa_regs() asserts &gt->oa.gt_lock is held but lacks __must_hold(&gt->oa.gt_lock) or __must_hold_shared(&gt->oa.gt_lock); check prototype
+All errors (new ones prefixed by >>):
 
-vim +258 drivers/gpu/drm/xe/xe_reg_whitelist.c
+   In file included from include/linux/gfp.h:7,
+                    from include/linux/mm.h:8,
+                    from include/linux/pid_namespace.h:7,
+                    from include/linux/ptrace.h:10,
+                    from arch/openrisc/kernel/asm-offsets.c:29:
+>> include/linux/mmzone.h:665:9: error: unknown type name 'pmd_t'; did you mean 'pgd_t'?
+     665 |         pmd_t *pmd_batch;
+         |         ^~~~~
+         |         pgd_t
+   make[3]: *** [scripts/Makefile.build:198: arch/openrisc/kernel/asm-offsets.s] Error 1 shuffle=2231571982
+   make[3]: Target 'prepare' not remade because of errors.
+   make[3]: Target 'prepare_checks' not remade because of errors.
+   make[2]: *** [Makefile:1414: prepare0] Error 2 shuffle=2231571982
+   make[2]: Target 'prepare' not remade because of errors.
+   make[1]: *** [Makefile:248: __sub-make] Error 2 shuffle=2231571982
+   make[1]: Target 'prepare' not remade because of errors.
+   make: *** [Makefile:248: __sub-make] Error 2 shuffle=2231571982
+   make: Target 'prepare' not remade because of errors.
 
-b422babd77fac2c Ashutosh Dixit 2026-06-15  246
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  247  /**
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  248   * xe_reg_whitelist_oa_regs - whitelist oa registers for gt
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  249   * @gt: gt to whitelist oa registers for
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  250   *
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  251   * Whitelist OA registers by resetting RING_FORCE_TO_NONPRIV_DENY
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  252   */
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  253  void xe_reg_whitelist_oa_regs(struct xe_gt *gt)
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  254  {
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  255  	struct xe_hw_engine *hwe;
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  256  	enum xe_hw_engine_id id;
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  257
-ef78e2a22f72c89 Ashutosh Dixit 2026-06-15 @258  	lockdep_assert_held(&gt->oa.gt_lock);
-ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  259  	if (gt->oa.whitelist_count++)
-ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  260  		return;
-ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  261
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  262  	for_each_hw_engine(hwe, gt, id)
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  263  		__whitelist_oa_regs(hwe, true);
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  264  }
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  265
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  266  /**
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  267   * xe_reg_dewhitelist_oa_regs - dewhitelist oa registers for gt
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  268   * @gt: gt to dewhitelist oa registers for
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  269   *
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  270   * Dewhitelist OA registers by setting RING_FORCE_TO_NONPRIV_DENY
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  271   */
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  272  void xe_reg_dewhitelist_oa_regs(struct xe_gt *gt)
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  273  {
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  274  	struct xe_hw_engine *hwe;
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  275  	enum xe_hw_engine_id id;
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  276
-ef78e2a22f72c89 Ashutosh Dixit 2026-06-15 @277  	lockdep_assert_held(&gt->oa.gt_lock);
-ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  278  	xe_assert(gt_to_xe(gt), gt->oa.whitelist_count);
-ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  279  	if (--gt->oa.whitelist_count)
-ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  280  		return;
-ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  281
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  282  	for_each_hw_engine(hwe, gt, id)
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  283  		__whitelist_oa_regs(hwe, false);
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  284  }
-ebba7ce65252a4a Ashutosh Dixit 2026-06-15  285
+
+vim +665 include/linux/mmzone.h
+
+   656	
+   657	struct lru_gen_mm_walk {
+   658		/* the lruvec under reclaim */
+   659		struct lruvec *lruvec;
+   660		/* max_seq from lru_gen_folio: can be out of date */
+   661		unsigned long seq;
+   662		/* the next address within an mm to scan */
+   663		unsigned long next_addr;
+   664		/* batched PMD entries pending PMD lock */
+ > 665		pmd_t *pmd_batch;
+   666		unsigned long pmd_first;
+   667		DECLARE_BITMAP(pmd_bitmap, MIN_LRU_BATCH);
+   668		/* to batch the mm stats */
+   669		int mm_stats[NR_MM_STATS];
+   670		/* total batched items */
+   671		int batched;
+   672		int swappiness;
+   673		bool force_scan;
+   674		/* to batch activated pages */
+   675		int nr_activated[ANON_AND_FILE][MAX_NR_ZONES];
+   676		/* to batch promoted pages */
+   677		int nr_pages[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
+   678	};
+   679	
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
---8323329-980684706-1798610338=:4147--
