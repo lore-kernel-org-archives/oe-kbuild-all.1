@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647068;
-	b=lHabME6Id7cphXsXueUyiZM43k7okNig0Wt3YuKBq448MPWpFbD5XFLFHVOCNQxhoSu2
-	 qG9UC/dfVSNqtEyp3orgRzz+MgyX6Fbs2+UeW5lH6iu0QfFQIvw0SYHI0+gyJKr6uGpV8
-	 1BAP0VNYZwgq64QMp8CD1yHTH9r/mp06DvE3mfT14rfO4PVoDkLIV4+82btsOyGCraYz7
-	 OSC5vFi2wseWu7gVPG1DAvZVeYUr71kUCkY5+/v84DrezmF9dPcD2DOI2BzV8W9qREQVu
-	 skuzoksFqNKfaS7D8x2jkoCtMzxDkr4Hmoq5wFQ5mn8ITxzKLv01VxMLmEhWVthQnlQ==
+	t=1798648262;
+	b=pFHYG1Fq6cZFt8GLhlSIdU+TBbFcOwkU3eViXCpRnGFiSsyRqxzgIcNirZXf8fs9dK2K
+	 5yh90V3u+SgUuAlQCrgmlzGP9EsoUK62BvAw0alLpED4C0ylc7LM+OjB+6rqVXZ8fTc88
+	 MABPropLGEaI7OSVDhaxvlRsOnrzI24ZYNZ7YZ4SgxideEFYzp8octEdyH1FzBMrdnQQN
+	 +0mFjGrtsKcZ//GjSDPMyggAM5t3kFVuthMdDtkL5XyFtcrIqOQMCpgSBWessm6Vy/Z2d
+	 AkETj5izBgEvooctf42xZpIr91Y6Ms+L3J1sIUgSEwEboM4AV1XpQdG5vButPnp4mFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648262;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=5KZX9+z9f3MN4sNZLd1O5dSnAsYfROPWYXj5RtcwNaA=;
-	b=f+Pr9UF3wHPuQ6yQdo3gae6xXdJNir4r6fh8O57xFG2Ex2BXYoEgLO31y+Y+NvNRrqEb
-	 nA8K2aKDnDHjl9iDHKRIsEl8IlDZpPKIm+OvQQc16OI4DU7/bUJv/QPr2UffTxkxalzDn
-	 uhKAbFhoxDCeevFi6J1gfITVenFzdxpHyxGH6F4NQNl0G/dkIRCSQ3iVEkZNs/rsSG8K+
-	 BSvWKgB0SPox09t4xy8ZN/jmWE/wCbwGLFSYeXTXGBJNQBYXYWKW2Fyqz3EDcyv3TpUCG
-	 jraRfYc3VeMhulX4Nj9rCWEaxPn9VEkHDsrnk2rUQr/7amttbvIl0uiIfBI4G8o4Jsg==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
+	 Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=NDw1e6jmXZRiMHraCxFG31gxzVf9HJ1BBrCPKC85GWo=;
+	b=xtIZoL+LTkFLor5lwsNAxqm2vZLJ10VIVkakzctdVDDYJ3ef5/E+jBDBlasxp7fjSN6m
+	 OrkuBK50Agwcq1N16hK6U74nJ0B8e8Y1phdbjM69WA5qhllCVak3htRsL162YlPGJoMwy
+	 9TzCK/pf5CQbABinnjq0a/Ai7H6Yu0iYks2wLGd8CA1UoyvTX2/xKywIvkadN42BYa1dN
+	 iqKP6j4+HTPQcJzNo80cuIVXRBSpRB/g39HUHMTpaBof8lsGQe+YPGSzn6nMBJsa5tKfe
+	 +T18Dq/ap8VIS2T05AFaB/B8dUZE0TjTZKlBXtqnqxszPGRAkrVCiJULSzOZWo29yEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TJa8iP4F;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mqIx3EE1;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0179606A684
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 16:11:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0179606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F197606A683
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 16:31:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F197606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TJa8iP4F
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mqIx3EE1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798647068; x=1830183068;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=5KZX9+z9f3MN4sNZLd1O5dSnAsYfROPWYXj5RtcwNaA=;
-  b=TJa8iP4FZlO6DZHc9UxmJNzx+vNe19WWkqAUUAZYYXerNgGWMKO2wYLh
-   e706MeOc7ZjA8e40vWUBthVkl8BSHoYrCGgHnGn29yvZ4HZef68mQuZWj
-   y1JDWVCTjw+H35ftYwz9A37T7EZ33+G8eop4VKStCJLAU85S4MbyANGdI
-   xbLMPoyku6/tFSqeQ5THto8aZjdP167NUfMvNeh8zWAcySNUPpeUBzIdp
-   cvsZDppLsWm/ptnimVKAY/JIkTVB28ip4g8duyIE3fhI33R6gIMsyoq8i
-   rJkNT8XFuou02kSbWEqBwifQnKp79ioTSlQSM9oGD1UgidiKNWU0OG/EY
+  t=1798648262; x=1830184262;
+  h=date:from:cc:subject:message-id:mime-version;
+  bh=NDw1e6jmXZRiMHraCxFG31gxzVf9HJ1BBrCPKC85GWo=;
+  b=mqIx3EE1jLVhbi0zM6fSWIkmNuEo0nENuR59Sk5IBV6nEl018AKh12/+
+   +l+VOQnIwB/FfVCCFO3MXsBmM6zSbAT97O9x9E9A3nsJleplTB56HIUzY
+   0WGYjeIhZ8GMN/Obx+ROK1A5z9Mw0UIDqXg/HMsDM0QU15JiGpZV7SBSM
+   Bkf8MD9BU8IbwjMGAvNMrTK1rPv1T6/I9C4Vpfwf1Qd+1BSdDYH8tBQQO
+   2eLBCKR5gPkSEkTR/2/Wp5/mTAGpoTrvSTPLun9+ff8pJDbgXCD5LD3a/
+   rZs8gFY85rJ5DRK/cesQTE2keUa5FxNWLfJdFdFyYywc7yek4cCi8+6QE
    w==;
-X-CSE-ConnectionGUID: CeH9p1NDRJGtMxDUGZczKA==
-X-CSE-MsgGUID: G1Xm1k5IRWakEOI7Y+unog==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7465596"
+X-CSE-ConnectionGUID: 9SzwEX14QyezdwNDWRsWTA==
+X-CSE-MsgGUID: hZYGcg07QsyqYlgnnoKbfQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7487956"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7465596"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:11:07 -0800
-X-CSE-ConnectionGUID: SzRRJX2iR22IXdOhyz8VAQ==
-X-CSE-MsgGUID: kcNKkwx5T6KTaBgptvUQRA==
+   d="scan'208";a="7487956"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:31:01 -0800
+X-CSE-ConnectionGUID: jUlqfaeqQsSEQNxPl3wzyA==
+X-CSE-MsgGUID: //LB9IF2TaW/PXNyFtu7Wg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="17386862"
+   d="scan'208";a="21418760"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 30 Dec 2026 08:10:58 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 30 Dec 2026 08:31:00 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xiwGO-000000004fd-2YtO;
-	Wed, 30 Dec 2026 16:10:56 +0000
-Date: Wed, 30 Dec 2026 17:10:02 +0100
+	id 1xiwZk-000000004fp-3KV2;
+	Wed, 30 Dec 2026 16:30:56 +0000
+Date: Wed, 30 Dec 2026 17:30:40 +0100
 From: kernel test robot <lkp@intel.com>
-To: "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev,
- Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
-Subject: [linux-next:master 20980/24534]
- drivers/gpu/drm/xe/xe_guc_db_mgr.c:66:1-20: dbm_used_usable() asserts
- dbm_mutex(dbm) is held but lacks __must_hold(dbm_mutex(dbm)) or
- __must_hold_shared(dbm_mutex(dbm))
-Message-ID: <20261230170601.G9wJayFc-lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>
+Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2202:1-20:
+ pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held
+ but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+ __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+Message-ID: <20261230172414.COBr3sfH-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -85,205 +84,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   7fb701e686ca2395cb196a473617499557d0e56c
-commit: 58bc581e7ecbda54250a3fd1eb838e709f870486 [20980/24534] drm/xe/guc: Split GuC doorbells manager into usable and shareable pools
-config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230170601.G9wJayFc-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: 4f91e3a5b79f3962acff8038dfb89394496faa7d drm/xe/pf: Extract helpers for bulk EQ/PT provisioning
+date:   9 months ago
+config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261230/20261230172414.COBr3sfH-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 4f91e3a5b79f ("drm/xe/pf: Extract helpers for bulk EQ/PT provisioning")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230170601.G9wJayFc-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261230172414.COBr3sfH-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/xe/xe_guc_db_mgr.c:66:1-20: dbm_used_usable() asserts dbm_mutex(dbm) is held but lacks __must_hold(dbm_mutex(dbm)) or __must_hold_shared(dbm_mutex(dbm))
->> drivers/gpu/drm/xe/xe_guc_db_mgr.c:73:1-20: dbm_used_shareable() asserts dbm_mutex(dbm) is held but lacks __must_hold(dbm_mutex(dbm)) or __must_hold_shared(dbm_mutex(dbm))
->> drivers/gpu/drm/xe/xe_guc_db_mgr.c:205:1-20: dbm_reserve_chunk_shareable_locked() asserts dbm_mutex(dbm) is held but lacks __must_hold(dbm_mutex(dbm)) or __must_hold_shared(dbm_mutex(dbm))
-   drivers/gpu/drm/xe/xe_guc_db_mgr.c:247:1-20: dbm_reserve_chunk_locked() asserts dbm_mutex(dbm) is held but lacks __must_hold(dbm_mutex(dbm)) or __must_hold_shared(dbm_mutex(dbm))
-   drivers/gpu/drm/xe/xe_guc_db_mgr.c:275:1-20: dbm_release_chunk_locked() asserts dbm_mutex(dbm) is held but lacks __must_hold(dbm_mutex(dbm)) or __must_hold_shared(dbm_mutex(dbm))
->> drivers/gpu/drm/xe/xe_guc_db_mgr.c:292:1-20: dbm_release_chunk_in_range_locked() asserts dbm_mutex(dbm) is held but lacks __must_hold(dbm_mutex(dbm)) or __must_hold_shared(dbm_mutex(dbm))
->> drivers/gpu/drm/xe/xe_guc_db_mgr.c:415:1-20: dbm_print_range_locked() asserts dbm_mutex(dbm) is held but lacks __must_hold(dbm_mutex(dbm)) or __must_hold_shared(dbm_mutex(dbm))
->> drivers/gpu/drm/xe/xe_guc_db_mgr.c:431:1-20: dbm_print_locked() asserts dbm_mutex(dbm) is held but lacks __must_hold(dbm_mutex(dbm)) or __must_hold_shared(dbm_mutex(dbm))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:254:1-20: pf_pick_vf_config() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:427:1-20: pf_push_vf_cfg() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:462:1-20: pf_get_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:474:1-20: pf_set_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:862:1-20: pf_get_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:873:1-20: pf_set_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:905:1-20: pf_release_config_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1210:1-20: pf_get_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1221:1-20: pf_set_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1252:1-20: pf_release_config_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1481:1-20: pf_get_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1492:1-20: pf_set_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1623:1-20: pf_release_vf_config_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1766:1-20: xe_gt_sriov_pf_config_bulk_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1816:1-20: xe_gt_sriov_pf_config_get_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1835:1-20: xe_gt_sriov_pf_config_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2136:1-20: xe_gt_sriov_pf_config_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2175:1-20: xe_gt_sriov_pf_config_get_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2202:1-20: pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2369:1-20: xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2407:1-20: xe_gt_sriov_pf_config_get_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2434:1-20: pf_bulk_set_preempt_timeout() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2634:1-20: xe_gt_sriov_pf_config_force_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2650:1-20: pf_reset_config_sched() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2744:1-20: pf_reset_config_thresholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
 
-vim +66 drivers/gpu/drm/xe/xe_guc_db_mgr.c
+vim +2202 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
 
-    63	
-    64	static unsigned int dbm_used_usable(struct xe_guc_db_mgr *dbm)
-    65	{
-  > 66		lockdep_assert_held(dbm_mutex(dbm));
-    67	
-    68		return bitmap_weight(dbm->bitmap, dbm->usable);
-    69	}
-    70	
-    71	static unsigned int dbm_used_shareable(struct xe_guc_db_mgr *dbm)
-    72	{
-  > 73		lockdep_assert_held(dbm_mutex(dbm));
-    74	
-    75		return bitmap_weight(dbm->bitmap, dbm_total(dbm)) -
-    76		       bitmap_weight(dbm->bitmap, dbm_shareable_start(dbm));
-    77	}
-    78	
-    79	static void __fini_dbm(struct drm_device *drm, void *arg)
-    80	{
-    81		struct xe_guc_db_mgr *dbm = arg;
-    82		unsigned int weight;
-    83	
-    84		mutex_lock(dbm_mutex(dbm));
-    85	
-    86		weight = bitmap_weight(dbm->bitmap, dbm_total(dbm));
-    87		if (weight) {
-    88			struct drm_printer p = xe_gt_info_printer(dbm_to_gt(dbm));
-    89	
-    90			xe_gt_err(dbm_to_gt(dbm), "GuC doorbells manager unclean (%u/%u)\n",
-    91				  weight, dbm_total(dbm));
-    92			dbm_print_locked(dbm, &p, 1);
-    93		}
-    94	
-    95		bitmap_free(dbm->bitmap);
-    96		dbm->bitmap = NULL;
-    97		dbm->usable = 0;
-    98		dbm->shareable = 0;
-    99	
-   100		mutex_unlock(dbm_mutex(dbm));
-   101	}
-   102	
-   103	static int dbm_init(struct xe_guc_db_mgr *dbm, unsigned int usable, unsigned int shareable)
-   104	{
-   105		bool overlap = usable > GUC_NUM_DOORBELLS - shareable;
-   106		unsigned int total;
-   107		int ret;
-   108	
-   109		if (usable > GUC_NUM_DOORBELLS || shareable > GUC_NUM_DOORBELLS)
-   110			return -ERANGE;
-   111	
-   112		dbm_assert(dbm, !dbm->bitmap);
-   113		dbm_assert(dbm, !shareable || IS_SRIOV_PF(dbm_to_xe(dbm)));
-   114		total = overlap ? GUC_NUM_DOORBELLS : usable + shareable;
-   115	
-   116		if (!total)
-   117			goto done;
-   118	
-   119		dbm->bitmap = bitmap_zalloc(total, GFP_KERNEL);
-   120		if (!dbm->bitmap)
-   121			return -ENOMEM;
-   122	
-   123		dbm->usable = usable;
-   124		dbm->shareable = shareable;
-   125	
-   126		ret = drmm_add_action_or_reset(&dbm_to_xe(dbm)->drm, __fini_dbm, dbm);
-   127		if (ret)
-   128			return ret;
-   129	done:
-   130		xe_gt_dbg(dbm_to_gt(dbm), "using %u doorbell%s, %u doorbell%s shareable with VFs\n",
-   131			  dbm->usable, str_plural(dbm->usable),
-   132			  dbm->shareable, str_plural(dbm->shareable));
-   133		return 0;
-   134	}
-   135	
-   136	/**
-   137	 * xe_guc_db_mgr_init() - Initialize GuC Doorbells Manager.
-   138	 * @dbm: the &xe_guc_db_mgr to initialize
-   139	 * @count: number of doorbells to manage
-   140	 *
-   141	 * The bare-metal or PF driver can pass ~0 as &count to indicate that all
-   142	 * doorbells supported by the hardware are available for use.
-   143	 *
-   144	 * Return: 0 on success or a negative error code on failure.
-   145	 */
-   146	int xe_guc_db_mgr_init(struct xe_guc_db_mgr *dbm, unsigned int count)
-   147	{
-   148		if (count == ~0)
-   149			count = GUC_NUM_DOORBELLS;
-   150	
-   151		return dbm_init(dbm, count, 0);
-   152	}
-   153	
-   154	/**
-   155	 * xe_guc_db_mgr_max_shareable() - Get maximum number of shareable GuC doorbells.
-   156	 * @dbm: the &xe_guc_db_mgr to query
-   157	 *
-   158	 * Return: maximum number of GuC doorbells that can be shared with VFs.
-   159	 */
-   160	unsigned int xe_guc_db_mgr_max_shareable(struct xe_guc_db_mgr *dbm)
-   161	{
-   162		return dbm->shareable;
-   163	}
-   164	
-   165	static unsigned int dbm_find_last_zero_area_in_range(unsigned long *bitmap,
-   166							     unsigned int range_start,
-   167							     unsigned int range_end,
-   168							     unsigned int count)
-   169	{
-   170		unsigned int found = range_end;
-   171		unsigned int rs, re;
-   172	
-   173		for_each_clear_bitrange(rs, re, bitmap, range_end) {
-   174			unsigned int start = max(rs, range_start);
-   175			unsigned int end = min(re, range_end);
-   176			unsigned int range;
-   177	
-   178			if (start >= end)
-   179				continue;
-   180	
-   181			range = end - start;
-   182			if (range < count)
-   183				continue;
-   184	
-   185			found = start + (range - count);
-   186		}
-   187	
-   188		return found;
-   189	}
-   190	
-   191	static int dbm_check_quota(unsigned int used, unsigned int count,
-   192				   unsigned int spare, unsigned int limit)
-   193	{
-   194		return used + count + spare > limit ? -EDQUOT : 0;
-   195	}
-   196	
-   197	static int dbm_reserve_chunk_shareable_locked(struct xe_guc_db_mgr *dbm, unsigned int count,
-   198						      unsigned int spare)
-   199	{
-   200		unsigned int shareable_start = dbm_shareable_start(dbm);
-   201		unsigned int total = dbm_total(dbm);
-   202		int id;
-   203	
-   204		dbm_assert(dbm, count);
- > 205		lockdep_assert_held(dbm_mutex(dbm));
-   206	
-   207		if (!dbm->shareable)
-   208			return -ENODATA;
-   209	
-   210		if (shareable_start < dbm->usable)
-   211			id = dbm_find_last_zero_area_in_range(dbm->bitmap, shareable_start, total, count);
-   212		else
-   213			id = bitmap_find_next_zero_area(dbm->bitmap, total, shareable_start, count, 0);
-   214	
-   215		if (id >= total)
-   216			return -ENOSPC;
-   217	
-   218		/*
-   219		 * Spare is meaningful only for doorbells that are shared between usable
-   220		 * and shareable pools. Only doorbells taken from the overlapping part
-   221		 * reduce PF usable capacity, so a chunk located entirely in the
-   222		 * VF-exclusive part (or any chunk from non-overlapping pools) is never
-   223		 * limited by the spare.
-   224		 */
-   225		if (spare && id < dbm->usable) {
-   226			unsigned int need_overlap = min(id + count, dbm->usable) - id;
-   227			int err;
-   228	
-   229			err = dbm_check_quota(dbm_used_usable(dbm), need_overlap, spare, dbm->usable);
-   230			if (err)
-   231				return err;
-   232		}
-   233	
-   234		bitmap_set(dbm->bitmap, id, count);
-   235	
-   236		return id;
-   237	}
-   238	
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2195  
+4f91e3a5b79f396 Michal Wajdeczko 2026-04-02  2196  static int pf_bulk_set_exec_quantum(struct xe_gt *gt, u32 exec_quantum,
+4f91e3a5b79f396 Michal Wajdeczko 2026-04-02  2197  				    unsigned int first_vf, unsigned int num_vfs)
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2198  {
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2199  	unsigned int n;
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2200  	int err = 0;
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2201  
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30 @2202  	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2203  
+4f91e3a5b79f396 Michal Wajdeczko 2026-04-02  2204  	for (n = first_vf; n < first_vf + num_vfs; n++) {
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2205  		err = pf_provision_exec_quantum(gt, VFID(n), exec_quantum);
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2206  		if (err)
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2207  			break;
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2208  	}
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2209  
+4f91e3a5b79f396 Michal Wajdeczko 2026-04-02  2210  	return pf_config_bulk_set_u32_done(gt, first_vf, num_vfs, exec_quantum,
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2211  					   pf_get_exec_quantum, "execution quantum",
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2212  					   exec_quantum_unit, n, err);
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2213  }
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2214  
+
+:::::: The code at line 2202 was first introduced by commit
+:::::: 4610da71fc3e3f3726dc19c9acaa054b003113d6 drm/xe/pf: Add functions to bulk configure EQ/PT on GT
+
+:::::: TO: Michal Wajdeczko <michal.wajdeczko@intel.com>
+:::::: CC: Michal Wajdeczko <michal.wajdeczko@intel.com>
 
 -- 
 0-DAY CI Kernel Test Service
