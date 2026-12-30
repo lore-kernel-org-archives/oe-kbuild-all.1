@@ -1,78 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637544;
-	b=vQ0NgNzhIWRjRSRh5iD46XiRvUsXWzthgeZLZ30AENQDnTf+16PQXybxZOIVCMIr9OhY
-	 G4/a19iHHA1xrvxCH2Ih2WWwmNGORE7pJq9CjLiaam+ixhKtymFPU1zNiCWzED8ZKnEHX
-	 g2sx3Xv8cYkyyeRjxo4dxIz5zEXBY9nwYf2EvIyuRwjkCBFMkfjDcspavrOJ+C4y08qrN
-	 /9EZqSfyE2rwtgwU8j2X4VEGesJI024CiRbA0cfXPuWD2bVLoQggpBESsqKkYnLt9PVH9
-	 mmla7xbbZ6MICXvzMLN2ulI5fcSUyxcj/au44th5hKhnAZG9AI38I7/HXpy6icqXI+Q==
+	t=1798637684;
+	b=PemEvBXUE6o+jpEiF9fVsbCRYV9uQdAW54MORjuPoMmmrQuTNAK4DRSpq4A3kRJxD8kj
+	 OiXQV18jKHCiApEpRWFv5Vc/hDTFoJRTIQGcmuGeYjanhLLGBYuCjvVmoUYXJqx4jkka7
+	 Mma8j5jQHuDH1CH3YqmXZ1fgZ0TshlMa4IKAxkDvV5SUKNZfRcHx6s38SlHq6GBsAnopY
+	 P7saVIVPWEAZzO/4yQNStkXlWwoRWDCbddtacaR+81jaWfdhmVZ5FUQTET3MRo6Nhwzrt
+	 GWt+gwfegGsG6mXF705KQWI0dH9dbrfyQ0sG0FIxRzWQY+OwOfJ5l4RW6mM6TZDdo3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637684;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=KGxnp5MSRc4n07B98fZzCZX/qSsYkvilDdTa/y6vIqw=;
-	b=IcWVfRuJ40+FKc3H1JcD9kqMwOmjczTl3QL5jTWHO0xsnyWR4SeAMi9pQqWxHB0fhafE
-	 2RLR4Bn+bp4hL13kpm2TffM0o7qoMPM2qdMhpKLuMgvJUebuo9FRn/NUaO9VnC2hPiL+5
-	 kud3GQ4SoDrLBxAcsoGD2Mg2kmYum8zALnu03ANW0oBdW2uaIB9EPJsv8H0r9IoUBaE9Q
-	 DpN34lvKcGiAiKBfImJ+1YyRAJPa2emSa+7GdfR1WAVb/Ixp/hntHcthqSpsZ9GnkuqAQ
-	 18tSQykiAcw+lzIynCJ2trCYUXZqJx7fMJXGawozaHLoVh3a2TOLKGH/QbEUX2YnWvg==
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=Bv4KNRwbBLgoJOKmwCSXMBdAOZtD76jJF3+NfzbxHwA=;
+	b=orbyskD04hZ9MnrtUBFcoYhq3Qe1UXOwEUTqz74RCzneVBf+FicqaVURojwsukaDP1ov
+	 Bar+fovxl+k5Nv4aa00gJIQBBzUx4q/LVw3znEciLxxyCztHWpGMZvtcO8UVqzkSXeboL
+	 wCT2wkHljpdSGOLHhgXFIXvvl51pVBM6A/+eNpT3ZJoQ6TP+0XSYrqF5uMOubs+kHKn87
+	 8IAD2bcqM53GtSAi2rh8hVoGjllsUtHuguiOOOrPD6eFo3jffBfTV19HF+cHNqZM0icBJ
+	 UqT0JiugwP8VPaDLQu91gFTuHOIVw8N5+m2OOWoWN3XqfgI/uyh0mWus9jUVh8LI8Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ockl7MIU;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=shVjNRpr;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA12606A31F;
-	Wed, 30 Dec 2026 13:32:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDA12606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA50606A335
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 13:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA50606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ockl7MIU
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=shVjNRpr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798637543; x=1830173543;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=KGxnp5MSRc4n07B98fZzCZX/qSsYkvilDdTa/y6vIqw=;
-  b=Ockl7MIUOdaYqmJfiQAGH0+jPOrmz2sI2pAy3w5HRm59tHQTKXpQh27v
-   dOXLQOh/q/GPG8oqdk4dtEdKIq2dRSUrlJ8OozC29TFH1W+g8h+BALCku
-   0GJLlhRac7LbBcq8pTX3yeRqsthYzY5xf11xu2J5srfzMjJqvMC0lehBd
-   N1jh+6PM0fqFXoJBB3o48QP9cOn9TWUJT5DA1OhD+zB61dd9uU9S42ZN8
-   Cze76TFi/xZ391FXrMOnF20bBfitY1ZaGlGXiYOV5+T2HxTUUQ9Z8dSW8
-   7KTjPxroSilIhdpYuaGWg8JdvsB/C8iQDXoqF6/rmR37lUO4QewQaFGzB
-   A==;
-X-CSE-ConnectionGUID: 6zpXPrShSQCrVtb4cdbx6w==
-X-CSE-MsgGUID: WO49QHsSQ2yGEk5NnJO3rA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7500037"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7500037"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 05:32:23 -0800
-X-CSE-ConnectionGUID: qiVSCfSMTbKOjT+JHRJnew==
-X-CSE-MsgGUID: S1BooykBQ/uanE/Ral9rAQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="20984650"
-Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
-  by orviesa001.jf.intel.com with ESMTP; 30 Dec 2026 05:32:21 -0800
-Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xitmt-00000000K0s-0X22;
-	Wed, 30 Dec 2026 13:32:19 +0000
-Date: Wed, 30 Dec 2026 21:31:52 +0800
-From: kernel test robot <lkp@intel.com>
-To: lvjunyu <lvjunyu@cmss.chinamobile.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
-Subject: Re: [PATCH RFC net-next v2 3/5] net: leave a disabled UDP checksum
- alone under CHECKSUM_PARTIAL
-Message-ID: <20261230212904.SqTxr3Tn-lkp@intel.com>
-References: <20261228024749.1312869-4-lvjunyu@cmss.chinamobile.com>
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=Bv4KNRwbBLgoJOKmwCSXMBdAOZtD76jJF3+NfzbxHwA=;
+  b=shVjNRprLEmjFWH/6AZmcsCKOrSeQEsymrA0uqUIkBVAwfNgert826JV
+   rzhSr0iIX7d1zNa3S+RwW5eI33qLKB2MkrHFP+yQEZPdxNZd/w9mk8wKV
+   VouyKEWSs3qUbxPSMJtS8H1l3tkVYNFVpxIz6HneMWHMFiytzHL/NkbEg
+   0=;
+X-CSE-ConnectionGUID: 0xyiPRx6QECVcnxpRLcxqg==
+X-CSE-MsgGUID: WofUp6/IQQaazV6/ELlwbA==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,136,1794870000"; 
+   d="scan'208";a="312270688"
+Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 14:34:39 +0100
+Date: Wed, 30 Dec 2026 14:34:38 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Ashutosh Dixit <ashutosh.dixit@intel.com>
+cc: =?ISO-8859-15?Q?Thomas_Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, 
+    Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>, 
+    linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: drivers/gpu/drm/xe/xe_reg_whitelist.c:258:1-20: xe_reg_whitelist_oa_regs()
+ asserts &gt->oa.gt_lock is held but lacks __must_hold(&gt->oa.gt_lock) or
+ __must_hold_shared(&gt->oa.gt_lock); check prototype (fwd)
+Message-ID: <8c9d8f8e-f1a5-7291-b55f-257b72c6f448@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -82,102 +66,100 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228024749.1312869-4-lvjunyu@cmss.chinamobile.com>
+Content-Type: multipart/mixed; boundary="8323329-1452460911-1798637679=:5684"
 
-Hi lvjunyu,
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-[This is a private test report for your RFC patch.]
-kernel test robot noticed the following build errors:
+--8323329-1452460911-1798637679=:5684
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8BIT
 
-[auto build test ERROR on net-next/main]
+Using __must_hold allows clang to check the callers.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/lvjunyu/net-update-complete-checksums-in-inet_proto_csum_replace/20261222-172046
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261228024749.1312869-4-lvjunyu%40cmss.chinamobile.com
-patch subject: [PATCH RFC net-next v2 3/5] net: leave a disabled UDP checksum alone under CHECKSUM_PARTIAL
-config: sparc64-allmodconfig (https://download.01.org/0day-ci/archive/20261230/20261230212904.SqTxr3Tn-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230212904.SqTxr3Tn-lkp@intel.com/reproduce)
+julia
+
+---------- Forwarded message ----------
+Date: Wed, 30 Dec 2026 13:45:59 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/gpu/drm/xe/xe_reg_whitelist.c:258:1-20:
+    xe_reg_whitelist_oa_regs() asserts &gt->oa.gt_lock is held but lacks
+    __must_hold(&gt->oa.gt_lock) or __must_hold_shared(&gt->oa.gt_lock); check
+    prototype
+
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Ashutosh Dixit <ashutosh.dixit@intel.com>
+CC: "Thomas Hellström" <thomas.hellstrom@linux.intel.com>
+CC: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: ef78e2a22f72c892fd6663f0760abd208d49a3e2 drm/xe/rtp: Ensure locking/ref counting for OA whitelists
+date:   6 months ago
+:::::: branch date: 11 hours ago
+:::::: commit date: 6 months ago
+config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230133832.yOEzMqMC-lkp@intel.com/config)
+compiler: hppa-linux-gcc (GCC) 8.5.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: ef78e2a22f72 ("drm/xe/rtp: Ensure locking/ref counting for OA whitelists")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230212904.SqTxr3Tn-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261230133832.yOEzMqMC-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+>> drivers/gpu/drm/xe/xe_reg_whitelist.c:258:1-20: xe_reg_whitelist_oa_regs() asserts &gt->oa.gt_lock is held but lacks __must_hold(&gt->oa.gt_lock) or __must_hold_shared(&gt->oa.gt_lock); check prototype
+>> drivers/gpu/drm/xe/xe_reg_whitelist.c:277:1-20: xe_reg_dewhitelist_oa_regs() asserts &gt->oa.gt_lock is held but lacks __must_hold(&gt->oa.gt_lock) or __must_hold_shared(&gt->oa.gt_lock); check prototype
 
->> net/netfilter/nf_flow_table_core.c:647:21: error: call to undeclared function 'skb_csum_is_seed'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     647 |         if (udph->check || skb_csum_is_seed(&udph->check, skb)) {
-         |                            ^
-   net/netfilter/nf_flow_table_core.c:647:21: note: did you mean 'skb_csum_is_sctp'?
-   include/linux/skbuff.h:5466:20: note: 'skb_csum_is_sctp' declared here
-    5466 | static inline bool skb_csum_is_sctp(struct sk_buff *skb)
-         |                    ^
-   1 error generated.
---
->> net/netfilter/nf_flow_table_ip.c:61:21: error: call to undeclared function 'skb_csum_is_seed'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      61 |         if (udph->check || skb_csum_is_seed(&udph->check, skb)) {
-         |                            ^
-   net/netfilter/nf_flow_table_ip.c:61:21: note: did you mean 'skb_csum_is_sctp'?
-   include/linux/skbuff.h:5466:20: note: 'skb_csum_is_sctp' declared here
-    5466 | static inline bool skb_csum_is_sctp(struct sk_buff *skb)
-         |                    ^
-   net/netfilter/nf_flow_table_ip.c:949:21: error: call to undeclared function 'skb_csum_is_seed'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     949 |         if (udph->check || skb_csum_is_seed(&udph->check, skb)) {
-         |                            ^
-   2 errors generated.
---
->> net/openvswitch/actions.c:340:21: error: call to undeclared function 'skb_csum_is_seed'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     340 |                         if (uh->check || skb_csum_is_seed(&uh->check, skb)) {
-         |                                          ^
-   net/openvswitch/actions.c:340:21: note: did you mean 'skb_csum_is_sctp'?
-   include/linux/skbuff.h:5466:20: note: 'skb_csum_is_sctp' declared here
-    5466 | static inline bool skb_csum_is_sctp(struct sk_buff *skb)
-         |                    ^
-   net/openvswitch/actions.c:383:21: error: call to undeclared function 'skb_csum_is_seed'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     383 |                         if (uh->check || skb_csum_is_seed(&uh->check, skb)) {
-         |                                          ^
-   2 errors generated.
---
->> net/sched/act_nat.c:201:22: error: call to undeclared function 'skb_csum_is_seed'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     201 |                 if (udph->check || skb_csum_is_seed(&udph->check, skb)) {
-         |                                    ^
-   net/sched/act_nat.c:201:22: note: did you mean 'skb_csum_is_sctp'?
-   include/linux/skbuff.h:5466:20: note: 'skb_csum_is_sctp' declared here
-    5466 | static inline bool skb_csum_is_sctp(struct sk_buff *skb)
-         |                    ^
-   1 error generated.
---
->> net/ipv6/ila/ila_common.c:99:21: error: call to undeclared function 'skb_csum_is_seed'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      99 |                         if (uh->check || skb_csum_is_seed(&uh->check, skb)) {
-         |                                          ^
-   net/ipv6/ila/ila_common.c:99:21: note: did you mean 'skb_csum_is_sctp'?
-   include/linux/skbuff.h:5466:20: note: 'skb_csum_is_sctp' declared here
-    5466 | static inline bool skb_csum_is_sctp(struct sk_buff *skb)
-         |                    ^
-   1 error generated.
+vim +258 drivers/gpu/drm/xe/xe_reg_whitelist.c
 
-
-vim +/skb_csum_is_seed +647 net/netfilter/nf_flow_table_core.c
-
-   640	
-   641	static void nf_flow_nat_port_udp(struct sk_buff *skb, unsigned int thoff,
-   642					 __be16 port, __be16 new_port)
-   643	{
-   644		struct udphdr *udph;
-   645	
-   646		udph = (void *)(skb_network_header(skb) + thoff);
- > 647		if (udph->check || skb_csum_is_seed(&udph->check, skb)) {
-   648			inet_proto_csum_replace2(&udph->check, skb, port,
-   649						 new_port, false);
-   650			if (!udph->check)
-   651				udph->check = CSUM_MANGLED_0;
-   652		}
-   653	}
-   654	
+b422babd77fac2c Ashutosh Dixit 2026-06-15  246
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  247  /**
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  248   * xe_reg_whitelist_oa_regs - whitelist oa registers for gt
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  249   * @gt: gt to whitelist oa registers for
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  250   *
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  251   * Whitelist OA registers by resetting RING_FORCE_TO_NONPRIV_DENY
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  252   */
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  253  void xe_reg_whitelist_oa_regs(struct xe_gt *gt)
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  254  {
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  255  	struct xe_hw_engine *hwe;
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  256  	enum xe_hw_engine_id id;
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  257
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15 @258  	lockdep_assert_held(&gt->oa.gt_lock);
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  259  	if (gt->oa.whitelist_count++)
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  260  		return;
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  261
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  262  	for_each_hw_engine(hwe, gt, id)
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  263  		__whitelist_oa_regs(hwe, true);
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  264  }
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  265
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  266  /**
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  267   * xe_reg_dewhitelist_oa_regs - dewhitelist oa registers for gt
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  268   * @gt: gt to dewhitelist oa registers for
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  269   *
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  270   * Dewhitelist OA registers by setting RING_FORCE_TO_NONPRIV_DENY
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  271   */
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  272  void xe_reg_dewhitelist_oa_regs(struct xe_gt *gt)
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  273  {
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  274  	struct xe_hw_engine *hwe;
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  275  	enum xe_hw_engine_id id;
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  276
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15 @277  	lockdep_assert_held(&gt->oa.gt_lock);
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  278  	xe_assert(gt_to_xe(gt), gt->oa.whitelist_count);
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  279  	if (--gt->oa.whitelist_count)
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  280  		return;
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  281
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  282  	for_each_hw_engine(hwe, gt, id)
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  283  		__whitelist_oa_regs(hwe, false);
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  284  }
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  285
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
+--8323329-1452460911-1798637679=:5684--
