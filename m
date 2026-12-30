@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798611950;
-	b=PfnV5Komxh0B1I5BXjC2vGVjbOjuNMAySKQVXfBN1MFaKhCSCSSFYPNYEFKDWtm18p1I
-	 09S18xnJlOiG7LdS9HA3Y0iaBjLlFef2VoTBgfE01ZS5bXbQlKEWhR0JEkRPOHhg0ULpb
-	 B+RMhyTE6l8vdJjEfAPLya29v/6gMhrc4jG1f2+FDrKne3YR7wgdj7QePo4LV/cvJQtKX
-	 XmHgUT+wmq10OJT1gKoIJ4jpR66oLklGxJiyC1ntE6cJsu1yx801Ino66SS3f+2K8rPH5
-	 r8iT5mfQbQmIIUIkipUN7ErUrziblG6uYXcxdOavax76APs1r7e2cIZ6wLmW0Hu9efA==
+	t=1798613813;
+	b=ir12UDyshwSN5hnpd3cqAvrhID7uWHlYtatbUJimUxcv9ELkfAm10WpvVBWrvz8uTSeD
+	 j2+ocsSIOzEQ4Wcao6A5fzpCkwV/Wfz/Sex8fgo71RCcLukJ3yWF7kmk7MU5c7WZ8W/35
+	 k3c3OtT91zMHSJvv/pfTPANZoDxeHqDZGCXFKS9wlEZnoPlxyL+VW9gNITnSsdd0Tov6x
+	 DrbewxrxH6cn2gd8Up4ATtwWuLlMP/t2IHPF3qtzJ7Ls0iJdS7PQ9GyeVZRc/yeYI0yuj
+	 uknfO9T56OQ622KOMlnZEEEi4KXI4I/1Ss1kCBtRdkZoaMtAhbXukW7AXPEgyDEouaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798611950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613813;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=v+7WVwwqMg8muk2hfEfN4+4p3m5YZvw53xvEviyMtNw=;
-	b=mcT/a7LeUDkcROBkyS4oeYImnvbBygUnFAnqBre4EwQBrNB51oY3YR4FSBXR+vOhWCtA
-	 romwkTamjTdRiP5pgPJcn4H2rpfzscc3Xtp1mcQr3mSbrhU/NddbpeI7TqtRGD/LRz35e
-	 U/8IXBTzArAKHwTxzHr95MH0j6IqvyLg8tplv2b2VfFhv5a8MRkPeUzJEyjTGO2Zxs48p
-	 DOZTSpvb218mxQbuZ6XN+NOYTMNpDPSjlAHZdVtXw+dfnrxdCS230H7vI8VI/+5seeujZ
-	 +KCzMBbw7iMDMezzAj1GMUvl7YujGVe7HTyUnK25Uo8FJBIwmpKPZcIMRdWmapfu7FQ==
+	bh=Ab3cMno9j+BGgQ0e2m8PohSRscgQb7hgkaBm4/mjkRs=;
+	b=ocBrMg+Sun8sbLMmjzs9loD3k3yglhIorj+31soBC1RP5c5ubypv8XMMvAbftjiqMDvR
+	 9PTGWvVUXp08Yh9oQHhSxGREef1ixHfqqtpOm/yacK6OlEP0nSRpLAfg2A9/2spJjHDCm
+	 vqHdFnOJerjbmKa0WZxtffvNr2ksx68sFWau0a6PxjZsNpddN5pEo7vyujaR4VKiPP50l
+	 LxNkse9Nob7UtkjKHvdGUzuHLgRiBQ/i4OiKmVZLwrMx2BmArI16E2utH/92ecTIYlYw2
+	 jlwCLwMyJ5s4/IjF6S8RLzE+f6dRBcf/DqgZRVfrTuhNVcMZy6Caqmc1k7i4DoE3nwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mmlJiDfz;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SA1fz6PA;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB8C1606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 06:25:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB8C1606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32A0B606A682
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 06:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32A0B606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mmlJiDfz
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SA1fz6PA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798611949; x=1830147949;
+  t=1798613811; x=1830149811;
   h=date:from:to:cc:subject:message-id;
-  bh=v+7WVwwqMg8muk2hfEfN4+4p3m5YZvw53xvEviyMtNw=;
-  b=mmlJiDfz1RumRZRrOpNbJ6avXhUHZ+CpM0XGljrFeY3E8RXF3i4r/Ax/
-   R97AtprW8uCkwB+Jgr7mwNpcdWI9ey92y7X0AX1IAdHeQunTS1J6kHFXP
-   h1UoBX+h1Hw7dprDFmIF8vwrLZ6YHGjWIPUQju90iesBJT9vwd2dQj+9O
-   e6eHLMPAVxczCoRoh5V/AR/+A3DNdKDMI9pNvbZkslR1CM+z7ndtjJo3E
-   VKpaoB7PwTvFgd+5hDWKMzP3U67Avq8kRTzALgPzEuS5VbcSSrCchGuRM
-   Vudly+6yZu746O82xfiUlZDu5YYWDvnKgUqyza15S/4PEbTw5lxpQm3rK
-   w==;
-X-CSE-ConnectionGUID: F21FXj0JR6i8yxZwKQbYWA==
-X-CSE-MsgGUID: JuNc2QP2Ts6WEJm1oWHu9A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7496672"
+  bh=Ab3cMno9j+BGgQ0e2m8PohSRscgQb7hgkaBm4/mjkRs=;
+  b=SA1fz6PA/U6ijZ21QWn+bMHTYgWTe1gC9HUoeajf08v9M1EEVJ6Kl4l+
+   bOzPJCMTefJl4v16UIAXttGx12KxRhMCXF3pb1RDjJoa6i9RQYGIH50t5
+   O2f4Z/COmmcTJoVySknYUqKJwZicav/u0Hs9wWanDZvYugircSc/fObw1
+   8d8AavhevTHO0yKePe3ZND8LgWA3xUE4GPEpoXJwa3mrly2UdyibxTbqL
+   vuKKo5j2ccPJI8sV+UcSyxft6QAtg1x2sClnvakciwzzbDxmT5IccJnio
+   ZKGt/pfTluUt1XrLJuAm02/968axgEIg5Ds3bc5g+DYpYoEakY38W5zlu
+   Q==;
+X-CSE-ConnectionGUID: pvBUg9VYReS07JRTUzq/8g==
+X-CSE-MsgGUID: as1t8L4ZS3qwnnh7hBvBzw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7473118"
 X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7496672"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 22:25:49 -0800
-X-CSE-ConnectionGUID: NqJNUPZWTKOi94nUSRiBgw==
-X-CSE-MsgGUID: 8o0bhvfUSLO2VtZufzlpqQ==
+   d="scan'208";a="7473118"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 22:56:50 -0800
+X-CSE-ConnectionGUID: ojDmKTzcSY2j3rmPph4JiQ==
+X-CSE-MsgGUID: 7uJVAp/7QLaHwo0uhsYJXw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="20481487"
+   d="scan'208";a="17800515"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 29 Dec 2026 22:25:47 -0800
+  by fmviesa001.fm.intel.com with ESMTP; 29 Dec 2026 22:56:49 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xin84-000000004X7-0Rui;
-	Wed, 30 Dec 2026 06:25:44 +0000
-Date: Wed, 30 Dec 2026 07:25:19 +0100
+	id 1xinc6-000000004Xl-3TRr;
+	Wed, 30 Dec 2026 06:56:46 +0000
+Date: Wed, 30 Dec 2026 07:55:58 +0100
 From: kernel test robot <lkp@intel.com>
-To: Kairui Song <kasong@tencent.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- barry.song@csr.com, "Barry Song (Xiaomi)" <baohua@kernel.org>,
- Chuanhua Han <hanchuanhua@xiaomi.com>
-Subject: [baohua:kairui_chuanhua_mglru_pagewalk 9/14]
- include/linux/mmzone.h:665:9: error: unknown type name 'pmd_t'; did you mean
- 'pgd_t'?
-Message-ID: <20261230071539.WVh9EBw9-lkp@intel.com>
+To: Matthew Brost <matthew.brost@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Brian Nguyen <brian3.nguyen@intel.com>
+Subject: drivers/gpu/drm/xe/xe_tlb_inval.c:210:1-20:
+ xe_tlb_inval_reset_timeout() asserts &tlb_inval->pending_lock is held but
+ lacks __must_hold(&tlb_inval->pending_lock) or
+ __must_hold_shared(&tlb_inval->pending_lock)
+Message-ID: <20261230075026.QgjFgoiU-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -83,71 +83,41 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-Hi Kairui,
-
-FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/baohua/linux.git kairui_chuanhua_mglru_pagewalk
-head:   b9dac2e2d5048d892de0bd39278602f181a769ab
-commit: dfd38cc94f1a9496d6769b3ab7f9639beda9ce7b [9/14] mm/vmscan: merge MGLRU page table walk into mm/pagewalk.c
-config: openrisc-randconfig-2200-20261230 (https://download.01.org/0day-ci/archive/20261230/20261230071539.WVh9EBw9-lkp@intel.com/config)
-compiler: or1k-linux-gcc (GCC) 15.3.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230071539.WVh9EBw9-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: 44ece22518594ec9ffd9ab8c4c500b522278289e drm/xe: Do not forward invalid TLB invalidation seqnos to upper layers
+date:   1 year, 1 month ago
+config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230075026.QgjFgoiU-lkp@intel.com/config)
+compiler: hppa-linux-gcc (GCC) 8.5.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 44ece2251859 ("drm/xe: Do not forward invalid TLB invalidation seqnos to upper layers")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230071539.WVh9EBw9-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261230075026.QgjFgoiU-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+>> drivers/gpu/drm/xe/xe_tlb_inval.c:210:1-20: xe_tlb_inval_reset_timeout() asserts &tlb_inval->pending_lock is held but lacks __must_hold(&tlb_inval->pending_lock) or __must_hold_shared(&tlb_inval->pending_lock)
+   drivers/gpu/drm/xe/xe_tlb_inval.c:220:1-20: xe_tlb_inval_seqno_past() asserts &tlb_inval->pending_lock is held but lacks __must_hold(&tlb_inval->pending_lock) or __must_hold_shared(&tlb_inval->pending_lock)
+   drivers/gpu/drm/xe/xe_tlb_inval.c:49:1-20: xe_tlb_inval_fence_signal() asserts &fence->tlb_inval->pending_lock is held but lacks __must_hold(&fence->tlb_inval->pending_lock) or __must_hold_shared(&fence->tlb_inval->pending_lock)
 
-   In file included from include/linux/gfp.h:7,
-                    from include/linux/mm.h:8,
-                    from include/linux/pid_namespace.h:7,
-                    from include/linux/ptrace.h:10,
-                    from arch/openrisc/kernel/asm-offsets.c:29:
->> include/linux/mmzone.h:665:9: error: unknown type name 'pmd_t'; did you mean 'pgd_t'?
-     665 |         pmd_t *pmd_batch;
-         |         ^~~~~
-         |         pgd_t
-   make[3]: *** [scripts/Makefile.build:198: arch/openrisc/kernel/asm-offsets.s] Error 1 shuffle=2231571982
-   make[3]: Target 'prepare' not remade because of errors.
-   make[3]: Target 'prepare_checks' not remade because of errors.
-   make[2]: *** [Makefile:1414: prepare0] Error 2 shuffle=2231571982
-   make[2]: Target 'prepare' not remade because of errors.
-   make[1]: *** [Makefile:248: __sub-make] Error 2 shuffle=2231571982
-   make[1]: Target 'prepare' not remade because of errors.
-   make: *** [Makefile:248: __sub-make] Error 2 shuffle=2231571982
-   make: Target 'prepare' not remade because of errors.
+vim +210 drivers/gpu/drm/xe/xe_tlb_inval.c
 
-
-vim +665 include/linux/mmzone.h
-
-   656	
-   657	struct lru_gen_mm_walk {
-   658		/* the lruvec under reclaim */
-   659		struct lruvec *lruvec;
-   660		/* max_seq from lru_gen_folio: can be out of date */
-   661		unsigned long seq;
-   662		/* the next address within an mm to scan */
-   663		unsigned long next_addr;
-   664		/* batched PMD entries pending PMD lock */
- > 665		pmd_t *pmd_batch;
-   666		unsigned long pmd_first;
-   667		DECLARE_BITMAP(pmd_bitmap, MIN_LRU_BATCH);
-   668		/* to batch the mm stats */
-   669		int mm_stats[NR_MM_STATS];
-   670		/* total batched items */
-   671		int batched;
-   672		int swappiness;
-   673		bool force_scan;
-   674		/* to batch activated pages */
-   675		int nr_activated[ANON_AND_FILE][MAX_NR_ZONES];
-   676		/* to batch promoted pages */
-   677		int nr_pages[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
-   678	};
-   679	
+   201	
+   202	/**
+   203	 * xe_tlb_inval_reset_timeout() - Reset TLB inval fence timeout
+   204	 * @tlb_inval: TLB invalidation client
+   205	 *
+   206	 * Reset the TLB invalidation timeout timer.
+   207	 */
+   208	static void xe_tlb_inval_reset_timeout(struct xe_tlb_inval *tlb_inval)
+   209	{
+ > 210		lockdep_assert_held(&tlb_inval->pending_lock);
+   211	
+   212		mod_delayed_work(system_wq, &tlb_inval->fence_tdr,
+   213				 tlb_inval->ops->timeout_delay(tlb_inval));
+   214	}
+   215	
 
 -- 
 0-DAY CI Kernel Test Service
