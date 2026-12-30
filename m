@@ -1,47 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584387;
-	b=G4vEqzZuVUBSdyuNE5+p240NNYRhAuRkmP3AcnBXnvXa7z+Ed3mmfN8rMI44kL7BRMyK
-	 GaLLiTsRQCy1Awsxii9lXE24qR+Huy8YdWRAfDy+rtGAQAmiyqPq2IoOgvYqziLbeNRMX
-	 wfSzkXn54TCsmpReq5atYbPAI86vAkazWxoHZNKiJbSBPd89bQo+Vtbq+OUQGSj0VgRaF
-	 txCEsSbPMk7M2X4VYx4BM3bKn5w+jQip4T3qhdinX8drOsE0/h9BQUNwCiqbEkwbzEIvX
-	 ORwXOiGWszyha5PW3HOQDQLTgoiSOmbzAtkYhFKg9dm9V9pa8L+wnzMzYzWETr7w2Iw==
+	t=1798591724;
+	b=sLvk32Eb6dPnwWqgcD1Aa9VzvBoNWQRmnw+vfpuLha3vR7lHv6k6+5kn03S3FLxyAwQP
+	 mq+BkJYJDUA2HyxVaIfojeoMZNhZhFhxKQSHJXr2YP0HaIxN8Ev0TWrxK2JV5bCGINdgf
+	 FskdE8+Lz+6PROhGihxGbmiVu4Drr4DziXjixKbeRRY4J0q4mGcOle5eSLdUneiQHXRjc
+	 VNGSuRj9GzL8MGRhVTeweaBYZpA4TlxaORmPzHyh/SH4IOcNWqXG222Vt02jNO6vMb8WO
+	 HXrUC/4fchG/oJjy/fK9qTxXbRty/i8UyC3zk2n/AQuJDXm2bKSiGXKNGb/0qsvbjIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584387;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Content-Language:To:Cc:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:DKIM-Signature;
-	bh=+m0f+FRG0QH/5ocutzE6yTzuGLFsWDT99q5G6U925Qg=;
-	b=BTd8d494bzcIBgDK1RslVoyHr6VYxlbLygcFJKss6uhXu8Hz5HKOtfVR9eV9tHfthZZT
-	 Lq9zFgJsS6PjXUrushg7AaQq8FK7+P1+lAOLi5LeiS5SIzeHkr9xjjbHvNlUWyHad2Ta6
-	 ofXSitlV5bZjbuljVbM5lIekAXMIL/6OlyWFz/QwidiDDlsY3JCtpEaB6KH7EF5lIFjrz
-	 ksz/IDQ9wjdzuY2xdkpqXqk8qgGf7Gq7Ryj4wQarTjvyOq39vVfxQwrKulnc76xpme8gx
-	 ustIALYl1Nv0QQ9NfFwJ6wYzfzMPOd+q8BTVJEE5AM3vbYSWUksEGJnpkw+gsmEZ8Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798591724;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=NiVYqgC6l+d4jjdnpWlDVkmI1OX2WgerWRKT8QRC9EE=;
+	b=tmnRCFcltxDDDerNsxmt+v2pwvLi/wFk8a5vMud5E+3fK8PPBGPnKJigzg+HhEyyOw/h
+	 kWUlk3P1CWJEKV5rqK0quZlewSPE+M4yOeaNdhC9niLcNNkbdFKCN/d1RGDP/IRU9C54W
+	 K8FWn05C4MriAQutrKpYFFRM3ufgoMO1y1OuaXFMHUdk4MWBNp0M9yFwbwF6FsVhroeAq
+	 IDnIMQvx+W+C/JxxHI5bF81uOr2H70Ch8TX7/Xxms3FUe0aWWv6S1SsWAJZn4iMm4+9fI
+	 05211rW+aUKcuB7MJYqESRwAEznQSY2dGi10yMUGSeUVn6C8iwpVnBcdzQKaIgQTYjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b="SzO7e5m/";
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kUPy3oqI;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E3A606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Tue, 29 Dec 2026 22:46:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2E3A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C68606A335
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 00:48:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47C68606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=SzO7e5m/
-Received: from [192.168.0.21] (ip-095-090-245-120.vkd79.pools.vodafone-ip.de [95.90.245.120])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 12D1E4C442F7FE;
-	Tue, 29 Dec 2026 23:46:00 +0100 (CET)
-Message-ID: <e9e25a99-af60-479c-9ef9-f16933bc3c82@molgen.mpg.de>
-Date: Tue, 29 Dec 2026 23:45:59 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kUPy3oqI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798591723; x=1830127723;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=NiVYqgC6l+d4jjdnpWlDVkmI1OX2WgerWRKT8QRC9EE=;
+  b=kUPy3oqIZuj7DqntLtj0m1iTZNTvP80Ob8R9lbyaVQqAQ9DzjhZNNYDq
+   VEg3Fz/D+N4wOP4sX/tFB/wufvVbGWQLl7IdCyAsTZsoTWfQv/epvH6Nq
+   x+X4u6zcWoGn1t2VV5QfQticofT6CWXcSuHNi8oeCK7jBnT1TAbWCK5AZ
+   ted8fAd+JZpIOr2kjS09uL+PpeaR6HLcUOElsmmRI/nETqhcszF9/2DZT
+   Kyv7ruFwdMsgXey5iX2rs0rOiBc7v6cRspPJGORERwMvouqrvndE97yat
+   dsIrELMFUJ9fYAWCDNlnBPBca2iBQSBn7sQH5eItVf8LfEU92cViiEui0
+   A==;
+X-CSE-ConnectionGUID: Qi4KmRNNT6KPwmYvvsnO1Q==
+X-CSE-MsgGUID: s9BS/2HZQTG99LgpLv0zww==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7119599"
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="7119599"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 16:48:42 -0800
+X-CSE-ConnectionGUID: ehx3DNTxTxq5Ys9GviJIww==
+X-CSE-MsgGUID: riNTc4fFTu6LwlzvFVuaPw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="20422347"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa003.jf.intel.com with ESMTP; 29 Dec 2026 16:48:40 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xihrp-000000004S1-2NPl;
+	Wed, 30 Dec 2026 00:48:37 +0000
+Date: Wed, 30 Dec 2026 01:48:15 +0100
+From: kernel test robot <lkp@intel.com>
+To: Hyeonwoo So <sid753855@gmail.com>, 3chas3@gmail.com,
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com
+Cc: oe-kbuild-all@lists.linux.dev, horms@kernel.org,
+	linux-atm-general@lists.sourceforge.net, netdev@vger.kernel.org,
+	stable@vger.kernel.org, sid753855@gmail.com
+Subject: Re: [PATCH net v3] atm: fix use-after-free in atm_pop_raw() and
+ vcc_destroy_socket()
+Message-ID: <20261230014622.yeBJHWfL-lkp@intel.com>
+References: <20261229144244.590-1-sid753855@gmail.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -51,65 +86,70 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: Could the i386-tinyconfig kernel size reports be re-enabled?
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798584360; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=+m0f+FRG0QH/5ocutzE6yTzuGLFsWDT99q5G6U925Qg=; 
-	b=SzO7e5m/LoTRLhQA8Z7dpnlkVcsIEyNEx+yApKxmRoN3ZJLrCcSWiOEwg4Td1IYPgGnfhr95cu2U
-	or8oojVB+XHGh9MS/aiw/lENpT4fcWTJyRSuIVDJLjd3dTQLt8WN9DK1WrxVomk5jI/bxpa8K2EySt
-	SlNdJPeAshWjMDQOKOtFrhgN1bazVWejcI72IgDD71nIH0USOlM4R5t1MOG/sSQ0vySQkqtpGQ2+4Q
-	NSeaTS50vPyEj6mVotSxfKdap0WCaZBMpyZ4o3quo8UYlXGOgAIuoaLAMRnukK4GwcFPH+oiKHhswW
-	yIUdPXoJ/Pf0IknnW6P+AddUatv/he7A==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229144244.590-1-sid753855@gmail.com>
 
-Dear LKP team,
+Hi Hyeonwoo,
 
+kernel test robot noticed the following build errors:
 
-Thank you for running the kernel test robot.
+[auto build test ERROR on net/main]
 
-It used to report size regressions of i386-tinyconfig to patch authors. 
-The last such report I found is from October 2023 [1]:
+url:    https://github.com/intel-lab-lkp/linux/commits/Hyeonwoo-So/atm-fix-use-after-free-in-atm_pop_raw-and-vcc_destroy_socket/20261229-234244
+base:   net/main
+patch link:    https://lore.kernel.org/r/20261229144244.590-1-sid753855%40gmail.com
+patch subject: [PATCH net v3] atm: fix use-after-free in atm_pop_raw() and vcc_destroy_socket()
+config: mips-randconfig-2200-20261230 (https://download.01.org/0day-ci/archive/20261230/20261230014622.yeBJHWfL-lkp@intel.com/config)
+compiler: mips-linux-gcc (GCC) 8.5.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230014622.yeBJHWfL-lkp@intel.com/reproduce)
 
-     [lkp] [+72 bytes kernel size regression] [i386-tinyconfig]
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261230014622.yeBJHWfL-lkp@intel.com/
 
-Were these reports turned off on purpose? If not, could they be 
-re-enabled, at least for linux-next and above some threshold?
+All errors (new ones prefixed by >>):
 
-I recently tried to fit Linux next to coreboot into a 512 KiB flash 
-chip, and measured how tinyconfig has grown (i386, CONFIG_MGEODE_LX=y, 
-CONFIG_KERNEL_XZ=y, always GCC 12.5.0, sizes in bytes):
-
-     Release        bzImage   vmlinux (raw binary, xz)
-     v4.4           368,176   336,952
-     v4.19          409,872   377,032
-     v5.10          447,920   417,864
-     v6.1           497,872   466,556
-     v6.12          549,376   512,184
-     v7.3           623,104   586,168
-     next-20261229  639,488   605,624
-
-So the compressed kernel has grown by 80 % since v4.4, and by 18 % since 
-v6.12. I am not aware of any other service telling authors about this, 
-and your reports named the commit and the symbols, which made them easy 
-to act on.
-
-One suggestion: The bzImage size is often padded, so the text and data 
-sizes of vmlinux, or its compressed size, show small changes better.
-
-I am happy to provide the configurations and scripts, or to test something.
+   net/atm/raw.c: In function 'atm_pop_raw':
+>> net/atm/raw.c:44:4: error: implicit declaration of function '__sk_free'; did you mean 'sk_free'? [-Werror=implicit-function-declaration]
+       __sk_free(sk);
+       ^~~~~~~~~
+       sk_free
+   cc1: some warnings being treated as errors
 
 
-Kind regards,
+vim +44 net/atm/raw.c
 
-Paul
+    32	
+    33	static void atm_pop_raw(struct atm_vcc *vcc, struct sk_buff *skb)
+    34	{
+    35		struct sock *sk = sk_atm(vcc);
+    36		unsigned int len = ATM_SKB(skb)->acct_truesize;
+    37	
+    38		pr_debug("(%d) %d -= %d\n",
+    39			 vcc->vci, sk_wmem_alloc_get(sk), len);
+    40		dev_kfree_skb_any(skb);
+    41	
+    42		if (sock_flag(sk, SOCK_DEAD)) {
+    43			if (refcount_sub_and_test(len, &sk->sk_wmem_alloc))
+  > 44				__sk_free(sk);
+    45			return;
+    46		}
+    47	
+    48		/*
+    49		 * Keep one unit of sk_wmem_alloc so that __sk_free() cannot
+    50		 * run until after the sk_write_space() callback returns,
+    51		 * following the same pattern as sock_wfree().
+    52		 */
+    53		WARN_ON_ONCE(refcount_sub_and_test(len - 1, &sk->sk_wmem_alloc));
+    54		sk->sk_write_space(sk);
+    55		if (refcount_sub_and_test(1, &sk->sk_wmem_alloc))
+    56			__sk_free(sk);
+    57	}
+    58	
 
-
-[1]: 
-https://lore.kernel.org/oe-kbuild-all/20231013164606.JRNMH%25lkp@intel.com/
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
