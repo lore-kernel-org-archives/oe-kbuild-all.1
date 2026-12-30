@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618996;
-	b=I32KcScG4woy8L7VQC9ix0rbZmxXNo4WVnGdz0wmWMpY3G0Iv6+XC6IZCnZv9cJyrnJ3
-	 HuZXm5FTXr5Hgm7ydEt9rAV+VlwiZ/HyCDxsqoJd5N9Eq1U/6DLMeLCEjcpcXDM5Le3aN
-	 vC0eeOZgB0yyRAiXKSiLfq/lFsPEfObHPk7bCVJsxQRUVUPVvPGDUxMtoReE++sCALXQQ
-	 vlueg9mS0UGhCf4+MZpXHcRjj1Ob6XYfkw+XbQgy+0DNibE7eIR8UZ5gkTVISdbJTRNi/
-	 yOBK3mG6obRKu59qbBib1g+hBB4LeDvwUVh9Tkr/kjBAyS0UfxG7OAAP9hDreu/qxxA==
+	t=1798619274;
+	b=FPg0jyx2hYmHVJ+zTrBHHpp1ZB22E+33bxv28jDHXN8uSgfy0H+N//fMuxe4NViLS2gX
+	 Cu08asOfjP9CIBCwRvE1p/m/Pca5zAhK1DL31KQ1JHo1GZf5EbF7EFix1CMCYgtZRvR75
+	 kT2MZDPR0FoScVqw3Bq1bC5e0BwRoPhXK9y1W+jDYIOl3tDCFKgMJP5DXUERwQkbyiCp/
+	 lues7yro8RH6Pl75yLy7gehhzmFWNxulIAUqia4q+0e8U9f55Y2ZCyHtdFIa1d2VEwXKo
+	 J5ws8ff2UsiFNX45+Mk74awkR8x9xYjKdBTDECd7mQAVa3JhdeYN9sKuzKwoKhgTEnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619274;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=DKgqo9/OYg76XsHnIRO+XuoW2x9EbIoBvQ9kRWlXNCc=;
-	b=kUUiAXsZbemk2Qvg4YplHBqqGg3K6qBNUPSOTIXM77+AlGh0NuV9lOrpb2otfeU2QtDn
-	 Ns6OZFyc+CB6KNzklivlTJlZ3wmucogRMpMsp3AekF0YIqXVIIirCOZQbOm82iHRJ3MW2
-	 tD9IxYX58Jya6dus7xfifjaz3MmNzDuAxOIBPhDZLcrGOFo3m/HY+1o2P9cmyOYhGurT7
-	 u6HoanItjiSARGU7OFAirlH83lSL+TBI+UsIN6cALgIB0XpZMJ23RQzKxHHTEk8HfacL/
-	 MEkxwlQh2120ANlM08iSrVv21kbjB4/Y95+Wk03u3Lvk0DEs4TRsXl9uuBa7aii3eRA==
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=EmqlJAqB/iXY01s555oHy2CZGupO4W0wccYa80Q0iWo=;
+	b=Zv4eVhaml5Nj1DkI/YtVdljvtWzWDlubIMN/6+Tqdq0mV5IChFS9E0Amg58pw4WYjBvP
+	 buQQZCkuZGffor0dUSG/GnLdg8UImmu18d14nC2rpTWqDHD85F2vkueV0nu32Oa/mPelZ
+	 82rhxSbzTaeOAPxIwmVnfYXYbM7yWIYj6HevyKhe12vkhNKGXefq+Z0/mbJ2AVA9BmIcj
+	 MBzBiYxth5Qoj2cmrUTUal8PeFxbHYriCTxrKhtNUu9URPIrefJmsSa+GUbDGvtrtgvn4
+	 6YAph1bRyTS2LA5j2BD23FEaV6VpZJdu7nxOtSeHBzBIR43Y7u382B1+8P5wygvlbXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=GjqaBwTJ;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JgOyJwOX;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2A24606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 08:23:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2A24606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 472FC606A335
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 08:27:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 472FC606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=GjqaBwTJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JgOyJwOX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=DKgqo9/OYg76XsHnIRO+XuoW2x9EbIoBvQ9kRWlXNCc=;
-  b=GjqaBwTJsGpg0/jG+R+lkv9iK7ROrNL0Q+YurukCTkof5qD5/yeRf9MU
-   GNgUvuyQcRUDeDdeDI71VllkO6vNf3ytt7ZVQFhZvqDxWlQx9txyrbTUE
-   9pAJepCX0j/W7zgItiHI8vvXTCe8QE3Ab9lk/soHnxvxra/d35Y4xgU00
-   4=;
-X-CSE-ConnectionGUID: FODIYqYhQ3at5zK9NeRwLw==
-X-CSE-MsgGUID: WlHqfflXQZmNYF46Kmy2aQ==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,135,1794870000"; 
-   d="scan'208";a="166719846"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 09:23:13 +0100
-Date: Wed, 30 Dec 2026 09:23:12 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: =?ISO-8859-15?Q?Piotr_Pi=F3rkowski?= <piotr.piorkowski@intel.com>, 
-    Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
-cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: drivers/gpu/drm/xe/xe_sriov_pf_provision.c:387:1-20: pf_bulk_apply_priority()
- asserts xe_sriov_pf_master_mutex(xe) is held but lacks
- __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
- (fwd)
-Message-ID: <aebd154a-ef4-cf55-4f41-87b99ac878a5@inria.fr>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798619272; x=1830155272;
+  h=date:from:to:cc:subject:message-id;
+  bh=EmqlJAqB/iXY01s555oHy2CZGupO4W0wccYa80Q0iWo=;
+  b=JgOyJwOXRLPug7l/XrKnIWPTUttUAAEjbpmFQZINgpWqugAgVgW265EJ
+   1E8yE+Dt91d0FQLoll3SrPvOUThRAd0eLhuI1eA2WFMXs6FODi99fgRqI
+   u+K+ISbEm/zsSfuEvot8Rro9KaXJIDZdRvc/Y8BIqUvfOjSzF2T1MeLDj
+   rfYSHQRDyRsU9st4sTukCcpKWB49NPaaJpVLua1cDn6E0p4VuQ0iItEzW
+   M2ZLKx5YDXnpGOj+Cevwq2KqmNNjxOLs93E2iHjKrHbVYvz+6tNaWw/Lf
+   NwE0YRxYp5+fG/0ZwYvfSWX1XILNZKHGxsu9xbq9JuUStcVSZmVwSdRGy
+   g==;
+X-CSE-ConnectionGUID: FLuFukAiRV6BwbAIwY4Atw==
+X-CSE-MsgGUID: XvzD+u9wRX68G1ayU3g17Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7531215"
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="7531215"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 00:27:51 -0800
+X-CSE-ConnectionGUID: YZ8m8jZGSuaAc7v6eHT2Ag==
+X-CSE-MsgGUID: vSu6VqGoQsmYF9DQpBjVJQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="20625618"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa004.fm.intel.com with ESMTP; 30 Dec 2026 00:27:50 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xip2C-000000004Yb-0YZh;
+	Wed, 30 Dec 2026 08:27:48 +0000
+Date: Wed, 30 Dec 2026 09:27:41 +0100
+From: kernel test robot <lkp@intel.com>
+To: Matthew Brost <matthew.brost@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Stuart Summers <stuart.summers@intel.com>
+Subject: drivers/gpu/drm/xe/xe_guc_tlb_inval.c:195:1-20:
+ send_tlb_inval_asid_ppgtt() asserts &tlb_inval->seqno_lock is held but lacks
+ __must_hold(&tlb_inval->seqno_lock) or
+ __must_hold_shared(&tlb_inval->seqno_lock)
+Message-ID: <20261230092058.Ur9V6PVy-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -65,86 +82,42 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323329-1814237846-1798618992=:4147"
-
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
-
---8323329-1814237846-1798618992=:4147
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8BIT
-
-Using __must_hold allows clang to check the callers.
-
-julia
-
----------- Forwarded message ----------
-Date: Tue, 29 Dec 2026 22:53:10 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/gpu/drm/xe/xe_sriov_pf_provision.c:387:1-20:
-    pf_bulk_apply_priority() asserts xe_sriov_pf_master_mutex(xe) is held but
-    lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or
-    __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-CC: "Piotr Piórkowski" <piotr.piorkowski@intel.com>
-CC: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-commit: 86753d67f43b53806c823a17bfd599f5e102916b drm/xe/pf: Split the bulk priority provisioning function
-date:   7 weeks ago
-:::::: branch date: 28 hours ago
-:::::: commit date: 7 weeks ago
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261229/20261229224301.VVghQj37-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: 2d93d5d53024257e686b3aa839e148cde776e35e drm/xe: Add send_tlb_inval_ppgtt helper
+date:   12 months ago
+config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230092058.Ur9V6PVy-lkp@intel.com/config)
+compiler: hppa-linux-gcc (GCC) 8.5.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 86753d67f43b ("drm/xe/pf: Split the bulk priority provisioning function")
+| Fixes: 2d93d5d53024 ("drm/xe: Add send_tlb_inval_ppgtt helper")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229224301.VVghQj37-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261230092058.Ur9V6PVy-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:115:1-20: pf_reprovision_default() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
->> drivers/gpu/drm/xe/xe_sriov_pf_provision.c:387:1-20: pf_bulk_apply_priority() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+>> drivers/gpu/drm/xe/xe_guc_tlb_inval.c:195:1-20: send_tlb_inval_asid_ppgtt() asserts &tlb_inval->seqno_lock is held but lacks __must_hold(&tlb_inval->seqno_lock) or __must_hold_shared(&tlb_inval->seqno_lock)
 
-vim +387 drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+vim +195 drivers/gpu/drm/xe/xe_guc_tlb_inval.c
 
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  378
-86753d67f43b538 Michal Wajdeczko 2026-10-27  379  static int pf_bulk_apply_priority(struct xe_device *xe, u32 prio)
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  380  {
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  381  	bool sched_if_idle;
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  382  	struct xe_gt *gt;
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  383  	unsigned int id;
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  384  	int result = 0;
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  385  	int err;
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  386
-86753d67f43b538 Michal Wajdeczko 2026-10-27 @387  	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-86753d67f43b538 Michal Wajdeczko 2026-10-27  388
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  389  	/*
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  390  	 * Currently, priority changes that involves VFs are only allowed using
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  391  	 * the 'sched_if_idle' policy KLV, so only LOW and NORMAL are supported.
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  392  	 */
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  393  	xe_assert(xe, prio < GUC_SCHED_PRIORITY_HIGH);
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  394  	sched_if_idle = prio == GUC_SCHED_PRIORITY_NORMAL;
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  395
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  396  	for_each_gt(gt, xe, id) {
-86753d67f43b538 Michal Wajdeczko 2026-10-27  397  		err = xe_gt_sriov_pf_policy_set_sched_if_idle_locked(gt, sched_if_idle);
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  398  		result = result ?: err;
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  399  	}
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  400
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  401  	return result;
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  402  }
-23ceec1e037b70c Michal Wajdeczko 2025-10-30  403
+   188	
+   189	static int send_tlb_inval_asid_ppgtt(struct xe_tlb_inval *tlb_inval, u32 seqno,
+   190					     u64 start, u64 end, u32 asid,
+   191					     struct drm_suballoc *prl_sa)
+   192	{
+   193		struct xe_guc *guc = tlb_inval->private;
+   194	
+ > 195		lockdep_assert_held(&tlb_inval->seqno_lock);
+   196	
+   197		if (guc_to_xe(guc)->info.force_execlist)
+   198			return -ECANCELED;
+   199	
+   200		return send_tlb_inval_ppgtt(guc, seqno, start, end, asid,
+   201					    XE_GUC_TLB_INVAL_PAGE_SELECTIVE, prl_sa);
+   202	}
+   203	
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
---8323329-1814237846-1798618992=:4147--
