@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798604086;
-	b=WQo+sMgOqQyQ2Uk/MHmlNqwF0Kr1X0Yun56v8JhG+p7mqin6n9sOyNF8pFYG2u6Yes4R
-	 2NcnU9Lk+mPbMZJJ20mwoYriyOu3Pa8Ow8QWEBmQePK94Szbl8it1fvOlFfW/6uA5jGU6
-	 7gh2Stm1IxtsKMmABJz8PfA7w81/v03QTnZMjKOET+dLr0VrAe5bbbv1CraMKUu2JaVoi
-	 mzXx5IuU/ugNGlVnLw/dBoCQkskKkjLxybz0OwnqSdC4Dt8O1eTv0XcE4dUXdz9xtAhme
-	 v9ONHljgdkDVrKaBe/0wtj4VfY2qKF1eqqB0Lmom33qHJzCTqmnkuNBFIbdgbKap3hQ==
+	t=1798610020;
+	b=d6wZTfFYz+4BcO0YgDXkxgVdSJknFgodsrVxcWsWYBOTg6S4hAjYlK5jXWRH0lCADMUO
+	 cmsfdO0BmrrER/xIcp8KV81a4pc+HMFWmmD572JRbaV9PuBndHypcb57xRTZTcSa1HlLH
+	 nuI/1latXp9gwke7UMaBpqjiq/0ZiSTvoOgI3AeeTh47PjN/9HYb6Zjl8uCT4ChFiit2C
+	 d0VLCcLWPO1teJrLza5vZLlRRPEo+gCr9DTuHt7zjecP0QnunDNifHh64stqBtK+FkqCd
+	 RNkRPxOCaYRM/Abn8v2DxSCPYAGsN8QZcDj2mIT+F8qHENUWMjmbhTTDEXRI6+WTimw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798604086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798610020;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=oFtFo8LDj2pz56BqNmlHItQflv5La6UPgnA02ZTJH9w=;
-	b=M1Yl0dwXAmOkOrI8ScIsxDMiFa+Jkk1jDLi1Y/yXXP2ZqHkbzB/luzHdWckHahOhDcnx
-	 gqoABng6bLZLBA/GF8Kt3igfsMpa10l6FONFdF+JSSNjlPYppiTNltdx1/wIvQlx+pTSH
-	 p0AFUs+JTIyVFwR3MneRhOjAS2lTzGw6zaQTJc19TwwaTBNhY1F+8ZG/lSqcZJD/z8dFW
-	 oIQqtTmiA2oPdoGY/Ts/PwIE3xgJoZJuC85s7/j5B0Fv0cQVCzUqIArdoQ/3a/ZIDnXBs
-	 cui7iz5s4cV6S1tf69QhAIADsWo5gU2allStuPbnZ1ajyJ966YYOLerWIiDxDa/dQQA==
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=rqpaZXVZwsOwwgBGP7FBqg4hM5ZIfcn3rdgz5UFNjSU=;
+	b=Epo97/Qqf+mEP9McIv6E8FGDMJkP0wSeZ9hIR0j/m68KIIAME3rXTW4729ZaNEaaedi6
+	 8LNAL6iLgkAnISw5E+WsPEDJ0nS/HFeOY+VvqoJewO6tA95P/TZQLqnsyA00DQs9XBOf6
+	 rbnF2Blr+F3lqKmZYAU1mUsyz79BuMxOraiNM5Goq1F1iJ8NIyLdl3VB0AF4TNJD/7GO5
+	 asXGxvAjgEaqyEMhKpaAihnUNg7DiTA4HYmHzIu6P6s+1RjFGlT6whGnmSG80KiKIrgiV
+	 EbM47XifzrUY5koFtq89bKhPcIurfcx7fE4owYCuynRZZSMPlj94AOGe21Def7cu/rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PejF9VD+;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=dbSiPv6W;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C1DE606A335
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 04:14:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C1DE606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25EF0606A682
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 05:53:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25EF0606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PejF9VD+
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=dbSiPv6W
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798604086; x=1830140086;
-  h=date:from:to:cc:subject:message-id;
-  bh=oFtFo8LDj2pz56BqNmlHItQflv5La6UPgnA02ZTJH9w=;
-  b=PejF9VD+pgA+RuzXTNOoQemAglbNyoIRpb9qDV3/Gyyi5SNS1wt9qCDq
-   LE9HMsGgCPGTjaEGIbaschMDEVj4WJ8ydxM+t0pzFnV+PbK+PxHdJLhJi
-   f9aytyu1Yc1OD1dgEW2sgLPnoW+AR+bO2b8P6413YuysjeM6vTRjmGh/7
-   roX8aT90rXW39Pba77OPUKP/2GJRoHvyoe7LGsc7IbVA8ByLcp6MR+2MV
-   SFBLhElc2HgQA7sIWmsaEddRvBVfaKDjlCWVW5yqhql8eCXK22sB5TSxB
-   uc4tfjQUnwcxEAszXMJQRgqNZsfIE52TmIPsIF5mxfXkzhgsPZDN7Zvp9
-   Q==;
-X-CSE-ConnectionGUID: AgAIEkR6RXWyk+AoWWBTcA==
-X-CSE-MsgGUID: pQmxG7YGR0ijvL7FUH/ALA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7594566"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7594566"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 20:14:45 -0800
-X-CSE-ConnectionGUID: BSRKWWI7RQ+NHna0wJSssw==
-X-CSE-MsgGUID: Pm67EeSKT6a/Y1u3/9Gnww==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="20906229"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 29 Dec 2026 20:14:44 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xil5E-000000004V3-3QVK;
-	Wed, 30 Dec 2026 04:14:40 +0000
-Date: Wed, 30 Dec 2026 05:13:42 +0100
-From: kernel test robot <lkp@intel.com>
-To: Karthik Poosa <karthik.poosa@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Soham Purkait <soham.purkait@intel.com>
-Subject: drivers/gpu/drm/xe/xe_hwmon.c:2091:1-20:
- xe_hwmon_get_pwm_from_pmt() asserts &hwmon->hwmon_lock is held but lacks
- __must_hold(&hwmon->hwmon_lock) or __must_hold_shared(&hwmon->hwmon_lock)
-Message-ID: <20261230050917.Ec1uOUEQ-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=rqpaZXVZwsOwwgBGP7FBqg4hM5ZIfcn3rdgz5UFNjSU=;
+  b=dbSiPv6WUxDXc4/pFaY2oNEvX6FdS21Itno8uRfr1wE3MyuG3fq0i/Mt
+   SN3rthn3xgz3b9YN2iQGawTj41nsqGZ8KWYZrEM2SaQ7u0w4/n0DUM9ku
+   a9penFVs/03OAQhvzE1TcANoTuK9O3TOGq3JzwabmColNKPXzGuLWJ0Le
+   k=;
+X-CSE-ConnectionGUID: 6DJh+VRZRcWkqof5I7jvyg==
+X-CSE-MsgGUID: 7mR2GZ72RNmfT5riOcEU6A==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,135,1794870000"; 
+   d="scan'208";a="166713450"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 06:53:37 +0100
+Date: Wed, 30 Dec 2026 06:53:36 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>, 
+    =?ISO-8859-15?Q?Piotr_Pi=F3rkowski?= <piotr.piorkowski@intel.com>
+cc: linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: drivers/gpu/drm/xe/xe_sriov_pf_provision.c:59:1-20: pf_unprovision_vfs()
+ asserts xe_sriov_pf_master_mutex(xe) is held but lacks
+ __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+ (fwd)
+Message-ID: <dcd24e73-3b99-348-efae-7255ac9637ab@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -82,80 +65,75 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="8323329-859227795-1798610016=:4147"
+
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+--8323329-859227795-1798610016=:4147
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8BIT
+
+Using __must_hold allows clang to check callers.
+
+julia
+
+---------- Forwarded message ----------
+Date: Wed, 30 Dec 2026 00:05:52 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/gpu/drm/xe/xe_sriov_pf_provision.c:59:1-20:
+    pf_unprovision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks
+    __must_hold(xe_sriov_pf_master_mutex(xe)) or
+    __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+CC: "Piotr Piórkowski" <piotr.piorkowski@intel.com>
+CC: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: 2e62fd3fa53bc3e17faef3dae41eaf99a046226a drm/xe/hwmon: Expose pwm[1-3]
-date:   4 weeks ago
-config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230050917.Ec1uOUEQ-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
+head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+commit: eb1980e4220b3a2c94d9bbf1ed5aefd4235cff72 drm/xe/pf: Change provisioning mode under mutex
+date:   7 weeks ago
+:::::: branch date: 29 hours ago
+:::::: commit date: 7 weeks ago
+config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261230/20261230000445.3YrEkcZy-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 2e62fd3fa53b ("drm/xe/hwmon: Expose pwm[1-3]")
+| Fixes: eb1980e4220b ("drm/xe/pf: Change provisioning mode under mutex")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230050917.Ec1uOUEQ-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261230000445.3YrEkcZy-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_hwmon.c:2044:1-20: xe_hwmon_get_stock_table_pwm() asserts &hwmon->hwmon_lock is held but lacks __must_hold(&hwmon->hwmon_lock) or __must_hold_shared(&hwmon->hwmon_lock)
->> drivers/gpu/drm/xe/xe_hwmon.c:2091:1-20: xe_hwmon_get_pwm_from_pmt() asserts &hwmon->hwmon_lock is held but lacks __must_hold(&hwmon->hwmon_lock) or __must_hold_shared(&hwmon->hwmon_lock)
+>> drivers/gpu/drm/xe/xe_sriov_pf_provision.c:59:1-20: pf_unprovision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:119:1-20: pf_reprovision_default() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:393:1-20: pf_bulk_apply_priority() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
 
-vim +2091 drivers/gpu/drm/xe/xe_hwmon.c
+vim +59 drivers/gpu/drm/xe/xe_sriov_pf_provision.c
 
-  2076	
-  2077	/**
-  2078	 * xe_hwmon_get_pwm_from_pmt - Read active fan PWM from PMT telemetry
-  2079	 * @hwmon: hwmon instance, with hwmon_lock held and runtime PM active
-  2080	 * @channel: fan channel
-  2081	 * @val: raw PWM percentage returned by PMT
-  2082	 *
-  2083	 * Return: 0 on success, or a negative error code.
-  2084	 */
-  2085	static int xe_hwmon_get_pwm_from_pmt(struct xe_hwmon *hwmon, int channel, long *val)
-  2086	{
-  2087		u64 pmt_val;
-  2088		u32 guid, pwm;
-  2089		int ret;
-  2090	
-> 2091		lockdep_assert_held(&hwmon->hwmon_lock);
-  2092	
-  2093		if (hwmon->xe->info.platform != XE_BATTLEMAGE)
-  2094			return -EOPNOTSUPP;
-  2095	
-  2096		ret = xe_vsec_get_guid(hwmon->xe, &guid);
-  2097		if (ret) {
-  2098			xe_warn(hwmon->xe, "failed to read pwm, PMT unavailable: %d\n", ret);
-  2099			return ret;
-  2100		}
-  2101	
-  2102		ret = xe_pmt_telem_read(hwmon->xe->drm.dev, guid, &pmt_val,
-  2103					BMG_FAN_PWM_PMT_OFFSET, sizeof(pmt_val));
-  2104		if (ret != sizeof(pmt_val)) {
-  2105			xe_warn(hwmon->xe, "pwm read from PMT failed: %d\n", ret);
-  2106			return ret < 0 ? ret : -EIO;
-  2107		}
-  2108	
-  2109		switch (channel) {
-  2110		case FAN_1:
-  2111			pwm = REG_FIELD_GET64(BMG_FAN1_PWM, pmt_val);
-  2112			break;
-  2113		case FAN_2:
-  2114			pwm = REG_FIELD_GET64(BMG_FAN2_PWM, pmt_val);
-  2115			break;
-  2116		case FAN_3:
-  2117			pwm = REG_FIELD_GET64(BMG_FAN3_PWM, pmt_val);
-  2118			break;
-  2119		default:
-  2120			return -EOPNOTSUPP;
-  2121		}
-  2122	
-  2123		xe_dbg(hwmon->xe, "fan %d: active pwm from PMT: %u\n", channel, pwm);
-  2124	
-  2125		*val = pwm;
-  2126		return 0;
-  2127	}
-  2128	
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  52
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  53  static void pf_unprovision_vfs(struct xe_device *xe, unsigned int num_vfs)
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  54  {
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  55  	struct xe_gt *gt;
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  56  	unsigned int id;
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  57  	unsigned int n;
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  58
+eb1980e4220b3a2 Michal Wajdeczko 2026-10-27 @59  	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
+eb1980e4220b3a2 Michal Wajdeczko 2026-10-27  60
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  61  	for_each_gt(gt, xe, id)
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  62  		for (n = 1; n <= num_vfs; n++)
+eb1980e4220b3a2 Michal Wajdeczko 2026-10-27  63  			xe_gt_sriov_pf_config_release_locked(gt, n, true);
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  64  }
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  65
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
+--8323329-859227795-1798610016=:4147--
