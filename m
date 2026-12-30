@@ -1,71 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620703;
-	b=Z2BkZfLjeUheK+2Fxgqn4xgcW2bN4A1j6GMejrzxfbVTkOJV9lxr0myoPSlekL4WyQfB
-	 XYginLHWQwMV0CIvvRAaTzPS5I/vjaZgpvaPAbVjEaBbvmmP+sRHyWo27EcRR7B2j+mnU
-	 FMmMUtMcXhNIP6yQRVKBAF0h+flxp8ZdQG6tVHAZbCFBbOE+eLnjQX2KULsQDTudJ4POg
-	 OxHHpgUopFKelBs4/uwKfebLX3vV3Mob58F+rF+Kfx+53eIpglz/PhcqQftiSg5urrAZr
-	 qwkmeCsELXJiugAXBU/Oa6YS4qkw72xfjLbI0HIUdI/AFWt1h/yAvtVf04VZyGG+0wg==
+	t=1798622393;
+	b=hD2SaZ3KVUU6Ah+LHk/zlFhR2+4zV6026efUE1FDT10tqOJY9g04J5bI3B1KOccIQU2i
+	 1Zudc6C2dwbNx2AN5TnmNgmwgdTWAFSQUV+mloKITtpgVjgk2MrWC+FX57wsA7U7XCoAi
+	 LuSCodyzGE9bvwWU9Q1eKbPk2grP2TAwJu59nDzBxqVsG3BOUdLAG9WW+Bi14sd3i3p9G
+	 4THu6LE/NunjIG5nh2uWVv4AhF6JfYq9/oeoWeuUxhR2wXWeUVAOzzzFJyx1Z40whmsTi
+	 RLlltR+u6EHw1QgWPtlfXgJZF1pN7KHpNkByT/JZdcJt+Hm6OYmo7O78dtu80TrrwUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620703;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=0uy5ZMTSfGjmspJ5CCnjWgGEto3RjeACLk62KdJ4nIQ=;
-	b=pMMGr9GFs7RIKHtD54XP0QEnjXMJ4n5Y75yddW0XByaJTAzI8CVTOjTfDEIVY8UXvjoK
-	 QAxPSI0m9Jt3AIWpPp23KudtTi8Ks15/ZWllN1IsuWEgctJLkTq4jsXWvLm6ZF8M962Mn
-	 YptrjclWqHrT0eL9R5mp29vhWiDXS+OeOVCJi+kyPZBOqtCPVEp8wg3zth/oCl1ndsBhJ
-	 7SCcKbqgh1WWEqEH8myv/D5RU2q11O9fHDNgwlQhlMdToxIt9GTtHBPQqx7JjHCb/D1j/
-	 dwVB+Dr9XgY9gCb/9yKAjJZWr1G+nTXiI2+ANpGs6B0zyMzwxP8Dc6ytBTtJJcFNU+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622393;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=8e0+iZgiVDjP4svnkLJ57vmA97XiHu4AlmPyMt+qeaY=;
+	b=Vbu/C420HU2vDU/MD226FhQNTFuwoC7koh/5241mu45usEw+kTt3Il/PdjfH0FoU70De
+	 SRqoz4JWK0HUyIU1Mt0Qvfn4PuVnPS5unz9weu6Q60rOXo+soud8dY70fzR+/7HElCCbn
+	 +9oTRq/R2yV3VwhV5a8+5pAQnY2C4afkKdlP+ep5qUN5qvfU9owf2oVzTPjdufATZvkmn
+	 qVRrU5SgqVfwJoijq8ueQueKn2JAzBI6dpIrlFaH3zufN7fvnibdz3fy78YUPh6bROMvl
+	 qfKTm48/Fnzy8FpRgFfGwBaTgyjJ8uEgi+z4VUIfQ0S9T2lZ9NCek0qVBaCSSOz22HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3HHHnFxf;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="4yJ38/sN";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jVD3wXsy;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79186606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 08:51:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79186606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCAF9606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 09:19:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCAF9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3HHHnFxf;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=4yJ38/sN
-Date: Wed, 30 Dec 2026 09:51:38 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1798620700;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0uy5ZMTSfGjmspJ5CCnjWgGEto3RjeACLk62KdJ4nIQ=;
-	b=3HHHnFxfXUmxhEg34r9es0sZy+Z8dXA50EzaE7dibwaj6e85hcqhsLqOwmHVcXSd9SKs5B
-	WYw7DvsJ0eczUCHIADkYIl1xdRQzInRs27Vd9m1CiuFYhbJKNyXa0IAes5AjRC/qDoJdRS
-	Rp3jqqxYUvTP7uj9PbJPyyOtEy59qjBD7FQ6fxk7vPCZGJBFfb9u0OhWudvPoVKTzAwiXp
-	7r2H+0CwWLN9UZKABxveN8vKv8FHk0knIq2ajyHnpw+AcHfY4u3y3X2YpWLnVUyFJL9mlQ
-	vqTFvH2F+lWx6AA16MTy0E45JCsl9mgZB1koVh+hi4uUXImPyLlMQqQILn3rTQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1798620700;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0uy5ZMTSfGjmspJ5CCnjWgGEto3RjeACLk62KdJ4nIQ=;
-	b=4yJ38/sNnF5wMQj7qwULv9FJT2oJrxYJ+zr82YrzEvR8XgTquGbKUVfMmns4nN8/BcYBgQ
-	3VnoYLkzvNa3P2Bw==
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-To: Julia Lawall <julia.lawall@inria.fr>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: Re: [thomas-weissschuh:b4/timekeeping-tz-update 3/8]
- kernel/time/timekeeping.c:1796:1-20: update_sys_tz() asserts &tk_core.lock
- is held but lacks __must_hold(&tk_core.lock) or
- __must_hold_shared(&tk_core.lock) (fwd)
-Message-ID: <20261230094220-63bde7d6-ae10-4016-91c3-9f8a3ca3128b@linutronix.de>
-References: <629565ff-f38f-4ee6-6f45-672b3519ba30@inria.fr>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jVD3wXsy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798622393; x=1830158393;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=8e0+iZgiVDjP4svnkLJ57vmA97XiHu4AlmPyMt+qeaY=;
+  b=jVD3wXsyUpMDofhIL5+nfjiU+5C+r3VVzRvm8zW+4JZT9u/FISXi5jh6
+   wVyTV8AzCpcEAzxgVJqs4M28ElwlbLx2eEokw7DaZoyTyRzVF0bDKBQop
+   6OroyjW8E+QplwZPlm+i1cj+MKyOQr4gCgdpKeN7uVjGr5g9SNLQdUVlH
+   6TFdJSOeWKUPKbQvtu49kfAioXlUcF7DtoPaGtYc5TPHNMZbEFPEIEvHS
+   wxXxTAkfQmIocVarebO6Kk7Ek2RPYkhG87RJAdoFj3UnINkB+RbdhAk+R
+   uKiO4Rx7DBTP7QLwPezF90vx7z3DEd+9SU3yPSv5m7+PobVbqZH3iwF7Y
+   g==;
+X-CSE-ConnectionGUID: Q8zpszNJR76wYdqSxgeZBA==
+X-CSE-MsgGUID: Y6qvTJPQTzeiCnoXsNGntQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7437106"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7437106"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 01:19:52 -0800
+X-CSE-ConnectionGUID: ffKXEIOxTs2dB72QVY5rzQ==
+X-CSE-MsgGUID: x+CznHafS3Cb5jfQRsW6jg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="22299792"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa012.fm.intel.com with ESMTP; 30 Dec 2026 01:19:51 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xipqW-000000004ZJ-3FhD;
+	Wed, 30 Dec 2026 09:19:48 +0000
+Date: Wed, 30 Dec 2026 10:19:40 +0100
+From: kernel test robot <lkp@intel.com>
+To: OpenCode <opencode@localhost>
+Cc: oe-kbuild-all@lists.linux.dev,
+ "Stefan =?utf-8?Q?D=C3=B6singer"?= <stefandoesinger@gmail.com>
+Subject: [stefandoesinger-zx297520:dlink 139/150]
+ drivers/net/wireless/realtek/rtl8xxxu/8192e.c:523:62: warning: 'snprintf'
+ output may be truncated before the last format character
+Message-ID: <20261230101239.oPvhrQ90-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -75,57 +82,85 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <629565ff-f38f-4ee6-6f45-672b3519ba30@inria.fr>
+Content-Type: text/plain; charset=us-ascii
 
-On Mon, Dec 28, 2026 at 05:34:23PM +0100, Julia Lawall wrote:
-> Using __must_hold allows clang to check callers.
+tree:   https://gitlab.com/stefandoesinger/zx297520-kernel dlink
+head:   7a71e9d1e0809b556ecdf13499a76dc95f3524f7
+commit: 7d432dd7156fe16c0b3b977726461734f3fa31f1 [139/150] wifi: rtl8xxxu: Add an experimental RTL8192ES SDIO frontend
+config: powerpc64-randconfig-2000-20261230 (https://download.01.org/0day-ci/archive/20261230/20261230101239.oPvhrQ90-lkp@intel.com/config)
+compiler: powerpc64-linux-gcc (GCC) 10.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230101239.oPvhrQ90-lkp@intel.com/reproduce)
 
-Thanks.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261230101239.oPvhrQ90-lkp@intel.com/
 
-In my opinion it would make sense to limit this warning to subsystems
-which are already using context analysis (annotations).
-If the annotations are not checked, they might be wrong or incomplete
-and require fixes down the line.
+All warnings (new ones prefixed by >>):
+
+   drivers/net/wireless/realtek/rtl8xxxu/8192e.c: In function 'rtl8192eu_identify_chip':
+>> drivers/net/wireless/realtek/rtl8xxxu/8192e.c:523:62: warning: 'snprintf' output may be truncated before the last format character [-Wformat-truncation=]
+     523 |  snprintf(priv->chip_name, sizeof(priv->chip_name), "819%uE%c",
+         |                                                              ^
+   drivers/net/wireless/realtek/rtl8xxxu/8192e.c:523:2: note: 'snprintf' output between 7 and 9 bytes into a destination of size 8
+     523 |  snprintf(priv->chip_name, sizeof(priv->chip_name), "819%uE%c",
+         |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     524 |    priv->tx_paths, bus);
+         |    ~~~~~~~~~~~~~~~~~~~~
 
 
-Thomas
+vim +/snprintf +523 drivers/net/wireless/realtek/rtl8xxxu/8192e.c
 
-> ---------- Forwarded message ----------
-> Date: Mon, 28 Dec 2026 17:26:58 +0100
-> From: kernel test robot <lkp@intel.com>
-> To: oe-kbuild@lists.linux.dev
-> Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-> Subject: [thomas-weissschuh:b4/timekeeping-tz-update 3/8]
->     kernel/time/timekeeping.c:1796:1-20: update_sys_tz() asserts &tk_core.lock
->     is held but lacks __must_hold(&tk_core.lock) or
->     __must_hold_shared(&tk_core.lock)
-> 
-> BCC: lkp@intel.com
-> CC: oe-kbuild-all@lists.linux.dev
-> TO: "Thomas Weiﬂschuh" <thomas.weissschuh@linutronix.de>
-> 
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/thomas.weissschuh/linux.git b4/timekeeping-tz-update
-> head:   988002a84c0d63512b59f5e4c7fdac60c8fe8eee
-> commit: 0554825219191f0690ef3cbe8bac7f6d20326c1e [3/8] time: Synchronize the settimeofday() timezone update
-> :::::: branch date: 10 hours ago
-> :::::: commit date: 10 hours ago
-> config: sparc-randconfig-r2108-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228172228.VdzzTpMf-lkp@intel.com/config)
-> compiler: sparc-linux-gcc (GCC) 16.2.0
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-> | Closes: https://lore.kernel.org/r/20261228172228.VdzzTpMf-lkp@intel.com/
-> 
-> cocci warnings: (new ones prefixed by >>)
-> >> kernel/time/timekeeping.c:1796:1-20: update_sys_tz() asserts &tk_core.lock is held but lacks __must_hold(&tk_core.lock) or __must_hold_shared(&tk_core.lock)
-> >> kernel/time/timekeeping.c:1943:1-20: timekeeping_warp_clock() asserts &tk_core.lock is held but lacks __must_hold(&tk_core.lock) or __must_hold_shared(&tk_core.lock)
->    kernel/time/timekeeping.c:763:1-20: tk_update_leap_state_all() asserts &tkd->lock is held but lacks __must_hold(&tkd->lock) or __must_hold_shared(&tkd->lock)
->    kernel/time/timekeeping.c:842:1-20: timekeeping_restore_shadow() asserts &tkd->lock is held but lacks __must_hold(&tkd->lock) or __must_hold_shared(&tkd->lock)
->    kernel/time/timekeeping.c:850:1-20: timekeeping_update_from_shadow() asserts &tkd->lock is held but lacks __must_hold(&tkd->lock) or __must_hold_shared(&tkd->lock)
+   495	
+   496	static int rtl8192eu_identify_chip(struct rtl8xxxu_priv *priv)
+   497	{
+   498		struct device *dev = priv->dev;
+   499		char bus = priv->bus_ops->type == RTL8XXXU_BUS_SDIO ? 'S' : 'U';
+   500		u32 val32, bonding, sys_cfg, vendor;
+   501		int ret = 0;
+   502	
+   503		sys_cfg = rtl8xxxu_read32(priv, REG_SYS_CFG);
+   504		priv->chip_cut = u32_get_bits(sys_cfg, SYS_CFG_CHIP_VERSION_MASK);
+   505		if (sys_cfg & SYS_CFG_TRP_VAUX_EN) {
+   506			dev_info(dev, "Unsupported test chip\n");
+   507			ret = -ENOTSUPP;
+   508			goto out;
+   509		}
+   510	
+   511		bonding = rtl8xxxu_read32(priv, REG_HPON_FSM);
+   512		bonding &= HPON_FSM_BONDING_MASK;
+   513		if (bonding == HPON_FSM_BONDING_1T2R) {
+   514			priv->tx_paths = 1;
+   515			priv->rtl_chip = RTL8191E;
+   516		} else {
+   517			priv->tx_paths = 2;
+   518			priv->rtl_chip = RTL8192E;
+   519		}
+   520		priv->rf_paths = 2;
+   521		priv->rx_paths = 2;
+   522		priv->has_wifi = 1;
+ > 523		snprintf(priv->chip_name, sizeof(priv->chip_name), "819%uE%c",
+   524			 priv->tx_paths, bus);
+   525	
+   526		vendor = sys_cfg & SYS_CFG_VENDOR_EXT_MASK;
+   527		rtl8xxxu_identify_vendor_2bits(priv, vendor);
+   528	
+   529		val32 = rtl8xxxu_read32(priv, REG_GPIO_OUTSTS);
+   530		priv->rom_rev = u32_get_bits(val32, GPIO_RF_RL_ID);
+   531	
+   532		rtl8xxxu_config_endpoints_sie(priv);
+   533	
+   534		/*
+   535		 * Fallback for devices that do not provide REG_NORMAL_SIE_EP_TX
+   536		 */
+   537		if (!priv->ep_tx_count)
+   538			ret = rtl8xxxu_config_endpoints_no_sie(priv);
+   539	
+   540	out:
+   541		return ret;
+   542	}
+   543	
 
-(...)
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
