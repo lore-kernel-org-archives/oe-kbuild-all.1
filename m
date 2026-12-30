@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613813;
-	b=ir12UDyshwSN5hnpd3cqAvrhID7uWHlYtatbUJimUxcv9ELkfAm10WpvVBWrvz8uTSeD
-	 j2+ocsSIOzEQ4Wcao6A5fzpCkwV/Wfz/Sex8fgo71RCcLukJ3yWF7kmk7MU5c7WZ8W/35
-	 k3c3OtT91zMHSJvv/pfTPANZoDxeHqDZGCXFKS9wlEZnoPlxyL+VW9gNITnSsdd0Tov6x
-	 DrbewxrxH6cn2gd8Up4ATtwWuLlMP/t2IHPF3qtzJ7Ls0iJdS7PQ9GyeVZRc/yeYI0yuj
-	 uknfO9T56OQ622KOMlnZEEEi4KXI4I/1Ss1kCBtRdkZoaMtAhbXukW7AXPEgyDEouaw==
+	t=1798617783;
+	b=g62NlMMMaTNLiIJC5SsoYQjeibsnLXj1QjVs/LnAd+SOsssocBA8sql6ebN6Yt7YYauL
+	 STTFFysKyCNihOosK2RetBbqgy593XKy1d2safsyrFflObb/h7WloWGJ4JM/E28iN7phO
+	 +tAu8C4cBjd33pqc8l7+nnC5UXtcVtTL1FwQFurcgEG3aEwaxpRHwr1+rc46SzXRC5o/x
+	 voQKAzwOJHhmFCzPioybhAtiBJifyoMWb5S+sYDcHUc28f0mRJ+dXFAqYTkcGw+SoVmVp
+	 zSDHvWae1KU+/sf0CNHtO+V8FyYJ7jJ/Osg81IqScWp5zNO/AOO62GO017nCSW7NRpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617783;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=Ab3cMno9j+BGgQ0e2m8PohSRscgQb7hgkaBm4/mjkRs=;
-	b=ocBrMg+Sun8sbLMmjzs9loD3k3yglhIorj+31soBC1RP5c5ubypv8XMMvAbftjiqMDvR
-	 9PTGWvVUXp08Yh9oQHhSxGREef1ixHfqqtpOm/yacK6OlEP0nSRpLAfg2A9/2spJjHDCm
-	 vqHdFnOJerjbmKa0WZxtffvNr2ksx68sFWau0a6PxjZsNpddN5pEo7vyujaR4VKiPP50l
-	 LxNkse9Nob7UtkjKHvdGUzuHLgRiBQ/i4OiKmVZLwrMx2BmArI16E2utH/92ecTIYlYw2
-	 jlwCLwMyJ5s4/IjF6S8RLzE+f6dRBcf/DqgZRVfrTuhNVcMZy6Caqmc1k7i4DoE3nwA==
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=l7zqf+JhwnSv9QVZaUWsHyk9GD+geyPu8H4sI55EGXs=;
+	b=MIJNhbWjkMRK4AK5eW8zVJ4IOFbqaaS1lrML1k+xcSK1npvGr2sJkTKXYtFhyZt9OR5c
+	 xIepFYBu2A03LG0Xpf2A1I4+hcgWbn9uv9iy6BmzlVMzOGsMo1oUNergfoqa/iqvK4ztF
+	 lL0KsTeVtIMxqUq+7JRZkMmR4RNkl3UtWJFY7unOT86RDX9REYAaohUHWkCaPgbMJRNMZ
+	 DMdIXRTS7kmgYwgPO9uidhalXyGkX9ND60+/V3A5Os+kLS+KGEIzmU0ElhmO93FxAMUsM
+	 Zi366EPD3v7/2EmZtUF7TAF1Y9jMBo6Af2XCE7e70LnTTYF7VqfDg8pQOFEPjUGl4bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SA1fz6PA;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=v1JS84pY;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32A0B606A682
-	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 06:56:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32A0B606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E5E606A684
+	for <oe-kbuild-all@lists.linux.dev>; Wed, 30 Dec 2026 08:03:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44E5E606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SA1fz6PA
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=v1JS84pY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798613811; x=1830149811;
-  h=date:from:to:cc:subject:message-id;
-  bh=Ab3cMno9j+BGgQ0e2m8PohSRscgQb7hgkaBm4/mjkRs=;
-  b=SA1fz6PA/U6ijZ21QWn+bMHTYgWTe1gC9HUoeajf08v9M1EEVJ6Kl4l+
-   bOzPJCMTefJl4v16UIAXttGx12KxRhMCXF3pb1RDjJoa6i9RQYGIH50t5
-   O2f4Z/COmmcTJoVySknYUqKJwZicav/u0Hs9wWanDZvYugircSc/fObw1
-   8d8AavhevTHO0yKePe3ZND8LgWA3xUE4GPEpoXJwa3mrly2UdyibxTbqL
-   vuKKo5j2ccPJI8sV+UcSyxft6QAtg1x2sClnvakciwzzbDxmT5IccJnio
-   ZKGt/pfTluUt1XrLJuAm02/968axgEIg5Ds3bc5g+DYpYoEakY38W5zlu
-   Q==;
-X-CSE-ConnectionGUID: pvBUg9VYReS07JRTUzq/8g==
-X-CSE-MsgGUID: as1t8L4ZS3qwnnh7hBvBzw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7473118"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7473118"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 22:56:50 -0800
-X-CSE-ConnectionGUID: ojDmKTzcSY2j3rmPph4JiQ==
-X-CSE-MsgGUID: 7uJVAp/7QLaHwo0uhsYJXw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="17800515"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 29 Dec 2026 22:56:49 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xinc6-000000004Xl-3TRr;
-	Wed, 30 Dec 2026 06:56:46 +0000
-Date: Wed, 30 Dec 2026 07:55:58 +0100
-From: kernel test robot <lkp@intel.com>
-To: Matthew Brost <matthew.brost@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Brian Nguyen <brian3.nguyen@intel.com>
-Subject: drivers/gpu/drm/xe/xe_tlb_inval.c:210:1-20:
- xe_tlb_inval_reset_timeout() asserts &tlb_inval->pending_lock is held but
- lacks __must_hold(&tlb_inval->pending_lock) or
- __must_hold_shared(&tlb_inval->pending_lock)
-Message-ID: <20261230075026.QgjFgoiU-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=l7zqf+JhwnSv9QVZaUWsHyk9GD+geyPu8H4sI55EGXs=;
+  b=v1JS84pYpp5wT3bPmmjPhKh0XIveCELNrWHQYQbWRomjC0wqN4gKeHT5
+   JN1KOETqvTy/qiTad0kqsZ4+KJOzyG31Ddd/biZNNy5mxgPWfQkO0OU1n
+   vD+nBvzRbdmw8326TRKRq1O9v+DTB6lfVGUrtykC8NlXMhiRZvvXFGUGl
+   o=;
+X-CSE-ConnectionGUID: lYMO1LV5SoieNFS6+d8TZA==
+X-CSE-MsgGUID: Tm3DRHD5RVOkJDdXDKCrjg==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,135,1794870000"; 
+   d="scan'208";a="166718681"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 09:02:59 +0100
+Date: Wed, 30 Dec 2026 09:02:57 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: =?ISO-8859-15?Q?Piotr_Pi=F3rkowski?= <piotr.piorkowski@intel.com>
+cc: linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev, lkp@intel.com
+Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1750:1-20:
+ xe_gt_sriov_pf_config_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt)
+ is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+ __must_hold_shared(xe_gt_sriov_pf_master_mutex(... (fwd)
+Message-ID: <8bb8775a-d114-9b4b-77f8-629e99e75166@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -82,43 +64,136 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="8323329-1690820571-1798617778=:4147"
+
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+--8323329-1690820571-1798617778=:4147
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8BIT
+
+Using __must_hold allows clang to check callers.
+
+julia
+
+---------- Forwarded message ----------
+Date: Wed, 30 Dec 2026 08:46:52 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1750:1-20:
+    xe_gt_sriov_pf_config_set_exec_quantum_locked() asserts
+    xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+    __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+    __must_hold_shared(xe_gt_sriov_pf_master_mutex(...
+
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+CC: "Piotr Piórkowski" <piotr.piorkowski@intel.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: 44ece22518594ec9ffd9ab8c4c500b522278289e drm/xe: Do not forward invalid TLB invalidation seqnos to upper layers
-date:   1 year, 1 month ago
-config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230075026.QgjFgoiU-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
+commit: 5186df42bd5c483f4762d3be22c85759e9ba4836 drm/xe/pf: Add _locked variants of the VF EQ config functions
+date:   1 year, 2 months ago
+:::::: branch date: 7 hours ago
+:::::: commit date: 1 year, 2 months ago
+config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261230/20261230084146.9VLLSrWm-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 44ece2251859 ("drm/xe: Do not forward invalid TLB invalidation seqnos to upper layers")
+| Fixes: 5186df42bd5c ("drm/xe/pf: Add _locked variants of the VF EQ config functions")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230075026.QgjFgoiU-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261230084146.9VLLSrWm-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/xe/xe_tlb_inval.c:210:1-20: xe_tlb_inval_reset_timeout() asserts &tlb_inval->pending_lock is held but lacks __must_hold(&tlb_inval->pending_lock) or __must_hold_shared(&tlb_inval->pending_lock)
-   drivers/gpu/drm/xe/xe_tlb_inval.c:220:1-20: xe_tlb_inval_seqno_past() asserts &tlb_inval->pending_lock is held but lacks __must_hold(&tlb_inval->pending_lock) or __must_hold_shared(&tlb_inval->pending_lock)
-   drivers/gpu/drm/xe/xe_tlb_inval.c:49:1-20: xe_tlb_inval_fence_signal() asserts &fence->tlb_inval->pending_lock is held but lacks __must_hold(&fence->tlb_inval->pending_lock) or __must_hold_shared(&fence->tlb_inval->pending_lock)
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:236:1-20: pf_pick_vf_config() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:367:1-20: pf_push_vf_cfg() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:402:1-20: pf_get_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:414:1-20: pf_set_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:741:1-20: pf_get_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:752:1-20: pf_set_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:784:1-20: pf_release_config_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1043:1-20: pf_get_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1054:1-20: pf_set_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1085:1-20: pf_release_config_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1297:1-20: pf_get_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1308:1-20: pf_set_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1442:1-20: pf_release_vf_config_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1750:1-20: xe_gt_sriov_pf_config_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1789:1-20: xe_gt_sriov_pf_config_get_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1954:1-20: pf_reset_config_sched() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2039:1-20: pf_reset_config_thresholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
 
-vim +210 drivers/gpu/drm/xe/xe_tlb_inval.c
+vim +1750 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
 
-   201	
-   202	/**
-   203	 * xe_tlb_inval_reset_timeout() - Reset TLB inval fence timeout
-   204	 * @tlb_inval: TLB invalidation client
-   205	 *
-   206	 * Reset the TLB invalidation timeout timer.
-   207	 */
-   208	static void xe_tlb_inval_reset_timeout(struct xe_tlb_inval *tlb_inval)
-   209	{
- > 210		lockdep_assert_held(&tlb_inval->pending_lock);
-   211	
-   212		mod_delayed_work(system_wq, &tlb_inval->fence_tdr,
-   213				 tlb_inval->ops->timeout_delay(tlb_inval));
-   214	}
-   215	
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1733
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1734  /**
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1735   * xe_gt_sriov_pf_config_set_exec_quantum_locked() - Configure PF/VF execution quantum.
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1736   * @gt: the &xe_gt
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1737   * @vfid: the PF or VF identifier
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1738   * @exec_quantum: requested execution quantum in milliseconds (0 is infinity)
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1739   *
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1740   * This function can only be called on PF with the master mutex hold.
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1741   * It will log the provisioned value or an error in case of the failure.
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1742   *
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1743   * Return: 0 on success or a negative error code on failure.
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1744   */
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1745  int xe_gt_sriov_pf_config_set_exec_quantum_locked(struct xe_gt *gt, unsigned int vfid,
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1746  						  u32 exec_quantum)
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1747  {
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1748  	int err;
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1749
+5186df42bd5c483 Michal Wajdeczko 2025-10-30 @1750  	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1751
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1752  	err = pf_provision_exec_quantum(gt, vfid, exec_quantum);
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1753
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1754  	return pf_config_set_u32_done(gt, vfid, exec_quantum,
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1755  				      pf_get_exec_quantum(gt, vfid),
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1756  				      "execution quantum", exec_quantum_unit, err);
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1757  }
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1758
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1759  /**
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1760   * xe_gt_sriov_pf_config_set_exec_quantum() - Configure PF/VF execution quantum.
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1761   * @gt: the &xe_gt
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1762   * @vfid: the PF or VF identifier
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1763   * @exec_quantum: requested execution quantum in milliseconds (0 is infinity)
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1764   *
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1765   * This function can only be called on PF.
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1766   * It will log the provisioned value or an error in case of the failure.
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1767   *
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1768   * Return: 0 on success or a negative error code on failure.
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1769   */
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1770  int xe_gt_sriov_pf_config_set_exec_quantum(struct xe_gt *gt, unsigned int vfid,
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1771  					   u32 exec_quantum)
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1772  {
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1773  	guard(mutex)(xe_gt_sriov_pf_master_mutex(gt));
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1774
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1775  	return xe_gt_sriov_pf_config_set_exec_quantum_locked(gt, vfid, exec_quantum);
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1776  }
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1777
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1778  /**
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1779   * xe_gt_sriov_pf_config_get_exec_quantum_locked() - Get PF/VF execution quantum.
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1780   * @gt: the &xe_gt
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1781   * @vfid: the PF or VF identifier
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1782   *
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1783   * This function can only be called on PF with the master mutex hold.
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1784   *
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1785   * Return: execution quantum in milliseconds (or 0 if infinity).
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1786   */
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1787  u32 xe_gt_sriov_pf_config_get_exec_quantum_locked(struct xe_gt *gt, unsigned int vfid)
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1788  {
+5186df42bd5c483 Michal Wajdeczko 2025-10-30 @1789  	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1790
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1791  	return pf_get_exec_quantum(gt, vfid);
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1792  }
+5186df42bd5c483 Michal Wajdeczko 2025-10-30  1793
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
+--8323329-1690820571-1798617778=:4147--
