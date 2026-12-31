@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798678785;
-	b=j98oJb5fXweFry8ypxrut3vyEJmJP4yAbOL+WtuG5B4Koez0hYygKthV/fpFiAHMbstL
-	 C449qnQH8Acy8sJ7aYZURuwcytcUN4vB5uIbi5UaLkakYVzpeEyTD37ngP+tJVkG7HHvg
-	 nLTbPFoSjZGVUdcIpVyVmnktXUyJpjVmTLDm2BPLA10fnqlCSA8fdxb16vtmBIXffimKk
-	 KGTj60hglExse+CUvgxNxre3MvYfv3FMSm2E4sdhb116ZHo/sn7C1Y+JPzyIVNKeE1/x+
-	 cwdoP7a83/zTDd8vQmr13PSBsFA77FAsP00omvwNwaa32yTuWS1Vbw1h7tssIg/8lKQ==
+	t=1798683408;
+	b=nQd92y3v9K+RHz3bPTY7wq0I2o/uJhpVUJ6O19Eo32GUiiCrFLTkyvRsVKzzPb/3y7jt
+	 BWLjXlLq5q2JYSmOiRrEJ2JjKvpfWkd6mtef72IGMu3jZBbjkhiLv64s0pHrQ+Ag9ELUH
+	 ovpvdJfGytUdNz+NCPEE18nUylqNWfJ0zG9El2E8bvHX32nUGrGwvkyaH2FnbfQourb9Z
+	 cMruddnxFniAuyL6hvcrt407Qwa/bnmdNhraqU/0wCrE4hncji7eYc4qSN985s52YZ7n4
+	 TUrVCwqWuK/ZFCSFT6riYDXlqkihQNiFSFyYGiGqiuD/Vc+EVRHJLp33TnO3KG3MKlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798678785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683408;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=9ag62UlLx2gSjWPWuTXPT36wnNZAxrLa0ihFRr5rnro=;
-	b=EUkdDLlPkJlEbShmQ6SEeK3sjAufHK+hb9Di4eOd6eLVYscJfVKLtE6miZ0Ch9kv0ni9
-	 +w0x9Wo31ergK09xfD3cCMQy38G531iTMycj39sileE+bqM80wt1rtghFPHuiZEtkFzYf
-	 491EV1EFIdyi23gr8DzX4Q7C63SsrOX0dfKxpZ8tKQWSJ0wuSzAIgHGbAse03tzmiHmld
-	 DostH3WEjnb36drjCYgtrZS2zOyJfIWUBIhsNy8U8BdRUGLDWmGSTwQFXaZz93fQU6eTz
-	 BWR0gfeqFgHyJC6B+VPgJJ9bfqupB2ZQUAC54n+mopU7vmX9iSFTiimo5xAlDh8DlcA==
+	bh=BNRn133cEneL9vhH9GKwBoHTHcCPB9Qg3M3ll3ppmq8=;
+	b=Tdq6CZLn3v0XCo4v6wBsca6YvfLC/v6U7Hlft48WvJk+PE8NvQDvnOy9LH/iBHVzDYTJ
+	 rDgEALXafrjP9Ieplh2rfrWHU/cjIrBcllmHCmkiUMYPHngh2a5an6J/GmdxE9hPZf4SV
+	 KRkr1FTfB4MapeqllKc7zCMKtyVrJRwg6gfYxgYtpS3P4GWWu8o46rfRRIScjrf3oJXx1
+	 TYUMk+anPzEeGE+ayCHz0zRp9u9iuZckQBrUvzbM9kUjZx1BHQjY9IApY0waVo2/nr9gi
+	 kmNCeKXeQJNqiddZzCrsWLYZBrKnIm1eHb6Obyy/UGnBPc8IWLiiYMITW6PFj3yGYyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gjYxbNfA;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IIRgg5xB;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D991F606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 00:59:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D991F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A70606A689
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 02:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0A70606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gjYxbNfA
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IIRgg5xB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798678784; x=1830214784;
+  t=1798683408; x=1830219408;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=9ag62UlLx2gSjWPWuTXPT36wnNZAxrLa0ihFRr5rnro=;
-  b=gjYxbNfAi3b3UVGUKwTlrW91Sr34erQoY2XbxGxir5Lw0At0qN3F4VSD
-   DbgzWsTKl7id2ulu+hYyqpaG16+ilgBEPPuxxV0Mrg731/LYYhvffp9lg
-   T/eOUywEyY/viFAqyabDIo7jAa7J/rfeFpbeGXJ4GDUcUoA2MKr/wb6jS
-   W70IFOeQQx2vlJG3NgfZfYSy7aXwhwVSmKZIrONSoSSohl0wYAD4HdIWO
-   A03bePqFXyvLHnCcfgM4K4XbCbGeaQxlFGvOsrF9uSYNrxyOIafBFJd0/
-   rozWEJt39lwXt/XkBUb6o5tefJ+Ttq9l4BOs1TbXxqzrLbfr3EMyvL3Rx
-   Q==;
-X-CSE-ConnectionGUID: 27ORCBukTtG6iPt4NY0fvw==
-X-CSE-MsgGUID: XiS0FMn2QeGf3UWWMqpGFw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7516883"
+  bh=BNRn133cEneL9vhH9GKwBoHTHcCPB9Qg3M3ll3ppmq8=;
+  b=IIRgg5xBff9+iEjS/C4zn7iAS0IgOtfXd5h3lk7XZL/9qkj1Wm5YxKi8
+   /+rxtPhzzsIfre0yvEhUqfvrqT1hVsIOnHPgFd5vx2KIn0hKWk/ePfg/C
+   jPetOQ3AEeWDrN2MeesgHJUKUW/Dwj0fn7NkjeEf6eeyei6lI48oSWKOC
+   wsFntbTel/15Wxt7q/NHa0M1SW6ba5GM4S4Qb/9W6ccQU71Ft64DXrwsU
+   1c1/uUFRwdz9gbE8Z2CYCdA2cdlVHjyMWXSYxZIs6zERN2+DDU3s0bL8I
+   iyHBudJ0B0swtzcU0fn/eEW6TqrdrT7wZwSejuhT6AMXyEmCeHFS41YWm
+   w==;
+X-CSE-ConnectionGUID: RvIrdCb8QamV9bqTgr8imw==
+X-CSE-MsgGUID: g7blytZpT8SXbDrezK1v5w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7475859"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7516883"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 16:59:43 -0800
-X-CSE-ConnectionGUID: lozoacQ+TAmnZ4Pqw0AALA==
-X-CSE-MsgGUID: F85tqHYRQrO1pUWK6TjVKQ==
+   d="scan'208";a="7475859"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 18:16:48 -0800
+X-CSE-ConnectionGUID: 5HsHlI5XT2+PEwbFlDagew==
+X-CSE-MsgGUID: 90iw2puPRjajq4BSWLSl2A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="12369990"
+   d="scan'208";a="20865742"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 30 Dec 2026 16:59:41 -0800
+  by orviesa002.jf.intel.com with ESMTP; 30 Dec 2026 18:16:45 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xj4W3-000000000Ap-1Qh1;
-	Thu, 31 Dec 2026 00:59:39 +0000
-Date: Thu, 31 Dec 2026 01:59:13 +0100
+	id 1xj5id-000000000DH-0hdz;
+	Thu, 31 Dec 2026 02:16:43 +0000
+Date: Thu, 31 Dec 2026 03:15:50 +0100
 From: kernel test robot <lkp@intel.com>
 To: Olliver Schinagl <oliver+list@schinagl.nl>,
 	Olliver Schinagl <oliver@schinagl.nl>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] usb: xhci-pci: Power off Apple SD card reader across
- system sleep
-Message-ID: <20261231015251.KDl15GPk-lkp@intel.com>
-References: <20261230115558.28863-1-oliver+list@schinagl.nl>
+	Bjorn Helgaas <helgaas@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Oliver Schinagl <oliver+list@schinagl.nl>,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+	sashiko-bot@kernel.org,
+	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Subject: Re: [PATCH v2] PCI/PM: Restore bridge bus numbers before platform
+ power-up
+Message-ID: <20261231030818.sDPsvmjh-lkp@intel.com>
+References: <20261230114054.18269-1-oliver+list@schinagl.nl>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -88,67 +90,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261230115558.28863-1-oliver+list@schinagl.nl>
+In-Reply-To: <20261230114054.18269-1-oliver+list@schinagl.nl>
 
 Hi Olliver,
 
-kernel test robot noticed the following build errors:
+kernel test robot noticed the following build warnings:
 
-[auto build test ERROR on f69035c81d74357401522b7e4275fa6d7f482a85]
+[auto build test WARNING on pci/next]
+[also build test WARNING on pci/for-linus linus/master v7.4 next-20261229]
+[cannot apply to linux-review/Oliver-Schinagl/PCI-PM-Restore-bridge-bus-numbers-before-platform-power-up/20261220-151806]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Olliver-Schinagl/usb-xhci-pci-Power-off-Apple-SD-card-reader-across-system-sleep/20261230-125558
-base:   f69035c81d74357401522b7e4275fa6d7f482a85
-patch link:    https://lore.kernel.org/r/20261230115558.28863-1-oliver%2Blist%40schinagl.nl
-patch subject: [PATCH v2] usb: xhci-pci: Power off Apple SD card reader across system sleep
-config: powerpc-randconfig-2200-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231015251.KDl15GPk-lkp@intel.com/config)
-compiler: powerpc-linux-gcc (GCC) 8.5.0
+url:    https://github.com/intel-lab-lkp/linux/commits/Olliver-Schinagl/PCI-PM-Restore-bridge-bus-numbers-before-platform-power-up/20261230-124054
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git next
+patch link:    https://lore.kernel.org/r/20261230114054.18269-1-oliver%2Blist%40schinagl.nl
+patch subject: [PATCH v2] PCI/PM: Restore bridge bus numbers before platform power-up
+config: xtensa-randconfig-2200-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231030818.sDPsvmjh-lkp@intel.com/config)
+compiler: xtensa-linux-gcc (GCC) 8.5.0
 smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231015251.KDl15GPk-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231030818.sDPsvmjh-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231015251.KDl15GPk-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231030818.sDPsvmjh-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
-   drivers/usb/host/xhci-pci.c: In function 'xhci_pci_suspend':
->> drivers/usb/host/xhci-pci.c:970:21: error: 'struct dev_pm_info' has no member named 'runtime_status'
-         pdev->dev.power.runtime_status != RPM_SUSPENDING) {
-                        ^
+>> drivers/pci/pci-driver.c:621:13: warning: 'pci_pm_restore_busnrs' defined but not used [-Wunused-function]
+    static void pci_pm_restore_busnrs(struct pci_dev *pci_dev)
+                ^~~~~~~~~~~~~~~~~~~~~
 
 
-vim +970 drivers/usb/host/xhci-pci.c
+vim +/pci_pm_restore_busnrs +621 drivers/pci/pci-driver.c
 
-   950	
-   951		if (xhci->quirks & XHCI_PME_STUCK_QUIRK)
-   952			xhci_pme_quirk(hcd);
-   953	
-   954		if (xhci->quirks & XHCI_SSIC_PORT_UNUSED)
-   955			xhci_ssic_port_unused_quirk(hcd, true);
-   956	
-   957		if (xhci->quirks & XHCI_DISABLE_SPARSE)
-   958			xhci_sparse_control_quirk(hcd);
-   959	
-   960		ret = xhci_suspend(xhci, do_wakeup);
-   961	
-   962		/* synchronize irq when using MSI-X */
-   963		xhci_msix_sync_irqs(xhci);
-   964	
-   965		if (ret && (xhci->quirks & XHCI_SSIC_PORT_UNUSED))
-   966			xhci_ssic_port_unused_quirk(hcd, false);
-   967	
-   968		/* Runtime suspend leaves the reader powered for card detection */
-   969		if (!ret && (xhci->quirks & XHCI_APPLE_SDCARD_POWER) &&
- > 970		    pdev->dev.power.runtime_status != RPM_SUSPENDING) {
-   971			xhci_apple_sdcard_disable_wake(xhci, pdev);
-   972			xhci_apple_sdcard_power(pdev, false);
-   973			xhci->apple_sdcard_off = 1;
-   974		}
-   975	
-   976		return ret;
-   977	}
-   978	
+   616	
+   617	/*
+   618	 * Firmware power-up methods may access devices below a bridge, which they
+   619	 * find through its bus numbers, so put those back before powering it up.
+   620	 */
+ > 621	static void pci_pm_restore_busnrs(struct pci_dev *pci_dev)
+   622	{
+   623		u32 saved, val;
+   624	
+   625		if (pci_dev->hdr_type != PCI_HEADER_TYPE_BRIDGE || !pci_dev->state_saved)
+   626			return;
+   627	
+   628		/* No power yet, pci_restore_state() restores it after power-up */
+   629		if (pci_dev->current_state == PCI_D3cold)
+   630			return;
+   631	
+   632		saved = pci_dev->saved_config_space[PCI_PRIMARY_BUS / 4];
+   633		pci_read_config_dword(pci_dev, PCI_PRIMARY_BUS, &val);
+   634		if (val != saved && !PCI_POSSIBLE_ERROR(val))
+   635			pci_write_config_dword(pci_dev, PCI_PRIMARY_BUS, saved);
+   636	}
+   637	
 
 -- 
 0-DAY CI Kernel Test Service
