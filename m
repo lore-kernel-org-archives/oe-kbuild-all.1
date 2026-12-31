@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798708740;
-	b=R9DBq2XrfLU+VMX9R81lvqDSb27c0Js4QN76MBt3DgIlIGV7fVvAL+V1Sfpas5yXv8IF
-	 qnkra4V5nGyfgIzTpadRoqDqBk/399ihFWsG0L7SOKj+0DdNmPYaOGspVvNnc102zyMl3
-	 lalkpAtf8oU50jPrO/wQhX5v/phoGCUjHd0DSpELYHq7lwcmkEuxriwj/s1jPcgCKwu8L
-	 XucI71ls4viy2dUhcZWRfUn3zED05WEsDdtfbF/27jzoyRCvdnLkziiayxFx9V4ZdrBQ+
-	 YOs7bN0ChClD4n4wsmNuDTyf4ZedobnmUXylptnIZXV7zyDITiR7ngOI//dAbthSPUA==
+	t=1798711262;
+	b=qnSAOuZHGKSXgd7ZNGx2WKNzE2okYD4kD/wnk01no6S40qNB8vXT1FVLc4Af/5IdB36D
+	 +1jAqUt0jrHJW/LTLrvG1OIO8Oi0xo+k2LxHeZ+en/sU4/+v9Ng3uMSllm1MQvxxYigxU
+	 mbHx8oKFWsk8ZILZyfNAj+JKYoxsj8+4lB5P11TIxFIJ9PV293mXiF4ZtwyQEehdY3LRC
+	 Eqar2QV8exv0yRdoAS80gLBn6hqX/KwCGGlq/okgmI/EZFyU1mBw+ZVKUuOBlMsWrMx4L
+	 FMubmDiqp/DLKiziUbGU2MJQR54HBojh0B8X59BCYx+GsgyCBvV9rLj91dmzQSbVEAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798708740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711262;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=MKdJpEKwX5dxrt3CNwY5Dse1xtXLkziZXUzBsJ+IdSw=;
-	b=LKH2Sw4X8v7dv5wNLmjcaTTCJca8LcTSAqVzrI7TVHp9l2nYXcN2u3iERMmK1GZuqOsd
-	 oycjzrbmc232PtI9/MPKTwTBzjQa0Ds41s2/MfKhoPJm8lgtOejp3MeE9XIsf0hUCyrqo
-	 BfhTh9hmqqBVey9DIWmNwEtwl0Dufd5lMDIx8/YuUjdl91OdWHZDhYfsB1bDmd27Okew3
-	 8NVQI2mbBRXeF78t219gbWdxlkYY/CCZWnelSXa9lowv2drkDopOwEDKFiIRnrkMIgs+r
-	 NBhnPPhpSdmTMV57uFPtWSwJ73A7PwN+JzSXm2wcdMI0jfS0O1l53Rl2FzLddK0V7Zg==
+	bh=OWNGHqJqGlkf4ghYErdJd+HbwkoOTKRw1+msRcbStoY=;
+	b=0bdgxKaiWMzTt5aahoQEfQ9Vs6r9w6CsZn0eaNVIRTWFYI4EB6poNfrSUSWEbZrb/chx
+	 7mS0r7DpOkd5MaSAFqL1+8qJ6NAif96QEYLWVztJqe15FTXRcOqh+Gl7/jV+tT9dhbBU0
+	 wq6+bVLlQab017fCwv97f/DSwQeCHby4cY32Isg7Rg2hyCzpJarrv1WLCU3fOwfE85//7
+	 fyVX4MTrpyKNjZYhmWI77GVC2EJLtsJCsvXNOWjIBK3vSmVXeSWO71S9a37tzbvVPWQtj
+	 Au9ppSQfn4P/5f4MKdHPUvAWnzDccK9hEWDUbyzyb3JE5ETTpP+mbEz4zo1Mhp5ZPXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="BBnW6/me";
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RFsexgpL;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A6ED606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 09:19:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A6ED606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 713FB606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 10:01:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 713FB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBnW6/me
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RFsexgpL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798708741; x=1830244741;
+  t=1798711262; x=1830247262;
   h=date:from:to:cc:subject:message-id;
-  bh=MKdJpEKwX5dxrt3CNwY5Dse1xtXLkziZXUzBsJ+IdSw=;
-  b=BBnW6/me6XfTeo2psgvcRvy/hvwwpbq6jFAMZpsypeHw6IgLfKDo5GAl
-   qmXYqmQNVtIT5raKQJi93SfCmh9Cz/iPAef57+gVtww5A1vm8//3PkRaL
-   RpilVAMu9P5vLlZkGbQ1s7rYdQ4QQ+sSe9Ytjsj+iOYXECsSCs8CKiZ3Y
-   N4xQf+nHe8XUaFIXfEtln5RkqRYNNOFyk3KgZOpkg2DcKfMW8BusHG0nf
-   Z+QaI/60+zlwDVV9mZCDMQuHGDKID4H1lStcbXe83hC0kpFvbv0bWmKId
-   nlbQ4Iu24/oOBYDp7i6FcnSFfXH/UZpWKDXTlhM5IlHPZt6rA+2PW4UmS
-   Q==;
-X-CSE-ConnectionGUID: hEhkgaFaS+WtRQFbrPFeMQ==
-X-CSE-MsgGUID: PqwZF4DISlOlm64Ih6fT8Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7642262"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7642262"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 01:19:00 -0800
-X-CSE-ConnectionGUID: hkaUZtbIQXyQAfFX/Q0esA==
-X-CSE-MsgGUID: bkUO2aA/R4WmIgO7MPvKww==
+  bh=oM9MTPZ5SvQq1yu7JK0+eWV2ekWEHxvG6KiculKJ8pY=;
+  b=RFsexgpLgKBqFha9o2M6iK4QCleLoZTYHC+eNF7W3DRZW60Os8M2p6Fy
+   iANKQNEKvQVKOI5UXTKXW2oHpPRTOulu3l2vjoLZ5oinZhshNgaL2oexc
+   s9CbteHQW3FOvvLi/8qYQz30PsGHzmWEI0u4yLcbZAaFyz1iZrE1dpTNx
+   rPo3XDD6zz4JUvPhuOQemGBMYAGTZchtLJqmonaQUFARfqGImAZbjVoBh
+   ef71YPL7iDw1DLxwvI0WwT+IRJ9X0cXp1V4o8z5dkevogDLKigbgmiZuI
+   Emmz0rZa3UdZfPWEL7GBcryCuouP0g5c67DB0lbMHOs136VzH3IraSTmz
+   w==;
+X-CSE-ConnectionGUID: Zsaj9wqiTXiLxyK/tpX8fA==
+X-CSE-MsgGUID: uFMRboJWTXObyT60kH1U9A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="414708"
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="414708"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 02:01:01 -0800
+X-CSE-ConnectionGUID: 3Kb4KwWsTz2IUIZJJbx71g==
+X-CSE-MsgGUID: NxRJe6hxQ9GdffMHa0gIgQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="21040302"
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="22514437"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 31 Dec 2026 01:18:59 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 31 Dec 2026 02:01:00 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjCJE-000000000N5-1rYf;
-	Thu, 31 Dec 2026 09:18:56 +0000
-Date: Thu, 31 Dec 2026 10:18:44 +0100
+	id 1xjCxt-000000000OF-2RgG;
+	Thu, 31 Dec 2026 10:00:57 +0000
+Date: Thu, 31 Dec 2026 11:00:38 +0100
 From: kernel test robot <lkp@intel.com>
 To: cros-kernel-buildreports@googlegroups.com
 Cc: oe-kbuild-all@lists.linux.dev
 Subject: [android-common:android16-6.12-p3s]
- drivers/vfio/vfio_main.c:437:14: warning: variable 'ret' set but not used
-Message-ID: <20261231101707.aXetFSSm-lkp@intel.com>
+ arch/arm64/kvm/hyp/nvhe/trace.c:336:30: sparse: sparse: Using plain integer
+ as NULL pointer
+Message-ID: <20261231105346.L0xRkJqV-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -80,84 +81,52 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-Hi Mostafa,
-
-FYI, the error/warning still remains.
-
 tree:   https://android.googlesource.com/kernel/common android16-6.12-p3s
 head:   3eabdc1ede08313687006ee04e29aa043b1c4bfa
-commit: e43f03eb172d7e8ecac55bc3f9547c18f436ea82 ANDROID: drivers/vfio: Call KVM directly
-date:   11 months ago
-config: arm64-randconfig-2000-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231101707.aXetFSSm-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 15.3.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231101707.aXetFSSm-lkp@intel.com/reproduce)
+commit: 1e1a0f8ef58c0f6c4b6a091a786db123cf5c4610 FROMLIST: KVM: arm64: Add tracing support for the pKVM hyp
+date:   2 years, 2 months ago
+config: arm64-randconfig-r2305-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231105346.L0xRkJqV-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 11.5.0
+sparse: v0.6.5-rc1-508-g28d5bf99
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231105346.L0xRkJqV-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231101707.aXetFSSm-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231105346.L0xRkJqV-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+sparse warnings: (new ones prefixed by >>)
+   arch/arm64/kvm/hyp/nvhe/trace.c:38:1: sparse: sparse: symbol 'trace_rb_lock' was not declared. Should it be static?
+>> arch/arm64/kvm/hyp/nvhe/trace.c:336:30: sparse: sparse: Using plain integer as NULL pointer
 
-   drivers/vfio/vfio_main.c: In function 'vfio_device_get_kvm_safe':
->> drivers/vfio/vfio_main.c:437:14: warning: variable 'ret' set but not used [-Wunused-but-set-variable]
-     437 |         bool ret;
-         |              ^~~
->> drivers/vfio/vfio_main.c:436:16: warning: variable 'fn' set but not used [-Wunused-but-set-variable]
-     436 |         bool (*fn)(struct kvm *kvm);
-         |                ^~
+vim +336 arch/arm64/kvm/hyp/nvhe/trace.c
 
-
-vim +/ret +437 drivers/vfio/vfio_main.c
-
-0bfc6a4ea63c2ad drivers/vfio/vfio.c      Jason Gunthorpe 2021-03-30  431  
-09e33b045526085 drivers/vfio/vfio_main.c Paolo Bonzini   2024-01-04  432  #if IS_ENABLED(CONFIG_KVM)
-5c6de3ea73768d1 drivers/vfio/vfio_main.c Yi Liu          2023-07-18  433  void vfio_device_get_kvm_safe(struct vfio_device *device, struct kvm *kvm)
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  434  {
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  435  	void (*pfn)(struct kvm *kvm);
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03 @436  	bool (*fn)(struct kvm *kvm);
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03 @437  	bool ret;
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  438  
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  439  	lockdep_assert_held(&device->dev_set->lock);
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  440  
-5c6de3ea73768d1 drivers/vfio/vfio_main.c Yi Liu          2023-07-18  441  	if (!kvm)
-5c6de3ea73768d1 drivers/vfio/vfio_main.c Yi Liu          2023-07-18  442  		return;
-5c6de3ea73768d1 drivers/vfio/vfio_main.c Yi Liu          2023-07-18  443  
-e43f03eb172d7e8 drivers/vfio/vfio_main.c Mostafa Saleh   2026-02-03  444  	/* See kvm_vfio_file_set_kvm() */
-e43f03eb172d7e8 drivers/vfio/vfio_main.c Mostafa Saleh   2026-02-03  445  #if IS_BUILTIN(CONFIG_KVM)
-e43f03eb172d7e8 drivers/vfio/vfio_main.c Mostafa Saleh   2026-02-03  446  	ret = kvm_get_kvm_safe(kvm);
-e43f03eb172d7e8 drivers/vfio/vfio_main.c Mostafa Saleh   2026-02-03  447  	pfn = kvm_put_kvm;
-e43f03eb172d7e8 drivers/vfio/vfio_main.c Mostafa Saleh   2026-02-03  448  	/* silence compiler warning */
-e43f03eb172d7e8 drivers/vfio/vfio_main.c Mostafa Saleh   2026-02-03  449  	fn = NULL;
-e43f03eb172d7e8 drivers/vfio/vfio_main.c Mostafa Saleh   2026-02-03  450  #else
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  451  	pfn = symbol_get(kvm_put_kvm);
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  452  	if (WARN_ON(!pfn))
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  453  		return;
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  454  
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  455  	fn = symbol_get(kvm_get_kvm_safe);
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  456  	if (WARN_ON(!fn)) {
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  457  		symbol_put(kvm_put_kvm);
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  458  		return;
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  459  	}
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  460  
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  461  	ret = fn(kvm);
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  462  	symbol_put(kvm_get_kvm_safe);
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  463  	if (!ret) {
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  464  		symbol_put(kvm_put_kvm);
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  465  		return;
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  466  	}
-e43f03eb172d7e8 drivers/vfio/vfio_main.c Mostafa Saleh   2026-02-03  467  #endif
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  468  
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  469  	device->put_kvm = pfn;
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  470  	device->kvm = kvm;
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  471  }
-2b48f52f2bff8e8 drivers/vfio/vfio_main.c Matthew Rosato  2023-02-03  472  
-
-:::::: The code at line 437 was first introduced by commit
-:::::: 2b48f52f2bff8e8926165983f3a3d7b89b33de08 vfio: fix deadlock between group lock and kvm lock
-
-:::::: TO: Matthew Rosato <mjrosato@linux.ibm.com>
-:::::: CC: Alex Williamson <alex.williamson@redhat.com>
+   313	
+   314	static void rb_cpu_teardown(struct hyp_rb_per_cpu *cpu_buffer)
+   315	{
+   316		int i;
+   317	
+   318		if (!rb_cpu_loaded(cpu_buffer))
+   319			return;
+   320	
+   321		rb_cpu_disable_writing(cpu_buffer);
+   322	
+   323		hyp_unpin_shared_mem((void *)cpu_buffer->meta,
+   324				     (void *)(cpu_buffer->meta) + PAGE_SIZE);
+   325	
+   326		for (i = 0; i < cpu_buffer->nr_pages; i++) {
+   327			struct hyp_buffer_page *bpage = &cpu_buffer->bpages[i];
+   328	
+   329			if (!bpage->page)
+   330				continue;
+   331	
+   332			hyp_unpin_shared_mem((void *)bpage->page,
+   333					     (void *)bpage->page + PAGE_SIZE);
+   334		}
+   335	
+ > 336		cpu_buffer->bpages = 0;
+   337	}
+   338	
 
 -- 
 0-DAY CI Kernel Test Service
