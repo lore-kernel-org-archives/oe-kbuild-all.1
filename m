@@ -1,104 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798744106;
-	b=finzChPuyzrKY3g0WcQKdDcUcmsZBnUM7dikZE7YvXq3z3GpfnzuWAAzGVris2hoiCoP
-	 FRidOxVX3G6K/XO8Ab2JbaZoTkwEGI78RHfhHMcRlUujcINCRXHhg9EXiPYO6eBxUlYmu
-	 5h6MIpUCLtRBwFhgVNIFQVCJ1gn7HgfmXYeagFChfOgYJy9X1cs4P62jxdkiXNOygrejW
-	 BECP9/ke6qsG5uxYjJnpK6GpFR/F/EEwLHDxJJWoOcpAjo19kk0sQo0HqvWfPoIue8sUD
-	 0TteBuh4akPDp7eoyWlh352XbXxhkFAy1/2H9pq7OvzDFnfQbKqsf/a8VoxRZ2WZW0g==
+	t=1798744765;
+	b=mH6ozRn4r6IP4QCLJpOZF0L+0E6sP23vCJmd/erTRVBecFxCx86SuQEmZv4kN7zgYKRd
+	 bmR4FkVZSHdts0DqDE8P12Gte/8QkEuVE/ybp2rJ3hJS8glToqj2yJFhEPjEZbf/Cs9kW
+	 uX9ChsNPoK0oxoi4v4oFUAZEWqG+N5ng8QX3U/eRhMbdmzID1z5uQXSg0zyeOaFSoltuj
+	 OuRoxA18MkQBHtEMBITy6i9jm+lWbYgFkYE+g6H64k7bw/HAn8JzsMf6ehpm+VsmCbZdI
+	 cFDNtRMndDY+JFeTdJXWkiQzymAPheGp0oBcAqzKNTdcdHQzc3woYMXrCSbXLmJZqQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798744106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798744765;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=k+USJlmLKjEdf40t2s4CibF8UUDIM6Gttd5hT5vtinM=;
-	b=fJjemmTFuxzu3xtnHsqwSfeP0c5nEzeFEq1oNCsgzqy+a5ksdu5LmELQy0T49Po9iV2K
-	 HkSAUeOp3NzM7liiFpLIYtf3niiGxrRsm/LSk6ZA8S/16Y4et7EKVf9sfT1kxcmON515Q
-	 /j7iy5l+z/TBXz/fwyxHQWnxJrBshc/yl4sKQflefPqvtW3C06QUzitWcESQrwY/ZAMUx
-	 4fq2wsPZCW01TXarL8DwRIBbxdaim0N9UW0M9ZGgNYa9zkD+6lDzMCWyDAortz/Pdezjr
-	 S811Po1VGvAcpnVuWwfMtE4Ax7pfjZoXnCDSdY7obqipgR9f2vkkZIOnANutu6zrHWg==
+	bh=ed+57N6L3XntjkGN+a7pGANSIHAch+anD5rSCBgWJPk=;
+	b=4yjz/uNlCtYFsXLtFCEg4FjRFNn2TALShI/CgoHccnWXkRajw5oOfR3tY0BvD56gVyVL
+	 Cn4eOzf/0JLRn1vOhZbH5KNcVjpXjUC80YqOo/oa68ooiTnUzE7BViPkwjMAJrN9+XlQf
+	 BXjdBhaT2ieb02tJ1QrwCJL7ICLKU8SchRORUmGGfsy/+4kXJPvyjaiDNbbv2DzbkfpIj
+	 T7FMxRrGQoQX/kgULdWrNRRnyHUrmX9D4M63t4MSWwPnAOaCA5BWbigDfTffdxkGTBvpy
+	 JEn796hgvrONUJ5vtNwpk0Jr1JO/JRgjajipvJuIzZMy/36SUA7QRqqCLLtfjnodiCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L44h8Wg+;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iBwxborH;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1CB606A683
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 19:08:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B1CB606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0501606A684
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 19:19:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0501606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L44h8Wg+
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iBwxborH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798744105; x=1830280105;
+  t=1798744765; x=1830280765;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=k+USJlmLKjEdf40t2s4CibF8UUDIM6Gttd5hT5vtinM=;
-  b=L44h8Wg+kOA2WxWXH3Z2ogQF8mmbElvwIzdbhlJsARHyYuiCWa+rGn1y
-   AKv6Ti8fwqiiQ+uPWcdcgnao9EWRDnI/hx2dCuj35PeoPR1ya+2hjTa2c
-   pXQ8oRb9Ndn9WvVGJbKdAV93SrLF/TjiE4wMnBRUNVvWrvXZ5BL2aBMYS
-   ODHaO8JqCFWXzhhi2tfGroQzvgPzSVd4+Np1Io6EfcWjtMGBDolJCwkth
-   TXwGYWcix1rne7+e0BKN5c2tucKseAW+igTFzI6heQgYLNGmMKlndJ9pn
-   mj7XmM4zWKxWVxxI5QYzYHygjj+2qr+1piQgJAX9ydKjCj1LDDbAv2RLX
-   A==;
-X-CSE-ConnectionGUID: hOzqMxixQOGcATUDN1qMsg==
-X-CSE-MsgGUID: oeGp0xL5TVmB/T3i21mMcQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7580718"
+  bh=ed+57N6L3XntjkGN+a7pGANSIHAch+anD5rSCBgWJPk=;
+  b=iBwxborH21hRVqGWMHX8bFqrC0Xof1Hw8IKbJdNYG+gk6KoPudMavJ/L
+   hbSj+d/HkB7gRcXSRVgjbAOSylBBoWhS4SK5E/DxcxkaD0a3BFGQ6R+TM
+   6bZonhzRHMobHg/n78D7wgB2ny06orX52eFW1LZ4bn2InLbOC0OoqGCrW
+   7IlxELFVpWqemFfA3vNf65IGfXTK/v1dLX5iHGC+B7Y5xFn9DV/NS2Cal
+   +U0i1X9zztydNGdHPj5CUnNGJCBXUfbNrwruK6mCD1LO09tQFrChu3EIZ
+   xnlhSzpgYgOcrewBr56kdOmLVh96lt8XA+ZQZ0+YppnZiyDTBb2quSTtL
+   Q==;
+X-CSE-ConnectionGUID: 5zrT/3OjQDykJsu4ASN/6A==
+X-CSE-MsgGUID: ukG+ij4hShSR4IGGpBcERw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7671389"
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7580718"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 11:08:24 -0800
-X-CSE-ConnectionGUID: hRgDJsTkQKeTrMhzldHyXA==
-X-CSE-MsgGUID: EcCQXiPuRSWxgxFAMCEGBA==
+   d="scan'208";a="7671389"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 11:19:23 -0800
+X-CSE-ConnectionGUID: a3bqaYowT/C8AC8aPw4G+w==
+X-CSE-MsgGUID: +gbbyrTrRSC3zdM+mrpdVQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="12506370"
+   d="scan'208";a="21644191"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 31 Dec 2026 11:08:18 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 31 Dec 2026 11:19:19 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjLVY-000000000Z1-09QH;
-	Thu, 31 Dec 2026 19:08:16 +0000
-Date: Thu, 31 Dec 2026 20:08:05 +0100
+	id 1xjLgC-000000000ZT-20II;
+	Thu, 31 Dec 2026 19:19:16 +0000
+Date: Thu, 31 Dec 2026 20:18:37 +0100
 From: kernel test robot <lkp@intel.com>
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
-	linux-pci@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Sourabh Jain <sourabhjain@linux.ibm.com>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Bjorn Helgaas <helgaas@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Niklas Schnelle <schnelle@linux.ibm.com>,
-	Gerd Bayer <gbayer@linux.ibm.com>,
-	Alex Williamson <alex@shazbot.org>,
+To: David Laight <david.laight.linux@gmail.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Suraj Kandpal <suraj.kandpal@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Chuck Lever <chuck.lever@oracle.com>,
+	Daniel Thompson <danielt@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Kevin Tian <kevin.tian@intel.com>, Simon Song <xinmengs@nvidia.com>,
-	Manish Honap <mhonap@nvidia.com>
-Subject: Re: [PATCH v4 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
-Message-ID: <20261231195745.GxVF4g5W-lkp@intel.com>
-References: <06ba2e16cedab3e191b757c8e8eb5d04ce80f591.1798619407.git.jiangtianfeng@linux.alibaba.com>
+	Jason Wessel <jason.wessel@windriver.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Slaby <jirislaby@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	linux-kernel@vger.kernel.org, Mark Rutland <mark.rutland@arm.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	"Paul E . McKenney" <paulmck@kernel.org>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Yury Norov <ynorov@nvidia.com>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	David Laight <david.laight.linux@gmail.com>
+Subject: Re: [PATCH next 01/11] tracing: Fix nested includes in trace_printk.h
+Message-ID: <20261231201156.9rR01cTl-lkp@intel.com>
+References: <20261231105725.293069-2-david.laight.linux@gmail.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -110,78 +100,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <06ba2e16cedab3e191b757c8e8eb5d04ce80f591.1798619407.git.jiangtianfeng@linux.alibaba.com>
+In-Reply-To: <20261231105725.293069-2-david.laight.linux@gmail.com>
 
-Hi Jiangtian,
+Hi David,
 
 kernel test robot noticed the following build errors:
 
-[auto build test ERROR on c912c0c963de8cfd561de2f7711a06eb3a623f6c]
+[auto build test ERROR on cel/nfsd-next]
+[also build test ERROR on cel/nfsd-testing trondmy-nfs/linux-next rcu/rcu/dev v7.4]
+[cannot apply to next-20261229 trace/for-next akpm-mm/mm-everything tty/tty-testing tty/tty-next tty/tty-linus akpm-mm/mm-nonmm-unstable linus/master next-20261229]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jiangtian-Feng/IOMMU-Add-safe-group-handling-for-PCI-resets/20261230-170226
-base:   c912c0c963de8cfd561de2f7711a06eb3a623f6c
-patch link:    https://lore.kernel.org/r/06ba2e16cedab3e191b757c8e8eb5d04ce80f591.1798619407.git.jiangtianfeng%40linux.alibaba.com
-patch subject: [PATCH v4 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
-config: arc-randconfig-2200-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231195745.GxVF4g5W-lkp@intel.com/config)
-compiler: arc-linux-gcc (GCC) 10.5.0
+url:    https://github.com/intel-lab-lkp/linux/commits/David-Laight/tracing-Fix-nested-includes-in-trace_printk-h/20261231-105715
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/cel/linux nfsd-next
+patch link:    https://lore.kernel.org/r/20261231105725.293069-2-david.laight.linux%40gmail.com
+patch subject: [PATCH next 01/11] tracing: Fix nested includes in trace_printk.h
+config: i386-randconfig-2200-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231201156.9rR01cTl-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
 smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231195745.GxVF4g5W-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231201156.9rR01cTl-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231195745.GxVF4g5W-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231201156.9rR01cTl-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   In file included from drivers/pci/pci.c:7707:
-   drivers/pci/pci_kunit_test.c: In function 'reset_test_restore_pasid_stage':
->> drivers/pci/pci_kunit_test.c:931:8: error: 'struct pci_dev' has no member named 'pasid_cap'; did you mean 'pcie_cap'?
-     931 |  pdev->pasid_cap = 0x100;
-         |        ^~~~~~~~~
-         |        pcie_cap
->> drivers/pci/pci_kunit_test.c:950:8: error: 'struct pci_dev' has no member named 'pasid_cap'; did you mean 'pcie_cap'?
-     950 |  pdev->pasid_cap = 0;
-         |        ^~~~~~~~~
-         |        pcie_cap
+   In file included from lib/test_context-analysis.c:9:
+   In file included from include/linux/local_lock.h:5:
+>> include/linux/local_lock_internal.h:46:2: error: use of undeclared identifier '_THIS_IP_'
+      46 |         lock_map_acquire(&l->dep_map);
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/lockdep.h:544:69: note: expanded from macro 'lock_map_acquire'
+     544 | #define lock_map_acquire(l)                     lock_acquire_exclusive(l, 0, 0, NULL, _THIS_IP_)
+         |                                                                                       ^~~~~~~~~
+   In file included from lib/test_context-analysis.c:9:
+   In file included from include/linux/local_lock.h:5:
+>> include/linux/local_lock_internal.h:53:2: error: use of undeclared identifier '_THIS_IP_'
+      53 |         lock_map_acquire_try(&l->dep_map);
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/lockdep.h:545:73: note: expanded from macro 'lock_map_acquire_try'
+     545 | #define lock_map_acquire_try(l)                 lock_acquire_exclusive(l, 0, 1, NULL, _THIS_IP_)
+         |                                                                                       ^~~~~~~~~
+   In file included from lib/test_context-analysis.c:9:
+   In file included from include/linux/local_lock.h:5:
+>> include/linux/local_lock_internal.h:62:2: error: use of undeclared identifier '_THIS_IP_'
+      62 |         lock_map_release(&l->dep_map);
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/lockdep.h:548:47: note: expanded from macro 'lock_map_release'
+     548 | #define lock_map_release(l)                     lock_release(l, _THIS_IP_)
+         |                                                                 ^~~~~~~~~
+   3 errors generated.
 
 
-vim +931 drivers/pci/pci_kunit_test.c
+vim +/_THIS_IP_ +46 include/linux/local_lock_internal.h
 
-   919	
-   920	static void reset_test_restore_pasid_stage(struct kunit *test)
-   921	{
-   922		struct reset_test_fixture *fx = test->priv;
-   923		struct pci_dev *pdev = &fx->dev[0];
-   924		struct pci_ops ops = {
-   925			.read = reset_test_config_read,
-   926			.write = reset_test_config_write,
-   927		};
-   928		struct pci_ops *saved_ops = fx->bus[0].ops;
-   929	
-   930		pdev->pasid_enabled = 1;
- > 931		pdev->pasid_cap = 0x100;
-   932		fx->bus[0].ops = &ops;
-   933		pci_restore_state_early(pdev, true);
-   934		KUNIT_EXPECT_EQ(test, fx->config_writes, 1);
-   935		KUNIT_EXPECT_EQ(test, fx->last_config_where,
-   936				0x100 + PCI_PASID_CTRL);
-   937		KUNIT_EXPECT_EQ(test, fx->last_config_value, PCI_PASID_CTRL_ENABLE);
-   938	
-   939		fx->config_writes = 0;
-   940		pci_restore_state_late(pdev, true);
-   941		KUNIT_EXPECT_EQ(test, fx->config_writes, 0);
-   942		pci_restore_state_early(pdev, false);
-   943		KUNIT_EXPECT_EQ(test, fx->config_writes, 0);
-   944		pci_restore_state_late(pdev, false);
-   945		KUNIT_EXPECT_EQ(test, fx->config_writes, 1);
-   946		KUNIT_EXPECT_EQ(test, fx->last_config_where,
-   947				0x100 + PCI_PASID_CTRL);
-   948		fx->bus[0].ops = saved_ops;
-   949		pdev->pasid_enabled = 0;
-   950		pdev->pasid_cap = 0;
-   951	}
-   952	
+0aaddfb06882504 Sebastian Andrzej Siewior 2025-02-21  31  
+91710728d1725de Thomas Gleixner           2020-05-27  32  #ifdef CONFIG_DEBUG_LOCK_ALLOC
+d8bbd97ad0b99a9 Thomas Gleixner           2021-08-15  33  # define LOCAL_LOCK_DEBUG_INIT(lockname)		\
+91710728d1725de Thomas Gleixner           2020-05-27  34  	.dep_map = {					\
+91710728d1725de Thomas Gleixner           2020-05-27  35  		.name = #lockname,			\
+91710728d1725de Thomas Gleixner           2020-05-27  36  		.wait_type_inner = LD_WAIT_CONFIG,	\
+dfd5e3f5fe27bda Peter Zijlstra            2020-12-09  37  		.lock_type = LD_LOCK_PERCPU,		\
+d8bbd97ad0b99a9 Thomas Gleixner           2021-08-15  38  	},						\
+d8bbd97ad0b99a9 Thomas Gleixner           2021-08-15  39  	.owner = NULL,
+91710728d1725de Thomas Gleixner           2020-05-27  40  
+51339d99c0131bc Alexei Starovoitov        2025-04-02  41  # define LOCAL_TRYLOCK_DEBUG_INIT(lockname)		\
+212b0f07cf02157 Alexei Starovoitov        2025-09-03  42  	LOCAL_LOCK_DEBUG_INIT(lockname)
+51339d99c0131bc Alexei Starovoitov        2025-04-02  43  
+91710728d1725de Thomas Gleixner           2020-05-27  44  static inline void local_lock_acquire(local_lock_t *l)
+91710728d1725de Thomas Gleixner           2020-05-27  45  {
+91710728d1725de Thomas Gleixner           2020-05-27 @46  	lock_map_acquire(&l->dep_map);
+91710728d1725de Thomas Gleixner           2020-05-27  47  	DEBUG_LOCKS_WARN_ON(l->owner);
+91710728d1725de Thomas Gleixner           2020-05-27  48  	l->owner = current;
+91710728d1725de Thomas Gleixner           2020-05-27  49  }
+91710728d1725de Thomas Gleixner           2020-05-27  50  
 
 -- 
 0-DAY CI Kernel Test Service
