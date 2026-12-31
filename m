@@ -1,94 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798741581;
-	b=KIvdyGsgi99PUai3yPOG3XGMlB9dvw/HwbR1SnhvOKZMg0pnE95T9uugEfDF3315Pxwu
-	 DP7Wvtv0/T2yV083Aog9zZi8FP0I5aUcTrd+K0/Lc6BPALFe4VjzNnAegY676wMerHsnb
-	 iRS+Cg6l2k+D+vjbMM4N+cDXs/9p9sjNTXcoLNKLbhc9hAEi7QcoRR/Ck64dgBFjIalXm
-	 98h4UT3pKJH7ThJsMroBLO1gdCT564vOBvN7dxhLqItpmGqWWyqUbfDWIZy+HRljfiP08
-	 h9iIhP87OB65lLV6rJzYjqRzignW62I+fzMWTW67Kys50JwYZdKLmtFx8eT5lbriCpw==
+	t=1798742181;
+	b=LBDaTNKNNTXHGdVXuPqEEbn28XFm5hdu00I1fg0u96rXkvgm1v75yYB4iliVOVMVuBMs
+	 5QFDP8OWl5lqpjs7O4eBoo2f2KyzDZ8MmrDEQKkuelUkfQXn5EvJ9w97tqsX2QO2BpiqO
+	 sSHMvzkcWeyj8qkk8fJ1/yGQjNQGy2y4gPNaa8NWcFMSgotkFqZOvfVDyLgsHKrDayaif
+	 gZY1kTxhv6IcU3GlZ3z9qZ0NPXzK1CI4LgvM5Bc6QpHCKyPRs24DRCOWINAnBfz/XwzO3
+	 bcAfsIo0CM52k76fO9/Y+/e4Ua2w42UBggt/II9NmO3UPsL/A74iRUpwQr3J0Kw3Fvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798741581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798742181;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=mUmPv9RpgquSRfcegwElo9eu4r9i0W9dq67XOL73J+o=;
-	b=NSPcFeT25ftD2KrXYdQLB6ato0Bz9WwNSa7qicVBuLvZjml8XwDuE9OheKXm1AvCmJOp
-	 F+zoaCZ0RGae6dk/PAu8bTsNxaf1pHcCVkmI0/oi2KZ4+L5AZG/dCcR9GPHx78befP/b8
-	 iXO+cQQdoGL1PW8uJ6JzeTnWSl10MqYJEzZtKqCRYDAqnyQXikrxVEbiCTFs+5LIEVhzz
-	 PS3YDK563syW/y50FqN7wHMQcQvrg3mIUmxiOp1l32BihPqcKlOIsBJkmeMzqsBRMbiNg
-	 x6wr8+cTfWPtLtZKCVsO4GgVcmux0iNtBOYoyygB9cIBAbdMGwEXpxbntb/P2VQoz2A==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=JAvHnmhY7NaxyITpv8dZuACeRtMTrOPh3x3pZJR2b6I=;
+	b=vMOMvAFHyf0CCfO0UwCmGMDhn3laXUyG+FLkUC9u+nIU76Z4hwUjdvzBMjsVZ46dtwzg
+	 eR86p7D6ult/0chowxnh89bghcFBY54TMRwvxZTol69uDGYY/oExQFJVCdl8UCazHQZIv
+	 M7ygB4j75B3PDtlosSzXe5avZWoxkBevbv1jvIgflZfRgFKhSKMkaAruu+YFtLPPgNoHI
+	 sGXuz05RFoeB1gEQxy42SgoqKly6zXHPJISkJB5Sbh7PNMzOnqntZiRc2rJHME4zUmAJ6
+	 JYhAWLY3ErlbadqfwolEiYQiiT0ZnEnR2iMs4SChJ0NY97zm0rNOnQRFV8GtnU6x4Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lteKrsjv;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LEyMYvfs;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC01606A68D
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 18:26:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EC01606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14C5606A683
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 18:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E14C5606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lteKrsjv
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LEyMYvfs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798741581; x=1830277581;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mUmPv9RpgquSRfcegwElo9eu4r9i0W9dq67XOL73J+o=;
-  b=lteKrsjvD2rp/GcurIF2JNPpQnGstXRhScW4SLaW/8cXmbpz+LT6TKhi
-   RSOgVphLFTR3Hw9WYAIBHdrwemdxuvDCY9Ta39qMD3VvHyCGAXP8iQzvO
-   H7mErN0GDl94Tg3xF7U6WYwd8nMZrSng1rpPn5PbvoOU6xWjZmOFDo4FS
-   xS7e1XgPstcN5SFG9euF/PTBxECvl3gZz+jl8msdBigk2uPux0LxAFKt6
-   0KqcEjw20ZctW/DXnJwsHARFaZWEVh4T07N7inoLm9xlW+NzICYEEbEY7
-   6dqdoqJ9upBdV1QjA+/8dHFgJeMUsVc9nJJf9PU+TuFO2VweK8LwUB6sR
-   g==;
-X-CSE-ConnectionGUID: so59q/ScR5eiL1LBEfrvIw==
-X-CSE-MsgGUID: a7beJo4QQLuBv40lCQ6xVg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7560560"
+  t=1798742182; x=1830278182;
+  h=date:from:to:cc:subject:message-id;
+  bh=JAvHnmhY7NaxyITpv8dZuACeRtMTrOPh3x3pZJR2b6I=;
+  b=LEyMYvfs1/HoUGOmshWUbfqOiiHXDv37ptvkR653vYCHZVKHC9qMgCZI
+   Wdhx24kSqAlA15csCzX4PJisXa0r9plM9y7a1jLdYnE/D1Xu7Nszyl7Qh
+   rYgSDB91qrxJc7RAn3s5xJ3AXm2L/GQAk9CEFhpXOK1XYLhqeqE5qHowt
+   Q/tm4mH4Fh6P1y1j0Wo5LlqwF6AjAvSzusGUVzFrwj05AlqffERMs8biK
+   aBA+SLLkNzWm7Z3SGh1jepcOKKVVT2ukoPffCHrMaN3oXNPkHPVso5f6a
+   +lBEnEqDw+WdT2UsYeVzXnOn7qMLlW1WNAIK6iTOxxOBhcIbjgakASdS0
+   A==;
+X-CSE-ConnectionGUID: 1trqdKTpSzOAeEMxOvV9+Q==
+X-CSE-MsgGUID: 8wIDhiPqQRSdCoR4+g2fmA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7581448"
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7560560"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:26:21 -0800
-X-CSE-ConnectionGUID: oKCDvFPNT6udSVRCyzR1KQ==
-X-CSE-MsgGUID: g+h8q1aPTbSRv9c4bhG5Ng==
+   d="scan'208";a="7581448"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:36:20 -0800
+X-CSE-ConnectionGUID: XG3W0IiTTGq+ZBaKxr4+Zg==
+X-CSE-MsgGUID: DKLJjc9lRdaAik6hkthKxw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="20863612"
+   d="scan'208";a="20989939"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 31 Dec 2026 10:26:16 -0800
+  by fmviesa005.fm.intel.com with ESMTP; 31 Dec 2026 10:36:17 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjKqs-000000000Xb-3FQj;
-	Thu, 31 Dec 2026 18:26:14 +0000
-Date: Thu, 31 Dec 2026 19:25:22 +0100
+	id 1xjL0Z-000000000Xz-0Muu;
+	Thu, 31 Dec 2026 18:36:15 +0000
+Date: Thu, 31 Dec 2026 19:35:57 +0100
 From: kernel test robot <lkp@intel.com>
-To: David Laight <david.laight.linux@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Chuck Lever <chuck.lever@oracle.com>,
-	Daniel Thompson <danielt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jason Wessel <jason.wessel@windriver.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Slaby <jirislaby@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	linux-kernel@vger.kernel.org, Mark Rutland <mark.rutland@arm.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	"Paul E . McKenney" <paulmck@kernel.org>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Yury Norov <ynorov@nvidia.com>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	David Laight <david.laight.linux@gmail.com>
-Subject: Re: [PATCH next 11/11] tracing: Remove trace_printk.h from kernel.h
-Message-ID: <20261231191509.fIqhlpxI-lkp@intel.com>
-References: <20261231105725.293069-12-david.laight.linux@gmail.com>
+To: David Jander <david@protonic.nl>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Jonathan Cameron <Jonathan.Cameron@huawei.com>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ David Lechner <dlechner@baylibre.com>
+Subject: drivers/iio/adc/ti-ads131m02.c:163:1-20:
+ ads131m_tx_frame_unlocked() asserts &priv->lock is held but lacks
+ __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+Message-ID: <20261231193501.ONU5Fsrt-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -97,84 +83,248 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231105725.293069-12-david.laight.linux@gmail.com>
 
-Hi David,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on cel/nfsd-next]
-[also build test ERROR on cel/nfsd-testing trondmy-nfs/linux-next rcu/rcu/dev v7.4]
-[cannot apply to next-20261229 trace/for-next akpm-mm/mm-everything tty/tty-testing tty/tty-next tty/tty-linus akpm-mm/mm-nonmm-unstable linus/master next-20261229]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/David-Laight/tracing-Fix-nested-includes-in-trace_printk-h/20261231-105715
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/cel/linux nfsd-next
-patch link:    https://lore.kernel.org/r/20261231105725.293069-12-david.laight.linux%40gmail.com
-patch subject: [PATCH next 11/11] tracing: Remove trace_printk.h from kernel.h
-config: powerpc64-randconfig-2200-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231191509.fIqhlpxI-lkp@intel.com/config)
-compiler: powerpc64-linux-gcc (GCC) 10.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231191509.fIqhlpxI-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: 4aa91223fd6c9b9e6c73f9dc6ffb55cbf04df4ac iio: adc: Add TI ADS131M0x ADC driver
+date:   1 year ago
+config: arm64-randconfig-r2105-20261230 (https://download.01.org/0day-ci/archive/20261231/20261231193501.ONU5Fsrt-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 4aa91223fd6c ("iio: adc: Add TI ADS131M0x ADC driver")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231191509.fIqhlpxI-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231193501.ONU5Fsrt-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+>> drivers/iio/adc/ti-ads131m02.c:163:1-20: ads131m_tx_frame_unlocked() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+>> drivers/iio/adc/ti-ads131m02.c:207:1-20: ads131m_check_status_crc_err() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+>> drivers/iio/adc/ti-ads131m02.c:249:1-20: ads131m_write_reg_unlocked() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+>> drivers/iio/adc/ti-ads131m02.c:331:1-20: ads131m_read_reg_unlocked() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+>> drivers/iio/adc/ti-ads131m02.c:414:1-20: ads131m_verify_output_crc() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
 
-   arch/powerpc/xmon/xmon.c: In function 'xmon_core':
->> arch/powerpc/xmon/xmon.c:498:21: error: implicit declaration of function 'tracing_is_on' [-Werror=implicit-function-declaration]
-     498 |   tracing_enabled = tracing_is_on();
-         |                     ^~~~~~~~~~~~~
->> arch/powerpc/xmon/xmon.c:499:3: error: implicit declaration of function 'tracing_off' [-Werror=implicit-function-declaration]
-     499 |   tracing_off();
-         |   ^~~~~~~~~~~
-   arch/powerpc/xmon/xmon.c: In function 'cmds':
->> arch/powerpc/xmon/xmon.c:1110:5: error: implicit declaration of function 'tracing_on' [-Werror=implicit-function-declaration]
-    1110 |     tracing_on();
-         |     ^~~~~~~~~~
-   arch/powerpc/xmon/xmon.c: In function 'dump_tracing':
->> arch/powerpc/xmon/xmon.c:2584:3: error: implicit declaration of function 'ftrace_dump' [-Werror=implicit-function-declaration]
-    2584 |   ftrace_dump(DUMP_ORIG);
-         |   ^~~~~~~~~~~
->> arch/powerpc/xmon/xmon.c:2584:15: error: 'DUMP_ORIG' undeclared (first use in this function)
-    2584 |   ftrace_dump(DUMP_ORIG);
-         |               ^~~~~~~~~
-   arch/powerpc/xmon/xmon.c:2584:15: note: each undeclared identifier is reported only once for each function it appears in
->> arch/powerpc/xmon/xmon.c:2586:15: error: 'DUMP_ALL' undeclared (first use in this function)
-    2586 |   ftrace_dump(DUMP_ALL);
-         |               ^~~~~~~~
-   cc1: some warnings being treated as errors
+vim +163 drivers/iio/adc/ti-ads131m02.c
 
-
-vim +/tracing_is_on +498 arch/powerpc/xmon/xmon.c
-
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  491  
-f13659e0b390754 arch/powerpc/xmon/xmon.c Anton Blanchard      2007-03-21  492  	local_irq_save(flags);
-a71d64b4dc40678 arch/powerpc/xmon/xmon.c Anton Blanchard      2014-08-05  493  	hard_irq_disable();
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  494  
-69393cb03ccdf29 arch/powerpc/xmon/xmon.c Christopher M. Riedl 2019-09-07  495  	locked_down = xmon_is_locked_down();
-69393cb03ccdf29 arch/powerpc/xmon/xmon.c Christopher M. Riedl 2019-09-07  496  
-aaf06665f7ea3ee arch/powerpc/xmon/xmon.c Naveen N Rao         2019-06-27  497  	if (!fromipi) {
-ed49f7fd6438dcc arch/powerpc/xmon/xmon.c Breno Leitao         2017-08-02 @498  		tracing_enabled = tracing_is_on();
-ed49f7fd6438dcc arch/powerpc/xmon/xmon.c Breno Leitao         2017-08-02 @499  		tracing_off();
-aaf06665f7ea3ee arch/powerpc/xmon/xmon.c Naveen N Rao         2019-06-27  500  	}
-ed49f7fd6438dcc arch/powerpc/xmon/xmon.c Breno Leitao         2017-08-02  501  
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  502  	bp = in_breakpoint_table(regs->nip, &offset);
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  503  	if (bp != NULL) {
-59dc5bfca0cb6a2 arch/powerpc/xmon/xmon.c Nicholas Piggin      2021-06-18  504  		regs_set_return_ip(regs, bp->address + offset);
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  505  		atomic_dec(&bp->ref_count);
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  506  	}
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  507  
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  508  	remove_cpu_bpts();
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  509  
+   147	
+   148	/**
+   149	 * ads131m_tx_frame_unlocked - Sends a command frame with Input CRC
+   150	 * @priv: Device private data structure.
+   151	 * @command: The 16-bit command to send (e.g., NULL, RREG, RESET).
+   152	 *
+   153	 * This function sends a command in Word 0, and its calculated 16-bit
+   154	 * CRC in Word 1, as required when Input CRC is enabled.
+   155	 *
+   156	 * Return: 0 on success, or a negative error code.
+   157	 */
+   158	static int ads131m_tx_frame_unlocked(struct ads131m_priv *priv, u32 command)
+   159	{
+   160		struct iio_dev *indio_dev = priv->indio_dev;
+   161		u16 crc;
+   162	
+ > 163		lockdep_assert_held(&priv->lock);
+   164	
+   165		memset(priv->tx_buffer, 0, ADS131M_FRAME_BYTES(indio_dev->num_channels));
+   166	
+   167		/* Word 0: 16-bit command, MSB-aligned in 24-bit word */
+   168		put_unaligned_be16(command, &priv->tx_buffer[0]);
+   169	
+   170		/* Word 1: Input CRC. Calculated over the 3 bytes of Word 0. */
+   171		crc = crc_itu_t(0xffff, priv->tx_buffer, 3);
+   172		put_unaligned_be16(crc, &priv->tx_buffer[3]);
+   173	
+   174		return spi_sync(priv->spi, &priv->msg);
+   175	}
+   176	
+   177	/**
+   178	 * ads131m_rx_frame_unlocked - Receives a full SPI data frame.
+   179	 * @priv: Device private data structure.
+   180	 *
+   181	 * This function sends a NULL command (with its CRC) to clock out a
+   182	 * full SPI frame from the device (e.g., response + channel data + CRC).
+   183	 *
+   184	 * Return: 0 on success, or a negative error code.
+   185	 */
+   186	static int ads131m_rx_frame_unlocked(struct ads131m_priv *priv)
+   187	{
+   188		return ads131m_tx_frame_unlocked(priv, ADS131M_CMD_NULL);
+   189	}
+   190	
+   191	/**
+   192	 * ads131m_check_status_crc_err - Checks for an Input CRC error.
+   193	 * @priv: Device private data structure.
+   194	 *
+   195	 * Sends a NULL command to fetch the STATUS register and checks the
+   196	 * CRC_ERR bit. This is used to verify the integrity of the previous
+   197	 * command (like RREG or WREG).
+   198	 *
+   199	 * Return: 0 on success, -EIO if CRC_ERR bit is set.
+   200	 */
+   201	static int ads131m_check_status_crc_err(struct ads131m_priv *priv)
+   202	{
+   203		struct device *dev = &priv->spi->dev;
+   204		u16 status;
+   205		int ret;
+   206	
+ > 207		lockdep_assert_held(&priv->lock);
+   208	
+   209		ret = ads131m_rx_frame_unlocked(priv);
+   210		if (ret < 0) {
+   211			dev_err_ratelimited(dev,
+   212					    "SPI error on STATUS read for CRC check\n");
+   213			return ret;
+   214		}
+   215	
+   216		status = get_unaligned_be16(&priv->rx_buffer[0]);
+   217		if (status & ADS131M_STATUS_CRC_ERR) {
+   218			dev_err_ratelimited(dev,
+   219					    "Input CRC error reported in STATUS = 0x%04x\n",
+   220					    status);
+   221			return -EIO;
+   222		}
+   223	
+   224		return 0;
+   225	}
+   226	
+   227	/**
+   228	 * ads131m_write_reg_unlocked - Writes a single register and verifies the ACK.
+   229	 * @priv: Device private data structure.
+   230	 * @reg: The 8-bit register address.
+   231	 * @val: The 16-bit value to write.
+   232	 *
+   233	 * This function performs the full 3-cycle WREG operation with Input CRC:
+   234	 * 1. (Cycle 1) Sends WREG command, data, and its calculated CRC.
+   235	 * 2. (Cycle 2) Sends NULL+CRC to retrieve the response from Cycle 1.
+   236	 * 3. Verifies the response is the correct ACK for the WREG.
+   237	 * 4. (Cycle 3) Sends NULL+CRC to retrieve STATUS and check for CRC_ERR.
+   238	 *
+   239	 * Return: 0 on success, or a negative error code.
+   240	 */
+   241	static int ads131m_write_reg_unlocked(struct ads131m_priv *priv, u8 reg, u16 val)
+   242	{
+   243		struct iio_dev *indio_dev = priv->indio_dev;
+   244		u16 command, expected_ack, response, crc;
+   245		struct device *dev = &priv->spi->dev;
+   246		int ret_crc_err = 0;
+   247		int ret;
+   248	
+ > 249		lockdep_assert_held(&priv->lock);
+   250	
+   251		command = ADS131M_CMD_WREG(reg, 0); /* n = 0 for 1 register */
+   252		/*
+   253		 * Per Table 8-11, WREG response is: 010a aaaa ammm mmmm
+   254		 * For 1 reg (n = 0 -> m = 0): 010a aaaa a000 0000 = 0x4000 | (reg << 7)
+   255		 */
+   256		expected_ack = 0x4000 | (reg << 7);
+   257	
+   258		/* Cycle 1: Send WREG Command + Data + Input CRC */
+   259	
+   260		memset(priv->tx_buffer, 0, ADS131M_FRAME_BYTES(indio_dev->num_channels));
+   261	
+   262		/* Word 0: WREG command, 1 reg (n = 0), MSB-aligned */
+   263		put_unaligned_be16(command, &priv->tx_buffer[0]);
+   264	
+   265		/* Word 1: Data, MSB-aligned */
+   266		put_unaligned_be16(val, &priv->tx_buffer[3]);
+   267	
+   268		/* Word 2: Input CRC. Calculated over Word 0 (Cmd) and Word 1 (Data). */
+   269		crc = crc_itu_t(0xffff, priv->tx_buffer, 6);
+   270		put_unaligned_be16(crc, &priv->tx_buffer[6]);
+   271	
+   272		/* Ignore the RX buffer (it's from the previous command) */
+   273		ret = spi_sync(priv->spi, &priv->msg);
+   274		if (ret < 0) {
+   275			dev_err_ratelimited(dev, "SPI error on WREG (cycle 1)\n");
+   276			return ret;
+   277		}
+   278	
+   279		/* Cycle 2: Send NULL Command to get the WREG response */
+   280		ret = ads131m_rx_frame_unlocked(priv);
+   281		if (ret < 0) {
+   282			dev_err_ratelimited(dev, "SPI error on WREG ACK (cycle 2)\n");
+   283			return ret;
+   284		}
+   285	
+   286		/*
+   287		 * Response is in the first 2 bytes of the RX buffer
+   288		 * (MSB-aligned 16-bit response)
+   289		 */
+   290		response = get_unaligned_be16(&priv->rx_buffer[0]);
+   291		if (response != expected_ack) {
+   292			dev_err_ratelimited(dev, "WREG(0x%02x) failed, expected ACK 0x%04x, got 0x%04x\n",
+   293					    reg, expected_ack, response);
+   294			ret_crc_err = -EIO;
+   295			/*
+   296			 * Don't return yet, still need to do Cycle 3 to clear
+   297			 * any potential CRC_ERR flag from this failed command.
+   298			 */
+   299		}
+   300	
+   301		/*
+   302		 * Cycle 3: Check STATUS for Input CRC error.
+   303		 * This is necessary even if ACK was wrong, to clear the CRC_ERR flag.
+   304		 */
+   305		ret = ads131m_check_status_crc_err(priv);
+   306		if (ret < 0)
+   307			return ret;
+   308	
+   309		return ret_crc_err;
+   310	}
+   311	
+   312	/**
+   313	 * ads131m_read_reg_unlocked - Reads a single register from the device.
+   314	 * @priv: Device private data structure.
+   315	 * @reg: The 8-bit register address.
+   316	 * @val: Pointer to store the 16-bit register value.
+   317	 *
+   318	 * This function performs the full 3-cycle RREG operation with Input CRC:
+   319	 * 1. (Cycle 1) Sends the RREG command + Input CRC.
+   320	 * 2. (Cycle 2) Sends NULL+CRC to retrieve the register data.
+   321	 * 3. (Cycle 3) Sends NULL+CRC to retrieve STATUS and check for CRC_ERR.
+   322	 *
+   323	 * Return: 0 on success, or a negative error code.
+   324	 */
+   325	static int ads131m_read_reg_unlocked(struct ads131m_priv *priv, u8 reg, u16 *val)
+   326	{
+   327		struct device *dev = &priv->spi->dev;
+   328		u16 command;
+   329		int ret;
+   330	
+ > 331		lockdep_assert_held(&priv->lock);
+   332	
+   333		command = ADS131M_CMD_RREG(reg, 0); /* n=0 for 1 register */
+   334	
+   335		/*
+   336		 * Cycle 1: Send RREG Command + Input CRC
+   337		 * Ignore the RX buffer (it's from the previous command)
+   338		 */
+   339		ret = ads131m_tx_frame_unlocked(priv, command);
+   340		if (ret < 0) {
+   341			dev_err_ratelimited(dev, "SPI error on RREG (cycle 1)\n");
+   342			return ret;
+   343		}
+   344	
+   345		/* Cycle 2: Send NULL Command to get the register data */
+   346		ret = ads131m_rx_frame_unlocked(priv);
+   347		if (ret < 0) {
+   348			dev_err_ratelimited(dev, "SPI error on RREG data (cycle 2)\n");
+   349			return ret;
+   350		}
+   351	
+   352		/*
+   353		 * Per datasheet, for a single reg read, the response is the data.
+   354		 * It's in the first 2 bytes of the RX buffer (MSB-aligned 16-bit).
+   355		 */
+   356		*val = get_unaligned_be16(&priv->rx_buffer[0]);
+   357	
+   358		/*
+   359		 * Cycle 3: Check STATUS for Input CRC error.
+   360		 * The RREG command does not execute if CRC is bad, but we read
+   361		 * STATUS anyway to clear the flag in case it was set.
+   362		 */
+   363		return ads131m_check_status_crc_err(priv);
+   364	}
+   365	
 
 -- 
 0-DAY CI Kernel Test Service
