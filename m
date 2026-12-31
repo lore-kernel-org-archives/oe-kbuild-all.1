@@ -1,78 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798754725;
-	b=mrxVqO/qaVXzUdWzsbWkL3ZLqKm3rZin3owmwmh07Bp24XPkGLoyM9Ayz8MLYr1ot357
-	 rDpDInCYn9SeQ5EeFFf3+uXGs+ozG/gIclKcHhaLv5PD/UXKtbp9+YRtIij6jLIFXSgAi
-	 Fqk+3zNvWWUZFdNiwlU0pbIdNIRAAks+9ihFlMh09HRbcZ3haMEHB+L2048VhS10tJ7oC
-	 cVJhiigFTAZW7XQphnxJBTZqm5vR+ndwZNgMGlAjY40HDNYBI4orAYeJGdxauFkTItWnL
-	 12+KhFdLLMH0012r6V4DPGOCZANpJfC0AD6uRoPWIlZp0tvfLIBSq/+b5vacsYmcz4A==
+	t=1798756138;
+	b=BQFdOkmX+yhqhpziKbxsCeyjW0vlG+B5RdM5L/MIyViMhfd2da3kGdz+N+1v4ydM7PVj
+	 Me5mtWZcybRt+NY1/TNdXevaWksYXmkePRH1M7+ZDI7yEvq1q8IwmTKWUBvjKN5I40nuQ
+	 enCDv4Rp3phZghiUmsms4S0e0U08Hvpbxc6tvynp6bCwq8pd+bS057SwY+DMKSe5b6N1a
+	 TO+QGu3GWJ8FbRb9L2++30v3cmFs0gQBJPUwjnlYBQIFVoABtydPIj/RX2JNSoGJPNE0y
+	 5OfT3xwdGcRsNDPuRkPlgQvKsSLrRZK8Wp2pM6/kQzYsgnpvXjC/wL88eYkqbTC0K5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798754725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798756138;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=uTieUNQv1rkezW26NcWXyWh+6m/h2rgD3iuLFQfwfRc=;
-	b=tXfhdYogRILsxuj8E37OwlmhDHxRDmEIK5Wvj448RIPZsGcoW/iCw4HoNQiW+z5sVm9F
-	 UKdsSVCWqlelOvd+ZQGlE0boJza/0yXDJ1b78ex8GljpVs6Mcg76gFj3BP0AhWMVWdHvP
-	 t/KGAfp2mFZmlIwuNF00q+4l5lFMaOijmss5VOk6P+ZIozTopH5PDeAtRC6hUzecUDhmL
-	 qo46S/jH+bHPuaL4zzd68m/FkIXORNzqsD09msaicmrQljlUwFB4YADWbD5PaqvvRXTSO
-	 Jdp8px8cIRhsu22wXht+Xn98vpUtkoP+ad8S7s+bcnvo4GjEmOcbgdKgOG/zo2b/y2g==
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=Dk8yCONKiXvqTgsloE9Ad12RanKq6QGDc9YwNRUcRlw=;
+	b=SFRdvOshdPJRSY+9xECrzOR7AeDYk88PXeOAiyP/Nvh3BHsoJ0NExBvRTLq3hLwiUR5v
+	 gmUp6sQzgjMSwv1lB0V3h6MsV8FPMvZBhUOe2GO65pb4IbogoOSNhIrfG8eB0V4nfiyfT
+	 KLyG+LUWZ8ZZYz3lfoRD0wz9MpWp4opUiKmOnlZbodksUdeCKjPHQMzewQUa4iXsUFUPj
+	 3xVVoPCRDaCqIhxhZvDpdbOlFl/UCF6M/0Rm6L7W/LnoEAvqUhazTGuBC4WtCCcf7pIE4
+	 S7ISKVPw09Xe3gW5eZhPDlrIJeoTEnRF/0P8zmVqPrfjW5lht1ac7GOtMvqzopX4PmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DyJ5N6Wg;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="tn/CgiGV";
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C64BB606A683
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 22:05:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C64BB606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A8F606A683
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 22:28:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07A8F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DyJ5N6Wg
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=tn/CgiGV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798754725; x=1830290725;
-  h=date:from:to:cc:subject:message-id;
-  bh=uTieUNQv1rkezW26NcWXyWh+6m/h2rgD3iuLFQfwfRc=;
-  b=DyJ5N6WghrAEJoVB7YM9tIhbGVai9+0WgZdNfunPBLsIhuatUUmDUl+Q
-   j2yZyg099ocQ7HTwpBl8M2m1BrpTXHjt6blPxDv+IukWbHW4JMkTR0dNM
-   NKb44byiwY3w9lXSI2VIXLot8gmcC9a2UDHGcVk3Jhz5rj7U0ozQ5qEDv
-   0Ddd50bc3RX1CNgorgZnei3JNuGzFBfo8PrNczan/Lel9pe9+ZXc0/uM1
-   xycDaQi7sdvK1DfQTDZBj37oCiv3gEBoOGN/Q4R7v+DW/VgO5s1pRyODp
-   I3RyVybcvOEvA2I/fFUolRbsN0L+qk1yTr91jEj/FknrYksJ+nLUx20Jt
-   Q==;
-X-CSE-ConnectionGUID: izHdwu9cQTWuYJtfMkeL7Q==
-X-CSE-MsgGUID: hffTyAsiSJmf2O1gdzP3HA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7554097"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7554097"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 14:05:24 -0800
-X-CSE-ConnectionGUID: I4LuzXKUQ+y8L/8q2j2h7A==
-X-CSE-MsgGUID: j0JVgLNKQhCy5V5qc4pImw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="18150065"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 31 Dec 2026 14:05:22 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjOGu-000000000d5-2uo6;
-	Thu, 31 Dec 2026 22:05:20 +0000
-Date: Thu, 31 Dec 2026 23:04:48 +0100
-From: kernel test robot <lkp@intel.com>
-To: "Maciej W. Rozycki" <macro@orcam.me.uk>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- David Laight <david.laight.linux@gmail.com.>
-Subject: arch/mips/lib/multi3.c:33:17: warning: no previous prototype
- for '__multi3'
-Message-ID: <20261231230102.yaRzMzNX-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=Dk8yCONKiXvqTgsloE9Ad12RanKq6QGDc9YwNRUcRlw=;
+  b=tn/CgiGVd9Bi+Ve1EpY5DxInTlyGQfGGJ/1GEGjH1TQyZYUkYCoObtLj
+   DQ+6X9g37xcdt/WQ61iDTc4Yg4IqnsJikOvRowzmPWKGPX/CR+sDY41Qs
+   08kW+nLv6A5otLqzaNCdxpDlIMsO14dpSNfw8A6tvHvENkCf6QcKzXRIA
+   A=;
+X-CSE-ConnectionGUID: DRo2ZM0bRjOG67kINZmglg==
+X-CSE-MsgGUID: T9XPMCqlSsaQqGbIEGvZ8g==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,139,1794870000"; 
+   d="scan'208";a="312387033"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 23:28:55 +0100
+Date: Thu, 31 Dec 2026 23:28:54 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Filipe Manana <fdmanana@suse.com>
+cc: Qu Wenruo <wqu@suse.com>, Johannes Thumshirn <johannes.thumshirn@wdc.com>, 
+    David Sterba <dsterba@suse.com>, linux-kernel@vger.kernel.org, 
+    oe-kbuild-all@lists.linux.dev
+Subject: fs/btrfs/block-group.c:4758:1-20: btrfs_use_block_group_size_class()
+ asserts &bg->lock is held but lacks __must_hold(&bg->lock) or
+ __must_hold_shared(&bg->lock); check prototype (fwd)
+Message-ID: <23fbda78-c966-6b84-7f4c-3d6019593391@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -81,59 +65,106 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+
+Using __must_hold allows clang to check callers.
+
+julia
+
+---------- Forwarded message ----------
+Date: Thu, 31 Dec 2026 23:15:30 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: fs/btrfs/block-group.c:4758:1-20: btrfs_use_block_group_size_class()
+    asserts &bg->lock is held but lacks __must_hold(&bg->lock) or
+    __must_hold_shared(&bg->lock); check prototype
+
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Filipe Manana <fdmanana@suse.com>
+CC: David Sterba <dsterba@suse.com>
+CC: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+CC: Qu Wenruo <wqu@suse.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   60033c8dd82da88b3dc7bfdd0895dfcea7017078
-commit: ec8bf18814915460d9c617b556bf024efef26613 MIPS: Fix the GCC version check for `__multi3' workaround
-date:   9 months ago
-config: mips-randconfig-r2109-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231230102.yaRzMzNX-lkp@intel.com/config)
-compiler: mips64-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231230102.yaRzMzNX-lkp@intel.com/reproduce)
+commit: 954f3217f60277ea035d747275df0ec5c68ad65c btrfs: assert block group is locked in btrfs_use_block_group_size_class()
+date:   11 months ago
+:::::: branch date: 2 hours ago
+:::::: commit date: 11 months ago
+config: riscv-randconfig-r2100-20261230 (https://download.01.org/0day-ci/archive/20261231/20261231230548.3iNzFrGQ-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: ec8bf1881491 ("MIPS: Fix the GCC version check for `__multi3' workaround")
+| Fixes: 954f3217f602 ("btrfs: assert block group is locked in btrfs_use_block_group_size_class()")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231230102.yaRzMzNX-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261231230548.3iNzFrGQ-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+>> fs/btrfs/block-group.c:4758:1-20: btrfs_use_block_group_size_class() asserts &bg->lock is held but lacks __must_hold(&bg->lock) or __must_hold_shared(&bg->lock); check prototype
+   fs/btrfs/block-group.c:695:1-20: load_block_group_size_class() asserts &caching_ctl->mutex is held but lacks __must_hold(&caching_ctl->mutex) or __must_hold_shared(&caching_ctl->mutex)
 
->> arch/mips/lib/multi3.c:33:17: warning: no previous prototype for '__multi3' [-Wmissing-prototypes]
-    ti_type notrace __multi3(ti_type a, ti_type b)
-                    ^~~~~~~~
+vim +4758 fs/btrfs/block-group.c
 
-
-vim +/__multi3 +33 arch/mips/lib/multi3.c
-
-ebabcf17bcd7ce James Hogan 2017-12-07  31  
-ebabcf17bcd7ce James Hogan 2017-12-07  32  /* multiply 128-bit values, low 128-bits returned */
-ebabcf17bcd7ce James Hogan 2017-12-07 @33  ti_type notrace __multi3(ti_type a, ti_type b)
-ebabcf17bcd7ce James Hogan 2017-12-07  34  {
-ebabcf17bcd7ce James Hogan 2017-12-07  35  	TWunion res, aa, bb;
-ebabcf17bcd7ce James Hogan 2017-12-07  36  
-ebabcf17bcd7ce James Hogan 2017-12-07  37  	aa.ti = a;
-ebabcf17bcd7ce James Hogan 2017-12-07  38  	bb.ti = b;
-ebabcf17bcd7ce James Hogan 2017-12-07  39  
-ebabcf17bcd7ce James Hogan 2017-12-07  40  	/*
-ebabcf17bcd7ce James Hogan 2017-12-07  41  	 * a * b =           (a.lo * b.lo)
-ebabcf17bcd7ce James Hogan 2017-12-07  42  	 *         + 2^64  * (a.hi * b.lo + a.lo * b.hi)
-ebabcf17bcd7ce James Hogan 2017-12-07  43  	 *        [+ 2^128 * (a.hi * b.hi)]
-ebabcf17bcd7ce James Hogan 2017-12-07  44  	 */
-ebabcf17bcd7ce James Hogan 2017-12-07  45  	res.s.low = dmulu(aa.s.low, bb.s.low);
-ebabcf17bcd7ce James Hogan 2017-12-07  46  	res.s.high = dmuhu(aa.s.low, bb.s.low);
-ebabcf17bcd7ce James Hogan 2017-12-07  47  	res.s.high += dmulu(aa.s.high, bb.s.low);
-ebabcf17bcd7ce James Hogan 2017-12-07  48  	res.s.high += dmulu(aa.s.low, bb.s.high);
-ebabcf17bcd7ce James Hogan 2017-12-07  49  
-ebabcf17bcd7ce James Hogan 2017-12-07  50  	return res.ti;
-ebabcf17bcd7ce James Hogan 2017-12-07  51  }
-ebabcf17bcd7ce James Hogan 2017-12-07  52  EXPORT_SYMBOL(__multi3);
-ebabcf17bcd7ce James Hogan 2017-12-07  53  
-
-:::::: The code at line 33 was first introduced by commit
-:::::: ebabcf17bcd7ce968b1631ebe08236275698f39b MIPS: Implement __multi3 for GCC7 MIPS64r6 builds
-
-:::::: TO: James Hogan <jhogan@kernel.org>
-:::::: CC: Ralf Baechle <ralf@linux-mips.org>
+52bb7a2166af490 Boris Burkov  2022-12-15  4734
+52bb7a2166af490 Boris Burkov  2022-12-15  4735  /*
+52bb7a2166af490 Boris Burkov  2022-12-15  4736   * Handle a block group allocating an extent in a size class
+52bb7a2166af490 Boris Burkov  2022-12-15  4737   *
+52bb7a2166af490 Boris Burkov  2022-12-15  4738   * @bg:				The block group we allocated in.
+52bb7a2166af490 Boris Burkov  2022-12-15  4739   * @size_class:			The size class of the allocation.
+52bb7a2166af490 Boris Burkov  2022-12-15  4740   * @force_wrong_size_class:	Whether we are desperate enough to allow
+52bb7a2166af490 Boris Burkov  2022-12-15  4741   *				mismatched size classes.
+52bb7a2166af490 Boris Burkov  2022-12-15  4742   *
+52bb7a2166af490 Boris Burkov  2022-12-15  4743   * Returns: 0 if the size class was valid for this block_group, -EAGAIN in the
+52bb7a2166af490 Boris Burkov  2022-12-15  4744   * case of a race that leads to the wrong size class without
+52bb7a2166af490 Boris Burkov  2022-12-15  4745   * force_wrong_size_class set.
+52bb7a2166af490 Boris Burkov  2022-12-15  4746   *
+52bb7a2166af490 Boris Burkov  2022-12-15  4747   * find_free_extent will skip block groups with a mismatched size class until
+52bb7a2166af490 Boris Burkov  2022-12-15  4748   * it really needs to avoid ENOSPC. In that case it will set
+52bb7a2166af490 Boris Burkov  2022-12-15  4749   * force_wrong_size_class. However, if a block group is newly allocated and
+52bb7a2166af490 Boris Burkov  2022-12-15  4750   * doesn't yet have a size class, then it is possible for two allocations of
+52bb7a2166af490 Boris Burkov  2022-12-15  4751   * different sizes to race and both try to use it. The loser is caught here and
+52bb7a2166af490 Boris Burkov  2022-12-15  4752   * has to retry.
+52bb7a2166af490 Boris Burkov  2022-12-15  4753   */
+52bb7a2166af490 Boris Burkov  2022-12-15  4754  int btrfs_use_block_group_size_class(struct btrfs_block_group *bg,
+52bb7a2166af490 Boris Burkov  2022-12-15  4755  				     enum btrfs_block_group_size_class size_class,
+52bb7a2166af490 Boris Burkov  2022-12-15  4756  				     bool force_wrong_size_class)
+52bb7a2166af490 Boris Burkov  2022-12-15  4757  {
+954f3217f60277e Filipe Manana 2026-01-20 @4758  	lockdep_assert_held(&bg->lock);
+52bb7a2166af490 Boris Burkov  2022-12-15  4759  	ASSERT(size_class != BTRFS_BG_SZ_NONE);
+52bb7a2166af490 Boris Burkov  2022-12-15  4760
+52bb7a2166af490 Boris Burkov  2022-12-15  4761  	/* The new allocation is in the right size class, do nothing */
+52bb7a2166af490 Boris Burkov  2022-12-15  4762  	if (bg->size_class == size_class)
+52bb7a2166af490 Boris Burkov  2022-12-15  4763  		return 0;
+52bb7a2166af490 Boris Burkov  2022-12-15  4764  	/*
+52bb7a2166af490 Boris Burkov  2022-12-15  4765  	 * The new allocation is in a mismatched size class.
+52bb7a2166af490 Boris Burkov  2022-12-15  4766  	 * This means one of two things:
+52bb7a2166af490 Boris Burkov  2022-12-15  4767  	 *
+52bb7a2166af490 Boris Burkov  2022-12-15  4768  	 * 1. Two tasks in find_free_extent for different size_classes raced
+52bb7a2166af490 Boris Burkov  2022-12-15  4769  	 *    and hit the same empty block_group. Make the loser try again.
+52bb7a2166af490 Boris Burkov  2022-12-15  4770  	 * 2. A call to find_free_extent got desperate enough to set
+52bb7a2166af490 Boris Burkov  2022-12-15  4771  	 *    'force_wrong_slab'. Don't change the size_class, but allow the
+52bb7a2166af490 Boris Burkov  2022-12-15  4772  	 *    allocation.
+52bb7a2166af490 Boris Burkov  2022-12-15  4773  	 */
+52bb7a2166af490 Boris Burkov  2022-12-15  4774  	if (bg->size_class != BTRFS_BG_SZ_NONE) {
+52bb7a2166af490 Boris Burkov  2022-12-15  4775  		if (force_wrong_size_class)
+52bb7a2166af490 Boris Burkov  2022-12-15  4776  			return 0;
+52bb7a2166af490 Boris Burkov  2022-12-15  4777  		return -EAGAIN;
+52bb7a2166af490 Boris Burkov  2022-12-15  4778  	}
+52bb7a2166af490 Boris Burkov  2022-12-15  4779  	/*
+52bb7a2166af490 Boris Burkov  2022-12-15  4780  	 * The happy new block group case: the new allocation is the first
+52bb7a2166af490 Boris Burkov  2022-12-15  4781  	 * one in the block_group so we set size_class.
+52bb7a2166af490 Boris Burkov  2022-12-15  4782  	 */
+52bb7a2166af490 Boris Burkov  2022-12-15  4783  	bg->size_class = size_class;
+52bb7a2166af490 Boris Burkov  2022-12-15  4784
+52bb7a2166af490 Boris Burkov  2022-12-15  4785  	return 0;
+52bb7a2166af490 Boris Burkov  2022-12-15  4786  }
+cb0922f264643f0 Boris Burkov  2022-12-15  4787
 
 -- 
 0-DAY CI Kernel Test Service
