@@ -1,79 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798753464;
-	b=c/KjgWGIZBRM3ZHtCB79BpZXh4hjHFrlYEIePyIZBNSyI9HjEfEO5za+L+BDejAaF2Qo
-	 zaFHnuAzIUxSAC4lbsvoUOuxTUV5Hmulfxgkx8QRsmZIW+cpGkOYplgPrMq7Hv2IULIU+
-	 64DCByCNA7m9BcnFxfpniPt0cnbuuro9iKy752kSM7llnDVM1jgK8EnL474jX89BsxjDd
-	 M3qZD1FOen7xGGYom5727a/xEfDqRZyS3pRKT9VgjFUkuGbNMfVGOjGiUhnQN/A84ORkx
-	 VLfP1ow3UN4Xh1V/KLTs63K6kUasFyMQ2Buq5Yve337yc1ZYzj14wdMn+99EnSl9FjQ==
+	t=1798754595;
+	b=w3JDuIWpBlfLJ+gmgdwYq9YyoE3kpobsKHEInaiojij9SxEBQvq9k4auRwgsa3aVl5yb
+	 GvT9rJJrgRBx0bNjKKY+e36AXdHUVUK0oQIotzY9ucXQKf2pd3e0Gp/K9+N8L4XFHSNu1
+	 ucY3uKQjNEfa2/RqUUygbWNxahzLjy3pLaB+iXypX0171mUF33XKhPxb37O8YkGLqjP60
+	 FLGewxIhPwAFgVi08pKoj9xTaGPqUhXF+obyWbo0sjW6Aa7zqu4T9wjbY67r+ZA65XUFF
+	 4yU40J9GwQeEkHJhrZ0I4QO7UNRoV5YslZ4HLhKmwQkJIuubnvEKibpaVP94KUPbY5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798753464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798754595;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=bsrpBZqLIbE7S46bvVepyW7/Qh4t/c/oxfhaSfO55jI=;
-	b=XBCfKh404N0WxVQxrPC0An2bHHDCWhPI9VEYP3zeZ6Bzsnlncl8/lKd9fYuxFntXiU1o
-	 dgoImiwMnqWLlTdkJz6NeV6Q0Punh9XOEqK5KZrCpuxZr5aDtffnYpTePxDBiKudnlC/A
-	 saFlWgHNFIAXB/KdWXv/GmmEJE0rg0z8uwc/Jkj8TsGjoiARJrk1eQldTRRqBXin8mrKa
-	 t82vIjBA/G+vepojFyNRhWssw+c57oUHtetNC8TMMgagH8BRg3gy/caQqZtBTWfylQSCg
-	 vVa3n+vWrnXzCz1gPv9ha9o9vDrfzxe47Nv1yNhC1goBxIRMqssLcoQyyzqBN/tWL2Q==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
+	b=fKEgiw2QjrRYHrAYz3ncqOHeb7P0HKxrhN7ocvder+c1SbBTu5YhEhjst1y857rmJfG6
+	 dEqVz6zKjDLXYlZBxq8LnwjfwS/WIvbf/XwsGrxf9KDaEe2PVzWcfC0OnPbQiDV0XAceg
+	 X+wSXGTszvmQumJmFEMtdRQigUVmZGFrW/PFdFc68F3hszRe9JDKNO3bujPoe5ZFAClad
+	 L+LKjduVuf5tjrRUafux2AS8nDy1G2/QZIFKDEqnvebJln+Gf+Dwo1uh5fnx9AiR5oQse
+	 7vgChbya/6WNiEORUz/E9VN7S4lQY3noWgTKV3dKBee6kWSK49LuecGBReyGstxYWSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=joa6D9x0;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4446606A683
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 21:44:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4446606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9375606A683;
+	Thu, 31 Dec 2026 22:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9375606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=joa6D9x0
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798753464; x=1830289464;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=bsrpBZqLIbE7S46bvVepyW7/Qh4t/c/oxfhaSfO55jI=;
-  b=joa6D9x0i8soa4F3c3C+D14eh4+5ztLeifGWCWcMLmTraK2M5Ngtgs7/
-   ZqiPsqKeXw2WG4mAdiJVIfwLbI4DMseC1GTQL5T0i88AHEGmJpJtWJvvC
-   iYewNBbUsyzSbh+n5If4RPhwHbDAd9rrFLFpRFJQPoEYqiv5I9ZePgm4n
-   wzizXWOFerPLnvF/HAZZR54M8tN87CpKKIKx3wicSBqKVrNdKwmBxPzLS
-   LKm3KsowYLhrgrq2s4bmXrwmQsBmIPf2+5qP5l4l+el+kuh1g2Rt87G3+
-   w/XLVmjVkQGj4JGc6jx+4U1ShsRqQJ4vaCITB+50ChseVsB1Wj9is2Odo
-   Q==;
-X-CSE-ConnectionGUID: jQX2tTPkTwiRVD+b2YA/+A==
-X-CSE-MsgGUID: HDVfKLouQPOyOLE84stAxg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7598964"
+  t=1798754594; x=1830290594;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
+  b=TkI+KTMwsC25O76/1866jQ1Zxh44in5+RuHMuw+lHrUHnh7TgJfXgMfy
+   8yhz/ZHC3G983CCyEIcWdH6N2KCGEqr/RlddflcS1eWDZDl5XS2kdYL07
+   TcCWG35obWvGT8lwY9uZMZ7CdMCTEOaRAU8aUZ/Vus7VjzuVcSnMmrQ24
+   3yqDXQGMC1c7wmcgr9pSOtgVfLklncqKTF2Aza5YhA/qgnsN+qN9k5DZV
+   X5B6d0wpoIoXQ+ov3xvNFIQ1TopAccMtLOP6p2ZtyDDI7joph4sBZ966Z
+   tVDceI7E/73D+LfVC6f+CJx24P5+ClppoxKUUBe2Hy3dGXe9wEOO7iYL2
+   w==;
+X-CSE-ConnectionGUID: Bi/P3KrkQyKyX51/SKNZNw==
+X-CSE-MsgGUID: 1dMUKZsKTViVhdzskVg00g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7695279"
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7598964"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 13:44:24 -0800
-X-CSE-ConnectionGUID: 678hrf+/ToyX/e/iJwNCEw==
-X-CSE-MsgGUID: TaOvqUCbRIS75K5Rqv/klw==
+   d="scan'208";a="7695279"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 14:03:13 -0800
+X-CSE-ConnectionGUID: BGq9n7RkRnyVnU8W251qTg==
+X-CSE-MsgGUID: /GyhaX+UQ/q7NyaCQIg3Qg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="20823510"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 31 Dec 2026 13:44:21 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+   d="scan'208";a="17756690"
+Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
+  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 14:03:10 -0800
+Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjNwZ-000000000cl-1Jto;
-	Thu, 31 Dec 2026 21:44:19 +0000
-Date: Thu, 31 Dec 2026 22:44:09 +0100
+	id 1xjOEl-000000002Wd-2UuD;
+	Thu, 31 Dec 2026 22:03:07 +0000
+Date: Fri, 1 Jan 2027 06:02:37 +0800
 From: kernel test robot <lkp@intel.com>
-To: "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
-Subject: drivers/gpu/drm/xe/xe_sriov_pf_provision.c:43:1-20:
- pf_provision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks
- __must_hold(xe_sriov_pf_master_mutex(xe)) or
- __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-Message-ID: <20261231224310.ygcBh58B-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Karthik S <karthik.s@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
+ controller driver
+Message-ID: <20270101055206.2g7J5yJl-lkp@intel.com>
+References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -84,48 +90,51 @@ List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   60033c8dd82da88b3dc7bfdd0895dfcea7017078
-commit: 5fde66fb43d806709909d97382bc952d0136b544 drm/xe/pf: Provision VFs under mutex
-date:   7 weeks ago
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261231/20261231224310.ygcBh58B-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+Hi Karthik,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on next-20261229]
+[also build test ERROR on linus/master]
+[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
+base:   next-20261229
+patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
+patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
+config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project d741ce75768c1989872c791779fc91ab8fbb500a)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 5fde66fb43d8 ("drm/xe/pf: Provision VFs under mutex")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231224310.ygcBh58B-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101055206.2g7J5yJl-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/xe/xe_sriov_pf_provision.c:43:1-20: pf_provision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:61:1-20: pf_unprovision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:123:1-20: pf_reprovision_default() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:397:1-20: pf_bulk_apply_priority() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+All errors (new ones prefixed by >>):
 
-vim +43 drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:178:32: error: static declaration of 'lpi_pinctrl_pm_ops' follows non-static declaration; behavior is undefined
+     178 | static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+         |                                ^
+   drivers/pinctrl/qcom/pinctrl-lpass-lpi.h:149:32: note: previous declaration is here
+     149 | extern const struct dev_pm_ops lpi_pinctrl_pm_ops;
+         |                                ^
+   1 error generated.
 
-    35	
-    36	static int pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs)
-    37	{
-    38		struct xe_gt *gt;
-    39		unsigned int id;
-    40		int result = 0;
-    41		int err;
-    42	
-  > 43		lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-    44	
-    45		for_each_gt(gt, xe, id) {
-    46			err = xe_gt_sriov_pf_config_set_fair_sched_locked(gt, num_vfs);
-    47			result = result ?: err;
-    48			err = xe_gt_sriov_pf_config_set_fair_locked(gt, VFID(1), num_vfs);
-    49			result = result ?: err;
-    50		}
-    51	
-    52		return result;
-    53	}
-    54	
+
+vim +/lpi_pinctrl_pm_ops +178 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
+
+   177	
+ > 178	static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+   179		RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+   180	};
+   181	
 
 -- 
 0-DAY CI Kernel Test Service
