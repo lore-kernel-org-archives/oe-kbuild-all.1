@@ -1,59 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721105;
-	b=aszv7LpgTo0H5oO9JvQ58ORRIIT9n2di4b+PUaT1UkFHLWR+ZGjodk0KlWKgq6GFfp/0
-	 wSQVvE2drwMVzzKfKGDmk0INQnex6XITZhdBb7Jag+D/tnkPyOwdMoLUQm1HYPnEUx5ja
-	 pudiiZRrWnBP6WNCB/5FiN3YrT9ccxXZpNhGOHpyDYxLKlt6Qq86cze4XrF0Bdu7LZx97
-	 OeNGLg0kiasiJqiBp/f8ZWV0B0n9Csnhe5jYKqYiAU/Qy+lDSLThbeuFDXnUZz1NF1g6E
-	 GzwNPi4RZDt0KBK18IWbKhW/T5f+X6zr2dWThYmG4q9R8X58ns3wJGHCBqm78K7Iusw==
+	t=1798723573;
+	b=wm7/12cdfNK9LxQn1y8HGTrBqmIsLjc9ujcqeUnZOMueaL6kfqqwXjsaeEtXysdDugau
+	 kBi3wj8VnryytYnVRrotVCwf1jg+KMXpS0fGL9ZLFMdaa+5hjUeqfwIrfsoHOHDOwhdW4
+	 C4U5aDeuF0pByZjJBZSHd1pEqntk+du+6JlnLDu0WcUdFpkVw/bfGRja5DzyhsXTD6uLd
+	 yW0CZzFzMavyj7dnHaWdJfl93PvqF2wh+1evi4/wTRiIqo2J62nGTwq/mWMPb+zlcK/w4
+	 2sFc8hZom2TR35huNfi7r+6q8e/BxhjRHE6pEaAqTPPJ1hvQemw4rtF/EB4rlZwl4FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798723573;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=MkCMpJiQJabL8sOCq1tczaMX3eJgKCb1aZkg1QYbYDk=;
-	b=JvWzfRybhL0YtGWDVKoJk1l59oGfBv5uzjEhVn3+g5uTdvkCGtehS4hcB9ruwy7AqpsG
-	 VpBMQX7BA+lu7gvc0RyDKTO8uRpNlwv5yCqaCbZdO5Me8eCExM/W2UC9YX97vXD4DlUTE
-	 h07alSvGS9U/hzaWndGY4Tl0+S8NnWVLAr8yI6gBQ+zcdeL/lO3Xx7xb2z5rd/kHpxrqa
-	 EjkGwaNurfDzCdHDYBmOxcc+fXuXzP1Cz3niex/hdqMafFFlfUAs6tv9k7kR1cPDit1eR
-	 FsS/CWU5NyLSh6SyB2WQbygKBZgRLY2fBUYFV3eLacQxm2OfAF3LZWUSQzOjwW1VpNg==
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
+	 Subject:Message-ID:User-Agent;
+	bh=dxmwkhZ7SkGJhmnaDPLHkchCaVLyLOnRyq+VmwfbTyA=;
+	b=wXx15RuFLpAYyA9j+9GyM0N5da1erIm2Swt9hF+T/Wqfzj7OU7y/Vg2xpV8RTA9LQ/h+
+	 kKj+Cwd20QyDkIJC4NrAXXcq6F34Rb01feO5EzJnEX+a0uP16MJVn8xqRYFSLTwt7TrXw
+	 AZY8K0pRZLqMTUPSIXLugvccBl6lzaKq58tokILpi6mjKZzq6GaU8jVAUxP/e4j/SxIvm
+	 00PpCw1OJSUkYCZLSI4202ME8l9mqupUExkcXfkF7/xDRcMzosZgNcNcCRMaVGzW7Hqwp
+	 vz2p3+00ZHRHqrifiCfdvjG1gf7rpZr3lccCegFdpMtwJBMb94oaz0sMhGxV5mUQtCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Yd0V6hFJ;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=StOL49tB;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F432606A68A
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 12:45:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F432606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FAD7606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 13:26:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FAD7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Yd0V6hFJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=StOL49tB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=MkCMpJiQJabL8sOCq1tczaMX3eJgKCb1aZkg1QYbYDk=;
-  b=Yd0V6hFJ4Pcx+pFmAhe5YqIXukXM4PdvPxk3FJ6i+89JtBwFzikY4J5H
-   POILthR2C0twAKmS+zyRndMBh+kXLtnDS24GosfVCPjnXaLte1eMcR7N0
-   N1pPyA5yMLUGbkDs/rqEhWd9lTr1JPZJBc6iQTG8Wggp9aiyzxaKGGdov
-   0=;
-X-CSE-ConnectionGUID: +JF/Vs3CQketQDoRuQ3LFA==
-X-CSE-MsgGUID: XR+kHlp9RYyE1JUzoSMInA==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,138,1794870000"; 
-   d="scan'208";a="312359600"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 13:45:00 +0100
-Date: Thu, 31 Dec 2026 13:45:00 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Jai Luthra <jai.luthra@ideasonboard.com>
-cc: linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
-Subject: drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c:282:1-7:
- preceding lock on line 242 (fwd)
-Message-ID: <9b65765-85f3-d1be-f345-968c7cefb6c1@inria.fr>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798723572; x=1830259572;
+  h=date:from:cc:subject:message-id;
+  bh=dxmwkhZ7SkGJhmnaDPLHkchCaVLyLOnRyq+VmwfbTyA=;
+  b=StOL49tBddH13Rt/tmowbsemj6GZxcQN26deUQh39ewHiQvclvMfKVrL
+   AEwqnVLU1/1j/KIZsDkrvgczKGK7ZvJlJBTswZlHeJWEuo8PT9oNHLfpm
+   eWbDZkwpJ7flyLZIr3beSU2OjHyeFX6pZcwC/Bsw77XjA6mqKJ+/+qQIL
+   YFFPfuQsgYXRcawnHXXbmdtn2b6Y0HKnpbchp7zSP1vCZ2PADEfouzaxp
+   6Z3BUpmwiTLeLkKd6zI+FsrPSc7sqd0WMJacYLM8UQzlNrhJ3Ixiy3fvT
+   RW5dpxzZlPbpEVW69oIpbXV1P7nIlw0gsNmxQY4QcxlsyetBtJvgmjJ9I
+   w==;
+X-CSE-ConnectionGUID: bl+zdiRwSoa2qtewWuF2dQ==
+X-CSE-MsgGUID: 5gX/5/XtQkiCp0qHZFRgJA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7545904"
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="7545904"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 05:26:11 -0800
+X-CSE-ConnectionGUID: Diox4kUQS9GYljjHEf9fSw==
+X-CSE-MsgGUID: VRbZ8sQZQeGJHJ2QMWNnfQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="21240561"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa007.fm.intel.com with ESMTP; 31 Dec 2026 05:26:09 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjGAR-000000000SJ-1GdC;
+	Thu, 31 Dec 2026 13:26:07 +0000
+Date: Thu, 31 Dec 2026 14:25:44 +0100
+From: kernel test robot <lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Alexey Kardashevskiy <aik@amd.com>, Xu Yilun <yilun.xu@linux.intel.com>
+Subject: drivers/pci/tsm.c:173:1-26: pci_tsm_connect() asserts
+ &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
+Message-ID: <20261231141902.Nv9unNbG-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -62,144 +80,154 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323329-1313621138-1798721100=:4077"
-
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
-
---8323329-1313621138-1798721100=:4077
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8BIT
-
-Please check whether line 246 needs an unlock like the goto out below it.
-
-julia
-
----------- Forwarded message ----------
-Date: Thu, 31 Dec 2026 13:24:17 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c:282:1-7:
-    preceding lock on line 242
-
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Jai Luthra <jai.luthra@ideasonboard.com>
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: aa125180c673881f88b528600b57865dc158b3a7 platform/raspberrypi: Destage VCHIQ interface
+commit: 3225f52cde56f46789a4972d3c54df8a4d75f022 PCI/TSM: Establish Secure Sessions and Link Encryption
 date:   1 year, 2 months ago
-:::::: branch date: 35 hours ago
-:::::: commit date: 1 year, 2 months ago
-config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231131357.rZNW1XhB-lkp@intel.com/config)
+config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231141902.Nv9unNbG-lkp@intel.com/config)
 compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: aa125180c673 ("platform/raspberrypi: Destage VCHIQ interface")
+| Fixes: 3225f52cde56 ("PCI/TSM: Establish Secure Sessions and Link Encryption")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261231131357.rZNW1XhB-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231141902.Nv9unNbG-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c:282:1-7: preceding lock on line 242
+>> drivers/pci/tsm.c:173:1-26: pci_tsm_connect() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
+>> drivers/pci/tsm.c:279:1-26: __pci_tsm_disconnect() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
+>> drivers/pci/tsm.c:552:1-26: __pci_tsm_destroy() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
 
-vim +282 drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
+vim +173 drivers/pci/tsm.c
 
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  203
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  204  static int vchiq_ioc_dequeue_message(struct vchiq_instance *instance,
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  205  				     struct vchiq_dequeue_message *args)
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  206  {
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  207  	struct user_service *user_service;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  208  	struct vchiq_service *service;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  209  	struct vchiq_header *header;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  210  	int ret;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  211
-42a2f6664e18874 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12  212  	DEBUG_INITIALISE(instance->state->local);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  213  	DEBUG_TRACE(DEQUEUE_MESSAGE_LINE);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  214  	service = find_service_for_instance(instance, args->handle);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  215  	if (!service)
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  216  		return -EINVAL;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  217
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  218  	user_service = (struct user_service *)service->base.userdata;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  219  	if (user_service->is_vchi == 0) {
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  220  		ret = -EINVAL;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  221  		goto out;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  222  	}
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  223
-12cc5f92c159e9d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12  224  	spin_lock(&service->state->msg_queue_spinlock);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  225  	if (user_service->msg_remove == user_service->msg_insert) {
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  226  		if (!args->blocking) {
-12cc5f92c159e9d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12  227  			spin_unlock(&service->state->msg_queue_spinlock);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  228  			DEBUG_TRACE(DEQUEUE_MESSAGE_LINE);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  229  			ret = -EWOULDBLOCK;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  230  			goto out;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  231  		}
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  232  		user_service->dequeue_pending = 1;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  233  		ret = 0;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  234  		do {
-12cc5f92c159e9d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12  235  			spin_unlock(&service->state->msg_queue_spinlock);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  236  			DEBUG_TRACE(DEQUEUE_MESSAGE_LINE);
-8757f705d936ad9 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Gaston Gonzalez  2021-09-12  237  			if (wait_for_completion_interruptible(&user_service->insert_event)) {
-55e23aa95b10731 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2023-12-05  238  				dev_dbg(service->state->dev, "arm: DEQUEUE_MESSAGE interrupted\n");
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  239  				ret = -EINTR;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  240  				break;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  241  			}
-12cc5f92c159e9d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12 @242  			spin_lock(&service->state->msg_queue_spinlock);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  243  		} while (user_service->msg_remove == user_service->msg_insert);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  244
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  245  		if (ret)
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  246  			goto out;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  247  	}
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  248
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  249  	if (WARN_ON_ONCE((int)(user_service->msg_insert -
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  250  			 user_service->msg_remove) < 0)) {
-12cc5f92c159e9d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12  251  		spin_unlock(&service->state->msg_queue_spinlock);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  252  		ret = -EINVAL;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  253  		goto out;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  254  	}
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  255
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  256  	header = user_service->msg_queue[user_service->msg_remove &
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  257  		(MSG_QUEUE_SIZE - 1)];
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  258  	user_service->msg_remove++;
-12cc5f92c159e9d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12  259  	spin_unlock(&service->state->msg_queue_spinlock);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  260
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  261  	complete(&user_service->remove_event);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  262  	if (!header) {
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  263  		ret = -ENOTCONN;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  264  	} else if (header->size <= args->bufsize) {
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  265  		/* Copy to user space if msgbuf is not NULL */
-8757f705d936ad9 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Gaston Gonzalez  2021-09-12  266  		if (!args->buf || (copy_to_user(args->buf, header->data, header->size) == 0)) {
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  267  			ret = header->size;
-14780bb174266e1 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Adrien Thierry   2022-05-18  268  			vchiq_release_message(instance, service->handle, header);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  269  		} else {
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  270  			ret = -EFAULT;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  271  		}
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  272  	} else {
-e70f17ed997cb7e drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2023-12-05  273  		dev_err(service->state->dev,
-96622d58f50b8f3 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Thomas Weißschuh 2025-03-11  274  			"arm: header %p: bufsize %x < size %x\n",
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  275  			header, args->bufsize, header->size);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  276  		WARN(1, "invalid size\n");
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  277  		ret = -EMSGSIZE;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  278  	}
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  279  	DEBUG_TRACE(DEQUEUE_MESSAGE_LINE);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  280  out:
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  281  	vchiq_service_put(service);
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21 @282  	return ret;
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  283  }
-f05916281fd75db drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  284
-
-:::::: The code at line 282 was first introduced by commit
-:::::: f05916281fd75db2fe32294e26c04d666c762370 staging: vchiq: Move vchiq char driver to its own file
-
-:::::: TO: Ojaswin Mujoo <ojaswin98@gmail.com>
-:::::: CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+   164	
+   165	static int pci_tsm_connect(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+   166	{
+   167		int rc;
+   168		struct pci_tsm_pf0 *tsm_pf0;
+   169		const struct pci_tsm_ops *ops = tsm_dev->pci_ops;
+   170		struct pci_tsm *pci_tsm __free(tsm_remove) = ops->probe(tsm_dev, pdev);
+   171	
+   172		/* connect() mutually exclusive with subfunction pci_tsm_init() */
+ > 173		lockdep_assert_held_write(&pci_tsm_rwsem);
+   174	
+   175		if (!pci_tsm)
+   176			return -ENXIO;
+   177	
+   178		pdev->tsm = pci_tsm;
+   179		tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
+   180	
+   181		/* mutex_intr assumes connect() is always sysfs/user driven */
+   182		ACQUIRE(mutex_intr, lock)(&tsm_pf0->lock);
+   183		if ((rc = ACQUIRE_ERR(mutex_intr, &lock)))
+   184			return rc;
+   185	
+   186		rc = ops->connect(pdev);
+   187		if (rc)
+   188			return rc;
+   189	
+   190		pdev->tsm = no_free_ptr(pci_tsm);
+   191	
+   192		/*
+   193		 * Now that the DSM is established, probe() all the potential
+   194		 * dependent functions. Failure to probe a function is not fatal
+   195		 * to connect(), it just disables subsequent security operations
+   196		 * for that function.
+   197		 *
+   198		 * Note this is done unconditionally, without regard to finding
+   199		 * PCI_EXP_DEVCAP_TEE on the dependent function, for robustness. The DSM
+   200		 * is the ultimate arbiter of security state relative to a given
+   201		 * interface id, and if it says it can manage TDISP state of a function,
+   202		 * let it.
+   203		 */
+   204		if (has_tee(pdev))
+   205			pci_tsm_walk_fns(pdev, probe_fn, pdev);
+   206		return 0;
+   207	}
+   208	
+   209	static ssize_t connect_show(struct device *dev, struct device_attribute *attr,
+   210				    char *buf)
+   211	{
+   212		struct pci_dev *pdev = to_pci_dev(dev);
+   213		struct tsm_dev *tsm_dev;
+   214		int rc;
+   215	
+   216		ACQUIRE(rwsem_read_intr, lock)(&pci_tsm_rwsem);
+   217		if ((rc = ACQUIRE_ERR(rwsem_read_intr, &lock)))
+   218			return rc;
+   219	
+   220		if (!pdev->tsm)
+   221			return sysfs_emit(buf, "\n");
+   222	
+   223		tsm_dev = pdev->tsm->tsm_dev;
+   224		return sysfs_emit(buf, "%s\n", dev_name(&tsm_dev->dev));
+   225	}
+   226	
+   227	/* Is @tsm_dev managing physical link / session properties... */
+   228	static bool is_link_tsm(struct tsm_dev *tsm_dev)
+   229	{
+   230		return tsm_dev && tsm_dev->pci_ops && tsm_dev->pci_ops->link_ops.probe;
+   231	}
+   232	
+   233	/* ...or is @tsm_dev managing device security state ? */
+   234	static bool is_devsec_tsm(struct tsm_dev *tsm_dev)
+   235	{
+   236		return tsm_dev && tsm_dev->pci_ops && tsm_dev->pci_ops->devsec_ops.lock;
+   237	}
+   238	
+   239	static ssize_t connect_store(struct device *dev, struct device_attribute *attr,
+   240				     const char *buf, size_t len)
+   241	{
+   242		struct pci_dev *pdev = to_pci_dev(dev);
+   243		int rc, id;
+   244	
+   245		rc = sscanf(buf, "tsm%d\n", &id);
+   246		if (rc != 1)
+   247			return -EINVAL;
+   248	
+   249		ACQUIRE(rwsem_write_kill, lock)(&pci_tsm_rwsem);
+   250		if ((rc = ACQUIRE_ERR(rwsem_write_kill, &lock)))
+   251			return rc;
+   252	
+   253		if (pdev->tsm)
+   254			return -EBUSY;
+   255	
+   256		struct tsm_dev *tsm_dev __free(put_tsm_dev) = find_tsm_dev(id);
+   257		if (!is_link_tsm(tsm_dev))
+   258			return -ENXIO;
+   259	
+   260		rc = pci_tsm_connect(pdev, tsm_dev);
+   261		if (rc)
+   262			return rc;
+   263		return len;
+   264	}
+   265	static DEVICE_ATTR_RW(connect);
+   266	
+   267	static int remove_fn(struct pci_dev *pdev, void *data)
+   268	{
+   269		tsm_remove(pdev->tsm);
+   270		return 0;
+   271	}
+   272	
+   273	static void __pci_tsm_disconnect(struct pci_dev *pdev)
+   274	{
+   275		struct pci_tsm_pf0 *tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
+   276		const struct pci_tsm_ops *ops = to_pci_tsm_ops(pdev->tsm);
+   277	
+   278		/* disconnect() mutually exclusive with subfunction pci_tsm_init() */
+ > 279		lockdep_assert_held_write(&pci_tsm_rwsem);
+   280	
+   281		/*
+   282		 * disconnect() is uninterruptible as it may be called for device
+   283		 * teardown
+   284		 */
+   285		guard(mutex)(&tsm_pf0->lock);
+   286		pci_tsm_walk_fns_reverse(pdev, remove_fn, NULL);
+   287		ops->disconnect(pdev);
+   288	}
+   289	
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
---8323329-1313621138-1798721100=:4077--
