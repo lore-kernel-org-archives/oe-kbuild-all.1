@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798749744;
-	b=DP2G8WeXulc8M2Sg7IQpwuFsX47zc6Xzi+/L9CjzLuFjfy7aKrYO4lziF0xPxeLKEhpA
-	 HwV3uFX8OYW6QtzFt24QHAyg4id3WwRm/7UYCPQm/rfUhGJx+Id36XLyv4dmh6IP7ibKh
-	 INuUzIsf0mpionlP2gHZ8OjTLTP74SqGYbSyvhl76t13O7UsHVszDrJBv/24yoeAD43Vo
-	 ytEgXd3wpMCt+JzIzwq25gfY40yg6SSoLVH1CkQGfd0CJZR0SjlkWNXZuTg5TS8U+z195
-	 ThDeaS2LTfWNMDsNM5l7IhPJuly7zR+RWbtGu0btYvWm3LW0ZZprsHTmZ8LxfKyQ6Fw==
+	t=1798750403;
+	b=LsMyXh5LUE1xxLfue6dkTU8epf2w+yWLgYsPV/8gQdJOlHpOisVA5ZmsS98vI6KOmzjS
+	 kDet42u5EbCTkkz9VlmF97OMRs4Q4naNH1vA60SMQDMncafBHZcZywoAXYA7dXldOqF+w
+	 DsForgt30QC2v8L4vQhA+RoN8ke+1iSxCWm+DBKhaDMAHOQ5Ec1ia7zV6oIiP8UFipH9h
+	 lY6hF7UEHuO1ZxxeQAddnqegiuemiiFuW7/MV8jsKz4r5hKFECWz2XDXRBydcw5uGXx2h
+	 VOPwPacPJNGUnkz5lRcDdgl/K2pa9LwsoIjbxojvKAE5FZhubbVUupAHxGbHC2oI9uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798749744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798750403;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=ycJwgNmk2YjViWYfoCv8CxKBaPyh+imIkwj3gMY8IJY=;
-	b=er1Dmf2kxzIC376gypClcIy7VX2KVAfn7wjh1c6SzuDPmyyMU/RdOoP/2x2A+6kP6myM
-	 HwO1omr7bkiZym431pLpqhBTFNk2s+Vn6xAwSoYCagH2g9zPkAkHs+yd2sk0SLfnEv2pi
-	 D9DGh2MV0sV2y00DbPmadHMAc2UiGSpBTib37vCcA7uEg+ru6LOo82zH/8R9TEtroGcjx
-	 AbFqlERaMKr/3gBAXSecqsXw3leGkXc2JlEhYcdA9ptN9qzgp49m3NcJ9auwUeKYTu8Op
-	 BWBDO62Rnc+dZxxCb5HVk8wcBjx7tYIhssoPt8GaiKsFN8MwZ93glrbWI61ciu10DHQ==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=iApRWtKQVshmwTXT6GrA8XiIXP74supkirWOnalzoQA=;
+	b=aq7UhStg0Vi2k9gUKB90isXgSQ0mlntiOTup2eQLsMcgWZ6hKE8/MYMYEigoYuSNUop6
+	 iMufnWQiRZVT61y4jbCYqB9B2kzMEizjBr2fOhYYgv/9r2wbr/JypX2CZ9dwsQ2BzHhqR
+	 VD5C+dvpGySARXQnILErudwsN+k89n7p7fpwAQbfyWvYxfNZJVbeAMxvCEgBBvNdrcGWi
+	 w/ISO0bckPUi5pyV2FCleNCNJV0oIrj1T8x6l01EmVhnhnvyKie41vlIsIDuR+rOaC5xu
+	 f2q+4sLApHJbQYW3g0jBR8U3wFYn5kucyKl0d3Zu4wXQrDeKVL7O95ukQ9gF+VHUgmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y43kZ6xI;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BsSS3cay;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E52D0606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 20:42:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E52D0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26CA606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 20:53:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B26CA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y43kZ6xI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BsSS3cay
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798749742; x=1830285742;
-  h=date:from:to:cc:subject:message-id;
-  bh=ycJwgNmk2YjViWYfoCv8CxKBaPyh+imIkwj3gMY8IJY=;
-  b=Y43kZ6xIHfYX4uYx9xzkEgUcIg7fKmLk5yl6YzrZlQw2xMZQqxrsv+uw
-   KB43fblD4Pkni+iVbF0R9MnLeNEYiEGOuy/hLxUa7xj2O6tX+Gux2xfyu
-   D2IdE3nuioA2d2X9153mxoNmTHf6UmvcZe26c3MIluHRppM15t87pWS5B
-   NrIDu52M3NjrKPtXKVQ4bULj7TrV1TjtXyF23FFaM0IHB0gVM8Ejl3ctY
-   CCfkIv6suMEvZ9rKOO2oJfv/zTH23TH56R7NbYKd0FY0fN5oyAq+i25JG
-   G8ViY6HCKdSIOR8DMBe8BbL6IRF0AOHoI8trEKVFP5Ky9RkDbI4H42UG+
+  t=1798750403; x=1830286403;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=YstMPARvOPKioZAptZWpJ2JwdeAUATu38XW/5ys7he0=;
+  b=BsSS3cayHbWLztgf3a6zwrRU0ptMTyF9KF6vSsyT16lnDe442SLgEbo4
+   RwRxjuhCehu8VQfknAedkS30XoCjHbiES63PB7glExC6yIeC5iYyE87ZT
+   Cx1ju7vMQ9J05UpJHUVy87eIlSKRJjq9GgserSTznYfjBYLtjVILOlGDY
+   8dPnMBHYlFLMLqwNiYV/oyNUxNxujQasdAX5NNsO5NpSAZNFNMUm/r+WX
+   ms0xnrjClf5FaLqnNc7HoA3zE/4frMNzDNiro+c16NoNcDn+aVtBOiaKp
+   SU/zuwCxR62XZLV/ApRsEFa9NA2JMWmmFQ6Z7IcpN9vDHjjUm0154Cq/B
    Q==;
-X-CSE-ConnectionGUID: r9Pueh+MRfebj67d6cRCEA==
-X-CSE-MsgGUID: nFTq1yHpQ2u+KTbMYtlyrw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7664336"
+X-CSE-ConnectionGUID: xjpugoD1TYqDJUVWInbVSw==
+X-CSE-MsgGUID: GwH97ySLToqZVxUK90mYjw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="2399326"
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7664336"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 12:42:22 -0800
-X-CSE-ConnectionGUID: j8WYjV8YTFqENw14nzGjiA==
-X-CSE-MsgGUID: LAZcRbUsSwKFjhIaJJA6Cw==
+   d="scan'208";a="2399326"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 12:53:22 -0800
+X-CSE-ConnectionGUID: 06lTmbeTRo2nSZs1CqB9BA==
+X-CSE-MsgGUID: jcrBf6TdQ4uEgEFaSrCUMg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="22917597"
+   d="scan'208";a="18794751"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 31 Dec 2026 12:42:20 -0800
+  by orviesa009.jf.intel.com with ESMTP; 31 Dec 2026 12:53:21 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjMyX-000000000bH-48ic;
-	Thu, 31 Dec 2026 20:42:17 +0000
-Date: Thu, 31 Dec 2026 21:42:10 +0100
+	id 1xjN9C-000000000bj-1IRs;
+	Thu, 31 Dec 2026 20:53:18 +0000
+Date: Thu, 31 Dec 2026 21:52:38 +0100
 From: kernel test robot <lkp@intel.com>
-To: Frank Wunderlich <frank-w@public-files.de>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [frank-w-bpi-r2-4.14:7.4-main 161/216]
- arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb:
- pwm-fan (pwm-fan): '#thermal-sensor-cells' does not match any of the regexes:
- '^pinctrl-[0-9]+$'
-Message-ID: <20261231213541.UKz79RhO-lkp@intel.com>
+To: =?utf-8?Q?"Micha=C5=82?= Winiarski" <michal.winiarski@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: drivers/gpu/drm/xe/xe_sriov_packet.c:27:1-20:
+ pf_pick_pending() asserts pf_migration_mutex(xe,vfid) is held but lacks
+ __must_hold(pf_migration_mutex(xe,vfid)) or
+ __must_hold_shared(pf_migration_mutex(xe,vfid))
+Message-ID: <20261231214259.yX8h7wj1-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,152 +81,58 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 
-tree:   https://github.com/frank-w/BPI-R2-4.14 7.4-main
-head:   73af3e676748511dee7ffef0cba45933dc71806a
-commit: cd9dd24f7770b4acadcc8bc90a12dcc9e699bdb5 [161/216] clk: mediatek: add clock driver for mt7987 from sdk
-config: arm64-allnoconfig (https://download.01.org/0day-ci/archive/20261231/20261231213541.UKz79RhO-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-dtschema: 2026.13.dev3+g7f5e7dc51
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231213541.UKz79RhO-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   98540d5e5c12be07ea1ea735db8e9f76a9eb5b51
+commit: 1ed30397c0b92b97381dbd11362fdbbf93e046d2 drm/xe/pf: Add support for encap/decap of bitstream to/from packet
+date:   1 year, 2 months ago
+config: s390-randconfig-r2101-20261230 (https://download.01.org/0day-ci/archive/20261231/20261231214259.yX8h7wj1-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 1ed30397c0b9 ("drm/xe/pf: Add support for encap/decap of bitstream to/from packet")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231213541.UKz79RhO-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231214259.yX8h7wj1-lkp@intel.com/
 
-dtcheck warnings: (new ones prefixed by >>)
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: /soc_clksys/syscon@10060000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys0', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: /soc_clksys/syscon@10060000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys0', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: /soc_clksys/syscon@10060000/pcs: failed to match any schema with compatible: ['mediatek,mt7987-sgmii']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: /soc_clksys/syscon@10070000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys1', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: /soc_clksys/syscon@10070000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys1', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: /soc_clksys/syscon@10070000/pcs: failed to match any schema with compatible: ['mediatek,mt7987-sgmii']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: /soc_clksys/mcusys@10400000: failed to match any schema with compatible: ['mediatek,mt7987-mcusys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: /soc_clksys/syscon@15000000: failed to match any schema with compatible: ['mediatek,mt7987-ethdma', 'mediatek,mt7987-ethsys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: /soc_clksys/syscon@15000000: failed to match any schema with compatible: ['mediatek,mt7987-ethdma', 'mediatek,mt7987-ethsys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: /soc_clksys/syscon@15000000/reset-controller: failed to match any schema with compatible: ['ti,syscon-reset']
->> arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: pwm-fan (pwm-fan): '#thermal-sensor-cells' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/hwmon/pwm-fan.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: /reserved-memory/wmcpu-reserved@50000000: failed to match any schema with compatible: ['mediatek,wmcpu-reserved']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: soc (simple-bus): wed: 'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: soc (simple-bus): trng@1020f000: 'anyOf' conditional failed, one must be fixed:
-   	'reg' is a required property
-   	'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: /soc/hwver@8000000: failed to match any schema with compatible: ['mediatek,hwver', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nand.dtb: /soc/infra_bus_prot@1000310c: failed to match any schema with compatible: ['mediatek,infracfg_ao_bus_hang_prot']
---
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: /soc_clksys/syscon@10060000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys0', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: /soc_clksys/syscon@10060000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys0', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: /soc_clksys/syscon@10060000/pcs: failed to match any schema with compatible: ['mediatek,mt7987-sgmii']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: /soc_clksys/syscon@10070000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys1', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: /soc_clksys/syscon@10070000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys1', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: /soc_clksys/syscon@10070000/pcs: failed to match any schema with compatible: ['mediatek,mt7987-sgmii']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: /soc_clksys/mcusys@10400000: failed to match any schema with compatible: ['mediatek,mt7987-mcusys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: /soc_clksys/syscon@15000000: failed to match any schema with compatible: ['mediatek,mt7987-ethdma', 'mediatek,mt7987-ethsys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: /soc_clksys/syscon@15000000: failed to match any schema with compatible: ['mediatek,mt7987-ethdma', 'mediatek,mt7987-ethsys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: /soc_clksys/syscon@15000000/reset-controller: failed to match any schema with compatible: ['ti,syscon-reset']
->> arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: pwm-fan (pwm-fan): '#thermal-sensor-cells' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/hwmon/pwm-fan.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: /reserved-memory/wmcpu-reserved@50000000: failed to match any schema with compatible: ['mediatek,wmcpu-reserved']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: soc (simple-bus): wed: 'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: soc (simple-bus): trng@1020f000: 'anyOf' conditional failed, one must be fixed:
-   	'reg' is a required property
-   	'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: /soc/hwver@8000000: failed to match any schema with compatible: ['mediatek,hwver', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-emmc-nor.dtb: /soc/infra_bus_prot@1000310c: failed to match any schema with compatible: ['mediatek,infracfg_ao_bus_hang_prot']
---
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: /soc_clksys/syscon@10060000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys0', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: /soc_clksys/syscon@10060000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys0', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: /soc_clksys/syscon@10060000/pcs: failed to match any schema with compatible: ['mediatek,mt7987-sgmii']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: /soc_clksys/syscon@10070000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys1', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: /soc_clksys/syscon@10070000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys1', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: /soc_clksys/syscon@10070000/pcs: failed to match any schema with compatible: ['mediatek,mt7987-sgmii']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: /soc_clksys/mcusys@10400000: failed to match any schema with compatible: ['mediatek,mt7987-mcusys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: /soc_clksys/syscon@15000000: failed to match any schema with compatible: ['mediatek,mt7987-ethdma', 'mediatek,mt7987-ethsys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: /soc_clksys/syscon@15000000: failed to match any schema with compatible: ['mediatek,mt7987-ethdma', 'mediatek,mt7987-ethsys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: /soc_clksys/syscon@15000000/reset-controller: failed to match any schema with compatible: ['ti,syscon-reset']
->> arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: pwm-fan (pwm-fan): '#thermal-sensor-cells' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/hwmon/pwm-fan.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: /reserved-memory/wmcpu-reserved@50000000: failed to match any schema with compatible: ['mediatek,wmcpu-reserved']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: soc (simple-bus): wed: 'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: soc (simple-bus): trng@1020f000: 'anyOf' conditional failed, one must be fixed:
-   	'reg' is a required property
-   	'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: /soc/hwver@8000000: failed to match any schema with compatible: ['mediatek,hwver', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand.dtb: /soc/infra_bus_prot@1000310c: failed to match any schema with compatible: ['mediatek,infracfg_ao_bus_hang_prot']
---
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: /soc_clksys/syscon@10060000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys0', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: /soc_clksys/syscon@10060000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys0', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: /soc_clksys/syscon@10060000/pcs: failed to match any schema with compatible: ['mediatek,mt7987-sgmii']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: /soc_clksys/syscon@10070000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys1', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: /soc_clksys/syscon@10070000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys1', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: /soc_clksys/syscon@10070000/pcs: failed to match any schema with compatible: ['mediatek,mt7987-sgmii']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: /soc_clksys/mcusys@10400000: failed to match any schema with compatible: ['mediatek,mt7987-mcusys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: /soc_clksys/syscon@15000000: failed to match any schema with compatible: ['mediatek,mt7987-ethdma', 'mediatek,mt7987-ethsys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: /soc_clksys/syscon@15000000: failed to match any schema with compatible: ['mediatek,mt7987-ethdma', 'mediatek,mt7987-ethsys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: /soc_clksys/syscon@15000000/reset-controller: failed to match any schema with compatible: ['ti,syscon-reset']
->> arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: pwm-fan (pwm-fan): '#thermal-sensor-cells' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/hwmon/pwm-fan.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: /reserved-memory/wmcpu-reserved@50000000: failed to match any schema with compatible: ['mediatek,wmcpu-reserved']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: soc (simple-bus): wed: 'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: soc (simple-bus): trng@1020f000: 'anyOf' conditional failed, one must be fixed:
-   	'reg' is a required property
-   	'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: /soc/hwver@8000000: failed to match any schema with compatible: ['mediatek,hwver', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nor.dtb: /soc/infra_bus_prot@1000310c: failed to match any schema with compatible: ['mediatek,infracfg_ao_bus_hang_prot']
---
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: /soc_clksys/syscon@10060000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys0', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: /soc_clksys/syscon@10060000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys0', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: /soc_clksys/syscon@10060000/pcs: failed to match any schema with compatible: ['mediatek,mt7987-sgmii']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: /soc_clksys/syscon@10070000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys1', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: /soc_clksys/syscon@10070000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys1', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: /soc_clksys/syscon@10070000/pcs: failed to match any schema with compatible: ['mediatek,mt7987-sgmii']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: /soc_clksys/mcusys@10400000: failed to match any schema with compatible: ['mediatek,mt7987-mcusys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: /soc_clksys/syscon@15000000: failed to match any schema with compatible: ['mediatek,mt7987-ethdma', 'mediatek,mt7987-ethsys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: /soc_clksys/syscon@15000000: failed to match any schema with compatible: ['mediatek,mt7987-ethdma', 'mediatek,mt7987-ethsys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: /soc_clksys/syscon@15000000/reset-controller: failed to match any schema with compatible: ['ti,syscon-reset']
->> arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: pwm-fan (pwm-fan): '#thermal-sensor-cells' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/hwmon/pwm-fan.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: /reserved-memory/wmcpu-reserved@50000000: failed to match any schema with compatible: ['mediatek,wmcpu-reserved']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: soc (simple-bus): wed: 'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: soc (simple-bus): trng@1020f000: 'anyOf' conditional failed, one must be fixed:
-   	'reg' is a required property
-   	'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: /soc/hwver@8000000: failed to match any schema with compatible: ['mediatek,hwver', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-1pci2lane.dtb: /soc/infra_bus_prot@1000310c: failed to match any schema with compatible: ['mediatek,infracfg_ao_bus_hang_prot']
---
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: /soc_clksys/syscon@10060000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys0', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: /soc_clksys/syscon@10060000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys0', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: /soc_clksys/syscon@10060000/pcs: failed to match any schema with compatible: ['mediatek,mt7987-sgmii']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: /soc_clksys/syscon@10070000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys1', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: /soc_clksys/syscon@10070000: failed to match any schema with compatible: ['mediatek,mt7987-sgmiisys', 'mediatek,mt7987-sgmiisys1', 'syscon', 'simple-mfd']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: /soc_clksys/syscon@10070000/pcs: failed to match any schema with compatible: ['mediatek,mt7987-sgmii']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: /soc_clksys/mcusys@10400000: failed to match any schema with compatible: ['mediatek,mt7987-mcusys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: /soc_clksys/syscon@15000000: failed to match any schema with compatible: ['mediatek,mt7987-ethdma', 'mediatek,mt7987-ethsys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: /soc_clksys/syscon@15000000: failed to match any schema with compatible: ['mediatek,mt7987-ethdma', 'mediatek,mt7987-ethsys', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: /soc_clksys/syscon@15000000/reset-controller: failed to match any schema with compatible: ['ti,syscon-reset']
->> arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: pwm-fan (pwm-fan): '#thermal-sensor-cells' does not match any of the regexes: '^pinctrl-[0-9]+$'
-   	from schema $id: http://devicetree.org/schemas/hwmon/pwm-fan.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: /reserved-memory/wmcpu-reserved@50000000: failed to match any schema with compatible: ['mediatek,wmcpu-reserved']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: soc (simple-bus): wed: 'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: soc (simple-bus): trng@1020f000: 'anyOf' conditional failed, one must be fixed:
-   	'reg' is a required property
-   	'ranges' is a required property
-   	from schema $id: http://devicetree.org/schemas/simple-bus.yaml
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: /soc/hwver@8000000: failed to match any schema with compatible: ['mediatek,hwver', 'syscon']
-   arch/arm64/boot/dts/mediatek/mt7987a-bananapi-bpi-r4-lite-sd-nand-2pci1lane.dtb: /soc/infra_bus_prot@1000310c: failed to match any schema with compatible: ['mediatek,infracfg_ao_bus_hang_prot']
+cocci warnings: (new ones prefixed by >>)
+>> drivers/gpu/drm/xe/xe_sriov_packet.c:27:1-20: pf_pick_pending() asserts pf_migration_mutex(xe,vfid) is held but lacks __must_hold(pf_migration_mutex(xe,vfid)) or __must_hold_shared(pf_migration_mutex(xe,vfid))
+>> drivers/gpu/drm/xe/xe_sriov_packet.c:37:1-20: pf_pick_descriptor() asserts pf_migration_mutex(xe,vfid) is held but lacks __must_hold(pf_migration_mutex(xe,vfid)) or __must_hold_shared(pf_migration_mutex(xe,vfid))
+>> drivers/gpu/drm/xe/xe_sriov_packet.c:46:1-20: pf_pick_trailer() asserts pf_migration_mutex(xe,vfid) is held but lacks __must_hold(pf_migration_mutex(xe,vfid)) or __must_hold_shared(pf_migration_mutex(xe,vfid))
+
+vim +27 drivers/gpu/drm/xe/xe_sriov_packet.c
+
+    22	
+    23	static struct xe_sriov_packet **pf_pick_pending(struct xe_device *xe, unsigned int vfid)
+    24	{
+    25		xe_assert(xe, IS_SRIOV_PF(xe));
+    26		xe_assert(xe, vfid <= xe_sriov_pf_get_totalvfs(xe));
+  > 27		lockdep_assert_held(pf_migration_mutex(xe, vfid));
+    28	
+    29		return &xe->sriov.pf.vfs[vfid].migration.pending;
+    30	}
+    31	
+    32	static struct xe_sriov_packet **
+    33	pf_pick_descriptor(struct xe_device *xe, unsigned int vfid)
+    34	{
+    35		xe_assert(xe, IS_SRIOV_PF(xe));
+    36		xe_assert(xe, vfid <= xe_sriov_pf_get_totalvfs(xe));
+  > 37		lockdep_assert_held(pf_migration_mutex(xe, vfid));
+    38	
+    39		return &xe->sriov.pf.vfs[vfid].migration.descriptor;
+    40	}
+    41	
+    42	static struct xe_sriov_packet **pf_pick_trailer(struct xe_device *xe, unsigned int vfid)
+    43	{
+    44		xe_assert(xe, IS_SRIOV_PF(xe));
+    45		xe_assert(xe, vfid <= xe_sriov_pf_get_totalvfs(xe));
+  > 46		lockdep_assert_held(pf_migration_mutex(xe, vfid));
+    47	
+    48		return &xe->sriov.pf.vfs[vfid].migration.trailer;
+    49	}
+    50	
 
 -- 
 0-DAY CI Kernel Test Service
