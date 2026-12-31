@@ -1,77 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798752864;
-	b=ttmVBfVNxtE23mn/y6YWCA0JMXOAQONH4tUg6nSXadaOWZad0nEg/kCXOUiBe+2pSxeB
-	 oznRYDgSR5WHAR3cx8AjQu8PruMrc6odKgL08Di7+KMHSHfAyHKWu8H6NAGNSzAXR9r91
-	 Ws9i/wy6KEXVbyLUTbS5FsV+W+NMV/5/FLkCBCOXGqsety/U1CqDgBCwR5qP40J3YTNHK
-	 onRv8AzknINokT0UgESdWA9q7pI23pFTPXGBEyH8Rj2nWyNV/dFHLZQl2Q2gbEZIZOoCG
-	 sIywGwIKSbO9rk29w87XgbL92G+Fb91iRc3fqk1v/oYxC9BKavoP+XTAOkwHcj0WRNw==
+	t=1798753464;
+	b=c/KjgWGIZBRM3ZHtCB79BpZXh4hjHFrlYEIePyIZBNSyI9HjEfEO5za+L+BDejAaF2Qo
+	 zaFHnuAzIUxSAC4lbsvoUOuxTUV5Hmulfxgkx8QRsmZIW+cpGkOYplgPrMq7Hv2IULIU+
+	 64DCByCNA7m9BcnFxfpniPt0cnbuuro9iKy752kSM7llnDVM1jgK8EnL474jX89BsxjDd
+	 M3qZD1FOen7xGGYom5727a/xEfDqRZyS3pRKT9VgjFUkuGbNMfVGOjGiUhnQN/A84ORkx
+	 VLfP1ow3UN4Xh1V/KLTs63K6kUasFyMQ2Buq5Yve337yc1ZYzj14wdMn+99EnSl9FjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798752864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798753464;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=FXU5sn6u3vqTmvdD/2dwfYp9G9R1BCjHer5qJIP8m6c=;
-	b=PbL+7cJbcZlTfcXfmuG2sK3kItIRcYwMgdt1oe9j9NP4+7XG1YVtvUa38yn7dfDhwJux
-	 Vnc3sOf4rT8eHlvkFsG+HvEjgEyzbkpPIOXRvpd5G4BltVIaLAd9tTDNzLkIWJY8EZgGt
-	 JbR5jdIs5/OT4DprLT3dK8Ik6zigMk5VNFXVbOiG5vupCy3qokC5pkB27MchcnAZt7m86
-	 JykLawa10x1tF7dg7LewR4SscbE1DPfF9UeRLMI3QuL5iMGjnGxZry83a+nH+VzsdwB7D
-	 SH8gdr1N56LMTSeatS76PPmsSy7kD4F7EtEnZjTv/1hjGgqxb9iBYLQsfajd9QWPNAw==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=bsrpBZqLIbE7S46bvVepyW7/Qh4t/c/oxfhaSfO55jI=;
+	b=XBCfKh404N0WxVQxrPC0An2bHHDCWhPI9VEYP3zeZ6Bzsnlncl8/lKd9fYuxFntXiU1o
+	 dgoImiwMnqWLlTdkJz6NeV6Q0Punh9XOEqK5KZrCpuxZr5aDtffnYpTePxDBiKudnlC/A
+	 saFlWgHNFIAXB/KdWXv/GmmEJE0rg0z8uwc/Jkj8TsGjoiARJrk1eQldTRRqBXin8mrKa
+	 t82vIjBA/G+vepojFyNRhWssw+c57oUHtetNC8TMMgagH8BRg3gy/caQqZtBTWfylQSCg
+	 vVa3n+vWrnXzCz1gPv9ha9o9vDrfzxe47Nv1yNhC1goBxIRMqssLcoQyyzqBN/tWL2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g8k+OvRf;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=joa6D9x0;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 711D4606A687
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 21:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 711D4606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4446606A683
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 21:44:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4446606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g8k+OvRf
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=joa6D9x0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798752865; x=1830288865;
-  h=date:from:to:cc:subject:message-id;
-  bh=FXU5sn6u3vqTmvdD/2dwfYp9G9R1BCjHer5qJIP8m6c=;
-  b=g8k+OvRfPb41h1KOH9Z/gRrmrAgKerdmvqe1g0oaepVhw+wQksoorTBp
-   aPi+RsYIped47EOolGCXxn7BAvnRyYMsywIAUuF1vogBIz6WLR+PyYg6u
-   mV8nxCIVsj/q190mwxXgGXYY7edlqXxXhF/KdX58c3MHB2MxWs6OUabzs
-   GP+K3cwaLndBCY2HLPuHaRXwq4+V8De/r6T1pLQDMQc6kXZehGdRvjS65
-   iu9JIRT9UnHii/XOCChgx47D4o3kxcMLY9JsVpltOEmN+f2lf598bJo+s
-   srqMdiApulORLHNqkwwM4n+UHV40uVnIwadAQuU8prcDqtqc5EtocZUC6
+  t=1798753464; x=1830289464;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=bsrpBZqLIbE7S46bvVepyW7/Qh4t/c/oxfhaSfO55jI=;
+  b=joa6D9x0i8soa4F3c3C+D14eh4+5ztLeifGWCWcMLmTraK2M5Ngtgs7/
+   ZqiPsqKeXw2WG4mAdiJVIfwLbI4DMseC1GTQL5T0i88AHEGmJpJtWJvvC
+   iYewNBbUsyzSbh+n5If4RPhwHbDAd9rrFLFpRFJQPoEYqiv5I9ZePgm4n
+   wzizXWOFerPLnvF/HAZZR54M8tN87CpKKIKx3wicSBqKVrNdKwmBxPzLS
+   LKm3KsowYLhrgrq2s4bmXrwmQsBmIPf2+5qP5l4l+el+kuh1g2Rt87G3+
+   w/XLVmjVkQGj4JGc6jx+4U1ShsRqQJ4vaCITB+50ChseVsB1Wj9is2Odo
    Q==;
-X-CSE-ConnectionGUID: zzvtNACITyOtnPVzve2y+w==
-X-CSE-MsgGUID: Pk+snvK/TKSUS2B0EBd5vw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7610686"
+X-CSE-ConnectionGUID: jQX2tTPkTwiRVD+b2YA/+A==
+X-CSE-MsgGUID: HDVfKLouQPOyOLE84stAxg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7598964"
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7610686"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 13:34:23 -0800
-X-CSE-ConnectionGUID: 7PKtajSpRTyj8r2TMqR/2Q==
-X-CSE-MsgGUID: 9po2J1acSrqEE06xxlrkWQ==
+   d="scan'208";a="7598964"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 13:44:24 -0800
+X-CSE-ConnectionGUID: 678hrf+/ToyX/e/iJwNCEw==
+X-CSE-MsgGUID: TaOvqUCbRIS75K5Rqv/klw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="20814564"
+   d="scan'208";a="20823510"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 31 Dec 2026 13:34:21 -0800
+  by orviesa006.jf.intel.com with ESMTP; 31 Dec 2026 13:44:21 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjNmt-000000000cT-0KIG;
-	Thu, 31 Dec 2026 21:34:19 +0000
-Date: Thu, 31 Dec 2026 22:33:35 +0100
+	id 1xjNwZ-000000000cl-1Jto;
+	Thu, 31 Dec 2026 21:44:19 +0000
+Date: Thu, 31 Dec 2026 22:44:09 +0100
 From: kernel test robot <lkp@intel.com>
-To: Jeff Layton <jlayton@kernel.org>
+To: "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>
 Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Chuck Lever <cel@kernel.org>
-Subject: fs/nfsd/nfs4state.c:1088:1-20: nfsd4_unhash_cpntf_state()
- asserts &nn->s2s_cp_lock is held but lacks __must_hold(&nn->s2s_cp_lock) or
- __must_hold_shared(&nn->s2s_cp_lock)
-Message-ID: <20261231222310.krc0NxJh-lkp@intel.com>
+ Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
+Subject: drivers/gpu/drm/xe/xe_sriov_pf_provision.c:43:1-20:
+ pf_provision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks
+ __must_hold(xe_sriov_pf_master_mutex(xe)) or
+ __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+Message-ID: <20261231224310.ygcBh58B-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,65 +82,50 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   60033c8dd82da88b3dc7bfdd0895dfcea7017078
-commit: 3b0c3595db99bb4bebd7c8aa8a36f3c50e411bb7 nfsd: revoke copy-notify stateids before dropping their reference
-date:   5 months ago
-config: x86_64-randconfig-2105-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231222310.krc0NxJh-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+commit: 5fde66fb43d806709909d97382bc952d0136b544 drm/xe/pf: Provision VFs under mutex
+date:   7 weeks ago
+config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261231/20261231224310.ygcBh58B-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 3b0c3595db99 ("nfsd: revoke copy-notify stateids before dropping their reference")
+| Fixes: 5fde66fb43d8 ("drm/xe/pf: Provision VFs under mutex")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231222310.krc0NxJh-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231224310.ygcBh58B-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
-   fs/nfsd/nfs4state.c:2072:1-20: nfsd4_revoke_states() asserts &nfsd_mutex is held but lacks __must_hold(&nfsd_mutex) or __must_hold_shared(&nfsd_mutex); check prototype
-   fs/nfsd/nfs4state.c:2160:1-20: nfsd4_revoke_export_states() asserts &nfsd_mutex is held but lacks __must_hold(&nfsd_mutex) or __must_hold_shared(&nfsd_mutex); check prototype
-   fs/nfsd/nfs4state.c:587:1-20: find_openstateowner_str() asserts &clp->cl_lock is held but lacks __must_hold(&clp->cl_lock) or __must_hold_shared(&clp->cl_lock)
-   fs/nfsd/nfs4state.c:5607:1-20: hash_openowner() asserts &clp->cl_lock is held but lacks __must_hold(&clp->cl_lock) or __must_hold_shared(&clp->cl_lock)
-   fs/nfsd/nfs4state.c:8760:1-20: find_lockowner_str_locked() asserts &clp->cl_lock is held but lacks __must_hold(&clp->cl_lock) or __must_hold_shared(&clp->cl_lock)
-   fs/nfsd/nfs4state.c:628:1-20: find_writeable_file_locked() asserts &f->fi_lock is held but lacks __must_hold(&f->fi_lock) or __must_hold_shared(&f->fi_lock)
-   fs/nfsd/nfs4state.c:653:1-20: find_readable_file_locked() asserts &f->fi_lock is held but lacks __must_hold(&f->fi_lock) or __must_hold_shared(&f->fi_lock)
-   fs/nfsd/nfs4state.c:693:1-20: find_any_file_locked() asserts &f->fi_lock is held but lacks __must_hold(&f->fi_lock) or __must_hold_shared(&f->fi_lock)
-   fs/nfsd/nfs4state.c:765:1-20: nfs4_resolve_deny_conflicts_locked() asserts &fp->fi_lock is held but lacks __must_hold(&fp->fi_lock) or __must_hold_shared(&fp->fi_lock)
-   fs/nfsd/nfs4state.c:793:1-20: __nfs4_file_get_access() asserts &fp->fi_lock is held but lacks __must_hold(&fp->fi_lock) or __must_hold_shared(&fp->fi_lock)
-   fs/nfsd/nfs4state.c:804:1-20: nfs4_file_get_access() asserts &fp->fi_lock is held but lacks __must_hold(&fp->fi_lock) or __must_hold_shared(&fp->fi_lock)
-   fs/nfsd/nfs4state.c:1463:1-20: nfs4_delegation_exists() asserts &fp->fi_lock is held but lacks __must_hold(&fp->fi_lock) or __must_hold_shared(&fp->fi_lock)
-   fs/nfsd/nfs4state.c:1494:1-20: hash_delegation_locked() asserts &fp->fi_lock is held but lacks __must_hold(&fp->fi_lock) or __must_hold_shared(&fp->fi_lock)
-   fs/nfsd/nfs4state.c:5637:1-20: nfsd4_find_existing_open() asserts &fp->fi_lock is held but lacks __must_hold(&fp->fi_lock) or __must_hold_shared(&fp->fi_lock)
-   fs/nfsd/nfs4state.c:4015:1-20: find_confirmed_client() asserts &nn->client_lock is held but lacks __must_hold(&nn->client_lock) or __must_hold_shared(&nn->client_lock)
-   fs/nfsd/nfs4state.c:4024:1-20: find_unconfirmed_client() asserts &nn->client_lock is held but lacks __must_hold(&nn->client_lock) or __must_hold_shared(&nn->client_lock)
-   fs/nfsd/nfs4state.c:4036:1-20: find_confirmed_client_by_name() asserts &nn->client_lock is held but lacks __must_hold(&nn->client_lock) or __must_hold_shared(&nn->client_lock)
-   fs/nfsd/nfs4state.c:4043:1-20: find_unconfirmed_client_by_name() asserts &nn->client_lock is held but lacks __must_hold(&nn->client_lock) or __must_hold_shared(&nn->client_lock)
->> fs/nfsd/nfs4state.c:1088:1-20: nfsd4_unhash_cpntf_state() asserts &nn->s2s_cp_lock is held but lacks __must_hold(&nn->s2s_cp_lock) or __must_hold_shared(&nn->s2s_cp_lock)
-   fs/nfsd/nfs4state.c:1977:1-20: revoke_ol_stid() asserts &stp->st_mutex is held but lacks __must_hold(&stp->st_mutex) or __must_hold_shared(&stp->st_mutex)
-   fs/nfsd/nfs4state.c:1879:1-20: nfs4_openowner_unhashed() asserts &oo->oo_owner.so_client->cl_lock is held but lacks __must_hold(&oo->oo_owner.so_client->cl_lock) or __must_hold_shared(&oo->oo_owner.so_client->cl_lock)
-   fs/nfsd/nfs4state.c:1844:1-20: release_open_stateid_locks() asserts &open_stp->st_stid.sc_client->cl_lock is held but lacks __must_hold(&open_stp->st_stid.sc_client->cl_lock) or __must_hold_shared(&open_stp->st_stid.sc_client->cl_lock)
-   fs/nfsd/nfs4state.c:8841:1-20: find_lock_stateid() asserts &ost->st_stid.sc_client->cl_lock is held but lacks __must_hold(&ost->st_stid.sc_client->cl_lock) or __must_hold_shared(&ost->st_stid.sc_client->cl_lock)
-   fs/nfsd/nfs4state.c:1782:1-20: unhash_lock_stateid() asserts &stp->st_stid.sc_client->cl_lock is held but lacks __must_hold(&stp->st_stid.sc_client->cl_lock) or __must_hold_shared(&stp->st_stid.sc_client->cl_lock)
-   fs/nfsd/nfs4state.c:1857:1-20: unhash_open_stateid() asserts &stp->st_stid.sc_client->cl_lock is held but lacks __must_hold(&stp->st_stid.sc_client->cl_lock) or __must_hold_shared(&stp->st_stid.sc_client->cl_lock)
-   fs/nfsd/nfs4state.c:1714:1-20: unhash_ol_stateid() asserts &stp->st_stateowner->so_client->cl_lock is held but lacks __must_hold(&stp->st_stateowner->so_client->cl_lock) or __must_hold_shared(&stp->st_stateowner->so_client->cl_lock)
+>> drivers/gpu/drm/xe/xe_sriov_pf_provision.c:43:1-20: pf_provision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:61:1-20: pf_unprovision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:123:1-20: pf_reprovision_default() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:397:1-20: pf_bulk_apply_priority() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
 
-vim +1088 fs/nfsd/nfs4state.c
+vim +43 drivers/gpu/drm/xe/xe_sriov_pf_provision.c
 
-  1081	
-  1082	/*
-  1083	 * Unhash from the IDR and sc_cp_list. Gated on list_empty() to avoid
-  1084	 * evicting a recycled so_id.
-  1085	 */
-  1086	static void nfsd4_unhash_cpntf_state(struct nfsd_net *nn, struct nfs4_cpntf_state *cps)
-  1087	{
-> 1088		lockdep_assert_held(&nn->s2s_cp_lock);
-  1089	
-  1090		if (!list_empty(&cps->cp_list)) {
-  1091			list_del_init(&cps->cp_list);
-  1092			idr_remove(&nn->s2s_cp_stateids, cps->cp_stateid.cs_stid.si_opaque.so_id);
-  1093		}
-  1094	}
-  1095	
+    35	
+    36	static int pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs)
+    37	{
+    38		struct xe_gt *gt;
+    39		unsigned int id;
+    40		int result = 0;
+    41		int err;
+    42	
+  > 43		lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
+    44	
+    45		for_each_gt(gt, xe, id) {
+    46			err = xe_gt_sriov_pf_config_set_fair_sched_locked(gt, num_vfs);
+    47			result = result ?: err;
+    48			err = xe_gt_sriov_pf_config_set_fair_locked(gt, VFID(1), num_vfs);
+    49			result = result ?: err;
+    50		}
+    51	
+    52		return result;
+    53	}
+    54	
 
 -- 
 0-DAY CI Kernel Test Service
