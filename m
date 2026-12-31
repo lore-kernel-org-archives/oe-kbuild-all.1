@@ -1,75 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798732604;
-	b=ZQjPnO7WGNPkNMF+XcQZ+bqttyiJpXEqAqmyUU/x2ky/KRxJeOgZtHiDKjFg0H/zpwDy
-	 XEDnRBSuRvkh+KTaLkqA7iQXHajILIeN1UopG7nHWr6SO4pGrdkjyz8BQYGrFisCnjWxI
-	 EfXvWNgm/JZM7krXGsqAodhviFnElACXiC/Q7J6Phh2ZSf+ygQVrS0bMOeydZK6Ax1/33
-	 cTwt+XolBo8yamREMrwHdig/ELxQqx1u57nAiukcrBLz9kdSnW8fzRns5CE5659w/rvVh
-	 WP5lqu2vFUwSuuHEJ08XyKRsWRp1sfniNCQcAUkoWlsIUO/ACK7SOVDeB09AvclQkqA==
+	t=1798733485;
+	b=LckWrk3eaVPTi0wt1HWnVPBxRQjjInkq8Q2wx/85HR9ANoleQcN71mcRfDG4bCJwR97T
+	 9/C33lkpdKjc1qM9o04M3C2JIGjnMvblvBCDn95SEwX/ccBuSOrjkulBrw9vID94wrXb6
+	 wbdk2LB8itguqnejHsNUYsnhgSpJwxVq9Yvs+wGNo94rJiCSkDIb5U4XhE3Ey1uqaAwhg
+	 Uxv06Yvm/wk7wo6GHh29evC2m47EPJzWBT93sDvZNI/CXSsaH3AEfwv0dd+CXPOEDI4/q
+	 jHwhYxJw0zx9l8DoFZN9FsGvsMGrR5xX57HkL9AazDekXOwKwTqTabmi7Cv1uQ3RPJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798732604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798733485;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=i8YPCwCX2vecOimio4h9fxaB6oCw36H8dv6yaVZbumM=;
-	b=0lhLHL2jVfsLRrQTBDqHh7VC+Wj1E09bP37fA7KTx3RXx9h4oyO/XpSh9XzbjcE+w89/
-	 cc70uSgBQm2lrkEXMDJhtURRhL2lSYShpikFYccZ0Hp5k4JAc5puTBD4/H0wKcCDVfhwG
-	 gBrc+Hpg0T3Tq5IQBEI/dAcEByeOzDZqP7vi9RSfPB+MQ8H5UoYn/9X+Pliu7x+bptNTk
-	 mJbOxkaLX7jFewRfo0dCi5TbpTrEiHp3iXoCPUbD4K3CVLsGJRQjngUDECeAV3H7AD560
-	 eQgQIremHWvNYQlO7lba8Q6arSv593d9C4C4ByvrYoXDylyQ9fAKIX2mNBcvOb4rUGw==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
+	 Subject:Message-ID:User-Agent;
+	bh=xSis+1PT/RyOYLs5lxw01mKMrGdI217kpnXv8a2IAWY=;
+	b=skL4oKYT2etYUcNeA/F9opg3HP3okOQ5VR8D6/3AHBb9UO73gSKmFSjvSCSS8wPXOVCB
+	 WggEum5cqbHxXaVVCH9cc2L+2duAtlFizS0c7vEDXAbYDSrtJqDZY6edUJVRCaulE7eOS
+	 A7foz6oPE5g9s9laRnT2r9nlZRTnuYcVBfMcz/Jf6RSdFggpugPyjbzh1PP0x8P63Chbm
+	 8oful0HDCF24eQgv72y3cIJN911RWWiSZOecyVYEWRLed6NhHr7GqR7cNuedsU3AP5MpP
+	 i/H3TQyFKBSJMukBF5P1hW+23ON0QPOG6GdmzS4PTcn6ny6oC5JYBjvM2OvsM1Ar3WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FwEZLIw7;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WJzamjG4;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DAA606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 15:56:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0DAA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A6CE606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 16:11:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A6CE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FwEZLIw7
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WJzamjG4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798732602; x=1830268602;
-  h=date:from:to:cc:subject:message-id;
-  bh=i8YPCwCX2vecOimio4h9fxaB6oCw36H8dv6yaVZbumM=;
-  b=FwEZLIw7tv08fGgOg13MeCjWAheHpnUkcHxv1PZEBLyb6A6LhoBS/0PJ
-   qQKRiigF3NDRJ90hPbFuY1GK9Xk19rXn4oeQd4nuMKE8LuQNsTv6IjXAA
-   eXH6/LbQo79hcAFX/moebMV+rpPMP4lx9j1aPZREdOM1eNSp4M1uHo7tN
-   eOaM+Q4b0h5McS7lbJc6yH45jPgPnu0gCgjVo5nyXEQFefO8ZOT8tts7O
-   hhN+b4TmWeXs4RnKqcHXiI2qWjo+ZPX5GesmjANLUhmYZOqx4ex7rYooN
-   PQDsrj4uTCZxgj6OO2CQGJiCs5WYUCBAO5LNFopRXhe24Qk1MMwzWOQxv
-   g==;
-X-CSE-ConnectionGUID: PNwlKmhVSG6LTY4d5MMQHw==
-X-CSE-MsgGUID: 0ycXG9PtQhelOAo41kaXxg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7636115"
+  t=1798733485; x=1830269485;
+  h=date:from:cc:subject:message-id;
+  bh=xSis+1PT/RyOYLs5lxw01mKMrGdI217kpnXv8a2IAWY=;
+  b=WJzamjG4vryzqWH0cDpSdV9Xm4CngZ1LldbqPibFOTIs5ipS0cfaCxCr
+   2ho66NFxU/VMoCcUpZRyHZZelWxT8LVRrL3I+Lw2h04mE3L+z+0NVVyhJ
+   OrBNI2UC9QglBCNVQ8QFr1p0F3MV1IYkkK+6TXmRCHFTO+pyISKy6OrRC
+   h0UArvZxM+Emr0bUaaHvhKIoebucLLZSoWNpqWKDm4FCFRy3P+GiMIrKq
+   ijmvvMICebuxVSkuJbBASnoEOnlHggI5ijAYSjPeJZbFgFLvdfX6+41jZ
+   8KYWku3UxU+/um1M+HmK1SqvWUX9nvV0NXgHB63HIqSG41WKpjAsqNUYf
+   Q==;
+X-CSE-ConnectionGUID: yVr0Z2Z3TuaN1jLm1qWZcA==
+X-CSE-MsgGUID: 0kj52UUZSqGyJ345vkgzew==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7660370"
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7636115"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 07:56:42 -0800
-X-CSE-ConnectionGUID: 4TRmqy32R8+m+dbjbE7MdQ==
-X-CSE-MsgGUID: 7Om6t29sTgSOKlbUA/ccXg==
+   d="scan'208";a="7660370"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 08:11:24 -0800
+X-CSE-ConnectionGUID: yJv5YxNoRKSF7E1YGYNTnA==
+X-CSE-MsgGUID: a3sLTSRaRmSUx/hthxVP2Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="20772618"
-Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
-  by orviesa008.jf.intel.com with ESMTP; 31 Dec 2026 07:56:40 -0800
-Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
+   d="scan'208";a="20774899"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa003.jf.intel.com with ESMTP; 31 Dec 2026 08:11:15 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjIW6-0000000025n-1I41;
-	Thu, 31 Dec 2026 15:56:38 +0000
-Date: Thu, 31 Dec 2026 23:55:57 +0800
+	id 1xjIkB-000000000VD-3zeB;
+	Thu, 31 Dec 2026 16:11:11 +0000
+Date: Thu, 31 Dec 2026 17:10:48 +0100
 From: kernel test robot <lkp@intel.com>
-To: Frank Wunderlich <frank-w@public-files.de>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [frank-w-bpi-r2-4.14:7.4-main 193/204] cc1: error:
- arch/arm/mach-mt7623//dct/dct: No such file or directory
-Message-ID: <20261231234742.nW8GbuRt-lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>
+Subject: drivers/pci/tsm.c:283:1-20: __pci_tsm_unbind() asserts
+ &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem) or
+ __must_hold_shared(&pci_tsm_rwsem)
+Message-ID: <20261231170616.C3VxWWty-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -80,30 +82,56 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://github.com/frank-w/BPI-R2-4.14 7.4-main
-head:   4a7e71a3f182ed68eb47936b698c5d3dad78b0ce
-commit: 77a8445e2c3cc936f98ea17add14f8a97075d878 [193/204] mt6625l: add ported consys driver
-config: arm-allyesconfig (https://download.01.org/0day-ci/archive/20261231/20261231234742.nW8GbuRt-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231234742.nW8GbuRt-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: 50cbec192f5317e29be993e2a634bbbdfcf0230e PCI/TSM: Add pci_tsm_bind() helper for instantiating TDIs
+date:   1 year, 2 months ago
+config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231170616.C3VxWWty-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 50cbec192f53 ("PCI/TSM: Add pci_tsm_bind() helper for instantiating TDIs")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231234742.nW8GbuRt-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231170616.C3VxWWty-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+   drivers/pci/tsm.c:173:1-26: pci_tsm_connect() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
+>> drivers/pci/tsm.c:283:1-20: __pci_tsm_unbind() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem) or __must_hold_shared(&pci_tsm_rwsem)
+   drivers/pci/tsm.c:368:1-26: __pci_tsm_disconnect() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
+   drivers/pci/tsm.c:659:1-26: __pci_tsm_destroy() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
 
->> cc1: error: arch/arm/mach-mt7623//dct/dct: No such file or directory [-Werror=missing-include-dirs]
-   In file included from drivers/misc/mediatek/connectivity/common/common_detect/wmt_gpio.c:15:
->> drivers/misc/mediatek/connectivity/common/common_detect/wmt_gpio.h:19:10: fatal error: linux/of_gpio.h: No such file or directory
-      19 | #include <linux/of_gpio.h>
-         |          ^~~~~~~~~~~~~~~~~
-   compilation terminated.
-   cc1: all warnings being treated as errors
---
->> cc1: error: arch/arm/mach-mt7623//dct/dct: No such file or directory [-Werror=missing-include-dirs]
-   cc1: all warnings being treated as errors
+vim +283 drivers/pci/tsm.c
+
+   272	
+   273	/*
+   274	 * Note, this helper only returns an error code and takes an argument for
+   275	 * compatibility with the pci_walk_bus() callback prototype. pci_tsm_unbind()
+   276	 * always succeeds.
+   277	 */
+   278	static int __pci_tsm_unbind(struct pci_dev *pdev, void *data)
+   279	{
+   280		struct pci_tdi *tdi;
+   281		struct pci_tsm_pf0 *tsm_pf0;
+   282	
+ > 283		lockdep_assert_held(&pci_tsm_rwsem);
+   284	
+   285		if (!pdev->tsm)
+   286			return 0;
+   287	
+   288		tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
+   289		guard(mutex)(&tsm_pf0->lock);
+   290	
+   291		tdi = pdev->tsm->tdi;
+   292		if (!tdi)
+   293			return 0;
+   294	
+   295		to_pci_tsm_ops(pdev->tsm)->unbind(tdi);
+   296		pdev->tsm->tdi = NULL;
+   297	
+   298		return 0;
+   299	}
+   300	
 
 -- 
 0-DAY CI Kernel Test Service
