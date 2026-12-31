@@ -1,76 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798700097;
-	b=CuiVlhx9sZZCk6sufO+zNjaD9mAASgb6mJ3pwj4tp21smoPVE6VEEWX1ULq/8HggN1qD
-	 dYQWj9DvvTRSVjMc12CflKZBsH4IdJoRNPgl0KKMeQUquH7YD0OGL04AGFnPU1TSdYOzj
-	 EYxTre3BG3drzTldkCUx3AhizECNltEHLlwUU6ErbVtZVhLbTh/2yENhmRxYwStrpALUu
-	 oYBzk1L44pQMmmFCSV46FiLN1hhXOEdhcQDgH5BGrLL/DXojR8Je19EQ4LFftwv1tDKUu
-	 +sPyw6zEFeGSk5DONBl+ZNgx8YSJzwVYbjudq8LWGEaaujH5UGYtDrCDRxy/9TtHAFA==
+	t=1798700098;
+	b=GdP9KaWCp8USmj2EmR+NxkK1Buw2qSXcUeqwb7JapTvOkWSdRfSJaAwESkOL5zYtrv5F
+	 O64Oth7ISUxBtqqlZcQD/oOpBhoLNyT+hUFA+NxfYmVWo/e9/o5s2+LJji8MnhpNIkhsZ
+	 7gdN6Un8wR6Kj7qCN1DhW4fyMgx6RLDhJ9GclYDIPgSQc040oyHjd+4gk9FEOpbSG+uPq
+	 khd0I/wSVkl8WJsqtD/Fp2e8US0etkpNyseasRJq/jd5B04DLH3eOdCFY5OWnkWrSUwRN
+	 huJs8pBG8uKJcXpt4sNxXMLHy8jsN73kXUCgX6O72JYgsvl+EBGncfOIoqPry1wkgFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798700097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798700098;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=ePVnH6pl53HcJ1u2LvQdc5OJGqvksWdyUv4WWwMYhH8=;
-	b=D9yXh0ElERLULSQVKwtyKJTqo4pXgFXpXD/e4PwS1w0qnYlyvbwq1oH+Wka6bb40yS2v
-	 ABoh7ZZOfArjK/tOdDMSGOIjqlq0Q2vxMGtMHkPtPFi47SKYqlhHEnZZujhByUXOpPZkT
-	 dT2Vgsem7CJPgDEEd5wKtqyrSqnFWyra2I7TZrAoFD/ucGUVZLbo6n9yxuVAJ/72PdaiF
-	 RTSLG6XmNJC5H5WzZ03XN8pMHJn11VXyad+AgwjdQeuPD3+0UfEhdEMVPJty2qGuvu5Iy
-	 Jd/UolYMx3/wF4eks0+Q6UV6rk/8ZY7no33x7DN9WWxg3xAVuOapZKKtlhT8IjsCzMg==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
+	 Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=ppd/gVSQy1DMw0XW7adihP6czcesMybjfX/+LcE7F6M=;
+	b=3K5hnt2ezKiJDNTgqQrOef7oNtsVpAcops5Yh99Bxw4rCB2QnGdbdL7ZuAiEuTX1G5QP
+	 T4dNABzKz0Hj15FqhrW+zd8q8ZRGnblcOzoStVG/HbUI8aQpuNH9SoiPqtU9mWw9bdMwi
+	 At9QjQreKp1MByzOI3u+EM9bNvMLi6HzS/0dx1hIHbuHD0DUsnEppSga6BwVz+pVmMDyZ
+	 yVtIPohbJeGKTF813q/HMvkeKp/yznDRjsjMK5GrmVY0PMyuR7d1tumk8rTnJ4Fc1+wuP
+	 51ftw4QWZsgfbIvWlAVE4avpNIYB+JbCXW6jqYiAmmvmhWSCv1cYbLB+t+fWUXD0niA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="jR7Xu/M6";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L5b19vCP;
 	arc=none smtp.remote-ip=192.198.163.14
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CCDC606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 893B3606A68F
 	for <oe-kbuild-all@lists.linux.dev>; Thu, 31 Dec 2026 06:54:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CCDC606A68C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 893B3606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jR7Xu/M6
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L5b19vCP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1798700098; x=1830236098;
-  h=date:from:to:cc:subject:message-id;
-  bh=ePVnH6pl53HcJ1u2LvQdc5OJGqvksWdyUv4WWwMYhH8=;
-  b=jR7Xu/M6eLmId0ClstxyiIcue5NkLWNsgN7crTzyY2XRe1kkyEoU+l7I
-   TpKZ4rtxDxht0Jw8FY21BnOKwdkAvL/U22Ge53ZYpkH1xTOP9gj78IRJv
-   PiBvl3Axk6kcZFFWu19jtEiuNViu23rrdiRALbXYykfT3dD7r8/n6n8pf
-   TPtBMKyxMZtzCI1NxzZkA1JNMX4syy9DFteh8BLEmonfIKVwm55IZBdJM
-   evIuXEFnLc8sLtrCkE0fuA3FaxHnKHAXAcn0sUA3hR+63gDwOHVyDUpPs
-   cuAVLU0FoP8VK7nKzRDqnq2Zq6VVnKlo++Sy4sDfVG5x9g0WMqeatfzxX
+  h=date:from:cc:subject:message-id:mime-version;
+  bh=ppd/gVSQy1DMw0XW7adihP6czcesMybjfX/+LcE7F6M=;
+  b=L5b19vCPRSkW6XTSw1O0Qu49h/oIgR6ByScY2NdIX96/fhuyQOT/5ESR
+   Xd6poyoU2SJe0CwcDVuQ9rTIedsrehjU8eU7skBj9T7HM/V11yLij5Bdw
+   gQWhZ7phq4QAcH3JSsa+XRbpmI/TvEu6aV11EpjsE5ph6Cc1gu/hzy4Mn
+   d+2vpV9wTGspfJuxsCrqXeVGqFb8YzLNKFZk/EPBkXFDltnOlzzuZW9gC
+   Vz87bTfOBihOyvVl6hwLEcBvCTL7bdb5YDEypKWeNnb230hUS/oa7vyi/
+   5dhgncVXroL3cS/oJTSNlOyirFEPazrXxz44m/jJKS5Yj9LcvNVwpq2Xj
    Q==;
-X-CSE-ConnectionGUID: k5kzqsiUTgCmrHpujETdEw==
-X-CSE-MsgGUID: 627evefYS/OkPzRsjE3BHQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7580629"
+X-CSE-ConnectionGUID: 6+P0D0NCTWiLQFIXmv0WbA==
+X-CSE-MsgGUID: l3HYb7ZRQW+8nOMy2nLtvA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7580630"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7580629"
+   d="scan'208";a="7580630"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
   by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 22:54:56 -0800
-X-CSE-ConnectionGUID: IsezD758SFG5cdmwfBoYCQ==
-X-CSE-MsgGUID: UTbEOCUtQ3Cmg/Js8Ki3Ig==
+X-CSE-ConnectionGUID: VSN3jwqZSJG+X0uymWDt9w==
+X-CSE-MsgGUID: rKOzwn+cR5i5rUni1o+BeQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="22811035"
+   d="scan'208";a="22811037"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
   by fmviesa013.fm.intel.com with ESMTP; 30 Dec 2026 22:54:54 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjA3o-000000000Jv-0X92;
+	id 1xjA3o-000000000K1-14YE;
 	Thu, 31 Dec 2026 06:54:52 +0000
-Date: Thu, 31 Dec 2026 07:54:26 +0100
+Date: Thu, 31 Dec 2026 07:54:27 +0100
 From: kernel test robot <lkp@intel.com>
-To: cros-kernel-buildreports@googlegroups.com
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [android-common:android14-6.1] htmldocs: Warning:
- drivers/md/Kconfig references a file that doesn't exist:
- file:Documentation/block/dm-user.rst
-Message-ID: <20261231074544.DOBld2Es-lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>
+Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2202:1-20:
+ pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held
+ but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+ __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+Message-ID: <20261231074943.MAXsKnwx-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -80,50 +81,77 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 
-Hi Palmer,
-
-FYI, the error/warning still remains.
-
-tree:   https://android.googlesource.com/kernel/common android14-6.1
-head:   55c4cdd7af47e3f623de3de344a4600651348277
-commit: 83bf345abc0bc06b98e906bfbb120a52446e1c43 ANDROID: dm: dm-user: New target that proxies BIOs to userspace
-date:   6 years ago
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-docutils: docutils (Docutils 0.23.2, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261231/20261231074544.DOBld2Es-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: 4f91e3a5b79f3962acff8038dfb89394496faa7d drm/xe/pf: Extract helpers for bulk EQ/PT provisioning
+date:   9 months ago
+config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261231/20261231074943.MAXsKnwx-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 4f91e3a5b79f ("drm/xe/pf: Extract helpers for bulk EQ/PT provisioning")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231074544.DOBld2Es-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231074943.MAXsKnwx-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:254:1-20: pf_pick_vf_config() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:427:1-20: pf_push_vf_cfg() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:462:1-20: pf_get_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:474:1-20: pf_set_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:862:1-20: pf_get_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:873:1-20: pf_set_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:905:1-20: pf_release_config_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1210:1-20: pf_get_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1221:1-20: pf_set_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1252:1-20: pf_release_config_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1481:1-20: pf_get_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1492:1-20: pf_set_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1623:1-20: pf_release_vf_config_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1766:1-20: xe_gt_sriov_pf_config_bulk_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1816:1-20: xe_gt_sriov_pf_config_get_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1835:1-20: xe_gt_sriov_pf_config_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2136:1-20: xe_gt_sriov_pf_config_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2175:1-20: xe_gt_sriov_pf_config_get_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2202:1-20: pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2369:1-20: xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2407:1-20: xe_gt_sriov_pf_config_get_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2434:1-20: pf_bulk_set_preempt_timeout() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2634:1-20: xe_gt_sriov_pf_config_force_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2650:1-20: pf_reset_config_sched() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2744:1-20: pf_reset_config_thresholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
 
-   Warning: Documentation/arm/booting.rst references a file that doesn't exist: Documentation/devicetree/booting-without-of.rst
-   Warning: Documentation/devicetree/bindings/regulator/rohm,bd9576-regulator.yaml references a file that doesn't exist: Documentation/devicetree/bindings/mfd/rohm,bd9576-pmic.yaml
-   Warning: Documentation/translations/zh_CN/arm/Booting references a file that doesn't exist: Documentation/devicetree/booting-without-of.rst
-   Warning: MAINTAINERS references a file that doesn't exist: Documentation/devicetree/bindings/pinctrl/toshiba,tmpv7700-pinctrl.yaml
-   Warning: MAINTAINERS references a file that doesn't exist: Documentation/devicetree/bindings/misc/hisilicon-hikey-usb.yaml
->> Warning: drivers/md/Kconfig references a file that doesn't exist: file:Documentation/block/dm-user.rst
-   Warning: include/uapi/linux/dm-user.h references a file that doesn't exist: Documentation/block/dm-user.rst
-   Warning: net/netfilter/Kconfig references a file that doesn't exist: file:Documentation/kbuild/modules.txt
-   Warning: /sys/bus/iio/devices/iio:deviceX/in_accel_x_calibbias is defined 2 times:  ./Documentation/ABI/testing/sysfs-bus-iio:394  ./Documentation/ABI/testing/sysfs-bus-iio-icm42600:0
-   Warning: /sys/bus/iio/devices/iio:deviceX/in_accel_y_calibbias is defined 2 times:  ./Documentation/ABI/testing/sysfs-bus-iio:395  ./Documentation/ABI/testing/sysfs-bus-iio-icm42600:1
-   Warning: /sys/bus/iio/devices/iio:deviceX/in_accel_z_calibbias is defined 2 times:  ./Documentation/ABI/testing/sysfs-bus-iio:396  ./Documentation/ABI/testing/sysfs-bus-iio-icm42600:2
---
-   Warning: Documentation/arm/booting.rst references a file that doesn't exist: Documentation/devicetree/booting-without-of.rst
-   Warning: Documentation/devicetree/bindings/regulator/rohm,bd9576-regulator.yaml references a file that doesn't exist: Documentation/devicetree/bindings/mfd/rohm,bd9576-pmic.yaml
-   Warning: Documentation/translations/zh_CN/arm/Booting references a file that doesn't exist: Documentation/devicetree/booting-without-of.rst
-   Warning: MAINTAINERS references a file that doesn't exist: Documentation/devicetree/bindings/pinctrl/toshiba,tmpv7700-pinctrl.yaml
-   Warning: MAINTAINERS references a file that doesn't exist: Documentation/devicetree/bindings/misc/hisilicon-hikey-usb.yaml
->> Warning: drivers/md/Kconfig references a file that doesn't exist: file:Documentation/block/dm-user.rst
-   Warning: include/uapi/linux/dm-user.h references a file that doesn't exist: Documentation/block/dm-user.rst
-   Warning: net/netfilter/Kconfig references a file that doesn't exist: file:Documentation/kbuild/modules.txt
-   Warning: /sys/bus/iio/devices/iio:deviceX/in_accel_x_calibbias is defined 2 times:  ./Documentation/ABI/testing/sysfs-bus-iio:394  ./Documentation/ABI/testing/sysfs-bus-iio-icm42600:0
-   Warning: /sys/bus/iio/devices/iio:deviceX/in_accel_y_calibbias is defined 2 times:  ./Documentation/ABI/testing/sysfs-bus-iio:395  ./Documentation/ABI/testing/sysfs-bus-iio-icm42600:1
-   Warning: /sys/bus/iio/devices/iio:deviceX/in_accel_z_calibbias is defined 2 times:  ./Documentation/ABI/testing/sysfs-bus-iio:396  ./Documentation/ABI/testing/sysfs-bus-iio-icm42600:2
+vim +2202 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2195  
+4f91e3a5b79f39 Michal Wajdeczko 2026-04-02  2196  static int pf_bulk_set_exec_quantum(struct xe_gt *gt, u32 exec_quantum,
+4f91e3a5b79f39 Michal Wajdeczko 2026-04-02  2197  				    unsigned int first_vf, unsigned int num_vfs)
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2198  {
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2199  	unsigned int n;
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2200  	int err = 0;
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2201  
+4610da71fc3e3f Michal Wajdeczko 2025-10-30 @2202  	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2203  
+4f91e3a5b79f39 Michal Wajdeczko 2026-04-02  2204  	for (n = first_vf; n < first_vf + num_vfs; n++) {
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2205  		err = pf_provision_exec_quantum(gt, VFID(n), exec_quantum);
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2206  		if (err)
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2207  			break;
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2208  	}
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2209  
+4f91e3a5b79f39 Michal Wajdeczko 2026-04-02  2210  	return pf_config_bulk_set_u32_done(gt, first_vf, num_vfs, exec_quantum,
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2211  					   pf_get_exec_quantum, "execution quantum",
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2212  					   exec_quantum_unit, n, err);
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2213  }
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2214  
+
+:::::: The code at line 2202 was first introduced by commit
+:::::: 4610da71fc3e3f3726dc19c9acaa054b003113d6 drm/xe/pf: Add functions to bulk configure EQ/PT on GT
+
+:::::: TO: Michal Wajdeczko <michal.wajdeczko@intel.com>
+:::::: CC: Michal Wajdeczko <michal.wajdeczko@intel.com>
 
 -- 
 0-DAY CI Kernel Test Service
