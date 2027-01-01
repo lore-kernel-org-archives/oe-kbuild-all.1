@@ -1,75 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818832;
-	b=j4uk/RVvMHnD1lnc58spbmyAZJzbFB/LkuSJ4ZGWq23pAiX3hYKHHK6NmhiXgt481DVZ
-	 io8jcXbOCVglkJyL/zJ/tKdUr5A/MAebtmbHM4nk5eaC/Arvnpahz/oGoHiRSCWHq0Spz
-	 +EhGECFdTHH36/LwYPjdG5oh2wKtvmUaFnhq7MNKMOcs2T/q+/UL8Gd0jZGVP02E2QndQ
-	 xSmzLCsuRMLnxlkBOaOGiYN7bA/0Mwp+dfU6yWlzvbPLgrt/rwfxA3qwAhzVRp7H4F4YV
-	 xVwhngQCODeM/RfSAFPR4ubKMnW8m32704YXiBdiS7kfUUEq6Djr8YipdRXmkBdS8bg==
+	t=1798819493;
+	b=HRAn6/ti6q9RXlicRtm8Q2Y/CxPbTGheEEYRPaIQrwi30+kLClY05cjEi2kLJBqN38NF
+	 JzR+gXMG/B174GbbczJ6aViGU+apSP0gL3fI2h4eYhtiueIu6liUH0viexBbnV7HTuVC7
+	 cDlo0pTGrnpj2WDhlZwU4r6WwW1E7nWeB85S3arfFXSMxcfgC74tU4qwg+ynaJXUFqb3+
+	 tjASqObDl9w78vKw7LoTII+4rBosdw9Q8sW6BAoRYLKQTUsEK6IJUCliuaDeQgyWGvdlo
+	 sNc2nO6/IuNtEUfKk+4A+i5CjdBzAb9pstd+eNW0+v0wXPWNG1R5+T/oLptV9L7qDkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798819493;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=8Zfv1D6mFCE2ISMr438whe0uZkygzZK/MWFPEzoMfTU=;
-	b=Fx4gpM4jglQCkp2CByV6JroTTIiTk+E/8/75TYCBE7ZjVaWrB9MgLyLWhjQRQOYejhmo
-	 dJhts95QVngRxcq8235x/CSKhUtM611SEv8XPty8423j/AbDKIABhDkAgE0dwHr6ygi7F
-	 MyiSXz4YgqD7W1G90KRSvcR7omE+XoAh4OLgfF0y0RDhiSj7KBk5xD0yUn/Qg/fOv/+n6
-	 UiSgQ9E5O4iBhECwoRQFkanM6Q/LqAtZa/GdXIxIdOTD4dovLjr2WezMBSp9riswjtol1
-	 xVaQAlhjAGt8K78+/kLyQ71W83bJz3/9E5KxQn38xlDWy+hvrc2WjgT24WupcCjh7bw==
+	bh=F2DvmeWjilMzfmRJPLS7icGPyzcrGbI+4KvrpN5kQnc=;
+	b=3fPkaAZGzZzd8/5G4FStTVWuq7Blag/2cTgunh4FXenNT4dJ4ct9vSwuDvHALEg+rTEi
+	 1YsU86z9l4t24M6l2wznniL8Cjmn+txWj5eySXtqe5JQcQCkSLNJwIOiRKFxySDrFBxYT
+	 3QOxIBdgvSHluhy167XIvYuAONKnpG1DEmFl2vnYAUEVEzlP8fTbtdfhHZkVfPYln/p42
+	 MvXjY4OEqdde/5fLO9aNPraCm15HO2ras6YPRxx7d6i5JU+V+Gfj6W/qyQ0Gp6bxejY5X
+	 Dw0fkEVb1tyHByMmSnrS4vJsYxhhGmiToL/izG4SnFSspEU0thMqY4JKdvnrzBq8vDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ngo91wUK;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pc7gjN+s;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E46D1606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 15:53:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E46D1606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A32606A683
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 16:04:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82A32606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ngo91wUK
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pc7gjN+s
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798818832; x=1830354832;
+  t=1798819492; x=1830355492;
   h=date:from:to:cc:subject:message-id;
-  bh=8Zfv1D6mFCE2ISMr438whe0uZkygzZK/MWFPEzoMfTU=;
-  b=ngo91wUKqRevU2u51jg/FDM9Fpd8CYS5LtU3NJskFyjxVNrWbeo+jzyB
-   0DZ+XjYhjycybeumws5HVvFynkSLcEGfiWGpW5+anXeOdO7qj36nxOH9l
-   tW/vvgmcEwruewE2bZwNc6EHlJV8d4iq6pAbcSxvgCeCXIE3OnwczSXiE
-   9CHzlAtgoOvLStN1+efInCbCLylsXjUwNREoYtbuZ5pUzSLSS+5RVOhAx
-   617OcOZr2wucetDjc6pOi1IFaC7Ryf4d+iHmPTcZ5q2xYvnza/IH+rKNO
-   dwnG9cmbFYoc45FubbLH+606SlBCmice7oMUNES6goaG9qaCK3ebjFAiM
-   A==;
-X-CSE-ConnectionGUID: T4DCMpr/QPy+5A+FrBD5CQ==
-X-CSE-MsgGUID: yDqMXc5wQJufi9qiLY4pKg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7680954"
+  bh=F2DvmeWjilMzfmRJPLS7icGPyzcrGbI+4KvrpN5kQnc=;
+  b=Pc7gjN+sqTVL7aOK/OL32/aUkND7DfCCm2HNrHf9rU/EMFRf6R2a+aeB
+   D/e5BKwNAwY8/dSFEcIw5CVf/0USsLVzMNY5EGkaUZz12L40xNYHATDO1
+   HO4OAJ+F8K4a3F8xofak2/Q4Gqn6PTNkWe5h/UjpFALREcVjaBA2gIqlI
+   InWE16CmVP3gqPjuq4PyHH8Y31ep7sF7+b452QaxvpqKVn88T/SXP8ntS
+   sZVp3FlJ3HPHJXFgL1deG2Knwn9QFuE5n90fcuYYYDPlGRgFqDo91AjLM
+   Gou2q7YvKrS9WhrZmKMV0XndYmyKg9fupLtaurCUfc/nH81wGK/q6j7Dy
+   w==;
+X-CSE-ConnectionGUID: 82CYCzkJT6eIVCidURFfXg==
+X-CSE-MsgGUID: w0eHkrLJSYSIQhXzHw931w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7613697"
 X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="7680954"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 07:53:51 -0800
-X-CSE-ConnectionGUID: rZBSzlK5RiO7q3vA34RwNw==
-X-CSE-MsgGUID: RgCVbe46SRi8G1NJgRToZw==
+   d="scan'208";a="7613697"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 08:04:52 -0800
+X-CSE-ConnectionGUID: tcvFnb3HSRGHu1ENxZWctg==
+X-CSE-MsgGUID: T4GnYbzqTGGnGiUJ/fKa7g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="21003687"
+   d="scan'208";a="20747116"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 01 Jan 2027 07:53:50 -0800
+  by orviesa005.jf.intel.com with ESMTP; 01 Jan 2027 08:04:51 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjewt-000000000yB-47Dc;
-	Fri, 01 Jan 2027 15:53:47 +0000
-Date: Fri, 01 Jan 2027 16:53:25 +0100
+	id 1xjf7Y-000000000yV-0qz2;
+	Fri, 01 Jan 2027 16:04:48 +0000
+Date: Fri, 01 Jan 2027 17:04:01 +0100
 From: kernel test robot <lkp@intel.com>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [ardb:x86-pie-v4a 4/18] vmlinux.o: warning: objtool:
- ___bpf_prog_run+0x6: ignoring unreachables due to jump table quirk
-Message-ID: <20270101164729.z8LBbGUy-lkp@intel.com>
+To: Kuniyuki Iwashima <kuniyu@google.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Paolo Abeni <pabeni@redhat.com>, Ido Schimmel <idosch@nvidia.com>
+Subject: net/core/fib_rules.c:396:1-20: call_fib_rule_notifiers()
+ asserts &ops->lock is held but lacks __must_hold(&ops->lock) or
+ __must_hold_shared(&ops->lock)
+Message-ID: <20270101170221.arBKD9qD-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -80,21 +82,45 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git x86-pie-v4a
-head:   b1d23f86c27d538e6a1d866372aada2faee0f9b8
-commit: 4a47c9d8dbd7ba80f2ed33ecb13f825db97164f6 [4/18] x86: Use PIE codegen for the 64-bit KASLR kernel
-config: x86_64-defconfig (https://download.01.org/0day-ci/archive/20270101/20270101164729.z8LBbGUy-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101164729.z8LBbGUy-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 8e133ba99cd83e70495554f5e51b8062ffe5ba6b net: fib_rules: Add fib_rules_ops.lock.
+date:   6 months ago
+config: hexagon-randconfig-r2105-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101170221.arBKD9qD-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 8e133ba99cd8 ("net: fib_rules: Add fib_rules_ops.lock.")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101164729.z8LBbGUy-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101170221.arBKD9qD-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+>> net/core/fib_rules.c:396:1-20: call_fib_rule_notifiers() asserts &ops->lock is held but lacks __must_hold(&ops->lock) or __must_hold_shared(&ops->lock)
 
->> vmlinux.o: warning: objtool: ___bpf_prog_run+0x6: ignoring unreachables due to jump table quirk
+vim +396 net/core/fib_rules.c
+
+   382	
+   383	static int call_fib_rule_notifiers(struct net *net,
+   384					   enum fib_event_type event_type,
+   385					   struct fib_rule *rule,
+   386					   struct fib_rules_ops *ops,
+   387					   struct netlink_ext_ack *extack)
+   388	{
+   389		struct fib_rule_notifier_info info = {
+   390			.info.family = ops->family,
+   391			.info.extack = extack,
+   392			.rule = rule,
+   393		};
+   394	
+   395		ASSERT_RTNL_NET(net);
+ > 396		lockdep_assert_held(&ops->lock);
+   397	
+   398		/* Paired with READ_ONCE() in fib_rules_seq() */
+   399		WRITE_ONCE(ops->fib_rules_seq, ops->fib_rules_seq + 1);
+   400		return call_fib_notifiers(net, event_type, &info.info);
+   401	}
+   402	
 
 -- 
 0-DAY CI Kernel Test Service
