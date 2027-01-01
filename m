@@ -1,78 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798794161;
-	b=fWe0HD6u0T9U6oS8lapBm2ObU2NW/lzt1bagjrHzHV722yQqysjBB5KdDkV5ncfxHie+
-	 g4vLTTi+9IIouxN2N5v+wCSH8j85b7eMkEHDzPxe0/ZpWJ3L3oXQydgAKB4IgagVU92mV
-	 QPQBZnk56nMU1cQZ74wA0FGAOPRSelo3J2ZhAlbSchr2ZMpD2JYSzBA3Pl0vyKipuPHAH
-	 n69XQgDDSZb8ALUdvynvdKUIOiMXpOKA4C9qisMgE18PLbLjQxR1DXHDbAxdqNFZv1mK9
-	 /xiF2qX7UlUNkPJW3TPI+Nj4k3sV97tC2g/RciUcNJ+BCbH0vCjwCuYomsgfKbdHhuQ==
+	t=1798795609;
+	b=jC7oIAiok+Xg42ZOjZd71FFVhndBs8I64fHmZeguvF3u/KmLd3X1jPOH7j1f9Swe3wzV
+	 ik3CyoXlv3vSFsomjPRR1OnPeOXnHk2mCImK6qHAKcaDtbLPJhyB4htd4VmoNV+C/nXNL
+	 eq1X4YCJFrb5FqTw2mX75PZbTvJqKbtguoTsySKaYXpjivQWbutxBdffARf4XZOkcAccJ
+	 Eg7z0Q2xlk1WDFr1foedOR1JUo5+HE/7CSbdWoq+yBedyo8ZdpseAZwA9o/B3WsPMQTsM
+	 ZSIghYibstWwtj0dAvNj3dja45N6c+7gosRVGHQqYHU29Y23JdBbNvEfVyZUq779MRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798794161;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=IreauK33+9fyifSvAUctPe3gsrR2I14tbgFgaetJcvo=;
-	b=4EeHV2Myoyys3lYWQo+JVGNcYdKIOubQXvvxAQN/fScZMdo05uLWVnSZtMdRrrdstGzu
-	 S6jVT+Wk/F45t3+Ns3sqM1iFfANxUVFB/lj9jd6wvNTKhIt6rbB0uKhCPvqvmXA0y9Kfs
-	 hB/ScupVYCu4QKhTzz4UCp/BIetpbr9mJQpik03sJeHl+z7hZpeosoOu23H5i8EonUrvR
-	 UCSIr/lN51dntyZ6UiQdvfsIHWlhjSyrkz310Qcl/rgye1nYP1VQNf0CXGcuYzL67MHuQ
-	 VG2tyeowjlZWa4yhAIjNQtS1+3d5GB4AlGbP5ubBVwbi2Je1Q7QElS5tRv+EjamduLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798795609;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=VGO9EYVlhR+LrrT1OR9ktIFwzhS/wvWHBUFaLgDdNkg=;
+	b=JxSBjQimcmEjFNn+98qm98SFTGba56CV6/d9TccR4M2fAQZHjJXm0hWAVB0FaSdZB5lS
+	 4/e3SPcaqYuZzWVaGA8/0G7Uc9QrVW46U6WETqTUrnW79Yw6A9+K25cRl8b8Yhz5ENZAJ
+	 SpJME1zoAZ/e6yWRoHIeoFJ+avp9FkVH3+lyFaiemsvJZp7FV0GaAb1OEIwfqE0q1vsf2
+	 VjQ4GfPgZJ/XFxI69321fkG31UUtuIme+LRthw6fbfmOWYzHI6Xern4tFrxK67HiGq6OL
+	 /8CsC734wChsZ5/3YehZYaAzuQQLyFdrybeEBcdc7PAa7deVml7phw57fbwiILI2RSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C+tXFA21;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=oVPtBzR2;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83FB0606A683
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 09:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83FB0606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354D2606A683
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 09:26:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 354D2606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C+tXFA21
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=oVPtBzR2
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso5291144f8f.2
+        for <oe-kbuild-all@lists.linux.dev>; Fri, 01 Jan 2027 01:26:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798794161; x=1830330161;
-  h=date:from:to:cc:subject:message-id;
-  bh=IreauK33+9fyifSvAUctPe3gsrR2I14tbgFgaetJcvo=;
-  b=C+tXFA21884q7qk46X0m15MnBgelIghLKAwsTgJCxYaCWzc92/fpbxRf
-   OoxNL2uWSVQajvRH1t1mkGAlGjBj5kfd2+Rgqvg5Uy9iwcNvrJXvONltD
-   PMXba6AxqoPjLmdCGRup3pEwSkH/aqFiFMT0slwFmvr3WuQGmMHXyPi7w
-   AeEdFAJJUp6wURydPZf3uOc+/vg75LjxeejJy38/mZowThKDcbwaT8omJ
-   nYmxah+yDjU20VLMmjWCdMqn5ldl8t2CI87mpAZ2TtdHsz4Zn6keKeXYC
-   C8T6BHwX/wO4k8DKfss6vZHr/6enxQ2ck1mL4xiOngtNZ+yXdd4mcLBEL
-   w==;
-X-CSE-ConnectionGUID: rHsJw/GpTGWWR5kYa/cOKQ==
-X-CSE-MsgGUID: UrmV4AsnTmyCk3gdz/P8fw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7271038"
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="7271038"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 01:02:40 -0800
-X-CSE-ConnectionGUID: U+dTRgF2SnK2NQvPiFmDTA==
-X-CSE-MsgGUID: Nw4OXBsRR8Cjsv1RZ/KSEQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="21207259"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 01 Jan 2027 01:02:38 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjYWy-000000000sd-12jW;
-	Fri, 01 Jan 2027 09:02:36 +0000
-Date: Fri, 01 Jan 2027 10:02:17 +0100
-From: kernel test robot <lkp@intel.com>
-To: Max Kellermann <max.kellermann@ionos.com>
-Cc: oe-kbuild-all@lists.linux.dev, ceph-devel@vger.kernel.org,
- Xiubo Li <xiubo.li@clyso.com>
-Subject: [ceph-client:testing 33/68] fs/ceph/mds_client.c:4629:1-20:
- __session_open_expected() asserts &mdsc->mutex is held but lacks
- __must_hold(&mdsc->mutex) or __must_hold_shared(&mdsc->mutex)
-Message-ID: <20270101095322.URDu3p1m-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=clyso.com; s=google; t=1798795606; x=1799400406; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VGO9EYVlhR+LrrT1OR9ktIFwzhS/wvWHBUFaLgDdNkg=;
+        b=oVPtBzR2Ia4xvQiW8mIS2A9aJWxWsHqDIkm3WGIUFseTndR+WVz5JFARNKN77JD7yG
+         6IJ6xHfH8daQP0RE0diVLGKdAep1M/dcm8rN+382mZ3JmRwZzhArYXqqRjOgOrYyIRD9
+         orCLnCCf3UmjQpDNSMm47YV/6IYvpseEsRp6zYnHwkBV9GHTVYO6HZ9sDuDXPLq9c0gX
+         vY/y0MsYkeULcMBqYIbE8qJoI17Jc89huMXO1UlHNCHfp9f5boYcSiTEhc9gGDT5e/60
+         SkA5qX4rKRq3k/7QD2UoCr84yqZl0y5QDiI2z/Ut0htRFvG1t1zAKIN9L4NKgTNs0Qwh
+         vTJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798795606; x=1799400406;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VGO9EYVlhR+LrrT1OR9ktIFwzhS/wvWHBUFaLgDdNkg=;
+        b=AAzi9s6vWxS97PhenPvVZpe36Mny2t7AEz3Y7XWC9Q7jhQsvJhadDJl5U5NqT5mET0
+         kOUPfl6UT07VON8F5E+DFpm5KGCYsfomChAHebBh3cX0hN0EGEBWGUCTcviTQaW9rV3A
+         Nd3JhkV/4+FwMyOlFIo4Xh0bnp0HxvhtiOZthPY1rL7haVOSlyN/jczTlh3oJuvDgDWu
+         8kOFtsZlhC4i6vG3Xuu/wgE+fT8FC08I6Xzn6QCK/meckldHmbKqyBQNSUkWH3NexZrr
+         MtTbufazX9ZUBcFWnQxcp5iyUEtVvgc7VHOygqrPqstbODD81GJguBpBz22QJcawEuax
+         KR/w==
+X-Gm-Message-State: AB4q+uHai9CEB1z264sArBGgERlj2azBSyb/+n10wGLZbdkm2xk18g07
+	NmsU55r2YaGsISEEUubgo8uZB487OMHc2VZtp8up/rxFGfgPzYLuqpiSclVjE4bs9HM=
+X-Gm-Gg: AZFdTZc61b/cWAIajpbeJRkV6T8Y4h0G2GUZ/sgwuzo828B6SK6jO9dTLWLEmYfFXS+
+	n3TfQK/4NVySwGYOZdsFUmhsfijQ6lhE59Uyb+s2JlfZmYnexCS3Lkudn+5EuJhycn+mV+657Jn
+	GhpHqYpTUlINSqOyLIbA6gs1KSLtMySSxx+jTpkKOlLYPzMrhhsl7ej1uPZX6vH8qfXL2oz+ztd
+	56MWm7XQWzq7kHEx59CkhhDYhGlAIBrdshZGnIl1O5mrLSG0QAkawdgrALwLdHEcwOS7CE46pHn
+	WpkG1pkHsKiwObRIASLZwA8XGuVSGtW4KTmebTEiS186vUgw0/i8MqETNYvP3R2FtIflREfD6oz
+	grfL6Q3WfkvpnJSBiZn70DiFxaUrJOwwJmOWgT9WDZxE8ob5TGcTfX9iWyaBrHUhLoDxIUCC4Dk
+	Nijk454Z31+7wMPE7BpsXFplwx/A7CS8NrwnOi5tgGG7FTZ+cgyYyINWclZ7qVkpgQI3bNeX4K5
+	zk2u76FoyLzVrlFMtmFd+PNLpClANoOI3kTOvxp7N9Ysev/zaLanpsakqqfmiIwfIcrlJ2HqJBu
+	kiO7bwfr7alp7UTGbjOcASvQ3R+Th2jvKtVXERU0nt+gPQbv8EhkWp6JpHWHfH7QkKfjK0DSRYv
+	2gpbslr6HzbmHtsqn5iL/QdeSNQ==
+X-Received: by 2002:a05:6000:1865:b0:4f1:558a:6508 with SMTP id ffacd0b85a97d-4f178b29b64mr15904989f8f.0.1798795606436;
+        Fri, 01 Jan 2027 01:26:46 -0800 (PST)
+Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f18da294b6sm197265f8f.49.2027.01.01.01.26.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 01 Jan 2027 01:26:46 -0800 (PST)
+Message-ID: <f2af1b51-d36d-4a71-83b0-35f6c463d55f@clyso.com>
+Date: Fri, 1 Jan 2027 10:26:40 +0100
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -81,47 +90,60 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [ceph-client:testing 7/68] fs/ceph/mds_client.c:1096:1-20:
+ __verify_registered_session() asserts &mdsc->mutex is held but lacks
+ __must_hold(&mdsc->mutex) or __must_hold_shared(&mdsc->mutex)
+To: kernel test robot <lkp@intel.com>,
+ Max Kellermann <max.kellermann@ionos.com>
+Cc: oe-kbuild-all@lists.linux.dev, ceph-devel@vger.kernel.org
+References: <20270101083452.2VCrWVMJ-lkp@intel.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20270101083452.2VCrWVMJ-lkp@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-tree:   https://github.com/ceph/ceph-client.git testing
-head:   127058de295206664fadfb9e80398bc4975ac0f5
-commit: 72908c34c468a9ee51e2b9186254c6b8399967a8 [33/68] ceph: ignore stale OPEN replies
-config: x86_64-randconfig-2104-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101095322.URDu3p1m-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101095322.URDu3p1m-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
-   fs/ceph/mds_client.c:1107:1-20: __verify_registered_session() asserts &mdsc->mutex is held but lacks __must_hold(&mdsc->mutex) or __must_hold_shared(&mdsc->mutex)
->> fs/ceph/mds_client.c:4629:1-20: __session_open_expected() asserts &mdsc->mutex is held but lacks __must_hold(&mdsc->mutex) or __must_hold_shared(&mdsc->mutex)
-   fs/ceph/mds_client.c:1124:1-20: ceph_mdsc_session_alive() asserts &s->s_mutex is held but lacks __must_hold(&s->s_mutex) or __must_hold_shared(&s->s_mutex); check prototype
->> fs/ceph/mds_client.c:4628:1-20: __session_open_expected() asserts &s->s_mutex is held but lacks __must_hold(&s->s_mutex) or __must_hold_shared(&s->s_mutex)
-   fs/ceph/mds_client.c:6585:1-20: inc_session_sequence() asserts &s->s_mutex is held but lacks __must_hold(&s->s_mutex) or __must_hold_shared(&s->s_mutex); check prototype
-   fs/ceph/mds_client.c:1949:1-20: detach_cap_releases() asserts &session->s_cap_lock is held but lacks __must_hold(&session->s_cap_lock) or __must_hold_shared(&session->s_cap_lock)
+On 1/1/27 8:37 AM, kernel test robot wrote:
+> tree:   https://github.com/ceph/ceph-client.git testing
+> head:   127058de295206664fadfb9e80398bc4975ac0f5
+> commit: 5ea2c768b117b81a47561acbd7114ff1a9301238 [7/68] ceph: assert mdsc->mutex in __verify_registered_session()
+> config: x86_64-randconfig-2104-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101083452.2VCrWVMJ-lkp@intel.com/config)
+> compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+> 
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20270101083452.2VCrWVMJ-lkp@intel.com/
+> 
+> cocci warnings: (new ones prefixed by >>)
+>>> fs/ceph/mds_client.c:1096:1-20: __verify_registered_session() asserts &mdsc->mutex is held but lacks __must_hold(&mdsc->mutex) or __must_hold_shared(&mdsc->mutex)
+>     fs/ceph/mds_client.c:6495:1-20: inc_session_sequence() asserts &s->s_mutex is held but lacks __must_hold(&s->s_mutex) or __must_hold_shared(&s->s_mutex); check prototype
+>     fs/ceph/mds_client.c:1909:1-20: detach_cap_releases() asserts &session->s_cap_lock is held but lacks __must_hold(&session->s_cap_lock) or __must_hold_shared(&session->s_cap_lock)
+> 
+> vim +1096 fs/ceph/mds_client.c
+> 
+>    1092	
+>    1093	static int __verify_registered_session(struct ceph_mds_client *mdsc,
+>    1094					       struct ceph_mds_session *s)
+>    1095	{
+>> 1096		lockdep_assert_held(&mdsc->mutex);
+>    1097	
+>    1098		if (s->s_mds >= mdsc->max_sessions ||
+>    1099		    mdsc->sessions[s->s_mds] != s)
+>    1100			return -ENOENT;
+>    1101		return 0;
+>    1102	}
+>    1103	
+> 
 
-vim +4629 fs/ceph/mds_client.c
 
-  4619	
-  4620	/*
-  4621	 * Called under s_mutex and mdsc->mutex: whether an OPEN reply is
-  4622	 * expected, i.e. the session is registered and opening, reconnecting or
-  4623	 * closing.
-  4624	 */
-  4625	static bool __session_open_expected(struct ceph_mds_client *mdsc,
-  4626					    struct ceph_mds_session *s)
-  4627	{
-> 4628		lockdep_assert_held(&s->s_mutex);
-> 4629		lockdep_assert_held(&mdsc->mutex);
-  4630	
-  4631		return (s->s_state == CEPH_MDS_SESSION_OPENING ||
-  4632			s->s_state == CEPH_MDS_SESSION_RECONNECTING ||
-  4633			s->s_state == CEPH_MDS_SESSION_CLOSING) &&
-  4634		       !__verify_registered_session(mdsc, s);
-  4635	}
-  4636	
+Hi,
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks for the report.  I have fixed this in the testing branch.
+
+Thanks,
+Xiubo
