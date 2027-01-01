@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798775316;
-	b=RNyNW4m4yviyYQZ6TtlEf2dAvtsfNSp8bbn/kOOd7Q64uEtuGgjn24Oak3TRULUUV6vd
-	 v5rHMLZZY4zmv9ccTq9qg+0AuNGNWw7T5VcODYuiLGs9a7h8YSCu+J0FhZOziQiBovzK6
-	 gBqImZketa9ScTGLD3ZAoyeIaGqXw9rjx76V4pJcVlc4SbXozAGvyizZN9NE4tg/TJcwc
-	 Y9nFedUlrlf2eyZDwVmCVb4A4R5pNsSOq62QB4vVFVnZxs5qqvQhF3vfYhrX4W/Or6vC0
-	 MOqywXk0alXsdam5MEAHLUrRFgniLnYJ7yRwI9/1/pOlRIb9yiWPx2sJYyWeCrtFQ9Q==
+	t=1798775917;
+	b=uCnYKqCs2FkaEn7kXy1HyM6XOkTvKrmx3Pk/l246n6PEoF4klHMD2mJgQV1eVIrZdwtY
+	 ou3XrHXI2UXmIdyhM1PSkYYmBm2+MTUjVZuRIrmiEaJuz7tuainVD4hDYqcbgwtLcVUIX
+	 NbQrQzvZ8nEF+EG6UyRz42LZ6cHVQkth8y7rtZiSpBEK4P0X8B+UzheLNJsCSRu67aVMN
+	 it5ln2N6GXRs+gBzp0e8fHRvhV51wcbuVaYz3RpYztZf+cZ2viIytlxKVI+5nA3vbpxmP
+	 DodS78WejuZpe43Fdw3KQPEWZhvEwMrcCb03NRFu2r9Sabxs366SLfdeANQPBd2c3YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798775316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798775917;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=urnCeeMf51tsdOtmZ+uHxPu910XSp1kCCRsN17JbYJM=;
-	b=PwEsLvmH9CooBGnoEsoenuWZU+5bjukJ7n83n4Bn0lPlrJKhmZgtMeJS9cx56VAhOLpO
-	 D57YwDxSU4iqhTAmhnbIRchj7XUWLv/lSwikjfPIN6weGZdjyzfb4WHGL4Xep7Xi2VT52
-	 +ghReq+U+gMqmo/TGuZewxEI4F37DrPnWAviJ0fvWkUFLo45GPU+5zq+yqUQl5pqbI+B1
-	 hUoZI8LqS9jSKBr1BHAEmjE2QSAs2ZVipSG3KcTrFBeWPmeKDki+eCmXS7TzMMdUxxf3f
-	 sl9Ck5OJokx1sUOn8x2ZHTR3ewl418sBk0qGnaAqwgYyRLDARMPAsUwZvudvU5WoqYA==
+	bh=LwMd5OyMr/C7M0NIZFx++LkvdcDoIrN6BMVJANDi/fI=;
+	b=mEH9E/V19Ex+dYWwNkcUP+0VS3gQK4wNuPNG9q1cbRqbODBsOgTxFY2jI+vjrFEngvBR
+	 /V8XdWSC+rX/IGEwShdIKotv8HTJatU5aSuVPDyHHOhsHn/dViHarNP4sW6wuscCdPyoJ
+	 znRH+s1HwShFF5pEA6+Phb+1Wk9pw44cLiWUdrT4yyoRu/OnY9IJfH/N5crz+MPUSBjLq
+	 T66TuXVuYV0Fu14gTqFt4yrsX9gR1zd47aDhBoIR1NQxFr5qlKlr9ryZD5EY4lf2jCVPr
+	 HxtbS8trvMTlhY1nQH48noeCdZSNDlqX8vUznfRERbkadYguq4BaCdhVjcEE33JazSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="lYw9Eda/";
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DkkvKFI1;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F52606A683
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 03:48:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23F52606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F157606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 03:58:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F157606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lYw9Eda/
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DkkvKFI1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798775317; x=1830311317;
+  t=1798775917; x=1830311917;
   h=date:from:to:cc:subject:message-id;
-  bh=urnCeeMf51tsdOtmZ+uHxPu910XSp1kCCRsN17JbYJM=;
-  b=lYw9Eda/CqHBgA2J8FzN++SQl7NknB4uV4HNF64gmdvLXzgM/RWwxG6z
-   F3mfAMxCI+10cCTZk/WPCyc8cILqo9in75JXCJjQkyvxNBF3IFF2greFB
-   Aa+aT5rlyoLe3ixcTB2oZNDECDDhMLYmrdbxPFhEDag76kotE7TzRXAn/
-   RZHPlwt1uwLwFG2Uc859pc9W5H9bOQM/IbvnG2EQr8izj34wq8EDIro6V
-   hQ4dsYEh6U0YHfXtbNtccxf1c5d+w5sbX9I4xMd6JiSo+uJ1+ejdzqOD1
-   loZpjcTXT5kvHu+Rbs4eGYEqrZytx8wRjZz0Mfy4xb6qY05ZCPs8y2Qki
-   g==;
-X-CSE-ConnectionGUID: 5BkZnFB0RGaLcSQsALVj8w==
-X-CSE-MsgGUID: Cx1aEN4iTXSOpZKuM4W7NQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7552615"
+  bh=LwMd5OyMr/C7M0NIZFx++LkvdcDoIrN6BMVJANDi/fI=;
+  b=DkkvKFI1hG9iBNk4g22Bt8ZHG7pAPOl7cquAD5Ult8W4HJ47SkL6bND/
+   9xN8/RAD+X+Q/6KjdWcYr9izYtSlWDcj5CuQ/k/Ngxo3SIRk75FxwlZDs
+   ejcSaKLRHmX/LKuHOmEKDZiSFjmA1oXo3wZbjVMPy1U8e4/Y6EUGNt+q/
+   2PtumRZbodQVhBjIoVFW6d0IImcrmdP1d75XIDe2jUdNIDqDmG9FBeGgD
+   HNxYEwHPjUPFXgBisviRLQIF33bLQ6pzLK05c9N0U42vM8s3bgMMDEmrp
+   HmzWRmj6aGhrxj5L3AKnpwzO4XlVLVuRUeHAigHEQEE3Irb5os6Da1HNh
+   A==;
+X-CSE-ConnectionGUID: v8P6vMA4SPWTHMVisgnlWQ==
+X-CSE-MsgGUID: Fp/NKALDSpu2JiC/V7CUuA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7630822"
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7552615"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 19:48:36 -0800
-X-CSE-ConnectionGUID: qDg9jtXMSaeQEITCPMSc0Q==
-X-CSE-MsgGUID: 3V46l1WDT3Oy3QTYijWgvg==
+   d="scan'208";a="7630822"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 19:58:36 -0800
+X-CSE-ConnectionGUID: BUqEgM+rR1KRspZBvNKOAQ==
+X-CSE-MsgGUID: PDFTM/OySfybgV/s1MzHWQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="21701089"
+   d="scan'208";a="21054436"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 31 Dec 2026 19:48:33 -0800
+  by fmviesa005.fm.intel.com with ESMTP; 31 Dec 2026 19:58:34 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjTd1-000000000n9-29uf;
-	Fri, 01 Jan 2027 03:48:31 +0000
-Date: Fri, 01 Jan 2027 04:47:48 +0100
+	id 1xjTmh-000000000nL-2iPS;
+	Fri, 01 Jan 2027 03:58:31 +0000
+Date: Fri, 01 Jan 2027 04:58:21 +0100
 From: kernel test robot <lkp@intel.com>
-To: Jiasheng Jiang <jiashengjiangcool@gmail.com>
+To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
 Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- David Sterba <dsterba@suse.com>, Boris Burkov <boris@bur.io>
-Subject: fs/btrfs/block-group.c:3765:1-20:
- btrfs_maybe_reset_size_class() asserts &bg->lock is held but lacks
- __must_hold(&bg->lock) or __must_hold_shared(&bg->lock)
-Message-ID: <20270101044440.5ZvH64lP-lkp@intel.com>
+ "Rafael J. Wysocki" <rjw@rjwysocki.net>,
+ "Mario Limonciello (AMD)" <superm1@kernel.org>,
+ Mark Pearson <mpearson-lenovo@squebb.ca>
+Subject: drivers/platform/profile/core.c:78:1-20:
+ profile_for_each_handler() asserts &profile_lock is held but lacks
+ __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
+Message-ID: <20270101045346.v79LCf0Z-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -84,33 +86,140 @@ Precedence: list
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 5870ec7c8fe57a8b2c65005e5da5efc054faa3e6 btrfs: reset block group size class when it becomes empty
-date:   11 months ago
-config: riscv-randconfig-r2100-20261230 (https://download.01.org/0day-ci/archive/20270101/20270101044440.5ZvH64lP-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+commit: 699041135f75b13af046e6d847d98f28a3311aae platform profile: Extract the core from ACPI
+date:   7 weeks ago
+config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101045346.v79LCf0Z-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 5870ec7c8fe5 ("btrfs: reset block group size class when it becomes empty")
+| Fixes: 699041135f75 ("platform profile: Extract the core from ACPI")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101044440.5ZvH64lP-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101045346.v79LCf0Z-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> fs/btrfs/block-group.c:3765:1-20: btrfs_maybe_reset_size_class() asserts &bg->lock is held but lacks __must_hold(&bg->lock) or __must_hold_shared(&bg->lock)
-   fs/btrfs/block-group.c:4785:1-20: btrfs_use_block_group_size_class() asserts &bg->lock is held but lacks __must_hold(&bg->lock) or __must_hold_shared(&bg->lock); check prototype
-   fs/btrfs/block-group.c:700:1-20: load_block_group_size_class() asserts &caching_ctl->mutex is held but lacks __must_hold(&caching_ctl->mutex) or __must_hold_shared(&caching_ctl->mutex)
+>> drivers/platform/profile/core.c:78:1-20: profile_for_each_handler() asserts &profile_lock is held but lacks __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
+>> drivers/platform/profile/core.c:123:1-20: _store_class_profile() asserts &profile_lock is held but lacks __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
+>> drivers/platform/profile/core.c:142:1-20: _notify_class_profile() asserts &profile_lock is held but lacks __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
+>> drivers/platform/profile/core.c:163:1-20: get_class_profile() asserts &profile_lock is held but lacks __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
+>> drivers/platform/profile/core.c:302:1-20: _aggregate_choices() asserts &profile_lock is held but lacks __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
+>> drivers/platform/profile/core.c:324:1-20: _remove_hidden_choices() asserts &profile_lock is held but lacks __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
 
-vim +3765 fs/btrfs/block-group.c
+vim +78 drivers/platform/profile/core.c
 
-  3762	
-  3763	static void btrfs_maybe_reset_size_class(struct btrfs_block_group *bg)
-  3764	{
-> 3765		lockdep_assert_held(&bg->lock);
-  3766		if (btrfs_block_group_should_use_size_class(bg) &&
-  3767		    bg->used == 0 && bg->reserved == 0)
-  3768			bg->size_class = BTRFS_BG_SZ_NONE;
-  3769	}
-  3770	
+77be5cacb2c2d8c drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   71  
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   72  static int profile_for_each_handler(void *data,
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   73  				    int (*fn)(struct device *dev, void *data))
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   74  {
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   75  	struct platform_profile_handler *handler;
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   76  	int ret;
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   77  
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20  @78  	lockdep_assert_held(&profile_lock);
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   79  
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   80  	list_for_each_entry(handler, &profile_handlers, node) {
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   81  		ret = fn(&handler->dev, data);
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   82  		if (ret)
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   83  			return ret;
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   84  	}
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   85  
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   86  	return 0;
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   87  }
+b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   88  
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   89  /**
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   90   * _commmon_choices_show - Show the available profile choices
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   91   * @choices: The available profile choices
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   92   * @buf: The buffer to write to
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   93   *
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   94   * Return: The number of bytes written
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   95   */
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   96  static ssize_t _commmon_choices_show(unsigned long *choices, char *buf)
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   97  {
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   98  	int i, len = 0;
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   99  
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  100  	for_each_set_bit(i, choices, PLATFORM_PROFILE_LAST) {
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  101  		if (len == 0)
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  102  			len += sysfs_emit_at(buf, len, "%s", profile_names[i]);
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  103  		else
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  104  			len += sysfs_emit_at(buf, len, " %s", profile_names[i]);
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  105  	}
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  106  	len += sysfs_emit_at(buf, len, "\n");
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  107  
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  108  	return len;
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  109  }
+52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  110  
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  111  /**
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  112   * _store_class_profile - Set the profile for a class device
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  113   * @dev: The class device
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  114   * @data: The profile to set
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  115   *
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  116   * Return: 0 on success, -errno on failure
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  117   */
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  118  static int _store_class_profile(struct device *dev, void *data)
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  119  {
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  120  	struct platform_profile_handler *handler;
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  121  	int *bit = (int *)data;
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  122  
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05 @123  	lockdep_assert_held(&profile_lock);
+d960f14800b581d drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  124  	handler = to_pprof_handler(dev);
+778b94d7ac17b58 drivers/acpi/platform_profile.c Mario Limonciello 2025-02-28  125  	if (!test_bit(*bit, handler->choices) && !test_bit(*bit, handler->hidden_choices))
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  126  		return -EOPNOTSUPP;
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  127  
+b5ca1a4488a5e6d drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  128  	return handler->ops->profile_set(dev, *bit);
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  129  }
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  130  
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  131  /**
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  132   * _notify_class_profile - Notify the class device of a profile change
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  133   * @dev: The class device
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  134   * @data: Unused
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  135   *
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  136   * Return: 0 on success, -errno on failure
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  137   */
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  138  static int _notify_class_profile(struct device *dev, void *data)
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  139  {
+d960f14800b581d drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  140  	struct platform_profile_handler *handler = to_pprof_handler(dev);
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  141  
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05 @142  	lockdep_assert_held(&profile_lock);
+c4f7d255be321d6 drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  143  	sysfs_notify(&handler->dev.kobj, NULL, "profile");
+c4f7d255be321d6 drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  144  	kobject_uevent(&handler->dev.kobj, KOBJ_CHANGE);
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  145  
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  146  	return 0;
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  147  }
+e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  148  
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  149  /**
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  150   * get_class_profile - Show the current profile for a class device
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  151   * @dev: The class device
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  152   * @profile: The profile to return
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  153   *
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  154   * Return: 0 on success, -errno on failure
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  155   */
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  156  static int get_class_profile(struct device *dev,
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  157  			     enum platform_profile_option *profile)
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  158  {
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  159  	struct platform_profile_handler *handler;
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  160  	enum platform_profile_option val;
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  161  	int err;
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  162  
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05 @163  	lockdep_assert_held(&profile_lock);
+d960f14800b581d drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  164  	handler = to_pprof_handler(dev);
+b5ca1a4488a5e6d drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  165  	err = handler->ops->profile_get(dev, &val);
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  166  	if (err) {
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  167  		pr_err("Failed to get profile for handler %s\n", handler->name);
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  168  		return err;
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  169  	}
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  170  
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  171  	if (WARN_ON(val >= PLATFORM_PROFILE_LAST))
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  172  		return -EINVAL;
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  173  	*profile = val;
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  174  
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  175  	return 0;
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  176  }
+d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  177  
+
+:::::: The code at line 78 was first introduced by commit
+:::::: b66621ad2a8fb553c4cb75b9d69fead4f0532933 ACPI: platform_profile: Separate handler locking from sysfs lifetime
+
+:::::: TO: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+:::::: CC: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
 -- 
 0-DAY CI Kernel Test Service
