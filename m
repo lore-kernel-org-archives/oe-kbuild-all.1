@@ -1,70 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.177.127.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798769724;
-	b=3DoAVFEWo9i5yKWmW+0QpVwd3lGRUIN6dMWduLLQ4+lOgVB4O+KH45UCKmqFlS0CXs+c
-	 YPmqvH97NTjJxFzGXqRs2BkCCJ/7V6rHyAR5k5OlzwcqKf9OsD+j3VZs9KKw3RKb5UM+k
-	 D3N1HhERczXdoHxgeGhDiZ+z3vP/g4WaeDMxvEL7lMatjGW1LqtxGwCZdlTQ5EimbncPD
-	 DFfDwfWay6Xyk4Imm3IUyBvN4RNwDI1w2kIhiVpG2CQoYxZzA4t14ucmnUNk7gDvTwCzL
-	 6vcmE3dDwa4HszC1hAjSdsFEMQHB9+rXIN0nal8dVoYzX4VQW43otf2Y39QeacrWSdQ==
+	t=1798771536;
+	b=B4w64wfcAc8JraKVlNmieNUd2HNKL2ruo/J0UkHruGnlQ7u1diaJmJNB49k+oi52r4TT
+	 cN/u2DGeNinfThsEaX1fIXq6CadIT3Yb3s5n8nsEH+LCJ7y7ce318tYpEK3MTQ7Pj3URW
+	 Wnr/+y5WZQClDuCQWWCvQWtGDv5KPYqmJp1RYbnLrOC13ZfCvCFVwWElCFiNJNVSC6bHz
+	 fgsFBkWY3pvf4llcire/+ZZStJF0OKsgTTJVXgn5w4VFwOudUtAkVZHsIh3l2VWwOSR5d
+	 PeOIiwqlS4/UT9Rkkuj07AzwY2DdglF1qlE573drj1YDPflgruW+ft99RenYPcbfyLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798769724;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=OdjzK7Tftx9UP1EmLLrEYqWh5j1Vrhl9cwBn9IWEQ2Y=;
-	b=VAY5CIyfxGh9VBM0qRTApdMzVvB9y/amx6cufQBj1dTHjpd7/9FpPINV6EuKD4P0eRGZ
-	 Dl9dzONU5X2BwILS75qzgVAAOoQTDpZU7U43nyaJiB8rGngmPCLvCMuVVYQXmrERJ78Wb
-	 OVUDh6vdHL6rQCWZIeE9+2LeorDJEWelTvcuFrRwFyMP5Lg9fXfEc+H0QSdUQUTjH2V26
-	 51PiI6XlLV7XPFN5SstUFjk1nLj60zCnPMq4z6rl85RL2GH2Dpalmnolg6mCZqjQzY6ZF
-	 GYVpU7RPpsU/OTKMpMwQU6IXmwyKb9msA40U4fAl8NSHg9KfFcdaYQICP9W1S2nJZhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798771536;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=yPcL+Q+tojrBKRqlFzv+cJfC5NLTNcRXSEnQq9mV0AY=;
+	b=yLkrmD7NPRtXJGI4u9EPjwWFyJ11UlQE9YSbnqbBLRps/Dmnf2DSaPqG02ecMgbWjM3L
+	 sYeRUaYgAVzBtrY4T2Jsr3+nVWQTBhsW3Ytp9NO2RuZZx0vojE2vJcgZnN4NqQfLRfPoW
+	 5Wot1R3eeDSqOOs2Yps5NeInZFqB0X8nnHGHD3F3U31HztoR3ls86T9atcFppRdSR73so
+	 XI1uKQsq0yTF8FbLSg32NHLWv3a8E8FDPbCT387sfmjj3l8kQSNf0G8cRw9yAJYmTuXsF
+	 doBUmO7gqM7HDifTFZgI5Dabbg2SxVef6QPYQCBrqTZN7ZJt5a0s89e06rTV1fMgFCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eltavine.com;
-	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=198.177.127.206
-Received: from out-utut-a206.jellyfish.systems (out-utut-a206.jellyfish.systems [198.177.127.206])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DmAAAwgg;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 198FA606A684
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 02:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 198FA606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
-Received: from localhost.localdomain (unknown [64.118.140.61])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4k0nTC4h26z8sWP;
-	Fri, 01 Jan 2027 02:15:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1798769715;
-	bh=OdjzK7Tftx9UP1EmLLrEYqWh5j1Vrhl9cwBn9IWEQ2Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=GZTy/ORwl+2rMDy3LcuMxxs3l32aTOv3R0Crd9G2zEh4WcxH+MfTEHL2fAibB0BU5
-	 fgy0OVCA7EEO+WPyLzB7sVVTiNlSaJLVl87zaUyqDkdqxb/ZaXO99PKoBQJybmZ5GN
-	 xHtO96iAZueB3dWz7ehVQTMh1dJeeKpkcaNDJWyHyLQCVBbmIrvQNNMrcwiJDOtprh
-	 r/tLNQ7+DE2f6Sdi4UDYfSXqPcy13t2dFY59Oenlflch2k8AJ1kpieGFqyj7CHw8Jr
-	 ywD1pVbc1MjBo3HDl++vNe5ar8nvsgOoiutZOAt+DopA71Li4l57p4mCCKqoZdExr6
-	 RB6YcIbJJ7tdw==
-From: eltavine <me@eltavine.com>
-To: kernel test robot <lkp@intel.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Robin Murphy <robin.murphy@arm.com>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] iommufd: Drop viommu refcount after unlocking in veventq destroy
-Date: Fri,  1 Jan 2027 10:15:08 +0800
-Message-ID: <20270101021508.13020-1-me@eltavine.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261231194604.DOlHaw5o-lkp@intel.com>
-References: <20261231044508.58439-1-me@eltavine.com> <20261231194604.DOlHaw5o-lkp@intel.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D20606A683
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 02:45:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3D20606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DmAAAwgg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798771536; x=1830307536;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=yPcL+Q+tojrBKRqlFzv+cJfC5NLTNcRXSEnQq9mV0AY=;
+  b=DmAAAwggH+Jo/vMA/Jfxg9F8LZIfPDw+IKFbVWq/23WIC7EA3WfoBxhw
+   pEQ/wRGg6cybzH+qUJ/ufgvrqoy826p6qiOOv+gmeQYaxm/WK5DYSFmVF
+   +QfdYu7k5eITMDS6o9Wg8h0Jt3z0HRUVnXpACpsA2uepQCaOijbrAFbzO
+   jt9MpXU0J06/W9LhkJ8SfT2GFcIraLU/sz5wDb+V/8aSfoRj1DmQ79NFe
+   3KSP/NHDTlhIhW3FvGpkuCLaNIZS+n7sxzYlm7gKeBDH23Mze/gePensT
+   M9jWrQyAViCi6duOT5DAxcuXA+cMJPa3Y9KK1apBPHy7DTiZxawUBe8nm
+   A==;
+X-CSE-ConnectionGUID: FLQYXQHsQyuVC9yKGloIYw==
+X-CSE-MsgGUID: wZJdzmG/TKOoTrp9qS3rVg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7704027"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7704027"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 18:45:35 -0800
+X-CSE-ConnectionGUID: n2UydWVvTaaQ0a50B3Q4rw==
+X-CSE-MsgGUID: ooUMmgusSn+lJEOqtnbj6w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="20860845"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa006.jf.intel.com with ESMTP; 31 Dec 2026 18:45:32 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjSe2-000000000ln-1E3l;
+	Fri, 01 Jan 2027 02:45:30 +0000
+Date: Fri, 1 Jan 2027 03:44:47 +0100
+From: kernel test robot <lkp@intel.com>
+To: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Drew Fustini <fustini@kernel.org>,
+	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>
+Cc: oe-kbuild-all@lists.linux.dev, Han Gao <rabenda.cn@gmail.com>,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] riscv: cpufeature: Disable Ssqosid when srmcfg is not
+ accessible
+Message-ID: <20270101033826.bgoWnVZl-lkp@intel.com>
+References: <20261231-riscv-ssqosid-probe-v1-1-0de6118995a2@iscas.ac.cn>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -74,37 +87,70 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Envelope-From: me@eltavine.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231-riscv-ssqosid-probe-v1-1-0de6118995a2@iscas.ac.cn>
 
-On Thu, Dec 31, 2026 at 07:46:56PM +0100, kernel test robot wrote:
-> cocci warnings: (new ones prefixed by >>)
-> >> drivers/iommu/iommufd/eventq.c:233:1-26: __iommufd_veventq_abort() asserts &veventq->viommu->veventqs_rwsem is held but lacks __must_hold(&veventq->viommu->veventqs_rwsem)
+Hi Han,
 
-This warning appears because the existing lockdep_assert_held_write()
-was moved from iommufd_veventq_abort() (where the lock was accessed via
-a local variable) into the static helper __iommufd_veventq_abort(),
-making the lock expression visible to
-scripts/coccinelle/locks/must_hold.cocci.
+kernel test robot noticed the following build errors:
 
-I don't think we should add __must_hold(&veventq->viommu->veventqs_rwsem)
-in this fix:
+[auto build test ERROR on f69035c81d74357401522b7e4275fa6d7f482a85]
 
-- drivers/iommu/iommufd/ does not enable CONTEXT_ANALYSIS and currently
-  has no __must_hold*() annotations (other lockdep_assert_held*()
-  helpers in iommufd, such as iommufd_viommu_find_veventq(), trigger
-  the same cocci check).
-- Adding __must_hold(&veventq->viommu->veventqs_rwsem) on
-  __iommufd_veventq_abort() alone would actually trigger Clang
-  -Wthread-safety warnings at both call sites: iommufd_veventq_abort()
-  is an iommufd_object_ops.abort callback where veventqs_rwsem is held
-  by iommufd_veventq_alloc() across iommufd_object_abort_and_destroy(),
-  and iommufd_veventq_destroy() locks through the cached viommu pointer.
+url:    https://github.com/intel-lab-lkp/linux/commits/Han-Gao-via-B4-Relay/riscv-cpufeature-Disable-Ssqosid-when-srmcfg-is-not-accessible/20261231-233009
+base:   f69035c81d74357401522b7e4275fa6d7f482a85
+patch link:    https://lore.kernel.org/r/20261231-riscv-ssqosid-probe-v1-1-0de6118995a2%40iscas.ac.cn
+patch subject: [PATCH] riscv: cpufeature: Disable Ssqosid when srmcfg is not accessible
+config: riscv-randconfig-2002-20270101 (https://download.01.org/0day-ci/archive/20270101/20270101033826.bgoWnVZl-lkp@intel.com/config)
+compiler: riscv64-linux-gcc (GCC) 9.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101033826.bgoWnVZl-lkp@intel.com/reproduce)
 
-So I plan to leave v2 as-is and keep this minimal for stable; adding
-__must_hold*() annotations across iommufd would be better done as a
-separate effort if/when the subsystem opts into CONTEXT_ANALYSIS.
-Please let me know if you'd prefer a v3 instead.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101033826.bgoWnVZl-lkp@intel.com/
 
-Thanks,
-eltavine
+All error/warnings (new ones prefixed by >>):
+
+   arch/riscv/kernel/cpufeature.c: In function 'riscv_ext_ssqosid_validate':
+>> arch/riscv/kernel/cpufeature.c:392:25: error: expected ':' before '_ASM_EXTABLE'
+     392 |  asm goto("1: csrr t0, " __stringify(CSR_SRMCFG) "\n"
+         |                         ^
+         |                         :
+     393 |    "2: csrw " __stringify(CSR_SRMCFG) ", t0\n"
+     394 |    _ASM_EXTABLE(1b, %l[fault])
+         |    ~~~~~~~~~~~~          
+>> arch/riscv/kernel/cpufeature.c:394:17: error: invalid suffix "b" on integer constant
+     394 |    _ASM_EXTABLE(1b, %l[fault])
+         |                 ^~
+>> arch/riscv/kernel/cpufeature.c:395:17: error: invalid suffix "b" on integer constant
+     395 |    _ASM_EXTABLE(2b, %l[fault])
+         |                 ^~
+>> arch/riscv/kernel/cpufeature.c:399:1: warning: label 'fault' defined but not used [-Wunused-label]
+     399 | fault:
+         | ^~~~~
+
+
+vim +392 arch/riscv/kernel/cpufeature.c
+
+   387	
+   388	static int riscv_ext_ssqosid_validate(const struct riscv_isa_ext_data *data,
+   389					      const unsigned long *isa_bitmap)
+   390	{
+   391		/* Firmware may list Ssqosid without setting mstateen0.SRMCFG */
+ > 392		asm goto("1:	csrr	t0, " __stringify(CSR_SRMCFG) "\n"
+   393			 "2:	csrw	" __stringify(CSR_SRMCFG) ", t0\n"
+ > 394			 _ASM_EXTABLE(1b, %l[fault])
+   395			 _ASM_EXTABLE(2b, %l[fault])
+   396			 : : : "t0" : fault);
+   397	
+   398		return 0;
+ > 399	fault:
+   400		pr_warn_once("Ssqosid detected in ISA string, disabling as srmcfg is not accessible\n");
+   401		return -EINVAL;
+   402	}
+   403	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
