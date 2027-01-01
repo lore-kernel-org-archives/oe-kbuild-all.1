@@ -1,77 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798781557;
-	b=Mo5RjfeRmkEXx5/54g7PIOh5qSqdfg7G854sdH9uB1pLipoFui1v0UOHgVVGD2dH6uAk
-	 XdN9j40K8lnHaAsXUJS7v7uGZ0QWslrwPAHsiEOU3NEvHwuq6Z05FDhYb7PaDQHL906f7
-	 TO9PVuJ4sKwo9ROFCkVaOxbWJ9lHD5v61N54WZKaIV+pWNshI+LKW2MOWo3X5KXxLFvkc
-	 s0QPbqUx575KDEqOhLaVoNA58lYuh/XWX22fi+OBkxWHhhCBJrF7slmsYJvx1odQ4+lBC
-	 gAGUSjHaqISDKT4ZjmUZvalSsXSoGMrk4V9hxOpGJltN+HgcQa4tmXdpwqo5yT1R6hA==
+	t=1798782158;
+	b=pchPmdHmxZRfmEPcUtYAdS6+SKHKtSlSawEwRysDX1CnMD+ZPhddN3/nynj7QHL/nj1R
+	 YfyS/s7jj96nqBxvDaHKl9qpuJUrYbLsd/FtHWPeZyH6s7zEeiSM2trdW+tBHdmbXFWG/
+	 gmOXdP6Ove72fMCr9hjpkWyrL3N7fQHuY/JTL0HN95iMo3NFIvcXv4ItfKFykJ1WTHRuC
+	 B+/sJiS8pe49yVVx3a6OZWlNjHb8hoQLSzR8RZ6SGCGQuvWYfPgj16yOCLzWIYhQclmx4
+	 HTvF4v/JvwtSgFHqyO+5AnzEruxX9Bpdesjq6KmJWgfYXH0qtWvUbnsoSJn51c8fuWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798781557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798782158;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=Rmb2SVtkCe5nLgAnw14yUQkYtx9Z0l/6EPbM1ojL654=;
-	b=V6dsy38XznCKHAutwTsbs/6R+MOQt/zf/besGTNSOH5QSCMoMibEv+Xt6PyVIzHmrPBd
-	 E2QK4Va/LnC9d+Rxy9kqI/Yq29L8P/bdTLHmDcxYZNhNl+vGQDXKMe9YeU5ycokNvlRvw
-	 k3T/ycCzimgJnHabPAYR71jMR/uMnpzQIU/b6ERlqLg4cm5cvy/kYSag/1DFmlbqm3Ka9
-	 IxDYMQKMySUSjnZtu5kio/DI0naQOJBlM2bd/vsLQyb1YZl/GujucDWmTh3TVh43WiZHZ
-	 OG3+ODUtKJh0IuPSjUJvXgKRKJSdg/fjJdotdMKn5MfZ0CMGjRuIBA2+j/xZKy0SGDg==
+	bh=sKp6t63lglaW2jWuYE5LROVt5xsnwPzi2erbua7f1eE=;
+	b=IspakXRzOlioZXgj4HV30ZgktUz1haIkK7qN/x1JTKmYOfw1KLI9plx0Ve9ZZ213nLsk
+	 INrCBDPNMYcjUE2j459/VqRuPrU+bCbhnCXYU3q4G6/kSOdI6PIgeb+KWwjDGnshvtNN5
+	 mWEkuEU1gvqZF9dqyuP8HB5KQKpBvUC4nWT0icCUE0iz6FNgjKlkSb81u/XcM1D3uh2JR
+	 aVloqRtNi03brXjQPgm0ALmbqmMPlWFDuI3uO+QOvst3iYBNXoeHap02zkjxWqrmNN5/k
+	 NXY/cKsJUD2dKmzhWlX2GVZrgz6TTbwVvfFLHdRy1/8wRP1yfpOZOOGOwyA8HmRYpDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VolvDtjq;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hq7B0oNY;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28991606A683
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 05:32:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28991606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F410606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 05:42:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F410606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VolvDtjq
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hq7B0oNY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798781558; x=1830317558;
+  t=1798782157; x=1830318157;
   h=date:from:to:cc:subject:message-id;
-  bh=Rmb2SVtkCe5nLgAnw14yUQkYtx9Z0l/6EPbM1ojL654=;
-  b=VolvDtjqcm+QievnTXLfYwiPeNuKrt4sgcCGbHwIRO4WRA67OmrKV1c0
-   n55VLfrAOQDi9dbrjqli23+FaLesAs1jbsNfOZ0JsGsdVeToPYUZ7eeYe
-   yHiIE7AshK4WYh8US+wNwce4knQ5PkhAMnBF85FsXg+O8CCN2puA2AH2i
-   VzgUeAsCQQI6pOh8Q/luFYoMtCX1s0c4tJvKZQ/+lKSk7+RrpuAuxv9MA
-   UXfsNJ9VLA6AUWAUj/ZmCSgsidv97jmYy6ndyYAlHwEksJeDmh9/moxtL
-   H+Uuglq8m4+jNpAPfupYHW1d8wnTaf/fkW5TzRYuz511ddGTq8wdvkOca
-   w==;
-X-CSE-ConnectionGUID: b/6Ek5RiRHKIH5zYUUXE8g==
-X-CSE-MsgGUID: dIoqo8UkQN+zkcF52hPWug==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7678670"
+  bh=sKp6t63lglaW2jWuYE5LROVt5xsnwPzi2erbua7f1eE=;
+  b=Hq7B0oNYiMIyoCDJCT9NB4elUgfdXBhcvFUC7m9Haru/vMOoEqzVjYUY
+   86Ppz7OZC/uTJIbgRGIOuvCo3zWXBMAdPmetWW4JTIv7ymlLq8ADGjfrx
+   br+fziDPuLcGGxTg+Q5+e/BWo7BiZ+vTa4VFAPlR0pqo3KL14sRjlAvNK
+   m09w8T/1bnsixaXGKN6d/yUE9eBOGgTcBr3IdhYRpRz1Xb7GVz1i2UEwz
+   90278LZ7KCs0yXGyguwsbI5ckNPTO5baKHPeqMu2ISioxl0QF+fmcRYRU
+   whkJlUgaEMAjyJGATTSDC+5K2ldE5vTMlrKEJ4hLXxjYp90h5D9IKeTAh
+   Q==;
+X-CSE-ConnectionGUID: MQAPmiOxSbKsiP7FViYmEw==
+X-CSE-MsgGUID: 5fkZ6gC+QRSHV0pIdXMknQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7735102"
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7678670"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 21:32:37 -0800
-X-CSE-ConnectionGUID: BnEOh8uZSs2wx8lxVYhbLg==
-X-CSE-MsgGUID: 3XOOGxX3QT2fpmS7GRGu+g==
+   d="scan'208";a="7735102"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 21:42:37 -0800
+X-CSE-ConnectionGUID: wsc9PGunSo2KUFgbgiopuQ==
+X-CSE-MsgGUID: 7LE2GbAkRva6rtsh6Ej8ww==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="21714739"
+   d="scan'208";a="21068829"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 31 Dec 2026 21:32:35 -0800
+  by fmviesa005.fm.intel.com with ESMTP; 31 Dec 2026 21:42:35 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjVFh-000000000oq-0jTF;
-	Fri, 01 Jan 2027 05:32:33 +0000
-Date: Fri, 01 Jan 2027 06:31:40 +0100
+	id 1xjVPN-000000000p7-1WUj;
+	Fri, 01 Jan 2027 05:42:33 +0000
+Date: Fri, 01 Jan 2027 06:42:25 +0100
 From: kernel test robot <lkp@intel.com>
-To: Maoyi Xie <maoyi.xie@ntu.edu.sg>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jakub Kicinski <kuba@kernel.org>, Willem de Bruijn <willemb@google.com>
-Subject: net/ipv6/ip6_flowlabel.c:213:1-20: fl_intern() asserts
- &ip6_fl_lock is held but lacks __must_hold(&ip6_fl_lock) or
- __must_hold_shared(&ip6_fl_lock)
-Message-ID: <20270101062443.jPAyjTZL-lkp@intel.com>
+To: steven@liquorix.net
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [zen:7.4/prjc 681/746] kernel/sched/alt_core.c:2012:19:
+ warning: stack frame size (2104) exceeds limit (2048) in 'select_task_rq'
+Message-ID: <20270101063936.GSmOK5lX-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -82,67 +80,60 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 7ce5556f255a680d80daa31b1cedecf7f89e2c22 ipv6: flowlabel: take ip6_fl_lock across mem_check and fl_intern
-date:   8 months ago
-config: hexagon-randconfig-r2105-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101062443.jPAyjTZL-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
+tree:   https://github.com/zen-kernel/zen-kernel 7.4/prjc
+head:   6505a662fd774a42498cf79772805e51b3d10dba
+commit: 43af57f0b72cbdb7c6b2f4bee4f2cb7b6b28b2d8 [681/746] sched/alt: [Sync] a5576ebce920 sched: Convert paravirt_steal to new static key APIs
+config: x86_64-allmodconfig (https://download.01.org/0day-ci/archive/20270101/20270101063936.GSmOK5lX-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101063936.GSmOK5lX-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 7ce5556f255a ("ipv6: flowlabel: take ip6_fl_lock across mem_check and fl_intern")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101062443.jPAyjTZL-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101063936.GSmOK5lX-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> net/ipv6/ip6_flowlabel.c:213:1-20: fl_intern() asserts &ip6_fl_lock is held but lacks __must_hold(&ip6_fl_lock) or __must_hold_shared(&ip6_fl_lock)
->> net/ipv6/ip6_flowlabel.c:467:1-20: mem_check() asserts &ip6_fl_lock is held but lacks __must_hold(&ip6_fl_lock) or __must_hold_shared(&ip6_fl_lock)
+All warnings (new ones prefixed by >>):
 
-vim +213 net/ipv6/ip6_flowlabel.c
+   kernel/sched/alt_core.c:3848:14: warning: no previous prototype for function 'nr_iowait_cpu' [-Wmissing-prototypes]
+    3848 | unsigned int nr_iowait_cpu(int cpu)
+         |              ^
+   kernel/sched/alt_core.c:3848:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+    3848 | unsigned int nr_iowait_cpu(int cpu)
+         | ^
+         | static 
+>> kernel/sched/alt_core.c:2012:19: warning: stack frame size (2104) exceeds limit (2048) in 'select_task_rq' [-Wframe-larger-than]
+    2012 | static inline int select_task_rq(struct task_struct *p)
+         |                   ^
+>> kernel/sched/alt_core.c:4501:20: warning: stack frame size (2224) exceeds limit (2048) in 'prio_balance' [-Wframe-larger-than]
+    4501 | static inline void prio_balance(struct rq *rq, const int cpu)
+         |                    ^
+   3 warnings generated.
 
-   207	
-   208	static struct ip6_flowlabel *fl_intern(struct net *net,
-   209					       struct ip6_flowlabel *fl, __be32 label)
-   210	{
-   211		struct ip6_flowlabel *lfl;
-   212	
- > 213		lockdep_assert_held(&ip6_fl_lock);
-   214	
-   215		fl->label = label & IPV6_FLOWLABEL_MASK;
-   216	
-   217		if (label == 0) {
-   218			for (;;) {
-   219				fl->label = htonl(get_random_u32())&IPV6_FLOWLABEL_MASK;
-   220				if (fl->label) {
-   221					lfl = __fl_lookup(net, fl->label);
-   222					if (!lfl)
-   223						break;
-   224				}
-   225			}
-   226		} else {
-   227			/*
-   228			 * we dropper the ip6_fl_lock, so this entry could reappear
-   229			 * and we need to recheck with it.
-   230			 *
-   231			 * OTOH no need to search the active socket first, like it is
-   232			 * done in ipv6_flowlabel_opt - sock is locked, so new entry
-   233			 * with the same label can only appear on another sock
-   234			 */
-   235			lfl = __fl_lookup(net, fl->label);
-   236			if (lfl) {
-   237				atomic_inc(&lfl->users);
-   238				return lfl;
-   239			}
-   240		}
-   241	
-   242		fl->lastuse = jiffies;
-   243		fl->next = fl_ht[FL_HASH(fl->label)];
-   244		rcu_assign_pointer(fl_ht[FL_HASH(fl->label)], fl);
-   245		fl_size++;
-   246		return NULL;
-   247	}
-   248	
+
+vim +/select_task_rq +2012 kernel/sched/alt_core.c
+
+8889fa6240e51b7 Alfred Chen 2024-04-24  2011  
+23e1d110b8de0cd Alfred Chen 2021-05-24 @2012  static inline int select_task_rq(struct task_struct *p)
+0caf777acd1c117 Alfred Chen 2019-08-19  2013  {
+5433d9215585d76 Alfred Chen 2022-12-21  2014  	cpumask_t allow_mask, mask;
+0caf777acd1c117 Alfred Chen 2019-08-19  2015  
+5433d9215585d76 Alfred Chen 2022-12-21  2016  	if (unlikely(!cpumask_and(&allow_mask, p->cpus_ptr, cpu_active_mask)))
+0caf777acd1c117 Alfred Chen 2019-08-19  2017  		return select_fallback_rq(task_cpu(p), p);
+0caf777acd1c117 Alfred Chen 2019-08-19  2018  
+cbf127737fc82cb Alfred Chen 2025-08-28  2019  	if (static_call(sched_idle_select_func)(&mask, &allow_mask, sched_idle_mask)	||
+92b83818ea519d9 Alfred Chen 2024-01-31  2020  	    preempt_mask_check(&mask, &allow_mask, task_sched_prio(p)))
+5433d9215585d76 Alfred Chen 2022-12-21  2021  		return best_mask_cpu(task_cpu(p), &mask);
+0caf777acd1c117 Alfred Chen 2019-08-19  2022  
+5433d9215585d76 Alfred Chen 2022-12-21  2023  	return best_mask_cpu(task_cpu(p), &allow_mask);
+0caf777acd1c117 Alfred Chen 2019-08-19  2024  }
+0caf777acd1c117 Alfred Chen 2019-08-19  2025  
+
+:::::: The code at line 2012 was first introduced by commit
+:::::: 23e1d110b8de0cd49c43e8e2d6f9a1460cc51e46 sched/pds: Fix unexpected larger delta in task_sched_prio_normal()
+
+:::::: TO: Alfred Chen <cchalpha@gmail.com>
+:::::: CC: Alfred Chen <cchalpha@gmail.com>
 
 -- 
 0-DAY CI Kernel Test Service
