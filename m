@@ -1,76 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798844765;
-	b=r+it1Uj+3esWjNDiPcY3q37/vr9PKDk8TdvRKuGdPbpZvu6RLMeg8QiNicAhl9VG9SLN
-	 ryA10NQ8snCtnmhTfaDqxRaBX+UPdTsznVjA386EcttiFL/3tuPweJrmJj9ZCYyrLPchb
-	 RD9y8G0sYW2UFGUytWaMT7juCMkb5JqIY33UC7Dz6KKIuXblM1g3IoAOzGeTEgzIAR/qD
-	 ZgNn9OvsENnI/g52oY0/g/++EBT2RiU5LhbENkF8ZacQ3w3IaqcDEy2wjGe5rwGIdDqen
-	 VwIBj3AXF9KhhqPZpdnJBKGd8ZBP3I4jZqYNiOhC+OZ0dARI3nfkT/3G2twK3ftqyzg==
+	t=1798844766;
+	b=BysE6GEK9js2Negw3Vl22BK7/r4nWudSzD4KBx6nu+SG6yo+VNKgnYgbAv9ujF+pQRb0
+	 vsKDxC2Q9CdaVkYau/Rov7kV0D6KLJRJIDpehM2cJLxzlCd9H+r3HT+SGuATjUCWiF5Uw
+	 /N1hMUkNKNYaH0svHaWu8ju66o919FleEtMW+qd2V+933/M2oGe2YC295AsErbvv5He10
+	 Y5yY0JT7aSdIhFH5fxxemzc7sqkgsu06/DPIDXhd97E5o8GJteRz1PqpTNVlwGiFtt3bs
+	 lFu973UBNm3LVetcMsFdNGeEqPyt0+VEjLxBJ5hhyjkM5BQFVa3iE8l7H3hia3gHKGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798844765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798844766;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=osinfqyFiP4QBPdNW8LjfPR31TXVo9ZK8eN1W4IvrK0=;
-	b=sMlIIIbKmAG/DXy3gnPRqszr5dJShfsagIqmnsqtCshcucFxP1U17xOitlXcaUsH5hm+
-	 hILVOkxwDDq8NOEoTtwRi96yh3J4/IhWBtdO5iGaKCtg+qXwwRskDrNVmxervbLWqIOnh
-	 l6evhxMXEltJ+w3hg5BRgriXwEN4xwQ93hAzC1WXHe9n+HrpQz+TNz5/gW2LbZPoBXL1k
-	 a6liUYx6GOH7mms4lRbVAsbBVIPX+UjCadKbnQ2eT/4kSnIy0kZq8r0dDya8/+ijhkwlr
-	 Q0B6TPnKRHleiYYOO4pJKoLumZV74HAnBr7PBehJe7T8TN4EiaYVxDxCfGpTQd/cNnQ==
+	bh=yBOnpYZXBpF6a16CfD5cpnDdYMfVDChpJ5jCXqS27n0=;
+	b=FZubfRXXb8pgBC8a4JqnENh0wrlB26tGT87CBl+BuR9vFNe6M/Hts5cE19Z/Y2eaeR/0
+	 MaPdKe2ky4Z5SkQ0FtgununfP2OT5ERHLmR+87b/8ccNthOxAjucaL/GFhlBAPzD8tyIl
+	 oewHkU/8GxGJff26iWiUlV+I4hskaD+Ff4ZfzTvUxH82dbkR4EBa3kBzA+J5XXV/10/bb
+	 B703yob6F8RrnkKRy8IHdjhF/mcYGHkJR3al0BhddZM3udH0VcDAi1rNi5BA/CIXpbvtF
+	 hSHwMQUyRUUjF1su73uxGBxO5QM44Oc7ctmZ3HnEIIKigZm5LTay9jggHPCsRO1CNxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AFCY33zf;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mILCbE+3;
 	arc=none smtp.remote-ip=192.198.163.5
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F421E606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 23:05:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F421E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C83FA606A688
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 23:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C83FA606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AFCY33zf
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mILCbE+3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798844757; x=1830380757;
+  t=1798844766; x=1830380766;
   h=date:from:to:cc:subject:message-id;
-  bh=aY2HZgwEilB/IWu7w/CrlJhCKRsXlT4RvGb0X2vFY1Q=;
-  b=AFCY33zfmg3IAcllXmMXJFgo/WLZlKe2J1xmPiSOwpWea/ACHbwUxf6Y
-   NVoakQ8Zz+UK+XjsOEAHmX6NJHySXQRJrj0NjBetYCQ6+ALLyf5oi3E/w
-   inAOe47AJ9ojCKROi6j7EoS/AEvrrXcMvoVbnGDJ7hOIU2Lh0euTVv8nl
-   e3aFTdOmxrzYQKcCpp6/LQ/noIhCO17hrGQVCf6Uk2Ct3AYX7z3ryR6fM
-   BUVUo0yzGU3nnmUc0W+YAUxXm0pePSreJANroPYlIXqqWChEBRp8FN3K/
-   pXhcDuO75dRC1bahZKtfisRDtXcEVN+jDZ7T5GhoQ3P/xntDbjxT94CEt
-   g==;
-X-CSE-ConnectionGUID: tvcTLd3aSXWP+r5ARLDpNw==
-X-CSE-MsgGUID: N5WrMj1GSxOcS+XG7lVdRg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="1342260"
+  bh=G7izmbpoRDu72gTinjc5P8iE7kUfYFh1JuL/44/IRMM=;
+  b=mILCbE+3iDnLySd28t/pk3wBZD4zCwmyAwgMkSqpoUpG1ReSBq9/Ijk/
+   usVjyN1VTObZXMdqooZ7xM+W6spKB3KogVOT9JI72i5D+UGlC4AL5jp/j
+   p3+9p2wZQvALJv80ks7cRp6LF+gozjjxbYTuOMOuH1UVbuMguisHbZWTV
+   4UfaIZ+jTdLwzL28MRmRTvfe/vZ/aHDkjLrx2rwd8Pe2aRZuMAxCvQVXC
+   rsH/o2S+tjxdKeIbPKC5Te+ZuPI1yvqOoI2R+LwTuZBMgmAPsaXNpCpXV
+   PvLvsnS2XXFHGyFg23HnISS56rvV0EedVyk677zL6WVqA1ZEVVOtmgLMk
+   w==;
+X-CSE-ConnectionGUID: 3GXE+CVmSn6MjQYN+PwqXA==
+X-CSE-MsgGUID: ryczBHEuTiqqc1sW7gPggQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="1342261"
 X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="1342260"
+   d="scan'208";a="1342261"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 15:05:56 -0800
-X-CSE-ConnectionGUID: 0KbZIf2NQLWo4/Hdsnl+PQ==
-X-CSE-MsgGUID: 6m4Sz0EqRIOiqWdw3jwWgw==
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 15:05:57 -0800
+X-CSE-ConnectionGUID: zGk3GvpSRZC7tx1us5odDw==
+X-CSE-MsgGUID: quUEESgaSsaw2tluxO8log==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="20985249"
+   d="scan'208";a="20985252"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
   by orviesa003.jf.intel.com with ESMTP; 01 Jan 2027 15:05:55 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjlh2-00000000139-1zhg;
+	id 1xjlh2-0000000013B-2Ask;
 	Fri, 01 Jan 2027 23:05:52 +0000
-Date: Sat, 02 Jan 2027 00:05:01 +0100
+Date: Sat, 02 Jan 2027 00:05:00 +0100
 From: kernel test robot <lkp@intel.com>
-To: Frank Wunderlich <frank-w@public-files.de>
-Cc: oe-kbuild-all@lists.linux.dev
-Subject: [frank-w-bpi-r2-4.14:pr/239]
- drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom_fw.c:115:68: sparse: sparse:
- Using plain integer as NULL pointer
-Message-ID: <20270102000012.KxRjx4gY-lkp@intel.com>
+To: David Jander <david@protonic.nl>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Jonathan Cameron <Jonathan.Cameron@huawei.com>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ David Lechner <dlechner@baylibre.com>
+Subject: drivers/iio/adc/ti-ads131m02.c:163:1-20:
+ ads131m_tx_frame_unlocked() asserts &priv->lock is held but lacks
+ __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+Message-ID: <20270101235423.Q7OBjDle-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -81,73 +84,247 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-Hi YiPeng,
-
-FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
-
-tree:   https://github.com/frank-w/BPI-R2-4.14 pr/239
-head:   c2d16d462690310ee8fe226b4470ece74b5eb8ea
-commit: d95700604fbc6fd7534303796d005e6efbd1d591 drm/amd/ras: rename core ras_* files and update include guards
-date:   5 months ago
-config: s390-randconfig-r2303-20270101 (https://download.01.org/0day-ci/archive/20270102/20270102000012.KxRjx4gY-lkp@intel.com/config)
-compiler: s390-linux-gcc (GCC) 13.5.0
-sparse: v0.6.5-rc1-508-g28d5bf99
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270102/20270102000012.KxRjx4gY-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 4aa91223fd6c9b9e6c73f9dc6ffb55cbf04df4ac iio: adc: Add TI ADS131M0x ADC driver
+date:   1 year ago
+config: arm64-randconfig-r2105-20261230 (https://download.01.org/0day-ci/archive/20270101/20270101235423.Q7OBjDle-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: d95700604fbc ("drm/amd/ras: rename core ras_* files and update include guards")
+| Fixes: 4aa91223fd6c ("iio: adc: Add TI ADS131M0x ADC driver")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102000012.KxRjx4gY-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101235423.Q7OBjDle-lkp@intel.com/
 
-sparse warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom_fw.c:115:68: sparse: sparse: Using plain integer as NULL pointer
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom_fw.c:367:56: sparse: sparse: Using plain integer as NULL pointer
---
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:274:15: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned int [usertype] @@     got restricted __le32 [usertype] @@
-   drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:274:15: sparse:     expected unsigned int [usertype]
-   drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:274:15: sparse:     got restricted __le32 [usertype]
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:275:15: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned int [usertype] @@     got restricted __le32 [usertype] @@
-   drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:275:15: sparse:     expected unsigned int [usertype]
-   drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:275:15: sparse:     got restricted __le32 [usertype]
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:276:15: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned int [usertype] @@     got restricted __le32 [usertype] @@
-   drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:276:15: sparse:     expected unsigned int [usertype]
-   drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:276:15: sparse:     got restricted __le32 [usertype]
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:277:15: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned int [usertype] @@     got restricted __le32 [usertype] @@
-   drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:277:15: sparse:     expected unsigned int [usertype]
-   drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:277:15: sparse:     got restricted __le32 [usertype]
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:278:15: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned int [usertype] @@     got restricted __le32 [usertype] @@
-   drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:278:15: sparse:     expected unsigned int [usertype]
-   drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:278:15: sparse:     got restricted __le32 [usertype]
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:287:33: sparse: sparse: cast to restricted __le32
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:288:33: sparse: sparse: cast to restricted __le32
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:289:33: sparse: sparse: cast to restricted __le32
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:290:33: sparse: sparse: cast to restricted __le32
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:291:33: sparse: sparse: cast to restricted __le32
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:333:15: sparse: sparse: incorrect type in assignment (different base types) @@     expected unsigned int [usertype] @@     got restricted __le32 [usertype] @@
-   drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:333:15: sparse:     expected unsigned int [usertype]
-   drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:333:15: sparse:     got restricted __le32 [usertype]
->> drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom.c:343:15: sparse: sparse: cast to restricted __le32
+cocci warnings: (new ones prefixed by >>)
+>> drivers/iio/adc/ti-ads131m02.c:163:1-20: ads131m_tx_frame_unlocked() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+>> drivers/iio/adc/ti-ads131m02.c:207:1-20: ads131m_check_status_crc_err() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+>> drivers/iio/adc/ti-ads131m02.c:249:1-20: ads131m_write_reg_unlocked() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+>> drivers/iio/adc/ti-ads131m02.c:331:1-20: ads131m_read_reg_unlocked() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+>> drivers/iio/adc/ti-ads131m02.c:414:1-20: ads131m_verify_output_crc() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
 
-vim +115 drivers/gpu/drm/amd/amdgpu/../ras/core/eeprom_fw.c
+vim +163 drivers/iio/adc/ti-ads131m02.c
 
-0d21084c02864f drivers/gpu/drm/amd/ras/rascore/ras_eeprom_fw.c Gangliang Xie 2025-12-12  107  
-0d21084c02864f drivers/gpu/drm/amd/ras/rascore/ras_eeprom_fw.c Gangliang Xie 2025-12-12  108  int ras_fw_set_timestamp(struct ras_core_context *ras_core,
-0d21084c02864f drivers/gpu/drm/amd/ras/rascore/ras_eeprom_fw.c Gangliang Xie 2025-12-12  109  				 uint64_t timestamp)
-0d21084c02864f drivers/gpu/drm/amd/ras/rascore/ras_eeprom_fw.c Gangliang Xie 2025-12-12  110  {
-0d21084c02864f drivers/gpu/drm/amd/ras/rascore/ras_eeprom_fw.c Gangliang Xie 2025-12-12  111  	struct ras_mp1 *mp1 = &ras_core->ras_mp1;
-0d21084c02864f drivers/gpu/drm/amd/ras/rascore/ras_eeprom_fw.c Gangliang Xie 2025-12-12  112  	const struct ras_mp1_sys_func *sys_func = mp1->sys_func;
-0d21084c02864f drivers/gpu/drm/amd/ras/rascore/ras_eeprom_fw.c Gangliang Xie 2025-12-12  113  
-0d21084c02864f drivers/gpu/drm/amd/ras/rascore/ras_eeprom_fw.c Gangliang Xie 2025-12-12  114  	return sys_func->mp1_send_eeprom_msg(ras_core,
-0d21084c02864f drivers/gpu/drm/amd/ras/rascore/ras_eeprom_fw.c Gangliang Xie 2025-12-12 @115  			RAS_SMU_SetTimestamp, (uint32_t)timestamp, 0);
-0d21084c02864f drivers/gpu/drm/amd/ras/rascore/ras_eeprom_fw.c Gangliang Xie 2025-12-12  116  }
-0d21084c02864f drivers/gpu/drm/amd/ras/rascore/ras_eeprom_fw.c Gangliang Xie 2025-12-12  117  
-
-:::::: The code at line 115 was first introduced by commit
-:::::: 0d21084c02864fc95df18c5cdd3bab6efafdd406 drm/amd/ras: add wrapper funcs for pmfw eeprom
-
-:::::: TO: Gangliang Xie <ganglxie@amd.com>
-:::::: CC: Alex Deucher <alexander.deucher@amd.com>
+   147	
+   148	/**
+   149	 * ads131m_tx_frame_unlocked - Sends a command frame with Input CRC
+   150	 * @priv: Device private data structure.
+   151	 * @command: The 16-bit command to send (e.g., NULL, RREG, RESET).
+   152	 *
+   153	 * This function sends a command in Word 0, and its calculated 16-bit
+   154	 * CRC in Word 1, as required when Input CRC is enabled.
+   155	 *
+   156	 * Return: 0 on success, or a negative error code.
+   157	 */
+   158	static int ads131m_tx_frame_unlocked(struct ads131m_priv *priv, u32 command)
+   159	{
+   160		struct iio_dev *indio_dev = priv->indio_dev;
+   161		u16 crc;
+   162	
+ > 163		lockdep_assert_held(&priv->lock);
+   164	
+   165		memset(priv->tx_buffer, 0, ADS131M_FRAME_BYTES(indio_dev->num_channels));
+   166	
+   167		/* Word 0: 16-bit command, MSB-aligned in 24-bit word */
+   168		put_unaligned_be16(command, &priv->tx_buffer[0]);
+   169	
+   170		/* Word 1: Input CRC. Calculated over the 3 bytes of Word 0. */
+   171		crc = crc_itu_t(0xffff, priv->tx_buffer, 3);
+   172		put_unaligned_be16(crc, &priv->tx_buffer[3]);
+   173	
+   174		return spi_sync(priv->spi, &priv->msg);
+   175	}
+   176	
+   177	/**
+   178	 * ads131m_rx_frame_unlocked - Receives a full SPI data frame.
+   179	 * @priv: Device private data structure.
+   180	 *
+   181	 * This function sends a NULL command (with its CRC) to clock out a
+   182	 * full SPI frame from the device (e.g., response + channel data + CRC).
+   183	 *
+   184	 * Return: 0 on success, or a negative error code.
+   185	 */
+   186	static int ads131m_rx_frame_unlocked(struct ads131m_priv *priv)
+   187	{
+   188		return ads131m_tx_frame_unlocked(priv, ADS131M_CMD_NULL);
+   189	}
+   190	
+   191	/**
+   192	 * ads131m_check_status_crc_err - Checks for an Input CRC error.
+   193	 * @priv: Device private data structure.
+   194	 *
+   195	 * Sends a NULL command to fetch the STATUS register and checks the
+   196	 * CRC_ERR bit. This is used to verify the integrity of the previous
+   197	 * command (like RREG or WREG).
+   198	 *
+   199	 * Return: 0 on success, -EIO if CRC_ERR bit is set.
+   200	 */
+   201	static int ads131m_check_status_crc_err(struct ads131m_priv *priv)
+   202	{
+   203		struct device *dev = &priv->spi->dev;
+   204		u16 status;
+   205		int ret;
+   206	
+ > 207		lockdep_assert_held(&priv->lock);
+   208	
+   209		ret = ads131m_rx_frame_unlocked(priv);
+   210		if (ret < 0) {
+   211			dev_err_ratelimited(dev,
+   212					    "SPI error on STATUS read for CRC check\n");
+   213			return ret;
+   214		}
+   215	
+   216		status = get_unaligned_be16(&priv->rx_buffer[0]);
+   217		if (status & ADS131M_STATUS_CRC_ERR) {
+   218			dev_err_ratelimited(dev,
+   219					    "Input CRC error reported in STATUS = 0x%04x\n",
+   220					    status);
+   221			return -EIO;
+   222		}
+   223	
+   224		return 0;
+   225	}
+   226	
+   227	/**
+   228	 * ads131m_write_reg_unlocked - Writes a single register and verifies the ACK.
+   229	 * @priv: Device private data structure.
+   230	 * @reg: The 8-bit register address.
+   231	 * @val: The 16-bit value to write.
+   232	 *
+   233	 * This function performs the full 3-cycle WREG operation with Input CRC:
+   234	 * 1. (Cycle 1) Sends WREG command, data, and its calculated CRC.
+   235	 * 2. (Cycle 2) Sends NULL+CRC to retrieve the response from Cycle 1.
+   236	 * 3. Verifies the response is the correct ACK for the WREG.
+   237	 * 4. (Cycle 3) Sends NULL+CRC to retrieve STATUS and check for CRC_ERR.
+   238	 *
+   239	 * Return: 0 on success, or a negative error code.
+   240	 */
+   241	static int ads131m_write_reg_unlocked(struct ads131m_priv *priv, u8 reg, u16 val)
+   242	{
+   243		struct iio_dev *indio_dev = priv->indio_dev;
+   244		u16 command, expected_ack, response, crc;
+   245		struct device *dev = &priv->spi->dev;
+   246		int ret_crc_err = 0;
+   247		int ret;
+   248	
+ > 249		lockdep_assert_held(&priv->lock);
+   250	
+   251		command = ADS131M_CMD_WREG(reg, 0); /* n = 0 for 1 register */
+   252		/*
+   253		 * Per Table 8-11, WREG response is: 010a aaaa ammm mmmm
+   254		 * For 1 reg (n = 0 -> m = 0): 010a aaaa a000 0000 = 0x4000 | (reg << 7)
+   255		 */
+   256		expected_ack = 0x4000 | (reg << 7);
+   257	
+   258		/* Cycle 1: Send WREG Command + Data + Input CRC */
+   259	
+   260		memset(priv->tx_buffer, 0, ADS131M_FRAME_BYTES(indio_dev->num_channels));
+   261	
+   262		/* Word 0: WREG command, 1 reg (n = 0), MSB-aligned */
+   263		put_unaligned_be16(command, &priv->tx_buffer[0]);
+   264	
+   265		/* Word 1: Data, MSB-aligned */
+   266		put_unaligned_be16(val, &priv->tx_buffer[3]);
+   267	
+   268		/* Word 2: Input CRC. Calculated over Word 0 (Cmd) and Word 1 (Data). */
+   269		crc = crc_itu_t(0xffff, priv->tx_buffer, 6);
+   270		put_unaligned_be16(crc, &priv->tx_buffer[6]);
+   271	
+   272		/* Ignore the RX buffer (it's from the previous command) */
+   273		ret = spi_sync(priv->spi, &priv->msg);
+   274		if (ret < 0) {
+   275			dev_err_ratelimited(dev, "SPI error on WREG (cycle 1)\n");
+   276			return ret;
+   277		}
+   278	
+   279		/* Cycle 2: Send NULL Command to get the WREG response */
+   280		ret = ads131m_rx_frame_unlocked(priv);
+   281		if (ret < 0) {
+   282			dev_err_ratelimited(dev, "SPI error on WREG ACK (cycle 2)\n");
+   283			return ret;
+   284		}
+   285	
+   286		/*
+   287		 * Response is in the first 2 bytes of the RX buffer
+   288		 * (MSB-aligned 16-bit response)
+   289		 */
+   290		response = get_unaligned_be16(&priv->rx_buffer[0]);
+   291		if (response != expected_ack) {
+   292			dev_err_ratelimited(dev, "WREG(0x%02x) failed, expected ACK 0x%04x, got 0x%04x\n",
+   293					    reg, expected_ack, response);
+   294			ret_crc_err = -EIO;
+   295			/*
+   296			 * Don't return yet, still need to do Cycle 3 to clear
+   297			 * any potential CRC_ERR flag from this failed command.
+   298			 */
+   299		}
+   300	
+   301		/*
+   302		 * Cycle 3: Check STATUS for Input CRC error.
+   303		 * This is necessary even if ACK was wrong, to clear the CRC_ERR flag.
+   304		 */
+   305		ret = ads131m_check_status_crc_err(priv);
+   306		if (ret < 0)
+   307			return ret;
+   308	
+   309		return ret_crc_err;
+   310	}
+   311	
+   312	/**
+   313	 * ads131m_read_reg_unlocked - Reads a single register from the device.
+   314	 * @priv: Device private data structure.
+   315	 * @reg: The 8-bit register address.
+   316	 * @val: Pointer to store the 16-bit register value.
+   317	 *
+   318	 * This function performs the full 3-cycle RREG operation with Input CRC:
+   319	 * 1. (Cycle 1) Sends the RREG command + Input CRC.
+   320	 * 2. (Cycle 2) Sends NULL+CRC to retrieve the register data.
+   321	 * 3. (Cycle 3) Sends NULL+CRC to retrieve STATUS and check for CRC_ERR.
+   322	 *
+   323	 * Return: 0 on success, or a negative error code.
+   324	 */
+   325	static int ads131m_read_reg_unlocked(struct ads131m_priv *priv, u8 reg, u16 *val)
+   326	{
+   327		struct device *dev = &priv->spi->dev;
+   328		u16 command;
+   329		int ret;
+   330	
+ > 331		lockdep_assert_held(&priv->lock);
+   332	
+   333		command = ADS131M_CMD_RREG(reg, 0); /* n=0 for 1 register */
+   334	
+   335		/*
+   336		 * Cycle 1: Send RREG Command + Input CRC
+   337		 * Ignore the RX buffer (it's from the previous command)
+   338		 */
+   339		ret = ads131m_tx_frame_unlocked(priv, command);
+   340		if (ret < 0) {
+   341			dev_err_ratelimited(dev, "SPI error on RREG (cycle 1)\n");
+   342			return ret;
+   343		}
+   344	
+   345		/* Cycle 2: Send NULL Command to get the register data */
+   346		ret = ads131m_rx_frame_unlocked(priv);
+   347		if (ret < 0) {
+   348			dev_err_ratelimited(dev, "SPI error on RREG data (cycle 2)\n");
+   349			return ret;
+   350		}
+   351	
+   352		/*
+   353		 * Per datasheet, for a single reg read, the response is the data.
+   354		 * It's in the first 2 bytes of the RX buffer (MSB-aligned 16-bit).
+   355		 */
+   356		*val = get_unaligned_be16(&priv->rx_buffer[0]);
+   357	
+   358		/*
+   359		 * Cycle 3: Check STATUS for Input CRC error.
+   360		 * The RREG command does not execute if CRC is bad, but we read
+   361		 * STATUS anyway to clear the flag in case it was set.
+   362		 */
+   363		return ads131m_check_status_crc_err(priv);
+   364	}
+   365	
 
 -- 
 0-DAY CI Kernel Test Service
