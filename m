@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798780899;
-	b=kRoOYAchk+0o2HCbOCylVQB/mej0bIuJJAy+PPD0OFnNTjbgRKm5eNYghOeKO1WstHTz
-	 yWKbaMGJry6NOwsRMzczv1UW51BEKZlDEa0eFML70t4Cdch2TS3bG2EFBnzySQkmHD4OT
-	 on9aQoaOZ5PpOS2QHMOZ8Fxsd3yC1mYH4w9uZsFidaJmmlkxzokqyLGClJWjjVHSHyAbQ
-	 n/tsGeSGmcouvq8ZabIG7sPoHzgelhoMSJr6H4FUyRna+Wnutv5tjnwc5PJFOLyxipwjW
-	 nH9D35EtvtRoS4IK+swCfB11CFmo+UQD32K6F88qlxoX1NE95JSUjc2Ybg3VXKU4DLw==
+	t=1798781557;
+	b=Mo5RjfeRmkEXx5/54g7PIOh5qSqdfg7G854sdH9uB1pLipoFui1v0UOHgVVGD2dH6uAk
+	 XdN9j40K8lnHaAsXUJS7v7uGZ0QWslrwPAHsiEOU3NEvHwuq6Z05FDhYb7PaDQHL906f7
+	 TO9PVuJ4sKwo9ROFCkVaOxbWJ9lHD5v61N54WZKaIV+pWNshI+LKW2MOWo3X5KXxLFvkc
+	 s0QPbqUx575KDEqOhLaVoNA58lYuh/XWX22fi+OBkxWHhhCBJrF7slmsYJvx1odQ4+lBC
+	 gAGUSjHaqISDKT4ZjmUZvalSsXSoGMrk4V9hxOpGJltN+HgcQa4tmXdpwqo5yT1R6hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798780899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798781557;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=SIz+wu4gXFSQDgTRyE7mGIa+6VMaCov7qRqUukiYjPA=;
-	b=gpss3UveaJK9XqTlN59vIlarWdAKkdm/RdU49l/jsVJve3Pt5cArXw9c8Wt4eWIGTwpE
-	 swEhS8KXpsroY9yOJhEQQRa8W4Okv+u/OpypLzdzqk1ugw4tQoMAT6H5vMMUEoJ0j77qB
-	 bV/avyxtcCIH7Ny40UdPEPD2X24l5Di063t38DOhj2UZ1bdiH03xoJN+nFIWhcZl6baXW
-	 V5dvwWy3g8ilorp0e2aqnQM6rtwyz6ZS4LRnS+XbvU632m+CyHe3f6k4gNe+xn1Gk/Dik
-	 1VAj+TtlA9tPsOqxSn+0eowZWCAyEuFeD2sAPebEtpVEsKVfxPno5ttguefbNfk6iSw==
+	bh=Rmb2SVtkCe5nLgAnw14yUQkYtx9Z0l/6EPbM1ojL654=;
+	b=V6dsy38XznCKHAutwTsbs/6R+MOQt/zf/besGTNSOH5QSCMoMibEv+Xt6PyVIzHmrPBd
+	 E2QK4Va/LnC9d+Rxy9kqI/Yq29L8P/bdTLHmDcxYZNhNl+vGQDXKMe9YeU5ycokNvlRvw
+	 k3T/ycCzimgJnHabPAYR71jMR/uMnpzQIU/b6ERlqLg4cm5cvy/kYSag/1DFmlbqm3Ka9
+	 IxDYMQKMySUSjnZtu5kio/DI0naQOJBlM2bd/vsLQyb1YZl/GujucDWmTh3TVh43WiZHZ
+	 OG3+ODUtKJh0IuPSjUJvXgKRKJSdg/fjJdotdMKn5MfZ0CMGjRuIBA2+j/xZKy0SGDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gspJaSud;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VolvDtjq;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DA7606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 05:21:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42DA7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28991606A683
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 05:32:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28991606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gspJaSud
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VolvDtjq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798780898; x=1830316898;
+  t=1798781558; x=1830317558;
   h=date:from:to:cc:subject:message-id;
-  bh=Ukob9EwAG3I5Hxtv40GcqlAaw4FT77E5paAnJKDypoQ=;
-  b=gspJaSudddfmAFRmQ72YgZyWgvchXqlsVGvDdp3LCA3mD4Izlf1jsCCQ
-   4Zb0VZacr3RFdUkCMbhVcKJzdWRQQaBQwerQACOfugNX3VfTk5K5lnYTu
-   bh0S+viF5JqJ7zZgqkm7Q028eWppaZLaXCGG1v9AgGUpWo2ZMChbQmDQd
-   HLvFs2fiJrSPQz6pfedFx8YHpqu/5D4eO5nd8+dbp9lV64YnHd50BymE+
-   CjNGk9RIQQtTuiA9AIW2bJjTr1a4C8oPgZDytFD5cfM1lHX3WCeCvweZi
-   sgH90BcoMMKHwEhDop2/XZdRoDB9tecaPQTIh+aQVquBHYtqDiIQw2cSg
-   g==;
-X-CSE-ConnectionGUID: CNr3krVERlqpwrI6TftTRg==
-X-CSE-MsgGUID: tEaXR/CiSTOLgKXLavPTrg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="1314159"
+  bh=Rmb2SVtkCe5nLgAnw14yUQkYtx9Z0l/6EPbM1ojL654=;
+  b=VolvDtjqcm+QievnTXLfYwiPeNuKrt4sgcCGbHwIRO4WRA67OmrKV1c0
+   n55VLfrAOQDi9dbrjqli23+FaLesAs1jbsNfOZ0JsGsdVeToPYUZ7eeYe
+   yHiIE7AshK4WYh8US+wNwce4knQ5PkhAMnBF85FsXg+O8CCN2puA2AH2i
+   VzgUeAsCQQI6pOh8Q/luFYoMtCX1s0c4tJvKZQ/+lKSk7+RrpuAuxv9MA
+   UXfsNJ9VLA6AUWAUj/ZmCSgsidv97jmYy6ndyYAlHwEksJeDmh9/moxtL
+   H+Uuglq8m4+jNpAPfupYHW1d8wnTaf/fkW5TzRYuz511ddGTq8wdvkOca
+   w==;
+X-CSE-ConnectionGUID: b/6Ek5RiRHKIH5zYUUXE8g==
+X-CSE-MsgGUID: dIoqo8UkQN+zkcF52hPWug==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7678670"
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="1314159"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 21:21:37 -0800
-X-CSE-ConnectionGUID: ACqVSLUUTxOyB1hQ34mwkQ==
-X-CSE-MsgGUID: ToqetbY9QbyGevkQZKOhnA==
+   d="scan'208";a="7678670"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 21:32:37 -0800
+X-CSE-ConnectionGUID: BnEOh8uZSs2wx8lxVYhbLg==
+X-CSE-MsgGUID: 3XOOGxX3QT2fpmS7GRGu+g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="22776518"
+   d="scan'208";a="21714739"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 31 Dec 2026 21:21:35 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 31 Dec 2026 21:32:35 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjV52-000000000oN-3GrT;
-	Fri, 01 Jan 2027 05:21:32 +0000
-Date: Fri, 01 Jan 2027 06:20:58 +0100
+	id 1xjVFh-000000000oq-0jTF;
+	Fri, 01 Jan 2027 05:32:33 +0000
+Date: Fri, 01 Jan 2027 06:31:40 +0100
 From: kernel test robot <lkp@intel.com>
-To: Eduard Zingerman <eddyz87@gmail.com>
+To: Maoyi Xie <maoyi.xie@ntu.edu.sg>
 Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Alexei Starovoitov <ast@kernel.org>
-Subject: {standard input}:8780: Error: operands mismatch -- statement
- `sub.l -112(%fp),-172(%fp)' ignored
-Message-ID: <20270101061514.szAOnywW-lkp@intel.com>
+ Jakub Kicinski <kuba@kernel.org>, Willem de Bruijn <willemb@google.com>
+Subject: net/ipv6/ip6_flowlabel.c:213:1-20: fl_intern() asserts
+ &ip6_fl_lock is held but lacks __must_hold(&ip6_fl_lock) or
+ __must_hold_shared(&ip6_fl_lock)
+Message-ID: <20270101062443.jPAyjTZL-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -83,33 +84,65 @@ Precedence: list
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: bbc631085503a7fde9617be18b0657cc9a83910a bpf: replace min/max fields with struct cnum{32,64}
+commit: 7ce5556f255a680d80daa31b1cedecf7f89e2c22 ipv6: flowlabel: take ip6_fl_lock across mem_check and fl_intern
 date:   8 months ago
-config: m68k-randconfig-r2106-20270101 (https://download.01.org/0day-ci/archive/20270101/20270101061514.szAOnywW-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101061514.szAOnywW-lkp@intel.com/reproduce)
+config: hexagon-randconfig-r2105-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101062443.jPAyjTZL-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: bbc631085503 ("bpf: replace min/max fields with struct cnum{32,64}")
+| Fixes: 7ce5556f255a ("ipv6: flowlabel: take ip6_fl_lock across mem_check and fl_intern")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101061514.szAOnywW-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101062443.jPAyjTZL-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+>> net/ipv6/ip6_flowlabel.c:213:1-20: fl_intern() asserts &ip6_fl_lock is held but lacks __must_hold(&ip6_fl_lock) or __must_hold_shared(&ip6_fl_lock)
+>> net/ipv6/ip6_flowlabel.c:467:1-20: mem_check() asserts &ip6_fl_lock is held but lacks __must_hold(&ip6_fl_lock) or __must_hold_shared(&ip6_fl_lock)
 
-   In file included from include/linux/bvec.h:10,
-                    from include/linux/blk_types.h:10,
-                    from include/linux/writeback.h:13,
-                    from include/linux/memcontrol.h:23,
-                    from include/linux/bpf.h:32,
-                    from include/linux/bpf-cgroup.h:5,
-                    from kernel/bpf/verifier.c:7:
-   include/linux/highmem.h: In function 'clear_user_pages':
-   include/linux/highmem.h:234:63: warning: parameter 'vaddr' set but not used [-Wunused-but-set-parameter=]
-     234 | static inline void clear_user_pages(void *addr, unsigned long vaddr,
-         |                                                 ~~~~~~~~~~~~~~^~~~~
-   Assembler messages:
->> {standard input}:8780: Error: operands mismatch -- statement `sub.l -112(%fp),-172(%fp)' ignored
+vim +213 net/ipv6/ip6_flowlabel.c
+
+   207	
+   208	static struct ip6_flowlabel *fl_intern(struct net *net,
+   209					       struct ip6_flowlabel *fl, __be32 label)
+   210	{
+   211		struct ip6_flowlabel *lfl;
+   212	
+ > 213		lockdep_assert_held(&ip6_fl_lock);
+   214	
+   215		fl->label = label & IPV6_FLOWLABEL_MASK;
+   216	
+   217		if (label == 0) {
+   218			for (;;) {
+   219				fl->label = htonl(get_random_u32())&IPV6_FLOWLABEL_MASK;
+   220				if (fl->label) {
+   221					lfl = __fl_lookup(net, fl->label);
+   222					if (!lfl)
+   223						break;
+   224				}
+   225			}
+   226		} else {
+   227			/*
+   228			 * we dropper the ip6_fl_lock, so this entry could reappear
+   229			 * and we need to recheck with it.
+   230			 *
+   231			 * OTOH no need to search the active socket first, like it is
+   232			 * done in ipv6_flowlabel_opt - sock is locked, so new entry
+   233			 * with the same label can only appear on another sock
+   234			 */
+   235			lfl = __fl_lookup(net, fl->label);
+   236			if (lfl) {
+   237				atomic_inc(&lfl->users);
+   238				return lfl;
+   239			}
+   240		}
+   241	
+   242		fl->lastuse = jiffies;
+   243		fl->next = fl_ht[FL_HASH(fl->label)];
+   244		rcu_assign_pointer(fl_ht[FL_HASH(fl->label)], fl);
+   245		fl_size++;
+   246		return NULL;
+   247	}
+   248	
 
 -- 
 0-DAY CI Kernel Test Service
