@@ -1,78 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798820093;
-	b=tuDOlhrYpK9W/s/ZTGVdCXCSYURm8QrREt0HStfO2Jcrz28HN+MZ5vDdv9Luk0dxOCYd
-	 VIwD3fsXK00NaxsrAMtK8EbVWrMJNaNE6HN2PlF8GKajMbYC5rfZqqGC5kJxmBOXp2Uat
-	 RZ5hAyed0dRfl3+VO0N2gux3R0L2nrYApLtfWbHBQZqY9xsW0sGGRxPG1zsGZurfgXO0P
-	 FEuH3afWcvKsbSqZI9VDq6RSRxUuHJhPHjB2uxl8WMzE0RNID8JTVY0lMIdDNtuN7KHe6
-	 j2JdC8h7TTSFmKe5NeOyBtctLYhR8J3LjsFR+3Nf+4Z1p5aFvhsgtG3s2NWu66h21Ag==
+	t=1798823238;
+	b=1gN8mHy2oF+Sl55F5dxZ7txyO9k+2sXsR+C3y/H8TmWp6RY1IyPBydiDirbptkEG1f30
+	 j0JPj0tg7E6sVTZ/pVe8+6jWIBKKDTrLuvkVhbb/JALMKRm2AaY1AZdhRGzn9mAOJiACG
+	 k7ZtmQeF99HbvDp2SOrnnJAQL2a0STPN81tHZSsHhfrs0c+wz63J/sVHZRRkr4UNFzQLI
+	 NHhGpctkYWTFGmv7CBbi5/2zSekEHdAwSGQbh9+mj3wV7AR5OlJsWiHzGIyXSN6i/BuGy
+	 OR2l9yEVN1lNPUNcPyBFkaTanvmX9R+rhYLOCBolslb9xFPe0glptgCNCw/LrkDO0vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798820093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798823238;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=sPS/WZFIYb1IVgxrKLw9Si3VbESIEui5i2WuFCtZOdA=;
-	b=q8vjfe/BAffmXI0ZDyTZq5fmFKE7PtNgwqAcbWDAkjZXHpbSGZon8t09qkftl9TC67Mh
-	 8vTpdLirsGGzd6fJqbImfBC3V4vqlFCS6oIdHYdPG56phvP7pmIPR6Fp/Cyqn+fnq9JxP
-	 8CUuq2dkGiyixKLKaGT0LDUjQC+GCXA5/0K7324uKScj7eT8jsD69eFxDUWveY/0NeeD3
-	 a3HuqZAu+nCPKWqDOMCjUgsIdCkKeVXPYgc3QCEPo3NBjSqRbRpnutp0dLpKN7Ga/14PV
-	 Z5fsGSr7mytC+c7Tmnr6hb+BcGP0MT+laaJ6NynIEXCjG0pIuiauNcpiATHgWqmHrWA==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=v22hM5buxzH25OWpXvSalT6YwPb8ANf0IbauaCEhnjo=;
+	b=QtAgtVlAKWkMTjHu2Vl9nhAp2X02RE9js3H/EZ2eK6cW37zCX5hViLvbcr/7ruQjpAAr
+	 FLUQMbblRM8EwIQV+7bxx2G2T7n7hVsI5xYNgQJSsdXO8ABmGSfuShRU8ZDln0entIADF
+	 Fll/Gqh5J9A/Y39Feq4XpUKlF3A7sikPnpcpwjyjWAUlbBNKPI/es1LL3M5louL+w+sjw
+	 sUKYgaPvYat7Y5uOv+2NpYR+hKJ5NduswxXa/A2fzeWESb+k2+eNsg3saFQk8W4Y1bt3+
+	 ILwvbxOlcvp5LxOv13zM5x2pEEtOcC0ce9vGwPCafgyNVR11Ylk43RbIFUkZs6MiDOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UeyK8ZQe;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jD5MO8n8;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98111606A68F
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 16:14:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98111606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D37B606A31F;
+	Fri,  1 Jan 2027 17:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D37B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UeyK8ZQe
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jD5MO8n8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798820093; x=1830356093;
-  h=date:from:to:cc:subject:message-id;
-  bh=sPS/WZFIYb1IVgxrKLw9Si3VbESIEui5i2WuFCtZOdA=;
-  b=UeyK8ZQeH6xaKGxeFF4+UnCWpG8cUXIRNIfyNVrm61qOKeoXsfv5onI5
-   tUmPfgxyuGS3GQVUKtnV6vj2Vy3zOrqFxR38mysLXeIOiuCbaxEpNjsvZ
-   5B4Ip/ZQW1+B33WI4TbXGpfbKoKd6Z9QGCxmFVLyaiQP6aMcDwWMrL0HJ
-   evJbS7pQ4cWYzxhsj/+rN7b9GNzNf0tA4HXRQ9ijQytUn+mpjrsTrkYpf
-   s6YjNB+rLLjsWuhEsuCRX6/yv1G4uoPSaUquUOtFpebjgNza8BN9y5PLe
-   ptWzEtV5xrssJ/gLo3l2e5CAVxEslae6oBFBUF2zuz5CjF+EpUHcwp9Oj
-   A==;
-X-CSE-ConnectionGUID: 96urZO4ZSwOQGvWi2/Jt/A==
-X-CSE-MsgGUID: gU55apYuQc++ZpM7h08G8w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7681769"
+  t=1798823239; x=1830359239;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=v22hM5buxzH25OWpXvSalT6YwPb8ANf0IbauaCEhnjo=;
+  b=jD5MO8n8fcnoizcgjCUX6cDK66IH6ENC/MLBaoXUhm1IGvijNM5HgalP
+   n215TG+sWcw3uZa0Xn5/ITz9ZPFt9w0C6iPbmwGzN5be66jdu64kffQYk
+   P1VXoce7IHs3G7WPjhv0ukFxnlslc2DChx2ISH94SC+PAD7OmRsGS3xV3
+   TRfunbywlJ+rhMUj7Fi0/EpdMdNT9z0V9+UUCRQDXPEQRN2TIfwp453WB
+   0h9Llb/y4odwnjiC7A51RegWkZ2Ui4uWSDV7x4clFZDNaTBsWNEfwfzVe
+   6ZEkuVquyrbJKI9lnBZtR7mFJpTx9j1qpg57ZF6bfoOFKH8EY/AIuNWbW
+   Q==;
+X-CSE-ConnectionGUID: mK5AGwD1SuactMm3z49nVw==
+X-CSE-MsgGUID: 5HbV4+1CTJmpPcGOPIy0Gw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7683147"
 X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="7681769"
+   d="scan'208";a="7683147"
 Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 08:14:52 -0800
-X-CSE-ConnectionGUID: dFSTP89ERaiZe278DqYC/g==
-X-CSE-MsgGUID: 9pk+TUZhRYy09kkEvwKydQ==
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 09:07:18 -0800
+X-CSE-ConnectionGUID: cabqbHOkSOG92QNF2LVNyQ==
+X-CSE-MsgGUID: VAHMTfUcQL+OaDTxqq6Apw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="17771459"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 01 Jan 2027 08:14:50 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+   d="scan'208";a="17776674"
+Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
+  by fmviesa002.fm.intel.com with ESMTP; 01 Jan 2027 09:07:16 -0800
+Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjfHE-000000000yh-1hVv;
-	Fri, 01 Jan 2027 16:14:48 +0000
-Date: Fri, 01 Jan 2027 17:14:35 +0100
+	id 1xjg5x-000000003jd-2gER;
+	Fri, 01 Jan 2027 17:07:13 +0000
+Date: Sat, 2 Jan 2027 01:06:55 +0800
 From: kernel test robot <lkp@intel.com>
-To: Hermes Wu <Hermes.wu@ite.com.tw>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Hans Verkuil <hverkuil@kernel.org>
-Subject: drivers/media/i2c/it6625.c:904:1-20:
- it6625_enable_stream_locked() asserts &it6625->it6625_lock is held but lacks
- __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
-Message-ID: <20270101171208.4FI0MDhR-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: "Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>, linux-crypto@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>
+Subject: Re: [PATCH crypto 3/3] crypto: x86 - fold GHASH and POLYVAL tails
+ into the last reduction
+Message-ID: <20270102010206.s1WsLoAO-lkp@intel.com>
+References: <20261227233104.250660-4-Jason@zx2c4.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -81,61 +84,82 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261227233104.250660-4-Jason@zx2c4.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 142e5f00bd57ffdc03fcec2699f95f0cc6b7e9c6 media: i2c: add driver for ITE IT6625/IT6626
-date:   4 months ago
-config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101171208.4FI0MDhR-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+Hi Jason,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on herbert-cryptodev-2.6/master]
+[also build test ERROR on herbert-crypto-2.6/master v7.4]
+[cannot apply to ebiggers/libcrypto-next ebiggers/libcrypto-fixes linus/master next-20261229]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Jason-A-Donenfeld/crypto-x86-require-SSSE3-for-PCLMULQDQ-GHASH/20261228-003102
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/herbert/cryptodev-2.6.git master
+patch link:    https://lore.kernel.org/r/20261227233104.250660-4-Jason%40zx2c4.com
+patch subject: [PATCH crypto 3/3] crypto: x86 - fold GHASH and POLYVAL tails into the last reduction
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20270102/20270102010206.s1WsLoAO-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270102/20270102010206.s1WsLoAO-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 142e5f00bd57 ("media: i2c: add driver for ITE IT6625/IT6626")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101171208.4FI0MDhR-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270102010206.s1WsLoAO-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/media/i2c/it6625.c:904:1-20: it6625_enable_stream_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
->> drivers/media/i2c/it6625.c:924:1-20: it6625_set_mipi_config_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
+All errors (new ones prefixed by >>):
 
-vim +904 drivers/media/i2c/it6625.c
+>> lib/crypto/tests/ghash_kunit.c:69:12: error: use of undeclared identifier 'test_buf'
+      69 |         u8 *end = test_buf + TEST_BUF_LEN;
+         |                   ^
+>> lib/crypto/tests/ghash_kunit.c:69:23: error: use of undeclared identifier 'TEST_BUF_LEN'
+      69 |         u8 *end = test_buf + TEST_BUF_LEN;
+         |                              ^
+   2 errors generated.
+--
+>> lib/crypto/tests/polyval_kunit.c:96:12: error: use of undeclared identifier 'test_buf'
+      96 |         u8 *end = test_buf + TEST_BUF_LEN;
+         |                   ^
+>> lib/crypto/tests/polyval_kunit.c:96:23: error: use of undeclared identifier 'TEST_BUF_LEN'
+      96 |         u8 *end = test_buf + TEST_BUF_LEN;
+         |                              ^
+   2 errors generated.
 
-   898	
-   899	static void it6625_enable_stream_locked(struct it6625 *it6625, bool enable)
-   900	{
-   901		struct v4l2_subdev *sd = &it6625->sd;
-   902		int val;
-   903	
- > 904		lockdep_assert_held(&it6625->it6625_lock);
-   905	
-   906		v4l2_dbg(3, debug, sd, "%s: %sable",
-   907			 __func__, enable ? "en" : "dis");
-   908	
-   909		val = enable ? B_MIPI_OUTPUT : 0;
-   910		it6625_set_bits(it6625, REG_MIPI_CONTROL, B_MIPI_OUTPUT, val);
-   911		it6625_update_config(it6625);
-   912	}
-   913	
-   914	static void it6625_enable_stream(struct it6625 *it6625, bool enable)
-   915	{
-   916		guard(mutex)(&it6625->it6625_lock);
-   917		it6625_enable_stream_locked(it6625, enable);
-   918	}
-   919	
-   920	static void it6625_set_mipi_config_locked(struct it6625 *it6625, u32 cfg_val)
-   921	{
-   922		u8 mipi_data_type;
-   923	
- > 924		lockdep_assert_held(&it6625->it6625_lock);
-   925	
-   926		dev_dbg(it6625->dev, "mipi_data_type = 0x%x", cfg_val);
-   927	
-   928		mipi_data_type = cfg_val & 0xFF;
-   929		it6625_write_byte(it6625, REG_MIPI_DATA_TYPE, mipi_data_type);
-   930		it6625_update_config(it6625);
-   931	}
-   932	
+
+vim +/test_buf +69 lib/crypto/tests/ghash_kunit.c
+
+    60	
+    61	/* Test the one-shot interface with doing the update interface a single byte at
+    62	 * a time. The input data is always right next to the unmapped guard page, to
+    63	 * make sure that ghash() isn't reading too much, and to test alignments.
+    64	 */
+    65	static void test_ghash_partial_stride(struct kunit *test)
+    66	{
+    67		u8 expected[GHASH_BLOCK_SIZE], actual[GHASH_BLOCK_SIZE];
+    68		const size_t max_len = 16 * GHASH_BLOCK_SIZE;
+  > 69		u8 *end = test_buf + TEST_BUF_LEN;
+    70		struct ghash_ctx ctx;
+    71	
+    72		rand_bytes(end - max_len, max_len);
+    73		for (size_t len = 0; len <= max_len; len++) {
+    74			u8 *data = end - len;
+    75	
+    76			ghash_init(&ctx, &test_key);
+    77			for (size_t i = 0; i < len; i++)
+    78				ghash_update(&ctx, data + i, 1);
+    79			ghash_final(&ctx, expected);
+    80			ghash(&test_key, data, len, actual);
+    81			KUNIT_ASSERT_MEMEQ_MSG(test, actual, expected, sizeof(actual),
+    82					       "len=%zu", len);
+    83		}
+    84	}
+    85	
 
 -- 
 0-DAY CI Kernel Test Service
