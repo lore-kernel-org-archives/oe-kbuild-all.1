@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798826895;
-	b=mRAX3/ImXz2msHprHvW2vBhNmXTGzc8Qwi/j/eIvSun9cZrDGF09aEZrzqmfCUSHG+bP
-	 qZkQuo7qqnXBEZdz2q1vWu622OgGEwB/hF2GgnwJYSp8KHUsirKtOItPpz/IMrFMnnrSA
-	 WM67xiZKLQc8VEispQu0Agdk4jG850DqIlod5wSNfwTaDXiNOTBb0EyNqfuZS1tCnep3O
-	 TcKuhh8JTCtMoX9m2eHiNXtwnCZY39O67gEXntw9d+v+3GTMX6j9JKEH4MqMgwf9k+D5z
-	 LUL3rYERskAZ+lkML0NPPgi1XeTUJTfNaO5KJG6nMsU+roxggvK4GmAZPdtjLNVm7Ug==
+	t=1798827538;
+	b=AWkYWhrTvf3UPagdlbEa9Ha2VfiAAfbUYzLcKW7wKiQ8mfmCGuN6R7EOHphdomP+9FaR
+	 Bt6JmXOxA63XY/02M3Ox6WB6PKQdL7jouDr5s/lokmv3SLW+EtjB7TrNIBd20PeVAJuVE
+	 1zYbq0YZfuZ4zEDKgN1XKBShXktYnzLbcD1axZpzHa4zvXOety0KI/xbCm0uyAtW0wf9s
+	 U+E5vthjuZlzF5WsuI6/AZ9fl+aM7DZprnsUbQClYvwEwdlaMnDPCXhtM/oy0SL2XRIoo
+	 cSocV7Q4kceKiWR+1WH/wwMJcmTriLvMKzEWPy7NEZ49b2GlET1ETZGdt1jhb+HzCKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798826895;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xI9rShIBIPU+59xffva9aH7VP9/mXi8VkDds8vtDYzE=;
-	b=BCUAcDMxrDBbrpQNDJfNS93lBtqrAWghdTk1NSIOUNB/GlU5LGZIyrVj+vFa5HPsszdu
-	 74WL6NDD7r+VTC6JzVmP8A6jrvAAno8zoBwU7hwbkF8LrevajMDfX8Wq2tojLNbHkLbYk
-	 f8l4HMuxQr/VVPNK7OVOtlTguLdiZstpI9ZtsO1XZoeR9qlGcEEk20VuSfoctmFiOqGYd
-	 49l6JJ83PFu50K0oqnxqHmXH0algSSOu/412U15Zf8riGlbkmDoXsxck7jDvfPd5xU5g/
-	 A5VjBgGzO/q3aMFm/Xmu2bb7SRZMJhhtxqnrz94iv/qsahTOEj+2MSl+FJy56bPdP1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827538;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=W5xGXgQxNZ79BAvXk0sHPxmHKNxWtYKEpmhd2zW0DSM=;
+	b=OXbOJikYx+Tr/AFcbMI0Nt5hYkpdZa23eX5X5wXFfReUJ3VcV7skU64k/N+Jv4hl5l9m
+	 ZMR5Q1dQRL1ZrVWw7Ufj4GzZY0XbXVMBZqHkCsVDh/KBI2D2BlYGxixgQL3u3N72ygMRN
+	 53742dy5DA7UhYqf+EsIPEiwSv1+RRvPBgfviSBK0HO+1vYyUrjWLP/phYy2YLOYqOzXM
+	 KCtGkvnYAcdeILj8A+KzHsrOkkwH/VQohJeowsG5izbxXsbzLztZU3dav3wv/VcPikd5x
+	 /fSX20l1LU9RWfnfQ9d6LSpHeIo8zsptIazDUEQQLx35Eqw72yhW18wdgZkPT2OB4yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiPs6TlB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K5mQGoAF;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E545606A31F;
-	Fri,  1 Jan 2027 18:08:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10AC8606A697
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 18:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10AC8606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiPs6TlB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 873ED1F000C4;
-	Fri,  1 Jan 2027 18:08:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798826894;
-	bh=xI9rShIBIPU+59xffva9aH7VP9/mXi8VkDds8vtDYzE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XiPs6TlBt7mVbVRuAF5LShGiCjRlG9aZYWCn7WIKb65l6RaOxXXYlnDMXUW9Ljpyo
-	 dpSoq05Zpvq6RaIJ5Xv3omV+oVSLVWkZkUrddG8rvfQOh/V4uB66X7GzE7d9Z+6fpG
-	 9FJDfJZcKEJn9rq68trcZdQh1m5ziRG6YgPfSR9545xORJ9HJN8NJwYaYgpPw7fAR3
-	 Z0KdJm5JdT3Y93ZgvSlqdF23Pm2hnDXDCjgCj3K1VX+hAmk9Zmm1RYdYO0Y9JE/txk
-	 2ecsVHJHY2E406QIHwee8fIfIgEvMJ8qfNeJ+woGV8DS0uTB4AY52oHcLxhyyC+Bg9
-	 MbpEyQMxIBGmg==
-From: SJ Park <sj@kernel.org>
-To: Dan Carpenter <error27@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
-	oe-kbuild@lists.linux.dev,
-	lkp@intel.com,
-	oe-kbuild-all@lists.linux.dev,
-	damon@lists.linux.dev
-Subject: Re: [sj:damon-hack 230/249] mm/damon/sysfs.c:3262 damon_report_disable_cpu_cycle_sampling() warn: inconsistent returns 'global &damon_report_cpu_cycle_lock'.
-Date: Fri,  1 Jan 2027 10:08:01 -0800
-Message-ID: <20270101180802.65303-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20270101105920.GTikF40_ULS0llpAajd6eHgF8rb1qUb7Q4ZBncWEbzs@z>
-References: 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K5mQGoAF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798827534; x=1830363534;
+  h=date:from:to:cc:subject:message-id;
+  bh=W5xGXgQxNZ79BAvXk0sHPxmHKNxWtYKEpmhd2zW0DSM=;
+  b=K5mQGoAFhU7Mu/i72Dj0aIqpwOCgkwICB1Kd8HnwtWWXEOogDWnHNMNS
+   7gLve+wGlT248yNUrBX7W6kSeyDVFlt4p64UDBDVBn3sYQ2lelLJkeFbc
+   aeS9nqlGx5R0Se6VkBQpbWpXzWdGGKmcEq+6JHUwJBUCOGsKzFppAOQ5A
+   yTRo4AMfKjhtmIxYpQu7rUc4YzMy054UIDwf2rpJL/kGmWonhWHUl08tj
+   GW53mfrWu4RA2drOO8tlKZ0XbIljWcWwWT9dAZ9o+39YfGOttzhfrB1eQ
+   eVQu8YJt8SVrFpxPnCtW/yYogATpKoFk/vGkMWNpWiXmkXUmzvYEzPH8E
+   Q==;
+X-CSE-ConnectionGUID: lUfLvTHMR/eXzN2eNgEC4w==
+X-CSE-MsgGUID: s3CElwjnQ4WWUsYMxrLQrA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7685195"
+X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
+   d="scan'208";a="7685195"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 10:18:53 -0800
+X-CSE-ConnectionGUID: 6oMLM1e8R2yQinWDyJml9g==
+X-CSE-MsgGUID: PTs/SwaHREOIpyyoAY111w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
+   d="scan'208";a="21408640"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa001.jf.intel.com with ESMTP; 01 Jan 2027 10:18:51 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjhDF-00000000103-2GfT;
+	Fri, 01 Jan 2027 18:18:49 +0000
+Date: Fri, 01 Jan 2027 19:17:53 +0100
+From: kernel test robot <lkp@intel.com>
+To: Petr Pavlu <petr.pavlu@suse.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Aaron Tomlin <atomlin@atomlin.com>
+Subject: kernel/module/dups.c:70:1-20: kmod_dup_request_lookup()
+ asserts &kmod_dup_mutex is held but lacks __must_hold(&kmod_dup_mutex) or
+ __must_hold_shared(&kmod_dup_mutex)
+Message-ID: <20270101191505.r1xaXWZj-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -60,46 +81,43 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hello Dan,
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 5eecb11b543f9f417bcf0dea239ff99c6af65dbd module/dups: Fix use-after-free in kmod_dup_req lifetime handling
+date:   5 months ago
+config: hexagon-randconfig-r2105-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101191505.r1xaXWZj-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
 
-On Fri, 1 Jan 2027 13:59:20 +0300 Dan Carpenter <error27@gmail.com> wrote:
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 5eecb11b543f ("module/dups: Fix use-after-free in kmod_dup_req lifetime handling")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101191505.r1xaXWZj-lkp@intel.com/
 
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/sj/linux.git damon-hack
-> head:   8f058a6810c28c0cfc08054f93ce4ba8691e60ba
-> commit: 75fb6ebcfb39a7c1f21b7e7cb3b542c201ffc500 [230/249] mm/damon: move perf event handling from core to sysfs
-> config: hexagon-randconfig-2200-20270101 (https://download.01.org/0day-ci/archive/20270101/20270101114737.mePkopcS-lkp@intel.com/config)
-> compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-> smatch: v0.5.0-9187-g5189e3fb
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Reported-by: Dan Carpenter <error27@gmail.com>
-> | Closes: https://lore.kernel.org/r/20270101114737.mePkopcS-lkp@intel.com/
-> 
-> smatch warnings:
-> mm/damon/sysfs.c:3262 damon_report_disable_cpu_cycle_sampling() warn: inconsistent returns 'global &damon_report_cpu_cycle_lock'.
-> 
-> vim +3262 mm/damon/sysfs.c
-> 
-> 75fb6ebcfb39a7c SJ Park 2026-12-27  3246  static __maybe_unused void damon_report_disable_cpu_cycle_sampling(void)
-> 75fb6ebcfb39a7c SJ Park 2026-12-27  3247  {
-> 75fb6ebcfb39a7c SJ Park 2026-12-27  3248  	struct perf_event *event;
-> 75fb6ebcfb39a7c SJ Park 2026-12-27  3249  	unsigned int i;
-> 75fb6ebcfb39a7c SJ Park 2026-12-27  3250  
-> 75fb6ebcfb39a7c SJ Park 2026-12-27  3251  	mutex_lock(&damon_report_cpu_cycle_lock);
-> 75fb6ebcfb39a7c SJ Park 2026-12-27  3252  	if (!damon_report_nr_cpu_cycle_perf_events)
-> 75fb6ebcfb39a7c SJ Park 2026-12-27  3253  		return;
-> 
-> unlock before returning?
+cocci warnings: (new ones prefixed by >>)
+>> kernel/module/dups.c:70:1-20: kmod_dup_request_lookup() asserts &kmod_dup_mutex is held but lacks __must_hold(&kmod_dup_mutex) or __must_hold_shared(&kmod_dup_mutex)
 
-Thank you for reporting, I will do unlock before the return.
+vim +70 kernel/module/dups.c
 
+    65	
+    66	static struct kmod_dup_req *kmod_dup_request_lookup(char *module_name)
+    67	{
+    68		struct kmod_dup_req *kmod_req;
+    69	
+  > 70		lockdep_assert_held(&kmod_dup_mutex);
+    71	
+    72		list_for_each_entry(kmod_req, &dup_kmod_reqs, list) {
+    73			if (strlen(kmod_req->name) == strlen(module_name) &&
+    74			    !memcmp(kmod_req->name, module_name, strlen(module_name))) {
+    75				return kmod_req;
+    76	                }
+    77	        }
+    78	
+    79		return NULL;
+    80	}
+    81	
 
-Thanks,
-SJ
-
-[...]
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
