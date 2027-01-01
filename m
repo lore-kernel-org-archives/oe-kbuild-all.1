@@ -1,79 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798828797;
-	b=VWbUn0b+QJ9RyOPO1khJL2chCqd8sEpGp2qe4/FSUfdkX7huw6Ngyt1g7bJf3HAj4IK6
-	 G85+CdC7+xEnDXiSYNPhBWfiFR91IvaJ3zc6VfjTFq3I3dfMGYc6ICQf4oyLeP4YoBeyQ
-	 Nhl1CTtD/6/ab3koBhNpQmB9Fq4XVTUDJXE5ucBpVhD8f+pAkdMzvu79Wf8GFeq223d0g
-	 hFsjGfhQW1eRoW0TvQ1pxe85KwbWSIBBgpiqZNqcMCLGLqcAYGChI51S0TQtbefxU0Voi
-	 x/6W+FrjSjSDrHi7jvi+HvHI0Kyn0FDHqLbm7pVRYWysln4zxOLnWpEK/JzqBnV266g==
+	t=1798833794;
+	b=M9m3gwrlOEu5AKJbQyobJ1wzDS414NiNr+LTvtBmEisrm+MJiuR4R+ByvI0OnSPb6wqs
+	 gUA35B2cq6jwbte0HVTcjRTDzofd9juYz7Q20ugnWeXI+Fc44f1800RMZmO4a9FDqfQcd
+	 H6Yo4iRzyjNKUtd6o+E0gHNYJkEC+pg+tLaBHON7bFi+VNZyd21lm8eVAvplql+Oz8/yK
+	 HZXg8+rVrzlXXhN4Kq5BXiXomvx123C6mwjCumiNRatkpOa0rn2YQHuF7PWaSuymq86r2
+	 WiDftdMj0DqGce0VtYrilZlUW6sRkAfaHaWy6bX7/wynf/BzyZhllUxqqHgRjj3Fv4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798828797;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=svGT3+pU19AD2+XpDOyXwvEJ6HqwMyHVuRlu7HLVJes=;
-	b=jpB+mNqZcuLYze6Fvt4F/hkIaOVhJoN2Yw9I0crMQU3pmYuK0Tg7WVoj5RI0DGIc0HMx
-	 KaATufi1bjr/oUDkgR5c1SiDPg2bFM9qqxABBRtupEKH0a7PXd60BV0U3uVNjvUm0B4Jx
-	 9fRsr0rd49qR0R9l0wGgeKajvWPmV8g6YRvSvJAGnKLiir3zwrEPA2xNwmfjqv13S87x7
-	 vjZxNK9KXLYvvsKVI48CA3dxfn3GNTe3QnZsixqIWqAuiqXfnWTMp+qOwfNOp/kKEScVz
-	 iSS6RyoyimOv8mzDsR4rBfhDmHRZUrAaJDjyrCywhlu78bGaLMG8CnvMcLQEM0UVPqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798833794;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
+	bh=6HcPIAdLIeEVSU8+Hw6O02+J1Em5IH24I1zE8FLT72Y=;
+	b=Qr9ZuF4YRx+GJl5en+fh7JwTfP0m7MH9mxBu4+7ZCwcK5EqNk8PAB+vV0KOZW3Ly4A0v
+	 IZnBN7eFzUHL/hjctQZOgT6ysTzfHMkMlVv80aQgiyMVykAmlcmRLTEvMF5MXiew6fye+
+	 2HFCZeSm8aKS7GUEEgb4R9oEjM5K2G6Y1QRutr3/IcY1ER+61J9lstwkRsGbAdU3ua5Be
+	 Zc9GB9FZJIU0R1V3cuvA4CnzJnvpEakO459E/dOTxCCYxEaJsQSOtGrZQ0WhswIvcqSSR
+	 Oi5ddOu2OJ4isOEjLRvgNvC2pb8eyhmgHQg08ayjTeVMUO42+qZn0uOfoBsBhAwPXdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KDua1wCx;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nUXcciKy;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0993606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 18:39:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0993606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50218606A688
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 20:03:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50218606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KDua1wCx
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nUXcciKy
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so3189851f8f.0
+        for <oe-kbuild-all@lists.linux.dev>; Fri, 01 Jan 2027 12:03:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798828794; x=1830364794;
-  h=date:from:to:cc:subject:message-id;
-  bh=svGT3+pU19AD2+XpDOyXwvEJ6HqwMyHVuRlu7HLVJes=;
-  b=KDua1wCx/5FckTVGNPmDPU60JuRibUhy6wFuoIYepe8woGsR9QXHXDFz
-   hWGJafbTU8yovPLQ6+t2UK+UNUzkOwAH8vzAEEG9RNyFrlYs10/boUewv
-   24hGV4syfkO7omJgfzM28fgKMcNncMthyhqnqjPlfCnbtLdGapik6Z1PV
-   KV08VvVVDsmTtz3Yv1dBmeKXXVOuJbxYd7JHVKYRkCcNbNAW8tYmUYiY1
-   krIEEx0+qhFBHyBQRtiayOdYEtgoq3f1Wk9+3pl8KNPNiScq/kgFJYou8
-   AFxKodhcObdGG/sSBbrhoop7WSZAG5ioZU34bQXFXZyHeJTTcFlDm6dK0
-   Q==;
-X-CSE-ConnectionGUID: i/MsOpLlSKqtWcV8xJirDg==
-X-CSE-MsgGUID: 6TyAPszLQWeKZaejk65P8w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7543142"
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="7543142"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 10:39:54 -0800
-X-CSE-ConnectionGUID: oEXFjPHmRlyKT7xgU9s6lQ==
-X-CSE-MsgGUID: jFA9pdqVRGuVYi2tRm1nyA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="12659993"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 01 Jan 2027 10:39:52 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjhXZ-0000000010F-30zO;
-	Fri, 01 Jan 2027 18:39:49 +0000
-Date: Fri, 01 Jan 2027 19:38:58 +0100
-From: kernel test robot <lkp@intel.com>
-To: Yu Kuai <yukuai@fnnas.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jens Axboe <axboe@kernel.dk>, Nilay Shroff <nilay@linux.ibm.com>,
- Ming Lei <ming.lei@redhat.com>, Hannes Reinecke <hare@suse.de>
-Subject: block/blk-mq-debugfs.c:615:1-20: debugfs_create_files()
- asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or
- __must_hold_shared(&q->debugfs_mutex)
-Message-ID: <20270101193816.EGfgiQFd-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1798833793; x=1799438593; darn=lists.linux.dev;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6HcPIAdLIeEVSU8+Hw6O02+J1Em5IH24I1zE8FLT72Y=;
+        b=nUXcciKyn/lWmKUMrpo0LD/1DEGBAHbCymycxTgxey+Uq3B4Icuvzrtd69foHbhGen
+         xf9qbsCjSs6fUJ0wBXmLHkwFLdEOudrIyS+4lfsszYL7rWEkDByBUiITABmCh+K6aZYj
+         XgI55fGflWXoM5X8/lr8u/GD7tpClpgXw50XtcN4PLLqwjInAymZec6lHWeaR6NV2vfH
+         nTulgq7NL0dM14UCgaADOfYYUcNp9Bq945XbOFIItYzzK5dKW2Ri8bLGodv6QayfE+SM
+         1Hl+JTECf1/0hrqIrzTuk1GJPUEPmgcsAZI6gax/L6Cg3kJ1AE1QOKySfzeeiYDCnSFD
+         HaBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798833793; x=1799438593;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6HcPIAdLIeEVSU8+Hw6O02+J1Em5IH24I1zE8FLT72Y=;
+        b=Yx3fvnuKz7zmtxipumFn4TVosxarTD67giqP4/CrPAVFE1JbG6ff4YjcnSDxVhaneA
+         UMedTQlxLppJ3Q8/Mpb4yuy3qnh1dZuUskL0qx2MdeHofokVDqPPgiADexJMZKXXdJSI
+         YkFDpw6h+uNjtZ4Dqgn07kektX1CuyGYvsIMF0YNngRqpxHC/5sVykp2LWrsAal8Yh0i
+         w8jVB4StL09Wm4uMGvI2HvLDa6RNp0q4M1hNJPH8aNu1KTZX9/XObJuoidmyqTprpmHt
+         3bYlwmKQqN5S15iIIn4b48STVBEoMblyJ/zuDpsX++NF0CEtoWjNFGfz6Pm7HL6RvKS3
+         wP2A==
+X-Gm-Message-State: AB4q+uEsaEaBrAJw6XCOO4CH3dcR8GPkHxdpIw0e8XYe6t0hmFVccRGO
+	ZnNPd0IyrGI4+BPkIPuzacTM6slMPkY7442E1iABZg7ll6tO0Sqncg7T
+X-Gm-Gg: AZFdTZelCy2KdhRG5W/VzTX56DmJQI/z7F32ohNrXGkV85LkZ80lEgh75MNEIhc9MsV
+	sV5h82QsFrgAsZl2eWxW+FL+AVcMWjhqdhnLa7xJ7nVhzesIsjpO4NbvYftU18S0k8fjOCm/RMa
+	v8fNd+1iUwbBfakTKMAuZjY0ghHN5TN3UJ7Zyu0bQhcoBTgB1WZZkULqU2D59u2zRVcuwWpYrOK
+	ifZvE0JLTNv2RaMmgV8JhfiGqFizU/6ChbsrlqPA1UBscai4c4BhPCsZGbRyLeZ073/q+rPk1Mk
+	HK8Hj/sxj0Z8ldabn7iT8WZ3usY7mkvz6eBtdJrV9+EwOjoMSQMvAWsLbR9k2TgFMomeV0geuWP
+	eQEmXUo97c232oGBE5d6Gocyp+0sCVVi6Pf19QUUVU57gff35SWpk6ZUQ8PbyQXZWFZrj34lJBf
+	xIR4DgX6adBA9aLGTP0wE2Uutq957KSjLaCck9Tfw3G08iNT9KK43yWmwggU7Xmz6dJ+xklt7UX
+	ALrXuQn2a6624cY6t2Lmum4Lfgb9StoGfGg+ydz/HoN/b6uaSDQ/W801AgjtXzMUu+j74kxSgu7
+	fvDuSBsPIhbtghNkPGAgRmGzsOgYZ+B3HP96/ynaAqxAJvqKhOzJ6FBRdQAUeA==
+X-Received: by 2002:a5d:6f09:0:b0:4f1:3775:15f5 with SMTP id ffacd0b85a97d-4f137751901mr49210894f8f.47.1798833792469;
+        Fri, 01 Jan 2027 12:03:12 -0800 (PST)
+Received: from strix.localnet ([197.250.82.197])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm83385503f8f.9.2027.01.01.12.02.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 12:03:11 -0800 (PST)
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+To: Julia Lawall <julia.lawall@inria.fr>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject:
+ Re: [stefandoesinger-zx297520:dlink 113/150]
+ drivers/misc/cardreader/infineon_usim.c:394:8-24: WARNING: usim_fops: .read()
+ and .write() have stream semantic;
+ safe to change nonseekable_open -> stream_open. (fwd)
+Date: Fri, 01 Jan 2027 23:02:39 +0300
+Message-ID: <OTmDGbIPRXetE_V-gIFcbA@gmail.com>
+In-Reply-To: <d6fb4b9-f683-5782-f0b7-cb653bcccff1@inria.fr>
+References: <d6fb4b9-f683-5782-f0b7-cb653bcccff1@inria.fr>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -82,57 +96,137 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPartCA3lcjasTmaPo9z-R8MZqw";
+ micalg="pgp-sha256"; protocol="application/pgp-signature"
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 65d466b6298470ce21ab21ebfdb51309d515737d blk-mq-debugfs: warn about possible deadlock
-date:   11 months ago
-config: arm64-randconfig-r2105-20261230 (https://download.01.org/0day-ci/archive/20270101/20270101193816.EGfgiQFd-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+--nextPartCA3lcjasTmaPo9z-R8MZqw
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+To: Julia Lawall <julia.lawall@inria.fr>
+Cc: oe-kbuild-all@lists.linux.dev
+Date: Fri, 01 Jan 2027 23:02:39 +0300
+Message-ID: <OTmDGbIPRXetE_V-gIFcbA@gmail.com>
+In-Reply-To: <d6fb4b9-f683-5782-f0b7-cb653bcccff1@inria.fr>
+References: <d6fb4b9-f683-5782-f0b7-cb653bcccff1@inria.fr>
+MIME-Version: 1.0
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 65d466b62984 ("blk-mq-debugfs: warn about possible deadlock")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101193816.EGfgiQFd-lkp@intel.com/
+Hi Julia,
 
-cocci warnings: (new ones prefixed by >>)
->> block/blk-mq-debugfs.c:615:1-20: debugfs_create_files() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex)
-   block/blk-mq-debugfs.c:717:1-20: blk_mq_debugfs_register_sched() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex); check prototype
-   block/blk-mq-debugfs.c:736:1-20: blk_mq_debugfs_unregister_sched() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex); check prototype
-   block/blk-mq-debugfs.c:776:1-20: blk_mq_debugfs_register_rq_qos() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex); check prototype
-   block/blk-mq-debugfs.c:793:1-20: blk_mq_debugfs_register_sched_hctx() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex); check prototype
-   block/blk-mq-debugfs.c:814:1-20: blk_mq_debugfs_unregister_sched_hctx() asserts &hctx->queue->debugfs_mutex is held but lacks __must_hold(&hctx->queue->debugfs_mutex) or __must_hold_shared(&hctx->queue->debugfs_mutex); check prototype
+I thought these E-mails are only sent to me. The branch in question is my=20
+tinkering branch, most of what is in there is far far away from upstream-ab=
+le.
 
-vim +615 block/blk-mq-debugfs.c
+Is there a way I can opt in/out of of the automated review of some of those=
+=20
+branches, or is the better way to have a separate git repository?
 
-   610	
-   611	static void debugfs_create_files(struct request_queue *q, struct dentry *parent,
-   612					 void *data,
-   613					 const struct blk_mq_debugfs_attr *attr)
-   614	{
- > 615		lockdep_assert_held(&q->debugfs_mutex);
-   616		/*
-   617		 * Creating new debugfs entries with queue freezed has the risk of
-   618		 * deadlock.
-   619		 */
-   620		WARN_ON_ONCE(q->mq_freeze_depth != 0);
-   621		/*
-   622		 * debugfs_mutex should not be nested under other locks that can be
-   623		 * grabbed while queue is frozen.
-   624		 */
-   625		lockdep_assert_not_held(&q->elevator_lock);
-   626		lockdep_assert_not_held(&q->rq_qos_mutex);
-   627	
-   628		if (IS_ERR_OR_NULL(parent))
-   629			return;
-   630	
-   631		for (; attr->name; attr++)
-   632			debugfs_create_file_aux(attr->name, attr->mode, parent,
-   633					    (void *)attr, data, &blk_mq_debugfs_fops);
-   634	}
-   635	
+Stefan
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Am Mittwoch, 30. Dezember 2026, 13:32:55 Ostafrikanische Zeit schrieb Julia=
+=20
+Lawall:
+> Forwarding in case it's useful.  I don't know the issues involved.
+>=20
+> julia
+>=20
+> ---------- Forwarded message ----------
+> Date: Wed, 30 Dec 2026 11:22:00 +0100
+> From: kernel test robot <lkp@intel.com>
+> To: oe-kbuild@lists.linux.dev
+> Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+> Subject: [stefandoesinger-zx297520:dlink 113/150]
+>     drivers/misc/cardreader/infineon_usim.c:394:8-24: WARNING: usim_fops:
+>     .read() and .write() have stream semantic; safe to change
+> nonseekable_open -> stream_open.
+>=20
+> BCC: lkp@intel.com
+> CC: oe-kbuild-all@lists.linux.dev
+> TO: "Stefan D=C3=B6singer" <stefandoesinger@gmail.com>
+>=20
+> tree:   https://gitlab.com/stefandoesinger/zx297520-kernel dlink
+> head:   425b4e73e8e091251c49e475d54264206744e624
+> commit: f88db17ce93d59c3ab61440192fc27a9657f5edf [113/150] start usim dri=
+ver
+> :::::: branch date: 2 hours ago
+> :::::: commit date: 17 hours ago
+>=20
+> config: csky-randconfig-r2104-20261230
+> (https://download.01.org/0day-ci/archive/20261230/20261230111850.h2NiYQZw=
+=2Dl
+> kp@intel.com/config) compiler: csky-linux-gcc (GCC) 16.2.0
+>=20
+> If you fix the issue in a separate patch/commit (i.e. not just a new vers=
+ion
+> of the same patch/commit), kindly add following tags
+>=20
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Reported-by: Julia Lawall <julia.lawall@inria.fr>
+> | Closes: https://lore.kernel.org/r/20261230111850.h2NiYQZw-lkp@intel.com/
+>=20
+> cocci warnings: (new ones prefixed by >>)
+>=20
+> >> drivers/misc/cardreader/infineon_usim.c:394:8-24: WARNING: usim_fops:
+> >> .read() and .write() have stream semantic; safe to change
+> >> nonseekable_open -> stream_open.
+> vim +394 drivers/misc/cardreader/infineon_usim.c
+>=20
+> f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  384
+> f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  385  static int usim_ope=
+n(struct
+> inode *inode, struct file *file) f88db17ce93d59c Stefan D=C3=B6singer 202=
+6-08-30
+>  386  {
+> f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  387  	struct miscdevice =
+*miscdev
+> =3D file->private_data; f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  =
+388=20
+> 	struct usim_drv *usim; f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30 =
+=20
+389
+> f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  390  	usim =3D
+> container_of(miscdev, struct usim_drv, miscdev); f88db17ce93d59c Stefan
+> D=C3=B6singer 2026-08-30  391  	file->private_data =3D usim; f88db17ce93d=
+59c
+> Stefan D=C3=B6singer 2026-08-30  392  	dev_dbg(usim->dev, "Hello usim=20
+open\n");
+> f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  393
+> f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30 @394  	return
+> nonseekable_open(inode, file); f88db17ce93d59c Stefan D=C3=B6singer 2026-=
+08-30=20
+> 395  }
+> f88db17ce93d59c Stefan D=C3=B6singer 2026-08-30  396
+>=20
+> --
+> 0-DAY CI Kernel Test Service
+> https://github.com/intel/lkp-tests/wiki
+
+
+--nextPartCA3lcjasTmaPo9z-R8MZqw
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAms4Bl8bFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJED0TvMhUTxoiQqAP/id3q+JoW45MFw+8yO5L
+Ku7AZLD96jRKSu3n/eYrvGeUBHC4n/Wa6egVgVuqjafw5G2vispCBqN+C8WNtRQV
+xqEV3GYU96ddHXN0kSQj30Wc1LwZ8QBgjoegrGt378snrydfxfd/FFdmuAAhJnzI
+9adwsJVByVW82V22I0d2km3axaCCvl3lvxG40G1QGd3S9uamBRL66HWwb7GCr970
+YHd2dHymrg0KcxVISoDQ2BnF7EM9d0kH3bf4H6SxscK2HFN54dcQLWb3nfvsCAC6
+14Z6nIHggXvXY3QoDZHAh0PJUtpcEBcJ1NEml8VtITwvKkFQjNYjoezUoyiCtg7z
+9zyu2Z/TjxYMkmzJYdl+xfonkI7/SMbphcXTrUI0CrcwBTLMCYcJkRAmtzNPH4oh
+TY97JkDuygyv9Q9MRDMftC0F5FDmKIizoDVkregUK+DCgyR+DWp5+VnCJaDUtdQ9
+PYgZac/eoAXxWhjjvAaPYYNpOlmkIrKzO/64PnDQsyPDQ8HuI1mpt/akbfAQ/rlw
+rUBF++zToZG50FDq81jOwVWzzN8WV/L5BCWEcI99UR6Cszu8/NcraDJp8J1Cf/3D
+Llqeq3AI8HNwNOI+CacJ3AQH0wkpXz7+Qp4FqMyVCMxZxXhZvCWxaySH4+X+9f27
+vr2tDd7rPpJ48BAgXnqimmKs
+=gLqA
+-----END PGP SIGNATURE-----
+
+--nextPartCA3lcjasTmaPo9z-R8MZqw--
+
+
+
