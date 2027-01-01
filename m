@@ -1,79 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798769016;
-	b=qQoFqgIAE6dyekO6Z/nWumoF1U/DQndklVCADAETSCZ0WvsbxefQbXqzmxK8977Tcsc0
-	 wRvjKBZ9cSnLWcbXlX9+b4rfx6TVdj74e/fgNlieRi4Bkp7+pNaqxJEEJ7A1PB6QgecbU
-	 ryuT5XTvH8B89z6YYiV4mWQoKQXlmF2A3efkD61vNSjUK7QkLvG8BEroEaNRHGE2Vxq9b
-	 FC8vqNbKcOYrLxIHH4M+bi1i+Pwp4NM7WgFYr9xqAZ/4l2IxT5YwXBePYdzfftTNUiX7M
-	 CQlZmiJdP+n5ZzHSKdvJDnMcSkJ/t1weRJkRYV769M6zXDsxEX+FNiuC7bJ2PN8kLFg==
+	t=1798769675;
+	b=WDU9zgDYMWSxW3Fc+4fT86rQMHV0GBHabuGwwhhoQ21p3uWC2YwSqaRkYeVmIHaxQUnR
+	 zgj62WpLJdIoQEo6OzZR7pxI5KIM7kLUNk3qZ0g8RzV2mq+kY6CrV/7p4FXjMywWtS1zG
+	 6Gis0Ea+6wG9bj2iUhuaUiw29j9OGO+8wk6+Ov5bAxxQrbvOecuU6oov0VnOhXy/Ph+5e
+	 vZiiUs66wVmQkMKuzSl1Sej801OIshEqXCXw8ypjVMTmXMXNEzhZdGEfiVif59RqB1W/A
+	 0KwBn/uVN+wVdlZsIH0bIMgFXd99pM/ma9nJo/ZEOL6wpHs2fnqUSYpTll8fH7CNpxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798769016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798769675;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=GHEufr+AK7kv5rgQe0VC0XWlPlr2e5TQ8SYKicRu730=;
-	b=0M52bO6WK8Qpuc/dCH9N24CF2rejtzdFcDBNzvsPYtQmyb0PPiWYgPW7KoGRiEcKhUcI
-	 VSK20kFXNoKPyLVaSfNkZSPbuoCbwixciB6jytNb5d7AVuADWdTTCvqvcr6MOYUiGVU3r
-	 QK0npY8MjWGDi/4TJ7mMV75fpRk0KRxRoOyAHfoKoI0wMsRFd43C7grNgHuFerM3Xh3q+
-	 aDLTIbWTKpLb0FzRxN3TJQ9hk5LCNlXU8kCz0x7Jnm9/IeHDHCd2ZGi8WhKDNkR0mCqFe
-	 Z+pY/DPpcYY9f+bpUKz4UPMnwSddSKrXdOfskYeqzBto437ZHBDCdSMLMI9o+0Jwsuw==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=M8hVGfbYh/OZ3G6K9VJCEwyOPlKUdmTWZcBepa9KMc0=;
+	b=ew7RFBDmZHPIZs81/RrdYNdX60KaQbbwwtZDpmIqbyJpna4CzQvsiDsMvD3nxLdAY1zC
+	 0fCFxErCUOf+7YXPHN94w7DOMl45hPyM6IQ1ETsBrZLcjzMzLkQLIoXMVs3JFFrbqVxuE
+	 UgMgWbh3xtcfWXxeAlbo6e2fDgODu0jPXpK/GyDzIgchaFzNhCBZedvDiwUJ0nLPKC5na
+	 CMAKg+cDwd9RBwuHaFXCnGUtkk5jyIRBdgoONQdIdYRSt+Wk+T5/DAC47gxAaKMFZGTr3
+	 vuaJkXz/tuXk945gYNzkBh/ulAmD9Qs/fpoq3LM00IItwP5Cf/+rx76NaOdiMVRESdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E4E5PMNQ;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gzedofkb;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D1D606A683
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 02:03:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0D1D606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C91606A683;
+	Fri,  1 Jan 2027 02:14:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4C91606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E4E5PMNQ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gzedofkb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798769015; x=1830305015;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=GHEufr+AK7kv5rgQe0VC0XWlPlr2e5TQ8SYKicRu730=;
-  b=E4E5PMNQLPIIsctN5cdggXKCwZ26/AtCQVC2KVKxU6rcRuFANp2uYKtn
-   A0b+gFOnmRTAF1Vf4pYJ9tRe6n7LEM+hntZp/jPse26znEVX9eLvxboue
-   FiJj3L4w3LOp69C+OWPsLbGRHIgl+Pa55IoHtL8GKVnKS5x+x3qXtbg0m
-   SSDCtG+QMmsjESv+VP9TGKEn6591lfiHg6AFRH8CU96PKrm+BzWkZW74Q
-   Rymm/q1vUxKLSSXJgY/phRzzGoH4uBolWai3SxlbDGjQCC6cpoBIrR2sk
-   tZ9cLT7IReGrqdQQfDymVkppV078aM7IeeCr5BF+ML7hQmWNSKIY8b9WE
-   Q==;
-X-CSE-ConnectionGUID: eUQRJ2/aTPGBiX5WuyUHZw==
-X-CSE-MsgGUID: COtrZXmtRdiuTclZ7DrkPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7673802"
+  t=1798769675; x=1830305675;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=M8hVGfbYh/OZ3G6K9VJCEwyOPlKUdmTWZcBepa9KMc0=;
+  b=gzedofkb5pFZy4EzDb+unqv9w3ZCyu8PFuNrqAY+W5R/j/qE75y/pbRj
+   FixzLGBS4EqX0Kl/aZKV6H33qCRZMgsYRlEawK/Q0//9BIqMYVzFHGdbD
+   xC1tx0l2lgiObWecYCVaMoDAcdbggZeLyM11sHAepfdvejrwYpoyWmeb+
+   fiLUMpgM8iQu0jOMA8ymuR9hrxGVnlvhuStrgDdhCO0sXo3ZzjcYW8v5n
+   OztNmjxPFfk4WG8UunGRYS6GFto6qRcZINmF8Hfw3+ZGLIGZ6gZ/CMUBc
+   RwiU7HIR/Ij+eG/8x8wmR3S8x6D8m0rsS7TLaxA1dXAI0lp6vTL4I+Kdc
+   w==;
+X-CSE-ConnectionGUID: vQ5fWirxQLOHeCEu8AmNLw==
+X-CSE-MsgGUID: 50u6wvwlScykq18JZ2/Vbg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7594392"
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7673802"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 18:03:34 -0800
-X-CSE-ConnectionGUID: vOZOvXR7QEu740p2X7qZ6Q==
-X-CSE-MsgGUID: UKSJiIPbQgONyqqEYBK9jA==
+   d="scan'208";a="7594392"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 18:14:34 -0800
+X-CSE-ConnectionGUID: wpQrYCJuRVSsUnsSiKdc4A==
+X-CSE-MsgGUID: dlglcaUGRTqIGjPIc2ycrQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="20738657"
+   d="scan'208";a="21326559"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 31 Dec 2026 18:03:32 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 31 Dec 2026 18:14:33 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjRzN-000000000lL-3fh8;
-	Fri, 01 Jan 2027 02:03:29 +0000
-Date: Fri, 01 Jan 2027 03:03:08 +0100
+	id 1xjSA2-000000000lX-0Brn;
+	Fri, 01 Jan 2027 02:14:30 +0000
+Date: Fri, 1 Jan 2027 03:13:50 +0100
 From: kernel test robot <lkp@intel.com>
-To: "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
-Subject: drivers/gpu/drm/xe/xe_sriov_pf_provision.c:159:1-20:
- pf_reset_provisioning() asserts xe_sriov_pf_master_mutex(xe) is held but
- lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or
- __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-Message-ID: <20270101025904.KruL6akd-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Drew Fustini <fustini@kernel.org>,
+	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Han Gao <rabenda.cn@gmail.com>, linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] riscv: cpufeature: Disable Ssqosid when srmcfg is not
+ accessible
+Message-ID: <20270101030348.fTpuIGNI-lkp@intel.com>
+References: <20261231-riscv-ssqosid-probe-v1-1-0de6118995a2@iscas.ac.cn>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -84,45 +89,55 @@ List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231-riscv-ssqosid-probe-v1-1-0de6118995a2@iscas.ac.cn>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 8b89a8e9b003fce11009009b1a3be677969a6f54 drm/xe/pf: Extract helper to reset VFs provisioning
-date:   4 weeks ago
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20270101/20270101025904.KruL6akd-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+Hi Han,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on f69035c81d74357401522b7e4275fa6d7f482a85]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Han-Gao-via-B4-Relay/riscv-cpufeature-Disable-Ssqosid-when-srmcfg-is-not-accessible/20261231-233009
+base:   f69035c81d74357401522b7e4275fa6d7f482a85
+patch link:    https://lore.kernel.org/r/20261231-riscv-ssqosid-probe-v1-1-0de6118995a2%40iscas.ac.cn
+patch subject: [PATCH] riscv: cpufeature: Disable Ssqosid when srmcfg is not accessible
+config: riscv-randconfig-2007-20270101 (https://download.01.org/0day-ci/archive/20270101/20270101030348.fTpuIGNI-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 485b3a68b5d0ba37f4ac754eb6e55f1223025ddb)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101030348.fTpuIGNI-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 8b89a8e9b003 ("drm/xe/pf: Extract helper to reset VFs provisioning")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101025904.KruL6akd-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101030348.fTpuIGNI-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:43:1-20: pf_provision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:61:1-20: pf_unprovision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:123:1-20: pf_reprovision_default() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
->> drivers/gpu/drm/xe/xe_sriov_pf_provision.c:159:1-20: pf_reset_provisioning() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:173:1-20: pf_change_mode() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:417:1-20: pf_bulk_apply_priority() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+All errors (new ones prefixed by >>):
 
-vim +159 drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+>> arch/riscv/kernel/cpufeature.c:394:4: error: expected ':'
+     394 |                  _ASM_EXTABLE(1b, %l[fault])
+         |                  ^
+   1 error generated.
 
-   156	
-   157	static int pf_reset_provisioning(struct xe_device *xe)
-   158	{
- > 159		lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-   160	
-   161		if (xe_sriov_pf_num_vfs(xe)) {
-   162			xe_sriov_dbg(xe, "can't reset provisioning: VFs must be disabled!\n");
-   163			return -EBUSY;
-   164		}
-   165		pf_unprovision_all_vfs(xe);
-   166	
-   167		/* custom PF EQ/PT/sched_if_idle would block fair VF scheduling */
-   168		return pf_reprovision_default(xe);
-   169	}
-   170	
+
+vim +394 arch/riscv/kernel/cpufeature.c
+
+   387	
+   388	static int riscv_ext_ssqosid_validate(const struct riscv_isa_ext_data *data,
+   389					      const unsigned long *isa_bitmap)
+   390	{
+   391		/* Firmware may list Ssqosid without setting mstateen0.SRMCFG */
+   392		asm goto("1:	csrr	t0, " __stringify(CSR_SRMCFG) "\n"
+   393			 "2:	csrw	" __stringify(CSR_SRMCFG) ", t0\n"
+ > 394			 _ASM_EXTABLE(1b, %l[fault])
+   395			 _ASM_EXTABLE(2b, %l[fault])
+   396			 : : : "t0" : fault);
+   397	
+   398		return 0;
+   399	fault:
+   400		pr_warn_once("Ssqosid detected in ISA string, disabling as srmcfg is not accessible\n");
+   401		return -EINVAL;
+   402	}
+   403	
 
 -- 
 0-DAY CI Kernel Test Service
