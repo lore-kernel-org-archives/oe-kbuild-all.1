@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798779638;
-	b=LMWReHRCottrZvfeyGS530p1ZRG+iZiNOfja+aVRstsX/znXgsUtyBiVY8MEMN7wsila
-	 b3ntqjzqimJoi7FjR9kcOYwtPQqe9PeDVIbLqtb+EHZR4+lHImxxxWLLxsb9exLkeUGhs
-	 yUKoLkBIAJwbjtUqrljmn0ojxhXsQpZFsSseoWtI6wyWIyjoXzwirOCmhbLP382b1Ab5o
-	 Lmja4pFnto+sYaI5qLBqGvr+QaU6AB2UadvVn60EUtqc8w5F03Q9ZeAiqm57HPzoGZT1j
-	 Mi0v3GVV4UFhmCvgWzOLQmAWulEYP1LorrYz3np4JaMNXe3EJIrGvcZxeMbxJkN8x6A==
+	t=1798780899;
+	b=zkryaakK2HE9EX0WmQ7xXmsgYoqhTNOEiOtGXViV+s5vmPBnP5qAskOO8fOrUBqZHdNX
+	 vkdfSUcTPaQiH6PNX/FUym0pt+TQFA6QDE86qtp7IdycMRrvPZdSDbB/a9XAsbdRZYZCN
+	 riokRHEEeGGfi2s/8Z3H+1PDG0FsD6MvsjMzCHk2gekyJe/KffXX2gn16ULAa+KsD6057
+	 6MJBvsMs6emx/5FzIedKIcF3JKC6oKz7fSActmUeLAau1Aousn6otsn0tbWB1A7gCkiAk
+	 V5vtwenG2n4NSL1g8vULNcd8ccA6MwO/MPQcLYT/YZozew3CpJtI4rxYNeoZzKEvAiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798779638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798780899;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
-	 Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=ZMxctp6jZpIeMsgOMfA09Z563FMvW/0Ua8Rkoqj8hF0=;
-	b=ORhEjQfhnaG/I1R2po3iIiX//+B0CS2QKlwZfYPjgjcsnYaL6k75iZehbm2JVSecChgY
-	 AbNhWjRfj78BosQXz0wvi415FxibgRgG0o1SknJ5EXuNJ4Aq29VPNtvNstdaf76UuSSGG
-	 /XH1be/cUH6n1IiTryvP0C52ndnRWqt5l+trxNxSdQBzv47YOl/5MTqdilbbwMFcx4gVs
-	 WNo4QmF//h5wlnu3v677DyDq/nA9umseA0g0L1hLoj7hgSc548Y8UFAoPwUS6JhJ26TaR
-	 TQ42POX+4NGBqV3nRL+VXnvxMoT3zF8wEzFtxeemvdMoVCUak4HIp8begkb/rS8n/5g==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=eb7XjTxrYtFtGRMUrGtgNpXGT2em/VkuEnHsX/AkZeY=;
+	b=Sqcyk0mhdXCSoyI5ShvkKpreF3sdxMCNZQBc45QjqqkahlaI6UUtmZUDjOh0kElS19HS
+	 WQAzDQ4JmJStCF+edxrWY/QKLbROexsFKu4kYV4cjSXWMs1x4rzhJE+lEqDdfWOjtLCE1
+	 sFQlktePbF9W5piLNOJzyN9aiXft9j2Qz9FaADXb02yVkKejm35PBPfVgy0o7TDNwAcTk
+	 Lp8rs5u48QDWDXOstFQJzF4CgGNzfkhy2sN6JsK+85Pn1fe1eVI5vFq4CNd+H5C8+H//E
+	 IHvD7cIUiemjEsjKRUVeEBk3BoFbC30D7N3d2U0antUG+VqzsNhqzL34coh5u63juXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K7zXIWBt;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YVQxkI59;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB695606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 05:00:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB695606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E4F606A685
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 05:21:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E4F606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K7zXIWBt
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YVQxkI59
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798779637; x=1830315637;
-  h=date:from:cc:subject:message-id:mime-version;
-  bh=ZMxctp6jZpIeMsgOMfA09Z563FMvW/0Ua8Rkoqj8hF0=;
-  b=K7zXIWBt1EYQy4aZJAre9fHVk2aLBifW/9Pd9rh/x8YseKoJKqF0l5ya
-   XHryxpS6WBA8NtUiniwBIFveYNxVoVKICSEJvB1ZqjnuJri/tKIQKIbGg
-   5PQFbvjZYS9Kh0X2l9V9CvzeuK8SJ5C1F1c8gl9AoawoBCvociMRGXu6A
-   AbuKf3jSknECjh9054HQWhvemd138GIF0fCAMlvYBkmaapcbGydtefNeJ
-   5bRC2zplcc18bdeZ6U2W56aJojT6wY46PFmSwLqkZ9lNt/f84Xc0d12W7
-   IrYjSH5MckYukSJstuEoVbwPHEBEmeGNBIRAlfJIl2Sg/ENVGJEqnVbDK
+  t=1798780898; x=1830316898;
+  h=date:from:to:cc:subject:message-id;
+  bh=eb7XjTxrYtFtGRMUrGtgNpXGT2em/VkuEnHsX/AkZeY=;
+  b=YVQxkI59QAG+VP5CPXPQrToV8w3XGg+OTVd1ktex8kYALcP65DFmIBB9
+   1e+3yJdG1sz8VcrMJHwK5zzRoqy7wauCx1OMqE8dYPgbs8uSG2VDimUy1
+   mj+d3fsFQE5pIfkSbpucKUcoF539EvHDhfBX0mhdjuirNn6UNe8js74zl
+   UyR/gXL9nWzw04XD8MMhqXBBvu4/ifrxLrkwMjnbR7gkeBAa40f75VYY5
+   5NzlEbFYAP6sS/DIFn77q5c8InqCE/QSPbDxnDLNVUsc8d7g1xLIIzqp3
+   dipD6DdETc2laFc10J6u5ZLiwXN69eA785xHkihrZftgiBzewuhS5VCjX
    A==;
-X-CSE-ConnectionGUID: n2YItcUsT2yJZxyO8iJETQ==
-X-CSE-MsgGUID: dn/zRNuURle7yZx8Np6nkQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7655049"
+X-CSE-ConnectionGUID: 5uELDS25R1q5bfcT01HJ7g==
+X-CSE-MsgGUID: wA6KvsKSTG6lfrT8J5L1lw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7678383"
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7655049"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 21:00:37 -0800
-X-CSE-ConnectionGUID: gdv+OghyRsGiemSWk1BPPQ==
-X-CSE-MsgGUID: GGcreMpdTXe5NbdEslItyw==
+   d="scan'208";a="7678383"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 21:21:37 -0800
+X-CSE-ConnectionGUID: dOCAdJXNT6SwcfEATSqQvQ==
+X-CSE-MsgGUID: xR6jR4OpTqqcF0NgzB9iuA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="21340107"
+   d="scan'208";a="20866021"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 31 Dec 2026 21:00:35 -0800
+  by orviesa008.jf.intel.com with ESMTP; 31 Dec 2026 21:21:35 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjUki-000000000o3-2Dru;
-	Fri, 01 Jan 2027 05:00:32 +0000
-Date: Fri, 01 Jan 2027 06:00:12 +0100
+	id 1xjV52-000000000oP-3T9I;
+	Fri, 01 Jan 2027 05:21:32 +0000
+Date: Fri, 01 Jan 2027 06:20:59 +0100
 From: kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev,
- "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>,
- Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
-Subject: [linux-next:master 23160/24534]
- drivers/gpu/drm/xe/xe_sriov_pf_provision.c:208:1-20: pf_set_mode() asserts
- xe_sriov_pf_master_mutex(xe) is held but lacks
- __must_hold(xe_sriov_pf_master_mutex(xe)) or
- __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-Message-ID: <20270101055803.2uxOJKZb-lkp@intel.com>
+To: Max Kellermann <max.kellermann@ionos.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>
+Subject: fs/ceph/caps.c:1145:1-20: __ceph_remove_cap() asserts
+ &ci->i_ceph_lock is held but lacks __must_hold(&ci->i_ceph_lock) or
+ __must_hold_shared(&ci->i_ceph_lock)
+Message-ID: <20270101061744.AbUU4EBr-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -83,46 +81,147 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   7fb701e686ca2395cb196a473617499557d0e56c
-commit: 44c7865fffb8f9f003a14d83fa92fe6ea7fefed9 [23160/24534] drm/xe/pf: Provision VFs using VGPU profile
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20270101/20270101055803.2uxOJKZb-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 0cb176595797466da1792aaff1124b74d9df6e81 ceph: pass inode pointer around instead of reloading it
+date:   4 months ago
+config: x86_64-randconfig-2104-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101061744.AbUU4EBr-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: 0cb176595797 ("ceph: pass inode pointer around instead of reloading it")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101055803.2uxOJKZb-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101061744.AbUU4EBr-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:63:1-20: pf_provision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:81:1-20: pf_unprovision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:158:1-20: pf_reprovision_default() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:194:1-20: pf_reset_provisioning() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
->> drivers/gpu/drm/xe/xe_sriov_pf_provision.c:208:1-20: pf_set_mode() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:220:1-20: pf_change_mode() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:269:1-20: pf_enum_modes() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:525:1-20: pf_bulk_apply_priority() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
->> drivers/gpu/drm/xe/xe_sriov_pf_provision.c:656:1-20: pf_provision_profile() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+   fs/ceph/caps.c:586:1-20: __check_cap_issue() asserts &ci->i_ceph_lock is held but lacks __must_hold(&ci->i_ceph_lock) or __must_hold_shared(&ci->i_ceph_lock)
+   fs/ceph/caps.c:629:1-20: change_auth_cap_ses() asserts &ci->i_ceph_lock is held but lacks __must_hold(&ci->i_ceph_lock) or __must_hold_shared(&ci->i_ceph_lock); check prototype
+>> fs/ceph/caps.c:1145:1-20: __ceph_remove_cap() asserts &ci->i_ceph_lock is held but lacks __must_hold(&ci->i_ceph_lock) or __must_hold_shared(&ci->i_ceph_lock)
+>> fs/ceph/caps.c:1220:1-20: ceph_remove_cap() asserts &ci->i_ceph_lock is held but lacks __must_hold(&ci->i_ceph_lock) or __must_hold_shared(&ci->i_ceph_lock); check prototype
+>> fs/ceph/caps.c:1410:1-20: __prep_cap() asserts &ci->i_ceph_lock is held but lacks __must_hold(&ci->i_ceph_lock) or __must_hold_shared(&ci->i_ceph_lock)
+   fs/ceph/caps.c:1804:1-20: __ceph_mark_dirty_caps() asserts &ci->i_ceph_lock is held but lacks __must_hold(&ci->i_ceph_lock) or __must_hold_shared(&ci->i_ceph_lock); check prototype
+   fs/ceph/caps.c:2752:1-20: ceph_kick_flushing_inode_caps() asserts &ci->i_ceph_lock is held but lacks __must_hold(&ci->i_ceph_lock) or __must_hold_shared(&ci->i_ceph_lock); check prototype
+   fs/ceph/caps.c:2781:1-20: ceph_take_cap_refs() asserts &ci->i_ceph_lock is held but lacks __must_hold(&ci->i_ceph_lock) or __must_hold_shared(&ci->i_ceph_lock); check prototype
+   fs/ceph/caps.c:2717:1-20: ceph_kick_flushing_caps() asserts &session->s_mutex is held but lacks __must_hold(&session->s_mutex) or __must_hold_shared(&session->s_mutex); check prototype
 
-vim +208 drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+vim +1145 fs/ceph/caps.c
 
-   205	
-   206	static void pf_set_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode mode, void *who)
-   207	{
- > 208		lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-   209	
-   210		if (mode != xe->sriov.pf.provision.mode)
-   211			xe_sriov_dbg(xe, "mode %s changed to %s by %ps\n",
-   212				     mode_to_string(xe->sriov.pf.provision.mode),
-   213				     mode_to_string(mode), who);
-   214		xe->sriov.pf.provision.mode = mode;
-   215		xe->sriov.pf.provision.profile = NULL;
-   216	}
-   217	
+9215aeea622fec7 Yan, Zheng     2013-11-30  1123  
+a8599bd821d084d Sage Weil      2009-10-06  1124  /*
+f818a73674c5d19 Sage Weil      2010-05-11  1125   * Remove a cap.  Take steps to deal with a racing iterate_session_caps.
+f818a73674c5d19 Sage Weil      2010-05-11  1126   *
+be655596b3de587 Sage Weil      2011-11-30  1127   * caller should hold i_ceph_lock.
+a6369741c48815f Sage Weil      2010-02-22  1128   * caller will not hold session s_mutex if called from destroy_inode.
+a8599bd821d084d Sage Weil      2009-10-06  1129   */
+0cb176595797466 Max Kellermann 2026-07-06  1130  static void __ceph_remove_cap(struct ceph_inode_info *ci, struct ceph_cap *cap, bool queue_release)
+a8599bd821d084d Sage Weil      2009-10-06  1131  {
+a354d7eaa1a57f1 Xiubo Li       2026-07-14  1132  	struct ceph_mds_session *session;
+a354d7eaa1a57f1 Xiubo Li       2026-07-14  1133  	struct ceph_client *cl;
+a354d7eaa1a57f1 Xiubo Li       2026-07-14  1134  	struct inode *inode;
+e5cafce3ad0f865 Luis Henriques 2020-11-12  1135  	struct ceph_mds_client *mdsc;
+f818a73674c5d19 Sage Weil      2010-05-11  1136  	int removed = 0;
+a8599bd821d084d Sage Weil      2009-10-06  1137  
+8619a36ff55ac87 Max Kellermann 2026-07-06  1138  	if (ceph_cap_is_removed(cap))
+e5cafce3ad0f865 Luis Henriques 2020-11-12  1139  		return;
+a354d7eaa1a57f1 Xiubo Li       2026-07-14  1140  
+a354d7eaa1a57f1 Xiubo Li       2026-07-14  1141  	session = cap->session;
+a354d7eaa1a57f1 Xiubo Li       2026-07-14  1142  	cl = session->s_mdsc->fsc->client;
+a354d7eaa1a57f1 Xiubo Li       2026-07-14  1143  	inode = &ci->netfs.inode;
+e5cafce3ad0f865 Luis Henriques 2020-11-12  1144  
+a76d0a9c288ea7f Xiubo Li       2021-08-25 @1145  	lockdep_assert_held(&ci->i_ceph_lock);
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1146  
+38d46409c4639a1 Xiubo Li       2023-06-12  1147  	doutc(cl, "%p from %p %llx.%llx\n", cap, inode, ceph_vinop(inode));
+a8599bd821d084d Sage Weil      2009-10-06  1148  
+5995d90d2d19f33 Xiubo Li       2023-06-12  1149  	mdsc = ceph_inode_to_fs_client(&ci->netfs.inode)->mdsc;
+e5cafce3ad0f865 Luis Henriques 2020-11-12  1150  
+ea60ed6fcf29eeb Luis Henriques 2019-10-25  1151  	/* remove from inode's cap rbtree, and clear auth cap */
+ea60ed6fcf29eeb Luis Henriques 2019-10-25  1152  	rb_erase(&cap->ci_node, &ci->i_caps);
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1153  	if (ci->i_auth_cap == cap)
+ea60ed6fcf29eeb Luis Henriques 2019-10-25  1154  		ci->i_auth_cap = NULL;
+ea60ed6fcf29eeb Luis Henriques 2019-10-25  1155  
+a8599bd821d084d Sage Weil      2009-10-06  1156  	/* remove from session list */
+a8599bd821d084d Sage Weil      2009-10-06  1157  	spin_lock(&session->s_cap_lock);
+7c1332b8cb5b276 Sage Weil      2010-02-16  1158  	if (session->s_cap_iterator == cap) {
+7c1332b8cb5b276 Sage Weil      2010-02-16  1159  		/* not yet, we are iterating over this very cap */
+38d46409c4639a1 Xiubo Li       2023-06-12  1160  		doutc(cl, "delaying %p removal from session %p\n", cap,
+38d46409c4639a1 Xiubo Li       2023-06-12  1161  		      cap->session);
+7c1332b8cb5b276 Sage Weil      2010-02-16  1162  	} else {
+a8599bd821d084d Sage Weil      2009-10-06  1163  		list_del_init(&cap->session_caps);
+a8599bd821d084d Sage Weil      2009-10-06  1164  		session->s_nr_caps--;
+4f1d756def68588 Xiubo Li       2020-06-30  1165  		atomic64_dec(&mdsc->metric.total_caps);
+a8599bd821d084d Sage Weil      2009-10-06  1166  		cap->session = NULL;
+f818a73674c5d19 Sage Weil      2010-05-11  1167  		removed = 1;
+7c1332b8cb5b276 Sage Weil      2010-02-16  1168  	}
+af05588c9700de1 Max Kellermann 2026-07-06  1169  
+af05588c9700de1 Max Kellermann 2026-07-06  1170  	/* protect removal marker with both i_ceph_lock and
+af05588c9700de1 Max Kellermann 2026-07-06  1171  	   s_cap_lock, so either one can be used to check for
+af05588c9700de1 Max Kellermann 2026-07-06  1172  	   removal */
+af05588c9700de1 Max Kellermann 2026-07-06  1173  	RB_CLEAR_NODE(&cap->ci_node);
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1174  
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1175  	/*
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1176  	 * s_cap_reconnect is protected by s_cap_lock. no one changes
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1177  	 * s_cap_gen while session is in the reconnect state.
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1178  	 */
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1179  	if (queue_release &&
+52d60f8e18b855d Jeff Layton    2021-06-04  1180  	    (!session->s_cap_reconnect ||
+52d60f8e18b855d Jeff Layton    2021-06-04  1181  	     cap->cap_gen == atomic_read(&session->s_cap_gen))) {
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1182  		cap->queue_release = 1;
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1183  		if (removed) {
+e3ec8d6898f7163 Yan, Zheng     2019-01-14  1184  			__ceph_queue_cap_release(session, cap);
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1185  			removed = 0;
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1186  		}
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1187  	} else {
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1188  		cap->queue_release = 0;
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1189  	}
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1190  	cap->cap_ino = ci->i_vino.ino;
+745a8e3bccbc6ad Yan, Zheng     2015-05-14  1191  
+7c1332b8cb5b276 Sage Weil      2010-02-16  1192  	spin_unlock(&session->s_cap_lock);
+a8599bd821d084d Sage Weil      2009-10-06  1193  
+f818a73674c5d19 Sage Weil      2010-05-11  1194  	if (removed)
+37151668bad3fd0 Yehuda Sadeh   2010-06-17  1195  		ceph_put_cap(mdsc, cap);
+a8599bd821d084d Sage Weil      2009-10-06  1196  
+bd84fbcb319852f Xiubo Li       2019-12-03  1197  	if (!__ceph_is_any_real_caps(ci)) {
+db40cc1702d6a70 Yan, Zheng     2015-03-23  1198  		/* when reconnect denied, we remove session caps forcibly,
+db40cc1702d6a70 Yan, Zheng     2015-03-23  1199  		 * i_wr_ref can be non-zero. If there are ongoing write,
+db40cc1702d6a70 Yan, Zheng     2015-03-23  1200  		 * keep i_snap_realm.
+db40cc1702d6a70 Yan, Zheng     2015-03-23  1201  		 */
+bd84fbcb319852f Xiubo Li       2019-12-03  1202  		if (ci->i_wr_ref == 0 && ci->i_snap_realm)
+874c8ca1e60b2c5 David Howells  2022-06-09  1203  			ceph_change_snap_realm(&ci->netfs.inode, NULL);
+db40cc1702d6a70 Yan, Zheng     2015-03-23  1204  
+a8599bd821d084d Sage Weil      2009-10-06  1205  		__cap_delay_cancel(mdsc, ci);
+a8599bd821d084d Sage Weil      2009-10-06  1206  	}
+bd84fbcb319852f Xiubo Li       2019-12-03  1207  }
+a8599bd821d084d Sage Weil      2009-10-06  1208  
+197b7d792d6aead Xiubo Li       2023-06-09  1209  void ceph_remove_cap(struct ceph_mds_client *mdsc, struct ceph_cap *cap,
+0cb176595797466 Max Kellermann 2026-07-06  1210  		     struct ceph_inode_info *ci,
+197b7d792d6aead Xiubo Li       2023-06-09  1211  		     bool queue_release)
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1212  {
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1213  	struct ceph_fs_client *fsc;
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1214  
+8619a36ff55ac87 Max Kellermann 2026-07-06  1215  	if (ceph_cap_is_removed(cap)) {
+38d46409c4639a1 Xiubo Li       2023-06-12  1216  		doutc(mdsc->fsc->client, "inode is NULL\n");
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1217  		return;
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1218  	}
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1219  
+a76d0a9c288ea7f Xiubo Li       2021-08-25 @1220  	lockdep_assert_held(&ci->i_ceph_lock);
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1221  
+5995d90d2d19f33 Xiubo Li       2023-06-12  1222  	fsc = ceph_inode_to_fs_client(&ci->netfs.inode);
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1223  	WARN_ON_ONCE(ci->i_auth_cap == cap &&
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1224  		     !list_empty(&ci->i_dirty_item) &&
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1225  		     !fsc->blocklisted &&
+874c8ca1e60b2c5 David Howells  2022-06-09  1226  		     !ceph_inode_is_shutdown(&ci->netfs.inode));
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1227  
+0cb176595797466 Max Kellermann 2026-07-06  1228  	__ceph_remove_cap(ci, cap, queue_release);
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1229  }
+a76d0a9c288ea7f Xiubo Li       2021-08-25  1230  
+
+:::::: The code at line 1145 was first introduced by commit
+:::::: a76d0a9c288ea7f5fc01bf05485573ce6b36b839 ceph: don't WARN if we're forcibly removing the session caps
+
+:::::: TO: Xiubo Li <xiubli@redhat.com>
+:::::: CC: Ilya Dryomov <idryomov@gmail.com>
 
 -- 
 0-DAY CI Kernel Test Service
