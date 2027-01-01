@@ -1,77 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798805870;
-	b=vKBw+uMbt6/u+NzUjD6wnDLsQ5H3kIQJIHHeXk1TKNz8oU21voiYIKsOkwEjF+iMrf3i
-	 PzMDfLtN7nelp/38gZKy+Im9Hg0oCSgvkKEcmL6ap/rIsXmBOerNwGWRSt9qYJ6KSvjkB
-	 cvN9hYtmv4GHWu9KrJ1M81lw5XZfqR9wHa1plnAEQb3BUwu5IpL8ctPL3OazzqNuM+l7Z
-	 hJ37iDpmnAf7a8cuSW7zf+SMJbRhY7GhCMZkFHk4ZOGouQ3tTrvA1WHIPfFruO44m8ZmY
-	 QFUKoKjyLp9UTgLyOn0PkXw/NOK7BvZPtLimIgya9CeDWvUylc8MuAS3HtD6N7tEIvQ==
+	t=1798807132;
+	b=MaVowBPGrl/q3+85K8HjGSGG6Bhd2jljdzt8JtEjbH1y/LFgT/dHMG7zGqp7ab5xMDWD
+	 Ek/TSs1GriR96zVvkMUDi+0V3RCeRStfM79q9P6dkJNSMn4ab4j+KAUxmn8zL5lQvFpqm
+	 hV3BBusuIrcXzEqLViJ5OC19E4g3n0siQun1SGGQ4XdBWLpPsbU3wCcZ5xzqqWd580rTH
+	 VdQRuE5hUWPWS9UQZaU6a+PTtFhOdwa/lADtUn1b95fzw4K4TcHcLekQRkhj/HzGXf37z
+	 iwhzQbANddpwaxmoyUvZ5RoDynICfqt3dIX8cfld2uFUPKrW97NJoHTl1auqltPhJLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798805870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798807132;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
-	 Subject:Message-ID:User-Agent;
-	bh=mAMyBz7QosCkLMj4onZ9H+QNY5+25snEedJu0LQVAvo=;
-	b=TPEZhhYG9KGP3w6TSgwEG6rYnP2cW37URs9oKzJav3agid8kF8aObQZAhrsGvaq3vnQS
-	 jdUqRRDT3NEqVYsNiJ0O8r/MwgTrMKb5xkTRW753zKae/Nd9j1v0p/ze9seMocyKQLno3
-	 Pz/akz7F/ddmah1IdQxQuDunZSeAchMbcLTXKVPDP91uKYkBYg53khNYwmuarOYJW159k
-	 GiJtHcqpphmKGtiSLUSjHUWK97b7YVgk8J89wwZWul2AAp/MK2qZEaob/p57bcsrdRYKs
-	 hEPpXMpxn+VJLCEK/8VGfNH9V1dOcTq/w0JmYmmLvU2r0COfTxmXB2XVoLUAVZ4nDDQ==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=s1iMtmy3W33sWbVmpN5BcpplHg+M0FBp4BqNdV8YtSI=;
+	b=nzTOGB5G2oSf9MIc0swvPp64HGLSIKRvIsVajQ1I35s9JJ0ypbEwwesFaX2W34EHAdh0
+	 M4+dPt/L7M6/QY5fAWJVOt7gjYpstoQtlk60w8CwybDPKrLKfNk7/Sc/J0NpPs7lBs98y
+	 tO3RcrZeCyhX6zbl/1HjEPy2QUwAfiqCXZBZKpbZGy8U44oC4Hh9A2SNw58Q8JPNMWoht
+	 rAVNf0PIL6pAFa/DiloyJHV7JyhyXc2iAGTTb+MVjrHApITYUmiMSAdcw7mcWStpTATqU
+	 tzJC1hLpoFXa88EfFlv/beUe4JypJjhzDzfysJuOe9X+wfdYrYPsBxmtH9Ft1FzStqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iI24VFgk;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lJfxZcE1;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C5A606A683
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 12:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11C5A606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CE1606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 12:38:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6CE1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iI24VFgk
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lJfxZcE1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798805871; x=1830341871;
-  h=date:from:cc:subject:message-id;
-  bh=mAMyBz7QosCkLMj4onZ9H+QNY5+25snEedJu0LQVAvo=;
-  b=iI24VFgk90Td4d7wLY4JgCrMuTuIUEbnGBFVyDiktD5w7/X8/5WIpXVZ
-   JsBYlCG8MNIauwj6Szihb5zMDUyvHebMtERlqCSFW8rs3NkgOwaB6c6/q
-   IkqHQ0eok6o+7sw6J0DxpzpLHY9VUy+kqdKG1LqPOjAe5oORW8SBfy4s0
-   QFRlGEK2T0ZahAhB+gKpM1a/D5cdSQ1GQiOurvZ32OuQ8VoOKPrVu+7HV
-   Qu6Pvo0CUUTVWu9VyBSnlijiWg8pGrH2+e+3Q8dWJ2hyni3+5FQSIZ7Lm
-   KCosMJWYhsu2BAC6KeV/ekYK843D019T/oXR5oF6ZsfdzZPIPhGakIkB8
-   Q==;
-X-CSE-ConnectionGUID: Occ5EftjSYmWop1CZwiJVA==
-X-CSE-MsgGUID: BHVcjG2lTNWz5d3xG8ZrAw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7675587"
+  t=1798807131; x=1830343131;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=s1iMtmy3W33sWbVmpN5BcpplHg+M0FBp4BqNdV8YtSI=;
+  b=lJfxZcE199l+cc2c3Ipu8sokdAICn6AE214ZUaDjLOgDHr3qzH2UFMPv
+   OLTDjwvKcr+ONSNqa8ZCxIJ9zY7sz8yx1K8coQ2hUEHHokC4ZymSBS1pN
+   FCMvZulpssfrw3UK5WEJgX4ZrrgVzNsDJNBneuFlHC1D4l2bRR+J9JgN5
+   ldgvXjdagYYqv+b0RMgEj0nKlJ0+BKuf/X1GAtLNE4Kg/4xlE9C5dJ0DG
+   2QV9dNSiKIdAC4hlJpPzlA2aMY2bt+7pI18bF8b+FInHc+40A5ko0tSvj
+   Ys3UdGvEhmbUdgBZXLz5MkD+oad4XxJKaxrkqUKvu5N+2/U/xPSfpgT47
+   w==;
+X-CSE-ConnectionGUID: GwCIvscXRg+ZtGxXsu9Sqw==
+X-CSE-MsgGUID: 4zEP8uY1TMKUHuyr1NWDnA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7718158"
 X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="7675587"
+   d="scan'208";a="7718158"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 04:17:50 -0800
-X-CSE-ConnectionGUID: kJGOb2uwTKCEFKV35hGALA==
-X-CSE-MsgGUID: r04ImQwgSSWSEOjS3fdKgw==
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 04:38:50 -0800
+X-CSE-ConnectionGUID: 7VH9OujWQkO3iaPb0yRK7A==
+X-CSE-MsgGUID: NDdVnstQTOKwkmLkyyYUhw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="18252661"
+   d="scan'208";a="18254437"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 01 Jan 2027 04:17:48 -0800
+  by fmviesa001.fm.intel.com with ESMTP; 01 Jan 2027 04:38:49 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjbZp-000000000w7-3QOv;
-	Fri, 01 Jan 2027 12:17:45 +0000
-Date: Fri, 01 Jan 2027 13:17:13 +0100
+	id 1xjbu9-000000000wF-46Vm;
+	Fri, 01 Jan 2027 12:38:45 +0000
+Date: Fri, 1 Jan 2027 13:37:51 +0100
 From: kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Alexey Kardashevskiy <aik@amd.com>, Xu Yilun <yilun.xu@linux.intel.com>
-Subject: drivers/pci/tsm.c:173:1-26: pci_tsm_connect() asserts
- &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
-Message-ID: <20270101131221.9QXNd1So-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Heiko Stuebner <heiko@sntech.de>, ulfh@kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, heiko@sntech.de,
+	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH] pmdomain: rockchip:  drop build-dependency on
+ HAVE_ARM_SMCCC_DISCOVERY
+Message-ID: <20270101133635.YVfxDz0t-lkp@intel.com>
+References: <20261231235525.927531-1-heiko@sntech.de>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -80,153 +83,67 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231235525.927531-1-heiko@sntech.de>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 3225f52cde56f46789a4972d3c54df8a4d75f022 PCI/TSM: Establish Secure Sessions and Link Encryption
-date:   1 year, 2 months ago
-config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101131221.9QXNd1So-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+Hi Heiko,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on rockchip/for-next]
+[also build test ERROR on linus/master v7.4 next-20261229]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Heiko-Stuebner/pmdomain-rockchip-drop-build-dependency-on-HAVE_ARM_SMCCC_DISCOVERY/20270101-005524
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git for-next
+patch link:    https://lore.kernel.org/r/20261231235525.927531-1-heiko%40sntech.de
+patch subject: [PATCH] pmdomain: rockchip:  drop build-dependency on HAVE_ARM_SMCCC_DISCOVERY
+config: sh-randconfig-r2105-20270101 (https://download.01.org/0day-ci/archive/20270101/20270101133635.YVfxDz0t-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 10.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101133635.YVfxDz0t-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 3225f52cde56 ("PCI/TSM: Establish Secure Sessions and Link Encryption")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101131221.9QXNd1So-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101133635.YVfxDz0t-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/pci/tsm.c:173:1-26: pci_tsm_connect() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
->> drivers/pci/tsm.c:279:1-26: __pci_tsm_disconnect() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
->> drivers/pci/tsm.c:552:1-26: __pci_tsm_destroy() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
+All error/warnings (new ones prefixed by >>):
 
-vim +173 drivers/pci/tsm.c
+   drivers/pmdomain/rockchip/pm-domains.c: In function 'rockchip_pd_regulator_enable':
+>> drivers/pmdomain/rockchip/pm-domains.c:707:16: error: implicit declaration of function 'devm_of_regulator_get'; did you mean 'devm_regulator_get'? [-Werror=implicit-function-declaration]
+     707 |   pd->supply = devm_of_regulator_get(pmu->dev, pd->node, "domain");
+         |                ^~~~~~~~~~~~~~~~~~~~~
+         |                devm_regulator_get
+>> drivers/pmdomain/rockchip/pm-domains.c:707:14: warning: assignment to 'struct regulator *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+     707 |   pd->supply = devm_of_regulator_get(pmu->dev, pd->node, "domain");
+         |              ^
+   cc1: some warnings being treated as errors
 
-   164	
-   165	static int pci_tsm_connect(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
-   166	{
-   167		int rc;
-   168		struct pci_tsm_pf0 *tsm_pf0;
-   169		const struct pci_tsm_ops *ops = tsm_dev->pci_ops;
-   170		struct pci_tsm *pci_tsm __free(tsm_remove) = ops->probe(tsm_dev, pdev);
-   171	
-   172		/* connect() mutually exclusive with subfunction pci_tsm_init() */
- > 173		lockdep_assert_held_write(&pci_tsm_rwsem);
-   174	
-   175		if (!pci_tsm)
-   176			return -ENXIO;
-   177	
-   178		pdev->tsm = pci_tsm;
-   179		tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
-   180	
-   181		/* mutex_intr assumes connect() is always sysfs/user driven */
-   182		ACQUIRE(mutex_intr, lock)(&tsm_pf0->lock);
-   183		if ((rc = ACQUIRE_ERR(mutex_intr, &lock)))
-   184			return rc;
-   185	
-   186		rc = ops->connect(pdev);
-   187		if (rc)
-   188			return rc;
-   189	
-   190		pdev->tsm = no_free_ptr(pci_tsm);
-   191	
-   192		/*
-   193		 * Now that the DSM is established, probe() all the potential
-   194		 * dependent functions. Failure to probe a function is not fatal
-   195		 * to connect(), it just disables subsequent security operations
-   196		 * for that function.
-   197		 *
-   198		 * Note this is done unconditionally, without regard to finding
-   199		 * PCI_EXP_DEVCAP_TEE on the dependent function, for robustness. The DSM
-   200		 * is the ultimate arbiter of security state relative to a given
-   201		 * interface id, and if it says it can manage TDISP state of a function,
-   202		 * let it.
-   203		 */
-   204		if (has_tee(pdev))
-   205			pci_tsm_walk_fns(pdev, probe_fn, pdev);
-   206		return 0;
-   207	}
-   208	
-   209	static ssize_t connect_show(struct device *dev, struct device_attribute *attr,
-   210				    char *buf)
-   211	{
-   212		struct pci_dev *pdev = to_pci_dev(dev);
-   213		struct tsm_dev *tsm_dev;
-   214		int rc;
-   215	
-   216		ACQUIRE(rwsem_read_intr, lock)(&pci_tsm_rwsem);
-   217		if ((rc = ACQUIRE_ERR(rwsem_read_intr, &lock)))
-   218			return rc;
-   219	
-   220		if (!pdev->tsm)
-   221			return sysfs_emit(buf, "\n");
-   222	
-   223		tsm_dev = pdev->tsm->tsm_dev;
-   224		return sysfs_emit(buf, "%s\n", dev_name(&tsm_dev->dev));
-   225	}
-   226	
-   227	/* Is @tsm_dev managing physical link / session properties... */
-   228	static bool is_link_tsm(struct tsm_dev *tsm_dev)
-   229	{
-   230		return tsm_dev && tsm_dev->pci_ops && tsm_dev->pci_ops->link_ops.probe;
-   231	}
-   232	
-   233	/* ...or is @tsm_dev managing device security state ? */
-   234	static bool is_devsec_tsm(struct tsm_dev *tsm_dev)
-   235	{
-   236		return tsm_dev && tsm_dev->pci_ops && tsm_dev->pci_ops->devsec_ops.lock;
-   237	}
-   238	
-   239	static ssize_t connect_store(struct device *dev, struct device_attribute *attr,
-   240				     const char *buf, size_t len)
-   241	{
-   242		struct pci_dev *pdev = to_pci_dev(dev);
-   243		int rc, id;
-   244	
-   245		rc = sscanf(buf, "tsm%d\n", &id);
-   246		if (rc != 1)
-   247			return -EINVAL;
-   248	
-   249		ACQUIRE(rwsem_write_kill, lock)(&pci_tsm_rwsem);
-   250		if ((rc = ACQUIRE_ERR(rwsem_write_kill, &lock)))
-   251			return rc;
-   252	
-   253		if (pdev->tsm)
-   254			return -EBUSY;
-   255	
-   256		struct tsm_dev *tsm_dev __free(put_tsm_dev) = find_tsm_dev(id);
-   257		if (!is_link_tsm(tsm_dev))
-   258			return -ENXIO;
-   259	
-   260		rc = pci_tsm_connect(pdev, tsm_dev);
-   261		if (rc)
-   262			return rc;
-   263		return len;
-   264	}
-   265	static DEVICE_ATTR_RW(connect);
-   266	
-   267	static int remove_fn(struct pci_dev *pdev, void *data)
-   268	{
-   269		tsm_remove(pdev->tsm);
-   270		return 0;
-   271	}
-   272	
-   273	static void __pci_tsm_disconnect(struct pci_dev *pdev)
-   274	{
-   275		struct pci_tsm_pf0 *tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
-   276		const struct pci_tsm_ops *ops = to_pci_tsm_ops(pdev->tsm);
-   277	
-   278		/* disconnect() mutually exclusive with subfunction pci_tsm_init() */
- > 279		lockdep_assert_held_write(&pci_tsm_rwsem);
-   280	
-   281		/*
-   282		 * disconnect() is uninterruptible as it may be called for device
-   283		 * teardown
-   284		 */
-   285		guard(mutex)(&tsm_pf0->lock);
-   286		pci_tsm_walk_fns_reverse(pdev, remove_fn, NULL);
-   287		ops->disconnect(pdev);
-   288	}
-   289	
+
+vim +707 drivers/pmdomain/rockchip/pm-domains.c
+
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  698  
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  699  static int rockchip_pd_regulator_enable(struct rockchip_pm_domain *pd)
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  700  {
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  701  	struct rockchip_pmu *pmu = pd->pmu;
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  702  
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  703  	if (!pd->info->need_regulator)
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  704  		return 0;
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  705  
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  706  	if (IS_ERR_OR_NULL(pd->supply)) {
+db6df2e3fc1626 Sebastian Reichel 2025-02-20 @707  		pd->supply = devm_of_regulator_get(pmu->dev, pd->node, "domain");
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  708  
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  709  		if (IS_ERR(pd->supply))
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  710  			return PTR_ERR(pd->supply);
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  711  	}
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  712  
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  713  	return regulator_enable(pd->supply);
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  714  }
+db6df2e3fc1626 Sebastian Reichel 2025-02-20  715  
 
 -- 
 0-DAY CI Kernel Test Service
