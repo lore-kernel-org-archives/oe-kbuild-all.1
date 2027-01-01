@@ -1,80 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798775917;
-	b=uCnYKqCs2FkaEn7kXy1HyM6XOkTvKrmx3Pk/l246n6PEoF4klHMD2mJgQV1eVIrZdwtY
-	 ou3XrHXI2UXmIdyhM1PSkYYmBm2+MTUjVZuRIrmiEaJuz7tuainVD4hDYqcbgwtLcVUIX
-	 NbQrQzvZ8nEF+EG6UyRz42LZ6cHVQkth8y7rtZiSpBEK4P0X8B+UzheLNJsCSRu67aVMN
-	 it5ln2N6GXRs+gBzp0e8fHRvhV51wcbuVaYz3RpYztZf+cZ2viIytlxKVI+5nA3vbpxmP
-	 DodS78WejuZpe43Fdw3KQPEWZhvEwMrcCb03NRFu2r9Sabxs366SLfdeANQPBd2c3YA==
+	t=1798776577;
+	b=cSVX6iHz9+THmKJfZj+NfQMEJBYZ0EZuMcQkxGc8qJsH8BEhzAd7SGNsaxUU+gr5PC91
+	 20XC48E/mVrcBed/RNXSuERG36mBvg4rA9We48ihm5H8Z1fmlWgDpvyz68ft8YzkoAorj
+	 +xZV1cM7lbfqzeEvDiuk6cN9fdWS9noozgxmrc1aZk4/8x1fb6Qrvk738kQog7IeljYHd
+	 tWhe8AalMqGAtMCbuMlYsvFaSZFir+FSavVSnBHHQPo/JFjeUlSnTDv8rES7BRL6BgYN3
+	 B2ptCiDBKaydZac+Ec6Oc4B9uAc7PNw1zfXpfrrdi1wS647rlV2x+R19V9DQIL2ajmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798775917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798776577;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=LwMd5OyMr/C7M0NIZFx++LkvdcDoIrN6BMVJANDi/fI=;
-	b=mEH9E/V19Ex+dYWwNkcUP+0VS3gQK4wNuPNG9q1cbRqbODBsOgTxFY2jI+vjrFEngvBR
-	 /V8XdWSC+rX/IGEwShdIKotv8HTJatU5aSuVPDyHHOhsHn/dViHarNP4sW6wuscCdPyoJ
-	 znRH+s1HwShFF5pEA6+Phb+1Wk9pw44cLiWUdrT4yyoRu/OnY9IJfH/N5crz+MPUSBjLq
-	 T66TuXVuYV0Fu14gTqFt4yrsX9gR1zd47aDhBoIR1NQxFr5qlKlr9ryZD5EY4lf2jCVPr
-	 HxtbS8trvMTlhY1nQH48noeCdZSNDlqX8vUznfRERbkadYguq4BaCdhVjcEE33JazSQ==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=LdP3N8VAx0L4kHLRvIhQAb+hl+rIXtgTK8dMosWzzUk=;
+	b=jqcvD8f+DyXb+jQN9t2l5yWtcH6P2FZzBOvrJcvL0aCXE0LpNW1Tfjv56AxxMD36Tpnb
+	 OOPECE9/Z1zjkpS0zL0RgBAwDtKnNFqFmZG+Sw1lPVvSd1PTNN/eyhqqF+978F2XXYbxv
+	 TQNG5nGfZkZCSlasLn009KHJm/49aX9C2A+9jr7V30M1nN+nnxiWq4CAm0kYRi0IG0O18
+	 F+2hSnSBAfv5v8K5LNuRn/YgwvhkBpicDrOz72JCqbx7KZB8EH23W1PfU1pPi4A/T8boA
+	 xMo3Z+cEArbmwSSVixn3tJwnzXsYp8Ul0jaIyB95ixK+bt7ql9EJI1bWBkGF2BJ8bFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DkkvKFI1;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="D4FOvT4/";
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F157606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 03:58:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F157606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BB72606A683;
+	Fri,  1 Jan 2027 04:09:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BB72606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DkkvKFI1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D4FOvT4/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798775917; x=1830311917;
-  h=date:from:to:cc:subject:message-id;
-  bh=LwMd5OyMr/C7M0NIZFx++LkvdcDoIrN6BMVJANDi/fI=;
-  b=DkkvKFI1hG9iBNk4g22Bt8ZHG7pAPOl7cquAD5Ult8W4HJ47SkL6bND/
-   9xN8/RAD+X+Q/6KjdWcYr9izYtSlWDcj5CuQ/k/Ngxo3SIRk75FxwlZDs
-   ejcSaKLRHmX/LKuHOmEKDZiSFjmA1oXo3wZbjVMPy1U8e4/Y6EUGNt+q/
-   2PtumRZbodQVhBjIoVFW6d0IImcrmdP1d75XIDe2jUdNIDqDmG9FBeGgD
-   HNxYEwHPjUPFXgBisviRLQIF33bLQ6pzLK05c9N0U42vM8s3bgMMDEmrp
-   HmzWRmj6aGhrxj5L3AKnpwzO4XlVLVuRUeHAigHEQEE3Irb5os6Da1HNh
-   A==;
-X-CSE-ConnectionGUID: v8P6vMA4SPWTHMVisgnlWQ==
-X-CSE-MsgGUID: Fp/NKALDSpu2JiC/V7CUuA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7630822"
+  t=1798776576; x=1830312576;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=LdP3N8VAx0L4kHLRvIhQAb+hl+rIXtgTK8dMosWzzUk=;
+  b=D4FOvT4/xQI2Ha6M23A2mYF0DI/mabv7/dBpOcGVEYsfVRdp8bixjliC
+   AqjgMrNnHHlWZuZ/kAwHwhUvmXv1DvCZAZ9VmxPMp0Nmx2Tlv8esIhhOH
+   m16M5uckmocpMxT3SFEDH2+FPyhNBMvqIhMTDnuRCAlHvhscwrofS+dLQ
+   7x+F4BpT0EOwzqUkNy5mSxwvpSBLc7FeTqNFy5AL8hEum4vyqsWBtn5Bn
+   0qQtbGz0PD4xpRcpzKWH0N09fwMRNY+1o7G9e4oZ4LXClu2REqhoGl9p0
+   bZobYXB7wR/n7e/CgHEbLwqCOU3JfaXz/DSvCigtO4acaZaNxNuZbu5sf
+   Q==;
+X-CSE-ConnectionGUID: c3bEyGQdRFy/cha7M2n7IA==
+X-CSE-MsgGUID: u+A4r0xORiaNCAs3oaJ2gw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7597063"
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7630822"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 19:58:36 -0800
-X-CSE-ConnectionGUID: BUqEgM+rR1KRspZBvNKOAQ==
-X-CSE-MsgGUID: PDFTM/OySfybgV/s1MzHWQ==
+   d="scan'208";a="7597063"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 20:09:36 -0800
+X-CSE-ConnectionGUID: p+C0UuNpSwG95M47yvCaSw==
+X-CSE-MsgGUID: tKYJ4e2PRmiWGtcwhwEJ0A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="21054436"
+   d="scan'208";a="17794033"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 31 Dec 2026 19:58:34 -0800
+  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 20:09:34 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjTmh-000000000nL-2iPS;
-	Fri, 01 Jan 2027 03:58:31 +0000
-Date: Fri, 01 Jan 2027 04:58:21 +0100
+	id 1xjTxL-000000000nX-3QXe;
+	Fri, 01 Jan 2027 04:09:31 +0000
+Date: Fri, 1 Jan 2027 05:08:51 +0100
 From: kernel test robot <lkp@intel.com>
-To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- "Rafael J. Wysocki" <rjw@rjwysocki.net>,
- "Mario Limonciello (AMD)" <superm1@kernel.org>,
- Mark Pearson <mpearson-lenovo@squebb.ca>
-Subject: drivers/platform/profile/core.c:78:1-20:
- profile_for_each_handler() asserts &profile_lock is held but lacks
- __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
-Message-ID: <20270101045346.v79LCf0Z-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Jacob Robertson <jdrober98@gmail.com>, dan.scally@ideasonboard.com,
+	sakari.ailus@linux.intel.com
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com, linux-media@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org
+Subject: Re: [PATCH] platform/x86: int3472: Add board data for Panasonic
+ CF-33 Mk1
+Message-ID: <20270101050426.1vjjv7uB-lkp@intel.com>
+References: <20261231172441.3932-1-jdrober98@gmail.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -83,143 +84,56 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231172441.3932-1-jdrober98@gmail.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 699041135f75b13af046e6d847d98f28a3311aae platform profile: Extract the core from ACPI
-date:   7 weeks ago
-config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101045346.v79LCf0Z-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+Hi Jacob,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on sailus-media-tree/master]
+[also build test WARNING on linus/master v7.4 next-20261229]
+[cannot apply to sailus-media-tree/streams]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Jacob-Robertson/platform-x86-int3472-Add-board-data-for-Panasonic-CF-33-Mk1/20261231-112441
+base:   git://linuxtv.org/sailus/media_tree.git master
+patch link:    https://lore.kernel.org/r/20261231172441.3932-1-jdrober98%40gmail.com
+patch subject: [PATCH] platform/x86: int3472: Add board data for Panasonic CF-33 Mk1
+config: x86_64-rhel-10.3-rust (https://download.01.org/0day-ci/archive/20270101/20270101050426.1vjjv7uB-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101050426.1vjjv7uB-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 699041135f75 ("platform profile: Extract the core from ACPI")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101045346.v79LCf0Z-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101050426.1vjjv7uB-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/platform/profile/core.c:78:1-20: profile_for_each_handler() asserts &profile_lock is held but lacks __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
->> drivers/platform/profile/core.c:123:1-20: _store_class_profile() asserts &profile_lock is held but lacks __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
->> drivers/platform/profile/core.c:142:1-20: _notify_class_profile() asserts &profile_lock is held but lacks __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
->> drivers/platform/profile/core.c:163:1-20: get_class_profile() asserts &profile_lock is held but lacks __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
->> drivers/platform/profile/core.c:302:1-20: _aggregate_choices() asserts &profile_lock is held but lacks __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
->> drivers/platform/profile/core.c:324:1-20: _remove_hidden_choices() asserts &profile_lock is held but lacks __must_hold(&profile_lock) or __must_hold_shared(&profile_lock)
+All warnings (new ones prefixed by >>):
 
-vim +78 drivers/platform/profile/core.c
+>> drivers/platform/x86/intel/int3472/tps68470_board_data.c:419:41: warning: unused variable 'panasonic_cf33_1_tps68470_vio_reg_init_data' [-Wunused-const-variable]
+     419 | static const struct regulator_init_data panasonic_cf33_1_tps68470_vio_reg_init_data = {
+         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   1 warning generated.
 
-77be5cacb2c2d8c drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   71  
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   72  static int profile_for_each_handler(void *data,
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   73  				    int (*fn)(struct device *dev, void *data))
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   74  {
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   75  	struct platform_profile_handler *handler;
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   76  	int ret;
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   77  
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20  @78  	lockdep_assert_held(&profile_lock);
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   79  
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   80  	list_for_each_entry(handler, &profile_handlers, node) {
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   81  		ret = fn(&handler->dev, data);
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   82  		if (ret)
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   83  			return ret;
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   84  	}
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   85  
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   86  	return 0;
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   87  }
-b66621ad2a8fb55 drivers/acpi/platform_profile.c Daniel Lezcano    2026-10-20   88  
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   89  /**
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   90   * _commmon_choices_show - Show the available profile choices
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   91   * @choices: The available profile choices
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   92   * @buf: The buffer to write to
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   93   *
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   94   * Return: The number of bytes written
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   95   */
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   96  static ssize_t _commmon_choices_show(unsigned long *choices, char *buf)
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   97  {
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   98  	int i, len = 0;
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05   99  
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  100  	for_each_set_bit(i, choices, PLATFORM_PROFILE_LAST) {
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  101  		if (len == 0)
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  102  			len += sysfs_emit_at(buf, len, "%s", profile_names[i]);
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  103  		else
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  104  			len += sysfs_emit_at(buf, len, " %s", profile_names[i]);
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  105  	}
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  106  	len += sysfs_emit_at(buf, len, "\n");
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  107  
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  108  	return len;
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  109  }
-52a67be8ee274b1 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  110  
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  111  /**
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  112   * _store_class_profile - Set the profile for a class device
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  113   * @dev: The class device
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  114   * @data: The profile to set
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  115   *
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  116   * Return: 0 on success, -errno on failure
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  117   */
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  118  static int _store_class_profile(struct device *dev, void *data)
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  119  {
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  120  	struct platform_profile_handler *handler;
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  121  	int *bit = (int *)data;
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  122  
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05 @123  	lockdep_assert_held(&profile_lock);
-d960f14800b581d drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  124  	handler = to_pprof_handler(dev);
-778b94d7ac17b58 drivers/acpi/platform_profile.c Mario Limonciello 2025-02-28  125  	if (!test_bit(*bit, handler->choices) && !test_bit(*bit, handler->hidden_choices))
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  126  		return -EOPNOTSUPP;
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  127  
-b5ca1a4488a5e6d drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  128  	return handler->ops->profile_set(dev, *bit);
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  129  }
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  130  
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  131  /**
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  132   * _notify_class_profile - Notify the class device of a profile change
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  133   * @dev: The class device
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  134   * @data: Unused
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  135   *
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  136   * Return: 0 on success, -errno on failure
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  137   */
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  138  static int _notify_class_profile(struct device *dev, void *data)
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  139  {
-d960f14800b581d drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  140  	struct platform_profile_handler *handler = to_pprof_handler(dev);
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  141  
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05 @142  	lockdep_assert_held(&profile_lock);
-c4f7d255be321d6 drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  143  	sysfs_notify(&handler->dev.kobj, NULL, "profile");
-c4f7d255be321d6 drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  144  	kobject_uevent(&handler->dev.kobj, KOBJ_CHANGE);
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  145  
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  146  	return 0;
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  147  }
-e836b7dfbabaa9d drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  148  
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  149  /**
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  150   * get_class_profile - Show the current profile for a class device
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  151   * @dev: The class device
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  152   * @profile: The profile to return
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  153   *
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  154   * Return: 0 on success, -errno on failure
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  155   */
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  156  static int get_class_profile(struct device *dev,
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  157  			     enum platform_profile_option *profile)
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  158  {
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  159  	struct platform_profile_handler *handler;
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  160  	enum platform_profile_option val;
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  161  	int err;
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  162  
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05 @163  	lockdep_assert_held(&profile_lock);
-d960f14800b581d drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  164  	handler = to_pprof_handler(dev);
-b5ca1a4488a5e6d drivers/acpi/platform_profile.c Kurt Borja        2025-01-15  165  	err = handler->ops->profile_get(dev, &val);
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  166  	if (err) {
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  167  		pr_err("Failed to get profile for handler %s\n", handler->name);
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  168  		return err;
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  169  	}
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  170  
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  171  	if (WARN_ON(val >= PLATFORM_PROFILE_LAST))
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  172  		return -EINVAL;
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  173  	*profile = val;
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  174  
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  175  	return 0;
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  176  }
-d2785e39429a339 drivers/acpi/platform_profile.c Mario Limonciello 2024-12-05  177  
 
-:::::: The code at line 78 was first introduced by commit
-:::::: b66621ad2a8fb553c4cb75b9d69fead4f0532933 ACPI: platform_profile: Separate handler locking from sysfs lifetime
+vim +/panasonic_cf33_1_tps68470_vio_reg_init_data +419 drivers/platform/x86/intel/int3472/tps68470_board_data.c
 
-:::::: TO: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-:::::: CC: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+   418	
+ > 419	static const struct regulator_init_data panasonic_cf33_1_tps68470_vio_reg_init_data = {
+   420		.constraints = {
+   421			.min_uV = 1800600,
+   422			.max_uV = 1800600,
+   423			.apply_uV = true,
+   424			.always_on = true,
+   425		},
+   426	};
+   427	
 
 -- 
 0-DAY CI Kernel Test Service
