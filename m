@@ -1,78 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798847221;
-	b=lypQ6lXMDuoQuwTTTP2aMn2SRd2yhU54TRdcHegnMMeIoJPtUpsGQDdMakhkMsuLYOJU
-	 nyNAizoAupjSmhM17alfMIp/4zKGtf0eVj8YGglPwVctOvbYQ94Mzw6BX7Tqor7KorBmG
-	 aucXQo/sFz9pQOM0rkP+90XNWUgMO7pt9H+0u2/G/e4LbGcOZlC9T1DOGx4bVzgqDC/dV
-	 MiunKR/bcN83fgSrO6sD5taIY2EgxzROz4IgAlIj2RiaaSmhbYwCBd4yQ1TkBYXgvu3CZ
-	 kFLKRxkkoLC/fWnVvZvHLro3JlV7V5UwkM0SjQoBYqhk/6rNpky8S4RCYY58RLWURYA==
+	t=1798849682;
+	b=0nW8NLIUBZNuHNifgzc55U6YvfgFz8tzFwwjtP2MWhUwZ8ANzDYWwQOip/hTnxwQJ0zN
+	 rCRe3Cogq8a5/0r1t+9I/ulmNU3ghbcZ2ZeetazrOke3o6qIaCUXL5XtgNzBMjWyIP3eO
+	 oYJ2OvHzqAvEeUwxi7jd8/AJSusH+D5z7hpCQNawMomMfuGHW03k8QC3aL350cb/tLVXU
+	 Qe5iFrkg7EPAVBnICS1xRzKwqNwRflYhURin662QWlPcuEH36Ol6mMxIDlBdMmrWvlnnO
+	 jI8YRaUm/ygyZ6vaJwMdKfaelpj17xLCaK4CgYcnD4z7oH/Ch0WdNWKJUvYMmzpjlFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798847221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798849682;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=IjsFWlqW+3f8XZg5qbIfU5i04c3eEkrHV48lIYNkXAs=;
-	b=Nn5bMKK8TXjPEZfxB0R4wtneLbBfmP9WW36IIpLJaTeY2/J5Hr47oqiuzbVlC6zB6bzh
-	 Tng1V/HMjBqq6GFnYtrXAU9OtOzH9gEGXG0unqbXIP9tLEPjg9DyH7kgp/Oo3bsITF3HW
-	 nLgMcUvTLVwWqT3ldVhF+U5mEDnVBMIWqyPTOnWGxngRwShuBfoe2NOQp0yAdLihWyz0Z
-	 ec1QbOzhol894IlJTORl7ytYH/cLAjNKuQ8DfORge70n/BdaPkkGiXdmzYVZB5zF1+uK2
-	 6ihhhGv5HfOy3LIkmdzlZl3FYUuMulyO+N1Drf+EuIuZRrn4vykZ/Jmc2mtzg/3lOGA==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=mOEzlXlPTUSpC+j7v2EdF2qCOUnhA2skmA3TxCGNCQo=;
+	b=VfI7tFqJYbIIa2Xb18TZkshtKVcQhHvs2lwjAyEnzOW/vAI5fbRCRK1tdwS8AkStSd7J
+	 F+g6438tysJj9LdhZyu3qS9RZ4Cdp4viGktUQhmtV6revlRSnwdKTjWxOvYjytuc8AD4J
+	 2f8JUyUVO1w66FcawBtoo1vHc60XTMk/OERt0WJ6CD0QDVuvz0rGIh9fWGXde1AbHxRZz
+	 W2QBJ/zjkiJEOz/pmEH9VFC/oqWjcCTGil/bkm1OfPIopURnV6/upfM2/1bFKWrOyrWBr
+	 //NzuCCX+DJUsgYMhTT1/RF8UsCQvLLlPIcMlEy5JjEF2VEWd3lknW7WvgY+vk5C9RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GyyK50GT;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jz7qDoAa;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC5E1606A31F
-	for <oe-kbuild-all@lists.linux.dev>; Fri,  1 Jan 2027 23:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC5E1606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EA34606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Sat,  2 Jan 2027 00:28:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EA34606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GyyK50GT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jz7qDoAa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798847219; x=1830383219;
-  h=date:from:to:cc:subject:message-id;
-  bh=IjsFWlqW+3f8XZg5qbIfU5i04c3eEkrHV48lIYNkXAs=;
-  b=GyyK50GT1z/3ES8NjoBEg8Bxs0XmBbas3XzxzMHqZs7Zfx65veaDJ8Oc
-   VdKxkDr/RiKajGuMfcKjFWW7acD2eZHmyl/RBDAbdFs8xya8gFVheJ71l
-   L2y4BqvL75G4JqDN924uEJkRtioRXxnA3zxwITQ/Z7ZZTQ6UTJEU2SaqO
-   CRqFM+bm+0/Q9kQ0tynAsVGPjQabkRnomyBnus4t75UnrKGUdwhHG5wRq
-   S7TcAqmkb6kZy8+lfTUXZ4eVIFcAgpzJtoaWJAv3IpHKkK1Jbu+SuiymB
-   5yGWyShRsdG9uSyc3I2PjwNArhCwxo5jP8OhibpKMhgQnr7kJrYvDw6Bx
-   Q==;
-X-CSE-ConnectionGUID: yi1QUz2KRMyQKPSmIQ1mVA==
-X-CSE-MsgGUID: ngDv4wkuS6GfbqAm8nV6fQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7603984"
+  t=1798849681; x=1830385681;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=mOEzlXlPTUSpC+j7v2EdF2qCOUnhA2skmA3TxCGNCQo=;
+  b=Jz7qDoAabvRFfZ7aTm2TgDm/Of/YjQz3jPJvxU0ZxPwkQAF6dFgqTFac
+   LMquJvCUU08jUwnCJ+bQkD8/wkCfOYBXbtzxNEeS6sXkkxfsGv+rCTqeu
+   zo7GRu5qJtJwb3qlNjaecRKplDvyBRlz1scmih7nKc0RsVggEUnYrq2fR
+   9YQ43tMJUDyWABuP8YItmCiIU05m5Op3ip2NVzxlPhxTMDmnJHULldaVe
+   2BAsMqWCJiXhg7BSwbQqxX7GEByHKgYp1yZi1QrPGkvnBapX4eM2mocQE
+   h6R89vYc9GtnXa8deYnBGwip5QcxjQ8ueIhhbVHm9Qt+rcMT1y2KsrOs6
+   w==;
+X-CSE-ConnectionGUID: TUFhO7YZTNuo1WWFDgrDkA==
+X-CSE-MsgGUID: eaPMlmaJR/uCMiEO/K2oQg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7693691"
 X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7603984"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 15:46:59 -0800
-X-CSE-ConnectionGUID: GQiVUnVqRAG/3etqM7IK+g==
-X-CSE-MsgGUID: AwKIa4xNQbi9re0XmjVnFw==
+   d="scan'208";a="7693691"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 16:28:00 -0800
+X-CSE-ConnectionGUID: R+kTKhpwRKyvjFoGARaUxA==
+X-CSE-MsgGUID: BbRCSsKqQu+YMpkna5feuQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="22780433"
+   d="scan'208";a="21833384"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 01 Jan 2027 15:46:57 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 01 Jan 2027 16:27:59 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjmKk-0000000014T-134u;
-	Fri, 01 Jan 2027 23:46:54 +0000
-Date: Sat, 02 Jan 2027 00:46:14 +0100
+	id 1xjmyS-0000000015P-14sd;
+	Sat, 02 Jan 2027 00:27:56 +0000
+Date: Sat, 2 Jan 2027 01:27:35 +0100
 From: kernel test robot <lkp@intel.com>
-To: Hermes Wu <Hermes.wu@ite.com.tw>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Hans Verkuil <hverkuil@kernel.org>
-Subject: drivers/media/i2c/it6625.c:1107:1-20:
- it6625_audio_settling() asserts &it6625->audio_lock is held but lacks
- __must_hold(&it6625->audio_lock) or __must_hold_shared(&it6625->audio_lock)
-Message-ID: <20270102004536.oU2rgm6Q-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: Yuansheng Yang <0xbeac@gmail.com>, Lucas Stach <l.stach@pengutronix.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Russell King <linux+etnaviv@armlinux.org.uk>,
+	Christian Gmeiner <christian.gmeiner@gmail.com>,
+	etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4] drm/etnaviv: quiesce GPU and disable IRQ before
+ destroying workqueue
+Message-ID: <20270102012645.cA7Q5LGs-lkp@intel.com>
+References: <20261230092928.1506460-1-0xbeac@gmail.com>
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
 List-Post: <mailto:oe-kbuild-all@lists.linux.dev>
@@ -81,39 +86,55 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230092928.1506460-1-0xbeac@gmail.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 7d4bce293a8ffbb0903b98c0ad0de169afa9ac2f media: i2c: it6625: add I2S audio capture DAI
-date:   4 weeks ago
-config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102004536.oU2rgm6Q-lkp@intel.com/config)
+Hi Yuansheng,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Yuansheng-Yang/drm-etnaviv-quiesce-GPU-and-disable-IRQ-before-destroying-workqueue/20261230-172928
+base:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+patch link:    https://lore.kernel.org/r/20261230092928.1506460-1-0xbeac%40gmail.com
+patch subject: [PATCH v4] drm/etnaviv: quiesce GPU and disable IRQ before destroying workqueue
+config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102012645.cA7Q5LGs-lkp@intel.com/config)
 compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 7d4bce293a8f ("media: i2c: it6625: add I2S audio capture DAI")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102004536.oU2rgm6Q-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270102012645.cA7Q5LGs-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> drivers/media/i2c/it6625.c:1107:1-20: it6625_audio_settling() asserts &it6625->audio_lock is held but lacks __must_hold(&it6625->audio_lock) or __must_hold_shared(&it6625->audio_lock)
->> drivers/media/i2c/it6625.c:2227:1-20: it6625_audio_validate_locked() asserts &it6625->audio_lock is held but lacks __must_hold(&it6625->audio_lock) or __must_hold_shared(&it6625->audio_lock)
-   drivers/media/i2c/it6625.c:715:1-20: it6625_read_audio_info() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
-   drivers/media/i2c/it6625.c:1158:1-20: it6625_enable_stream_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
-   drivers/media/i2c/it6625.c:1176:1-20: it6625_set_mipi_config_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
+   drivers/gpu/drm/etnaviv/etnaviv_gpu.c:1190:1-20: etnaviv_gpu_fence_alloc() asserts &gpu->lock is held but lacks __must_hold(&gpu->lock) or __must_hold_shared(&gpu->lock)
+>> drivers/gpu/drm/etnaviv/etnaviv_gpu.c:1866:1-20: etnaviv_gpu_abort_events() asserts &gpu->lock is held but lacks __must_hold(&gpu->lock) or __must_hold_shared(&gpu->lock)
 
-vim +1107 drivers/media/i2c/it6625.c
+vim +1866 drivers/gpu/drm/etnaviv/etnaviv_gpu.c
 
-  1103	
-  1104	/* audio is present but its rate is not valid yet. Caller holds audio_lock. */
-  1105	static bool it6625_audio_settling(struct it6625 *it6625)
-  1106	{
-> 1107		lockdep_assert_held(&it6625->audio_lock);
-  1108	
-  1109		return it6625->audio.read_ok && it6625->audio.present &&
-  1110		       !it6625_audio_info_rate(&it6625->audio);
-  1111	}
-  1112	
+  1861	
+  1862	static void etnaviv_gpu_abort_events(struct etnaviv_gpu *gpu)
+  1863	{
+  1864		unsigned int i;
+  1865	
+> 1866		lockdep_assert_held(&gpu->lock);
+  1867	
+  1868		for_each_set_bit(i, gpu->event_bitmap, ETNA_NR_EVENTS) {
+  1869			struct etnaviv_gem_submit *submit = gpu->event[i].submit;
+  1870	
+  1871			gpu->event[i].fence = NULL;
+  1872			gpu->event[i].submit = NULL;
+  1873			gpu->event[i].sync_point = NULL;
+  1874	
+  1875			if (submit)
+  1876				etnaviv_submit_put(submit);
+  1877			event_free(gpu, i);
+  1878		}
+  1879	}
+  1880	
 
 -- 
 0-DAY CI Kernel Test Service
