@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798870207;
-	b=DlZ8J1FuJbTfz6ZXJD4Vm2rpPe2rVW4cYwn4m9TeNbRuwWIJG9/1jnrGHoj7+lJmf9po
-	 6j/uAfyav+WDm4ahZU8Kcxg6CvW9+1bxqKxnd0XIPoYnVUB9rCsDORPRzK8zzbySrKaee
-	 yxIseoJHO6pEBNzhGpfQFmobBA+erIR64xITGrxW47GOJ7J2j/q7oWK6b5bVDKjc8br9V
-	 nfHZJGdpP5eypw5cDbBpRwDvvBaQizzaQL+N8sd7cM2YfuY4J1ev48bhMchzd+Tgl3Y2/
-	 SG8Q97yybnXMeLiTuP+zm7H0QfQ+P7tnOwa7xLOTWTpfJmCub5vTvWYdXkCvt9MKizA==
+	t=1798871406;
+	b=rPV/aFETQF1+FfPWOMOUpXPG9mu8Om4PPHqsXr+Yf8Ji82+RlYCURaIahNLB7we3Mhy5
+	 kipYH6s3KxAgOg/MOK0+FwZO9Y2LuhLWL1oRpCugF0GAt+DksO4ht3MVuYVIRfkVaI9X9
+	 7xoKvHFwvt94sUh1weU7LPwCFPwN016rETE4U0qXjwLsBZUPXnu9ZD92cYDkg31slZAvN
+	 eVtvBakuFEUSb3iSHT+lSTuMwYMJCba1Io83pegKDBOtAFI+LrKfZLXtQBVITayaTxISi
+	 2dnNVCPvJ8B6qDgWv0z6oBkyiXNhlLQw+ta4x8JZU4C3i247c3pCNlM5EUArTa6Am5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798870207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798871406;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=c9J7L0wYjMY/8aRWI5jjOspIaP43A3/ZpA0bo0jhw/8=;
-	b=OBKzTNYUvQk9XWjEniNdWvlPSp0F+AzPthRsTX+0nXnfgBjHjlWr5ZsyO/E4FhQbCg2f
-	 s3tHolSDls0AcAP6V5xrWP2HfphwiUqFnIdkH8hEyvO/CCAIJRngZuv/RM8QUj2EPR4yZ
-	 Z5KgFbZLTjHI3AGkY/RwSIN6ytxwk+4qaZY0lRz6rU3vKoen/wHB0cirVKjdahgr83BqQ
-	 HEZQ8mOd6E/5iOVNM4iVcysd1SV33s7rrV6egK72ANqamcN8nvmZ41b6kndCI3cmFFkir
-	 R41/wiaS3Ei74gsC2hcshy52Ro/epI4pWdX3+LjNzpbfkNf0ko4ak9ZlZ8I6ErH7Krw==
+	bh=ri5APgmwUnXqpoP9iyynuB+OazpleVKgxKLteEedgHk=;
+	b=UxRoJKEjGRe8PcYQCatVlBtyTV7CnYlI3KpgXc/m3cmeU2/WBVEOybhHwRPcfPGJxoJD
+	 v8M5CyiIf/Gqok5e0uDFX/7u9ZNsTqg+svzR+Rqv6Oo0vbsfp5QlpYyeEo/kH584dHXAQ
+	 N2CxMhHxFHqIJ2QaDIQ0GG6JvnCZ7D4BErCzxdeOUBqJ/mZ6pZVsOUoR2ADo8Pzrqg/K/
+	 iIEL4t8AuJf5osxG3qfRNe+/jd5Isw0m5xFmRwkfgumxxEa7nE+ULH7SOjV0IJkOXNHPE
+	 ru5HzXtfO5JZc4LWwDfvFdevx4caJrAP/dn+cupYmCwthFTGdU37NsUxA/NDuFK/Ccw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YhfmC8Nw;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NhAlnkAW;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FBC606A686
-	for <oe-kbuild-all@lists.linux.dev>; Sat,  2 Jan 2027 06:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40FBC606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AB99606A68B
+	for <oe-kbuild-all@lists.linux.dev>; Sat,  2 Jan 2027 06:30:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AB99606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YhfmC8Nw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NhAlnkAW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798870208; x=1830406208;
+  t=1798871406; x=1830407406;
   h=date:from:to:cc:subject:message-id;
-  bh=c9J7L0wYjMY/8aRWI5jjOspIaP43A3/ZpA0bo0jhw/8=;
-  b=YhfmC8Nw5TCzHzw3umEapZaWB/oE40Gc0fwXjgFwp7iDxQdWWMiOyOBT
-   bATdWncbcCS41oJ+eZc/lwZRJ9udagCKlvqVv6zCEuawgD4FgGEEAovGI
-   QQU2wfRMqo3s/IwhPXMTZG9q+FxDlV2CwEJVAmXXnLWaXgZS3aOhlKIx2
-   gmHmWcFt5LfIEr3Om+xEU7BA0D4ZOXsIuoR0iLcGUFa3naAh5jNMAJXj6
-   eafDhJGz2ax7c6382MihxRLQlkO6qMnZm1nLn6qCPhg2BbaqJ+b233yk4
-   PZM+uRRUEWB89IsEiAX4w+AXI1EjlGEWuEmD0x+LSr0Uq3fDu1V2aVWDX
-   Q==;
-X-CSE-ConnectionGUID: dMS6nqZWQAKZxfP9cvbf+A==
-X-CSE-MsgGUID: Ru1fs3GHQ4WgXpIl5niqyg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7701626"
+  bh=ri5APgmwUnXqpoP9iyynuB+OazpleVKgxKLteEedgHk=;
+  b=NhAlnkAW9nx53j2G5Jw6WdIEKmECiNkwCmA0QIhjccFtburSyYwZ+LQX
+   YnjaP89l4qO8hBzTbRTnr7f7jlDnJq3Z0dlhE4OQY+sSXzCZjEYtFYw0d
+   1n2Gj9W7SLBR32PKnKrfeP8GiSD8IlU4gOu8bX85hsy4pzecFA9caeD/m
+   S43VVjVsCfyzV8v2lUekYOqItd2eHNCfMa3/zKePgyqKF/h6o/RCukI6g
+   aOtt44a0t3O/W+OZ/O8eGW3Km3r8J84z2mTFdLkI7GyA3EMzP6JRAejNz
+   S1gBjgwqLqlEObNUdGjxwfuGtbEARR/P0/L9wM9+NITzaB7QQCeJPXdin
+   g==;
+X-CSE-ConnectionGUID: 7k492DmHRSuJ9jZ3FThJiw==
+X-CSE-MsgGUID: Th6KIp/lQbGqyVPL7xkxdA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7772249"
 X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7701626"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 22:10:06 -0800
-X-CSE-ConnectionGUID: 2ZqUSs2qRkiyCs7xTEY5Hw==
-X-CSE-MsgGUID: nUTZAztCTJKxqNEp6MbMqA==
+   d="scan'208";a="7772249"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 22:30:04 -0800
+X-CSE-ConnectionGUID: W7c+8+pnT82M7w6PwGauGA==
+X-CSE-MsgGUID: D3HIcGqETCCmttjy0vQ/Pw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="21091913"
+   d="scan'208";a="22818073"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 01 Jan 2027 22:10:04 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 01 Jan 2027 22:30:04 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjsJV-0000000019p-28pr;
-	Sat, 02 Jan 2027 06:10:01 +0000
-Date: Sat, 02 Jan 2027 07:09:08 +0100
+	id 1xjscr-000000001A3-2e85;
+	Sat, 02 Jan 2027 06:30:01 +0000
+Date: Sat, 02 Jan 2027 07:29:58 +0100
 From: kernel test robot <lkp@intel.com>
-To: Jiasheng Jiang <jiashengjiangcool@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- David Sterba <dsterba@suse.com>, Boris Burkov <boris@bur.io>
-Subject: fs/btrfs/block-group.c:3765:1-20:
- btrfs_maybe_reset_size_class() asserts &bg->lock is held but lacks
- __must_hold(&bg->lock) or __must_hold_shared(&bg->lock)
-Message-ID: <20270102065831.mzXodPpr-lkp@intel.com>
+To: Bart Van Assche <bvanassche@acm.org>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [bvanassche:thread-safety 535/612] Warning:
+ drivers/tty/tty_io.c:1702 function parameter 'tty' not described in
+ 'tty_release_wait_and_close'
+Message-ID: <20270102072003.yhHnnEw8-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -82,35 +81,23 @@ List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 5870ec7c8fe57a8b2c65005e5da5efc054faa3e6 btrfs: reset block group size class when it becomes empty
-date:   11 months ago
-config: riscv-randconfig-r2100-20261230 (https://download.01.org/0day-ci/archive/20270102/20270102065831.mzXodPpr-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+tree:   https://github.com/bvanassche/linux thread-safety
+head:   35e14830d90c56a0763055cff0ffd7b081c403ab
+commit: 0b287a1c1868a0f25b50a4e0b384d29f3fecc213 [535/612] tty: Replace __context_unsafe() with context annotations
+config: arc-defconfig (https://download.01.org/0day-ci/archive/20270102/20270102072003.yhHnnEw8-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270102/20270102072003.yhHnnEw8-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 5870ec7c8fe5 ("btrfs: reset block group size class when it becomes empty")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102065831.mzXodPpr-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270102072003.yhHnnEw8-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> fs/btrfs/block-group.c:3765:1-20: btrfs_maybe_reset_size_class() asserts &bg->lock is held but lacks __must_hold(&bg->lock) or __must_hold_shared(&bg->lock)
-   fs/btrfs/block-group.c:4785:1-20: btrfs_use_block_group_size_class() asserts &bg->lock is held but lacks __must_hold(&bg->lock) or __must_hold_shared(&bg->lock); check prototype
-   fs/btrfs/block-group.c:700:1-20: load_block_group_size_class() asserts &caching_ctl->mutex is held but lacks __must_hold(&caching_ctl->mutex) or __must_hold_shared(&caching_ctl->mutex)
+All warnings (new ones prefixed by >>):
 
-vim +3765 fs/btrfs/block-group.c
-
-  3762	
-  3763	static void btrfs_maybe_reset_size_class(struct btrfs_block_group *bg)
-  3764	{
-> 3765		lockdep_assert_held(&bg->lock);
-  3766		if (btrfs_block_group_should_use_size_class(bg) &&
-  3767		    bg->used == 0 && bg->reserved == 0)
-  3768			bg->size_class = BTRFS_BG_SZ_NONE;
-  3769	}
-  3770	
+>> Warning: drivers/tty/tty_io.c:1702 function parameter 'tty' not described in 'tty_release_wait_and_close'
+>> Warning: drivers/tty/tty_io.c:1702 function parameter 'o_tty' not described in 'tty_release_wait_and_close'
+>> Warning: drivers/tty/tty_io.c:1702 expecting prototype for tty_release(). Prototype was for tty_release_wait_and_close() instead
 
 -- 
 0-DAY CI Kernel Test Service
