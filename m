@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798873987;
-	b=VMPzU/YFjt2Kb6r0gHU6jqGjKSeoTVmM5U559kkntbvobwm4EQBRQyVMy8q1FM6QOE73
-	 z4R64dAwhIehEF9QFBPI3QUdtzRUZyz+nD3SSjM+E4JI7B9vOuQwk4o08uzn5GAentBJy
-	 /51WafdxQDnmkSPP5GMMOtRn99ddwtDjYWj+RDOwRiIOKxhPm/VnRUNxMXQdzkWJBbnAZ
-	 CXA09XLtf8K8AE9EN9JwigEV5qsPe/TSD+ZLGD3Y7sxv/7RnaB/EdtblOxX7s9bm4EFHJ
-	 0kTiaRaFFs0ZyA0wAEIed1B1aZBEKH8zwDypjS78XNnJchPR5hJWjdEL+CjceDgX/qg==
+	t=1798874647;
+	b=ODdACxSLhADbN3js7EQvrRKOdia61P+EwZR9Z9QE6lVCyl7CJ50yIog7yRzP8no7tWuF
+	 PwjZe1MuBspef4LGL9uTFND9GFEUpJQrVK+k7w4Hjn58mKeyc8y4+5jJfr+YRhDPtQGrW
+	 CfIHuw7RzIU+MPWj2bwHAGKszgGZ+cw+3rtavhqV1ylyPRVbpdkkISsjU/piip1hf+d/T
+	 qnqneONyvVG1TCYlOQ7rd6gWXno6uEFBKoaCWILXdC8nPPk1sKQxLCeJq1AmeNTcOv/nP
+	 Ky/XD6NzHFFEJ2PBs/cZGgcpL1CviBo9g1PwsWtBKTUdqgHsWWSc0dyZqFxgH4pw63w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798873987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798874647;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=2eJj1PbHMWoHKALV831NZhNfup7ZLoGz+FBbZeLttN8=;
-	b=ZYPSMaVSMKUXRpNjGLv+6yWMaxrw0YdKORiw5y3B6YeOuEDSCUskVDUAMpfFv1HlSovq
-	 mVB/f3fEHQDfmvhUiy2FJXRkw7ATW4BkYq9Acp+xMzqt/mFQiLei+UKgJKa3pNRAi+pgF
-	 mhrwyLc7Oif35w9IlcpGqJPxNROIqrNiJLHvJDjdwI81DtyVUJgkzdgbpa6Gt8phXoz/C
-	 I5iY8jGcSqEbPPtYzU+Gxq5RjOZG/bQ+gaYHa2V4Aq/56jxa14n7e+uj2K9PTdIL10nJ9
-	 TjU32fxBLYiBjPC/UPliWrG2sO7QsewpvK2d4GHzPBAmVq1Y1LrDCHpO6NrJPXlT/eg==
+	bh=H2QEc5FXzUzeESQRIU2sIhCcY0D9ZkMQfOT4opyK1vU=;
+	b=S7TNqXDxZqhBnrFvuixIMq8FERuRRHNSJ0DGT/TGlxDxQ6xUFr9RBveyo5iaGHeTMHSf
+	 YkM8kIO1oHvRfKgBssh1w7FzjTGfbqatroGDM+EWL/Lsi9wsG3RIwjcET4lIktm7wU4BP
+	 MLX+BUKIyaGWGRVPqCR8Mt2337NodL+lfbw4Fb4/PL+Lym31Ma6JSeEYXSXpOpUtqdo0L
+	 9LBtiC/Qoga6hwLEhE+sypFivkT8xUDwOYNclr/f3HSfMoxDr6MvKAHmY5nYbggVoLujJ
+	 EmjRShV6TUJCm07IPlJ36a93QWxUc/R0bTjcNHH96/02YgkACQUTW5VG0A2vfsgKnWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cnr2fmBh;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hZSCdm+v;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32947606A31F;
-	Sat,  2 Jan 2027 07:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32947606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A61CE606A31F
+	for <oe-kbuild-all@lists.linux.dev>; Sat,  2 Jan 2027 07:24:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A61CE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cnr2fmBh
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hZSCdm+v
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798873987; x=1830409987;
+  t=1798874646; x=1830410646;
   h=date:from:to:cc:subject:message-id;
-  bh=2eJj1PbHMWoHKALV831NZhNfup7ZLoGz+FBbZeLttN8=;
-  b=cnr2fmBhvisSRwSXre2Xd6nDxS+VdVSuwaRIubIor3dKHlcBx9fRzzBP
-   CfsnNDHSE3ecEOGlOp+5xWaLz7mFg0bQbBPB4RWI7d0P1ne3L73gYck6F
-   V7ngRXUelauZQvWL8AiQdutpp7sbfF3JU6pKI/7zW8W0X1qhgnv8QQvv2
-   DyO8sv4T7vWLqqOy+MQHQ6Kt6Fyy1RL0ZNgEbhHhCVpsmmJIJsvZdZlEs
-   me9bDBDS/YFpBbCXYMAk+3Fs0iw62NELMPHbLOGZyd6XW1GO9EGNQy6rx
-   OYVlzslW0ffJnv+NKTwdtV4ehyHtbIR39HBkm11n0SvXvTPiaIb9/0CDT
-   w==;
-X-CSE-ConnectionGUID: V+/DlsuDTR6XzQ5nnzMHRw==
-X-CSE-MsgGUID: jdwTTIgsTZ+4QGJ0+0ql3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7589305"
+  bh=H2QEc5FXzUzeESQRIU2sIhCcY0D9ZkMQfOT4opyK1vU=;
+  b=hZSCdm+veFeZhF8rsui/aBTbSi/BDxC1lfh3b5H313Ap8MO/NENRNZto
+   b/E4FItMcz5te/6RIfS3Bs0mO3iRzBjGxob/yxmWxf3knEh9dKKMfcSAR
+   aul8hhXc8N2Kaj2iv0PFky2NidqAlVoKSVuLChKbX3DPKpHVbzkcQWZsy
+   DbNESK+kq9CHcX4N+l6hPIAaRWpWi2JWcNwgqH36RDJ/TRar5aesA2ADg
+   TwY5VkrJvlPZe34xysPdnFmk5MBqxTNec9SgKn/6CF0ex3dzyz0afT1PF
+   wrp/4MqjI1DawYkO5qO2TyZoEbtCMYlM99tbJeEDnI1qU7z5jEZWCUP5d
+   A==;
+X-CSE-ConnectionGUID: n3vC5lznTYOy7gzhjBPdvg==
+X-CSE-MsgGUID: mOPQn4MaRgyVDqtWSJf36g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7712981"
 X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7589305"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 23:13:06 -0800
-X-CSE-ConnectionGUID: XgvgXqzATkOHCzZkUrjd/Q==
-X-CSE-MsgGUID: uPjwineiT46UMZyFirND1A==
+   d="scan'208";a="7712981"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 23:24:06 -0800
+X-CSE-ConnectionGUID: YYSNTULnSbGsG1wWbomRQA==
+X-CSE-MsgGUID: HOkz9yyNQVq4JZemhx+IHA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="17862062"
+   d="scan'208";a="21505145"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 01 Jan 2027 23:13:04 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 01 Jan 2027 23:24:04 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjtIU-000000001Ax-1HpY;
-	Sat, 02 Jan 2027 07:13:02 +0000
-Date: Sat, 02 Jan 2027 08:12:50 +0100
+	id 1xjtT8-000000001BJ-2m8P;
+	Sat, 02 Jan 2027 07:24:02 +0000
+Date: Sat, 02 Jan 2027 08:23:31 +0100
 From: kernel test robot <lkp@intel.com>
 To: Bart Van Assche <bvanassche@acm.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
-Subject: [bvanassche:thread-safety 544/612] Warning:
- drivers/scsi/lpfc/lpfc_els.c:9617 function parameter 'phba' not described in
- 'lpfc_els_timeout_collect'
-Message-ID: <20270102080901.FPaWEy6q-lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev
+Subject: [bvanassche:thread-safety 577/612]
+ kernel/bpf/task_iter.c:454:1: warning: control reaches end of non-void
+ function
+Message-ID: <20270102082106.FVwdUtxQ-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -83,38 +83,55 @@ Precedence: list
 
 tree:   https://github.com/bvanassche/linux thread-safety
 head:   35e14830d90c56a0763055cff0ffd7b081c403ab
-commit: 08861e7f917c4e50d7a46a0f15b0aa2e26f4df41 [544/612] scsi: Replace __context_unsafe() with context annotations
-config: loongarch-defconfig (https://download.01.org/0day-ci/archive/20270102/20270102080901.FPaWEy6q-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270102/20270102080901.FPaWEy6q-lkp@intel.com/reproduce)
+commit: 72340237c699176fdf66672ba42157671141e993 [577/612] bpf: Replace __context_unsafe() with context annotations
+config: nios2-randconfig-2003-20270102 (https://download.01.org/0day-ci/archive/20270102/20270102082106.FVwdUtxQ-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270102/20270102082106.FVwdUtxQ-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102080901.FPaWEy6q-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270102082106.FVwdUtxQ-lkp@intel.com/
 
 All warnings (new ones prefixed by >>):
 
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9617 function parameter 'phba' not described in 'lpfc_els_timeout_collect'
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9617 function parameter 'pring' not described in 'lpfc_els_timeout_collect'
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9617 function parameter 'abort_list' not described in 'lpfc_els_timeout_collect'
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9617 function parameter 'timeout' not described in 'lpfc_els_timeout_collect'
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9617 function parameter 'els_command' not described in 'lpfc_els_timeout_collect'
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9617 function parameter 'remote_ID' not described in 'lpfc_els_timeout_collect'
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9617 function parameter 'ulp_command' not described in 'lpfc_els_timeout_collect'
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9617 function parameter 'iotag' not described in 'lpfc_els_timeout_collect'
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9617 expecting prototype for lpfc_els_timeout_handler(). Prototype was for lpfc_els_timeout_collect() instead
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9757 function parameter 'phba' not described in 'lpfc_els_flush_collect_txcmpl'
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9757 function parameter 'pring' not described in 'lpfc_els_flush_collect_txcmpl'
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9757 function parameter 'abort_list' not described in 'lpfc_els_flush_collect_txcmpl'
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9757 function parameter 'mbx_tmo_err' not described in 'lpfc_els_flush_collect_txcmpl'
->> Warning: drivers/scsi/lpfc/lpfc_els.c:9757 expecting prototype for lpfc_els_flush_cmd(). Prototype was for lpfc_els_flush_collect_txcmpl() instead
---
->> Warning: drivers/scsi/lpfc/lpfc_sli.c:12868 function parameter 'phba' not described in 'lpfc_sli_abort_taskmgmt_iocb'
->> Warning: drivers/scsi/lpfc/lpfc_sli.c:12868 function parameter 'iocbq' not described in 'lpfc_sli_abort_taskmgmt_iocb'
->> Warning: drivers/scsi/lpfc/lpfc_sli.c:12868 function parameter 'lpfc_cmd' not described in 'lpfc_sli_abort_taskmgmt_iocb'
->> Warning: drivers/scsi/lpfc/lpfc_sli.c:12868 function parameter 'abts_out' not described in 'lpfc_sli_abort_taskmgmt_iocb'
->> Warning: drivers/scsi/lpfc/lpfc_sli.c:12868 expecting prototype for lpfc_sli_abort_taskmgmt(). Prototype was for lpfc_sli_abort_taskmgmt_iocb() instead
+   kernel/bpf/task_iter.c: In function 'task_vma_seq_find_vma':
+>> kernel/bpf/task_iter.c:454:1: warning: control reaches end of non-void function [-Wreturn-type]
+    }
+    ^
+
+
+vim +454 kernel/bpf/task_iter.c
+
+   427	
+   428	static struct vm_area_struct *
+   429	task_vma_seq_find_vma(struct bpf_iter_seq_task_vma_info *info,
+   430			      struct mm_struct *mm, struct vm_area_struct *curr_vma,
+   431			      enum bpf_task_vma_iter_find_op op)
+   432		__must_hold_shared(&mm->mmap_lock)
+   433	{
+   434		switch (op) {
+   435		case task_vma_iter_first_vma:
+   436			return find_vma(mm, 0);
+   437		case task_vma_iter_next_vma:
+   438			return find_vma(mm, curr_vma->vm_end);
+   439		case task_vma_iter_find_vma:
+   440			/* We dropped mmap_lock so it is necessary to use find_vma
+   441			 * to find the next vma. This is similar to the  mechanism
+   442			 * in show_smaps_rollup().
+   443			 */
+   444			curr_vma = find_vma(mm, info->prev_vm_end - 1);
+   445			/* case 1) and 4.2) in task_vma_seq_get_next() just use curr_vma */
+   446	
+   447			/* check for case 2) or case 4.1) in task_vma_seq_get_next() */
+   448			if (curr_vma &&
+   449			    curr_vma->vm_start == info->prev_vm_start &&
+   450			    curr_vma->vm_end == info->prev_vm_end)
+   451				curr_vma = find_vma(mm, curr_vma->vm_end);
+   452			return curr_vma;
+   453		}
+ > 454	}
+   455	
 
 -- 
 0-DAY CI Kernel Test Service
