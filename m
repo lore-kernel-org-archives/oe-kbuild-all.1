@@ -1,78 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798888632;
-	b=gXQ7l+Z51Xkc1r4HB2WYtZgoxjmuilwix1hO8Gb4/gZwatqjTUOhpfdSUSZzvCmnJ+MX
-	 vHnlJmn1Brk4GwYJv7jBQ/tSZAWt+t4w9Du4g2URxApQhX3fJtkcleGk1gQy1IJElyLbj
-	 0f+//cfhpeubht7xkgx/TFsMotYUMuf+DEb1SGh1tcy4kx2PNXQJms2vbK1fn/q2B/Oq6
-	 x3zU26lG1iM056Ks8tGYkTAPgJu+KKv5C0o8ZlgrLrJqLkCqHfUW3QnKVtBJGOu6CA+sl
-	 VQ0XdV+5UEVYYdunT306pRomdu+1bzpIboDt7zskBB0a/7cOQ8iOQIzOClsk6DkGj7g==
+	t=1798888633;
+	b=CYpkKD08/9tnNiBIua+OiHXqPaOAo2S/NEgr298AQYJwj6c19zC4lMJH0C6PJYDjLKj6
+	 cNvsY5YNKnAIGzMCsY5A0fqFZSeBUl7IyOgc+aRxIxPZ1jgAhO1KGyHW8sHZqcNQRXHpl
+	 oxQwpGDvt4GTa6Z1c6Oh/h4Kl2RKRzhxfAQuYDS9UXk9hrziWfkVFiAvozc172rdmP3Sa
+	 cYas/2mCKVBNyFMm1/BFCgHJuPE2ZBPds///NVXOggEOuc2Kjjce2sTdOVPbHCGlxBaoy
+	 tX24g4H5vaqfQgphuPO8RNGtoxvMbPnXeV6pweNXz1WejR/aGEbb8SRqKZKJA1+2Jhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798888632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798888633;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=Nlom8stB32t45unCitZ/eLXTgpOH2SVFRi/VrysruPU=;
-	b=1TBr0Xb28M5v0eOPOPO6YvkqrYvp76p9DZdeRNHUjvhpT0ETgcFh3EOaXWz4JeIPPXza
-	 JFf9YTDEsqS7NaMqiwop9146nrlOXEJ4nWiHwYvVa1poFdA4g+e/TFbpl2WofiwkzDKSO
-	 RPeTrn0BJwUzZ1z8cFcKygW8kRTcgyGcnC8PCIU1m7jGQkBRY/syZbckwKwYEdsuA98En
-	 FGRjDEEc8rvgCRjaie5Xq5LbT9ijlkO27eVTr9mACCDV4OIKMrAR1ACv8/xrd1n5ahUWZ
-	 vQdj/tNhptTm9x7Cxvn8KcLFU5XxpiouJJ5BoZ2OneuBC/dwbChEvodPWBgEn+ej/VQ==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=tMuSEFNKr7Vx7F2xxGU4hKfuJbksu637ikQn8nLrhic=;
+	b=dOEC3zYBVnOX9SSfc3/CFZ/ZjPmGshUL7aRW7/5nwDRphk9ZEF1xOEWfolTjXC9iN56O
+	 BCNF7FqwLqa+xZEO2iJl1bjpfJE47ggjupyTtRHzBAtamqD1GH7aUYfoMO/EJJvvlaazr
+	 peCwMGBSim4C4CLONPkWARgsaB3yvkI7/sSWxXUuocW95YOoo9m5jf90yZR65lCtH4CNt
+	 X4+LmTpJCJCDnUUKixBn2tzvTZSgxgcMF+CsMYMgLRHx5Rakw0lLa5r3IX7kketEHNrwE
+	 qty+v9xvx7MuAVAuZEOUvbcc+ta6ew+BZzoqOnozhjVGfJibegyOK4GUfUCblHR0fKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lQOHmqkQ;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ghXKQcux;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4C1606A688
-	for <oe-kbuild-all@lists.linux.dev>; Sat,  2 Jan 2027 11:17:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D4C1606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82AAB606A68A;
+	Sat,  2 Jan 2027 11:17:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82AAB606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lQOHmqkQ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ghXKQcux
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1798888633; x=1830424633;
-  h=date:from:to:cc:subject:message-id;
-  bh=Nlom8stB32t45unCitZ/eLXTgpOH2SVFRi/VrysruPU=;
-  b=lQOHmqkQD4A1imtpyEwO+OHjN+C4jdLAxm+h62FEJUD/KOfpVG2VXnZL
-   00ui1JGIwrk9fn4fAz01hSToEYQ7wLAmuoQiad1n7qXtvRS4uP94kMpbn
-   1lmjz+6F6sUSFLPKFrEDofTZeSAKrZwgBv4TaqR7HzlhDusGHL+WYvjPz
-   FN9uCNLDvxKnLl/JmcyrnDowjb2OeonBvId7f76rWBQ4Wc6b4Jnc6xplt
-   KCeBRDZ+5f3z8htWAu5HqHLelQomDCGvwdBXtu19cdvpwVX43oYzVCYai
-   2OYxVcDZsorG6m5SPTm7oFaSGNGpwYdJOecN9LtPWa4Ndk9qcUvzy2uT9
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=tMuSEFNKr7Vx7F2xxGU4hKfuJbksu637ikQn8nLrhic=;
+  b=ghXKQcux2ziVaes8Ce7fehFCHwlp40g0WFVfmxYrAZ2Mh9PNngrhK803
+   thV5ttxZqFylhQfvbuItoYpP1L/0UunFAkw+Nl6vFStxtFmX/91N7xobD
+   7dDufDSJfZbZtaqCOW0O5s+S337Ow42IWXXznOalZzBqJVSs7645VfTU4
+   K4JsTN+0HPKUb7Ke42IbtVd6s1rRWhgkoLp2Kay1CE2fDe5oePCYczNLj
+   9RwMWU6G67QzykNNwCaiuUveHK19arRN+ORvZBUCK+AXeajCB7cagOR08
+   mLgFsPgzEV81rYg628kMeDv2afFOO+K8dYaDT9CGx/b6hI/dvsZ6zDbwh
    w==;
-X-CSE-ConnectionGUID: hlm/hbMDQ3WJNfZbQhpslg==
-X-CSE-MsgGUID: vDnhE7hPTq+AJij58zG2dw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7307015"
+X-CSE-ConnectionGUID: amDYGuYuRMWuMZwuLt5ZRw==
+X-CSE-MsgGUID: eC2mhlsfQH6i8r1eQqJ6hg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7722658"
 X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
-   d="scan'208";a="7307015"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 03:17:11 -0800
-X-CSE-ConnectionGUID: +ECxFJk+TlWMQBbgjV4K1g==
-X-CSE-MsgGUID: YBxN29YqQWO6SdurqlyXlQ==
+   d="scan'208";a="7722658"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 03:17:10 -0800
+X-CSE-ConnectionGUID: f5EL5GPSTjSJTOl55VIEng==
+X-CSE-MsgGUID: KUE/Lx3WRmutfVDPL6eHuQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
-   d="scan'208";a="20950620"
+   d="scan'208";a="22954366"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 02 Jan 2027 03:17:09 -0800
+  by fmviesa011.fm.intel.com with ESMTP; 02 Jan 2027 03:17:09 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjx6h-000000001FZ-0E1B;
+	id 1xjx6h-000000001FX-01JB;
 	Sat, 02 Jan 2027 11:17:07 +0000
-Date: Sat, 02 Jan 2027 12:16:57 +0100
+Date: Sat, 02 Jan 2027 12:16:55 +0100
 From: kernel test robot <lkp@intel.com>
-To: Jiayuan Chen <jiayuan.chen@shopee.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Alexei Starovoitov <ast@kernel.org>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Subject: kernel/bpf/cpumap.c:728:1-20: bq_flush_to_queue() asserts
- &bq->bq_lock is held but lacks __must_hold(&bq->bq_lock) or
- __must_hold_shared(&bq->bq_lock)
-Message-ID: <20270102121406.icV1fgJe-lkp@intel.com>
+To: "Stefan =?utf-8?Q?D=C3=B6singer"?= <stefandoesinger@gmail.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
+Subject: [stefandoesinger-zx297520:dlink 17/154]
+ arch/arm/kernel/head.S:129:2: error: invalid instruction, any one of the
+ following would fix this:
+Message-ID: <20270102121351.RMTqAOfk-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: oe-kbuild-all@lists.linux.dev
 List-Id: <oe-kbuild-all.lists.linux.dev>
@@ -82,62 +80,106 @@ List-Subscribe: <mailto:oe-kbuild-all+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-kbuild-all+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-kbuild-all+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 869c63d5975d55e97f6b168e885452b3da20ea47 bpf: Fix race in cpumap on PREEMPT_RT
-date:   10 months ago
-config: riscv-randconfig-r2100-20261230 (https://download.01.org/0day-ci/archive/20270102/20270102121406.icV1fgJe-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+tree:   https://gitlab.com/stefandoesinger/zx297520-kernel dlink
+head:   e670c28bf33fb8a93621dd2537cffbcac687087d
+commit: 00109eb7253b6260ef1f3272a4e933a1f886e3d7 [17/154] ARM: zte: HACK: Set up GICv3.
+config: arm-randconfig-2001-20270102 (https://download.01.org/0day-ci/archive/20270102/20270102121351.RMTqAOfk-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270102/20270102121351.RMTqAOfk-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 869c63d5975d ("bpf: Fix race in cpumap on PREEMPT_RT")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102121406.icV1fgJe-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270102121351.RMTqAOfk-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> kernel/bpf/cpumap.c:728:1-20: bq_flush_to_queue() asserts &bq->bq_lock is held but lacks __must_hold(&bq->bq_lock) or __must_hold_shared(&bq->bq_lock)
+All errors (new ones prefixed by >>):
 
-vim +728 kernel/bpf/cpumap.c
+>> arch/arm/kernel/head.S:129:2: error: invalid instruction, any one of the following would fix this:
+    mov r3, #0x131 @ non-secure
+    ^
+   arch/arm/kernel/head.S:129:11: note: invalid operand for instruction
+    mov r3, #0x131 @ non-secure
+             ^
+   arch/arm/kernel/head.S:129:11: note: operand must be a register in range [r0, r15]
+    mov r3, #0x131 @ non-secure
+             ^
+   arch/arm/kernel/head.S:129:2: note: instruction requires: armv6t2
+    mov r3, #0x131 @ non-secure
+    ^
 
-   719	
-   720	static void bq_flush_to_queue(struct xdp_bulk_queue *bq)
-   721	{
-   722		struct bpf_cpu_map_entry *rcpu = bq->obj;
-   723		unsigned int processed = 0, drops = 0;
-   724		const int to_cpu = rcpu->cpu;
-   725		struct ptr_ring *q;
-   726		int i;
-   727	
- > 728		lockdep_assert_held(&bq->bq_lock);
-   729	
-   730		if (unlikely(!bq->count))
-   731			return;
-   732	
-   733		q = rcpu->queue;
-   734		spin_lock(&q->producer_lock);
-   735	
-   736		for (i = 0; i < bq->count; i++) {
-   737			struct xdp_frame *xdpf = bq->q[i];
-   738			int err;
-   739	
-   740			err = __ptr_ring_produce(q, xdpf);
-   741			if (err) {
-   742				drops++;
-   743				xdp_return_frame_rx_napi(xdpf);
-   744			}
-   745			processed++;
-   746		}
-   747		bq->count = 0;
-   748		spin_unlock(&q->producer_lock);
-   749	
-   750		__list_del_clearprev(&bq->flush_node);
-   751	
-   752		/* Feedback loop via tracepoints */
-   753		trace_xdp_cpumap_enqueue(rcpu->map_id, processed, drops, to_cpu);
-   754	}
-   755	
+
+vim +129 arch/arm/kernel/head.S
+
+   105	
+   106		@ FIXME: This needs to go into the bootloader, it has no business being here.
+   107		@ zx297520v3 has essentially an ARMv8 CPU with a GICv3 and secure mode support, but there's
+   108		@ no ARM TrustZone firmware. So we have to set up the CPU and GIC according to arm64 boot
+   109		@ requirements specified in Documentation/arch/arm64/booting.rst.
+   110		@ Leave r0, r1 and r2 alone to preserve the DTB pointer.
+   111	
+   112		@ This allows EL1 to handle ints hat are normally handled by EL2/3.
+   113		@ Detect sane bootloaders and skip the hack
+   114		ldr	r3, =0xf2000000
+   115		ldr	r3, [r3]
+   116		ldr	r4, =(GICD_CTLR_ARE_NS | GICD_CTLR_DS)
+   117		cmp	r3, r4
+   118		beq	skip_zx_hack
+   119		ldr	r3, =0xf2000000
+   120		str	r4, [r3]
+   121	
+   122		cps	#MON_MODE
+   123	
+   124		@ Work in non-secure physical addres space: SCR_EL3.NS = 1. At least the UART seems to
+   125		@ respond only to non-secure addresses. I have taken insipiration from Raspberry pi's
+   126		@ armstub7.S here.
+   127		@
+   128		@ ARM docs say modify this bit in monitor mode only...
+ > 129		mov	r3, #0x131			@ non-secure
+   130		mcr	p15, 0, r3, c1, c1, 0
+   131	
+   132		@ AP_PPI_MODE_REG: Configure timer PPIs (10, 11, 13, 14) and the PMU PPI (7)
+   133		@ to active-low.
+   134		ldr	r3, =0xF22020a4
+   135		ldr	r4, =0x40
+   136		str	r4, [r3]
+   137		ldr	r3, =0xF22020a8
+   138		ldr	r4, =0x50
+   139		str	r4, [r3]
+   140		ldr	r3, =0xF22020ac
+   141		ldr	r4, =0x14
+   142		str	r4, [r3]
+   143	
+   144		@ Enable EL access to ICC_SRE (bit 3, ICC_SRE_EL3.Enable). Enable system reg access to
+   145		@ GICv3 registers (bit 0, ICC_SRE_EL3.SRE).
+   146		mrc	p15, 6, r3, c12, c12, 5		@ ICC_SRE_EL3
+   147		orr	r3, #0x9			@ FIXME: No defines for SRE_EL3 values?
+   148		mcr	p15, 6, r3, c12, c12, 5
+   149		mrc	p15, 0, r3, c12, c12, 5		@ ICC_SRE_EL1
+   150		orr	r3, #(ICC_SRE_EL1_SRE)
+   151		mcr	p15, 0, r3, c12, c12, 5
+   152	
+   153		@ Like ICC_SRE_EL3, enable non-secure access and allow register based access.
+   154		mrc	p15, 4, r3, c12, c9, 5		@ ICC_SRE_EL2 aka ICC_HSRE
+   155		orr	r3, r3, #(ICC_SRE_EL2_ENABLE | ICC_SRE_EL2_SRE)
+   156		mcr	p15, 4, r3, c12, c9, 5
+   157		isb
+   158	
+   159		@ Back to SVC mode. TODO: Doesn't safe_svcmode_maskall do this for us anyway?
+   160		cps	#SVC_MODE
+   161	skip_zx_hack:
+   162	
+   163		@ ensure svc mode and all interrupts masked
+   164		safe_svcmode_maskall r9
+   165	
+   166		mrc	p15, 0, r9, c0, c0		@ get processor id
+   167		bl	__lookup_processor_type		@ r5=procinfo r9=cpuid
+   168		movs	r10, r5				@ invalid processor (r5=0)?
+   169	 THUMB( it	eq )		@ force fixup-able long branch encoding
+   170		beq	__error_p			@ yes, error 'p'
+   171	
 
 -- 
 0-DAY CI Kernel Test Service
